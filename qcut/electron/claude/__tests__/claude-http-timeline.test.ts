@@ -1,0 +1,1282 @@
+/**
+ * Integration tests for Claude HTTP Server — timeline operations.
+ * Split from claude-http-server.test.ts to keep each file under 800 lines.
+ */
+
+import {
+	describe,
+	it,
+	expect,
+	vi,
+	beforeAll,
+	afterAll,
+	beforeEach,
+} from "vitest";
+
+// ---------------------------------------------------------------------------
+// Mocks — must be declared before importing the server module
+// ---------------------------------------------------------------------------
+
+vi.mock("electron", () => ({
+	app: {
+		getPath: vi.fn(() => "/mock/Documents"),
+		getVersion: vi.fn(() => "1.0.0-test"),
+	},
+	ipcMain: {
+		handle: vi.fn(),
+		on: vi.fn(),
+		once: vi.fn(),
+		removeListener: vi.fn(),
+	},
+	BrowserWindow: {
+		getAllWindows: vi.fn(() => []),
+		fromWebContents: vi.fn(() => null),
+	},
+}));
+
+vi.mock("electron-log", () => ({
+	default: {
+		info: vi.fn(),
+		warn: vi.fn(),
+		error: vi.fn(),
+		debug: vi.fn(),
+		log: vi.fn(),
+	},
+	info: vi.fn(),
+	warn: vi.fn(),
+	error: vi.fn(),
+	debug: vi.fn(),
+	log: vi.fn(),
+}));
+
+vi.mock("../handlers/claude-media-handler.js", () => ({
+	listMediaFiles: vi.fn(async () => []),
+	getMediaInfo: vi.fn(async () => null),
+	importMediaFile: vi.fn(async () => null),
+	deleteMediaFile: vi.fn(async () => false),
+	renameMediaFile: vi.fn(async () => false),
+}));
+
+vi.mock("../handlers/claude-state-handler.js", () => ({
+	requestEditorStateSnapshotFromRenderer: vi.fn(async () => ({
+		version: 1,
+		timestamp: Date.now(),
+		state: {
+			project: { activeProject: { id: "proj_123" } },
+			media: { items: [] },
+		},
+	})),
+}));
+
+vi.mock("../handlers/claude-timeline-handler.js", () => ({
+	requestAddElementFromRenderer: vi.fn(async () => undefined),
+	requestTimelineFromRenderer: vi.fn(),
+	requestSplitFromRenderer: vi.fn(),
+	requestSelectionFromRenderer: vi.fn(),
+	requestTrackOperationFromRenderer: vi.fn(),
+	batchAddElements: vi.fn(async () => ({ added: [], failedCount: 0 })),
+	batchUpdateElements: vi.fn(async () => ({
+		updatedCount: 0,
+		failedCount: 0,
+		results: [],
+	})),
+	batchDeleteElements: vi.fn(async () => ({
+		deletedCount: 0,
+		failedCount: 0,
+		results: [],
+	})),
+	deleteTimelineRange: vi.fn(async () => ({
+		deletedElements: 0,
+		splitElements: 0,
+		totalRemovedDuration: 0,
+	})),
+	arrangeTimeline: vi.fn(async () => ({ arranged: [] })),
+	timelineToMarkdown: vi.fn(() => "# Timeline"),
+	markdownToTimeline: vi.fn(() => ({
+		name: "Test",
+		duration: 0,
+		width: 1920,
+		height: 1080,
+		fps: 30,
+		tracks: [],
+	})),
+	validateTimeline: vi.fn(),
+}));
+
+vi.mock("../handlers/claude-transaction-handler.js", () => ({
+	beginTransaction: vi.fn(async () => ({
+		id: "txn_test_1",
+		label: "Test Txn",
+		state: "active",
+		createdAt: Date.now(),
+		updatedAt: Date.now(),
+		expiresAt: Date.now() + 30_000,
+	})),
+	commitTransaction: vi.fn(async () => ({
+		transaction: {
+			id: "txn_test_1",
+			label: "Test Txn",
+			state: "committed",
+			createdAt: Date.now(),
+			updatedAt: Date.now(),
+			expiresAt: Date.now() + 30_000,
+		},
+		historyEntryAdded: true,
+	})),
+	rollbackTransaction: vi.fn(async () => ({
+		transaction: {
+			id: "txn_test_1",
+			label: "Test Txn",
+			state: "rolledBack",
+			createdAt: Date.now(),
+			updatedAt: Date.now(),
+			expiresAt: Date.now() + 30_000,
+		},
+	})),
+	getTransactionStatus: vi.fn(() => null),
+	undoTimeline: vi.fn(async () => ({
+		applied: true,
+		undoCount: 1,
+		redoCount: 0,
+	})),
+	redoTimeline: vi.fn(async () => ({
+		applied: true,
+		undoCount: 2,
+		redoCount: 0,
+	})),
+	getHistorySummary: vi.fn(async () => ({
+		undoCount: 2,
+		redoCount: 1,
+		entries: [{ label: "Edit", timestamp: 123 }],
+	})),
+}));
+
+vi.mock("../handlers/claude-project-handler.js", () => ({
+	getProjectSettings: vi.fn(async () => ({
+		name: "Test",
+		width: 1920,
+		height: 1080,
+		fps: 30,
+		aspectRatio: "16:9",
+		backgroundColor: "#000",
+		exportFormat: "mp4",
+		exportQuality: "high",
+	})),
+	updateProjectSettings: vi.fn(async () => {}),
+	getProjectStats: vi.fn(async () => ({
+		totalDuration: 0,
+		mediaCount: { video: 0, audio: 0, image: 0 },
+		trackCount: 0,
+		elementCount: 0,
+		lastModified: Date.now(),
+		fileSize: 0,
+	})),
+	getEmptyStats: vi.fn(() => ({
+		totalDuration: 0,
+		mediaCount: { video: 0, audio: 0, image: 0 },
+		trackCount: 0,
+		elementCount: 0,
+		lastModified: Date.now(),
+		fileSize: 0,
+	})),
+}));
+
+vi.mock("../handlers/claude-export-handler.js", () => ({
+	getExportPresets: vi.fn(() => [
+		{
+			id: "youtube-1080p",
+			name: "YouTube 1080p",
+			platform: "youtube",
+			width: 1920,
+			height: 1080,
+			fps: 30,
+			bitrate: "8Mbps",
+			format: "mp4",
+		},
+	]),
+	getExportRecommendation: vi.fn(() => ({
+		preset: {
+			id: "youtube-1080p",
+			name: "YouTube 1080p",
+			platform: "youtube",
+			width: 1920,
+			height: 1080,
+			fps: 30,
+			bitrate: "8Mbps",
+			format: "mp4",
+		},
+		warnings: [],
+		suggestions: [],
+	})),
+}));
+
+vi.mock("../handlers/claude-diagnostics-handler.js", () => ({
+	analyzeError: vi.fn(() => ({
+		errorType: "unknown",
+		severity: "medium",
+		possibleCauses: [],
+		suggestedFixes: [],
+		canAutoFix: false,
+		systemInfo: {
+			platform: "test",
+			arch: "x64",
+			osVersion: "1.0",
+			appVersion: "1.0",
+			nodeVersion: "20",
+			electronVersion: "30",
+			memory: { total: 1, free: 1, used: 0 },
+			cpuCount: 4,
+		},
+	})),
+	getSystemInfo: vi.fn(() => ({})),
+}));
+
+vi.mock(
+	"../claude-suggest-handler.js",
+	() => ({
+		suggestCuts: vi.fn(async () => ({ suggestions: [] })),
+	}),
+	{ virtual: true }
+);
+
+vi.mock("../handlers/claude-range-handler.js", () => ({
+	executeDeleteRange: vi.fn(async () => ({
+		deletedElements: 0,
+		splitElements: 0,
+		totalRemovedDuration: 0,
+	})),
+	validateRangeDeleteRequest: vi.fn(),
+}));
+
+// ---------------------------------------------------------------------------
+// Post-mock imports
+// ---------------------------------------------------------------------------
+
+import {
+	startClaudeHTTPServer,
+	stopClaudeHTTPServer,
+} from "../http/claude-http-server";
+import { BrowserWindow } from "electron";
+import * as stateHandler from "../handlers/claude-state-handler.js";
+import * as timelineHandler from "../handlers/claude-timeline-handler.js";
+import * as rangeHandler from "../handlers/claude-range-handler.js";
+import { notificationBridge } from "../notification-bridge";
+import { HttpError } from "../utils/http-router";
+import { createFetch, createMockWindow } from "./claude-http-test-helpers";
+
+// ---------------------------------------------------------------------------
+// Server lifecycle
+// ---------------------------------------------------------------------------
+
+let serverPort: number;
+const fetch = createFetch(() => serverPort);
+
+beforeAll(async () => {
+	serverPort = 18_765 + Math.floor(Math.random() * 1000);
+	process.env.QCUT_API_PORT = String(serverPort);
+	delete process.env.QCUT_API_TOKEN;
+
+	startClaudeHTTPServer(serverPort);
+	await new Promise((resolve) => setTimeout(resolve, 100));
+});
+
+afterAll(() => {
+	stopClaudeHTTPServer();
+	delete process.env.QCUT_API_PORT;
+});
+
+// ---------------------------------------------------------------------------
+// Timeline Tests
+// ---------------------------------------------------------------------------
+
+describe("Claude HTTP Server - Timeline", () => {
+	beforeEach(() => {
+		notificationBridge.resetForTests();
+		vi.mocked(BrowserWindow.getAllWindows).mockReset();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([]);
+		vi.mocked(stateHandler.requestEditorStateSnapshotFromRenderer).mockReset();
+		vi.mocked(
+			stateHandler.requestEditorStateSnapshotFromRenderer
+		).mockResolvedValue({
+			version: 1,
+			timestamp: Date.now(),
+			state: {
+				project: { activeProject: { id: "proj_123" } },
+				media: { items: [] },
+			},
+		});
+		vi.mocked(timelineHandler.batchUpdateElements).mockClear();
+		vi.mocked(timelineHandler.batchDeleteElements).mockClear();
+		vi.mocked(timelineHandler.batchAddElements).mockReset();
+		vi.mocked(timelineHandler.batchAddElements).mockResolvedValue({
+			added: [],
+			failedCount: 0,
+		});
+		vi.mocked(timelineHandler.requestAddElementFromRenderer).mockReset();
+		vi.mocked(timelineHandler.requestAddElementFromRenderer).mockResolvedValue(
+			undefined
+		);
+		vi.mocked(timelineHandler.requestTimelineFromRenderer).mockReset();
+	});
+
+	it("POST /api/claude/timeline/:projectId/elements/:elementId/split returns split result", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(timelineHandler.requestSplitFromRenderer).mockResolvedValueOnce({
+			secondElementId: "element_split_2",
+		});
+
+		const res = await fetch(
+			"/api/claude/timeline/proj_123/elements/element_abc/split",
+			{
+				method: "POST",
+				body: JSON.stringify({ splitTime: 3.5 }),
+			}
+		);
+
+		expect(res.status).toBe(200);
+		expect(res.body.success).toBe(true);
+		expect(res.body.data.secondElementId).toBe("element_split_2");
+		expect(timelineHandler.requestSplitFromRenderer).toHaveBeenCalledWith(
+			mockWindow,
+			"element_abc",
+			3.5,
+			"split",
+			expect.any(String)
+		);
+	});
+
+	it("PATCH /api/claude/timeline/:projectId/tracks/:trackId updates name and index", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(
+			timelineHandler.requestTrackOperationFromRenderer
+		).mockResolvedValueOnce({
+			success: true,
+			trackId: "track-1",
+			index: 1,
+			tracks: [],
+		});
+
+		const res = await fetch("/api/claude/timeline/proj_123/tracks/track-1", {
+			method: "PATCH",
+			body: JSON.stringify({ name: "Dialogue", index: 1 }),
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.success).toBe(true);
+		expect(
+			timelineHandler.requestTrackOperationFromRenderer
+		).toHaveBeenCalledWith(
+			mockWindow,
+			expect.objectContaining({
+				action: "update",
+				trackId: "track-1",
+				name: "Dialogue",
+				index: 1,
+			}),
+			expect.any(String)
+		);
+	});
+
+	it("PATCH .../tracks/:trackId sets mute, hidden and lock switches", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(
+			timelineHandler.requestTrackOperationFromRenderer
+		).mockResolvedValueOnce({
+			success: true,
+			trackId: "track-1",
+			index: 0,
+			tracks: [],
+		});
+
+		const res = await fetch("/api/claude/timeline/proj_123/tracks/track-1", {
+			method: "PATCH",
+			body: JSON.stringify({ hidden: true, locked: true, muted: false }),
+		});
+
+		expect(res.status).toBe(200);
+		expect(
+			timelineHandler.requestTrackOperationFromRenderer
+		).toHaveBeenCalledWith(
+			mockWindow,
+			expect.objectContaining({
+				action: "update",
+				trackId: "track-1",
+				hidden: true,
+				locked: true,
+				muted: false,
+			}),
+			expect.any(String)
+		);
+	});
+
+	it("PATCH .../tracks/:trackId refuses a switch that is not a boolean", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(timelineHandler.requestTrackOperationFromRenderer).mockClear();
+		const res = await fetch("/api/claude/timeline/proj_123/tracks/track-1", {
+			method: "PATCH",
+			body: JSON.stringify({ locked: "yes" }),
+		});
+		expect(res.status).toBe(400);
+		expect(res.body.error).toBe("'locked' must be true or false");
+		expect(
+			timelineHandler.requestTrackOperationFromRenderer
+		).not.toHaveBeenCalled();
+	});
+
+	it("PATCH .../tracks/:trackId sets a track colour on its own", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(
+			timelineHandler.requestTrackOperationFromRenderer
+		).mockResolvedValueOnce({ success: true, trackId: "track-1", tracks: [] });
+
+		const res = await fetch("/api/claude/timeline/proj_123/tracks/track-1", {
+			method: "PATCH",
+			body: JSON.stringify({ colorLabel: "none" }),
+		});
+
+		expect(res.status).toBe(200);
+		expect(
+			timelineHandler.requestTrackOperationFromRenderer
+		).toHaveBeenCalledWith(
+			mockWindow,
+			expect.objectContaining({
+				action: "update",
+				trackId: "track-1",
+				colorLabel: null,
+			}),
+			expect.any(String)
+		);
+	});
+
+	it("refuses a colour the editor does not offer", async () => {
+		const res = await fetch("/api/claude/timeline/proj_123/tracks/track-1", {
+			method: "PATCH",
+			body: JSON.stringify({ colorLabel: "teal" }),
+		});
+
+		expect(res.status).toBe(400);
+		expect(res.body.error).toContain(
+			"colorLabel must be one of: violet, blue, green, yellow, red, rose, orange, mango"
+		);
+	});
+
+	it("POST .../color-label colours a track's clips and reports the result", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(
+			timelineHandler.requestTrackOperationFromRenderer
+		).mockResolvedValueOnce({
+			success: true,
+			updatedCount: 3,
+			skipped: [{ elementId: "ghost", reason: "not on the timeline" }],
+			tracks: [],
+		});
+
+		const res = await fetch("/api/claude/timeline/proj_123/color-label", {
+			method: "POST",
+			body: JSON.stringify({ trackId: "guns", colorLabel: "red" }),
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.data).toEqual({
+			updatedCount: 3,
+			skipped: [{ elementId: "ghost", reason: "not on the timeline" }],
+		});
+		expect(
+			timelineHandler.requestTrackOperationFromRenderer
+		).toHaveBeenCalledWith(
+			mockWindow,
+			expect.objectContaining({
+				action: "color-clips",
+				trackId: "guns",
+				colorLabel: "red",
+			}),
+			expect.any(String)
+		);
+	});
+
+	it("POST .../color-label needs clips and a colour", async () => {
+		const noColour = await fetch("/api/claude/timeline/proj_123/color-label", {
+			method: "POST",
+			body: JSON.stringify({ trackId: "guns" }),
+		});
+		expect(noColour.status).toBe(400);
+
+		const noTarget = await fetch("/api/claude/timeline/proj_123/color-label", {
+			method: "POST",
+			body: JSON.stringify({ colorLabel: "red" }),
+		});
+		expect(noTarget.status).toBe(400);
+		expect(noTarget.body.error).toContain("Give 'trackId' or 'elementIds'");
+	});
+
+	it("POST .../selection by colour returns what the editor selected", async () => {
+		const send = vi.fn();
+		const mockWindow = createMockWindow(send);
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(
+			timelineHandler.requestSelectionFromRenderer
+		).mockResolvedValueOnce([
+			{ trackId: "ambience", elementId: "wind" },
+		] as never);
+
+		const res = await fetch("/api/claude/timeline/proj_123/selection", {
+			method: "POST",
+			body: JSON.stringify({ colorLabel: "green" }),
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.data).toEqual({
+			selected: 1,
+			elements: [{ trackId: "ambience", elementId: "wind" }],
+		});
+		expect(send).toHaveBeenCalledWith(
+			"claude:timeline:selectElements",
+			expect.objectContaining({ colorLabel: "green" })
+		);
+	});
+
+	it("POST /api/claude/timeline/:projectId/elements/:elementId/split validates splitTime", async () => {
+		const res = await fetch(
+			"/api/claude/timeline/proj_123/elements/element_abc/split",
+			{
+				method: "POST",
+				body: JSON.stringify({ mode: "split" }),
+			}
+		);
+
+		expect(res.status).toBe(400);
+		expect(res.body.success).toBe(false);
+		expect(res.body.error).toContain("splitTime");
+	});
+
+	it("POST /api/claude/timeline/:projectId/elements/:elementId/split validates mode", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+
+		const res = await fetch(
+			"/api/claude/timeline/proj_123/elements/element_abc/split",
+			{
+				method: "POST",
+				body: JSON.stringify({ splitTime: 3.5, mode: "invalid_mode" }),
+			}
+		);
+
+		expect(res.status).toBe(400);
+		expect(res.body.success).toBe(false);
+		expect(res.body.error).toContain("Invalid mode");
+	});
+
+	it("POST /api/claude/timeline/:projectId/elements/:elementId/move dispatches move event", async () => {
+		const send = vi.fn();
+		const mockWindow = createMockWindow(send);
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+
+		const res = await fetch(
+			"/api/claude/timeline/proj_123/elements/element_abc/move",
+			{
+				method: "POST",
+				body: JSON.stringify({ toTrackId: "track_2", newStartTime: 5 }),
+			}
+		);
+
+		expect(res.status).toBe(200);
+		expect(res.body.success).toBe(true);
+		expect(res.body.data.moved).toBe(true);
+		expect(send).toHaveBeenCalledWith(
+			"claude:timeline:moveElement",
+			expect.objectContaining({
+				elementId: "element_abc",
+				toTrackId: "track_2",
+				newStartTime: 5,
+			})
+		);
+	});
+
+	it("POST .../move keeps the element on its own track when toTrackId is omitted", async () => {
+		const send = vi.fn();
+		const mockWindow = createMockWindow(send);
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		const timeline = {
+			name: "Door plan",
+			duration: 20,
+			width: 1280,
+			height: 720,
+			fps: 24,
+			tracks: [
+				{
+					id: "track_1",
+					index: 0,
+					name: "Main",
+					type: "media",
+					elements: [
+						{
+							id: "element_abc",
+							trackIndex: 0,
+							startTime: 15,
+							endTime: 17,
+							duration: 2,
+							type: "video",
+						},
+					],
+				},
+			],
+		};
+		vi.mocked(timelineHandler.requestTimelineFromRenderer)
+			.mockResolvedValueOnce(timeline as never)
+			.mockResolvedValueOnce(timeline as never);
+
+		const res = await fetch(
+			"/api/claude/timeline/proj_123/elements/element_abc/move",
+			{ method: "POST", body: JSON.stringify({ newStartTime: 15 }) }
+		);
+
+		expect(res.status).toBe(200);
+		expect(res.body.data).toEqual({
+			moved: true,
+			trackId: "track_1",
+			startTime: 15,
+		});
+		expect(send).toHaveBeenCalledWith(
+			"claude:timeline:moveElement",
+			expect.objectContaining({
+				elementId: "element_abc",
+				toTrackId: "track_1",
+				newStartTime: 15,
+			})
+		);
+	});
+
+	it("POST .../move needs a target track or time", async () => {
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([
+			createMockWindow(vi.fn()),
+		]);
+		const res = await fetch(
+			"/api/claude/timeline/proj_123/elements/element_abc/move",
+			{ method: "POST", body: JSON.stringify({}) }
+		);
+
+		expect(res.status).toBe(400);
+		expect(res.body.error).toContain(
+			"Give 'toTrackId', 'newStartTime', or both"
+		);
+	});
+
+	it("PATCH /api/claude/timeline/:projectId/elements/:elementId waits for renderer acknowledgement", async () => {
+		const send = vi.fn();
+		const mockWindow = createMockWindow(send);
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(timelineHandler.batchUpdateElements).mockResolvedValueOnce({
+			updatedCount: 1,
+			failedCount: 0,
+			results: [{ index: 0, success: true }],
+		});
+		const changes = {
+			x: 120,
+			y: 240,
+			width: 320,
+			startTime: 2,
+			duration: 3,
+		};
+
+		const res = await fetch(
+			"/api/claude/timeline/proj_123/elements/element_1",
+			{
+				method: "PATCH",
+				body: JSON.stringify(changes),
+			}
+		);
+
+		expect(res.status).toBe(200);
+		expect(res.body.success).toBe(true);
+		expect(res.body.data).toEqual({ updated: true });
+		expect(timelineHandler.batchUpdateElements).toHaveBeenCalledWith(
+			mockWindow,
+			[{ ...changes, elementId: "element_1" }],
+			expect.any(String)
+		);
+		expect(send).not.toHaveBeenCalledWith(
+			"claude:timeline:updateElement",
+			expect.anything()
+		);
+	});
+
+	it("PATCH /api/claude/timeline/:projectId/elements/:elementId returns renderer rejection", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(timelineHandler.batchUpdateElements).mockResolvedValueOnce({
+			updatedCount: 0,
+			failedCount: 1,
+			results: [{ index: 0, success: false, error: "Element not found" }],
+		});
+
+		const res = await fetch("/api/claude/timeline/proj_123/elements/missing", {
+			method: "PATCH",
+			body: JSON.stringify({ opacity: 0.5 }),
+		});
+
+		expect(res.status).toBe(409);
+		expect(res.body.error).toContain("Element not found");
+	});
+
+	it("POST /api/claude/timeline/:projectId/elements waits for a correlated renderer ACK", async () => {
+		const send = vi.fn();
+		const mockWindow = createMockWindow(send);
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+
+		const res = await fetch("/api/claude/timeline/proj_123/elements", {
+			method: "POST",
+			body: JSON.stringify({
+				id: "element_1",
+				duration: 5,
+				startTime: 0,
+				type: "sticker",
+			}),
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.data.elementId).toBe("element_1");
+		expect(timelineHandler.requestAddElementFromRenderer).toHaveBeenCalledWith({
+			correlationId: expect.any(String),
+			element: expect.objectContaining({
+				id: "element_1",
+				type: "sticker",
+			}),
+			projectId: "proj_123",
+			win: mockWindow,
+		});
+		expect(send).not.toHaveBeenCalledWith(
+			"claude:timeline:addElement",
+			expect.anything()
+		);
+	});
+
+	it("POST /api/claude/timeline/:projectId/elements returns renderer NACK", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(
+			timelineHandler.requestAddElementFromRenderer
+		).mockRejectedValueOnce(new Error("track span is occupied"));
+
+		const res = await fetch("/api/claude/timeline/proj_123/elements", {
+			method: "POST",
+			body: JSON.stringify({
+				duration: 5,
+				startTime: 0,
+				type: "sticker",
+			}),
+		});
+
+		expect(res.status).toBe(409);
+		expect(res.body.error).toContain("track span is occupied");
+	});
+
+	it("POST /api/claude/timeline/:projectId/elements/batch calls batch add handler", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(timelineHandler.batchAddElements).mockResolvedValueOnce({
+			added: [{ index: 0, success: true, elementId: "el_1" }],
+			failedCount: 0,
+		});
+
+		const res = await fetch("/api/claude/timeline/proj_123/elements/batch", {
+			method: "POST",
+			body: JSON.stringify({
+				elements: [
+					{
+						type: "media",
+						trackId: "track_1",
+						startTime: 0,
+						duration: 5,
+						mediaId: "media_1",
+					},
+				],
+			}),
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.success).toBe(true);
+		expect(res.body.data.failedCount).toBe(0);
+		expect(timelineHandler.batchAddElements).toHaveBeenCalledWith(
+			mockWindow,
+			"proj_123",
+			expect.any(Array),
+			expect.any(String)
+		);
+	});
+
+	it("PATCH /api/claude/timeline/:projectId/elements/batch calls batch update handler", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(timelineHandler.batchUpdateElements).mockResolvedValueOnce({
+			updatedCount: 1,
+			failedCount: 0,
+			results: [{ index: 0, success: true }],
+		});
+
+		const res = await fetch("/api/claude/timeline/proj_123/elements/batch", {
+			method: "PATCH",
+			body: JSON.stringify({
+				updates: [{ elementId: "el_1", startTime: 3 }],
+			}),
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.success).toBe(true);
+		expect(res.body.data.updatedCount).toBe(1);
+		expect(timelineHandler.batchUpdateElements).toHaveBeenCalledWith(
+			mockWindow,
+			[{ elementId: "el_1", startTime: 3 }],
+			expect.any(String)
+		);
+	});
+
+	it("DELETE /api/claude/timeline/:projectId/elements/:elementId says when its track went with it", async () => {
+		const send = vi.fn();
+		const mockWindow = createMockWindow(send);
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		const timeline = (tracks: unknown[]) =>
+			({
+				name: "P",
+				duration: 10,
+				width: 1920,
+				height: 1080,
+				fps: 24,
+				tracks,
+			}) as never;
+		vi.mocked(timelineHandler.requestTimelineFromRenderer)
+			.mockResolvedValueOnce(
+				timeline([
+					{ id: "main", name: "Main", elements: [{ id: "clip" }] },
+					{ id: "score", name: "配乐 1", elements: [{ id: "music" }] },
+				])
+			)
+			.mockResolvedValueOnce(
+				timeline([{ id: "main", name: "Main", elements: [{ id: "clip" }] }])
+			);
+
+		const res = await fetch("/api/claude/timeline/proj_123/elements/music", {
+			method: "DELETE",
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.data).toMatchObject({
+			removed: true,
+			confirmed: true,
+			trackId: "score",
+			trackRemoved: true,
+			trackElements: 0,
+		});
+		expect(res.body.data.warning).toContain("配乐 1");
+		expect(send).toHaveBeenCalledWith("claude:timeline:removeElement", "music");
+	});
+
+	// N13 (2026-10-28 trailer report): a busy editor answered the delete
+	// before it applied, and the export right after still showed the element.
+	it("DELETE /api/claude/timeline/:projectId/elements/:elementId answers once the editor shows the delete", async () => {
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([
+			createMockWindow(),
+		]);
+		const timeline = (elements: Array<{ id: string }>) =>
+			({
+				name: "P",
+				duration: 10,
+				width: 1920,
+				height: 1080,
+				fps: 24,
+				tracks: [{ id: "score", name: "配乐 1", elements }],
+			}) as never;
+		vi.mocked(timelineHandler.requestTimelineFromRenderer)
+			.mockResolvedValueOnce(timeline([{ id: "old" }, { id: "new" }]))
+			.mockRejectedValueOnce(new Error("Timeout waiting for timeline data"))
+			.mockResolvedValueOnce(timeline([{ id: "new" }]));
+
+		const res = await fetch("/api/claude/timeline/proj_123/elements/old", {
+			method: "DELETE",
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.data).toEqual({
+			removed: true,
+			confirmed: true,
+			trackId: "score",
+			trackRemoved: false,
+			trackElements: 1,
+		});
+		expect(timelineHandler.requestTimelineFromRenderer).toHaveBeenCalledTimes(
+			3
+		);
+	});
+
+	it("DELETE /api/claude/timeline/:projectId/elements/:elementId says when the editor never confirmed it", async () => {
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([
+			createMockWindow(),
+		]);
+		vi.mocked(timelineHandler.requestTimelineFromRenderer)
+			.mockResolvedValueOnce({
+				name: "P",
+				duration: 10,
+				width: 1920,
+				height: 1080,
+				fps: 24,
+				tracks: [{ id: "score", name: "配乐 1", elements: [{ id: "old" }] }],
+			} as never)
+			.mockRejectedValue(new Error("Timeout waiting for timeline data"));
+
+		const res = await fetch("/api/claude/timeline/proj_123/elements/old", {
+			method: "DELETE",
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.data).toMatchObject({ removed: true, confirmed: false });
+		expect(res.body.data.warning).toContain("did not answer within 20s");
+		// The pre-read plus a bounded number of confirmation reads.
+		expect(timelineHandler.requestTimelineFromRenderer).toHaveBeenCalledTimes(
+			5
+		);
+	});
+
+	it("DELETE /api/claude/timeline/:projectId/elements/:elementId 404s an unknown element", async () => {
+		const send = vi.fn();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([
+			createMockWindow(send),
+		]);
+		vi.mocked(
+			timelineHandler.requestTimelineFromRenderer
+		).mockResolvedValueOnce({
+			name: "P",
+			duration: 0,
+			width: 1920,
+			height: 1080,
+			fps: 24,
+			tracks: [{ id: "main", name: "Main", elements: [] }],
+		} as never);
+
+		const res = await fetch("/api/claude/timeline/proj_123/elements/ghost", {
+			method: "DELETE",
+		});
+
+		expect(res.status).toBe(404);
+		expect(res.body.error).toContain("Element not found: ghost");
+		expect(send).not.toHaveBeenCalledWith(
+			"claude:timeline:removeElement",
+			expect.anything()
+		);
+	});
+
+	it("POST /api/claude/timeline/:projectId/elements reports the track it landed on", async () => {
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([
+			createMockWindow(),
+		]);
+		vi.mocked(
+			timelineHandler.requestTimelineFromRenderer
+		).mockResolvedValueOnce({
+			name: "P",
+			duration: 0,
+			width: 1920,
+			height: 1080,
+			fps: 24,
+			tracks: [
+				{ id: "score", name: "配乐 Suno", elements: [{ id: "element_9" }] },
+			],
+		} as never);
+
+		const res = await fetch("/api/claude/timeline/proj_123/elements", {
+			method: "POST",
+			body: JSON.stringify({
+				id: "element_9",
+				type: "audio",
+				sourceName: "score.wav",
+				trackId: "score",
+				startTime: 0,
+				duration: 5,
+			}),
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.data).toEqual({
+			elementId: "element_9",
+			trackId: "score",
+			trackName: "配乐 Suno",
+		});
+	});
+
+	it("POST /api/claude/timeline/:projectId/elements answers 504 when the editor never confirms a placement", async () => {
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([
+			createMockWindow(),
+		]);
+		vi.mocked(timelineHandler.requestAddElementFromRenderer).mockRejectedValue(
+			new Error(
+				"Renderer timeline element mutation timed out after 25s; the editor may still be processing imported media. The element may still be added once it is free: check editor:timeline:export before retrying."
+			)
+		);
+
+		const res = await fetch("/api/claude/timeline/proj_123/elements", {
+			method: "POST",
+			body: JSON.stringify({
+				type: "media",
+				sourceName: "card2.mov",
+				trackId: "cards",
+				startTime: 1,
+				duration: 2,
+			}),
+		});
+
+		expect(res.status).toBe(504);
+		expect(res.body.error).toContain(
+			"check editor:timeline:export before retrying"
+		);
+	});
+
+	it("DELETE /api/claude/timeline/:projectId/elements/batch calls batch delete handler", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(timelineHandler.batchDeleteElements).mockResolvedValueOnce({
+			deletedCount: 1,
+			failedCount: 0,
+			results: [{ index: 0, success: true }],
+		});
+
+		const res = await fetch("/api/claude/timeline/proj_123/elements/batch", {
+			method: "DELETE",
+			body: JSON.stringify({
+				elements: [{ trackId: "track_1", elementId: "el_1" }],
+				ripple: true,
+			}),
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.success).toBe(true);
+		expect(res.body.data.deletedCount).toBe(1);
+		expect(timelineHandler.batchDeleteElements).toHaveBeenCalledWith(
+			mockWindow,
+			[{ trackId: "track_1", elementId: "el_1" }],
+			true,
+			expect.any(String)
+		);
+	});
+
+	it.each([
+		{
+			label: "single add",
+			method: "POST",
+			path: "/api/claude/timeline/proj_other/elements",
+			body: { duration: 1, startTime: 0, type: "sticker" },
+		},
+		{
+			label: "batch add",
+			method: "POST",
+			path: "/api/claude/timeline/proj_other/elements/batch",
+			body: {
+				elements: [{ duration: 1, startTime: 0, type: "sticker" }],
+			},
+		},
+		{
+			label: "single update",
+			method: "PATCH",
+			path: "/api/claude/timeline/proj_other/elements/el_1",
+			body: { x: 2 },
+		},
+		{
+			label: "single delete",
+			method: "DELETE",
+			path: "/api/claude/timeline/proj_other/elements/el_1",
+			body: {},
+		},
+		{
+			label: "batch update",
+			method: "PATCH",
+			path: "/api/claude/timeline/proj_other/elements/batch",
+			body: { updates: [{ elementId: "el_1", x: 2 }] },
+		},
+		{
+			label: "batch delete",
+			method: "DELETE",
+			path: "/api/claude/timeline/proj_other/elements/batch",
+			body: { elements: [{ trackId: "track_1", elementId: "el_1" }] },
+		},
+	])("refuses $label for a project that is not open", async ({
+		method,
+		path,
+		body,
+	}) => {
+		const send = vi.fn();
+		const mockWindow = createMockWindow(send);
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(
+			stateHandler.requestEditorStateSnapshotFromRenderer
+		).mockResolvedValue({
+			version: 1,
+			timestamp: Date.now(),
+			state: {
+				project: { activeProject: { id: "proj_open" } },
+				media: { items: [] },
+			},
+		});
+
+		const res = await fetch(path, {
+			method,
+			body: JSON.stringify(body),
+		});
+
+		expect(res.status).toBe(409);
+		expect(res.body.success).toBe(false);
+		expect(res.body.error).toContain("proj_open");
+		expect(res.body.error).toContain("proj_other");
+		expect(send).not.toHaveBeenCalled();
+		expect(
+			timelineHandler.requestAddElementFromRenderer
+		).not.toHaveBeenCalled();
+		expect(timelineHandler.batchAddElements).not.toHaveBeenCalled();
+		expect(timelineHandler.batchUpdateElements).not.toHaveBeenCalled();
+		expect(timelineHandler.batchDeleteElements).not.toHaveBeenCalled();
+	});
+
+	it("DELETE /api/claude/timeline/:projectId/range forwards crossTrackRipple", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(rangeHandler.executeDeleteRange).mockResolvedValueOnce({
+			deletedElements: 2,
+			splitElements: 1,
+			totalRemovedDuration: 5,
+		});
+
+		const res = await fetch("/api/claude/timeline/proj_123/range", {
+			method: "DELETE",
+			body: JSON.stringify({
+				startTime: 10,
+				endTime: 15,
+				ripple: true,
+				crossTrackRipple: true,
+			}),
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.success).toBe(true);
+		expect(res.body.data.totalRemovedDuration).toBe(5);
+		expect(rangeHandler.executeDeleteRange).toHaveBeenCalledWith(
+			mockWindow,
+			expect.objectContaining({
+				startTime: 10,
+				endTime: 15,
+				ripple: true,
+				crossTrackRipple: true,
+			})
+		);
+	});
+
+	it("POST /api/claude/timeline/:projectId/arrange calls arrange handler", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(timelineHandler.arrangeTimeline).mockResolvedValueOnce({
+			arranged: [{ elementId: "el_1", newStartTime: 0 }],
+		});
+
+		const res = await fetch("/api/claude/timeline/proj_123/arrange", {
+			method: "POST",
+			body: JSON.stringify({
+				trackId: "track_1",
+				mode: "sequential",
+				gap: 0.5,
+				startOffset: 0,
+			}),
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.success).toBe(true);
+		expect(res.body.data.arranged.length).toBe(1);
+		expect(timelineHandler.arrangeTimeline).toHaveBeenCalledWith(
+			mockWindow,
+			expect.objectContaining({
+				trackId: "track_1",
+				mode: "sequential",
+			}),
+			expect.any(String)
+		);
+	});
+
+	it("POST /api/claude/timeline/:projectId/selection dispatches selection update", async () => {
+		const send = vi.fn();
+		const mockWindow = createMockWindow(send);
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		const elements = [{ trackId: "track_1", elementId: "element_abc" }];
+
+		const res = await fetch("/api/claude/timeline/proj_123/selection", {
+			method: "POST",
+			body: JSON.stringify({ elements }),
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.success).toBe(true);
+		expect(res.body.data.selected).toBe(1);
+		expect(send).toHaveBeenCalledWith(
+			"claude:timeline:selectElements",
+			expect.objectContaining({
+				elements,
+			})
+		);
+	});
+
+	it("GET /api/claude/timeline/:projectId/selection returns renderer selection", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(
+			timelineHandler.requestSelectionFromRenderer
+		).mockResolvedValueOnce([{ trackId: "track_1", elementId: "element_abc" }]);
+
+		const res = await fetch("/api/claude/timeline/proj_123/selection");
+
+		expect(res.status).toBe(200);
+		expect(res.body.success).toBe(true);
+		expect(res.body.data.elements).toEqual([
+			{ trackId: "track_1", elementId: "element_abc" },
+		]);
+		expect(timelineHandler.requestSelectionFromRenderer).toHaveBeenCalledWith(
+			mockWindow,
+			expect.any(String)
+		);
+	});
+
+	it("GET /api/claude/timeline/:projectId/selection returns 504 on renderer timeout", async () => {
+		const mockWindow = createMockWindow();
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+		vi.mocked(
+			timelineHandler.requestSelectionFromRenderer
+		).mockRejectedValueOnce(new HttpError(504, "Renderer timed out"));
+
+		const res = await fetch("/api/claude/timeline/proj_123/selection");
+
+		expect(res.status).toBe(504);
+		expect(res.body.success).toBe(false);
+		expect(res.body.error).toContain("Renderer timed out");
+	});
+
+	it("DELETE /api/claude/timeline/:projectId/selection clears selection", async () => {
+		const send = vi.fn();
+		const mockWindow = createMockWindow(send);
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);
+
+		const res = await fetch("/api/claude/timeline/proj_123/selection", {
+			method: "DELETE",
+		});
+
+		expect(res.status).toBe(200);
+		expect(res.body.success).toBe(true);
+		expect(res.body.data.cleared).toBe(true);
+		expect(send).toHaveBeenCalledWith("claude:timeline:clearSelection");
+	});
+
+	it("returns 503 for timeline routes when no renderer window", async () => {
+		vi.mocked(BrowserWindow.getAllWindows).mockReturnValueOnce([]);
+		const res = await fetch("/api/claude/timeline/proj_123");
+
+		expect(res.status).toBe(503);
+		expect(res.body.success).toBe(false);
+		expect(res.body.error).toContain("No active");
+	});
+});

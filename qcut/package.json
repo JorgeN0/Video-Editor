@@ -1,0 +1,584 @@
+{
+	"name": "qcut",
+	"version": "2026.12.2903",
+	"qcutReleaseVersion": "2026.12.29.3",
+	"description": "QCut - Open-source video editor",
+	"author": {
+		"name": "QCut Team",
+		"email": "support@qcut.app"
+	},
+	"homepage": "https://github.com/Quriosity-agent/qcut",
+	"main": "dist/electron/main.js",
+	"bin": {
+		"qcut": "dist/electron/native-pipeline/cli/cli.js",
+		"qcut-pipeline": "dist/electron/native-pipeline/cli/cli.js"
+	},
+	"packageManager": "bun@1.3.10",
+	"devDependencies": {
+		"@electron/asar": "3.2.18",
+		"7zip-bin": "5.2.0",
+		"@qcut/editor-core": "workspace:*",
+		"@biomejs/biome": "^2.4.2",
+		"@electron/osx-sign": "^1.3.3",
+		"@vitejs/plugin-react": "^4.5.2",
+		"@emnapi/core": "^1.4.5",
+		"@emnapi/wasi-threads": "^1.1.0",
+		"@playwright/test": "^1.58.2",
+		"@remotion/bundler": "4.0.497",
+		"@remotion/cli": "4.0.497",
+		"@types/babel__traverse": "^7.28.0",
+		"@types/electron-builder": "^2.8.2",
+		"@types/fontkit": "2.0.9",
+		"@types/js-yaml": "^4.0.9",
+		"@types/jsdom": "^21.1.7",
+		"@types/jszip": "^3.4.1",
+		"@types/node": "^24.10.13",
+		"@types/react": "^19.1.8",
+		"@types/react-dom": "^19.1.6",
+		"@types/sharp": "^0.32.0",
+		"cross-env": "^10.1.0",
+		"electron": "^40.6.0",
+		"electron-builder": "^26.8.1",
+		"electron-packager": "^17.1.2",
+		"esbuild": "^0.25.12",
+		"ffmpeg-static": "^5.3.0",
+		"ffprobe-static": "^3.1.0",
+		"happy-dom": "^20.6.3",
+		"husky": "^9.1.7",
+		"jsdom": "^28.1.0",
+		"madge": "^8.0.0",
+		"pptxgenjs": "^4.0.1",
+		"playwright": "^1.58.2",
+		"rollup-plugin-visualizer": "^6.0.5",
+		"turbo": "^2.8.10",
+		"typescript": "^5.9.3",
+		"ultracite": "^7.0.0",
+		"vitest": "^4.0.0"
+	},
+	"workspaces": [
+		"apps/*",
+		"packages/auth",
+		"packages/db",
+		"packages/agent-worker",
+		"packages/jianying-draft-export",
+		"packages/jianying-draft-import",
+		"packages/qcut-relay",
+		"packages/license-server",
+		"packages/editor-core",
+		"packages/platform-core",
+		"packages/platform-desktop",
+		"packages/platform-web"
+	],
+	"scripts": {
+		"dev": "turbo run dev",
+		"dev:web": "cd apps/web && VITE_BUILD_TARGET=web bun run dev:web",
+		"build:web": "cd apps/web && VITE_BUILD_TARGET=web bun run build:web",
+		"build": "turbo run build && bun run build:electron",
+		"build:cli-image": "bun run scripts/build-cli-image.ts",
+		"build:sound-effects-lab-manifest": "bun run scripts/build-local-sound-effects-lab-manifest.ts",
+		"enrich:sound-effects-lab-metadata": "bun run scripts/enrich-sound-effects-lab-jianying-metadata.ts",
+		"qa:sound-effects-lab": "bun run scripts/qa-sound-effects-lab-audio.ts",
+		"upload:sound-effects-lab": "bun run scripts/upload-private-sound-effects-lab.ts",
+		"dogfood:daytona-worker": "bun run scripts/daytona-worker-dogfood.ts",
+		"check-types": "bun scripts/check-types.ts",
+		"postinstall": "bun run setup-ffmpeg && bun run setup-opencv && bun scripts/patch-node-pty.ts",
+		"build:electron": "cd electron && bun x tsc && bun x esbuild ../electron/preload.ts --bundle --platform=node --outfile=../dist/electron/preload.js --external:electron && bun x esbuild ../electron/editor-core-tracking-runtime.ts --bundle --platform=node --format=cjs --outfile=../dist/electron/editor-core-tracking-runtime.js && bun x esbuild ../electron/jianying-text-runtime/reference.ts --bundle --platform=node --format=cjs --outfile=../dist/electron/jianying-text-runtime/reference.js && bun x esbuild ../packages/jianying-draft-export/src/index.ts --bundle --platform=node --format=cjs --outfile=../dist/electron/jianying-draft-export-runtime.js && bun x esbuild ../packages/jianying-draft-import/src/index.ts --bundle --platform=node --format=cjs --outfile=../dist/electron/jianying-draft-import-runtime.js && bun ../scripts/generate-filter-lab-cubes.ts && bun run --cwd .. compile-afterpack",
+		"build:electron:watch": "cd electron && bun x tsc --watch",
+		"audit:jianying-font-rendering": "bun x esbuild electron/jianying-font/jianying-font-render-audit.ts --bundle --platform=node --format=cjs --outfile=dist/electron-audits/jianying-font-render-audit.cjs --external:electron --external:fontkit && electron dist/electron-audits/jianying-font-render-audit.cjs",
+		"lint": "npx ultracite@latest lint",
+		"lint:clean": "npx @biomejs/biome check --skip-parse-errors .",
+		"format": "npx ultracite@latest format",
+		"electron": "electron .",
+		"electron:dev": "cross-env NODE_ENV=development electron .",
+		"electron:prod": "bun run build && electron .",
+		"dist": "bun run stage:all-binaries && electron-builder --publish never && bun run verify:packaged-dependencies",
+		"dist:win": "bun run stage-ffmpeg-binaries && bun run stage-aicp-binaries && bun run stage-rife-binaries && bun run stage-local-model-shot && electron-builder --win --publish never -c.win.forceCodeSigning=false && bun run verify:packaged-dependencies",
+		"dist:dir": "bun run stage:all-binaries && electron-builder --dir --publish never",
+		"dist:win:unsigned": "bun run stage-ffmpeg-binaries && bun run stage-aicp-binaries && bun run stage-rife-binaries && electron-builder --win --publish never --config.win.forceCodeSigning=false --config.win.verifyUpdateCodeSignature=false && bun run verify:packaged-ffmpeg && bun run verify:packaged-rife && bun run verify:packaged-aicp",
+		"compile-afterpack": "mkdir -p dist/scripts && bun build scripts/afterPack.ts --outfile=dist/scripts/afterPack.js --target=node --format=cjs && bun build scripts/beforePack.ts --outfile=dist/scripts/beforePack.js --target=node --format=cjs",
+		"dist:win:release": "bun run compile-afterpack && bun run stage-ffmpeg-binaries && bun run stage-aicp-binaries && bun run stage-rife-binaries && electron-builder --win --publish never --config.win.forceCodeSigning=false --config.win.verifyUpdateCodeSignature=false && bun run verify:packaged-ffmpeg && bun run verify:packaged-rife && bun run verify:packaged-aicp",
+		"dist:win:fast": "bun run stage-ffmpeg-binaries && bun run stage-aicp-binaries && bun run stage-rife-binaries && electron-builder --win --publish never --config.win.forceCodeSigning=false --config.compression=store --config.nsis.differentialPackage=false",
+		"dist:mac": "bun run compile-afterpack && bun run stage:all-binaries && electron-builder --mac --publish never && bun run verify:packaged-dependencies && bun run verify:packaged-jianying-runtime-bridges && bun run build:mac-dmg && bun run verify:packaged-ffmpeg && bun run verify:packaged-rife && bun run verify:packaged-aicp",
+		"build:mac-dmg": "bun scripts/build-mac-dmg.ts",
+		"dist:linux": "bun run stage-ffmpeg-binaries && bun run stage-aicp-binaries && bun run stage-rife-binaries && bun run stage-local-model-shot && electron-builder --linux --publish never --config.npmRebuild=true && bun run verify:packaged-dependencies --linux-pty && bun run verify:packaged-ffmpeg && bun run verify:packaged-rife && bun run verify:packaged-aicp",
+		"dist:all": "bun run stage:all-binaries && electron-builder --win --mac --linux --publish never",
+		"package:win": "electron-packager . QCut --platform=win32 --arch=x64 --out=dist-packager-new --overwrite --ignore=\"dist-packager.*\" --ignore=\"dist-electron.*\"",
+		"copy-ffmpeg": "bun scripts/copy-ffmpeg.ts",
+		"verify:packaged-ffmpeg": "bun scripts/verify-packaged-ffmpeg.ts",
+		"verify:packaged-rife": "bun scripts/verify-packaged-rife.ts",
+		"verify:packaged-aicp": "bun scripts/verify-packaged-aicp.ts",
+		"verify:packaged-jianying-text-runtime-bridge": "bun scripts/verify-packaged-jianying-text-runtime-bridge.ts",
+		"verify:packaged-jianying-runtime-bridges": "bun scripts/verify-packaged-jianying-runtime-bridges.ts",
+		"verify:macos-signature": "bun scripts/verify-macos-signature.ts",
+		"verify:update-artifacts": "bun scripts/verify-update-artifacts.ts",
+		"setup-ffmpeg": "bun scripts/setup-ffmpeg.ts",
+		"setup-opencv": "bun scripts/setup-opencv.ts",
+		"stage-ffmpeg-binaries": "bun scripts/stage-ffmpeg-binaries.ts",
+		"stage-rife-binaries": "bun scripts/stage-rife-binaries.ts",
+		"stage-aicp-binaries": "bun scripts/stage-aicp-binaries.ts",
+		"stage-jianying-transition-bridge": "bun scripts/stage-jianying-transition-bridge.ts",
+		"stage-jianying-text-runtime-bridge": "bun scripts/stage-jianying-text-runtime-bridge.ts",
+		"stage-jianying-filter-local-bridge": "bun scripts/stage-jianying-filter-local-bridge.ts",
+		"stage-independent-filter-host": "bun scripts/stage-independent-filter-host.ts",
+		"stage-local-model-shot": "bun scripts/stage-local-model-shot.ts",
+		"stage-body-photo": "bun scripts/stage-body-photo.ts",
+		"stage:all-binaries": "bun run stage-ffmpeg-binaries && bun run stage-aicp-binaries && bun run stage-rife-binaries && bun run stage-jianying-transition-bridge && bun run stage-jianying-text-runtime-bridge && bun run stage-jianying-filter-local-bridge && bun run stage-independent-filter-host && bun run stage-local-model-shot",
+		"aicp:install": "cd packages/video-agent-skill && pip install -e \".[dev]\"",
+		"aicp:test": "cd packages/video-agent-skill && python -m pytest tests/ -x --tb=short",
+		"pipeline": "bun run electron/native-pipeline/cli/cli.ts",
+		"qcut": "bun run electron/native-pipeline/cli/cli.ts",
+		"aicp:list-models": "cd packages/video-agent-skill && python -m ai_content_pipeline list-models",
+		"submodule:init": "git submodule update --init --recursive",
+		"submodule:update": "git submodule update --remote --recursive",
+		"predev": "bun run setup-ffmpeg && bun run setup-opencv",
+		"prebuild": "bun run setup-ffmpeg && bun run setup-opencv && bun run generate:cli-portrait-filters && bun run stage-ffmpeg-binaries && bun run sync-skills",
+		"generate:cli-portrait-filters": "bun scripts/generate-cli-portrait-filter-presets.ts",
+		"sync-skills": "bun scripts/sync-skills.ts",
+		"build:exe": "bun run build && bun run package:win && bun run copy-ffmpeg",
+		"release": "bun scripts/release.ts",
+		"release:alpha": "bun scripts/release.ts alpha",
+		"release:beta": "bun scripts/release.ts beta",
+		"release:rc": "bun scripts/release.ts rc",
+		"release:promote": "bun scripts/release.ts promote",
+		"check:circular": "madge --circular --extensions ts,tsx apps/web/src electron/",
+		"test": "bunx vitest run",
+		"sticker-lab:private-catalog": "bun run scripts/sticker-lab-private-catalog/cli.ts",
+		"capcut:e2e:fixtures": "bun scripts/capcut-e2e/generate.ts",
+		"capcut:e2e:bundles": "bun scripts/capcut-e2e/generate-bundles.ts",
+		"capcut:e2e:font-reference": "bun scripts/capcut-e2e/font-reference-cli.ts",
+		"test:capcut:e2e:fixtures": "bunx vitest run scripts/__tests__/capcut-e2e-*.test.ts",
+		"test:submodule:nexusai": "bun scripts/test-nexusai-submodule.ts",
+		"test:website:payments": "node --test packages/nexusai-website/js/payment.test.js",
+		"test:payments": "cd packages/license-server && bun run test",
+		"test:e2e": "playwright test",
+		"test:e2e:bg": "bun scripts/e2e-virtual-display.ts",
+		"test:e2e:smoke": "bun scripts/e2e-smoke.ts",
+		"test:agent:e2e": "bun scripts/agent-chat-e2e.ts",
+		"test:agent:e2e:prod": "bun scripts/agent-chat-e2e.ts --url https://quriosity.com.au/chat-agent.html",
+		"test:cli-e2e": "bash apps/web/src/test/cli-e2e/run-all.sh",
+		"test:e2e:record": "bun scripts/run-e2e-record.ts",
+		"test:e2e:combine": "bun scripts/combine-e2e-videos.ts",
+		"test:e2e:ui": "playwright test --ui",
+		"test:e2e:headed": "playwright test --headed",
+		"test:e2e:workflow": "playwright test project-workflow",
+		"test:e2e:visual": "playwright test visual-regression",
+		"test:e2e:visual:update": "playwright test visual-regression --update-snapshots",
+		"smoke:hyperframes": "bun run build:electron && bun x esbuild scripts/hyperframes-render-smoke.ts --bundle --platform=node --format=cjs --outfile=dist/scripts/hyperframes-render-smoke.cjs --external:electron && electron dist/scripts/hyperframes-render-smoke.cjs",
+		"check-boundaries": "bun scripts/check-boundaries.ts",
+		"check-provenance": "bun scripts/check-filter-provenance.ts",
+		"verify:packaged-dependencies": "bun scripts/verify-packaged-dependencies.ts"
+	},
+	"build": {
+		"appId": "com.qcut.videoeditor",
+		"productName": "QCut AI Video Editor",
+		"copyright": "Copyright © 2024 QCut Team",
+		"beforePack": "./dist/scripts/beforePack.js",
+		"afterPack": "./dist/scripts/afterPack.js",
+		"directories": {
+			"output": "dist-electron",
+			"buildResources": "build"
+		},
+		"extraMetadata": {
+			"main": "electron/main.js"
+		},
+		"publish": {
+			"provider": "github",
+			"owner": "Quriosity-agent",
+			"repo": "qcut",
+			"private": false,
+			"releaseType": "release"
+		},
+		"generateUpdatesFilesForAllChannels": true,
+		"files": [
+			"package.json",
+			{
+				"from": "dist/electron",
+				"to": "electron",
+				"filter": [
+					"**/*"
+				]
+			},
+			"apps/web/dist/**/*",
+			"!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+			"!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+			"!**/node_modules/*.d.ts",
+			"!**/node_modules/.bin",
+			"!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}",
+			"!.editorconfig",
+			"!**/._*",
+			"!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}",
+			"!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}",
+			"!**/{appveyor.yml,.travis.yml,circle.yml}",
+			"!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}",
+			"!**/dist-packager/**/*",
+			"!**/dist-packager-*/**/*",
+			"!**/electron-builds/**/*",
+			"!**/docs/**/*",
+			"!**/test/**/*",
+			"!**/tests/**/*",
+			"!**/coverage/**/*",
+			"!**/.turbo/**/*",
+			"!**/.next/**/*",
+			"!**/packages/**/*",
+			"!**/apps/landing/**/*",
+			{
+				"from": "node_modules/extract-zip",
+				"to": "node_modules/extract-zip",
+				"filter": [
+					"**/*"
+				]
+			},
+			{
+				"from": "node_modules/.bun/debug@4.4.1/node_modules/debug",
+				"to": "node_modules/extract-zip/node_modules/debug",
+				"filter": [
+					"**/*"
+				]
+			},
+			{
+				"from": "node_modules/.bun/ms@2.1.3/node_modules/ms",
+				"to": "node_modules/extract-zip/node_modules/ms",
+				"filter": [
+					"**/*"
+				]
+			},
+			{
+				"from": "node_modules/.bun/get-stream@5.2.0/node_modules/get-stream",
+				"to": "node_modules/extract-zip/node_modules/get-stream",
+				"filter": [
+					"**/*"
+				]
+			},
+			{
+				"from": "node_modules/.bun/pump@3.0.3/node_modules/pump",
+				"to": "node_modules/extract-zip/node_modules/pump",
+				"filter": [
+					"**/*"
+				]
+			},
+			{
+				"from": "node_modules/.bun/end-of-stream@1.4.5/node_modules/end-of-stream",
+				"to": "node_modules/extract-zip/node_modules/end-of-stream",
+				"filter": [
+					"**/*"
+				]
+			},
+			{
+				"from": "node_modules/.bun/once@1.4.0/node_modules/once",
+				"to": "node_modules/extract-zip/node_modules/once",
+				"filter": [
+					"**/*"
+				]
+			},
+			{
+				"from": "node_modules/.bun/wrappy@1.0.2/node_modules/wrappy",
+				"to": "node_modules/extract-zip/node_modules/wrappy",
+				"filter": [
+					"**/*"
+				]
+			},
+			{
+				"from": "node_modules/.bun/yauzl@2.10.0/node_modules/yauzl",
+				"to": "node_modules/extract-zip/node_modules/yauzl",
+				"filter": [
+					"**/*"
+				]
+			},
+			{
+				"from": "node_modules/.bun/buffer-crc32@0.2.13/node_modules/buffer-crc32",
+				"to": "node_modules/extract-zip/node_modules/buffer-crc32",
+				"filter": [
+					"**/*"
+				]
+			},
+			{
+				"from": "node_modules/.bun/fd-slicer@1.1.0/node_modules/fd-slicer",
+				"to": "node_modules/extract-zip/node_modules/fd-slicer",
+				"filter": [
+					"**/*"
+				]
+			},
+			{
+				"from": "node_modules/.bun/pend@1.2.0/node_modules/pend",
+				"to": "node_modules/extract-zip/node_modules/pend",
+				"filter": [
+					"**/*"
+				]
+			}
+		],
+		"compression": "normal",
+		"npmRebuild": false,
+		"nodeGypRebuild": false,
+		"extraResources": [
+			{
+				"from": "build/body-photo",
+				"to": "body-photo",
+				"filter": [
+					"**/*",
+					"!**/runtime{,/**/*}",
+					"!**/.venv{,/**/*}",
+					"!**/output{,/**/*}",
+					"!**/__pycache__{,/**/*}",
+					"!**/*.{pyc,pyo,onnx,npz,bin,dylib,dll,so,zip}"
+				]
+			},
+			{
+				"from": "build/independent-beauty",
+				"to": "independent-beauty",
+				"filter": [
+					"**/*",
+					"!runtime",
+					"!runtime/**/*",
+					"!research/.venv",
+					"!research/.venv/**/*",
+					"!output",
+					"!output/**/*",
+					"!build",
+					"!build/**/*",
+					"!**/__pycache__/**/*",
+					"!**/*.pyc",
+					"!.gitignore"
+				]
+			},
+			{
+				"from": "electron/resources/local-models/shot",
+				"to": "local-models/shot",
+				"filter": [
+					"shot_onnx.py",
+					"shot_video.py",
+					"shot_postprocess.py",
+					"onnx_infer.py",
+					"requirements-onnx-runtime.txt"
+				]
+			},
+			{
+				"from": "resources/default-skills",
+				"to": "default-skills",
+				"filter": [
+					"**/*"
+				]
+			},
+			{
+				"from": "electron/resources/ffmpeg",
+				"to": "ffmpeg"
+			},
+			{
+				"from": "electron/resources/bin",
+				"to": "bin"
+			},
+			{
+				"from": "electron/resources/rife",
+				"to": "rife"
+			},
+			{
+				"from": "docs/releases",
+				"to": "docs/releases",
+				"filter": [
+					"**/*.md"
+				]
+			},
+			{
+				"from": "CHANGELOG.md",
+				"to": "CHANGELOG.md"
+			},
+			{
+				"from": "build/icon.png",
+				"to": "icon.png"
+			}
+		],
+		"asar": true,
+		"asarUnpack": [
+			"**/node_modules/sharp/**/*",
+			"**/node_modules/node-pty/**/*",
+			"**/electron/resources/**/*"
+		],
+		"win": {
+			"target": "nsis",
+			"icon": "build/icon.ico",
+			"forceCodeSigning": false,
+			"verifyUpdateCodeSignature": false,
+			"signAndEditExecutable": false,
+			"requestedExecutionLevel": "asInvoker",
+			"artifactName": "QCut-AI-Video-Editor-Setup-${version}.${ext}",
+			"compression": "store"
+		},
+		"nsis": {
+			"oneClick": false,
+			"allowToChangeInstallationDirectory": true,
+			"createDesktopShortcut": true,
+			"createStartMenuShortcut": true,
+			"shortcutName": "QCut AI Video Editor",
+			"installerIcon": "build/icon.ico",
+			"uninstallerIcon": "build/icon.ico",
+			"installerHeaderIcon": "build/icon.ico",
+			"deleteAppDataOnUninstall": true,
+			"runAfterFinish": true,
+			"menuCategory": "Video",
+			"perMachine": false,
+			"allowElevation": true,
+			"displayLanguageSelector": false,
+			"installerSidebar": "build/icon.ico",
+			"uninstallerSidebar": "build/icon.ico",
+			"license": false,
+			"warningsAsErrors": false,
+			"packElevateHelper": true,
+			"differentialPackage": true,
+			"artifactName": "QCut-AI-Video-Editor-Setup-${version}.${ext}",
+			"guid": "0fa53e31-8a77-5f52-ad1c-f9c8705b5d38"
+		},
+		"mac": {
+			"category": "public.app-category.video",
+			"icon": "build/icon.icns",
+			"target": [
+				{
+					"target": "zip",
+					"arch": [
+						"arm64"
+					]
+				}
+			],
+			"hardenedRuntime": true,
+			"sign": "./scripts/sign-mac.mjs",
+			"gatekeeperAssess": false,
+			"entitlements": "build/entitlements.mac.plist",
+			"entitlementsInherit": "build/entitlements.mac.plist",
+			"identity": "Quriosity Pty Ltd (JQ3Q27U24X)",
+			"notarize": true,
+			"artifactName": "QCut-AI-Video-Editor-${version}-${arch}-mac.${ext}"
+		},
+		"linux": {
+			"icon": "build/icons",
+			"category": "Video",
+			"maintainer": "QCut Team <support@qcut.app>",
+			"artifactName": "QCut-AI-Video-Editor-${version}-${arch}.${ext}",
+			"target": [
+				{
+					"target": "AppImage",
+					"arch": [
+						"x64"
+					]
+				},
+				{
+					"target": "deb",
+					"arch": [
+						"x64"
+					]
+				}
+			],
+			"desktop": {
+				"entry": {
+					"Name": "QCut AI Video Editor",
+					"Comment": "Open-source AI video editor",
+					"Categories": "AudioVideo;Video;AudioVideoEditing"
+				}
+			}
+		},
+		"protocols": [
+			{
+				"name": "qcut-protocol",
+				"schemes": [
+					"qcut"
+				]
+			}
+		],
+		"fileAssociations": [
+			{
+				"ext": "qcut",
+				"name": "QCut Project",
+				"description": "QCut Project File",
+				"icon": "build/icon.ico"
+			},
+			{
+				"ext": "mp4",
+				"name": "MP4 Video",
+				"description": "MPEG-4 Video File",
+				"icon": "build/icon.ico"
+			},
+			{
+				"ext": "avi",
+				"name": "AVI Video",
+				"description": "AVI Video File",
+				"icon": "build/icon.ico"
+			},
+			{
+				"ext": "mov",
+				"name": "QuickTime Video",
+				"description": "QuickTime Movie File",
+				"icon": "build/icon.ico"
+			},
+			{
+				"ext": "mkv",
+				"name": "Matroska Video",
+				"description": "Matroska Video File",
+				"icon": "build/icon.ico"
+			},
+			{
+				"ext": "webm",
+				"name": "WebM Video",
+				"description": "WebM Video File",
+				"icon": "build/icon.ico"
+			}
+		]
+	},
+	"dependencies": {
+		"pdf-lib": "^1.17.1",
+		"@ffmpeg/core": "^0.12.10",
+		"@ffmpeg/ffmpeg": "^0.12.15",
+		"@ffmpeg/util": "^0.12.2",
+		"@google/genai": "^1.45.0",
+		"@google/generative-ai": "^0.24.1",
+		"@hyperframes/core": "0.7.68",
+		"@mariozechner/pi-agent-core": "^0.58.1",
+		"@mariozechner/pi-ai": "^0.58.1",
+		"@modelcontextprotocol/sdk": "^1.26.0",
+		"@napi-rs/canvas": "^0.1.97",
+		"@remotion/player": "4.0.497",
+		"@remotion/renderer": "4.0.497",
+		"@remotion/transitions": "4.0.497",
+		"@remotion/zod-types-v3": "4.0.497",
+		"@sinclair/typebox": "^0.34.48",
+		"electron-log": "^5.4.3",
+		"electron-updater": "^6.8.3",
+		"extract-zip": "2.0.1",
+		"fontkit": "2.0.4",
+		"js-yaml": "^4.1.1",
+		"jszip": "^3.10.1",
+		"next": "^16.0.0",
+		"node-pty": "^1.1.0",
+		"pixi.js": "^8.0.0",
+		"react": "^19.1.0",
+		"react-dom": "^19.1.0",
+		"remotion": "4.0.497",
+		"scheduler": "^0.27.0",
+		"tldraw": "^4.4.0",
+		"uiohook-napi": "^1.5.4",
+		"zod": "3.25.76"
+	},
+	"resolutions": {
+		"zod": "3.25.76",
+		"minimist": "^1.2.8",
+		"tough-cookie": "^4.1.4",
+		"form-data": "^4.0.1",
+		"jpeg-js": "^0.4.4",
+		"tmp": "^0.2.4",
+		"esbuild": "^0.25.12",
+		"@types/node": "^24.10.13",
+		"remotion": "4.0.497",
+		"@remotion/player": "4.0.497",
+		"@remotion/renderer": "4.0.497",
+		"@remotion/transitions": "4.0.497",
+		"@remotion/zod-types-v3": "4.0.497"
+	},
+	"trustedDependencies": [
+		"@tailwindcss/oxide",
+		"electron",
+		"electron-winstaller",
+		"esbuild",
+		"ffmpeg-static",
+		"ffprobe-static",
+		"sharp"
+	],
+	"patchedDependencies": {
+		"app-builder-lib@26.8.1": "patches/app-builder-lib@26.8.1.patch"
+	}
+}

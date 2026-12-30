@@ -1,0 +1,134 @@
+"""Run the Metal motion and grain passes directly so a shader failure cannot hide behind CPU fallback."""
+
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parent
+
+PROBE = r"""
+#include "ae-centered-zoom.hpp"
+#include "ae-pan-shutter.hpp"
+#include "ae-split-slide.hpp"
+#include "ae-stretch-shutter.hpp"
+#include "ae-fading-zoom.hpp"
+#include "ae-gaussian.hpp"
+#include "ae-ring-optics.hpp"
+#include "ae-blur.hpp"
+#include "ae-print-grain.hpp"
+#import <Metal/Metal.h>
+
+using namespace qcut::transitions;
+using namespace qcut::transitions::ae;
+
+int main() {
+  if (!MTLCreateSystemDefaultDevice()) return 77;
+  const Sampler size{65, 37};
+  std::vector<uint8_t> source(4 * size.width * size.height), output(source.size());
+  for (std::size_t i = 0; i < source.size(); ++i) source[i] = (17 * i + 29) % 251;
+  PanShutter::Trajectory poses;
+  poses.fill({.5f, .5f, 1});
+  if (!PanShutter::metal(size, source, output, poses, 8)) return 1;
+  if (output != source) return 2;
+  poses.fill({1.5f, .5f, 1});
+  if (!PanShutter::metal(size, source, output, poses, 64)) return 3;
+  for (std::size_t y = 0; y < size.height; ++y) {
+    for (std::size_t x = 0; x < size.width; ++x) {
+      const auto row = y * size.width;
+      if (readColor(output, 4 * (row + x)) != readColor(source, 4 * (row + size.width - 1 - x)))
+        return 4;
+    }
+  }
+  for (unsigned i = 0; i < poses.size(); ++i) poses[i] = {.5f + .02f * i, .5f, 1};
+  if (!PanShutter::metal(size, source, output, poses, 64)) return 5;
+  if (output == source) return 6;
+  std::vector<uint8_t> repeated(source.size());
+  if (!PanShutter::metal(size, source, repeated, poses, 64) || repeated != output) return 7;
+  if (!metalCenteredZoom(size, source, output, 0, .5f) || output != source) return 8;
+
+  const float pivot = 1 - 8.5f / size.height;
+  const auto center = 4 * (8 * size.width + size.width / 2);
+  if (!metalCenteredZoom(size, source, output, .9f, pivot) || output == source) return 9;
+  if (readColor(output, center) != readColor(source, center)) return 10;
+  if (!metalCenteredZoom(size, source, repeated, .9f, pivot) || repeated != output) return 11;
+  if (!metalPaperGrain(size, source, output, {0, 512, .09f, .66f}) || output != source) return 13;
+  if (!metalPaperGrain(size, source, output, {.9f, 512, .09f, .66f}) || output == source) return 14;
+  for (std::size_t i = 3; i < source.size(); i += 4)
+    if (source[i] != output[i]) return 15;
+  PrintGrain::draw(size, source, repeated, .2f);
+  if (!metalPaperGrain(size, source, repeated, {.9f, 512, .09f, .66f}) || output != repeated)
+    return 16;
+  std::array<StretchShutter::Pose, 6> stretch;
+  stretch.fill({{.5f, .5f}, {1, 1}});
+  if (!StretchShutter::metal(size, source, output, stretch, 2, 64) || output != source) return 17;
+  stretch.back().inverse.v = .4f;
+  if (!StretchShutter::metal(size, source, output, stretch, 2, 64) || output == source) return 18;
+  if (!StretchShutter::metal(size, source, repeated, stretch, 2, 64) || output != repeated) return 19;
+  if (!metalFadingZoom(size, source, output, .66f, -8) || output == source) return 20;
+  if (!metalFadingZoom(size, source, repeated, .66f, -8) || output != repeated) return 21;
+  if (!metalFullGaussian(size, source, output, 9, 8.5f) || output == source) return 22;
+  std::vector<uint8_t> scratch(source.size());
+  for (int radius : {0, 1, 22, 64}) {
+    gammaBlurAxis(size, source, scratch, radius, false, false);
+    gammaBlurAxis(size, scratch, repeated, radius, false, true);
+    if (!metalGammaBlur(size, source, output, radius)) return 26;
+    for (std::size_t i = 0; i < output.size(); ++i) {
+      if (std::abs(output[i] - repeated[i]) > 1 || output[i] > output[i | 3]) return 27;
+    }
+  }
+  if (!metalMovingZoom(size, source, output, {.25f, .75f}, 0) || output != source) return 34;
+  if (!metalRingPrism(size, source, output, 1, 1) || output != source) return 35;
+  if (!metalMovingZoom(size, source, output, {.25f, .75f}, .5f) || output == source) return 36;
+  if (!metalMovingZoom(size, source, repeated, {.25f, .75f}, .5f) || repeated != output) return 37;
+  if (!metalRingPrism(size, source, output, 1.6f, .8f) || output == source) return 38;
+  if (!metalRingPrism(size, source, repeated, 1.6f, .8f) || repeated != output) return 39;
+
+  SplitSlide::Trajectory taps;
+  taps.fill({1, 0});
+  if (!SplitSlide::metal(size, source, output, 1, 0, taps)) return 28;
+  for (std::size_t i = 0; i < output.size(); ++i) {
+    const float expected = std::min(255.f, std::nearbyint(source[i] * taps.size() / SplitSlide::count));
+    if (std::abs(output[i] - expected) > 1) return 29;
+  }
+  if (!SplitSlide::metal(size, source, output, 1, .25f, taps)) return 30;
+  for (std::size_t i = 0; i < 9 * size.width * 4; ++i)
+    if (output[i] != 0) return 31;
+  for (unsigned i = 0; i < taps.size(); ++i) taps[i] = {1 + .003f * i, -.01f * i};
+  if (!SplitSlide::metal(size, source, repeated, 1.5f, -.35f, taps) || repeated == output) return 32;
+  if (!SplitSlide::metal(size, source, output, 1.5f, -.35f, taps) || repeated != output) return 33;
+
+  std::fill(source.begin(), source.end(), 0);
+  source[center + 3] = 255;
+  if (!metalFullGaussian(size, source, output, 3, 3) ||
+      output[center + 3] == 0 || output[center + 3] == 255 ||
+      output[center + 7] == 0 || output[center + 7] != output[center + 3 + size.width * 4] ||
+      output[center + 3 + 4 * 4] != 0 || output[center] != 0) return 23;
+  std::fill(source.begin(), source.end(), 93);
+  if (!metalFullGaussian(size, source, output, 75, 64) || output != source) return 24;
+  if (!metalFadingZoom(size, source, output, .66f, -8) || output != source) return 25;
+  if (!metalCenteredZoom(size, source, output, 1.25f, -1) || output != source) return 12;
+}
+"""
+
+
+@unittest.skipUnless(sys.platform == "darwin", "Metal requires macOS")
+class PanMetalTests(unittest.TestCase):
+    def test_identity_reflection_and_repeatability(self):
+        compiler = shlex.split(os.environ.get("CXX") or "c++")
+        with tempfile.TemporaryDirectory() as folder:
+            binary = Path(folder) / "pan"
+            subprocess.run([
+                *compiler, "-std=c++20", "-O2", "-Wall", "-Wextra", "-Werror",
+                "-I", ROOT, "-DQCUT_METAL_AE_MOTION", "-fobjc-arc", "-framework",
+                "Metal", "-framework", "Foundation", ROOT / "ae-motion-metal.mm",
+                "-x", "objective-c++", "-", "-o", binary,
+            ], input=PROBE, text=True, check=True, timeout=90)
+            result = subprocess.run([binary], timeout=30)
+            if result.returncode == 77:
+                self.skipTest("Metal device unavailable")
+            result.check_returncode()

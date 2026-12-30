@@ -1,0 +1,504 @@
+name: Release
+
+# Runners: GitHub-hosted by default
+# To use Blacksmith: set repo variable USE_BLACKSMITH=true
+# To use self-hosted Mac: set repo variable USE_SELF_HOSTED_MAC=true
+
+on:
+  push:
+    tags:
+      - 'v*'
+  # Manual trigger so we can validate workflow edits without pushing a real
+  # release tag. Skips the `release` job (no tag context) — just runs the
+  # three platform builds and uploads artifacts. Useful for re-testing the
+  # macOS notarization path after a transient failure.
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: qcut
+
+jobs:
+  # Extract version info once, share across jobs
+  prepare:
+    runs-on: ${{ vars.USE_BLACKSMITH == 'true' && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
+    outputs:
+      version: ${{ steps.version.outputs.VERSION }}
+      is_prerelease: ${{ steps.version.outputs.IS_PRERELEASE }}
+      channel: ${{ steps.version.outputs.CHANNEL }}
+    steps:
+      - name: Extract version info
+        id: version
+        working-directory: .
+        run: |
+          VERSION="${GITHUB_REF#refs/tags/v}"
+          echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
+
+          if [[ "$VERSION" =~ -alpha|-beta|-rc ]]; then
+            echo "IS_PRERELEASE=true" >> $GITHUB_OUTPUT
+          else
+            echo "IS_PRERELEASE=false" >> $GITHUB_OUTPUT
+          fi
+
+          if [[ "$VERSION" =~ -alpha ]]; then
+            echo "CHANNEL=alpha" >> $GITHUB_OUTPUT
+          elif [[ "$VERSION" =~ -beta ]]; then
+            echo "CHANNEL=beta" >> $GITHUB_OUTPUT
+          elif [[ "$VERSION" =~ -rc ]]; then
+            echo "CHANNEL=rc" >> $GITHUB_OUTPUT
+          else
+            echo "CHANNEL=latest" >> $GITHUB_OUTPUT
+          fi
+
+          echo "Detected: VERSION=$VERSION"
+
+  # Windows build
+  build-windows:
+    needs: prepare
+    runs-on: windows-latest
+    env:
+      FFMPEG_STAGE_TARGETS: win32-x64
+      AICP_STAGE_TARGETS: win32-x64
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+
+      - name: Cache Bun modules
+        uses: actions/cache@v5
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-1.3.10-${{ hashFiles('qcut/bun.lock', 'qcut/apps/web/bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-1.3.10-
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Generate route tree
+        run: cd apps/web && bunx --bun @tanstack/router-cli generate
+
+      - name: Build web application
+        run: bun run build
+        env:
+          # vite build exceeds Node's default ~2GB heap on the macOS runner
+          NODE_OPTIONS: --max-old-space-size=4096
+          # Ships the sticker lab. Everyone can browse the previews; the
+          # full-resolution originals stay behind the license server's
+          # allow list.
+          VITE_QCUT_ENABLE_STICKER_LAB: "true"
+          # Ships the sound effects lab. Unlike the sticker lab there is no
+          # public tier: the entry stays hidden until the license server
+          # returns a private manifest, which it only does for accounts in
+          # SOUND_EFFECTS_LAB_ALLOWED_USER_IDS. Everyone else — including a
+          # signed-in non-allowlisted account — sees nothing at all, so the
+          # flag alone exposes no third-party reference audio.
+          VITE_QCUT_ENABLE_SOUND_EFFECTS_LAB: "true"
+
+      - name: Build Electron scripts
+        run: bun run build:electron
+
+      - name: Build afterPack script
+        run: cd scripts && bunx tsc
+
+      - name: Cache RIFE archive
+        uses: actions/cache@v5
+        with:
+          path: qcut/node_modules/.cache/qcut-rife
+          key: rife-${{ runner.os }}-${{ hashFiles('qcut/electron/rife/rife-binaries.json') }}
+
+      - name: Stage local shot model scripts
+        run: bun run stage-local-model-shot
+
+      - name: Stage RIFE frame interpolation host
+        # The download is bounded and retried in the script; this cap turns a
+        # stalled runner network into a failed job instead of a 6-hour hang.
+        timeout-minutes: 25
+        run: bun run stage-rife-binaries
+
+      - name: Stage AICP binary
+        # Packaged mode refuses system/Python fallbacks, so the legacy pipeline
+        # and CLI key commands need the bundled binary. The download has no
+        # retry; this cap fails a stalled fetch instead of hanging the job.
+        timeout-minutes: 10
+        run: bun run stage-aicp-binaries
+
+      - name: Build Electron application
+        run: |
+          npx electron-builder --win --publish never --config.win.forceCodeSigning=false --config.win.verifyUpdateCodeSignature=false --config.publish.channel=${{ needs.prepare.outputs.channel }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify packaged dependencies
+        run: bun run verify:packaged-dependencies
+
+      - name: Verify packaged RIFE host
+        run: bun run verify:packaged-rife
+
+      - name: Verify packaged AICP binary
+        run: bun run verify:packaged-aicp
+
+      - name: Verify update artifacts
+        run: bun run verify:update-artifacts -- --manifest latest.yml
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-build
+          path: |
+            qcut/dist-electron/QCut*Setup*.exe
+            qcut/dist-electron/QCut*Setup*.exe.blockmap
+            qcut/dist-electron/latest.yml
+            !qcut/dist-electron/builder-debug.yml
+          if-no-files-found: error
+
+  # macOS build
+  build-macos:
+    needs: prepare
+    runs-on: ${{ vars.USE_SELF_HOSTED_MAC == 'true' && fromJSON('["self-hosted", "macOS", "ARM64"]') || 'macos-latest' }}
+    # Hard ceiling so a notarytool hang (Apple notary endpoint DNS / polling
+    # failure — see v2026.05.01.1 / .2 incidents) fails the job in 45 min
+    # rather than burning runner time for hours. A successful run is ~12 min;
+    # 45 leaves slack for a slow Apple notary day. Re-run with
+    # `gh run rerun <id> --failed` after a timeout — most hangs are transient.
+    timeout-minutes: 45
+    env:
+      FFMPEG_STAGE_TARGETS: darwin-arm64,darwin-x64
+      # The mac package is arm64-only and nothing prunes foreign AICP targets.
+      AICP_STAGE_TARGETS: darwin-arm64
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Clean previous build artifacts
+        if: ${{ vars.USE_SELF_HOSTED_MAC == 'true' }}
+        run: |
+          rm -rf dist-electron dist apps/web/dist
+          git clean -fdx -e node_modules -e .bun
+
+      - name: Install Bun
+        if: ${{ vars.USE_SELF_HOSTED_MAC != 'true' }}
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+
+      - name: Verify Bun (self-hosted)
+        if: ${{ vars.USE_SELF_HOSTED_MAC == 'true' }}
+        run: |
+          echo "Bun: $(bun --version)"
+          echo "Node: $(node --version)"
+
+      - name: Cache Bun modules
+        if: ${{ vars.USE_SELF_HOSTED_MAC != 'true' }}
+        uses: actions/cache@v5
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-1.3.10-${{ hashFiles('qcut/bun.lock', 'qcut/apps/web/bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-1.3.10-
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Generate route tree
+        run: cd apps/web && bunx @tanstack/router-cli generate
+
+      - name: Build web application
+        run: bun run build
+        env:
+          # vite build exceeds Node's default ~2GB heap on the macOS runner
+          NODE_OPTIONS: --max-old-space-size=4096
+          # Ships the sticker lab. Everyone can browse the previews; the
+          # full-resolution originals stay behind the license server's
+          # allow list.
+          VITE_QCUT_ENABLE_STICKER_LAB: "true"
+          # Ships the sound effects lab. Unlike the sticker lab there is no
+          # public tier: the entry stays hidden until the license server
+          # returns a private manifest, which it only does for accounts in
+          # SOUND_EFFECTS_LAB_ALLOWED_USER_IDS. Everyone else — including a
+          # signed-in non-allowlisted account — sees nothing at all, so the
+          # flag alone exposes no third-party reference audio.
+          VITE_QCUT_ENABLE_SOUND_EFFECTS_LAB: "true"
+
+      - name: Build Electron scripts
+        run: bun run build:electron
+
+      - name: Build afterPack script
+        run: cd scripts && bunx tsc
+
+      - name: Cache Electron binary
+        if: ${{ vars.USE_SELF_HOSTED_MAC != 'true' }}
+        uses: actions/cache@v5
+        with:
+          path: ~/Library/Caches/electron
+          key: electron-${{ runner.os }}-${{ hashFiles('qcut/node_modules/electron/package.json') }}
+
+      - name: Stage runtime bridges and independent filter hosts
+        run: |
+          bun run stage-jianying-transition-bridge
+          bun run stage-jianying-text-runtime-bridge
+          bun run stage-jianying-filter-local-bridge
+          bun run stage-independent-filter-host
+
+      - name: Cache RIFE archive
+        uses: actions/cache@v5
+        with:
+          path: qcut/node_modules/.cache/qcut-rife
+          key: rife-${{ runner.os }}-${{ hashFiles('qcut/electron/rife/rife-binaries.json') }}
+
+      - name: Stage local shot model scripts
+        run: bun run stage-local-model-shot
+
+      - name: Stage RIFE frame interpolation host
+        # The download is bounded and retried in the script; this cap turns a
+        # stalled runner network into a failed job instead of a 6-hour hang.
+        timeout-minutes: 25
+        run: bun run stage-rife-binaries
+
+      - name: Stage AICP binary
+        # Packaged mode refuses system/Python fallbacks, so the legacy pipeline
+        # and CLI key commands need the bundled binary. The download has no
+        # retry; this cap fails a stalled fetch instead of hanging the job.
+        timeout-minutes: 10
+        run: bun run stage-aicp-binaries
+
+      - name: Build Electron application
+        run: |
+          rm -rf dist-electron
+          echo "::group::Electron Builder"
+          time npx electron-builder --mac --publish never --config.publish.channel=${{ needs.prepare.outputs.channel }}
+          echo "::endgroup::"
+          ls -lah dist-electron/
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USE_HARD_LINKS: false
+          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+
+      - name: Verify packaged Jianying runtime bridges
+        run: bun run verify:packaged-jianying-runtime-bridges
+
+      - name: Verify packaged dependencies
+        run: bun run verify:packaged-dependencies
+
+      - name: Verify packaged RIFE host
+        run: bun run verify:packaged-rife
+
+      - name: Verify packaged AICP binary
+        run: bun run verify:packaged-aicp
+
+      - name: Build macOS DMG (custom hdiutil-based, sidesteps dmg-builder Tahoe bug)
+        run: bun run build:mac-dmg
+
+      - name: Verify macOS signature and notarization
+        run: bun run verify:macos-signature
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+
+      - name: Verify update artifacts
+        run: bun run verify:update-artifacts -- --manifest latest-mac.yml
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: macos-build
+          path: |
+            qcut/dist-electron/*.dmg
+            qcut/dist-electron/*.zip
+            qcut/dist-electron/*.blockmap
+            qcut/dist-electron/latest-mac.yml
+            !qcut/dist-electron/builder-debug.yml
+          if-no-files-found: error
+
+  # Linux build
+  build-linux:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    env:
+      FFMPEG_STAGE_TARGETS: linux-x64
+      AICP_STAGE_TARGETS: linux-x64
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Verify Node
+        run: node -v
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+
+      - name: Cache Bun modules
+        uses: actions/cache@v5
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-1.3.10-${{ hashFiles('qcut/bun.lock', 'qcut/apps/web/bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-1.3.10-
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Generate route tree
+        run: cd apps/web && bunx --bun @tanstack/router-cli generate
+
+      - name: Build web application
+        run: bun run build
+        env:
+          # vite build exceeds Node's default ~2GB heap on the macOS runner
+          NODE_OPTIONS: --max-old-space-size=4096
+          # Ships the sticker lab. Everyone can browse the previews; the
+          # full-resolution originals stay behind the license server's
+          # allow list.
+          VITE_QCUT_ENABLE_STICKER_LAB: "true"
+          # Ships the sound effects lab. Unlike the sticker lab there is no
+          # public tier: the entry stays hidden until the license server
+          # returns a private manifest, which it only does for accounts in
+          # SOUND_EFFECTS_LAB_ALLOWED_USER_IDS. Everyone else — including a
+          # signed-in non-allowlisted account — sees nothing at all, so the
+          # flag alone exposes no third-party reference audio.
+          VITE_QCUT_ENABLE_SOUND_EFFECTS_LAB: "true"
+
+      - name: Build Electron scripts
+        run: bun run build:electron
+
+      - name: Build afterPack script
+        run: cd scripts && bunx tsc
+
+      - name: Generate Linux icons
+        run: |
+          set -euo pipefail
+          mkdir -p build/icons
+          if [ -f build/icon.png ]; then
+            cp build/icon.png build/icons/256x256.png
+            cp build/icon.png build/icons/512x512.png
+          elif [ -f build/icon.ico ] && command -v python3 >/dev/null 2>&1; then
+            python3 -m pip install --user --quiet pillow
+            python3 -c "from PIL import Image; from pathlib import Path; icon_dir = Path('build/icons'); icon_dir.mkdir(parents=True, exist_ok=True); img = Image.open('build/icon.ico'); resample = getattr(Image, 'Resampling', Image).LANCZOS; img.resize((256, 256), resample).save(icon_dir / '256x256.png'); img.resize((512, 512), resample).save(icon_dir / '512x512.png')"
+          elif command -v convert >/dev/null 2>&1; then
+            convert "build/icon.ico[0]" -resize 256x256 build/icons/256x256.png
+            convert "build/icon.ico[0]" -resize 512x512 build/icons/512x512.png
+          elif command -v magick >/dev/null 2>&1; then
+            magick convert "build/icon.ico[0]" -resize 256x256 build/icons/256x256.png
+            magick convert "build/icon.ico[0]" -resize 512x512 build/icons/512x512.png
+          else
+            echo "No supported icon source/tool found (need build/icon.png, python3+pillow, or ImageMagick)"
+            exit 1
+          fi
+
+      - name: Cache RIFE archive
+        uses: actions/cache@v5
+        with:
+          path: qcut/node_modules/.cache/qcut-rife
+          key: rife-${{ runner.os }}-${{ hashFiles('qcut/electron/rife/rife-binaries.json') }}
+
+      - name: Stage local shot model scripts
+        run: bun run stage-local-model-shot
+
+      - name: Stage RIFE frame interpolation host
+        # The download is bounded and retried in the script; this cap turns a
+        # stalled runner network into a failed job instead of a 6-hour hang.
+        timeout-minutes: 25
+        run: bun run stage-rife-binaries
+
+      - name: Stage AICP binary
+        # Packaged mode refuses system/Python fallbacks, so the legacy pipeline
+        # and CLI key commands need the bundled binary. The download has no
+        # retry; this cap fails a stalled fetch instead of hanging the job.
+        timeout-minutes: 10
+        run: bun run stage-aicp-binaries
+
+      - name: Build Electron application
+        run: |
+          npx electron-builder --linux --publish never --config.npmRebuild=true --config.publish.channel=${{ needs.prepare.outputs.channel }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify packaged dependencies
+        run: bun run verify:packaged-dependencies --linux-pty
+
+      - name: Verify packaged RIFE host
+        run: bun run verify:packaged-rife
+
+      - name: Verify packaged AICP binary
+        run: bun run verify:packaged-aicp
+
+      - name: Verify update artifacts
+        run: bun run verify:update-artifacts -- --manifest latest-linux.yml
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-build
+          path: |
+            qcut/dist-electron/*.AppImage
+            qcut/dist-electron/*.AppImage.blockmap
+            qcut/dist-electron/*.deb
+            qcut/dist-electron/latest-linux.yml
+            !qcut/dist-electron/builder-debug.yml
+          if-no-files-found: error
+
+  # Create release with all artifacts (only on tag pushes, never on workflow_dispatch)
+  release:
+    needs: [prepare, build-windows, build-macos, build-linux]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ${{ vars.USE_BLACKSMITH == 'true' && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+
+      - name: List artifacts
+        working-directory: .
+        run: find artifacts -type f | head -50
+
+      - name: Generate checksums
+        working-directory: .
+        run: |
+          cd artifacts
+          find . -type f \( -name "*.exe" -o -name "*.dmg" -o -name "*.zip" -o -name "*.AppImage" -o -name "*.deb" \) -exec sha256sum {} \; > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: QCut v${{ needs.prepare.outputs.version }}
+          draft: false
+          prerelease: ${{ needs.prepare.outputs.is_prerelease == 'true' }}
+          make_latest: ${{ needs.prepare.outputs.is_prerelease == 'false' }}
+          generate_release_notes: true
+          files: |
+            artifacts/windows-build/QCut*Setup*.exe
+            artifacts/windows-build/QCut*Setup*.exe.blockmap
+            artifacts/windows-build/latest.yml
+            artifacts/macos-build/*.dmg
+            artifacts/macos-build/*.zip
+            artifacts/macos-build/*.blockmap
+            artifacts/macos-build/latest-mac.yml
+            artifacts/linux-build/*.AppImage
+            artifacts/linux-build/*.AppImage.blockmap
+            artifacts/linux-build/*.deb
+            artifacts/linux-build/latest-linux.yml
+            artifacts/SHA256SUMS.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

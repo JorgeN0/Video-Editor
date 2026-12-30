@@ -1,0 +1,11 @@
+# Turborepo
+.turbo
+
+# Environment variables
+.env.local
+.env
+
+# Test artifacts
+test-output/
+# iOS (Capacitor)
+ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved

@@ -1,0 +1,421 @@
+#include "ae-centered-zoom.hpp"
+#include "ae-graph-motion.hpp"
+#include "ae-tilt-shutter.hpp"
+#include "ae-pan-shutter.hpp"
+#include "ae-split-slide.hpp"
+#include "ae-fading-zoom.hpp"
+#include "ae-stretch-shutter.hpp"
+#include "ae-gaussian.hpp"
+#include "ae-ring-optics.hpp"
+#include "ae-metal-blur.hpp"
+
+namespace qcut::transitions::ae {
+namespace {
+NSString* const motionSource = @R"(
+struct Varying { float4 point [[position]]; float2 uv; };
+struct Settings { float offsets[6]; uint taps; float zoomAmount; };
+
+vertex Varying fullFrame(uint id [[vertex_id]]) {
+  uint n = id ^ 1;
+  float2 uv(float(n & 1), float(n / 2));
+  return {float4(uv * 2 - 1, 0, 1), uv};
+}
+
+float2 grainGradient(float2 cell, float seed) {
+  float3 p = fract(cell.xyx * float3(.1031f, .103f, .0973f));
+  p += dot(p, p.yzx + (33.33f + seed));
+  return 2 * fract((p.x + p.yz) * p.zy) - 1;
+}
+
+float paperNoise(float2 uv, float spacing, float seed) {
+  float2 tile = floor(uv);
+  float2 t = fract(uv);
+  float2 curve = t * t * (10 + t * (6*t - 15));
+  float a = dot(grainGradient(tile * spacing, seed), t);
+  float b = dot(grainGradient((tile + float2(1,0)) * spacing, seed), t - float2(1,0));
+  float c = dot(grainGradient((tile + float2(0,1)) * spacing, seed), t - float2(0,1));
+  float d = dot(grainGradient((tile + 1) * spacing, seed), t - 1);
+  return mix(mix(a,b,curve.x),mix(c,d,curve.x),curve.y);
+}
+
+float paperOctave(float2 uv, float count, float seed) {
+  float a = paperNoise(uv * count, 500.f / count, seed);
+  float b = paperNoise(uv * count, 300.f / count, seed);
+  return mix(a,b,.4f);
+}
+
+fragment float4 paperFrame(Varying pixel [[stage_in]], texture2d<float> image [[texture(0)]],
+                            constant float4& params [[buffer(0)]]) {
+  float4 color = image.read(uint2(pixel.point.xy));
+  float2 uv = pixel.uv * float2(float(image.get_width()) / image.get_height(), 1);
+  float3 dye;
+  for (int k=0;k<3;k++) {
+    float seed = float(k*2);
+    float g1 = paperOctave(uv, params.y, seed);
+    float g2 = paperOctave(uv, 2*params.y, seed);
+    dye[k] = .5f + 5.5f * mix(g1,g2,params.z);
+  }
+  float average = dot(dye,float3(.42f,1.414f,.18f)/2.014f);
+  dye = mix(float3(average),dye,params.w*2);
+  float lift = .5f*(1-smoothstep(130.f / 255,150.f / 255,dot(color.rgb,float3(.299f,.587f,.114f))));
+  float3 grain = color.rgb + min(color.rgb,1-color.rgb)*(2*dye-1);
+  grain += lift*(1-grain)*max(2*dye-1,0.f);
+  return float4(mix(color.rgb,grain,params.x),color.a);
+}
+
+float4 linearColor(float4 color) {
+  return float4(pow(color.rgb, 2.2f), color.a);
+}
+
+fragment float4 movingZoomFrame(Varying pixel [[stage_in]], texture2d<float> image [[texture(0)]],
+                                constant float4& p [[buffer(0)]]) {
+  float2 uv = pixel.point.xy / float2(image.get_width(), image.get_height());
+  float2 delta = (p.xy - uv) * p.z;
+  float taps = min(128.f, 5 + 800 * .401626f * (.1f + .9f * length(delta)));
+  float4 color = image.read(uint2(pixel.point.xy));
+  for (uint i = 1; i <= uint(taps); ++i) color += image.sample(linear, uv + delta * (i / taps));
+  return color / (1 + floor(taps));
+}
+
+fragment float4 ringPrismFrame(Varying pixel [[stage_in]], texture2d<float> image [[texture(0)]],
+                               constant float2& p [[buffer(0)]]) {
+  float2 delta = pixel.point.xy / float2(image.get_width(), image.get_height()) - .5f;
+  float taps = floor(mix(2.f, max(6.f, p.x * sqrt(length(delta))), .36f));
+  float4 sum = 0, weights = 0;
+  for (uint i = 0; i <= uint(taps); ++i) {
+    float t = i / taps;
+    float4 tint = float4(t < .333333f ? 1.f : 0.f, saturate(t * 9),
+                         saturate((t - .666666f) * 9), 1.f);
+    sum += tint * image.sample(linear, .5f + delta * mix(p.y, 1.f, t));
+    weights += tint;
+  }
+  return sum / weights;
+}
+
+fragment float4 gammaFrame(Varying pixel [[stage_in]], texture2d<float> image [[texture(0)]],
+                           constant float4& p [[buffer(0)]]) {
+  const float2 extent(image.get_width(), image.get_height());
+  return slideBlur(image, pixel.point.xy / extent, p.xy / extent, p.z);
+}
+
+fragment float4 gaussianFrame(Varying pixel [[stage_in]], texture2d<float> image [[texture(0)]],
+                              constant float4& p [[buffer(0)]]) {
+  float2 extent(image.get_width(), image.get_height());
+  float2 uv = pixel.point.xy / extent;
+  float4 sum = linearColor(image.sample(linear, uv));
+  float total = 1;
+  for (uint k = 1; k <= uint(p.y); ++k) {
+    float t = k / p.y;
+    float2 delta = p.zw * (rint(p.x * t * 256) / 256) / extent;
+    float weight = exp(-3.125f * t * t);
+    if (all(uv >= delta)) {
+      sum += weight * linearColor(image.sample(linear, uv - delta));
+      total += weight;
+    }
+    if (all(uv + delta <= 1)) {
+      sum += weight * linearColor(image.sample(linear, uv + delta));
+      total += weight;
+    }
+  }
+  return float4(pow(sum.rgb / total, 1.f / 2.2f), sum.a / total);
+}
+
+fragment float4 blurFrame(Varying pixel [[stage_in]], texture2d<float> image [[texture(0)]],
+                          constant Settings& p [[buffer(0)]]) {
+  if (p.zoomAmount == 0) return motionBlur(image, pixel.uv, p.offsets, p.taps);
+  return zoomBlur(image, float2(pixel.uv.x, 1 - pixel.uv.y), p.zoomAmount, .5f);
+}
+
+fragment float4 centeredZoomFrame(Varying pixel [[stage_in]], texture2d<float> image [[texture(0)]],
+                                  constant float2& params [[buffer(0)]]) {
+  float2 uv(pixel.uv.x, 1 - pixel.uv.y);
+  float2 delta = (uv - float2(.5f, 1 - params.y)) * (.5f * params.x);
+  float samples = 50 + 270 * length(delta);
+  float2 stepUV = delta / samples;
+  float4 sum = image.sample(linear, uv);
+  int count = 1;
+  for (int i = 1; i <= int(samples); ++i) {
+    float2 offset = i * stepUV;
+    float2 a = uv - offset;
+    float2 b = uv + offset;
+    if (all(a >= 0) && all(a <= 1)) {
+      sum += image.sample(linear, a);
+      ++count;
+    }
+    if (all(b >= 0) && all(b <= 1)) {
+      sum += image.sample(linear, b);
+      ++count;
+    }
+  }
+  return sum / count;
+}
+
+struct Plane {
+  float invScale, cosine, depth, cx, cy, pivotX, pivotY, distance;
+};
+struct Tilt { Plane frames[6]; uint taps; };
+
+float2 intersectPlane(Plane p, float2 uv) {
+  const float y = .5f - uv.y;
+  const float denominator = p.cosine + y * p.depth;
+  if (denominator <= 0 || p.cosine <= 0) return float2(-10000.f);
+  const float k = p.invScale / denominator;
+  const float projected = p.distance * p.cosine + (.5f - p.cy) * p.depth;
+  const float2 point(p.pivotX + (uv.x - .5f) * k * projected + (.5f - p.cx) * p.invScale,
+                     p.pivotY - (p.cy - uv.y + y * (p.distance - 1)) * k);
+  return any(abs(point - .5f) > 5.f) ? float2(-10000.f) : point;
+}
+
+float exposurePhase(float2 uv, uint k, uint taps) {
+  const float2 seed((k + uv.x) * 13.517f, k * (uv.y * 13.517f));
+  return float(k) / (taps - 1) + jitter(seed) / taps;
+}
+
+fragment float4 tiltFrame(Varying pixel [[stage_in]], texture2d<float> image [[texture(0)]],
+                          constant Tilt& tilt [[buffer(0)]]) {
+  float2 point = pixel.point.xy / float2(image.get_width(), image.get_height());
+  float2 trajectory[6];
+  for (uint i = 0; i < 6; ++i) trajectory[i] = intersectPlane(tilt.frames[i], point);
+  float4 sum = 0;
+  for (uint k = 0; k < tilt.taps; ++k) {
+    const float t = exposurePhase(pixel.uv, k, tilt.taps) * 5;
+    const int lo = clamp(int(t), 0, 4);
+    float2 uv = mix(trajectory[lo], trajectory[lo + 1], t - lo);
+    if (all(uv >= 0.f) && all(uv <= 1.f)) sum += image.sample(linear, uv);
+  }
+  return sum / tilt.taps;
+}
+
+struct Stretch { float4 frames[6]; uint minimum, maximum; };
+
+fragment float4 stretchFrame(Varying pixel [[stage_in]], texture2d<float> image [[texture(0)]],
+                             constant Stretch& p [[buffer(0)]]) {
+  const float2 point = pixel.point.xy / float2(image.get_width(), image.get_height());
+  float2 path[6];
+  for (uint i = 0; i < 6; ++i)
+    path[i] = (point - p.frames[i].xy) * p.frames[i].zw + .5f;
+  const float travel = distance(path[0], path[5]);
+  const uint taps = p.minimum + uint((p.maximum - p.minimum) * smoothstep(0.f, .2f, travel));
+  float4 sum = 0;
+  for (uint k = 0; k < taps; ++k) {
+    const float phase = exposurePhase(pixel.uv, k, taps) * 5;
+    const int lo = clamp(int(phase), 0, 4);
+    const float2 uv = mix(path[lo], path[lo + 1], phase - lo);
+    sum += image.sample(linear, mirrorFold(uv));
+  }
+  return sum / taps;
+}
+
+fragment float4 fadingFrame(Varying pixel [[stage_in]], texture2d<float> image [[texture(0)]],
+                            constant float2& p [[buffer(0)]]) {
+  const float2 uv = pixel.point.xy / float2(image.get_width(), image.get_height());
+  const float2 travel = (.5f - uv) * p.x;
+  const float count = 50.f + 270.f * length(travel);
+  const float2 step = travel / count;
+  const float ratio = exp(p.y / count);
+  float4 sum = image.read(uint2(pixel.point.xy));
+  float total = 1, weight = 1;
+  for (int i = 1; i <= int(count); ++i) {
+    weight *= ratio;
+    total += weight;
+    sum += weight * image.sample(linear, uv + step * i);
+  }
+  return sum / total;
+}
+
+struct Pose { float cx, cy, inverseScale; };
+struct Pan { Pose frames[11]; uint taps; };
+
+struct SplitSettings { float2 taps[53]; float scale, pan, count; uint crop; };
+
+fragment float4 splitSlideFrame(Varying pixel [[stage_in]], texture2d<float> image [[texture(0)]],
+                                constant SplitSettings& cfg [[buffer(0)]]) {
+  const float2 size(image.get_width(), image.get_height());
+  const float2 point = pixel.point.xy / size - .5f;
+  if (cfg.crop) {
+    const float2 uv = .5f + point / cfg.scale - float2(0, cfg.pan);
+    return any(uv < 0) || any(uv > 1) ? float4(0) : image.sample(linear, uv);
+  }
+
+  float4 sum = 0;
+  for (uint k = 0; k < 53; ++k) {
+    const float2 tap = cfg.taps[k];
+    const float2 uv = .5f + (point + float2(0, tap.y)) * tap.x;
+    sum += image.sample(linear, mirrorFold(uv));
+  }
+  return sum / cfg.count;
+}
+
+fragment float4 panFrame(Varying pixel [[stage_in]], texture2d<float> image [[texture(0)]],
+                         constant Pan& pan [[buffer(0)]]) {
+  const float2 point = pixel.point.xy / float2(image.get_width(), image.get_height());
+  float2 trajectory[11];
+  for (uint i = 0; i < 11; ++i) {
+    const Pose pose = pan.frames[i];
+    trajectory[i] = (point - float2(pose.cx, pose.cy)) * pose.inverseScale + .5f;
+  }
+  float4 sum = 0;
+  for (uint k = 0; k < pan.taps; ++k) {
+    const float t = exposurePhase(pixel.uv, k, pan.taps) * 10;
+    const int lo = clamp(int(t), 0, 9);
+    const float2 uv = mix(trajectory[lo], trajectory[lo + 1], t - lo);
+    sum += image.sample(linear, mirrorFold(uv));
+  }
+  return sum / pan.taps;
+}
+)";
+
+struct MotionGPU : Compute {
+  id<MTLRenderPipelineState> pipeline;
+  id<MTLRenderPipelineState> tilt;
+  id<MTLRenderPipelineState> pan;
+  id<MTLRenderPipelineState> slide;
+  id<MTLRenderPipelineState> zoom;
+  id<MTLRenderPipelineState> stretch;
+  id<MTLRenderPipelineState> fading;
+  id<MTLRenderPipelineState> movingZoom;
+  id<MTLRenderPipelineState> ringPrism;
+  id<MTLRenderPipelineState> gamma;
+  id<MTLRenderPipelineState> gaussian;
+  id<MTLRenderPipelineState> grain;
+  MotionGPU() : Compute(withBlur(motionSource)), pipeline(raster(@"fullFrame", @"blurFrame")),
+                tilt(raster(@"fullFrame", @"tiltFrame")), pan(raster(@"fullFrame", @"panFrame")),
+                slide(raster(@"fullFrame", @"splitSlideFrame")),
+                zoom(raster(@"fullFrame", @"centeredZoomFrame")),
+                stretch(raster(@"fullFrame", @"stretchFrame")),
+                fading(raster(@"fullFrame", @"fadingFrame")),
+                movingZoom(raster(@"fullFrame", @"movingZoomFrame")),
+                ringPrism(raster(@"fullFrame", @"ringPrismFrame")),
+                gamma(raster(@"fullFrame", @"gammaFrame")),
+                gaussian(raster(@"fullFrame", @"gaussianFrame")),
+                grain(raster(@"fullFrame", @"paperFrame")) {}
+};
+
+const MotionGPU& motionGPU() {
+  static const MotionGPU gpu;
+  return gpu;
+}
+
+template<class Parameters>
+bool motionPass(const Sampler& image, Pixels src, Output out, const Parameters& params,
+                id<MTLRenderPipelineState> MotionGPU::*passType, const Parameters* second = nullptr) {
+  @autoreleasepool {
+    const auto& gpu = motionGPU();
+    auto pipeline = gpu.*passType;
+    if (!pipeline) return false;
+    auto desc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm
+                                                                  width:image.width height:image.height mipmapped:NO];
+    desc.usage = MTLTextureUsageShaderRead;
+    if (second) desc.usage |= MTLTextureUsageRenderTarget;
+    auto input = [gpu.device newTextureWithDescriptor:desc];
+    if (!second) desc.usage = MTLTextureUsageRenderTarget;
+    auto result = [gpu.device newTextureWithDescriptor:desc];
+    if (!input || !result) return false;
+    const auto region = MTLRegionMake2D(0, 0, image.width, image.height);
+    [input replaceRegion:region mipmapLevel:0 withBytes:src.data() bytesPerRow:image.width * 4];
+    auto command = [gpu.queue commandBuffer];
+    const auto encode = [&](id<MTLTexture> from, id<MTLTexture> to, const Parameters& settings) {
+      auto pass = [MTLRenderPassDescriptor renderPassDescriptor];
+      pass.colorAttachments[0].texture = to;
+      pass.colorAttachments[0].storeAction = MTLStoreActionStore;
+      auto enc = [command renderCommandEncoderWithDescriptor:pass];
+      if (!enc) return false;
+      [enc setRenderPipelineState:pipeline];
+      [enc setFragmentTexture:from atIndex:0];
+      [enc setFragmentBytes:&settings length:sizeof(settings) atIndex:0];
+      [enc drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:4];
+      [enc endEncoding];
+      return true;
+    };
+    if (!encode(input, result, params)) return false;
+    if (second && !encode(result, input, *second)) return false;
+    if (!Compute::complete(command)) return false;
+    auto finalTexture = second ? input : result;
+    [finalTexture getBytes:out.data() bytesPerRow:image.width * 4 fromRegion:region mipmapLevel:0];
+    return true;
+  }
+}
+}  // namespace
+
+bool metalPaperGrain(const Sampler& image, Pixels src, Output dst, const std::array<float, 4>& params) {
+  return motionPass(image, src, dst, params, &MotionGPU::grain);
+}
+
+bool metalCenteredZoom(const Sampler& image, Pixels src, Output dst, float amount, float centerY) {
+  return motionPass(image, src, dst, std::array{amount, centerY}, &MotionGPU::zoom);
+}
+
+bool metalMovingZoom(const Sampler& image, Pixels src, Output out, UV center, float amount) {
+  return motionPass(image, src, out, std::array{center.u, center.v, amount, 0.f}, &MotionGPU::movingZoom);
+}
+
+bool metalRingPrism(const Sampler& image, Pixels src, Output out, float scale, float amount) {
+  const std::array params{320 * (scale - 1), 1 / (1 + (scale - 1) * amount)};
+  return motionPass(image, src, out, params, &MotionGPU::ringPrism);
+}
+
+bool metalGammaBlur(const Sampler& image, Pixels src, Output dst, int radius) {
+  const float spacing = std::min(image.width, image.height) / 720.f;
+  const std::array horizontal{spacing, 0.f, float(radius), 0.f};
+  const std::array vertical{0.f, spacing, float(radius), 0.f};
+  return motionPass(image, src, dst, horizontal, &MotionGPU::gamma, &vertical);
+}
+
+bool metalFullGaussian(const Sampler& image, Pixels src, Output dst, float radius, float amount) {
+  const std::array horizontal{radius, amount, 1.f, 0.f}, vertical{radius, amount, 0.f, 1.f};
+  return motionPass(image, src, dst, horizontal, &MotionGPU::gaussian, &vertical);
+}
+
+bool metalFadingZoom(const Sampler& image, Pixels input, Output output, float amount, float falloff) {
+  return motionPass(image, input, output, std::array{amount, falloff}, &MotionGPU::fading);
+}
+
+bool StretchShutter::metal(const Sampler& image, Pixels source, Output output,
+                           const std::array<Pose, 6>& poses, unsigned minimum, unsigned maximum) {
+  struct alignas(16) Stretch {
+    std::array<Pose, 6> poses;
+    unsigned minimum, maximum;
+  };
+  static_assert(sizeof(Pose) == 16 && sizeof(Stretch) == 112);
+  return motionPass(image, source, output, Stretch{poses, minimum, maximum}, &MotionGPU::stretch);
+}
+
+bool MotionBlur::metal(const Sampler& image, Pixels src, Output out) const {
+  static_assert(sizeof(MotionBlur) == 32);
+  return motionPass(image, src, out, *this, &MotionGPU::pipeline);
+}
+
+bool TiltShutter::metal(const Sampler& image, Pixels src, Output out,
+                        const std::array<Plane, 6>& planes, unsigned taps) {
+  struct Tilt {
+    std::array<Plane, 6> planes;
+    unsigned taps;
+  };
+  static_assert(sizeof(Tilt) == 196);
+  return motionPass(image, src, out, Tilt{planes, taps}, &MotionGPU::tilt);
+}
+
+bool SplitSlide::metal(const Sampler& image, Pixels source, Output out, float scale,
+                       float pan, const Trajectory& trajectory) {
+  struct alignas(8) Settings {
+    Trajectory taps;
+    float scale, pan, count;
+    unsigned crop;
+  };
+  static_assert(sizeof(Settings) == 440);
+  // Keep the cropped intermediate in RGBA8 so both backends quantize before resampling.
+  const Settings crop{trajectory, scale, pan, count, 1}, blur{trajectory, scale, pan, count, 0};
+  return motionPass(image, source, out, crop, &MotionGPU::slide, &blur);
+}
+
+bool PanShutter::metal(const Sampler& image, Pixels src, Output out,
+                       const Trajectory& poses, unsigned taps) {
+  struct Pan {
+    Trajectory poses;
+    unsigned taps;
+  };
+  static_assert(sizeof(Pan) == 136);
+  return motionPass(image, src, out, Pan{poses, taps}, &MotionGPU::pan);
+}
+
+}  // namespace qcut::transitions::ae

@@ -1,0 +1,98 @@
+import { joinedPictureInputArgs } from "./joined-picture.js";
+import type { StickerOverlay } from "./types.js";
+
+export interface StickerOverlayPass {
+	args: string[];
+	filterComplex: string;
+}
+
+export function buildStickerOverlayPass({
+	inputPath,
+	outputPath,
+	stickerOverlays,
+	codec,
+	bitrate,
+}: {
+	inputPath: string;
+	outputPath: string;
+	stickerOverlays: StickerOverlay[];
+	codec: string;
+	bitrate: string;
+}): StickerOverlayPass {
+	if (stickerOverlays.length === 0) {
+		throw new Error("Sticker overlay pass requires at least one sticker");
+	}
+
+	const args = ["-y", ...joinedPictureInputArgs({ path: inputPath })];
+	for (const sticker of stickerOverlays) {
+		// Read for as long as the sticker shows; its frames are moved to its
+		// start below, so a moving sticker begins on its own first frame.
+		args.push(
+			"-stream_loop",
+			"-1",
+			"-t",
+			String(Math.max(0, sticker.endTime - sticker.startTime)),
+			"-i",
+			sticker.sourcePath
+		);
+	}
+
+	const filterSteps: string[] = [];
+	let currentLabel = "0:v";
+	for (const [index, sticker] of stickerOverlays.entries()) {
+		const inputIndex = index + 1;
+		const scaledLabel = `stk_s${index}`;
+		let preparedLabel = scaledLabel;
+		filterSteps.push(
+			`[${inputIndex}:v]setpts=PTS-STARTPTS+${sticker.startTime}/TB,` +
+				`scale=${sticker.width}:${sticker.height}[${scaledLabel}]`
+		);
+
+		if (sticker.rotation !== 0) {
+			const rotatedLabel = `stk_r${index}`;
+			filterSteps.push(
+				`[${preparedLabel}]rotate=${sticker.rotation}*PI/180:c=none[${rotatedLabel}]`
+			);
+			preparedLabel = rotatedLabel;
+		}
+
+		if (sticker.opacity < 1) {
+			const alphaLabel = `stk_a${index}`;
+			filterSteps.push(
+				`[${preparedLabel}]format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='${sticker.opacity}*alpha(X,Y)'[${alphaLabel}]`
+			);
+			preparedLabel = alphaLabel;
+		}
+
+		const outputLabel = `stk_o${index}`;
+		filterSteps.push(
+			`[${currentLabel}][${preparedLabel}]overlay=x=${sticker.x}:y=${sticker.y}:enable='between(t,${sticker.startTime},${sticker.endTime})'[${outputLabel}]`
+		);
+		currentLabel = outputLabel;
+	}
+
+	const filterComplex = filterSteps.join(";");
+	args.push(
+		"-filter_complex",
+		filterComplex,
+		"-map",
+		`[${currentLabel}]`,
+		"-map",
+		"0:a?",
+		"-c:v",
+		codec,
+		"-preset",
+		"medium",
+		"-b:v",
+		bitrate,
+		"-pix_fmt",
+		"yuv420p",
+		"-c:a",
+		"copy",
+		"-movflags",
+		"+faststart",
+		outputPath
+	);
+
+	return { args, filterComplex };
+}

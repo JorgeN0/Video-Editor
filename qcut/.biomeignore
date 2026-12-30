@@ -1,0 +1,61 @@
+# Third-party libraries and generated files - CRITICAL: These files cause unfixable parsing errors
+apps/web/public/ffmpeg/
+apps/web/public/ffmpeg/**
+apps/web/public/ffmpeg-core.js
+apps/web/public/*.js
+apps/web/public/**/*.js
+apps/web/public/**/*.wasm
+electron/resources/ffmpeg/
+electron/resources/ffmpeg/**
+electron/resources/ffmpeg-core.js
+electron/resources/**/*.js
+electron/resources/**/*.wasm
+**/node_modules/**
+**/dist/**
+**/build/**
+**/*.min.js
+
+# Documentation and logs  
+docs/**
+lint-output.txt
+temp-lint-output.txt
+
+# Build artifacts
+dist-packager*/**
+
+# External submodule code is versioned upstream
+packages/video-agent-skill/**
+
+# Symlinked skill directories (broken on CI without submodules)
+.claude/skills/benchmark
+.claude/skills/browse
+.claude/skills/canary
+.claude/skills/careful
+.claude/skills/codex
+.claude/skills/design-consultation
+.claude/skills/design-review
+.claude/skills/document-release
+.claude/skills/electron
+.claude/skills/freeze
+.claude/skills/gstack-upgrade
+.claude/skills/guard
+.claude/skills/investigate
+.claude/skills/land-and-deploy
+.claude/skills/office-hours
+.claude/skills/plan-ceo-review
+.claude/skills/plan-design-review
+.claude/skills/plan-eng-review
+.claude/skills/qa
+.claude/skills/qa-only
+.claude/skills/retro
+.claude/skills/review
+.claude/skills/setup-browser-cookies
+.claude/skills/setup-deploy
+.claude/skills/ship
+.claude/skills/unfreeze
+.agent/skills
+skills/distill
+
+# Specific generated files with parsing issues
+**/*-core.js
+**/ffmpeg-core.js
