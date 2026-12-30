@@ -51,7 +51,7 @@ afterEach(async () => {
 	);
 });
 
-describe("QCut effect package cache", () => {
+describe("Offcut effect package cache", () => {
 	it("keeps an independent package after the source cache is removed", async () => {
 		const root = await temporaryRoot();
 		const sourcePath = path.join(root, "jianying-cache", PACKAGE_HASH);

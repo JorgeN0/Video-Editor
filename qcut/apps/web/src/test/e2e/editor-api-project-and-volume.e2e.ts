@@ -1,5 +1,5 @@
 /**
- * Editor API gates found by an agent driving QCut from the terminal:
+ * Editor API gates found by an agent driving Offcut from the terminal:
  *
  * - `editor:navigator:open` answers only once the project has loaded, and a
  *   project that does not exist is an error, not a success.
@@ -10,7 +10,7 @@
  * - `compose project --target editor` turns manifest `volumeKeyframes` into
  *   those same keyframes, re-based past transition handles.
  *
- * Every step goes through the real CLI against an isolated QCut instance.
+ * Every step goes through the real CLI against an isolated Offcut instance.
  */
 
 import { execFile, execFileSync } from "node:child_process";

@@ -1,5 +1,4 @@
 import type { EditorRendererState } from "../../editor-renderer-watch.js";
-import type { UpdateRecord } from "../../update-notice.js";
 import { toReleaseVersion } from "../../update-version.js";
 import type { ParsedRequest, Router } from "../utils/http-router.js";
 import { HttpError } from "../utils/http-router.js";
@@ -249,26 +248,23 @@ function describeUnusableRenderer({
 		? ` (reason: ${crash.reason}, exit code ${crash.exitCode}) at ${crash.at}`
 		: "";
 	if (crash?.recovery === "gave-up") {
-		return `The editor window crashed${cause}, repeatedly, and QCut stopped reloading it. Restart QCut.`;
+		return `The editor window crashed${cause}, repeatedly, and Offcut stopped reloading it. Restart Offcut.`;
 	}
 	if (crash?.recovery === "failed") {
-		return `The editor window crashed${cause} and QCut could not load it again. Reload the window from the View menu, or restart QCut.`;
+		return `The editor window crashed${cause} and Offcut could not load it again. Reload the window from the View menu, or restart Offcut.`;
 	}
-	return `The editor window crashed${cause}. QCut is reloading it; editor commands fail until it is back.`;
+	return `The editor window crashed${cause}. Offcut is reloading it; editor commands fail until it is back.`;
 }
 
 /** Register meta routes. */
 export function registerMetaRoutes({
 	router,
 	getAppVersion,
-	getLastUpdate,
 	runDeepHealthChecks,
 	getWindowState,
 }: {
 	router: Router;
 	getAppVersion: () => string;
-	/** The last update QCut found it had at launch (N26). */
-	getLastUpdate?: () => UpdateRecord | undefined;
 	runDeepHealthChecks?: () => Promise<DeepHealthReport>;
 	/**
 	 * Whether the editor window is open and its renderer process alive;
@@ -308,9 +304,6 @@ export function registerMetaRoutes({
 					releaseVersion: toReleaseVersion({ packageVersion: appVersion }),
 					capabilities,
 				};
-				const lastUpdate = getLastUpdate?.();
-				if (lastUpdate) response.lastUpdate = lastUpdate;
-
 				if (getWindowState) {
 					try {
 						const windowState = await getWindowState();
@@ -325,7 +318,7 @@ export function registerMetaRoutes({
 								? windowState
 								: {
 										...windowState,
-										note: "QCut's window is closed; editor commands reopen it.",
+										note: "Offcut's window is closed; editor commands reopen it.",
 									};
 					} catch {
 						// The process is up even when the window state is unknown.

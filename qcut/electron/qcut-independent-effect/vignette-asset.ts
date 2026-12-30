@@ -68,7 +68,7 @@ export async function decodeVignette({
 		name: vignetteTextureName({ width, height }),
 		signal,
 	});
-	if (!bytes) throw new Error("Missing or invalid local QCut vignette mask.");
+	if (!bytes) throw new Error("Missing or invalid local Offcut vignette mask.");
 	const texture = await decodeEffectPng({ bytes, pixels: 720 * 720, signal });
 	return { texture, textureWidth: 720, textureHeight: 720 };
 }

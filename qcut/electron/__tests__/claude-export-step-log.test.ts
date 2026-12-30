@@ -114,7 +114,7 @@ describe("the kept commands", () => {
 	it("are one runnable command a line, in the order they ran", () => {
 		expect(
 			exportStepScript({
-				ffmpegPath: "/Applications/QCut.app/ffmpeg",
+				ffmpegPath: "/Applications/Offcut.app/ffmpeg",
 				log: {
 					commands: [
 						["-y", "-i", "a.mov", "segment-0000.mov"],
@@ -127,8 +127,8 @@ describe("the kept commands", () => {
 			[
 				"#!/bin/sh",
 				"# The FFmpeg commands of this export, in the order they ran.",
-				"/Applications/QCut.app/ffmpeg -y -i a.mov segment-0000.mov",
-				"/Applications/QCut.app/ffmpeg -y -f concat -i 'list one.txt' out.mp4",
+				"/Applications/Offcut.app/ffmpeg -y -i a.mov segment-0000.mov",
+				"/Applications/Offcut.app/ffmpeg -y -f concat -i 'list one.txt' out.mp4",
 				"",
 			].join("\n")
 		);

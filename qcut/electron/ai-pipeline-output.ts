@@ -314,7 +314,7 @@ export function classifyErrorCode({
 	}
 }
 
-/** Extract the QCut project ID from a file path matching /QCut/Projects/{id}/. */
+/** Extract the Offcut project ID from a file path matching /Offcut/Projects/{id}/. */
 export function inferProjectIdFromPath({
 	filePath,
 }: {
@@ -322,7 +322,7 @@ export function inferProjectIdFromPath({
 }): string | null {
 	try {
 		const normalizedPath = filePath.replace(/\\\\/g, "/");
-		const projectMatch = normalizedPath.match(/\/QCut\/Projects\/([^/]+)/);
+		const projectMatch = normalizedPath.match(/\/Offcut\/Projects\/([^/]+)/);
 		if (!projectMatch || !projectMatch[1]) {
 			return null;
 		}

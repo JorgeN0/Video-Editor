@@ -32,7 +32,7 @@ console.log(`Staged Jianying transition bridge: ${outputPath}`);
 const { binary } = await prepareIndependentRuntime();
 const host = path.join(path.dirname(outputPath), TRANSITION_HOST);
 await copyFile(binary, host);
-console.log(`Staged independent QCut transitions: ${host}`);
+console.log(`Staged independent Offcut transitions: ${host}`);
 
 execFileSync(
 	"python3",

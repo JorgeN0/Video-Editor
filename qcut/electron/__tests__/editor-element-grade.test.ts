@@ -177,7 +177,7 @@ describe("editor element filter", () => {
 		});
 	});
 
-	it("falls back to QCut's own catalogue for an id the Jianying catalogue lacks", async () => {
+	it("falls back to Offcut's own catalogue for an id the Jianying catalogue lacks", async () => {
 		const { client } = fakeClient();
 		const resolve = vi.fn(
 			async ({ dependencies }: { dependencies?: unknown }) => {
@@ -671,7 +671,7 @@ describe("editor element color --lut-file", () => {
 						lines: ["LUT_1D_SIZE 4", "0 0 0", "1 1 1"],
 					}),
 				},
-				"one-d.cube is a 1D LUT; QCut takes a 3D .cube (LUT_3D_SIZE)",
+				"one-d.cube is a 1D LUT; Offcut takes a 3D .cube (LUT_3D_SIZE)",
 			],
 			[
 				{ lutFile: writeCube({ name: "bare.cube", lines: ["0 0 0"] }) },

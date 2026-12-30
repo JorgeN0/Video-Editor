@@ -9,7 +9,6 @@ import {
 import {
 	DEFAULT_INSTALLED_STICKER_PACK_IDS,
 	STICKER_STORE_PACKS,
-	canAccessStickerPack,
 } from "../sticker-pack-catalog";
 
 describe("sticker catalog", () => {
@@ -98,7 +97,7 @@ describe("sticker catalog", () => {
 		).toBeGreaterThanOrEqual(STICKER_CATEGORY_MINIMUM_SIZE);
 		expect(
 			searchStickerCatalog({ query: "camera" }).map((item) => item.icon)
-		).toContain("camera");
+		).toContain("pink-rabbit-selfie");
 		expect(
 			searchStickerCatalog({ query: "浪漫" }).every(
 				(item) => item.category === "romance"
@@ -106,7 +105,7 @@ describe("sticker catalog", () => {
 		).toBe(true);
 	});
 
-	it("keeps store packs populated, unique, and access gated", () => {
+	it("keeps store packs populated, and unique", () => {
 		const packIds = new Set(STICKER_STORE_PACKS.map((pack) => pack.id));
 		expect(packIds.size).toBe(STICKER_STORE_PACKS.length);
 
@@ -120,33 +119,6 @@ describe("sticker catalog", () => {
 		expect(
 			DEFAULT_INSTALLED_STICKER_PACK_IDS.every((packId) => packIds.has(packId))
 		).toBe(true);
-		expect(
-			canAccessStickerPack({
-				accessTier: "free",
-				plan: undefined,
-				status: undefined,
-			})
-		).toBe(true);
-		expect(
-			canAccessStickerPack({
-				accessTier: "pro",
-				plan: "free",
-				status: "active",
-			})
-		).toBe(false);
-		expect(
-			canAccessStickerPack({
-				accessTier: "pro",
-				plan: "pro",
-				status: "past_due",
-			})
-		).toBe(false);
-		expect(
-			canAccessStickerPack({
-				accessTier: "pro",
-				plan: "team",
-				status: "active",
-			})
-		).toBe(true);
+
 	});
 });

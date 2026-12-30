@@ -14,7 +14,6 @@
  * - getAppVersion(): returns app version string
  */
 
-import type { UpdateRecord } from "../../update-notice.js";
 import { randomUUID } from "node:crypto";
 import * as fsPromises from "node:fs/promises";
 import * as path from "node:path";
@@ -57,8 +56,6 @@ import type {
 	BatchCutResponse,
 	ClaudeRangeDeleteRequest,
 	ClaudeRangeDeleteResponse,
-	AutoEditRequest,
-	AutoEditJob,
 	ClaudeTrackOperationRequest,
 	ClaudeTrackOperationResponse,
 	ClaudeShotSplitRequest,
@@ -91,7 +88,6 @@ import {
 	getMediaInfo,
 	importMediaFile,
 	deleteMediaFile,
-	importMediaFromUrl,
 	batchImportMedia,
 	extractFrame,
 } from "../handlers/claude-media-handler.js";
@@ -142,7 +138,6 @@ import {
 	getOperationLog,
 	clearOperationLog,
 } from "../claude-operation-log.js";
-import { generatePersonaPlex } from "../handlers/claude-personaplex-handler.js";
 import { findTimelineOverlaps } from "./timeline-overlap-diagnostic.js";
 import { describeRefusedMove } from "./timeline-move-refusal.js";
 import { readColorLabelField } from "./timeline-color-request.js";
@@ -176,7 +171,6 @@ import {
 	timelineWithoutTracks,
 } from "../handlers/claude-export-handler/export-track-selection.js";
 import { registerSearchRoutes } from "./claude-http-search-routes.js";
-import { registerGenerateRoutes } from "./claude-http-generate-routes.js";
 import {
 	type EditorWindowState,
 	getRequestCorrelationId,
@@ -258,8 +252,6 @@ export interface WindowAccessor {
 	getProjectStats(projectId: string): Promise<ProjectStats>;
 	/** Get the app version string */
 	getAppVersion(): string;
-	/** The last update QCut found it had at launch (N26). */
-	getLastUpdate?(): UpdateRecord | undefined;
 	/** Enable operation notifications to a PTY session */
 	enableNotifications(
 		sessionId: string
@@ -356,17 +348,6 @@ export interface WindowAccessor {
 	executeDeleteRange?(
 		request: ClaudeRangeDeleteRequest
 	): Promise<ClaudeRangeDeleteResponse>;
-	/** Start an auto-edit async job (optional utility-process bridge hook) */
-	startAutoEditJob?(
-		projectId: string,
-		request: AutoEditRequest
-	): Promise<{ jobId: string }>;
-	/** Read async auto-edit job status (optional utility-process bridge hook) */
-	getAutoEditJobStatus?(jobId: string): Promise<AutoEditJob | null>;
-	/** List async auto-edit jobs (optional utility-process bridge hook) */
-	listAutoEditJobs?(): Promise<AutoEditJob[]>;
-	/** Cancel async auto-edit job (optional utility-process bridge hook) */
-	cancelAutoEditJob?(jobId: string): Promise<boolean>;
 }
 
 export interface SharedRouteOptions {
@@ -923,7 +904,6 @@ export function registerSharedRoutes(
 		router,
 		/** Returns the current application version for metadata routes. */
 		getAppVersion: () => accessor.getAppVersion(),
-		getLastUpdate: () => accessor.getLastUpdate?.(),
 		runDeepHealthChecks: options?.runDeepHealthChecks,
 		getWindowState: options?.getWindowState,
 	});
@@ -1230,26 +1210,6 @@ export function registerSharedRoutes(
 		};
 	});
 
-	router.post("/api/claude/media/:projectId/import-from-url", async (req) => {
-		await assertProjectIsOpen({ accessor, projectId: req.params.projectId });
-		if (!req.body?.url)
-			throw new HttpError(400, "Missing 'url' in request body");
-		const result = await importMediaFromUrl(
-			req.params.projectId,
-			req.body.url,
-			req.body.filename
-		);
-		logOperation({
-			stage: 1,
-			action: "import",
-			details: `Imported media from URL: ${req.body.url}`,
-			timestamp: Date.now(),
-			projectId: req.params.projectId,
-		});
-		scheduleProjectJsonAutoSync({ projectId: req.params.projectId });
-		return result;
-	});
-
 	router.post("/api/claude/media/:projectId/batch-import", async (req) => {
 		await assertProjectIsOpen({ accessor, projectId: req.params.projectId });
 		if (!Array.isArray(req.body?.items))
@@ -1296,11 +1256,6 @@ export function registerSharedRoutes(
 			return result;
 		}
 	);
-
-	// ==========================================================================
-	// Generate routes
-	// ==========================================================================
-	registerGenerateRoutes(router);
 
 	// ==========================================================================
 	// Timeline routes
@@ -2293,7 +2248,7 @@ export function registerSharedRoutes(
 				if (!accessor.requestLocalVideoExport) {
 					throw new HttpError(
 						503,
-						`The live QCut renderer is unavailable, and this export needs it (${rendererExportReasons.join("; ")}).`
+						`The live Offcut renderer is unavailable, and this export needs it (${rendererExportReasons.join("; ")}).`
 					);
 				}
 				return await startRendererExportJob({
@@ -2385,13 +2340,6 @@ export function registerSharedRoutes(
 	registerSearchRoutes(router);
 
 	// ==========================================================================
-	// PersonaPlex
-	// ==========================================================================
-	router.post("/api/claude/personaplex/generate", async (req) =>
-		generatePersonaPlex(req.body)
-	);
-
-	// ==========================================================================
 	// MCP app preview forwarding
 	// ==========================================================================
 	router.post("/api/claude/mcp/app", async (req) => {
@@ -2409,70 +2357,5 @@ export function registerSharedRoutes(
 				error: err instanceof Error ? err.message : "Unknown error",
 			};
 		}
-	});
-
-	// ── Moyin (Director) ───────────────────────────────────────────────
-	router.post("/api/claude/moyin/parse-result", async (req) => {
-		if (!req.body?.scriptData)
-			throw new HttpError(400, "Missing 'scriptData' in request body");
-		const win = accessor.getWindow();
-		win.webContents.send("claude:moyin:parsed", req.body.scriptData);
-		return { imported: true };
-	});
-
-	// ── Novel Parse ───────────────────────────────────────────────────
-	router.post("/api/claude/novel/parse", async (req) => {
-		if (
-			!req.body?.text ||
-			typeof req.body.text !== "string" ||
-			!req.body.text.trim()
-		)
-			throw new HttpError(400, "Missing or empty 'text' in request body");
-
-		const { handleNovelParse } = await import(
-			"../../moyin/novel-parse-handler.js"
-		);
-		const { RESPONSE_HANDLED } = await import("../utils/http-router.js");
-
-		// Streaming mode: write ndjson lines with progress, then result
-		if (req.body.stream === true) {
-			const res = req.rawRes;
-			res.writeHead(200, {
-				"Content-Type": "application/x-ndjson",
-				"Cache-Control": "no-cache",
-				Connection: "keep-alive",
-				"X-Accel-Buffering": "no",
-			});
-			if (typeof res.flushHeaders === "function") res.flushHeaders();
-
-			try {
-				const result = await handleNovelParse(
-					{
-						text: req.body.text,
-						language: req.body.language,
-						maxClips: req.body.maxClips,
-					},
-					(progress) => {
-						try {
-							res.write(
-								JSON.stringify({ type: "progress", ...progress }) + "\n"
-							);
-						} catch {}
-					}
-				);
-				res.write(JSON.stringify({ type: "result", ...result }) + "\n");
-			} catch (error) {
-				const msg = error instanceof Error ? error.message : String(error);
-				res.write(JSON.stringify({ type: "error", error: msg }) + "\n");
-			}
-			res.end();
-			return RESPONSE_HANDLED;
-		}
-
-		return handleNovelParse({
-			text: req.body.text,
-			language: req.body.language,
-			maxClips: req.body.maxClips,
-		});
 	});
 }

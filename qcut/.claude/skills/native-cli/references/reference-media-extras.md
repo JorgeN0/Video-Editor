@@ -6,8 +6,8 @@ Flag-level reference for the `gen`, `analyze`, `edit`, `flow`, `system`, and
 [reference-vimax.md](reference-vimax.md) do not cover, plus the flat commands
 that have no group route.
 
-Always confirm flags with `qcut <group> <action> --help --json` (or
-`qcut <command> --help --json` for the flat commands); only required flags and
+Always confirm flags with `offcut <group> <action> --help --json` (or
+`offcut <command> --help --json` for the flat commands); only required flags and
 the most useful options are listed here.
 
 ## `gen` — audio and voice
@@ -21,10 +21,10 @@ the most useful options are listed here.
 | `gen remotion` | `--text` | `--export`, `--export-format`, `--fps`, `--width`, `--height` | Generate a Remotion component from a prompt; the editor-side variant is in [editor-ai.md](../editor/editor-ai.md#remotion-generation-command) |
 
 ```bash
-qcut gen music -t "Upbeat pop, warm female vocal, 104 BPM"
-qcut gen tts -t "Hello world!" --json
-qcut gen voice-convert -i source.wav --json
-qcut gen voice-clone -i reference.mp3 --json
+offcut gen music -t "Upbeat pop, warm female vocal, 104 BPM"
+offcut gen tts -t "Hello world!" --json
+offcut gen voice-convert -i source.wav --json
+offcut gen voice-clone -i reference.mp3 --json
 ```
 
 ## Kling elements (flat commands)
@@ -40,9 +40,9 @@ These have no group route; call them as flat commands.
 | `generate-grid` | `--text` | `--model`, `--layout 2x2\|3x3\|…`, `--count`, `--grid-upscale` | Generate an image grid in one call |
 
 ```bash
-qcut create-element --name "Detective" --description "Female detective in trench coat" --frontal-image front.jpg --refer-images side.jpg
-qcut list-elements --json
-qcut generate-grid -t "Seasons of a tree" --layout 2x2
+offcut create-element --name "Detective" --description "Female detective in trench coat" --frontal-image front.jpg --refer-images side.jpg
+offcut list-elements --json
+offcut generate-grid -t "Seasons of a tree" --layout 2x2
 ```
 
 ## `analyze` — indexing, inspection, consistency, and query
@@ -54,16 +54,16 @@ qcut generate-grid -t "Seasons of a tree" --layout 2x2
 | `analyze consistency` | `--ref --input` | `--model`, `--language`, `--fps`, `--scene-detect`, `--batch-size`, `--min-severity`, `--max-tokens` | Detect character consistency issues in a video against reference images |
 | `analyze image-consistency` | `--ref` | `--candidate`, `--dir`, `--rule`, `--rules-file`, `--model`, `--language`, `--min-severity` | Check candidate images against reference images and an optional rule |
 | `analyze query` | `--input` | `--prompt`, `--text`, `--model` | Query a video with a custom prompt (keep/cut segments) |
-| `analyze shots` | `--input` (or `--check`) | `--engine`, `--fps`, `--width`, `--height`, `--output`, `--force`, `--check` | Detect shot boundaries offline with the Jianying 智能镜头分割 model from QCut's private runtime snapshot (Apple Silicon, no app launch); `--engine bridge|torch|both` picks the native bridge, the PyTorch reproduction, or a side-by-side comparison |
+| `analyze shots` | `--input` (or `--check`) | `--engine`, `--fps`, `--width`, `--height`, `--output`, `--force`, `--check` | Detect shot boundaries offline with the Jianying 智能镜头分割 model from Offcut's private runtime snapshot (Apple Silicon, no app launch); `--engine bridge|torch|both` picks the native bridge, the PyTorch reproduction, or a side-by-side comparison |
 
 ```bash
-qcut analyze index --dir ./downloads -o ./analysis
-qcut analyze inspect --index ./analysis/index.json --source clip.mp4 --start 2 --end 9
-qcut analyze consistency --ref ref.jpg -i scene.mp4 --json
-qcut analyze image-consistency --ref ref.png --candidate gen.png --json
-qcut analyze shots -i footage.mp4 --json
-qcut analyze shots -i footage.mp4 --engine both --json
-qcut analyze shots --check --json
+offcut analyze index --dir ./downloads -o ./analysis
+offcut analyze inspect --index ./analysis/index.json --source clip.mp4 --start 2 --end 9
+offcut analyze consistency --ref ref.jpg -i scene.mp4 --json
+offcut analyze image-consistency --ref ref.png --candidate gen.png --json
+offcut analyze shots -i footage.mp4 --json
+offcut analyze shots -i footage.mp4 --engine both --json
+offcut analyze shots --check --json
 ```
 
 `analyze shots` runs the Jianying `COMPRESS_SHOT_DETECT` model locally. It needs
@@ -98,11 +98,11 @@ will not list it.
 
 | Action | Required | Key options | What it does |
 | --- | --- | --- | --- |
-| `edit plan` | `--index --script --duration` | `--narration`, `--transcript`, `--language`, `--transition-duration`, `--no-timeline-views` | Align narration beats to indexed ranges and write an EDL plus a QCut manifest |
+| `edit plan` | `--index --script --duration` | `--narration`, `--transcript`, `--language`, `--transition-duration`, `--no-timeline-views` | Align narration beats to indexed ranges and write an EDL plus an Offcut manifest |
 | `edit verify` | `--edl --video` | `--cut-window` | Check rendered cuts for flashes, visual jumps, motion reversals, audio spikes, and title risks |
 | `edit clean-audio` | `--input` | `--srt-file`, `--output`, `--model`, `--remove-fillers` / `--no-remove-fillers`, `--remove-silences` / `--no-remove-silences`, `--silence-threshold`, `--keep-padding`, `--dry-run` | Remove filler words, stutters, and silences |
 | `edit person-cutout` (alias `background-replace`) | `--input` | `--background`, `--background-fit`, `--cutout-output`, `--output`, `--portrait-filter`, `--filter-intensity`, `--beauty`, `--force` | Remove a person's video background and optionally composite a still background |
-| `edit portrait-filter` (alias `beautify`) | — | `--input`, `--output`, `--preset`, `--filter-intensity`, `--beauty`, `--list-presets`, `--force` | Apply QCut portrait color presets and local skin smoothing |
+| `edit portrait-filter` (alias `beautify`) | — | `--input`, `--output`, `--preset`, `--filter-intensity`, `--beauty`, `--list-presets`, `--force` | Apply Offcut portrait color presets and local skin smoothing |
 | `edit subtitle` | `--input` | `--preset`, `--style`, `--output` | Style an SRT/VTT and write an ASS file |
 | `edit subtitle-export` | `--input` | `--srt-file`, `--preset`, `--style`, `--resolution`, `--output` | Burn styled subtitles into a video |
 | `edit upscale-video` | — | `--video` / `--video-url` / `--input`, `--model`, `--upscale`, `--target-fps`, `--output-format` | Upscale a video with FAL Topaz Video Upscale |
@@ -113,12 +113,12 @@ will not list it.
 | `edit deflicker` | `--input` | `--output`, `--strength`, `--force` | Deflicker with the offline Jianying runtime cache; see [reference-labs-compose.md](reference-labs-compose.md#edit-deflicker) |
 
 ```bash
-qcut edit portrait-filter --list-presets --json
-qcut edit person-cutout -i talking-head.mp4 --background studio.png -o ./output
-qcut edit clean-audio -i interview.mp4 --dry-run --json
-qcut edit subtitle-export -i video.mp4 --srt-file subs.srt --preset bold
-qcut edit sound-search --query whoosh --limit 10 --json
-qcut edit sticker-overlay -i video.mp4 --plan stickers.json --output video-stickers.mp4
+offcut edit portrait-filter --list-presets --json
+offcut edit person-cutout -i talking-head.mp4 --background studio.png -o ./output
+offcut edit clean-audio -i interview.mp4 --dry-run --json
+offcut edit subtitle-export -i video.mp4 --srt-file subs.srt --preset bold
+offcut edit sound-search --query whoosh --limit 10 --json
+offcut edit sticker-overlay -i video.mp4 --plan stickers.json --output video-stickers.mp4
 ```
 
 ## `flow` — ViMax stages not covered in reference-vimax.md
@@ -131,9 +131,9 @@ qcut edit sticker-overlay -i video.mp4 --plan stickers.json --output video-stick
 | `vimax:list-models` (flat) | — | — | List ViMax-specific models |
 
 ```bash
-qcut flow novel2script --novel story.md --project my-story
-qcut flow lint-scripts --project my-story
-qcut flow novel2video --project my-story --max-shots 5 --cost-gate
+offcut flow novel2script --novel story.md --project my-story
+offcut flow lint-scripts --project my-story
+offcut flow novel2video --project my-story --max-shots 5 --cost-gate
 ```
 
 ## Phota and Replicate (flat commands)
@@ -148,32 +148,32 @@ qcut flow novel2video --project my-story --max-shots 5 --cost-gate
 | `replicate:generate` | `--input` | `--directory`, `--video-model`, `--image-model`, `--max-workers` | Generate video from a VideoRecipe JSON file |
 
 ```bash
-qcut phota:edit -i photo.jpg -t "Make the background a sunset"
-qcut replicate:analyze --source input.mp4 --json
-qcut replicate:generate --input recipe.json
+offcut phota:edit -i photo.jpg -t "Make the background a sunset"
+offcut replicate:analyze --source input.mp4 --json
+offcut replicate:generate --input recipe.json
 ```
 
 ## `system` — update, diagnostics, and keys
 
 | Action | Required | Key options | What it does |
 | --- | --- | --- | --- |
-| `system update` (also `qcut update`) | — | `--check`, `--yes`, `--no-launch` | Check, download, verify, and install the latest official QCut app; the result's `cli` says which qcut command ran and whether it follows app updates |
-| `cli install` | — | `--yes` (replace a qcut file QCut did not write) | Write `~/.local/bin/qcut` (Windows: `%LOCALAPPDATA%\QCut\bin\qcut.cmd`), a launcher that runs the command bundled inside the installed app, so the command always matches the app. The same button is in QCut → About & updates → command line tool |
-| `cli status` | — | — | Which qcut command this is (version, path), where the launcher points, other `qcut` commands earlier on PATH |
+| `system update` (also `offcut update`) | — | `--check`, `--yes`, `--no-launch` | Check, download, verify, and install the latest official Offcut app; the result's `cli` says which offcut command ran and whether it follows app updates |
+| `cli install` | — | `--yes` (replace an offcut file Offcut did not write) | Write `~/.local/bin/qcut` (Windows: `%LOCALAPPDATA%\Offcut\bin\qcut.cmd`), a launcher that runs the command bundled inside the installed app, so the command always matches the app. The same button is in Offcut → About → command line tool |
+| `cli status` | — | — | Which offcut command this is (version, path), where the launcher points, other `offcut` commands earlier on PATH |
 | `system doctor` | — | — | Report environment health (bun, ffmpeg, `.env`, keys) as JSON; use `--skip-health` when no editor is running |
 | `system keys` | — | `--configured`, `--missing`, `--category` | Show configured and missing API keys |
 | `system sync-keys` | — | `--pull` (default), `--push`, `--force` | Sync API keys with the cloud vault; requires login |
-| `system login` | `--email` | `--password` (prompted hidden when omitted; read from stdin when piped) | Log in to QCut with email and password |
-| `system signup` | `--email --name` | `--password` (prompted hidden when omitted; read from stdin when piped) | Create a new QCut account |
+| `system login` | `--email` | `--password` (prompted hidden when omitted; read from stdin when piped) | Log in to Offcut with email and password |
+| `system signup` | `--email --name` | `--password` (prompted hidden when omitted; read from stdin when piped) | Create a new Offcut account |
 | `system logout` | — | — | Log out and clear the stored session token |
 
 ```bash
-qcut update --check --json
-qcut cli install --json          # then open a new terminal, or check with:
-qcut cli status --json
-qcut system doctor --json --skip-health
-qcut system keys --missing --json
-qcut system login --email you@example.com --json        # password prompted, never on the command line
+offcut update --check --json
+offcut cli install --json          # then open a new terminal, or check with:
+offcut cli status --json
+offcut system doctor --json --skip-health
+offcut system keys --missing --json
+offcut system login --email you@example.com --json        # password prompted, never on the command line
 ```
 
 `update` quits a running editor before installing. Ask before running it with
@@ -183,12 +183,12 @@ qcut system login --email you@example.com --json        # password prompted, nev
 
 | Action | Required | Key options | What it does |
 | --- | --- | --- | --- |
-| `instances list` | — | — | List running QCut editor instances |
+| `instances list` | — | — | List running Offcut editor instances |
 | `instances use` | `--port` | `--host`, `--force` | Select the instance used by future CLI commands |
 
 ```bash
-qcut instances list --json
-qcut instances use --port 8878 --json
+offcut instances list --json
+offcut instances use --port 8898 --json
 ```
 
 The global `--host`, `--port`, and `--token` flags override the selected
@@ -196,8 +196,8 @@ instance for a single command.
 
 Every editor request carries a bearer token. The app uses `QCUT_API_TOKEN`
 when it was launched with one and otherwise mints a token per launch, written
-owner-only to `<state dir>/instances/<port>.json` (`~/.local/state/qcut-pipeline`
-on macOS and Linux, `%LOCALAPPDATA%\qcut-pipeline\state` on Windows,
+owner-only to `<state dir>/instances/<port>.json` (`~/.local/state/offcut-pipeline`
+on macOS and Linux, `%LOCALAPPDATA%\offcut-pipeline\state` on Windows,
 `XDG_STATE_HOME` overrides). The CLI reads that file for the port it targets,
 so no flag is needed; `instances list` probes every published port with its own
 token.
@@ -209,5 +209,5 @@ token.
 `phota:enhance`, `phota:profile`, `vimax:list-models`, `replicate`,
 `replicate:analyze`, `replicate:generate`.
 
-Every other command is reachable as `qcut <group> <action>`; the flat name
+Every other command is reachable as `offcut <group> <action>`; the flat name
 still works as the legacy form.

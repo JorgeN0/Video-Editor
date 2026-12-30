@@ -43,7 +43,7 @@ describe("operation formatter", () => {
 		});
 
 		const formatted = formatOperationForTerminal({ event });
-		expect(formatted).toMatch(/^\[QCut] \d{2}:\d{2}:\d{2} - /);
+		expect(formatted).toMatch(/^\[Offcut] \d{2}:\d{2}:\d{2} - /);
 		expect(formatted).toContain(
 			'User added text element "Title" to timeline at 00:03.200'
 		);

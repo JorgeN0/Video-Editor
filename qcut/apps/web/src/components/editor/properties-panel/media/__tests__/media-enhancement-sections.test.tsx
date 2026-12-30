@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_MEDIA_ENHANCEMENTS } from "@/lib/video/video-properties";
 import {
 	DEFAULT_DENOISE_STRENGTH,
@@ -9,6 +9,11 @@ import {
 	StabilizationSection,
 	SuperResolutionSection,
 } from "../media-enhancement-sections";
+import { useLocaleStore } from "@/stores/locale-store";
+
+const startingLocale = useLocaleStore.getState().locale;
+beforeEach(() => useLocaleStore.setState({ locale: "zh" }));
+afterEach(() => useLocaleStore.setState({ locale: startingLocale }));
 
 describe("enhancement sections", () => {
 	it("switches stabilization on at the recommended level and off to zero", () => {
@@ -60,37 +65,29 @@ describe("enhancement sections", () => {
 		);
 	});
 
-	it("turns super resolution on as local 2x and exposes the cloud entry point", () => {
+	it("turns super resolution on as local 2x", () => {
 		const onChange = vi.fn();
-		const onOpenAIUpscale = vi.fn();
 		render(
 			<SuperResolutionSection
 				enhancements={{ ...DEFAULT_MEDIA_ENHANCEMENTS, upscale: 4 }}
 				onChange={onChange}
-				onOpenAIUpscale={onOpenAIUpscale}
 			/>
 		);
 		fireEvent.click(screen.getByRole("button", { name: "超清画质" }));
-		fireEvent.click(screen.getByRole("button", { name: "AI 超分（云端）" }));
-		expect(onOpenAIUpscale).toHaveBeenCalledOnce();
 		fireEvent.click(screen.getByLabelText("启用超清画质"));
 		expect(onChange).toHaveBeenLastCalledWith(
 			expect.objectContaining({ upscale: 1 })
 		);
 	});
 
-	it("switches super resolution on as local 2x and keeps the cloud button reachable while off", () => {
+	it("switches super resolution on as local 2x while off", () => {
 		const onChange = vi.fn();
-		const onOpenAIUpscale = vi.fn();
 		render(
 			<SuperResolutionSection
 				enhancements={DEFAULT_MEDIA_ENHANCEMENTS}
 				onChange={onChange}
-				onOpenAIUpscale={onOpenAIUpscale}
 			/>
 		);
-		fireEvent.click(screen.getByRole("button", { name: "AI 超分（云端）" }));
-		expect(onOpenAIUpscale).toHaveBeenCalledOnce();
 		fireEvent.click(screen.getByLabelText("启用超清画质"));
 		expect(onChange).toHaveBeenLastCalledWith(
 			expect.objectContaining({ upscale: 2 })

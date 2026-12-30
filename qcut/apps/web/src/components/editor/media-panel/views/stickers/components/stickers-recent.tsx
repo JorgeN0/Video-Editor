@@ -2,6 +2,7 @@
 
 import { Clock } from "lucide-react";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { hasStickerAsset } from "@/lib/assets/qcut-asset-manifest";
 import { StickerGrid } from "./sticker-grid";
 import { StickerItem } from "./sticker-item";
 import type { RecentSticker } from "../types/stickers.types";
@@ -17,7 +18,13 @@ export function StickersRecent({
 	onDownload,
 	onSelect,
 }: StickersRecentProps) {
-	if (recentStickers.length === 0) {
+	// Saved entries may point at online icons that no longer exist.
+	const available = recentStickers.filter(({ iconId }) => {
+		const [collectionPrefix, icon] = iconId.split(":");
+		return hasStickerAsset({ collectionPrefix, icon });
+	});
+
+	if (available.length === 0) {
 		return (
 			<div className="flex flex-col items-center justify-center py-8 text-center">
 				<Clock
@@ -32,7 +39,7 @@ export function StickersRecent({
 	return (
 		<TooltipProvider>
 			<StickerGrid className="p-2">
-				{recentStickers.map((sticker) => {
+				{available.map((sticker) => {
 					const [collection, iconName] = sticker.iconId.split(":");
 					return (
 						<StickerItem

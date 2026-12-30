@@ -38,7 +38,7 @@ export async function findFreePort(opts: {
 	rangeEnd?: number;
 	maxAttempts?: number;
 }): Promise<number> {
-	const preferred = opts.preferredPort ?? 8765;
+	const preferred = opts.preferredPort ?? 8795;
 	const start = opts.rangeStart ?? 12_000;
 	const end = opts.rangeEnd ?? 13_000;
 	const maxAttempts = opts.maxAttempts ?? 20;

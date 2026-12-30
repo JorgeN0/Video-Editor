@@ -43,15 +43,6 @@ export const TEXT_VERTICAL_ALIGN_LABEL_KEYS: Record<
 	bottom: "textProperties.align.bottom",
 };
 
-export const TEXT_REWRITE_MODE_KEYS: Record<
-	"shorter" | "punchier" | "professional",
-	TranslationKey
-> = {
-	shorter: "textProperties.mode.shorter",
-	punchier: "textProperties.mode.punchier",
-	professional: "textProperties.mode.professional",
-};
-
 /** Built-in preset ids only; custom presets keep their user-supplied names. */
 export const TEXT_PRESET_NAME_KEYS: Partial<Record<string, TranslationKey>> = {
 	"clean-white": "textProperties.preset.name.cleanWhite",

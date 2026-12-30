@@ -1,5 +1,5 @@
 #!/bin/bash
-# iPad Simulator CLI for QCut
+# iPad Simulator CLI for Offcut
 # Usage: ./scripts/ipad-cli.sh <command> [args]
 #
 # Commands:
@@ -85,7 +85,7 @@ case "$CMD" in
       sleep 2
       xcrun simctl openurl booted "qcut://export-status"
       sleep 1
-      STATUS=$(xcrun simctl spawn booted log show --predicate 'process == "App"' --last 3s --style compact 2>&1 | grep "QCut CLI" | tail -1)
+      STATUS=$(xcrun simctl spawn booted log show --predicate 'process == "App"' --last 3s --style compact 2>&1 | grep "Offcut CLI" | tail -1)
       echo "$STATUS"
       if echo "$STATUS" | grep -q '"isExporting":false'; then
         echo "Export complete!"
@@ -95,11 +95,11 @@ case "$CMD" in
     exit 0
     ;;
   logs)
-    xcrun simctl spawn booted log show --predicate 'process == "App"' --last "${1:-30}s" --style compact 2>&1 | grep "QCut CLI"
+    xcrun simctl spawn booted log show --predicate 'process == "App"' --last "${1:-30}s" --style compact 2>&1 | grep "Offcut CLI"
     exit 0
     ;;
   help|"")
-    echo "iPad Simulator CLI for QCut"
+    echo "iPad Simulator CLI for Offcut"
     echo ""
     echo "Usage: $0 <command> [args]"
     echo ""
@@ -130,4 +130,4 @@ esac
 
 # Show result from logs after a brief delay
 sleep 1
-xcrun simctl spawn booted log show --predicate 'process == "App"' --last 3s --style compact 2>&1 | grep "QCut CLI" | tail -5
+xcrun simctl spawn booted log show --predicate 'process == "App"' --last 3s --style compact 2>&1 | grep "Offcut CLI" | tail -5

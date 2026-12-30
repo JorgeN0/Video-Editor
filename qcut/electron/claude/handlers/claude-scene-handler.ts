@@ -1,18 +1,15 @@
 /**
  * Claude Scene Detection Handler
- * Detects scene/shot boundaries using FFmpeg scene filter (Tier 1)
- * and optionally enriches with AI analysis (Tier 2).
+ * Detects scene/shot boundaries with a local shot-split model or the
+ * FFmpeg scene filter.
  */
 
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
-import { app } from "electron";
+import { existsSync } from "node:fs";
 import { getMediaInfo } from "./claude-media-handler.js";
 import { claudeLog } from "../utils/logger.js";
 import { sanitizeProjectId } from "../utils/helpers.js";
 import { getFFmpegPath } from "../../ffmpeg/utils.js";
-import { getDecryptedApiKeys } from "../../api-key-handler.js";
 import {
 	detectShotsWithOnnxEngine,
 	inspectOnnxEngine,
@@ -60,7 +57,7 @@ async function resolveVideoForScene(
 }
 
 /**
- * Tier 1: Detect scene boundaries using FFmpeg's built-in scene filter.
+ * Detect scene boundaries using FFmpeg's built-in scene filter.
  * Parses showinfo output for timestamps where scene score exceeds threshold.
  */
 export function detectScenesWithFFmpeg(
@@ -172,151 +169,6 @@ export function parseShowInfoOutput(stderr: string): SceneBoundary[] {
 	return deduped;
 }
 
-/**
- * Extract a single frame at a given timestamp for AI analysis.
- */
-function extractFrameAtTimestamp(
-	videoPath: string,
-	timestamp: number,
-	outputPath: string
-): Promise<void> {
-	const ffmpegPath = getFFmpegPath();
-
-	return new Promise((resolve, reject) => {
-		const proc = spawn(
-			ffmpegPath,
-			[
-				"-ss",
-				String(timestamp),
-				"-i",
-				videoPath,
-				"-vframes",
-				"1",
-				"-q:v",
-				"5",
-				"-y",
-				outputPath,
-			],
-			{ windowsHide: true, stdio: ["ignore", "pipe", "pipe"] }
-		);
-
-		let settled = false;
-		const timer = setTimeout(() => {
-			if (!settled) {
-				settled = true;
-				try {
-					proc.kill("SIGTERM");
-				} catch {
-					/* ignore */
-				}
-				reject(new Error("Frame extraction timed out"));
-			}
-		}, 15_000);
-
-		proc.on("close", (code) => {
-			if (settled) return;
-			settled = true;
-			clearTimeout(timer);
-			if (code === 0) resolve();
-			else reject(new Error(`Frame extraction failed (code ${code})`));
-		});
-
-		proc.on("error", (err) => {
-			if (settled) return;
-			settled = true;
-			clearTimeout(timer);
-			reject(err);
-		});
-	});
-}
-
-/**
- * Tier 2: Enrich scene boundaries with AI descriptions using Gemini.
- * Extracts frames at each scene boundary and sends to Gemini for classification.
- */
-async function enrichWithAI(
-	videoPath: string,
-	scenes: SceneBoundary[],
-	model = "gemini-2.5-flash"
-): Promise<SceneBoundary[]> {
-	const keys = await getDecryptedApiKeys();
-	const apiKey = keys.geminiApiKey;
-	if (!apiKey) {
-		claudeLog.warn(HANDLER_NAME, "No Gemini API key; skipping AI enrichment");
-		return scenes;
-	}
-
-	// Load Gemini SDK
-	let GoogleGenerativeAI: any;
-	try {
-		const module = await import("@google/generative-ai");
-		GoogleGenerativeAI = module.GoogleGenerativeAI;
-	} catch {
-		const { join: pathJoin } = await import("node:path");
-		const modulePath = pathJoin(
-			process.resourcesPath,
-			"node_modules/@google/generative-ai/dist/index.js"
-		);
-		const module = await import(modulePath);
-		GoogleGenerativeAI = module.GoogleGenerativeAI;
-	}
-
-	const genAI = new GoogleGenerativeAI(apiKey);
-	const geminiModel = genAI.getGenerativeModel({
-		model,
-		generationConfig: { responseMimeType: "application/json" },
-	});
-
-	// Extract frames (max 20 for cost control)
-	const scenesToAnalyze = scenes.slice(0, 20);
-	const tempDir = join(app.getPath("temp"), "qcut-scene-frames");
-	if (!existsSync(tempDir)) {
-		mkdirSync(tempDir, { recursive: true });
-	}
-
-	const { readFile } = await import("node:fs/promises");
-
-	// Process in batches of 5 for parallelism
-	const batchSize = 5;
-	for (let i = 0; i < scenesToAnalyze.length; i += batchSize) {
-		const batch = scenesToAnalyze.slice(i, i + batchSize);
-		await Promise.all(
-			batch.map(async (scene) => {
-				const framePath = join(
-					tempDir,
-					`scene-${scene.timestamp.toFixed(3)}.jpg`
-				);
-				try {
-					await extractFrameAtTimestamp(videoPath, scene.timestamp, framePath);
-					if (!existsSync(framePath)) return;
-
-					const frameBuffer = await readFile(framePath);
-					const frameBase64 = frameBuffer.toString("base64");
-
-					const result = await geminiModel.generateContent([
-						`Analyze this video frame. Return JSON: {"description": "brief description", "shotType": "wide|medium|close-up|cutaway|unknown", "transitionType": "cut|dissolve|fade|unknown"}`,
-						{ inlineData: { mimeType: "image/jpeg", data: frameBase64 } },
-					]);
-
-					const text = result.response.text();
-					const parsed = JSON.parse(text);
-					scene.description = parsed.description || undefined;
-					scene.shotType = parsed.shotType || "unknown";
-					scene.transitionType = parsed.transitionType || "cut";
-				} catch (err) {
-					claudeLog.warn(
-						HANDLER_NAME,
-						`AI analysis failed for scene at ${scene.timestamp}s:`,
-						err
-					);
-				}
-			})
-		);
-	}
-
-	return scenes;
-}
-
 export const INVALID_SCENE_ENGINE_MESSAGE = `Invalid scene detection engine; expected one of ${SCENE_DETECTION_ENGINE_CHOICES.join(", ")}`;
 
 /** Whether each engine can run here, and the one `auto` would pick. */
@@ -426,12 +278,6 @@ export async function detectScenes(
 		throw new Error(INVALID_SCENE_ENGINE_MESSAGE);
 	}
 	if (
-		request.aiAnalysis !== undefined &&
-		typeof request.aiAnalysis !== "boolean"
-	) {
-		throw new Error("aiAnalysis must be a boolean");
-	}
-	if (
 		request.threshold !== undefined &&
 		requested !== "ffmpeg" &&
 		requested !== "auto"
@@ -482,12 +328,7 @@ export async function detectScenes(
 		`${engine} detected ${scenes.length} scene boundaries`
 	);
 
-	// 3. Tier 2: Optional AI analysis
-	if (request.aiAnalysis === true) {
-		scenes = await enrichWithAI(videoPath, scenes, request.model);
-	}
-
-	// 4. Compute statistics
+	// 3. Compute statistics
 	const totalScenes = scenes.length;
 	let averageShotDuration = 0;
 	if (durationSeconds !== undefined && totalScenes > 0) {
@@ -519,11 +360,3 @@ export async function detectScenes(
 		averageShotDuration,
 	};
 }
-
-// CommonJS export for compatibility
-module.exports = {
-	detectScenes,
-	detectScenesWithFFmpeg,
-	parseShowInfoOutput,
-	inspectSceneEngines,
-};

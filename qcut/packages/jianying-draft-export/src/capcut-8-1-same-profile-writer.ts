@@ -248,7 +248,8 @@ export async function writeCapCut81SameProfileContent({
 	if (await pathExists({ path: journalPath })) {
 		failCapCut81SameProfileWriteback({
 			code: "RECOVERY_REQUIRED",
-			message: "A previous QCut writeback transaction must be recovered first.",
+			message:
+				"A previous Offcut writeback transaction must be recovered first.",
 		});
 	}
 	const transactionId = randomUUID();
@@ -262,7 +263,7 @@ export async function writeCapCut81SameProfileContent({
 		if (getNodeErrorCode({ error }) === "EEXIST") {
 			failCapCut81SameProfileWriteback({
 				code: "WRITEBACK_ALREADY_RUNNING",
-				message: "Another QCut writeback transaction is already running.",
+				message: "Another Offcut writeback transaction is already running.",
 			});
 		}
 		throw error;

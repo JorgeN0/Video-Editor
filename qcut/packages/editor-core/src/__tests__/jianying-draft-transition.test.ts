@@ -189,7 +189,7 @@ describe("verified native CapCut transition mapping", () => {
 		expect(capCutBuild.issues).toContainEqual({
 			code: "CAPCUT_8_1_TRANSITION_DURATION_CANONICALIZED",
 			message:
-				"CapCut 8.1 uses its verified 466666µs native Dissolve duration instead of QCut's 500000µs duration.",
+				"CapCut 8.1 uses its verified 466666µs native Dissolve duration instead of Offcut's 500000µs duration.",
 			severity: "warning",
 			trackId: "track-1",
 		});
@@ -403,7 +403,7 @@ describe("verified native CapCut transition mapping", () => {
 				element.effectIds = ["effect-1"];
 			},
 			label: "effect",
-			message: "QCut effects are not represented in the plaintext baseline.",
+			message: "Offcut effects are not represented in the plaintext baseline.",
 		},
 		{
 			apply: ({ element }: { element: MediaElement }) => {
@@ -426,7 +426,7 @@ describe("verified native CapCut transition mapping", () => {
 				element.audioFadeIn = 0.25;
 			},
 			label: "advanced audio",
-			message: "Advanced QCut audio processing is not mapped yet.",
+			message: "Advanced Offcut audio processing is not mapped yet.",
 		},
 	])("blocks active $label state", ({ apply, message }) => {
 		const snapshot = createSnapshot();

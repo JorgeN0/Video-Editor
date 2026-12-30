@@ -12,11 +12,11 @@ function findLatestDmg(): string {
 		throw new Error(`dist-electron not found: ${distDir}`);
 	}
 	const candidates = readdirSync(distDir)
-		.filter((f) => /^QCut.*\.dmg$/i.test(f))
+		.filter((f) => /^Offcut.*\.dmg$/i.test(f))
 		.map((f) => ({ f, mtime: statSync(join(distDir, f)).mtimeMs }))
 		.sort((a, b) => b.mtime - a.mtime);
 	if (candidates.length === 0) {
-		throw new Error(`no QCut*.dmg in ${distDir}`);
+		throw new Error(`no Offcut*.dmg in ${distDir}`);
 	}
 	return join(distDir, candidates[0].f);
 }

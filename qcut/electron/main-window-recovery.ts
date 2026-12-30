@@ -1,7 +1,7 @@
 /**
  * Brings back the editor window when an API request needs one.
  *
- * On macOS QCut keeps running after its last window closes, and the editor
+ * On macOS Offcut keeps running after its last window closes, and the editor
  * API keeps answering from the utility process. Every command that talks to
  * the editor then failed with "No active window" until someone clicked the
  * Dock icon. Now such a request reopens the window the way the Dock does and
@@ -24,7 +24,7 @@ const READY_POLL_MS = 100;
 const RENDERER_READY_EXPRESSION = "window.__qcutClaudeBridgeReady === true";
 
 const REOPEN_PENDING_MESSAGE =
-	"QCut is still reopening its window; retry the command in a moment.";
+	"Offcut is still reopening its window; retry the command in a moment.";
 
 export interface MainWindowState {
 	hasWindow: boolean;
@@ -83,7 +83,7 @@ async function waitUntilEditorReady({
 	while (Date.now() < deadline) {
 		if (win.isDestroyed()) {
 			throw new Error(
-				"QCut's window closed before the editor finished loading"
+				"Offcut's window closed before the editor finished loading"
 			);
 		}
 		try {
@@ -103,7 +103,7 @@ async function waitUntilEditorReady({
 		await delay(Math.min(READY_POLL_MS, Math.max(0, deadline - Date.now())));
 	}
 	throw new Error(
-		`QCut's editor was not ready within ${Number((timeoutMs / 1000).toFixed(1))}s. Retry the command.`
+		`Offcut's editor was not ready within ${Number((timeoutMs / 1000).toFixed(1))}s. Retry the command.`
 	);
 }
 
@@ -137,7 +137,7 @@ async function reopenMainWindow({
 }): Promise<BrowserWindow> {
 	create();
 	const win = findOpenWindow();
-	if (!win) throw new Error("QCut could not reopen its window");
+	if (!win) throw new Error("Offcut could not reopen its window");
 	await waitUntilEditorReady({
 		win,
 		deadline: Date.now() + REOPEN_TIMEOUT_MS,
@@ -175,7 +175,7 @@ export async function ensureMainWindow({
 	const create = createMainWindow;
 	if (!create) {
 		throw new Error(
-			"No active window: QCut's window is closed. Reopen it (click QCut in the Dock) and retry."
+			"No active window: Offcut's window is closed. Reopen it (click Offcut in the Dock) and retry."
 		);
 	}
 	reopening = reopenMainWindow({ create }).finally(() => {

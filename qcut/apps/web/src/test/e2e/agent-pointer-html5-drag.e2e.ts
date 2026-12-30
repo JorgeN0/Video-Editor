@@ -4,7 +4,7 @@
  * Media panel items are HTML5 drag sources (`application/x-media-item`) and
  * the timeline track only accepts drops through `dataTransfer`, so a
  * mouse-only pointer drag cannot place a clip. This test drives the real CLI
- * against an isolated QCut instance and asserts that
+ * against an isolated Offcut instance and asserts that
  * `editor:pointer:drag --dnd html5` intercepts the page's drag through CDP,
  * replays it as drag events, and lands one timeline element.
  */
@@ -257,7 +257,7 @@ isolatedElectronTest.describe("Agent pointer HTML5 drag-and-drop", () => {
 						"999999",
 					],
 				})
-			).rejects.toThrow(/No QCut window with id 999999/);
+			).rejects.toThrow(/No Offcut window with id 999999/);
 
 			// External file drop: drop a PNG on the media library through CDP DragData.files.
 			const mediaItemsBefore = await page

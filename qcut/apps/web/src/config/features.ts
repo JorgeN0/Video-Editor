@@ -1,4 +1,4 @@
-// Feature flags configuration for QCut
+// Feature flags configuration for Offcut
 // Default all experimental features to false for safety
 
 export const FEATURES = {
@@ -51,7 +51,7 @@ export const EFFECTS_ENABLED = isFeatureEnabled("VIDEO_EFFECTS");
 
 // Development helper to list all features
 export const listFeatures = () => {
-	console.log("=== QCut Feature Flags ===");
+	console.log("=== Offcut Feature Flags ===");
 	Object.entries(FEATURES).forEach(([key, config]) => {
 		const enabled = isFeatureEnabled(key as keyof typeof FEATURES);
 		console.log(

@@ -13,7 +13,7 @@ import {
 /**
  * How long to wait for a toggle to settle before calling it a failure.
  *
- * Every toggle QCut ships is React-controlled, so the control renders its
+ * Every toggle Offcut ships is React-controlled, so the control renders its
  * state from props and cannot change it inside `click()`: React commits in a
  * microtask. Reading the state back on the next line therefore always returns
  * the pre-click value, which is why this command used to answer `check_failed`

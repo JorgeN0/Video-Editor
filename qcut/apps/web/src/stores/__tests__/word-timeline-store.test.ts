@@ -1,6 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { initPlatform } from "@qcut/platform-core";
-import { createDesktopAdapter } from "@qcut/platform-desktop";
+import { beforeEach, describe, expect, it } from "vitest";
 import { useWordTimelineStore } from "../timeline/word-timeline-store";
 import {
 	WORD_FILTER_STATE,
@@ -27,6 +25,16 @@ function createMockJson({
 	};
 }
 
+function createFillerJson(): RawWordTimelineJson {
+	const json = createMockJson();
+	return {
+		...json,
+		words: json.words.map((word, index) =>
+			index === 0 ? { ...word, text: "Um," } : word
+		),
+	};
+}
+
 function loadMockData({
 	json,
 	fileName = "test.json",
@@ -42,16 +50,6 @@ function loadMockData({
 describe("WordTimelineStore", () => {
 	beforeEach(() => {
 		useWordTimelineStore.getState().clearData();
-		Object.defineProperty(window, "electronAPI", {
-			writable: true,
-			value: {
-				analyzeFillers: vi.fn().mockResolvedValue({
-					filteredWordIds: [{ id: "word-0", reason: "filler word" }],
-					provider: "pattern",
-				}),
-			},
-		});
-		initPlatform(createDesktopAdapter());
 	});
 
 	it("loads data and defaults all words to filterState=none", () => {
@@ -189,18 +187,21 @@ describe("WordTimelineStore", () => {
 		expect(exportWords.map((word) => word.id)).toEqual(["word-4"]);
 	});
 
-	it("runs AI analysis and marks AI suggestions", async () => {
-		loadMockData();
+	it("marks filler words as suggestions", () => {
+		loadMockData({ json: createFillerJson() });
 
-		await useWordTimelineStore.getState().analyzeFillers();
+		useWordTimelineStore.getState().analyzeFillers();
 		const word = useWordTimelineStore.getState().getWordById("word-0");
 
 		expect(word?.filterState).toBe(WORD_FILTER_STATE.AI);
 		expect(word?.filterReason).toBe("filler word");
+		expect(
+			useWordTimelineStore.getState().getWordById("word-2")?.filterState
+		).toBe(WORD_FILTER_STATE.NONE);
 	});
 
-	it("resets filters and re-runs AI analysis", async () => {
-		loadMockData();
+	it("resets filters and re-runs filler detection", async () => {
+		loadMockData({ json: createFillerJson() });
 		const store = useWordTimelineStore.getState();
 		store.setFilterState("word-2", WORD_FILTER_STATE.USER_REMOVE);
 

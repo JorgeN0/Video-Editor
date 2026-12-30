@@ -332,7 +332,7 @@ export function createStickerSemanticDowngradeIssue({
 		code: "STICKER_EXPORTED_AS_IMAGE_OVERLAY",
 		severity: "warning",
 		message:
-			"Local QCut sticker is exported as an editable photo overlay, not a native JianYing resource sticker; accept this semantic downgrade before writing.",
+			"Local Offcut sticker is exported as an editable photo overlay, not a native JianYing resource sticker; accept this semantic downgrade before writing.",
 		elementId: element.id,
 		mediaId: element.mediaId,
 		trackId: track.id,

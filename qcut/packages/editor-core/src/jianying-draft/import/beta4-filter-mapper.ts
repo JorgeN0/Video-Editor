@@ -5,12 +5,12 @@ import type {
 import type { RawGraphMaterialNode } from "./graph-reader.js";
 
 /**
- * JianYing native filter resource ids → QCut's fitted recipe presets (L6).
+ * JianYing native filter resource ids → Offcut's fitted recipe presets (L6).
  * Ids and titles come from the local ressdk_db catalog (http_cache
  * effect_item_list, effect_type 12, read 2026-08-19); presets are the
  * committed `jy-*` FilterPreset recipes in
  * apps/web/src/lib/filters/jianying-parity/ (least-squares fitted, machine
- * independent). The table stores only id → QCut preset references — no
+ * independent). The table stores only id → Offcut preset references — no
  * JianYing assets. Names with two catalog ids (去雾, 黑金) list both; the
  * material's name must still match exactly. Unknown ids keep today's opaque
  * path.
@@ -321,7 +321,7 @@ export interface MappedBeta4SegmentFilter {
 }
 
 /**
- * Maps one segment-attached beta4 filter material onto a fitted QCut recipe.
+ * Maps one segment-attached beta4 filter material onto a fitted Offcut recipe.
  *
  * Shape contract (fixture-defined; no plaintext beta4 filter draft exists
  * locally to fingerprint, so anything off-contract simply stays opaque and
@@ -368,7 +368,7 @@ export function mapBeta4SegmentFilter({
 			fidelityEvidence:
 				"least-squares fitted FilterLutRecipe (apps/web jianying-parity presets; capture-vs-recipe residual 3-8 RMSE/255 at intensity 100, see filter-library parity tests)",
 		},
-		reason: `filter ${catalogued.name} maps to the fitted QCut recipe ${catalogued.presetId}`,
+		reason: `filter ${catalogued.name} maps to the fitted Offcut recipe ${catalogued.presetId}`,
 	};
 }
 

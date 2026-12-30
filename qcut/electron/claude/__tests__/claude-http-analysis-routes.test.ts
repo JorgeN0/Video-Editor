@@ -3,25 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createRouter } from "../utils/http-router";
 import { registerAnalysisRoutes } from "../http/claude-http-analysis-routes";
 
-vi.mock("../handlers/claude-analyze-handler.js", () => ({
-	analyzeVideo: vi.fn(async () => ({ success: true })),
-	listAnalyzeModels: vi.fn(async () => []),
-}));
-
-vi.mock("../handlers/claude-transcribe-handler.js", () => ({
-	transcribeMedia: vi.fn(async () => ({ words: [], duration: 0 })),
-	startTranscribeJob: vi.fn(() => ({ jobId: "transcribe_job_1" })),
-	getTranscribeJobStatus: vi.fn(() => null),
-	listTranscribeJobs: vi.fn(() => []),
-	cancelTranscribeJob: vi.fn(() => false),
-}));
-
 vi.mock("../handlers/claude-scene-handler.js", () => ({
 	detectScenes: vi.fn(async () => ({ scenes: [] })),
-}));
-
-vi.mock("../handlers/claude-vision-handler.js", () => ({
-	analyzeFrames: vi.fn(async () => ({ frames: [] })),
 }));
 
 vi.mock("../handlers/claude-filler-handler.js", () => ({
@@ -50,32 +33,6 @@ vi.mock("../handlers/claude-range-handler.js", () => ({
 	})),
 }));
 
-vi.mock("../handlers/claude-auto-edit-handler.js", () => ({
-	autoEdit: vi.fn(async () => ({
-		transcription: { wordCount: 0, duration: 0 },
-		analysis: {
-			fillerCount: 0,
-			silenceCount: 0,
-			totalFillerTime: 0,
-			totalSilenceTime: 0,
-		},
-		cuts: [],
-		applied: false,
-	})),
-	startAutoEditJob: vi.fn(() => ({ jobId: "local_job_1" })),
-	getAutoEditJobStatus: vi.fn(() => null),
-	listAutoEditJobs: vi.fn(() => []),
-	cancelAutoEditJob: vi.fn(() => false),
-}));
-
-vi.mock("../handlers/claude-suggest-handler.js", () => ({
-	suggestCuts: vi.fn(async () => ({ suggestions: [] })),
-	startSuggestJob: vi.fn(() => ({ jobId: "suggest_job_1" })),
-	getSuggestJobStatus: vi.fn(() => null),
-	listSuggestJobs: vi.fn(() => []),
-	cancelSuggestJob: vi.fn(() => false),
-}));
-
 vi.mock("../claude-operation-log.js", () => ({
 	logOperation: vi.fn(),
 }));
@@ -84,7 +41,6 @@ vi.mock("../handlers/claude-media-handler.js", () => ({
 	getMediaInfo: vi.fn(async () => null),
 }));
 
-import * as autoEditHandler from "../handlers/claude-auto-edit-handler.js";
 import * as cutsHandler from "../handlers/claude-cuts-handler.js";
 import * as rangeHandler from "../handlers/claude-range-handler.js";
 
@@ -242,46 +198,6 @@ async function startRoutesServer({
 }
 
 describe("registerAnalysisRoutes proxy hooks", () => {
-	it("uses accessor.startAutoEditJob when provided", async () => {
-		const mockWindow = {
-			webContents: { send: vi.fn() },
-		} as unknown as Electron.BrowserWindow;
-		const startAutoEditJobProxy = vi.fn(async () => ({ jobId: "proxy_job_1" }));
-
-		const { fetchJson } = await startRoutesServer({
-			accessor: {
-				getWindow: () => mockWindow,
-				startAutoEditJob: startAutoEditJobProxy,
-			},
-		});
-
-		const response = await fetchJson(
-			"/api/claude/timeline/proj_1/auto-edit/start",
-			{
-				method: "POST",
-				body: JSON.stringify({
-					elementId: "el_1",
-					mediaId: "media_1",
-					removeFillers: true,
-				}),
-			}
-		);
-
-		expect(response.status).toBe(200);
-		expect((response.body as { success: boolean }).success).toBe(true);
-		expect((response.body as { data: { jobId: string } }).data.jobId).toBe(
-			"proxy_job_1"
-		);
-		expect(startAutoEditJobProxy).toHaveBeenCalledWith(
-			"proj_1",
-			expect.objectContaining({
-				elementId: "el_1",
-				mediaId: "media_1",
-				removeFillers: true,
-			})
-		);
-		expect(autoEditHandler.startAutoEditJob).not.toHaveBeenCalled();
-	});
 
 	it("checks a snap's frameAlign, edge and edgeOffsets before asking the editor", async () => {
 		const mockWindow = {

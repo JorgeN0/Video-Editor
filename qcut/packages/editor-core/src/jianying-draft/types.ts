@@ -50,7 +50,7 @@ export interface QCutDraftExportProject {
 
 /**
  * Renderer-owned, serializable source of truth for draft export.
- * Timeline durations must come from QCut's playback-aware timing helpers.
+ * Timeline durations must come from Offcut's playback-aware timing helpers.
  */
 export interface QCutDraftExportSnapshotV1 {
 	schemaVersion: 1;

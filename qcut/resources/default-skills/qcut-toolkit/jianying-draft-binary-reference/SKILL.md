@@ -57,15 +57,15 @@ Report each claim with:
 - evidence tier: `runtime-observed`, `static-strong`, `architecture-only`, or
   `unresolved`;
 - alternative explanations and the next read-only check;
-- whether the result is stable enough to inform QCut interoperability code.
+- whether the result is stable enough to inform Offcut interoperability code.
 
 ## Boundaries
 
 - Never commit or upload Jianying binaries, drafts, databases, cached packages,
   key stores, decrypted payloads, or proprietary assets.
 - Never edit files below the Jianying project root or application bundle.
-- Keep evidence in an ignored scratch directory outside the QCut repository.
+- Keep evidence in an ignored scratch directory outside the Offcut repository.
 - Prefer Jianying-created plaintext subdrafts and backups over decryption work.
-- Reimplement observed behavior in original QCut code; do not copy proprietary
+- Reimplement observed behavior in original Offcut code; do not copy proprietary
   implementation material.
 - A library being loaded does not prove it handled a particular draft operation.

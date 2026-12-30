@@ -16,13 +16,9 @@ import {
 import { useExportStore } from "@/stores/export-store";
 import { platform } from "@qcut/platform-core";
 
-const propertiesPanelTabs: Record<
-	string,
-	"properties" | "export" | "settings"
-> = {
+const propertiesPanelTabs: Record<string, "properties" | "export"> = {
 	properties: "properties",
 	export: "export",
-	"api-keys": "settings",
 };
 
 /**
@@ -38,7 +34,7 @@ export function setupClaudeUiBridge(): void {
 
 	bridge.onSwitchPanelRequest((data) => {
 		try {
-			// Handle properties panel sub-tabs (Properties, Export, API Keys)
+			// Handle properties panel sub-tabs (Properties, Export)
 			const propTab = propertiesPanelTabs[data.panel];
 			if (propTab) {
 				useExportStore.getState().setPanelView(propTab);
@@ -64,15 +60,6 @@ export function setupClaudeUiBridge(): void {
 
 			store.setActiveGroup(group);
 			store.setActiveTab(panelTab);
-
-			// Switch inner tab if requested (e.g. moyin sub-tabs)
-			if (data.tab) {
-				window.dispatchEvent(
-					new CustomEvent("moyin:switch-tab", {
-						detail: { tab: data.tab },
-					})
-				);
-			}
 
 			bridge.sendSwitchPanelResponse(data.requestId, {
 				switched: true,

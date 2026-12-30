@@ -1,20 +1,14 @@
-import { assetManifestVersionKey } from "@qcut/editor-core";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { CachedAssetResource } from "@/lib/assets/asset-resource-cache";
-import type { AssetResourceCacheStorage } from "@/lib/assets/asset-resource-cache";
 import type { TextAnimationsV1, TextElement } from "@/types/timeline";
 import { describe, expect, it, vi } from "vitest";
 import {
-	downloadTextTemplateResource,
 	loadTextTemplatePackageSource,
-	loadTextTemplateThumbnailBlob,
 	parseTextTemplatePackage,
 	resolveTextTemplatePackForTimeline,
 	resolveTextTemplateForTimeline,
-	textAssetFetchWithBundledFallback,
 } from "../text-template-resource";
 import { buildTextTemplatePack } from "../text-template-packs";
 import {
@@ -28,26 +22,6 @@ const REPO_ROOT = join(
 	dirname(fileURLToPath(import.meta.url)),
 	"../../../../../.."
 );
-
-class MemoryAssetCache implements AssetResourceCacheStorage {
-	readonly resources = new Map<string, CachedAssetResource>();
-
-	async get({ cacheKey }: { cacheKey: string }) {
-		return this.resources.get(cacheKey) ?? null;
-	}
-
-	async put({ resource }: { resource: CachedAssetResource }) {
-		this.resources.set(resource.cacheKey, resource);
-	}
-
-	async remove({ cacheKey }: { cacheKey: string }) {
-		this.resources.delete(cacheKey);
-	}
-
-	async list() {
-		return [...this.resources.values()];
-	}
-}
 
 const CANONICAL_SCALE_TEXT_ANIMATIONS = {
 	schemaVersion: 1,
@@ -89,7 +63,6 @@ function textDefinition({
 		stylePresetId: "clean-white",
 		keywords: ["remote", "resource", "test"],
 		premium: false,
-		downloaded: false,
 		resource: {
 			assetId: "asset-remote-resource-test",
 			packageId: "package-remote-resource-test",
@@ -100,12 +73,6 @@ function textDefinition({
 		},
 		catalogVisible: true,
 	};
-}
-
-function remoteBody({ url }: { url: string }): string {
-	if (url.endsWith(".webp")) return "t".repeat(184);
-	if (url.endsWith(".qctext")) return "p".repeat(1024);
-	return "s".repeat(1024);
 }
 
 function checksum({ value }: { value: string }): string {
@@ -292,360 +259,7 @@ function padJsonTextToByteLength({
 	return `${text}${" ".repeat(targetBytes - byteLength)}`;
 }
 
-describe("downloadTextTemplateResource", () => {
-	it("downloads remote thumbnail, source, and package files through the asset cache", async () => {
-		const storage = new MemoryAssetCache();
-		const progress: number[] = [];
-		const fetchImpl = vi.fn<typeof fetch>(async (input) => {
-			const body = remoteBody({ url: String(input) });
-			return Promise.resolve(
-				new Response(body, {
-					headers: { "content-type": "text/plain" },
-					status: 200,
-				})
-			);
-		});
-
-		const result = await downloadTextTemplateResource({
-			definition: textDefinition(),
-			fetchImpl,
-			onProgress: ({ progress: value }) => progress.push(value),
-			storage,
-		});
-
-		expect(result).toEqual({
-			cacheKey: "text-template:asset-remote-resource-test@1",
-			cacheHitCount: 0,
-			cachedBytes: 2232,
-			cachedFileCount: 3,
-			files: [
-				expect.objectContaining({
-					byteSize: 184,
-					cacheKey: "text-template:asset-remote-resource-test@1:thumbnail:0",
-					checksumSha256: checksum({ value: "t".repeat(184) }),
-					fromCache: false,
-					role: "thumbnail",
-					sourceUrl:
-						"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/thumbnail.webp",
-					url: "https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/thumbnail.webp",
-				}),
-				expect.objectContaining({
-					byteSize: 1024,
-					cacheKey: "text-template:asset-remote-resource-test@1:source:1",
-					checksumSha256: checksum({ value: "s".repeat(1024) }),
-					fromCache: false,
-					role: "source",
-					sourceUrl:
-						"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.json",
-					url: "https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.json",
-				}),
-				expect.objectContaining({
-					byteSize: 1024,
-					cacheKey: "text-template:asset-remote-resource-test@1:package:2",
-					checksumSha256: checksum({ value: "p".repeat(1024) }),
-					fromCache: false,
-					role: "package",
-					sourceUrl:
-						"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.qctext",
-					url: "https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.qctext",
-				}),
-			],
-			packageUrl:
-				"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.qctext",
-			sourceUrl:
-				"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.json",
-			thumbnailUrl:
-				"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/thumbnail.webp",
-		});
-		expect(fetchImpl).toHaveBeenCalledTimes(3);
-		expect([...storage.resources.keys()].sort()).toEqual([
-			"text-template:asset-remote-resource-test@1:package:2",
-			"text-template:asset-remote-resource-test@1:source:1",
-			"text-template:asset-remote-resource-test@1:thumbnail:0",
-		]);
-		expect(progress.at(-1)).toBe(1);
-	});
-
-	it("falls back to bundled text asset files when remote asset requests fail", async () => {
-		const storage = new MemoryAssetCache();
-		const requestedUrls: string[] = [];
-		const fetchImpl = vi.fn<typeof fetch>(async (input) => {
-			const url = String(input);
-			requestedUrls.push(url);
-			if (url.startsWith("/text-assets/")) {
-				const body = remoteBody({ url });
-				return Promise.resolve(
-					new Response(body, {
-						headers: { "content-type": "text/plain" },
-						status: 200,
-					})
-				);
-			}
-			return Promise.resolve(new Response("missing", { status: 503 }));
-		});
-
-		await expect(
-			downloadTextTemplateResource({
-				definition: textDefinition(),
-				fetchImpl,
-				storage,
-			})
-		).resolves.toMatchObject({
-			cacheHitCount: 0,
-			cachedBytes: 2232,
-			cachedFileCount: 3,
-			files: [
-				expect.objectContaining({
-					fromCache: false,
-					role: "thumbnail",
-					sourceUrl:
-						"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/thumbnail.webp",
-					url: "https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/thumbnail.webp",
-				}),
-				expect.objectContaining({
-					fromCache: false,
-					role: "source",
-					sourceUrl:
-						"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.json",
-					url: "https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.json",
-				}),
-				expect.objectContaining({
-					fromCache: false,
-					role: "package",
-					sourceUrl:
-						"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.qctext",
-					url: "https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.qctext",
-				}),
-			],
-		});
-		expect(requestedUrls).toEqual(
-			expect.arrayContaining([
-				"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/thumbnail.webp",
-				"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.json",
-				"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.qctext",
-				"/text-assets/package-remote-resource-test/plain@1/thumbnail.webp",
-				"/text-assets/package-remote-resource-test/plain@1/template.json",
-				"/text-assets/package-remote-resource-test/plain@1/template.qctext",
-			])
-		);
-		expect([...storage.resources.keys()].sort()).toEqual([
-			"text-template:asset-remote-resource-test@1:package:2",
-			"text-template:asset-remote-resource-test@1:source:1",
-			"text-template:asset-remote-resource-test@1:thumbnail:0",
-		]);
-	});
-
-	it("materializes bundled template files into the asset cache", async () => {
-		const definition = TEXT_TEMPLATE_DEFINITIONS.find(
-			(candidate) => candidate.category === "red" && !candidate.downloaded
-		);
-		if (!definition)
-			throw new Error("Expected a generated text template fixture");
-		const storage = new MemoryAssetCache();
-		const fetchImpl = vi.fn<typeof fetch>(async (input) =>
-			localTextAssetResponse({ url: String(input) })
-		);
-		const cacheKey = assetManifestVersionKey({
-			id: definition.resource?.assetId ?? `text-legacy-${definition.id}`,
-			kind: "text-template",
-			version: definition.resource?.version ?? 1,
-		});
-
-		await expect(
-			downloadTextTemplateResource({
-				definition,
-				fetchImpl,
-				storage,
-			})
-		).resolves.toMatchObject({
-			cacheHitCount: 0,
-			cachedFileCount: 3,
-			cacheKey,
-			files: [
-				expect.objectContaining({
-					checksumSha256: expect.stringMatching(/^[a-f\d]{64}$/),
-					fromCache: false,
-					role: "thumbnail",
-					sourceUrl: expect.stringMatching(
-						/^\/text-assets\/.+\/thumbnail\.webp$/
-					),
-				}),
-				expect.objectContaining({
-					checksumSha256: expect.stringMatching(/^[a-f\d]{64}$/),
-					fromCache: false,
-					role: "source",
-					sourceUrl: expect.stringMatching(
-						/^\/text-assets\/.+\/template\.json$/
-					),
-				}),
-				expect.objectContaining({
-					checksumSha256: expect.stringMatching(/^[a-f\d]{64}$/),
-					fromCache: false,
-					role: "package",
-					sourceUrl: expect.stringMatching(
-						/^\/text-assets\/.+\/template\.qctext$/
-					),
-				}),
-			],
-		});
-		expect(fetchImpl).toHaveBeenCalledTimes(3);
-		expect([...storage.resources.keys()].sort()).toEqual([
-			`${cacheKey}:package:2`,
-			`${cacheKey}:source:1`,
-			`${cacheKey}:thumbnail:0`,
-		]);
-
-		fetchImpl.mockClear();
-		await expect(
-			downloadTextTemplateResource({
-				definition,
-				fetchImpl,
-				storage,
-			})
-		).resolves.toMatchObject({
-			cacheHitCount: 3,
-			files: [
-				expect.objectContaining({ fromCache: true, role: "thumbnail" }),
-				expect.objectContaining({ fromCache: true, role: "source" }),
-				expect.objectContaining({ fromCache: true, role: "package" }),
-			],
-		});
-		expect(fetchImpl).not.toHaveBeenCalled();
-	});
-
-	it("reports cache hits when remote files are already cached", async () => {
-		const definition = textDefinition();
-		const storage = new MemoryAssetCache();
-		const resources = [
-			{
-				cacheKey: "text-template:asset-remote-resource-test@1:thumbnail:0",
-				role: "thumbnail" as const,
-				sourceUrl:
-					"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/thumbnail.webp",
-				value: "t".repeat(184),
-			},
-			{
-				cacheKey: "text-template:asset-remote-resource-test@1:source:1",
-				role: "source" as const,
-				sourceUrl:
-					"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.json",
-				value: "s".repeat(1024),
-			},
-			{
-				cacheKey: "text-template:asset-remote-resource-test@1:package:2",
-				role: "package" as const,
-				sourceUrl:
-					"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.qctext",
-				value: "p".repeat(1024),
-			},
-		];
-		for (const [fileIndex, resource] of resources.entries()) {
-			storage.resources.set(resource.cacheKey, {
-				assetIdentity: "text-template:asset-remote-resource-test",
-				assetKey: "text-template:asset-remote-resource-test@1",
-				blob: new Blob([resource.value]),
-				byteSize: resource.value.length,
-				cacheKey: resource.cacheKey,
-				cachedAt: 1,
-				checksumSha256: checksum({ value: resource.value }),
-				fileIndex,
-				lastAccessedAt: 1,
-				mimeType: "text/plain",
-				role: resource.role,
-				sourceUrl: resource.sourceUrl,
-				version: 1,
-			});
-		}
-		const fetchImpl = vi.fn<typeof fetch>();
-
-		await expect(
-			downloadTextTemplateResource({
-				definition,
-				fetchImpl,
-				storage,
-			})
-		).resolves.toMatchObject({
-			cacheHitCount: 3,
-			cachedBytes: 2232,
-			cachedFileCount: 3,
-			files: [
-				expect.objectContaining({ fromCache: true, role: "thumbnail" }),
-				expect.objectContaining({ fromCache: true, role: "source" }),
-				expect.objectContaining({ fromCache: true, role: "package" }),
-			],
-		});
-		expect(fetchImpl).not.toHaveBeenCalled();
-	});
-
-	it("falls back to bundled text asset files when the CDN is unavailable", async () => {
-		const requestedUrls: string[] = [];
-		const fetchImpl = vi.fn<typeof fetch>(async (input) => {
-			const url = String(input);
-			requestedUrls.push(url);
-			if (url.startsWith("https://assets.qcut.app/")) {
-				return new Response("cdn unavailable", { status: 503 });
-			}
-			return new Response(remoteBody({ url }), {
-				headers: { "content-type": "text/plain" },
-				status: 200,
-			});
-		});
-
-		await expect(
-			downloadTextTemplateResource({
-				definition: textDefinition(),
-				fetchImpl,
-				storage: new MemoryAssetCache(),
-			})
-		).resolves.toMatchObject({
-			cacheHitCount: 0,
-			cachedBytes: 2232,
-			cachedFileCount: 3,
-			files: [
-				expect.objectContaining({
-					fromCache: false,
-					role: "thumbnail",
-					sourceUrl:
-						"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/thumbnail.webp",
-				}),
-				expect.objectContaining({
-					fromCache: false,
-					role: "source",
-					sourceUrl:
-						"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.json",
-				}),
-				expect.objectContaining({
-					fromCache: false,
-					role: "package",
-					sourceUrl:
-						"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.qctext",
-				}),
-			],
-		});
-		expect(requestedUrls).toEqual(
-			expect.arrayContaining([
-				"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/thumbnail.webp",
-				"/text-assets/package-remote-resource-test/plain@1/thumbnail.webp",
-				"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.json",
-				"/text-assets/package-remote-resource-test/plain@1/template.json",
-				"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.qctext",
-				"/text-assets/package-remote-resource-test/plain@1/template.qctext",
-			])
-		);
-	});
-
-	it("leaves non-QCut remote asset requests on the original response path", async () => {
-		const wrappedFetch = textAssetFetchWithBundledFallback({
-			fetchImpl: vi.fn<typeof fetch>(
-				async () => new Response("missing", { status: 404 })
-			),
-		});
-
-		await expect(
-			wrappedFetch("https://cdn.example.com/text-assets/demo/template.qctext")
-		).resolves.toMatchObject({ ok: false, status: 404 });
-	});
-
+describe("text template packages", () => {
 	it("parses qctext package template payloads", () => {
 		const definition = textDefinition();
 
@@ -691,7 +305,7 @@ describe("downloadTextTemplateResource", () => {
 					},
 				}),
 			})
-		).toThrow("Unsupported QCut text animation schema version: 2");
+		).toThrow("Unsupported Offcut text animation schema version: 2");
 	});
 
 	it("parses qctext package companion resource manifests", () => {
@@ -734,7 +348,7 @@ describe("downloadTextTemplateResource", () => {
 			parseTextTemplatePackage({
 				text: packageText({ definition, includeResources: false }),
 			})
-		).toThrow("Invalid QCut text template package resources");
+		).toThrow("Invalid Offcut text template package resources");
 	});
 
 	it("rejects qctext packages with incomplete companion resources", () => {
@@ -757,7 +371,7 @@ describe("downloadTextTemplateResource", () => {
 				}),
 			})
 		).toThrow(
-			"Incomplete QCut text template package resources: missing source"
+			"Incomplete Offcut text template package resources: missing source"
 		);
 	});
 
@@ -788,7 +402,9 @@ describe("downloadTextTemplateResource", () => {
 					],
 				}),
 			})
-		).toThrow("Duplicate QCut text template package resource role: thumbnail");
+		).toThrow(
+			"Duplicate Offcut text template package resource role: thumbnail"
+		);
 	});
 
 	it("parses qctext package template pack payloads", () => {
@@ -849,9 +465,7 @@ describe("downloadTextTemplateResource", () => {
 	});
 
 	it("loads bundled package files through fetch", async () => {
-		const definition = TEXT_TEMPLATE_DEFINITIONS.find(
-			(candidate) => candidate.downloaded
-		);
+		const definition = TEXT_TEMPLATE_DEFINITIONS[0];
 		if (!definition)
 			throw new Error("Expected a bundled text template fixture");
 		const fetchImpl = vi.fn<typeof fetch>(async (input) =>
@@ -862,7 +476,6 @@ describe("downloadTextTemplateResource", () => {
 			loadTextTemplatePackageSource({
 				definition,
 				fetchImpl,
-				storage: new MemoryAssetCache(),
 			})
 		).resolves.toMatchObject({
 			template: {
@@ -870,51 +483,8 @@ describe("downloadTextTemplateResource", () => {
 			},
 		});
 		expect(fetchImpl).toHaveBeenCalledWith(
-			expect.stringMatching(/^\/text-assets\/.+\/template\.qctext$/),
-			expect.any(Object)
+			expect.stringMatching(/^\/text-assets\/.+\/template\.qctext$/)
 		);
-	});
-
-	it("loads remote package files from the asset cache without another request", async () => {
-		const definition = textDefinition({ sizeKb: 2 });
-		const storage = new MemoryAssetCache();
-		const packageBody = padJsonTextToByteLength({
-			targetBytes: 2048,
-			text: packageText({ content: "IndexedDB package", definition }),
-		});
-		storage.resources.set(
-			"text-template:asset-remote-resource-test@1:package:2",
-			{
-				assetIdentity: "text-template:asset-remote-resource-test",
-				assetKey: "text-template:asset-remote-resource-test@1",
-				blob: new Blob([packageBody]),
-				byteSize: packageBody.length,
-				cacheKey: "text-template:asset-remote-resource-test@1:package:2",
-				cachedAt: 1,
-				checksumSha256: checksum({ value: packageBody }),
-				fileIndex: 2,
-				lastAccessedAt: 1,
-				mimeType: "application/vnd.qcut.text-template+json",
-				role: "package",
-				sourceUrl:
-					"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.qctext",
-				version: 1,
-			}
-		);
-		const fetchImpl = vi.fn<typeof fetch>();
-
-		await expect(
-			loadTextTemplatePackageSource({
-				definition,
-				fetchImpl,
-				storage,
-			})
-		).resolves.toMatchObject({
-			template: {
-				content: "IndexedDB package",
-			},
-		});
-		expect(fetchImpl).not.toHaveBeenCalled();
 	});
 
 	it("rejects package resource manifests that drift from asset files at runtime", async () => {
@@ -957,90 +527,13 @@ describe("downloadTextTemplateResource", () => {
 			loadTextTemplatePackageSource({
 				definition,
 				fetchImpl,
-				storage: new MemoryAssetCache(),
 			})
 		).rejects.toThrow(
 			"Text template package resource mismatch for asset-remote-resource-test: source.byteSize"
 		);
 	});
 
-	it("loads remote thumbnail blobs from the asset cache without another request", async () => {
-		const definition = textDefinition();
-		const storage = new MemoryAssetCache();
-		const thumbnailBody = "cached thumbnail".padEnd(184);
-		storage.resources.set(
-			"text-template:asset-remote-resource-test@1:thumbnail:0",
-			{
-				assetIdentity: "text-template:asset-remote-resource-test",
-				assetKey: "text-template:asset-remote-resource-test@1",
-				blob: new Blob([thumbnailBody]),
-				byteSize: 184,
-				cacheKey: "text-template:asset-remote-resource-test@1:thumbnail:0",
-				cachedAt: 1,
-				checksumSha256: checksum({ value: thumbnailBody }),
-				fileIndex: 0,
-				lastAccessedAt: 1,
-				mimeType: "image/webp",
-				role: "thumbnail",
-				sourceUrl:
-					"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/thumbnail.webp",
-				version: 1,
-			}
-		);
-		const fetchImpl = vi.fn<typeof fetch>();
-
-		await expect(
-			loadTextTemplateThumbnailBlob({
-				definition,
-				fetchImpl,
-				storage,
-			}).then((blob) => blob?.text())
-		).resolves.toBe(thumbnailBody);
-		expect(fetchImpl).not.toHaveBeenCalled();
-	});
-
-	it("loads remote package files from bundled fallback when the CDN is unavailable", async () => {
-		const definition = textDefinition({ sizeKb: 2 });
-		const packageBody = padJsonTextToByteLength({
-			targetBytes: 2048,
-			text: packageText({ content: "Bundled fallback package", definition }),
-		});
-		const fetchImpl = vi.fn<typeof fetch>(async (input) => {
-			const url = String(input);
-			if (url.startsWith("https://assets.qcut.app/")) {
-				return new Response("cdn unavailable", { status: 503 });
-			}
-			return new Response(packageBody, {
-				headers: {
-					"content-length": String(packageBody.length),
-					"content-type": "application/vnd.qcut.text-template+json",
-				},
-				status: 200,
-			});
-		});
-
-		await expect(
-			loadTextTemplatePackageSource({
-				definition,
-				fetchImpl,
-				storage: new MemoryAssetCache(),
-			})
-		).resolves.toMatchObject({
-			template: {
-				content: "Bundled fallback package",
-			},
-		});
-		expect(fetchImpl).toHaveBeenCalledWith(
-			"https://assets.qcut.app/text-assets/package-remote-resource-test/plain@1/template.qctext",
-			expect.any(Object)
-		);
-		expect(fetchImpl).toHaveBeenCalledWith(
-			"/text-assets/package-remote-resource-test/plain@1/template.qctext",
-			expect.any(Object)
-		);
-	});
-
-	it("resolves timeline templates from package payloads when enabled", async () => {
+	it("resolves timeline templates from package payloads", async () => {
 		const definition = textDefinition({ sizeKb: 2 });
 		const fallbackTemplate = buildTextTemplate({ definition });
 		const packageBody = padJsonTextToByteLength({
@@ -1062,7 +555,6 @@ describe("downloadTextTemplateResource", () => {
 				definition,
 				fallbackTemplate,
 				fetchImpl,
-				storage: new MemoryAssetCache(),
 			})
 		).resolves.toMatchObject({
 			content: "Timeline package content",
@@ -1098,7 +590,6 @@ describe("downloadTextTemplateResource", () => {
 				definition,
 				fallbackTemplate,
 				fetchImpl,
-				storage: new MemoryAssetCache(),
 			})
 		).resolves.toMatchObject({
 			content: "Animated package content",
@@ -1135,9 +626,8 @@ describe("downloadTextTemplateResource", () => {
 				definition,
 				fallbackTemplate,
 				fetchImpl,
-				storage: new MemoryAssetCache(),
 			})
-		).rejects.toThrow("Unsupported QCut text animation schema version: 2");
+		).rejects.toThrow("Unsupported Offcut text animation schema version: 2");
 	});
 
 	it("keeps decorative templates transparent after package payload merging", async () => {
@@ -1174,7 +664,6 @@ describe("downloadTextTemplateResource", () => {
 				definition,
 				fallbackTemplate,
 				fetchImpl,
-				storage: new MemoryAssetCache(),
 			})
 		).resolves.toMatchObject({
 			backgroundColor: "transparent",
@@ -1183,7 +672,7 @@ describe("downloadTextTemplateResource", () => {
 		});
 	});
 
-	it("resolves timeline template packs from package payloads when enabled", async () => {
+	it("resolves timeline template packs from package payloads", async () => {
 		const baseDefinition = textDefinition();
 		const definition = {
 			...baseDefinition,
@@ -1229,7 +718,6 @@ describe("downloadTextTemplateResource", () => {
 				fallbackPack,
 				fallbackTemplate,
 				fetchImpl,
-				storage: new MemoryAssetCache(),
 			})
 		).resolves.toMatchObject({
 			copySlots: [
@@ -1266,52 +754,5 @@ describe("downloadTextTemplateResource", () => {
 			id: "pack-remote-headline-resource-test",
 		});
 		expect(fetchImpl).toHaveBeenCalled();
-	});
-
-	it("keeps fallback template packs when package pack resolution is disabled", async () => {
-		const definition = TEXT_TEMPLATE_DEFINITIONS.find(
-			(candidate) => candidate.downloaded
-		);
-		if (!definition)
-			throw new Error("Expected a bundled text template fixture");
-		const fallbackTemplate = buildTextTemplate({ definition });
-		const fallbackPack = buildTextTemplatePack({
-			baseTemplate: fallbackTemplate,
-			currentTime: 2,
-			definition,
-		});
-		const fetchImpl = vi.fn<typeof fetch>();
-
-		await expect(
-			resolveTextTemplatePackForTimeline({
-				definition,
-				enabled: false,
-				fallbackPack,
-				fetchImpl,
-				storage: new MemoryAssetCache(),
-			})
-		).resolves.toBe(fallbackPack);
-		expect(fetchImpl).not.toHaveBeenCalled();
-	});
-
-	it("keeps registry templates when package resolution is disabled", async () => {
-		const definition = TEXT_TEMPLATE_DEFINITIONS.find(
-			(candidate) => candidate.downloaded
-		);
-		if (!definition)
-			throw new Error("Expected a bundled text template fixture");
-		const fallbackTemplate = buildTextTemplate({ definition });
-		const fetchImpl = vi.fn<typeof fetch>();
-
-		await expect(
-			resolveTextTemplateForTimeline({
-				definition,
-				enabled: false,
-				fallbackTemplate,
-				fetchImpl,
-				storage: new MemoryAssetCache(),
-			})
-		).resolves.toBe(fallbackTemplate);
-		expect(fetchImpl).not.toHaveBeenCalled();
 	});
 });

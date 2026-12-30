@@ -222,7 +222,7 @@ export const Zoom: React.FC<Partial<ZoomProps>> = ({
 // ============================================================================
 
 /**
- * Zoom transition component definition for QCut
+ * Zoom transition component definition for Offcut
  */
 export const ZoomDefinition: RemotionComponentDefinition = {
 	id: "built-in-zoom-transition",

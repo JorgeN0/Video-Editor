@@ -1,7 +1,7 @@
 /**
  * E2E test: Full screen recording enhancement pipeline.
  *
- * Launches QCut → creates project → starts recording → interacts with editor →
+ * Launches Offcut → creates project → starts recording → interacts with editor →
  * stops recording → verifies cursor telemetry → opens enhancement panel →
  * tests cursor settings, background settings, zoom auto-generate →
  * verifies store state reflects UI changes.

@@ -29,7 +29,7 @@ async function resolvePackagerResourcesDir(): Promise<string> {
 			throw new Error(`electron-packager output not found: ${baseDir}`);
 		}
 
-		const targetDir = join(baseDir, "QCut-win32-x64", "resources");
+		const targetDir = join(baseDir, "Offcut-win32-x64", "resources");
 		if (!existsSync(targetDir)) {
 			throw new Error(`Packager resources dir not found: ${targetDir}`);
 		}

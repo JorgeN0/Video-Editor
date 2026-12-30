@@ -1,5 +1,5 @@
 /**
- * Debug Logger for QCut Components
+ * Debug Logger for Offcut Components
  * Simple logging utility for development and debugging
  */
 

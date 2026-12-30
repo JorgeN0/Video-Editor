@@ -128,19 +128,19 @@ export function modelCacheRoot({
 			home,
 			"Library",
 			"Application Support",
-			"QCut",
+			"Offcut",
 			"PrivateRuntimes",
 			"Models"
 		);
 	if (process.platform === "win32")
 		return path.join(
 			environment.LOCALAPPDATA || path.join(home, "AppData", "Local"),
-			"QCut",
+			"Offcut",
 			"Models"
 		);
 	return path.join(
 		environment.XDG_DATA_HOME || path.join(home, ".local", "share"),
-		"qcut",
+		"offcut",
 		"models"
 	);
 }

@@ -215,14 +215,16 @@ describe("filter skin backend selection", () => {
 		try {
 			vi.stubEnv(backend, "jianying-local");
 			const local = await provider.load(supported);
-			expect(local.name).toBe(`${card.title} · 剪映本地肤色蒙版 · QCut Metal`);
+			expect(local.name).toBe(
+				`${card.title} · 剪映本地肤色蒙版 · Offcut Metal`
+			);
 			expect(local.nativeEffect?.maskProvider).toBe("jianying-local-skin-v1");
 			vi.stubEnv(backend, "independent");
 			const independent = await provider.load(supported);
 			const plan = await resolveIndependentFilterPlan({ card, intensity: 75 });
 			expect(create).toHaveBeenCalledTimes(2);
 			expect(independent.name).toBe(
-				`${card.title} · 独立 ONNX 肤色蒙版 · QCut Metal`
+				`${card.title} · 独立 ONNX 肤色蒙版 · Offcut Metal`
 			);
 			expect(plan.editorColor?.multiPass?.name).toBe(independent.name);
 			expect(independent.nativeEffect?.maskProvider).toBe("qcut-onnx-skin-v1");

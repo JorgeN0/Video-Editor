@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, ImageIcon, Loader2, Lock, Play } from "lucide-react";
+import { AlertCircle, ImageIcon, Loader2, Play } from "lucide-react";
 import {
 	useEffect,
 	useRef,
@@ -12,21 +12,17 @@ import {
 	buildStickerReferenceUsageMetadata,
 	loadStickerLabReferenceFile,
 	loadStickerLabReferenceRuntimePackage,
-	loadStickerLabThumbnail,
 	releaseLocalStickerReferenceFile,
 	type StickerLabReference,
 	type StickerReferenceUsageMetadata,
 } from "@/lib/stickers/local-sticker-reference";
 import type { PreparedStickerRuntimePackage } from "@/lib/stickers/sticker-runtime-package";
-import type {
-	LocalStickerPlayback,
-	RemoteStickerProvenance,
-} from "@/lib/stickers/local-sticker-manifest";
+import type { LocalStickerPlayback } from "@/lib/stickers/local-sticker-manifest";
 import { isLocalBridgeStickerReference } from "@/lib/stickers/local-sticker-manifest";
 import { cn } from "@/lib/utils";
 
 interface LoadedReference {
-	file?: File;
+	file: File;
 	loadKey: string;
 	previewUrl: string;
 }
@@ -50,11 +46,7 @@ function getReferenceKey({
 						reference.asset.byteSize,
 						reference.asset.checksumSha256,
 					].join("\0")
-				: [
-						reference.asset.objectKey,
-						reference.asset.byteSize,
-						reference.asset.checksumSha256,
-					].join("\0");
+				: reference.sourceAsset.path;
 	return [
 		reference.id,
 		resourceKey,
@@ -85,14 +77,8 @@ function isAbortError({ error }: { error: unknown }): boolean {
 	);
 }
 
-/** A 403 from the license server means the lab entitlement is missing. */
-function isForbiddenError({ error }: { error: unknown }): boolean {
-	return error instanceof Error && /\b403\b/.test(error.message);
-}
-
 export function LocalStickerReferenceItem({
 	onSelect,
-	provenance,
 	reference,
 }: {
 	onSelect: ({
@@ -103,7 +89,6 @@ export function LocalStickerReferenceItem({
 		metadata?: StickerReferenceUsageMetadata;
 		runtimePackage?: PreparedStickerRuntimePackage;
 	}) => Promise<void>;
-	provenance?: RemoteStickerProvenance;
 	reference: StickerLabReference;
 }) {
 	const itemRef = useRef<HTMLDivElement>(null);
@@ -113,9 +98,6 @@ export function LocalStickerReferenceItem({
 	const [loadAttempt, setLoadAttempt] = useState(0);
 	const [selectError, setSelectError] = useState<string | null>(null);
 	const [shouldLoad, setShouldLoad] = useState(false);
-	// Not an error: the lab ships to everyone, but placing an original needs
-	// an entitlement most viewers do not have.
-	const [isLocked, setIsLocked] = useState(false);
 	const referenceKey = getReferenceKey({ reference });
 	const loadKey = `${referenceKey}\0${loadAttempt}`;
 	const activeLoaded = loaded?.loadKey === loadKey ? loaded : null;
@@ -158,7 +140,6 @@ export function LocalStickerReferenceItem({
 		setLoaded(null);
 		setHasError(false);
 		setSelectError(null);
-		setIsLocked(false);
 		if (!shouldLoad) return;
 
 		const abortController = new AbortController();
@@ -176,26 +157,10 @@ export function LocalStickerReferenceItem({
 
 		const loadPreview = async () => {
 			try {
-				// Public references browse via the preview tier, which every
-				// signed-in user may sign; the full-resolution file is fetched
-				// when the sticker is placed, so a viewer without the lab
-				// entitlement sees the catalogue instead of error tiles.
-				// Private references have no un-entitled viewers and their
-				// "thumbnail" is the original GIF anyway, so they go through
-				// the cached loader — otherwise every category switch would
-				// re-download megabytes of animation.
-				const usesUncachedThumbnail =
-					!("filePath" in reference) && "sourceAsset" in reference;
-				const blob = usesUncachedThumbnail
-					? await loadStickerLabThumbnail({
-							reference,
-							signal: abortController.signal,
-						})
-					: await loadStickerLabReferenceFile({
-							reference,
-							provenance,
-							signal: abortController.signal,
-						});
+				const blob = await loadStickerLabReferenceFile({
+					reference,
+					signal: abortController.signal,
+				});
 				previewUrl = URL.createObjectURL(blob);
 				if (disposed) {
 					URL.revokeObjectURL(previewUrl);
@@ -203,8 +168,7 @@ export function LocalStickerReferenceItem({
 				}
 				publishedPreview = true;
 				setLoaded({
-					file:
-						!usesUncachedThumbnail && blob instanceof File ? blob : undefined,
+					file: blob,
 					loadKey,
 					previewUrl,
 				});
@@ -224,19 +188,14 @@ export function LocalStickerReferenceItem({
 			if (previewUrl) URL.revokeObjectURL(previewUrl);
 			releaseLocalFile();
 		};
-	}, [loadKey, provenance, reference, shouldLoad]);
+	}, [loadKey, reference, shouldLoad]);
 
 	const handleSelect = async () => {
 		if (!activeLoaded || isAdding) return;
 		setIsAdding(true);
 		setSelectError(null);
 		try {
-			const file =
-				activeLoaded.file ??
-				(await loadStickerLabReferenceFile({
-					provenance,
-					reference,
-				}));
+			const { file } = activeLoaded;
 			const metadata = buildStickerReferenceUsageMetadata({ reference });
 			const runtimePackage = await loadStickerLabReferenceRuntimePackage({
 				primaryFile: file,
@@ -249,10 +208,6 @@ export function LocalStickerReferenceItem({
 			});
 		} catch (error) {
 			debugError("[StickerLab] Failed to add local reference", error);
-			if (isForbiddenError({ error })) {
-				setIsLocked(true);
-				return;
-			}
 			setSelectError("无法添加到时间线，请重试");
 		} finally {
 			setIsAdding(false);
@@ -359,12 +314,6 @@ export function LocalStickerReferenceItem({
 						重试
 					</button>
 				</div>
-			)}
-			{isLocked && (
-				<p className="flex items-center gap-1 text-[9px] text-muted-foreground">
-					<Lock className="size-2.5" />
-					仅限内测账号使用
-				</p>
 			)}
 			{selectError && (
 				<p className="text-[9px] text-destructive" role="alert">

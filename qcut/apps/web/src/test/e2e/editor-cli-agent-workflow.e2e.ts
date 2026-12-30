@@ -1,6 +1,6 @@
 /**
  * The "门的计划" workflow an agent ran through the CLI, end to end against an
- * isolated QCut instance:
+ * isolated Offcut instance:
  *
  * - `project:create --match-media` gives the project the footage's size and
  *   frame rate, and both `project:settings` and `timeline:export` report it.

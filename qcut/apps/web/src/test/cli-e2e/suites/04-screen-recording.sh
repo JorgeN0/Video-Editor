@@ -20,13 +20,13 @@ PID=""
 with_project "cli-e2e-suite-04" PID
 
 # --- baseline status: not recording ---
-status=$(unwrap "$(qcut editor:screen-recording:status --project-id "$PID" --json)")
+status=$(unwrap "$(offcut editor:screen-recording:status --project-id "$PID" --json)")
 assert_json_eq "$status" '.recording' 'false' 'no recording active at suite start'
 
 # --- start recording ---
 log_step "attempting to start recording (may skip on missing TCC permission)"
 start_out=""
-if ! start_out=$(qcut editor:screen-recording:start --project-id "$PID" --json 2>&1); then
+if ! start_out=$(offcut editor:screen-recording:start --project-id "$PID" --json 2>&1); then
 	if grep -q -i "permission not granted\|Screen Recording permission" <<<"$start_out"; then
 		log_skip "Screen Recording permission not granted — skipping suite 04"
 		end_project
@@ -46,11 +46,11 @@ log_ok "recording started: session=$session_id path=$file_path"
 sleep 2
 
 # --- status should now report recording: true ---
-status_mid=$(unwrap "$(qcut editor:screen-recording:status --project-id "$PID" --json)")
+status_mid=$(unwrap "$(offcut editor:screen-recording:status --project-id "$PID" --json)")
 assert_json_eq "$status_mid" '.recording' 'true' 'status reflects active recording'
 
 # --- stop ---
-stop_out=$(unwrap "$(qcut editor:screen-recording:stop --project-id "$PID" --json)")
+stop_out=$(unwrap "$(offcut editor:screen-recording:stop --project-id "$PID" --json)")
 assert_json_eq "$stop_out" '.success' 'true' 'stop reports success'
 stop_path=$(jq -r '.filePath // .path' <<<"$stop_out")
 [ -n "$stop_path" ] && [ "$stop_path" != "null" ] && [ -f "$stop_path" ] \
@@ -66,7 +66,7 @@ else
 fi
 
 # --- final status back to idle ---
-status_final=$(unwrap "$(qcut editor:screen-recording:status --project-id "$PID" --json)")
+status_final=$(unwrap "$(offcut editor:screen-recording:status --project-id "$PID" --json)")
 assert_json_eq "$status_final" '.recording' 'false' 'status returns to idle after stop'
 
 end_project

@@ -14,15 +14,6 @@ export interface AudioSettingsEditorBindings {
 	onSeekFrame: (frame: number) => void;
 	onAnalyzeLoudness: () => Promise<void>;
 	onRunAiDenoise: () => Promise<void>;
-	onRunSeparation: () => Promise<void>;
-	onRunVoiceConversion: (options: {
-		targetVoiceUrl?: string;
-		targetVoiceFile?: File;
-	}) => Promise<void>;
-	onRunCover: (options: {
-		targetVoiceUrl?: string;
-		targetVoiceFile?: File;
-	}) => Promise<void>;
 	onInteractionStart: () => void;
 	onInteractionEnd: () => void;
 }

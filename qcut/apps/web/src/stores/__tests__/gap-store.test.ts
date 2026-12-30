@@ -1,15 +1,13 @@
 /**
  * Gap Store Tests
  *
- * Unit tests for gap detection, close gap, and segment planning logic.
+ * Unit tests for gap detection and close gap logic.
  */
 
 import { describe, it, expect } from "vitest";
 import {
 	detectTimelineGaps,
 	closeGapInTracks,
-	planGapSegments,
-	getModelMaxDuration,
 } from "../timeline/gap-store";
 import type { TimelineTrack } from "@/types/timeline";
 
@@ -166,70 +164,5 @@ describe("closeGapInTracks", () => {
 		const gap = { trackId: "t1", startTime: 2, endTime: 5 };
 		const result = closeGapInTracks([track], gap);
 		expect(result[0].elements[0].startTime).toBe(0);
-	});
-});
-
-// ---------------------------------------------------------------------------
-// planGapSegments
-// ---------------------------------------------------------------------------
-
-describe("planGapSegments", () => {
-	it("returns single segment for short gap", () => {
-		const segments = planGapSegments(5, 10, 0, false);
-		expect(segments).toHaveLength(1);
-		expect(segments[0].duration).toBe(5);
-		expect(segments[0].mode).toBe("text-to-video");
-	});
-
-	it("returns multiple segments for long gap", () => {
-		const segments = planGapSegments(25, 10, 0, true);
-		expect(segments.length).toBeGreaterThanOrEqual(2);
-		const totalDuration = segments.reduce((s, seg) => s + seg.duration, 0);
-		expect(totalDuration).toBeCloseTo(25, 0);
-	});
-
-	it("uses image-to-video for segments after first when beforeFrame exists", () => {
-		const segments = planGapSegments(20, 10, 0, true);
-		expect(segments[0].mode).toBe("image-to-video");
-		if (segments.length > 1) {
-			expect(segments[1].mode).toBe("image-to-video");
-		}
-	});
-
-	it("uses text-to-video for first segment when no beforeFrame", () => {
-		const segments = planGapSegments(20, 10, 0, false);
-		expect(segments[0].mode).toBe("text-to-video");
-	});
-
-	it("merges tiny remainder into last segment", () => {
-		// 10.5s gap with 10s max → should be 1 segment of 10.5s, not 10s + 0.5s
-		const segments = planGapSegments(10.5, 10, 0, false);
-		expect(segments).toHaveLength(1);
-		expect(segments[0].duration).toBe(10.5);
-	});
-
-	it("preserves correct startTime offsets", () => {
-		const segments = planGapSegments(30, 10, 5, false);
-		expect(segments[0].startTime).toBe(5);
-		expect(segments[1].startTime).toBe(15);
-		expect(segments[2].startTime).toBe(25);
-	});
-});
-
-// ---------------------------------------------------------------------------
-// getModelMaxDuration
-// ---------------------------------------------------------------------------
-
-describe("getModelMaxDuration", () => {
-	it("returns correct max for LTX models", () => {
-		expect(getModelMaxDuration("fal-ai/ltx-video/v0.2.3")).toBe(20);
-	});
-
-	it("returns correct max for WAN models", () => {
-		expect(getModelMaxDuration("fal-ai/wan/v2.6/text-to-video")).toBe(10);
-	});
-
-	it("returns conservative default for unknown models", () => {
-		expect(getModelMaxDuration("fal-ai/unknown-model")).toBe(10);
 	});
 });

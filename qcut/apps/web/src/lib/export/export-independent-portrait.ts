@@ -107,7 +107,7 @@ export async function prepareIndependentPortraitExport({
 	)
 		throw new Error("自研美颜导出需要有效的画面尺寸");
 	const inspect = window.electronAPI?.beautyLab?.inspectIndependent;
-	if (!inspect) throw new Error("自研美颜需要 QCut 桌面版");
+	if (!inspect) throw new Error("自研美颜需要 Offcut 桌面版");
 	const status = await inspect();
 	if (!status.available)
 		throw new Error(`自研美颜引擎不可用：${status.message}`);

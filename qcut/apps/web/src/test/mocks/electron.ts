@@ -80,27 +80,6 @@ export const mockElectronAPI: ElectronAPI = {
 	// Generic IPC invoke method
 	invoke: vi.fn().mockResolvedValue(undefined),
 
-	// FAL AI operations
-	fal: {
-		uploadVideo: vi.fn().mockResolvedValue({
-			success: true,
-			url: "https://fal.ai/storage/video.mp4",
-		}),
-		uploadImage: vi.fn().mockResolvedValue({
-			success: true,
-			url: "https://fal.ai/storage/image.jpg",
-		}),
-		uploadAudio: vi.fn().mockResolvedValue({
-			success: true,
-			url: "https://fal.ai/storage/audio.mp3",
-		}),
-		queueFetch: vi.fn().mockResolvedValue({
-			ok: true,
-			status: 200,
-			data: {},
-		}),
-	},
-
 	// FFmpeg operations
 	ffmpeg: {
 		createExportSession: vi.fn().mockResolvedValue({
@@ -199,79 +178,6 @@ export const mockElectronAPI: ElectronAPI = {
 		}),
 	},
 
-	// Sound search operations
-	sounds: {
-		search: vi.fn().mockResolvedValue({
-			success: true,
-			results: [],
-		}),
-		downloadPreview: vi.fn().mockResolvedValue({
-			success: true,
-			localPath: "/tmp/preview.mp3",
-		}),
-	},
-
-	// Transcription operations
-	transcribe: {
-		transcribe: vi.fn().mockResolvedValue({
-			text: "Test transcription",
-			segments: [],
-			language: "en",
-		}),
-		cancel: vi.fn().mockResolvedValue({
-			success: true,
-			message: "Transcription cancelled",
-		}),
-		elevenlabs: vi.fn().mockResolvedValue({
-			text: "Test transcription",
-			language_code: "eng",
-			language_probability: 0.95,
-			words: [
-				{ text: "Test", start: 0, end: 0.5, type: "word", speaker_id: null },
-				{ text: " ", start: 0.5, end: 0.6, type: "spacing", speaker_id: null },
-				{
-					text: "transcription",
-					start: 0.6,
-					end: 1.2,
-					type: "word",
-					speaker_id: null,
-				},
-			],
-		}),
-		uploadToFal: vi.fn().mockResolvedValue({
-			url: "https://fal.ai/storage/mock-file-url",
-		}),
-	},
-
-	analyzeFillers: vi.fn().mockResolvedValue({
-		filteredWordIds: [],
-		provider: "pattern",
-	}),
-
-	// API key operations
-	apiKeys: {
-		get: vi.fn().mockResolvedValue({
-			falApiKey: "",
-			freesoundApiKey: "",
-			geminiApiKey: "",
-			openRouterApiKey: "",
-			anthropicApiKey: "",
-			elevenLabsApiKey: "",
-			gmiApiKey: "",
-		}),
-		set: vi.fn().mockResolvedValue(true),
-		clear: vi.fn().mockResolvedValue(true),
-		status: vi.fn().mockResolvedValue({
-			falApiKey: { set: false, source: "not-set" },
-			freesoundApiKey: { set: false, source: "not-set" },
-			geminiApiKey: { set: false, source: "not-set" },
-			openRouterApiKey: { set: false, source: "not-set" },
-			anthropicApiKey: { set: false, source: "not-set" },
-			elevenLabsApiKey: { set: false, source: "not-set" },
-			gmiApiKey: { set: false, source: "not-set" },
-		}),
-	},
-
 	// Shell operations
 	shell: {
 		showItemInFolder: vi.fn().mockResolvedValue(undefined),
@@ -281,19 +187,12 @@ export const mockElectronAPI: ElectronAPI = {
 	appMaintenance: {
 		getStorageInfo: vi.fn().mockResolvedValue({
 			drafts: "/mock/userData/projects",
-			projects: "/mock/Documents/QCut/Projects",
-			recordings: "/mock/Movies/QCut Recordings",
-			exports: "/mock/Documents/QCut/Exports",
+			projects: "/mock/Documents/Offcut/Projects",
+			recordings: "/mock/Movies/Offcut Recordings",
+			exports: "/mock/Documents/Offcut/Exports",
 		}),
 		getCacheStats: vi.fn().mockResolvedValue({ totalBytes: 0, entries: [] }),
 		clearCaches: vi.fn().mockResolvedValue({ freedBytes: 0 }),
-	},
-
-	// GitHub operations
-	github: {
-		fetchStars: vi.fn().mockResolvedValue({
-			stars: 1234,
-		}),
 	},
 
 	// PTY operations
@@ -309,63 +208,6 @@ export const mockElectronAPI: ElectronAPI = {
 		onData: vi.fn(),
 		onExit: vi.fn(),
 		removeListeners: vi.fn(),
-	},
-
-	// Gemini chat operations
-	geminiChat: {
-		send: vi.fn().mockResolvedValue({ success: true }),
-		suggestGapPrompt: vi.fn().mockResolvedValue({ suggestedPrompt: null }),
-		describeFrame: vi.fn().mockResolvedValue({ prompt: null }),
-		onStreamChunk: vi.fn(),
-		onStreamComplete: vi.fn(),
-		onStreamError: vi.fn(),
-		removeListeners: vi.fn(),
-	},
-
-	// AI Pipeline operations
-	aiPipeline: {
-		check: vi.fn().mockResolvedValue({ available: true }),
-		status: vi.fn().mockResolvedValue({
-			available: true,
-			version: "1.0.0",
-			source: "bundled" as const,
-			compatible: true,
-			features: {
-				textToVideo: true,
-				imageToVideo: true,
-				avatarGeneration: true,
-				videoUpscale: true,
-				yamlPipelines: true,
-			},
-		}),
-		generate: vi.fn().mockResolvedValue({
-			success: true,
-			outputPath: "/tmp/generated-video.mp4",
-			duration: 5.2,
-		}),
-		listModels: vi.fn().mockResolvedValue({
-			success: true,
-			models: ["sora-2", "kling-v1", "runway-gen3"],
-		}),
-		estimateCost: vi.fn().mockResolvedValue({
-			success: true,
-			cost: 0.15,
-		}),
-		cancel: vi.fn().mockResolvedValue({ success: true }),
-		refresh: vi.fn().mockResolvedValue({
-			available: true,
-			version: "1.0.0",
-			source: "bundled" as const,
-			compatible: true,
-			features: {
-				textToVideo: true,
-				imageToVideo: true,
-				avatarGeneration: true,
-				videoUpscale: true,
-				yamlPipelines: true,
-			},
-		}),
-		onProgress: vi.fn(() => vi.fn()),
 	},
 
 	// Wallpaper operations

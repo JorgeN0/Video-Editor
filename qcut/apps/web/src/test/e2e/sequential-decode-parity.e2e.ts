@@ -4,7 +4,7 @@
  * One project exercises overlapping video tracks that share a media file
  * (decoder-lane collision), a 2x clip, a 0.5x clip, a reversed clip, frame-
  * and non-frame-aligned trim offsets, a per-clip color grade, an invert
- * adjustment layer, an animated direct-gif sticker, a QCut wipe transition,
+ * adjustment layer, an animated direct-gif sticker, an Offcut wipe transition,
  * and mixed audio. The exact same project is exported twice through the
  * renderer muxer engine — once with sequential decoding (optimized) and once
  * with `disableSequentialDecode` (the legacy per-frame seek baseline) — via

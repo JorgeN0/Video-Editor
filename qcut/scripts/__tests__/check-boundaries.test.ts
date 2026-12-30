@@ -10,7 +10,7 @@ import { readFileSync, unlinkSync, writeFileSync } from "fs";
 import { resolve } from "path";
 
 // Import the checkFile function — ROOT resolves relative to scripts/
-// This works because vitest runs from the qcut root
+// This works because vitest runs from the offcut root
 const { checkFile } = await import("../check-boundaries.js");
 
 // Use the actual project root for test files

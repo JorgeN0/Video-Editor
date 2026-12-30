@@ -248,7 +248,7 @@ export const ENTRANCE_AEDATA_DOCUMENTS: Record<string, TextKeyframeDocument> = {
 
 export const EXIT_AEDATA_DOCUMENTS: Record<string, TextKeyframeDocument> = {
 	// 剪映 粒子消散 (7504221924973645110), transcribed from its AEData keyframe tables
-	// and driver script. Exact mechanism match for QCut's parametric shatter
+	// and driver script. Exact mechanism match for Offcut's parametric shatter
 	// kind (LumiDust/LumiVertParticle family): noise dissolve front over the
 	// rasterized text with released dust drifting on velocity + turbulence.
 	// Dropped: LumiVertParticle instanced GPU pass; quad burn shader on the base

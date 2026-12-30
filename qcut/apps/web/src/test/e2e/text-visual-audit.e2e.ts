@@ -16,7 +16,7 @@ async function loadAuditCase(page: Page, auditCase: TextVisualAuditCase) {
 			const timelineStore = (window as any).__timelineStore;
 			const playbackStore = (window as any).__playbackStore;
 			if (!timelineStore || !playbackStore) {
-				throw new Error("QCut debug stores are unavailable");
+				throw new Error("Offcut debug stores are unavailable");
 			}
 			timelineStore.getState().clearTimeline();
 			timelineStore.getState().addTextAtTime(element, 0);

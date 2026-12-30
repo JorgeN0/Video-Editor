@@ -394,7 +394,7 @@ describe("compose apply handler", () => {
 		expect(serialized).not.toContain("compose-assets");
 	});
 
-	it("prepares each unique sticker and sound exactly once", async () => {
+	it("prepares each unique sticker exactly once", async () => {
 		const snapshot = fixtureSnapshot();
 		const duplicatePatch: ComposePatch = {
 			...fixturePatch({ snapshot }),
@@ -431,6 +431,7 @@ describe("compose apply handler", () => {
 						provider: "qcut",
 						assetType: "sound-effect",
 						assetId: "sound-effects-lab:whoosh",
+						localPath: path.join(directory, "whoosh.mp3"),
 					},
 				},
 				{
@@ -443,6 +444,7 @@ describe("compose apply handler", () => {
 						provider: "qcut",
 						assetType: "sound-effect",
 						assetId: "sound-effects-lab:whoosh",
+						localPath: path.join(directory, "whoosh.mp3"),
 					},
 				},
 			],
@@ -454,11 +456,6 @@ describe("compose apply handler", () => {
 			mediaId: "imported-media-1",
 			importedMediaIds: ["imported-media-1"],
 			reference: {} as never,
-		}));
-		const materializeSound = vi.fn(async () => ({
-			localPath: path.join(directory, "whoosh.mp3"),
-			sha256: "ab".repeat(32),
-			bytes: 3,
 		}));
 		const discoverStickers = vi.fn(async () => ({
 			rootPath: directory,
@@ -482,7 +479,6 @@ describe("compose apply handler", () => {
 						readSticker: vi.fn() as never,
 						importSticker: importSticker as never,
 						rollbackStickerMedia: vi.fn() as never,
-						materializeSound: materializeSound as never,
 						resolveTransition: vi.fn() as never,
 					},
 				})
@@ -496,7 +492,6 @@ describe("compose apply handler", () => {
 		);
 		expect(result.success).toBe(true);
 		expect(importSticker).toHaveBeenCalledTimes(1);
-		expect(materializeSound).toHaveBeenCalledTimes(1);
 	});
 
 	it("does not touch the timeline when asset preparation fails", async () => {

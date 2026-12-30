@@ -299,7 +299,7 @@ describe("reading changed media files again", () => {
 		mediaState.mediaItems = [mediaItem({ bytes: 300 })];
 		const otherProjectsItem = mediaItem({
 			bytes: 300,
-			localPath: "/Users/me/Documents/QCut/Projects/p2/media/shake.mp4",
+			localPath: "/Users/me/Documents/Offcut/Projects/p2/media/shake.mp4",
 		});
 		files.readFile.mockImplementation(async () => {
 			// The user opens project p2 while the file is being read.
@@ -466,7 +466,7 @@ describe("reading changed media files again", () => {
 			mediaState.mediaItems = [
 				mediaItem({
 					bytes: 300,
-					localPath: "/Users/me/Documents/QCut/Projects/p2/media/shake.mp4",
+					localPath: "/Users/me/Documents/Offcut/Projects/p2/media/shake.mp4",
 				}),
 			];
 			return { files: [diskFile({ size: 8, modifiedAt: 9000 })] };
@@ -513,7 +513,7 @@ describe("reading changed media files again", () => {
 		const otherProjectsItem = mediaItem({
 			id: "media_other",
 			name: "other.mp4",
-			localPath: "/Users/me/Documents/QCut/Projects/p2/media/other.mp4",
+			localPath: "/Users/me/Documents/Offcut/Projects/p2/media/other.mp4",
 			bytes: 700,
 		});
 		storage.saveMediaItemRecord.mockImplementationOnce(async () => {

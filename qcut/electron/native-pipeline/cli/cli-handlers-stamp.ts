@@ -5,7 +5,7 @@
  * using @napi-rs/canvas. No editor dependency — pure image post-processing.
  *
  * Layout:
- *   - Corner badge: QCut logo + "QCut" text (configurable position)
+ *   - Corner badge: Offcut logo + "Offcut" text (configurable position)
  *   - Center label: model name / custom text (large, prominent)
  *
  * @module electron/native-pipeline/cli/cli-handlers-stamp
@@ -19,10 +19,10 @@ import type {
 	ProgressFn,
 } from "./cli-runner/types.js";
 
-/** Default logo path (QCut logo-v4) */
+/** Default logo path (the Offcut icon) */
 const DEFAULT_LOGO_PATH = path.resolve(
 	__dirname,
-	"../../../apps/web/public/assets/logo-v4.png"
+	"../../../apps/web/public/logo.png"
 );
 
 type Position = "top-left" | "top-right" | "bottom-left" | "bottom-right";
@@ -141,7 +141,7 @@ export async function handleStampImage(
 		message: "Compositing stamp...",
 	});
 
-	// ── 1. Corner badge: Logo + "QCut" ──────────────────────────────
+	// ── 1. Corner badge: Logo + "Offcut" ──────────────────────────────
 	if (config.logoPath) {
 		const logoImage = (await canvasLib.loadImage(config.logoPath)) as ImageLike;
 		const logoAspect = logoImage.width / logoImage.height;
@@ -149,10 +149,10 @@ export async function handleStampImage(
 		const logoW = Math.round(logoH * logoAspect);
 		const pad = config.padding;
 
-		// Measure "QCut" text
+		// Measure "Offcut" text
 		const qcutFontSize = Math.max(12, Math.round(logoH * 0.45));
 		ctx.font = `700 ${qcutFontSize}px sans-serif`;
-		const qcutTextW = Math.ceil(ctx.measureText("QCut").width);
+		const qcutTextW = Math.ceil(ctx.measureText("Offcut").width);
 
 		const gap = 6;
 		const badgeW = logoW + gap + qcutTextW;
@@ -204,12 +204,12 @@ export async function handleStampImage(
 			logoH
 		);
 
-		// Draw "QCut" text
+		// Draw "Offcut" text
 		ctx.globalAlpha = 1;
 		ctx.fillStyle = "#FFFFFF";
 		ctx.font = `700 ${qcutFontSize}px sans-serif`;
 		ctx.textBaseline = "middle";
-		ctx.fillText("QCut", bx + logoW + gap, by + badgeH / 2 + 1);
+		ctx.fillText("Offcut", bx + logoW + gap, by + badgeH / 2 + 1);
 	}
 
 	// ── 2. Center label: model name / custom text ───────────────────

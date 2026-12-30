@@ -7,7 +7,7 @@ import {
 
 /**
  * N25 (2026-10-30 trailer report): the film subtitles (style D in
- * make_subs_cinema_v13.py) were drawn outside QCut, because a caption had no
+ * make_subs_cinema_v13.py) were drawn outside Offcut, because a caption had no
  * SemiBold, no spacing of its own on the second line, no soft shadows and no
  * fade-out. The style takes them now.
  */

@@ -357,7 +357,7 @@ export function CapCutDraftSuccessState({
 			{install.phase !== "success" && (
 				<p className="text-[11px] text-muted-foreground">
 					Automatic installation is available only for this bundle in the
-					current QCut session.
+					current Offcut session.
 				</p>
 			)}
 			<div className="flex flex-wrap gap-2">

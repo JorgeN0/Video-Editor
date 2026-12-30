@@ -100,7 +100,7 @@ export async function executeLiveQCutJianyingProjectImport({
 }): Promise<QCutJianyingProjectImportResult> {
 	if (bridge === null) {
 		return failedResult({
-			message: "Jianying draft import is unavailable in this QCut window.",
+			message: "Jianying draft import is unavailable in this Offcut window.",
 			reason: "bridge-unavailable",
 		});
 	}

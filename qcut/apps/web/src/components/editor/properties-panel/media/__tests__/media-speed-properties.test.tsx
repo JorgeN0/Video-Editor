@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { MediaElement } from "@/types/timeline";
 import { MediaSpeedProperties } from "../media-speed-properties";
+import { useLocaleStore } from "@/stores/locale-store";
 
 // Radix Select reads these on open; jsdom implements none of them.
 Element.prototype.scrollIntoView ??= () => undefined;
@@ -76,6 +77,10 @@ function element(overrides: Partial<MediaElement> = {}): MediaElement {
 		...overrides,
 	};
 }
+
+const startingLocale = useLocaleStore.getState().locale;
+beforeEach(() => useLocaleStore.setState({ locale: "zh" }));
+afterEach(() => useLocaleStore.setState({ locale: startingLocale }));
 
 describe("MediaSpeedProperties", () => {
 	beforeEach(() => {

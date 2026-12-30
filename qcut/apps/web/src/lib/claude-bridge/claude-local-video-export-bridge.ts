@@ -35,7 +35,7 @@ function waitForLocalVideoExportActions(): Promise<LocalVideoExportActions> {
 				return;
 			}
 			if (Date.now() >= deadline) {
-				reject(new Error("QCut export panel did not become ready."));
+				reject(new Error("Offcut export panel did not become ready."));
 				return;
 			}
 			setTimeout(pollForActions, EXPORT_ACTION_POLL_INTERVAL_MS);
@@ -50,7 +50,7 @@ export function setupClaudeLocalVideoExportBridge(): void {
 	exportApi.onLocalVideoExportRequest(({ request, requestId }) => {
 		if (localVideoExportInFlight) {
 			exportApi.sendLocalVideoExportResponse({
-				error: "Another QCut export is already in progress.",
+				error: "Another Offcut export is already in progress.",
 				requestId,
 			});
 			return;
@@ -59,12 +59,12 @@ export function setupClaudeLocalVideoExportBridge(): void {
 		void (async () => {
 			try {
 				if (useExportStore.getState().progress.isExporting) {
-					throw new Error("Another QCut export is already in progress.");
+					throw new Error("Another Offcut export is already in progress.");
 				}
 				const activeProjectId = useProjectStore.getState().activeProject?.id;
 				if (activeProjectId !== request.projectId) {
 					throw new Error(
-						`Project ${request.projectId} is not open in the QCut editor.`
+						`Project ${request.projectId} is not open in the Offcut editor.`
 					);
 				}
 				useExportStore.getState().setPanelView(PanelView.EXPORT);
@@ -73,7 +73,7 @@ export function setupClaudeLocalVideoExportBridge(): void {
 					useProjectStore.getState().activeProject?.id !== request.projectId
 				) {
 					throw new Error(
-						`Project ${request.projectId} is no longer open in the QCut editor.`
+						`Project ${request.projectId} is no longer open in the Offcut editor.`
 					);
 				}
 				// Stream real frame progress into the main-process job, and arm

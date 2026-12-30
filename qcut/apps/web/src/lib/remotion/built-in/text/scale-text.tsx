@@ -328,7 +328,7 @@ export const ScaleText: FC<Partial<ScaleTextProps>> = ({
 // ============================================================================
 
 /**
- * Scale Text component definition for QCut
+ * Scale Text component definition for Offcut
  */
 export const ScaleTextDefinition: RemotionComponentDefinition = {
 	id: "built-in-scale-text",

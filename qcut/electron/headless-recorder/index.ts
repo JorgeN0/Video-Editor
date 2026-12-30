@@ -3,7 +3,7 @@
  *
  * Invoked from `electron/main.ts` when the `--headless-recorder` CLI flag
  * is present. Boots just enough of the app to service screen-recording
- * HTTP requests: the utility-process HTTP server (so port 8765 responds)
+ * HTTP requests: the utility-process HTTP server (so port 8795 responds)
  * and a hidden BrowserWindow (so the MediaRecorder pipeline runs).
  *
  * Deliberately skips the normal app chrome: no tray, no dock icon, no
@@ -29,7 +29,7 @@ import { buildStatus } from "../screen-recording-handler/session.js";
 export interface RunHeadlessRecorderOptions {
 	/** Exit after this many ms of inactivity when no recording is active. */
 	idleTimeoutMs?: number;
-	/** HTTP port the utility process bound to (for the port file). Defaults to 8765. */
+	/** HTTP port the utility process bound to (for the port file). Defaults to 8795. */
 	httpPort?: number;
 	/** Flip to true to keep running until an external kill — used by daemon mode. */
 	daemon?: boolean;
@@ -58,7 +58,7 @@ export async function runHeadlessRecorder(
 			: (options.idleTimeoutMs ?? 30_000);
 
 	// Resolve the HTTP port: prefer the caller-supplied port, then probe
-	// 8765, then fall back to a random free port in 12000-13000. Bake the
+	// 8795, then fall back to a random free port in 12000-13000. Bake the
 	// final port into QCUT_API_PORT so the utility-process picks it up via
 	// its existing env-var path (utility-bridge.ts reads QCUT_API_PORT at
 	// startUtilityHttpServer init).
@@ -66,7 +66,7 @@ export async function runHeadlessRecorder(
 	if (options.httpPort && Number.isFinite(options.httpPort)) {
 		httpPort = options.httpPort;
 	} else {
-		httpPort = await findFreePort({ preferredPort: 8765 });
+		httpPort = await findFreePort({ preferredPort: 8795 });
 	}
 	process.env.QCUT_API_PORT = String(httpPort);
 

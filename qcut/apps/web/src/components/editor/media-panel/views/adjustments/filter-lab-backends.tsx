@@ -19,7 +19,7 @@ export function FilterLabBackends(
 				aria-label="滤镜渲染器"
 			>
 				<TabsTrigger value="jianying">剪映本机</TabsTrigger>
-				<TabsTrigger value="independent">QCut Metal</TabsTrigger>
+				<TabsTrigger value="independent">Offcut Metal</TabsTrigger>
 				<TabsTrigger value="comparison">算法对照</TabsTrigger>
 			</TabsList>
 			<TabsContent

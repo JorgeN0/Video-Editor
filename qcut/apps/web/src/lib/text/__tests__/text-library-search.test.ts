@@ -10,7 +10,6 @@ import type { TextTemplateDefinition } from "../text-template-registry";
 function createDefinition({
 	category,
 	content,
-	downloaded = false,
 	id,
 	keywords = [],
 	premium = false,
@@ -18,7 +17,6 @@ function createDefinition({
 }: {
 	category: TextTemplateDefinition["category"];
 	content: string;
-	downloaded?: boolean;
 	id: string;
 	keywords?: readonly string[];
 	premium?: boolean;
@@ -34,7 +32,6 @@ function createDefinition({
 		stylePresetId: "clean-white",
 		keywords: [id, category, variantId, ...keywords],
 		premium,
-		downloaded,
 		resource: {
 			assetId: `text-fancy-${category}-${variantId}`,
 			packageId: `text-fancy-${category}`,

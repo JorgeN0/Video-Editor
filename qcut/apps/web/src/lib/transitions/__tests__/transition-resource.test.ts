@@ -25,7 +25,7 @@ function remoteTransitionAsset(): AssetManifestEntry {
 			{ role: "preview", url: "/preview/to.webp" },
 		],
 		license: {
-			name: "QCut built-in asset license",
+			name: "Offcut built-in asset license",
 			commercialUse: "allowed",
 			attributionRequired: false,
 		},

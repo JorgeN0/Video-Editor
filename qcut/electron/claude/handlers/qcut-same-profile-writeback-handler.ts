@@ -94,7 +94,7 @@ export async function requestQCutSameProfileWritebackFromRenderer({
 		value: request,
 	});
 	if (win.isDestroyed() || win.webContents.isDestroyed()) {
-		throw new Error("QCut main window is unavailable.");
+		throw new Error("Offcut main window is unavailable.");
 	}
 	return new Promise((resolve, reject) => {
 		const requestId = generateId("same_profile_writeback");

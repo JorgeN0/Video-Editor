@@ -1,6 +1,6 @@
 ---
 name: jianying-reference
-description: Reverse-engineer how Jianying (剪映专业版) implements an effect — text animations, filters, transitions, stickers — by harvesting its on-disk effect packages (TextAnim.lua, config.json, node-graph lsproj) and capturing stepped reference frames from its UI, then porting the exact math into QCut and locking it with tests. Use for 剪映对标, 对齐剪映, 剪映参照, 剪映动画怎么实现的, 逆向剪映特效, matching Jianying behavior, or verifying a QCut effect against Jianying frame by frame.
+description: Reverse-engineer how Jianying (剪映专业版) implements an effect — text animations, filters, transitions, stickers — by harvesting its on-disk effect packages (TextAnim.lua, config.json, node-graph lsproj) and capturing stepped reference frames from its UI, then porting the exact math into Offcut and locking it with tests. Use for 剪映对标, 对齐剪映, 剪映参照, 剪映动画怎么实现的, 逆向剪映特效, matching Jianying behavior, or verifying an Offcut effect against Jianying frame by frame.
 ---
 
 # Jianying Reference Harvesting
@@ -116,7 +116,7 @@ Precision rules learned the hard way:
    every 2–3 frames across the whole duration (default 0.5 s = 15 frames
    @30fps). Capture one frame past the end for the steady state.
 5. Record the 动画时长 field right after applying — that's the preset's default
-   duration and should match QCut's `defaultDuration`.
+   duration and should match Offcut's `defaultDuration`.
 6. Re-selecting: clicking an animation card only applies when the element is
    still selected. If the panel click did nothing, re-click the element first.
 7. Never use cmd+z chains to reset state (undo-stack desync) — delete and
@@ -125,9 +125,9 @@ Precision rules learned the hard way:
 Longer text reveals stagger better: use ~12 mixed CJK+ASCII graphemes like
 `剪映动画测试ABC123`.
 
-## Step 4 — Port to QCut and verify frame-by-frame
+## Step 4 — Port to Offcut and verify frame-by-frame
 
-QCut's text-animation engine lives in
+Offcut's text-animation engine lives in
 `packages/editor-core/src/text-animation/` (compile → evaluate, pure functions)
 with presets in `apps/web/src/lib/text/text-animation-presets/`.
 
@@ -135,7 +135,7 @@ with presets in `apps/web/src/lib/text/text-animation-presets/`.
    precedents: Jianying's typewriter slotting `(rank+1)/(unitCount+1)` is
    implemented in `evaluate.ts` (`typewriterUnitProgress`), and
    `EASE_OUT_QUAD` in `effects.ts` mirrors `Amaz.Ease.quadOut`. For loop
-   animations, QCut treats sequence stagger as a **cyclic phase offset**
+   animations, Offcut treats sequence stagger as a **cyclic phase offset**
    (`phaseUnitProgress` with `wrap`), which is how per-char sin/cos channels
    with rank-spread phases become Jianying's ring layouts; orbit's `ring`
    mode additionally cancels each unit's layout offset so every glyph rides
@@ -153,13 +153,13 @@ const jy = (f: number) => Math.min(N, Math.floor(Math.min(1, f / F) * (N + 1)));
 3. Lock the semantics with unit tests in
    `packages/editor-core/src/__tests__/` (see
    "reveals typewriter units on Jianying's (rank+1)/(count+1) slots").
-4. For visual confirmation inside QCut, drive the real editor:
+4. For visual confirmation inside Offcut, drive the real editor:
    `bun run build && bun run electron`, then `bun run pipeline
    editor:project:create / editor:timeline:apply / editor:timeline:seek` with a
    manifest generated from the real preset helpers
    (`applyTextAnimationPreset`), and screenshot the preview at the same
    normalized times as the Jianying captures. Gotchas: the editor API listens
-   on port 8765 (`QCUT_API_PORT=8765` if discovery picks the wrong port);
+   on port 8795 (`QCUT_API_PORT=8795` if discovery picks the wrong port);
    `editor:timeline:apply --verify` compares JSON strings, so preset effect
    objects must emit keys in the normalizer's order or verification fails on
    a semantically identical animation.
@@ -234,7 +234,7 @@ const jy = (f: number) => Math.min(N, Math.floor(Math.min(1, f / F) * (N + 1)));
 - `Cache/effect` only contains effects that have been applied at least once on
   this machine; apply the card once to force the download.
 - Read-only analysis of locally cached files for interop/parity purposes; do
-  not redistribute Jianying's assets or ship any harvested content in QCut.
+  not redistribute Jianying's assets or ship any harvested content in Offcut.
 - That rule covers the **repo**, not just the product: never commit decompiled
   shaders, `strings` dumps, prefab blobs, or frames extracted from their bundled
   media. Transcribe the behaviour into your own equations/prose in the task doc

@@ -109,7 +109,7 @@ async function deleteProject({
 	const folder = path.join(
 		homedir(),
 		"Documents",
-		"QCut",
+		"Offcut",
 		"Projects",
 		projectId
 	);
@@ -129,7 +129,7 @@ const projectMix = (mix: Mix) => ({
 	buses: mix.buses.map(bus),
 });
 
-test.use({ captureScreenshotVideo: false, appCredentials: "empty" });
+test.use({ captureScreenshotVideo: false });
 test.setTimeout(600_000);
 
 test("mixer changes are stored at once and survive a rename, a duplicate and a reopen", async ({

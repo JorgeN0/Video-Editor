@@ -1,4 +1,4 @@
-# QCut Editor CLI — Mixer: track levels, buses, master, ducking
+# Offcut Editor CLI — Mixer: track levels, buses, master, ducking
 
 Every audio or media track has a mixer strip: level (`gainDb`), pan, the bus
 it feeds, solo, mute, ducking, and effects (EQ, compressor, limiter). Buses
@@ -6,7 +6,7 @@ group tracks (dialogue, music, SFX, ambience) under one strip, and every bus
 feeds the master. Exports (both engines) render exactly what the editor
 plays.
 
-These commands need a running QCut editor with the project open.
+These commands need a running Offcut editor with the project open.
 `--project-id` defaults to the active project. Each change is saved before
 the command answers: the master and buses with the project, a track's
 settings with the timeline. A change the editor could not save answers with
@@ -90,12 +90,12 @@ engine follow them.
 
 ```bash
 # Dip the music 6 dB over 0.3 s at 12 s, bring it back over a second at 20 s
-qcut editor track audio-automation --project-id $P --track-id <music> --param gainDb \
+offcut editor track audio-automation --project-id $P --track-id <music> --param gainDb \
   --points '[{"time":12,"value":0},{"time":12.3,"value":-6},{"time":20,"value":-6},{"time":21,"value":0}]' --json
 # Fade the whole mix out over the last four seconds
-qcut editor mix bus-automation --project-id $P --bus-id master --param gainDb \
+offcut editor mix bus-automation --project-id $P --bus-id master --param gainDb \
   --points '[{"time":88,"value":0},{"time":92,"value":-60}]' --json
-qcut editor track audio-automation --project-id $P --track-id <music> --param gainDb --clear --json
+offcut editor track audio-automation --project-id $P --track-id <music> --param gainDb --clear --json
 ```
 
 ## Rendering jobs: loudness and stems
@@ -105,11 +105,11 @@ minutes on a long timeline. Both start a job in the editor and answer with a
 `jobId`; by default the command then polls the job and prints the result
 when it completes. `--timeout <seconds>` (default 1800) is how long it waits
 before giving up on *waiting*; the editor keeps rendering, and the message
-names the job: "Waited N s; the render is still running in QCut (jobId=…)".
+names the job: "Waited N s; the render is still running in Offcut (jobId=…)".
 Follow a job later, or from another terminal, with:
 
 ```bash
-qcut editor mix job-status --project-id $P --job-id mix_loudness_… --json
+offcut editor mix job-status --project-id $P --job-id mix_loudness_… --json
 ```
 
 `--no-wait` prints the `jobId` straight away; `--poll-interval` (seconds,
@@ -117,7 +117,7 @@ default 3) sets how often the command checks. A job's status is `running`,
 `completed` (with `result.loudness` or `result.stems`) or `failed` (with the
 reason). The editor keeps the last 50 jobs per session.
 
-A command that fails to reach the editor says so ("Cannot connect to QCut
+A command that fails to reach the editor says so ("Cannot connect to Offcut
 at …"); a connection the editor closed mid-request says that instead, and
 never claims the app is gone.
 
@@ -161,7 +161,7 @@ stretch's own; `audioValidation` still describes the whole export. Use it
 to compare a replaced clip with the rest, or two versions of one scene:
 
 ```bash
-qcut editor mix loudness --project-id $P --start-time 155.583 --end-time 185.75 --json
+offcut editor mix loudness --project-id $P --start-time 155.583 --end-time 185.75 --json
 ```
 
 ## Stems
@@ -176,9 +176,9 @@ limits them, a loud bus can pass full scale, so stems are written as 48 kHz
 32-bit float WAV, which keeps those samples instead of clipping them;
 convert to 16- or 24-bit after your own limiting if a tool needs it.
 
-- `qcut editor mix stems --output-dir <folder>` writes them into a folder
+- `offcut editor mix stems --output-dir <folder>` writes them into a folder
   (created if needed).
-- `qcut editor export start ... --output <file> --stems` waits for the export
+- `offcut editor export start ... --output <file> --stems` waits for the export
   and writes them beside it as `<file name>-<bus>.wav`.
 - In the export dialog, "Export stems per bus (WAV)" does the same as
   `--stems`.
@@ -187,33 +187,33 @@ convert to 16- or 24-bit after your own limiting if a tool needs it.
 
 ```bash
 P=<project-id>
-qcut editor mix bus-create --project-id $P --name "Dialogue" --bus-id dialogue --json
-qcut editor mix bus-create --project-id $P --name "Hard SFX" --bus-id sfx --json
-qcut editor mix bus-create --project-id $P --name "Transitions" --bus-id transitions --gain-db -3 --json
-qcut editor mix bus-create --project-id $P --name "Music" --bus-id music --gain-db -6 --json
+offcut editor mix bus-create --project-id $P --name "Dialogue" --bus-id dialogue --json
+offcut editor mix bus-create --project-id $P --name "Hard SFX" --bus-id sfx --json
+offcut editor mix bus-create --project-id $P --name "Transitions" --bus-id transitions --gain-db -3 --json
+offcut editor mix bus-create --project-id $P --name "Music" --bus-id music --gain-db -6 --json
 
-qcut editor track audio-set --project-id $P --track-id <main-track> --bus dialogue --json
-qcut editor track audio-set --project-id $P --track-id <guns-1> --bus sfx --json
-qcut editor track audio-set --project-id $P --track-id <whoosh-1> --bus transitions --json
+offcut editor track audio-set --project-id $P --track-id <main-track> --bus dialogue --json
+offcut editor track audio-set --project-id $P --track-id <guns-1> --bus sfx --json
+offcut editor track audio-set --project-id $P --track-id <whoosh-1> --bus transitions --json
 
 # The music ducks 6 dB whenever the guns or hits sound
-qcut editor track audio-set --project-id $P --track-id <music> --bus music \
+offcut editor track audio-set --project-id $P --track-id <music> --bus music \
   --ducking '{"enabled":true,"sourceTrackIds":["<guns-1>","<hit-1>"],"reductionDb":-6}' --json
 
 # Gentle bus compression and a master limiter
-qcut editor mix bus-set --project-id $P --bus-id sfx \
+offcut editor mix bus-set --project-id $P --bus-id sfx \
   --effects '{"compressor":{"enabled":true,"thresholdDb":-18,"ratio":3}}' --json
-qcut editor mix master-set --project-id $P --gain-db -1 \
+offcut editor mix master-set --project-id $P --gain-db -1 \
   --effects '{"limiter":{"enabled":true,"ceilingDb":-1}}' --json
 
 # Check what is heard
-qcut editor track solo --project-id $P --track-id <guns-1> --json
-qcut editor mix export --project-id $P --json
-qcut editor track solo --project-id $P --track-id <guns-1> --off --json
+offcut editor track solo --project-id $P --track-id <guns-1> --json
+offcut editor mix export --project-id $P --json
+offcut editor track solo --project-id $P --track-id <guns-1> --off --json
 
 # Check the delivery loudness (waits for the render), then export with stems
-qcut editor mix loudness --project-id $P --json
-qcut editor mix stems --project-id $P --output-dir ~/Desktop/doors-stems --no-wait --json   # prints the jobId
-qcut editor mix job-status --project-id $P --job-id <jobId> --json
-qcut editor export start --project-id $P --output ~/Desktop/doors.mp4 --stems --json
+offcut editor mix loudness --project-id $P --json
+offcut editor mix stems --project-id $P --output-dir ~/Desktop/doors-stems --no-wait --json   # prints the jobId
+offcut editor mix job-status --project-id $P --job-id <jobId> --json
+offcut editor export start --project-id $P --output ~/Desktop/doors.mp4 --stems --json
 ```

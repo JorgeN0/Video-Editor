@@ -28,7 +28,7 @@ afterEach(async () => {
 });
 
 describe("Jianying font lab catalog", () => {
-	it("searches the QCut private caches under the platform user-data directory", () => {
+	it("searches the Offcut private caches under the platform user-data directory", () => {
 		const userData = join(tmpdir(), "qcut-font-lab-user-data");
 		vi.stubEnv("QCUT_USER_DATA_DIR", userData);
 		const roots = getDefaultJianyingFontSearchRoots();

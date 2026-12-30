@@ -126,11 +126,13 @@ test.describe("Independent C++ cinematic soft glow", () => {
 			await page
 				.getByRole("button", { name: "滤镜实验室", exact: true })
 				.click();
-			await page.getByRole("tab", { name: "QCut Metal", exact: true }).click();
+			await page
+				.getByRole("tab", { name: "Offcut Metal", exact: true })
+				.click();
 			const library = page.getByTestId("independent-lut-library");
 			await library.getByRole("searchbox").fill(RESOURCE_ID);
 			const card = library.getByRole("button", {
-				name: "应用 电影柔光 QCut CPU",
+				name: "应用 电影柔光 Offcut CPU",
 				exact: true,
 			});
 			await expect(card).toBeEnabled({ timeout: 60_000 });

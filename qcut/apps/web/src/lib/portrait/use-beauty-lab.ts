@@ -242,7 +242,7 @@ export function useBeautyLab({
 		setBusy("load");
 		try {
 			const api = window.electronAPI?.beautyLab;
-			if (!api) throw new Error("Research records require QCut Desktop");
+			if (!api) throw new Error("Research records require Offcut Desktop");
 			const result = await api.loadResearchFrame({ caseId, frameIndex });
 			if (token !== revision.current) return;
 			if (
@@ -302,7 +302,7 @@ export function useBeautyLab({
 		setBusy("render");
 		try {
 			const api = window.electronAPI?.jianyingPortraitAdjustment;
-			if (!api) throw new Error("Native retouch requires QCut Desktop");
+			if (!api) throw new Error("Native retouch requires Offcut Desktop");
 			const result = await api.render({
 				...input,
 				adjustments: structuredClone(adjustments),
@@ -374,7 +374,7 @@ export function useBeautyLab({
 		try {
 			const api = window.electronAPI?.beautyLab;
 			if (!api?.renderCandidate)
-				throw new Error("Candidate inference requires QCut Desktop");
+				throw new Error("Candidate inference requires Offcut Desktop");
 			const result = await api.renderCandidate(request);
 			// A cancelled request never shows pixels, even if main finished first.
 			if (token !== revision.current || pending.cancelRequested) return;
@@ -421,7 +421,7 @@ export function useBeautyLab({
 		try {
 			const api = window.electronAPI?.beautyLab;
 			if (!api?.cancelCandidate)
-				throw new Error("Candidate cancellation requires QCut Desktop");
+				throw new Error("Candidate cancellation requires Offcut Desktop");
 			// cancelled=false means main already finished; renderCandidate still settles it.
 			await api.cancelCandidate({ requestId: pending.requestId });
 		} catch (reason) {
@@ -439,7 +439,7 @@ export function useBeautyLab({
 		setError(null);
 		try {
 			const api = window.electronAPI?.jianyingPortraitAdjustment;
-			if (!api) throw new Error("Face detection requires QCut Desktop");
+			if (!api) throw new Error("Face detection requires Offcut Desktop");
 			const result = await api.detect({
 				...input,
 				sourceKey: sourceKey.current,

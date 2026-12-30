@@ -1,3 +1,4 @@
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -5,10 +6,7 @@ import { describe, expect, it } from "vitest";
 import { buildColorManagementFilters } from "../ffmpeg/color-management-filter";
 import { DEFAULT_VIDEO_COLOR_SETTINGS } from "../ffmpeg/color-settings";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 
 describe.skipIf(!fs.existsSync(ffmpegPath))(
 	"Native color management filters",

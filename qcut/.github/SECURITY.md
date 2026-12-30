@@ -8,9 +8,7 @@
 
 ## Reporting a Vulnerability
 
-We take security vulnerabilities seriously. If you discover a security vulnerability within QCut, please send an email to security@qcut.app. All security vulnerabilities will be promptly addressed.
-
-Please do not report security vulnerabilities through public GitHub issues.
+We take security vulnerabilities seriously. If you discover a security vulnerability within QCut, please open an issue in this repository's GitHub issues asking for a private way to share the details, and leave the details out of the issue. All security vulnerabilities will be promptly addressed.
 
 ### What to include in your report
 

@@ -83,7 +83,7 @@ export function qcutPrivateRuntimeBridgePath({
 		homeDirectory,
 		"Library",
 		"Application Support",
-		"QCut",
+		"Offcut",
 		"RuntimeBridges",
 		JIANYING_TRANSITION_BRIDGE_FILE_NAME
 	);
@@ -271,7 +271,7 @@ async function compileDevelopmentBridge({
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"jianying-transition-bridge",
 		fingerprint,
 		JIANYING_TRANSITION_BRIDGE_FILE_NAME

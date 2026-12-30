@@ -7,7 +7,7 @@
  *
  * Timing contract: clips are laid out adjacently, and each transitioned cut
  * trims `duration / 2` seconds of content from both neighbours. That keeps
- * elements adjacent (QCut transitions bridge adjacent elements) while the
+ * elements adjacent (Offcut transitions bridge adjacent elements) while the
  * total timeline duration matches the headless renderer's
  * `Σ clips − Σ transitions`.
  *

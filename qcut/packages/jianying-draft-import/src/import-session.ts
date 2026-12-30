@@ -10,7 +10,7 @@
  *            stores the plan under a single-use token.
  *   commit   CAS-consumes the token, re-verifies the live source, demands
  *            exact warning acceptance, and returns the bundle plus bounded
- *            media payloads. The session NEVER writes QCut storage — the
+ *            media payloads. The session NEVER writes Offcut storage — the
  *            renderer transaction (JYI-010) owns that.
  *
  * All outward DTOs are redacted: no absolute paths, ever.
@@ -745,7 +745,7 @@ export class JianyingDraftImportSession {
 		if (!bundleResult.ok) {
 			throw new ImportSessionError({
 				code: "plan-blocked",
-				message: "The QCut import state could not be built for verification.",
+				message: "The Offcut import state could not be built for verification.",
 			});
 		}
 		return {

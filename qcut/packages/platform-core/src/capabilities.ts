@@ -35,13 +35,7 @@ export const PLATFORM_CAPABILITIES: Record<
 		PlatformCapability.Theme,
 		PlatformCapability.FileSystem, // via File System Access API (partial)
 		PlatformCapability.FFmpeg, // WASM only
-		PlatformCapability.Transcription, // direct API
-		PlatformCapability.ApiKeys,
 		PlatformCapability.Shell, // window.open only
-		PlatformCapability.License, // direct HTTP
-		PlatformCapability.GeminiChat, // direct API
-		PlatformCapability.AiPipeline, // direct API
-		PlatformCapability.FalUpload, // direct API (if CORS allows)
 		PlatformCapability.ScreenRecording, // MediaRecorder API (partial)
 		PlatformCapability.Screenshot, // Canvas API
 	]),
@@ -50,13 +44,7 @@ export const PLATFORM_CAPABILITIES: Record<
 		PlatformCapability.Theme,
 		PlatformCapability.FileSystem, // limited
 		PlatformCapability.FFmpeg, // WASM only
-		PlatformCapability.Transcription,
-		PlatformCapability.ApiKeys,
 		PlatformCapability.Shell,
-		PlatformCapability.License,
-		PlatformCapability.GeminiChat,
-		PlatformCapability.AiPipeline,
-		PlatformCapability.FalUpload,
 		PlatformCapability.Screenshot,
 	]),
 };

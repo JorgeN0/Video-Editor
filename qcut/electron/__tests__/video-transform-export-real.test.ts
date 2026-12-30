@@ -1,3 +1,4 @@
+import { REAL_FFMPEG, REAL_FFPROBE } from "./real-ffmpeg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { spawnSync } from "child_process";
 import fs from "fs";
@@ -17,14 +18,8 @@ import { PERSON_EFFECT_CATALOG } from "../../apps/web/src/lib/effects/effect-per
 import { extractEffectAudioReactiveEnvelopes } from "../../apps/web/src/lib/export-cli/sources/effect-audio-reactive-sources";
 import { extractAudioWaveform } from "../ffmpeg/audio-waveform";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
-const ffprobePath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffprobe"
-);
+const ffmpegPath = REAL_FFMPEG;
+const ffprobePath = REAL_FFPROBE;
 const tempDir = path.resolve(
 	__dirname,
 	"../../.tmp/video-transform-export-test"

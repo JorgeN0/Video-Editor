@@ -173,13 +173,15 @@ async function resolveProject({
 		const name =
 			stringValue(project, "name") ??
 			stringValue(plan, "name") ??
-			`QCut Demo ${new Date().toISOString().slice(0, 19)}`;
+			`Offcut Demo ${new Date().toISOString().slice(0, 19)}`;
 		const createdProject = await client.post("/api/claude/project/create", {
 			name,
 		});
 		projectId = projectIdFromCreateResult(createdProject);
 		if (!projectId) {
-			throw new Error("QCut created the demo project without returning an ID");
+			throw new Error(
+				"Offcut created the demo project without returning an ID"
+			);
 		}
 		created = true;
 	}

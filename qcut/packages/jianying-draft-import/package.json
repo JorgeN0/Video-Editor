@@ -1,7 +1,7 @@
 {
 	"name": "@qcut/jianying-draft-import",
 	"version": "0.0.1",
-	"description": "Safe read-only JianYing/CapCut draft snapshot runtime for QCut",
+	"description": "Safe read-only JianYing/CapCut draft snapshot runtime for Offcut",
 	"main": "./src/index.ts",
 	"types": "./src/index.ts",
 	"exports": {

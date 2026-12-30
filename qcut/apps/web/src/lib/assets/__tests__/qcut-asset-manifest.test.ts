@@ -10,7 +10,6 @@ import {
 import { CAPTION_STYLE_PRESETS } from "@/lib/captions/workbench";
 import { FILTER_PRESETS } from "@/lib/filters/filter-registry";
 import { EFFECT_CATALOG } from "@/lib/effects/effect-catalog";
-import { POPULAR_COLLECTIONS } from "@/lib/stickers/iconify-api";
 import { CURATED_STICKERS } from "@/lib/stickers/sticker-catalog";
 import { MOTION_STICKERS } from "@/lib/stickers/sticker-motion-packs";
 import {
@@ -62,7 +61,7 @@ function sound({ license }: { license: string }): SoundEffect {
 	};
 }
 
-describe("QCut asset manifest", () => {
+describe("Offcut asset manifest", () => {
 	it("validates every built-in asset and includes each source registry", () => {
 		expect(
 			validateAssetManifestPack({ manifest: QCUT_ASSET_MANIFEST })
@@ -281,9 +280,6 @@ describe("QCut asset manifest", () => {
 
 	it("publishes real animated sticker sources with license and preview files", () => {
 		const expectedStickerIds = new Set([
-			...POPULAR_COLLECTIONS.flatMap((collection) =>
-				(collection.samples ?? []).map((icon) => `${collection.prefix}:${icon}`)
-			),
 			...CURATED_STICKERS.map((sticker) => sticker.id),
 			...MOTION_STICKERS.map((sticker) => sticker.id),
 		]);
@@ -297,12 +293,6 @@ describe("QCut asset manifest", () => {
 		});
 
 		expect(stickers).toHaveLength(expectedStickerIds.size);
-		expect(
-			stickers.filter((sticker) => sticker.id.startsWith("fluent-emoji:"))
-		).toHaveLength(
-			CURATED_STICKERS.filter((sticker) => sticker.source.kind === "iconify")
-				.length
-		);
 		const originalStickers = stickers.filter((sticker) =>
 			sticker.id.startsWith("qcut-original:")
 		);

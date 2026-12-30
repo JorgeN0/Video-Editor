@@ -146,7 +146,7 @@ async function findElectronBridgeWindow({
 	if (bridgeWindow) return bridgeWindow;
 	if (Date.now() >= deadline) {
 		throw new Error(
-			`No QCut Electron bridge window appeared; observed ${windows.length} window(s)`
+			`No Offcut Electron bridge window appeared; observed ${windows.length} window(s)`
 		);
 	}
 	await Promise.race([
@@ -217,7 +217,7 @@ export async function forceTerminateElectronApp({
 }): Promise<void> {
 	if (electronApp.process().exitCode !== null) return;
 	const closed = electronApp.waitForEvent("close", { timeout: 10_000 });
-	// QCut's macOS utility processes can keep app.quit pending during E2E teardown.
+	// Offcut's macOS utility processes can keep app.quit pending during E2E teardown.
 	try {
 		electronApp.process().kill("SIGKILL");
 	} catch (error) {

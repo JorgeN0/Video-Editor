@@ -251,7 +251,7 @@ function assertNoUnmappedColorExtras({
 		hasUnsupportedColorModule
 	) {
 		throw new Error(
-			"CapCut custom LUT export cannot preserve non-LUT QCut color edits."
+			"CapCut custom LUT export cannot preserve non-LUT Offcut color edits."
 		);
 	}
 
@@ -272,7 +272,7 @@ function resolveLutSource({ element }: { element: MediaElement }) {
 	const cube = color?.lut.cube;
 	if (!(color?.enabled && color.lut.enabled && cube)) {
 		throw new Error(
-			"CapCut custom LUT export requires an enabled, resolved QCut LUT cube."
+			"CapCut custom LUT export requires an enabled, resolved Offcut LUT cube."
 		);
 	}
 	if (
@@ -280,16 +280,16 @@ function resolveLutSource({ element }: { element: MediaElement }) {
 		color.lut.intensity < 0 ||
 		color.lut.intensity > 100
 	) {
-		throw new RangeError("QCut LUT intensity must be between 0 and 100.");
+		throw new RangeError("Offcut LUT intensity must be between 0 and 100.");
 	}
 	if (color.lut.skinProtection !== 0) {
 		throw new Error(
-			"CapCut custom LUT export cannot preserve QCut LUT skin protection."
+			"CapCut custom LUT export cannot preserve Offcut LUT skin protection."
 		);
 	}
 	if (color.lut.dual) {
 		throw new Error(
-			"CapCut custom LUT export cannot preserve QCut dual-LUT skin-mask blending."
+			"CapCut custom LUT export cannot preserve Offcut dual-LUT skin-mask blending."
 		);
 	}
 	const lutKeyframes = [
@@ -298,7 +298,7 @@ function resolveLutSource({ element }: { element: MediaElement }) {
 	];
 	if (lutKeyframes.length > 0) {
 		throw new Error(
-			"CapCut custom LUT export does not support QCut LUT keyframes."
+			"CapCut custom LUT export does not support Offcut LUT keyframes."
 		);
 	}
 	assertNoUnmappedColorExtras({ element });
@@ -490,7 +490,7 @@ export function mapMediaElementLutToCapCut81({
 			kind: "generated-lut",
 			content: serializeColorCubeLut({
 				cube: lut.cube,
-				title: `QCut ${lut.name || lut.presetId}`,
+				title: `Offcut ${lut.name || lut.presetId}`,
 			}),
 			effectMaterialId: effectId,
 			placeholderPath,

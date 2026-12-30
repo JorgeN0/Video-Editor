@@ -8,9 +8,17 @@
  *
  * @module electron/claude/handlers/claude-export-handler/ass-font-metrics
  */
-import { closeSync, openSync, readdirSync, readSync, statSync } from "node:fs";
+import {
+	closeSync,
+	existsSync,
+	openSync,
+	readdirSync,
+	readSync,
+	statSync,
+} from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
+import { BUNDLED_FONTS } from "../../../types/bundled-fonts.js";
 
 interface FaceMetrics {
 	ascentEm: number;
@@ -77,6 +85,25 @@ export function systemFontDirectories(): string[] {
 		path.join(homedir(), ".fonts"),
 		path.join(homedir(), ".local/share/fonts"),
 	];
+}
+
+/**
+ * The app's own fonts folder: the web build's (inside app.asar when packaged),
+ * else the sources' for dev and tests. Looked for above this file, whose depth
+ * differs between the sources and `dist/electron`.
+ */
+export function bundledFontsDirectory(): string | undefined {
+	let root = __dirname;
+	for (let depth = 0; depth < 8; depth += 1) {
+		root = path.dirname(root);
+		for (const folder of ["dist", "public"]) {
+			const candidate = path.join(root, "apps", "web", folder, "fonts");
+			if (existsSync(path.join(candidate, BUNDLED_FONTS[0].folder))) {
+				return candidate;
+			}
+		}
+	}
+	return undefined;
 }
 
 function listFontFiles(directories: string[]): string[] {
@@ -288,19 +315,39 @@ export function readFontFaces(file: string): FaceMetrics[] {
 	return face ? [face] : [];
 }
 
-function buildIndex(directories: string[]): Map<string, FaceMetrics[]> {
-	indexBuilds += 1;
-	const index = new Map<string, FaceMetrics[]>();
+function addFonts({
+	index,
+	directories,
+	skip,
+}: {
+	index: Map<string, FaceMetrics[]>;
+	directories: string[];
+	/** Families already answered, whose faces here are left out. */
+	skip?: ReadonlySet<string>;
+}): void {
 	for (const file of listFontFiles(directories)) {
 		for (const face of readFontFaces(file)) {
 			for (const family of face.families) {
 				const key = family.toLowerCase();
+				if (skip?.has(key)) continue;
 				const faces = index.get(key) ?? [];
 				faces.push(face);
 				index.set(key, faces);
 			}
 		}
 	}
+}
+
+/**
+ * The bundled fonts, then `directories`. A bundled family is answered by the
+ * app's own files only, so an installed copy cannot differ from the preview.
+ */
+function buildIndex(directories: string[]): Map<string, FaceMetrics[]> {
+	indexBuilds += 1;
+	const index = new Map<string, FaceMetrics[]>();
+	const bundled = bundledFontsDirectory();
+	if (bundled) addFonts({ index, directories: [bundled] });
+	addFonts({ index, directories, skip: new Set(index.keys()) });
 	return index;
 }
 

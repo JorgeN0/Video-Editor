@@ -593,7 +593,7 @@ export const EXIT_TEXTANIM_DOCUMENTS: Record<string, Doc> = {
 	// first scales to 65% (text-level scale over the first ~42%), then each
 	// glyph collapses to 0 (char-level scale over the back ~55%). Transcribed as
 	// the product of the two shared tracks; the letter-spacing (tracking) sweep
-	// has no QCut channel and is dropped.
+	// has no Offcut channel and is dropped.
 	"two-stage-scale": {
 		sequence: { unit: "all", order: "forward", staggerRatio: 0 },
 		effect: {
@@ -744,7 +744,7 @@ export const LOOP_TEXTANIM_DOCUMENTS: Record<string, Doc> = {
 	// 剪映 拉住 (7221747595884892731). Whole-line vertical "pull": the block
 	// stretches on Y (dips to 95%, springs to ~104%, yanks down to 80%, then
 	// settles) while wobbling ±15° about its lower-left corner. The corner pivot
-	// is approximated by QCut's centre transform; scaleY + rotation carry it.
+	// is approximated by Offcut's centre transform; scaleY + rotation carry it.
 	"hold-stretch": {
 		sequence: { unit: "all", order: "forward", staggerRatio: 0 },
 		effect: {

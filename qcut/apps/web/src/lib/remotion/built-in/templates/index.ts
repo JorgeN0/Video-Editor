@@ -1,7 +1,7 @@
 /**
  * Built-in Template Components
  *
- * This module exports all built-in template components for QCut.
+ * This module exports all built-in template components for Offcut.
  * Each component includes a React component, Zod schema, and component definition.
  *
  * @module lib/remotion/built-in/templates

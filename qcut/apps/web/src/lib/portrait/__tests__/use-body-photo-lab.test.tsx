@@ -52,7 +52,7 @@ afterEach(() => Reflect.deleteProperty(window, "electronAPI"));
 describe("photo body launcher", () => {
 	it("disables photo actions outside Desktop", () => {
 		render(<BeautyLabBodyPhoto locale="zh" disabled={false} />);
-		expect(screen.getByText("请在 QCut 桌面版中打开。")).toBeVisible();
+		expect(screen.getByText("请在 Offcut 桌面版中打开。")).toBeVisible();
 		expect(screen.getByRole("button", { name: "打开照片美体" })).toBeDisabled();
 		expect(screen.getByRole("button", { name: "选择本地资源" })).toBeDisabled();
 	});

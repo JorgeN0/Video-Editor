@@ -1,6 +1,6 @@
 /**
  * Project JSON Builder — assembles ProjectJSON / ProjectJSONMinimal
- * by fetching data from the QCut HTTP API via EditorApiClient.
+ * by fetching data from the Offcut HTTP API via EditorApiClient.
  *
  * @module electron/native-pipeline/cli/project-json-builder
  */
@@ -9,7 +9,6 @@ import type { EditorApiClient } from "../editor/editor-api-client.js";
 import type {
 	ProjectJSON,
 	ProjectJSONMinimal,
-	ApiKeyStatus,
 	MediaEntry,
 	ProjectSettings,
 } from "./project-json-types.js";
@@ -32,28 +31,11 @@ interface NavigatorProjectsPayload {
 }
 
 // ---------------------------------------------------------------------------
-// API key status
-// ---------------------------------------------------------------------------
-
-/** Check which API keys are available (never exposes actual values). */
-export function getApiKeyStatus(): ApiKeyStatus {
-	return {
-		fal: !!process.env.VITE_FAL_API_KEY,
-		elevenlabs: !!process.env.ELEVENLABS_API_KEY,
-		openrouter: !!process.env.OPENROUTER_API_KEY,
-		gemini: !!process.env.GEMINI_API_KEY,
-		anthropic: !!process.env.ANTHROPIC_API_KEY,
-		openai: !!process.env.OPENAI_API_KEY,
-		freesound: !!process.env.FREESOUND_API_KEY,
-	};
-}
-
-// ---------------------------------------------------------------------------
 // Minimal builder
 // ---------------------------------------------------------------------------
 
 /**
- * Build a compact ProjectJSONMinimal (~200 tokens) from the QCut HTTP API.
+ * Build a compact ProjectJSONMinimal (~200 tokens) from the Offcut HTTP API.
  * Fetches settings + stats in parallel, returns counts only (no arrays).
  */
 export async function buildProjectJSONMinimal(
@@ -121,7 +103,6 @@ export async function buildProjectJSONMinimal(
 		},
 		totalDuration: num(stats.totalDuration, 0),
 		lastExport: null, // TODO: wire up export history
-		apiKeys: getApiKeyStatus(),
 	};
 }
 
@@ -130,7 +111,7 @@ export async function buildProjectJSONMinimal(
 // ---------------------------------------------------------------------------
 
 /**
- * Build the complete ProjectJSON (~2000 tokens) from the QCut HTTP API.
+ * Build the complete ProjectJSON (~2000 tokens) from the Offcut HTTP API.
  * Fetches settings, stats, media, and timeline in parallel.
  */
 export async function buildProjectJSON(
@@ -241,7 +222,6 @@ export async function buildProjectJSON(
 		generated: [], // TODO: filter media by AI generation metadata
 		exports: [], // TODO: wire up export history
 		jobs: [], // TODO: wire up job tracking
-		apiKeys: getApiKeyStatus(),
 	};
 }
 

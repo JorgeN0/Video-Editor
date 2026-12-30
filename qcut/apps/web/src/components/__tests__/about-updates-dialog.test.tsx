@@ -3,25 +3,9 @@ import { fireEvent, render, screen } from "@/test/test-utils";
 import { useLocaleStore } from "@/stores/locale-store";
 
 vi.mock(
-	"@/components/editor/properties-panel/settings/update-settings-section",
-	() => ({
-		UpdateSettingsSection: () => <div data-testid="app-update-controls" />,
-	})
-);
-
-vi.mock(
 	"@/components/editor/properties-panel/settings/cli-launcher-section",
 	() => ({
 		CliLauncherSection: () => <div data-testid="cli-launcher-controls" />,
-	})
-);
-
-vi.mock(
-	"@/components/editor/properties-panel/settings/codex-plugin-update-section",
-	() => ({
-		CodexPluginUpdateSection: () => (
-			<div data-testid="plugin-update-controls" />
-		),
 	})
 );
 
@@ -32,13 +16,11 @@ beforeEach(() => {
 });
 
 describe("AboutUpdatesDialog", () => {
-	it("shows app and plugin update controls", () => {
+	it("shows the command line tool controls", () => {
 		render(<AboutUpdatesDialog open onOpenChange={vi.fn()} />);
 
-		expect(screen.getByRole("heading", { name: "QCut" })).toBeInTheDocument();
-		expect(screen.getByText("About & updates")).toBeInTheDocument();
-		expect(screen.getByTestId("app-update-controls")).toBeInTheDocument();
-		expect(screen.getByTestId("plugin-update-controls")).toBeInTheDocument();
+		expect(screen.getByRole("heading", { name: "Offcut" })).toBeInTheDocument();
+		expect(screen.getByText("About")).toBeInTheDocument();
 		expect(screen.getByTestId("cli-launcher-controls")).toBeInTheDocument();
 	});
 

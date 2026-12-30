@@ -12,7 +12,7 @@ vi.mock("../use-jianying-filter-thumbnail", () => ({
 const settings: JianyingFilterLabLoadRendererResult = {
 	resourceId: "7160594413847203085",
 	version: "v1",
-	name: "迷雾 · QCut Metal",
+	name: "迷雾 · Offcut Metal",
 	enabled: true,
 	presetId: "qcut-independent-fog-v1",
 	intensity: 100,
@@ -36,7 +36,7 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
-describe("QCut independent shelf", () => {
+describe("Offcut independent shelf", () => {
 	it("checks readiness and applies the new descriptor", async () => {
 		const apply = vi.fn();
 		render(
@@ -46,7 +46,9 @@ describe("QCut independent shelf", () => {
 				onApplyMultiPass={apply}
 			/>
 		);
-		const button = screen.getByRole("button", { name: "应用 迷雾 QCut Metal" });
+		const button = screen.getByRole("button", {
+			name: "应用 迷雾 Offcut Metal",
+		});
 		await waitFor(() => expect(button).toBeEnabled());
 		fireEvent.click(button);
 		expect(apply).toHaveBeenCalledWith({ settings, layerName: settings.name });
@@ -57,7 +59,7 @@ describe("QCut independent shelf", () => {
 		);
 		await screen.findByText(/LUT 已校验/);
 		expect(
-			screen.getByRole("button", { name: "应用 迷雾 QCut Metal" })
+			screen.getByRole("button", { name: "应用 迷雾 Offcut Metal" })
 		).toBeEnabled();
 	});
 	it("shows a missing-LUT error and can retry", async () => {
@@ -73,11 +75,11 @@ describe("QCut independent shelf", () => {
 			"Local LUT missing"
 		);
 		fireEvent.click(
-			screen.getByRole("button", { name: "重新检查 QCut Metal" })
+			screen.getByRole("button", { name: "重新检查 Offcut Metal" })
 		);
 		await waitFor(() =>
 			expect(
-				screen.getByRole("button", { name: "应用 迷雾 QCut Metal" })
+				screen.getByRole("button", { name: "应用 迷雾 Offcut Metal" })
 			).toBeEnabled()
 		);
 	});

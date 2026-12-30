@@ -101,18 +101,12 @@ describe("Jianying text resource catalog", () => {
 				resourceId,
 				packageHash: "b".repeat(32),
 				title: "新版动画",
-				downloadUrls: [
-					"https://lf26-faceu-file-sign.bytecdn.com/new-package.zip",
-				],
 				timestamp: "2026-08-12 12:00:00",
 			},
 			{
 				resourceId,
 				packageHash: "a".repeat(32),
 				title: "旧版动画",
-				downloadUrls: [
-					"https://lf26-faceu-file-sign.bytecdn.com/old-package.zip",
-				],
 				timestamp: "2026-08-11 12:00:00",
 			},
 		]);
@@ -194,7 +188,6 @@ describe("Jianying text resource catalog", () => {
 				catalogResourceId,
 				packageHash,
 				title: "随机弹跳",
-				downloadUrls: [downloadUrl],
 				timestamp: "2026-08-13 12:00:00",
 			},
 		]);

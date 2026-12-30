@@ -323,10 +323,10 @@ describe("EditorApiClient", () => {
 					minVersion: "1.1.0",
 					feature: "Background pointer input",
 					remediation:
-						"Update QCut. Editors advertising state.pointer 1.0.0 can retry with --foreground.",
+						"Update Offcut. Editors advertising state.pointer 1.0.0 can retry with --foreground.",
 				})
 			).rejects.toThrow(
-				"running editor advertises 1.0.0. Update QCut. Editors advertising state.pointer 1.0.0 can retry with --foreground."
+				"running editor advertises 1.0.0. Update Offcut. Editors advertising state.pointer 1.0.0 can retry with --foreground."
 			);
 		});
 
@@ -784,7 +784,7 @@ describe("Media handlers", () => {
 		});
 		expect(
 			(mismatch.data as { versionWarning?: string }).versionWarning
-		).toContain("does not match QCut 2026.01.01.1");
+		).toContain("does not match Offcut 2026.01.01.1");
 
 		mockRoute("GET", "/api/claude/health", {
 			success: true,

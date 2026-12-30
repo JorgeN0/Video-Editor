@@ -115,7 +115,6 @@ export function MediaView() {
 		handleDownloadSelected,
 		handleFileChange,
 		handleRemove,
-		handleEdit,
 	} = useMediaActions({
 		mediaItems,
 		filteredMediaItems,
@@ -319,7 +318,6 @@ export function MediaView() {
 												addToFolder={addToFolder}
 												removeFromFolder={removeFromFolder}
 												onToggleSelect={toggleSelect}
-												onEdit={handleEdit}
 												onRemove={handleRemove}
 												viewMode={viewMode}
 												usageCount={mediaUsageCounts.get(entry.item.id) ?? 0}

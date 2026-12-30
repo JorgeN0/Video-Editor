@@ -1,3 +1,4 @@
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -5,10 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildAdjustmentLayerPass } from "../claude/handlers/claude-export-handler/adjustment-layer-pass.js";
 import { DEFAULT_VIDEO_COLOR_SETTINGS } from "../ffmpeg/color-settings.js";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 const tempDir = path.resolve(
 	__dirname,
 	"../../.tmp/adjustment-layer-export-real-test"

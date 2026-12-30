@@ -17,7 +17,6 @@ export const STICKERS_CONSTANTS = {
 
 	// SVG settings
 	ICON_PREVIEW_SIZE: 32,
-	ICON_DOWNLOAD_SIZE: 512,
 
 	// Storage
 	MAX_RECENT_STICKERS: 50,

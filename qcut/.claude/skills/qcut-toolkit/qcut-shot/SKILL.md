@@ -1,9 +1,9 @@
 ---
 name: qcut-shot
-description: CLI-first shot planning skill for QCut. Analyzes a script, article, or idea; builds a deterministic shot list; writes per-shot image prompts; and can render shot frames through its own local fal-backed renderer. Use when the user wants scene shots, storyboard frames, or a shot plan from the terminal.
+description: CLI-first shot planning skill for Offcut. Analyzes a script, article, or idea; builds a deterministic shot list; writes per-shot image prompts; and can render shot frames through its own local fal-backed renderer. Use when the user wants scene shots, storyboard frames, or a shot plan from the terminal.
 ---
 
-# QCut Shot
+# Offcut Shot
 
 CLI-first shot planning and frame generation.
 
@@ -44,9 +44,9 @@ npx -y bun@1.3.10 "$QCUT_SHOT_ROOT/scripts/main.ts" shot-plan/my-story --regener
 | `--provider <name>` | Currently `fal` only |
 | `--model <id>` | Override the fal model |
 | `--output-dir <path>` | Write artifacts to a specific directory |
-| `--project-id <id>` | Save into QCut project folder |
+| `--project-id <id>` | Save into Offcut project folder |
 | `--dry-run` | Skip rendering work |
-| `--promo` | Also write QCut timeline, pointer actions, and demo-run plans |
+| `--promo` | Also write Offcut timeline, pointer actions, and demo-run plans |
 | `--shot-duration <seconds>` | Per-shot promo duration, 1–30 seconds (default `3`) |
 | `--promo-presets <phase:id,...>` | Cycle explicit entrance/exit/loop text presets across shots |
 
@@ -55,8 +55,8 @@ npx -y bun@1.3.10 "$QCUT_SHOT_ROOT/scripts/main.ts" shot-plan/my-story --regener
 Default save location (priority order):
 
 1. `--output-dir <path>` — explicit override
-2. `--project-id <id>` — `~/Documents/QCut/Projects/<id>/shot-plan/{slug}/`
-3. No flags — `~/Documents/QCut/shot-plan/{slug}/`
+2. `--project-id <id>` — `~/Documents/Offcut/Projects/<id>/shot-plan/{slug}/`
+3. No flags — `~/Documents/Offcut/shot-plan/{slug}/`
 
 ```text
 shot-plan/{topic-slug}/
@@ -76,8 +76,8 @@ shot-plan/{topic-slug}/
 ```
 
 `--promo` writes timeline, pointer-action, and demo-run plans alongside the shot
-artifacts. It does not launch QCut, export video, or record the editor. After the
-shot images exist and QCut is running, execute the generated demo plan:
+artifacts. It does not launch Offcut, export video, or record the editor. After the
+shot images exist and Offcut is running, execute the generated demo plan:
 
 ```bash
 bun run pipeline editor:demo:run \
@@ -89,7 +89,7 @@ bun run pipeline editor:demo:run \
 This follow-up applies the timeline, records the editor workflow, and exports the
 final title reel.
 
-The timeline manifest uses declarative `textAnimationPreset` requests. QCut
+The timeline manifest uses declarative `textAnimationPreset` requests. Offcut
 resolves them through its bundled preset catalog, so the skill does not copy or
 freeze animation implementation details.
 

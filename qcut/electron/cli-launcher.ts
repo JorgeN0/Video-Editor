@@ -1,8 +1,8 @@
 /**
- * The `qcut` launcher: a small script on the user's PATH that runs the
- * command-line tool bundled inside the installed QCut app, so the command
- * always matches the app's version. The app writes it (About & updates →
- * command line tool) and so does `qcut cli install`; the app refreshes it at
+ * The `offcut` launcher: a small script on the user's PATH that runs the
+ * command-line tool bundled inside the installed Offcut app, so the command
+ * always matches the app's version. The app writes it (About →
+ * command line tool) and so does `offcut cli install`; the app refreshes it at
  * startup when it has moved.
  *
  * @module electron/cli-launcher
@@ -20,7 +20,7 @@ import {
 import { homedir } from "node:os";
 import { dirname, join, posix, win32 } from "node:path";
 
-export const CLI_LAUNCHER_MARKER = "QCut CLI launcher";
+export const CLI_LAUNCHER_MARKER = "Offcut CLI launcher";
 
 export interface CliLauncherTarget {
 	/** The installed app's own executable, run as Node. */
@@ -32,12 +32,12 @@ export interface CliLauncherTarget {
 export interface CliLauncherState {
 	path: string;
 	installed: boolean;
-	/** True when the file at `path` was written by QCut. */
+	/** True when the file at `path` was written by Offcut. */
 	managed: boolean;
 	target?: CliLauncherTarget;
 	/** Whether the launcher's directory is on PATH. */
 	onPath: boolean;
-	/** Other `qcut` commands that PATH resolves before this launcher. */
+	/** Other `offcut` commands that PATH resolves before this launcher. */
 	shadowedBy: string[];
 }
 
@@ -62,9 +62,14 @@ interface PlatformContext {
 	home?: string;
 }
 
-const WINDOWS_COMMAND_NAMES = ["qcut.cmd", "qcut.exe", "qcut.bat", "qcut"];
+const WINDOWS_COMMAND_NAMES = [
+	"offcut.cmd",
+	"offcut.exe",
+	"offcut.bat",
+	"offcut",
+];
 
-/** Where the launcher lives: `~/.local/bin/qcut`, or a QCut folder on Windows. */
+/** Where the launcher lives: `~/.local/bin/offcut`, or an Offcut folder on Windows. */
 export function cliLauncherPath({
 	platform = process.platform,
 	env = process.env,
@@ -73,10 +78,10 @@ export function cliLauncherPath({
 	if (platform === "win32") {
 		const localAppData =
 			env.LOCALAPPDATA ?? win32.join(home, "AppData", "Local");
-		return win32.join(localAppData, "QCut", "bin", "qcut.cmd");
+		return win32.join(localAppData, "Offcut", "bin", "offcut.cmd");
 	}
 	// Spelled for the target platform, whatever host computes it.
-	return posix.join(home, ".local", "bin", "qcut");
+	return posix.join(home, ".local", "bin", "offcut");
 }
 
 /** The bundled command-line tool inside an installed app, by install layout. */
@@ -138,11 +143,11 @@ export function buildCliLauncherScript({
 	if (platform === "win32") {
 		return [
 			"@echo off",
-			`rem ${CLI_LAUNCHER_MARKER} (managed by QCut; reinstall from QCut > About & updates, or run: qcut cli install)`,
+			`rem ${CLI_LAUNCHER_MARKER} (managed by Offcut; reinstall from Offcut > About, or run: offcut cli install)`,
 			`set "QCUT_APP_EXECUTABLE=${cmdQuoteValue(target.executablePath)}"`,
 			`set "QCUT_CLI_SCRIPT=${cmdQuoteValue(target.cliScriptPath)}"`,
 			'if not exist "%QCUT_APP_EXECUTABLE%" (',
-			'  echo qcut: QCut is no longer at "%QCUT_APP_EXECUTABLE%"; reinstall the command line tool from QCut ^> About ^& updates 1>&2',
+			'  echo offcut: Offcut is no longer at "%QCUT_APP_EXECUTABLE%"; reinstall the command line tool from Offcut ^> About 1>&2',
 			"  exit /b 127",
 			")",
 			"set ELECTRON_RUN_AS_NODE=1",
@@ -152,11 +157,11 @@ export function buildCliLauncherScript({
 	}
 	return [
 		"#!/bin/sh",
-		`# ${CLI_LAUNCHER_MARKER} (managed by QCut; reinstall from QCut > About & updates, or run: qcut cli install)`,
+		`# ${CLI_LAUNCHER_MARKER} (managed by Offcut; reinstall from Offcut > About, or run: offcut cli install)`,
 		`QCUT_APP_EXECUTABLE=${shellQuote(target.executablePath)}`,
 		`QCUT_CLI_SCRIPT=${shellQuote(target.cliScriptPath)}`,
 		'if [ ! -x "$QCUT_APP_EXECUTABLE" ]; then',
-		'  echo "qcut: QCut is no longer at $QCUT_APP_EXECUTABLE; reinstall the command line tool from QCut > About & updates" >&2',
+		'  echo "offcut: Offcut is no longer at $QCUT_APP_EXECUTABLE; reinstall the command line tool from Offcut > About" >&2',
 		"  exit 127",
 		"fi",
 		"export ELECTRON_RUN_AS_NODE=1",
@@ -165,7 +170,7 @@ export function buildCliLauncherScript({
 	].join("\n");
 }
 
-/** The target a launcher written by QCut points at, or undefined for any other file. */
+/** The target a launcher written by Offcut points at, or undefined for any other file. */
 export function parseCliLauncher({
 	content,
 }: {
@@ -229,7 +234,7 @@ function samePath({
 }
 
 /**
- * Every `qcut` command on PATH, in PATH order, except the launcher itself.
+ * Every `offcut` command on PATH, in PATH order, except the launcher itself.
  * The ones listed before the launcher's directory (or all of them when that
  * directory is not on PATH) win over the launcher in a terminal.
  */
@@ -243,7 +248,7 @@ export function findQcutOnPath({
 	env?: NodeJS.ProcessEnv;
 }): { onPath: boolean; shadowedBy: string[] } {
 	const launcherDir = dirname(launcherPath);
-	const names = platform === "win32" ? WINDOWS_COMMAND_NAMES : ["qcut"];
+	const names = platform === "win32" ? WINDOWS_COMMAND_NAMES : ["offcut"];
 	const shadowedBy: string[] = [];
 	let onPath = false;
 	for (const entry of pathEntries({ env, platform })) {
@@ -310,7 +315,7 @@ export function readCliLauncherState({
 }
 
 /**
- * Writes the launcher. A file QCut did not write is left alone unless
+ * Writes the launcher. A file Offcut did not write is left alone unless
  * `replaceForeign` is set, so a user's own script is never overwritten
  * silently.
  */
@@ -331,7 +336,7 @@ export function installCliLauncher({
 	if (before.installed && !before.managed && !replaceForeign) {
 		throw new CliLauncherError(
 			"foreign-file",
-			`${launcherPath} already exists and was not written by QCut; remove it or install with --yes to replace it`
+			`${launcherPath} already exists and was not written by Offcut; remove it or install with --yes to replace it`
 		);
 	}
 	mkdirSync(dirname(launcherPath), { recursive: true });
@@ -346,8 +351,8 @@ export function installCliLauncher({
 }
 
 /**
- * Points an installed, QCut-written launcher at `target` when it points
- * elsewhere (the app moved). Files QCut did not write and missing files are
+ * Points an installed, Offcut-written launcher at `target` when it points
+ * elsewhere (the app moved). Files Offcut did not write and missing files are
  * left as they are.
  */
 export function refreshCliLauncher({

@@ -29,7 +29,7 @@ describe("Jianying script content hydration", () => {
 				"2002": "/private/cache/artistEffect/2002/version",
 				"3003": "/private/cache/artistEffect/3003/version",
 			},
-			fontOverridePath: '/private/fonts/QCut & "CJK".ttf',
+			fontOverridePath: '/private/fonts/Offcut & "CJK".ttf',
 		});
 		expect(result).toMatchObject({
 			children: [
@@ -38,7 +38,7 @@ describe("Jianying script content hydration", () => {
 					anim_resource_path: "/private/cache/effect/1001/version",
 					text_params: {
 						richText:
-							'<effectStyle id="3003" path="/private/cache/artistEffect/3003/version"><font path="/private/fonts/QCut &amp; &quot;CJK&quot;.ttf">[原]</font></effectStyle>',
+							'<effectStyle id="3003" path="/private/cache/artistEffect/3003/version"><font path="/private/fonts/Offcut &amp; &quot;CJK&quot;.ttf">[原]</font></effectStyle>',
 					},
 				},
 				{

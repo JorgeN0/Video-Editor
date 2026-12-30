@@ -171,7 +171,7 @@ export function verifyJianying113RoundTrip({
 				{
 					code: "ROUNDTRIP_UNEXPECTED_CHANGE",
 					message:
-						"An unchanged QCut import unexpectedly produced Jianying timing patches.",
+						"An unchanged Offcut import unexpectedly produced Jianying timing patches.",
 				},
 			],
 		};

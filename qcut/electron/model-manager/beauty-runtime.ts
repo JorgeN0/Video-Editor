@@ -20,7 +20,6 @@ import { modelCacheRoot } from "./paths.js";
 interface Options {
 	engineRoot: string;
 	environment?: NodeJS.ProcessEnv;
-	offline?: boolean;
 	checkOnly?: boolean;
 	includeSkeleton?: boolean;
 	signal?: AbortSignal;
@@ -38,7 +37,6 @@ async function checkPointer({ active }: { active: string }) {
 export async function ensureBeautyRuntime({
 	engineRoot,
 	environment = process.env,
-	offline = false,
 	checkOnly = false,
 	includeSkeleton = true,
 	signal = new AbortController().signal,
@@ -46,8 +44,6 @@ export async function ensureBeautyRuntime({
 	if (process.platform !== "darwin")
 		throw new Error("Independent beauty requires macOS with Metal");
 	signal.throwIfAborted();
-	const localOnly =
-		checkOnly || offline || environment.QCUT_MODEL_OFFLINE === "1";
 	const parent = beautyRuntimeParent({ environment });
 	await checkCachePath({
 		cache: modelCacheRoot({ environment }),
@@ -60,14 +56,13 @@ export async function ensureBeautyRuntime({
 	const options: NodeJS.ProcessEnv = {
 		...environment,
 		UV_PYTHON_DOWNLOADS: "never",
-		...(localOnly ? { UV_OFFLINE: "1" } : {}),
+		UV_OFFLINE: "1",
 	};
-	if (localOnly && options.UV_FIND_LINKS) options.UV_NO_INDEX = "1";
+	if (options.UV_FIND_LINKS) options.UV_NO_INDEX = "1";
 	if (includeSkeleton)
 		await ensureFeature({
 			feature: "body-photo",
 			environment,
-			offline: localOnly,
 			checkOnly,
 		});
 	signal.throwIfAborted();
@@ -106,7 +101,6 @@ export async function ensureBeautyRuntime({
 		parent,
 		profile,
 		environment,
-		offline: localOnly,
 		signal,
 		install: ({ sourceRoot }) =>
 			installIndependentBeautyRuntime({

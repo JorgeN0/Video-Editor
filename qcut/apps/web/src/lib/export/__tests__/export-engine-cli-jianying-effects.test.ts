@@ -61,7 +61,7 @@ function labEffect(overrides: Record<string, unknown> = {}) {
 }
 
 describe("collectJianyingEffectRequests", () => {
-	it("ignores effects rendered by QCut's own stages", () => {
+	it("ignores effects rendered by Offcut's own stages", () => {
 		const tracks = trackWithEffects({
 			effects: [
 				{

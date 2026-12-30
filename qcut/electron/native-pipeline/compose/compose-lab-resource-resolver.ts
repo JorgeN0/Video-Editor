@@ -1,6 +1,4 @@
-import { createHash } from "node:crypto";
-import { readFile, stat } from "node:fs/promises";
-import { basename, extname, join } from "node:path";
+import { basename } from "node:path";
 import {
 	JIANYING_TRANSITIONS,
 	type JianyingTransitionDefinition,
@@ -10,21 +8,10 @@ import {
 	type JianyingRuntimeInspection,
 } from "../../jianying-transition/runtime-discovery.js";
 import {
-	materializeSoundEffectsLabAsset,
-	resolveSoundEffectsLabAsset,
-	type ResolvedSoundEffectsLabAsset,
-} from "../sounds/sound-effects-lab-client.js";
-import {
-	defaultSoundEffectsLabManifestSource,
-	type SoundEffectsLabManifestSource,
-} from "../sounds/sound-effects-lab-config.js";
-import {
 	TRANSITION_LAB_RECIPES,
 	type TransitionLabRecipe,
 } from "../transitions/transition-lab-catalog.js";
-import type { ComposeAssetReference } from "./compose-protocol.js";
 
-const SOUND_EFFECTS_LAB_PREFIX = "sound-effects-lab:";
 const EDITOR_TRANSITION_PRESETS = new Set([
 	"crossfade",
 	"dissolve",
@@ -32,43 +19,12 @@ const EDITOR_TRANSITION_PRESETS = new Set([
 ]);
 
 export interface ComposeLabResourceDependencies {
-	resolveSound: typeof resolveSoundEffectsLabAsset;
-	materializeSound: typeof materializeSoundEffectsLabAsset;
 	inspectJianyingTransitions: typeof inspectJianyingTransitionRuntime;
 }
 
 const DEFAULT_DEPENDENCIES: ComposeLabResourceDependencies = {
-	resolveSound: resolveSoundEffectsLabAsset,
-	materializeSound: materializeSoundEffectsLabAsset,
 	inspectJianyingTransitions: inspectJianyingTransitionRuntime,
 };
-
-export type ComposeSoundLabResolution =
-	| {
-			status: "ready";
-			asset: ResolvedSoundEffectsLabAsset;
-	  }
-	| {
-			status: "downloadable";
-			asset: ResolvedSoundEffectsLabAsset;
-	  }
-	| {
-			status: "missing";
-			detail: string;
-			asset?: ResolvedSoundEffectsLabAsset;
-	  }
-	| {
-			status: "reference-only";
-			detail: string;
-			asset: ResolvedSoundEffectsLabAsset;
-	  };
-
-export interface MaterializedComposeSound {
-	localPath: string;
-	sha256: string;
-	bytes: number;
-	asset: ResolvedSoundEffectsLabAsset;
-}
 
 export type ComposeTransitionResolution =
 	| {
@@ -101,155 +57,6 @@ function dependenciesWithDefaults({
 	dependencies?: Partial<ComposeLabResourceDependencies>;
 }): ComposeLabResourceDependencies {
 	return { ...DEFAULT_DEPENDENCIES, ...dependencies };
-}
-
-export function parseSoundEffectsLabAssetId({
-	assetId,
-}: {
-	assetId: string;
-}): string | null {
-	if (!assetId.startsWith(SOUND_EFFECTS_LAB_PREFIX)) return null;
-	const id = assetId.slice(SOUND_EFFECTS_LAB_PREFIX.length).trim();
-	return id.length > 0 ? id : null;
-}
-
-export async function resolveComposeSoundLabReference({
-	reference,
-	source = defaultSoundEffectsLabManifestSource(),
-	signal,
-	dependencies,
-}: {
-	reference: ComposeAssetReference;
-	source?: SoundEffectsLabManifestSource;
-	signal?: AbortSignal;
-	dependencies?: Partial<ComposeLabResourceDependencies>;
-}): Promise<ComposeSoundLabResolution | null> {
-	if (reference.assetType !== "sound-effect" || reference.provider !== "qcut") {
-		return null;
-	}
-	const assetId = parseSoundEffectsLabAssetId({ assetId: reference.assetId });
-	if (!assetId) return null;
-	const resolvedDependencies = dependenciesWithDefaults({ dependencies });
-	const asset = await resolvedDependencies.resolveSound({
-		assetId,
-		source,
-		signal,
-	});
-	if (!asset) {
-		return {
-			status: "missing",
-			detail: `Sound Effects Lab asset ${assetId} is not in the authenticated catalog.`,
-		};
-	}
-	if (!asset.reusable) {
-		return {
-			status: "reference-only",
-			detail: `Sound Effects Lab asset ${assetId} is reference-only and cannot be copied into QCut.`,
-			asset,
-		};
-	}
-	if (asset.localPath) return { status: "ready", asset };
-	if (asset.objectKey) {
-		return { status: "downloadable", asset };
-	}
-	return {
-		status: "missing",
-		detail: `Sound Effects Lab asset ${assetId} has no readable source.`,
-		asset,
-	};
-}
-
-function safeFileComponent({ value }: { value: string }): string {
-	return value.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "");
-}
-
-function soundExtension({
-	asset,
-}: {
-	asset: ResolvedSoundEffectsLabAsset;
-}): string {
-	const fileExtension = asset.fileName ? extname(asset.fileName) : "";
-	if (fileExtension) return fileExtension.toLocaleLowerCase();
-	const mimeExtensions: Record<string, string> = {
-		"audio/aac": ".aac",
-		"audio/flac": ".flac",
-		"audio/m4a": ".m4a",
-		"audio/mp4": ".m4a",
-		"audio/mpeg": ".mp3",
-		"audio/ogg": ".ogg",
-		"audio/wav": ".wav",
-		"audio/x-wav": ".wav",
-	};
-	return asset.mimeType
-		? (mimeExtensions[asset.mimeType] ?? ".audio")
-		: ".audio";
-}
-
-function soundCacheFileName({
-	asset,
-	assetId,
-}: {
-	asset: ResolvedSoundEffectsLabAsset;
-	assetId: string;
-}): string {
-	const readableId = safeFileComponent({ value: assetId }) || "sound";
-	const identityHash = createHash("sha256")
-		.update(assetId)
-		.digest("hex")
-		.slice(0, 12);
-	return `${readableId}-${identityHash}${soundExtension({ asset })}`;
-}
-
-export async function materializeComposeSoundLabReference({
-	reference,
-	scratchDirectory,
-	source = defaultSoundEffectsLabManifestSource(),
-	signal,
-	dependencies,
-}: {
-	reference: ComposeAssetReference;
-	scratchDirectory: string;
-	source?: SoundEffectsLabManifestSource;
-	signal?: AbortSignal;
-	dependencies?: Partial<ComposeLabResourceDependencies>;
-}): Promise<MaterializedComposeSound | null> {
-	const resolution = await resolveComposeSoundLabReference({
-		reference,
-		source,
-		signal,
-		dependencies,
-	});
-	if (!resolution) return null;
-	if (
-		resolution.status === "missing" ||
-		resolution.status === "reference-only"
-	) {
-		throw new Error(resolution.detail);
-	}
-	const resolvedDependencies = dependenciesWithDefaults({ dependencies });
-	const destinationPath = join(
-		scratchDirectory,
-		soundCacheFileName({
-			asset: resolution.asset,
-			assetId: reference.assetId,
-		})
-	);
-	const localPath = await resolvedDependencies.materializeSound({
-		asset: resolution.asset,
-		destinationPath,
-		source,
-		signal,
-	});
-	const [bytes, file] = await Promise.all([
-		readFile(localPath),
-		stat(localPath),
-	]);
-	return {
-		localPath,
-		sha256: createHash("sha256").update(bytes).digest("hex"),
-		bytes: file.size,
-		asset: resolution.asset,
-	};
 }
 
 function findJianyingDefinition({

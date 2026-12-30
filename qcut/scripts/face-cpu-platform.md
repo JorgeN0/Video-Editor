@@ -8,7 +8,7 @@ the separate general ONNX portability workflow uses its own runtime pin.
 
 ## Reproduce
 
-From the `qcut` package directory, create a clean virtual environment and run:
+From the `offcut` package directory, create a clean virtual environment and run:
 
 ```sh
 python -m venv .local/face-cpu-platform/venv

@@ -1,7 +1,7 @@
 /**
- * DraftInteropDocumentV1 → QCut import timeline plan (JYI-005).
+ * DraftInteropDocumentV1 → Offcut import timeline plan (JYI-005).
  *
- * The plan is pure data in QCut vocabulary (seconds, media/audio tracks) and
+ * The plan is pure data in Offcut vocabulary (seconds, media/audio tracks) and
  * mutates nothing — the renderer storage transaction (JYI-010) executes it.
  * Phase 1 maps only the core media subset (video/image/audio segments with
  * exact capability); every other node is listed in `skipped` with its
@@ -39,7 +39,7 @@ export interface QCutImportPlanMediaKeyframe {
 export interface QCutImportPlanMediaFilter {
 	presetId: string;
 	presetVersion: number;
-	/** QCut 0-100 intensity scale. */
+	/** Offcut 0-100 intensity scale. */
 	intensity: number;
 }
 
@@ -59,7 +59,7 @@ export interface QCutImportPlanMediaElement {
 	speed?: number;
 	x?: number;
 	y?: number;
-	/** Degrees, QCut screen-clockwise convention (dialect sign already applied). */
+	/** Degrees, Offcut screen-clockwise convention (dialect sign already applied). */
 	rotation?: number;
 	scaleX?: number;
 	scaleY?: number;
@@ -300,7 +300,8 @@ function mapMediaSegment({
 				nodeId: segment.id,
 				nodeType: "segment",
 				capability: "blocked",
-				reason: "visual keyframe time does not align with the QCut frame grid",
+				reason:
+					"visual keyframe time does not align with the Offcut frame grid",
 			});
 			return null;
 		}
@@ -758,7 +759,7 @@ function mapTrack({
 }
 
 /**
- * Maps the semantic document's root timeline to a QCut import plan.
+ * Maps the semantic document's root timeline to an Offcut import plan.
  * Deterministic and side-effect free.
  */
 export function mapInteropDocumentToQCutPlan({

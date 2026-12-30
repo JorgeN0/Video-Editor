@@ -12,7 +12,7 @@ import { usePlaybackStore } from "@/stores/editor/playback-store";
  * The master's loudness. While the timeline plays, live estimates from the
  * master meter: momentary, the last 3 s, and the gated average since play
  * started. "Measure the mix" renders the whole mix as an export would and
- * reads it exactly (BS.1770-4), the same as `qcut editor mix loudness`.
+ * reads it exactly (BS.1770-4), the same as `offcut editor mix loudness`.
  */
 
 const READINGS_PER_SHORT_TERM = 60; // 3 s of 50 ms meter readings

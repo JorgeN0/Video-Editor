@@ -260,7 +260,7 @@ export const FadeInText: React.FC<Partial<FadeInTextProps>> = ({
 // ============================================================================
 
 /**
- * Fade In Text component definition for QCut
+ * Fade In Text component definition for Offcut
  */
 export const FadeInTextDefinition: RemotionComponentDefinition = {
 	id: "built-in-fade-in-text",

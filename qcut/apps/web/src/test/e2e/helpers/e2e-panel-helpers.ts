@@ -51,7 +51,6 @@ export async function ensurePanelTabActive(
 	}
 	const workspaceItemTestId = {
 		edit: "workspace-ai-assist",
-		"ai-create": "workspace-ai-create",
 		agents: "workspace-agents",
 	}[groupKey];
 	if (workspaceItemTestId) {
@@ -132,41 +131,6 @@ export async function addStickerToCanvas(
 	}
 ): Promise<boolean> {
 	try {
-		// Mock Iconify API so sticker items load without network access.
-		const MOCK_SVG =
-			'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>';
-		const MOCK_COLLECTIONS = JSON.stringify({
-			"simple-icons": {
-				prefix: "simple-icons",
-				name: "Simple Icons",
-				total: 20,
-			},
-			tabler: { prefix: "tabler", name: "Tabler Icons", total: 20 },
-		});
-
-		for (const host of [
-			"https://api.iconify.design",
-			"https://api.simplesvg.com",
-			"https://api.unisvg.com",
-		]) {
-			await page.route(`${host}/**`, (route) => {
-				const url = route.request().url();
-				if (url.includes(".svg")) {
-					route.fulfill({
-						status: 200,
-						contentType: "image/svg+xml",
-						body: MOCK_SVG,
-					});
-				} else {
-					route.fulfill({
-						status: 200,
-						contentType: "application/json",
-						body: MOCK_COLLECTIONS,
-					});
-				}
-			});
-		}
-
 		await ensurePanelTabActive(page, "edit", "stickers", "Manual Edit");
 
 		const stickerTab = page.locator('[data-testid="stickers-panel-tab"]');
@@ -209,7 +173,7 @@ export async function addStickerToCanvas(
 		const itemCount = await stickerItems.count();
 		if (itemCount === 0) {
 			console.warn(
-				"No sticker items found in panel - Iconify API may be unreachable"
+				"No sticker items found in panel"
 			);
 			return false;
 		}

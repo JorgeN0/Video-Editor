@@ -76,7 +76,7 @@ export interface AgentPointerInputOptions extends AgentPointerScope {
 	inputMode?: AgentPointerInputMode;
 }
 
-/** A QCut BrowserWindow as listed by `GET /api/claude/windows`. */
+/** An Offcut BrowserWindow as listed by `GET /api/claude/windows`. */
 export interface EditorWindowInfo {
 	id: number;
 	title: string;

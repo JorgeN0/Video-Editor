@@ -164,9 +164,9 @@ describe("CapCut 8.1 font resolver", () => {
 	});
 
 	it("allows text-default symbols unless they request emoji presentation", () => {
-		expect(resolveFont({ content: "© 2026 QCut" }).ok).toBe(true);
+		expect(resolveFont({ content: "© 2026 Offcut" }).ok).toBe(true);
 
-		const resolution = resolveFont({ content: "©️ 2026 QCut" });
+		const resolution = resolveFont({ content: "©️ 2026 Offcut" });
 		expect(resolution.ok).toBe(false);
 		if (resolution.ok) return;
 		expect(resolution.errors).toContainEqual(

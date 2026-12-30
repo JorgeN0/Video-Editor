@@ -63,7 +63,7 @@ export function validateJianyingTrackTransition({
 				code: "UNSUPPORTED_TRACK_TRANSITION",
 				severity: "error",
 				message:
-					"Only the exact QCut dissolve preset with default ease-in-out behavior has verified CapCut native metadata.",
+					"Only the exact Offcut dissolve preset with default ease-in-out behavior has verified CapCut native metadata.",
 				trackId: track.id,
 			},
 		];

@@ -494,7 +494,7 @@ describe("live Jianying import CLI transport", () => {
 		} as unknown as EditorApiClient;
 	}
 
-	it("imports through a running QCut instance with a long request timeout", async () => {
+	it("imports through a running Offcut instance with a long request timeout", async () => {
 		const client = createClient({
 			postResult: {
 				outcome: "imported",
@@ -687,12 +687,7 @@ describe("resolveQCutCliUserDataDirectory", () => {
 				platform: "darwin",
 			})
 		).toBe(
-			posix.join(
-				"/Users/peter",
-				"Library",
-				"Application Support",
-				"QCut AI Video Editor"
-			)
+			posix.join("/Users/peter", "Library", "Application Support", "Offcut")
 		);
 	});
 });

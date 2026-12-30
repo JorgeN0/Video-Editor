@@ -15,7 +15,7 @@ const stagedFfmpegPath = join(
 	process.platform === "win32" ? "ffmpeg.exe" : "ffmpeg"
 );
 
-test.describe("Open With QCut (file association)", () => {
+test.describe("Open With Offcut (file association)", () => {
 	test.skip(
 		!existsSync(stagedFfmpegPath),
 		"Staged FFmpeg binary required to generate the fixture video"

@@ -27,7 +27,7 @@ function createTrack(): TimelineTrack {
 }
 
 describe("JianYing draft snapshot normalization", () => {
-	it("does not report QCut's neutral normalized defaults as lossy edits", () => {
+	it("does not report Offcut's neutral normalized defaults as lossy edits", () => {
 		const tracks = normalizeLoadedTracks({ tracks: [createTrack()] });
 		const result = buildJianyingDraft({
 			draftOutputDirectory: "/exports/draft",

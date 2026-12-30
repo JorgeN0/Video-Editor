@@ -2,7 +2,7 @@
  * Editor API Types
  *
  * TypeScript interfaces for editor CLI commands and common
- * response shapes from the QCut HTTP API.
+ * response shapes from the Offcut HTTP API.
  *
  * @module electron/native-pipeline/editor-api-types
  */

@@ -12,7 +12,7 @@ import {
 
 export const COMPOSE_PROTOCOL_VERSION = 1;
 
-export type ComposeProvider = "qcut" | "openrouter" | "fal" | "local";
+export type ComposeProvider = "qcut" | "local";
 
 export type ComposeIntentKind =
 	| "smart-packaging"

@@ -30,7 +30,7 @@ describe("Jianying target app guard", () => {
 			appPath: "/Applications/VideoFusion-macOS.app",
 			canonicalizePath: vi.fn(async (path) => path),
 			readProcessTable: vi.fn(
-				async () => "123 /Applications/QCut.app/Contents/MacOS/QCut\n"
+				async () => "123 /Applications/Offcut.app/Contents/MacOS/Offcut\n"
 			),
 		});
 

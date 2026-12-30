@@ -6,7 +6,6 @@ import { usePanelStore } from "@/stores/editor/panel-store";
 import { EditorProvider } from "@/components/editor-provider";
 import { AgentPointerOverlay } from "@/components/editor/agent-pointer-overlay";
 import { useProjectStore, NotFoundError } from "@/stores/project-store";
-import { readStudioLibrary } from "@/lib/project/studio-library";
 import { usePlaybackControls } from "@/hooks/timeline/use-playback-controls";
 import { useSaveOnVisibilityChange } from "@/hooks/use-save-on-visibility-change";
 import { useRefreshChangedMedia } from "@/hooks/media/use-refresh-changed-media";
@@ -17,7 +16,6 @@ import { useSkillsStore } from "@/stores/skills-store";
 import { cleanupPtyOnEditorExit } from "@/lib/debug/pty-session-cleanup";
 import { usePtyTerminalStore } from "@/stores/pty-terminal-store";
 import { useProjectCanvasSync } from "@/hooks/use-project-canvas-sync";
-import { useGapGeneration } from "@/hooks/timeline/use-gap-generation";
 import { useEditorEntryDefaults } from "@/hooks/use-editor-entry-defaults";
 import "@/lib/debug/ios-console-bridge"; // iPad console log capture (auto-gates behind DEV)
 import "@/lib/stickers/debug-sticker-overlay"; // Load debug utilities
@@ -64,30 +62,11 @@ function EditorPage() {
 		markProjectIdAsInvalid,
 	} = useProjectStore();
 
-	useEffect(() => {
-		const studio = window.electronAPI?.aiStudio;
-		if (
-			!studio?.setSyncProject ||
-			activeProject?.id !== project_id ||
-			loadedProjectId !== project_id
-		)
-			return;
-		const stopAnswering = studio.onLibraryRequest?.(readStudioLibrary);
-		studio.setSyncProject(project_id);
-		return () => {
-			studio.setSyncProject(null);
-			stopAnswering?.();
-		};
-	}, [activeProject?.id, loadedProjectId, project_id]);
-
 	// Save timeline when page becomes hidden (tab switch, close, etc.)
 	useSaveOnVisibilityChange();
 
 	// Read again the media files that were written over in the project folder
 	useRefreshChangedMedia();
-
-	// Gap generation listener (fills timeline gaps with AI video)
-	useGapGeneration();
 
 	// Auto-sync project.json on any store change (debounced 1s)
 	useProjectJsonSync();

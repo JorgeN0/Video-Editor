@@ -16,7 +16,7 @@ function frame({ color }: { color?: [number, number, number] }) {
 function createRuntime(): JianyingTextBridgeRuntime {
 	return {
 		bridgePath:
-			"/Applications/QCut.app/Contents/Resources/bin/jianying-text-runtime-bridge",
+			"/Applications/Offcut.app/Contents/Resources/bin/jianying-text-runtime-bridge",
 		runtimeRoot: "/Applications/JianyingPro.app/Contents",
 		runtimeFingerprint: "test-runtime",
 	};
@@ -70,8 +70,8 @@ describe("Jianying text bridge launch", () => {
 				startTimestamp: 0,
 				timestampStep: 33_333.333,
 				timelineDuration: 3_000_000,
-				content: "QCut",
-				fontPath: "/fonts/QCut.ttf",
+				content: "Offcut",
+				fontPath: "/fonts/Offcut.ttf",
 				fontSize: 96,
 				animations: [
 					{
@@ -126,7 +126,7 @@ describe("Jianying text bridge launch", () => {
 		});
 		expect(JSON.parse(environment.JY_TEXT_SEGMENT_PAYLOAD ?? "")).toEqual({
 			richText:
-				'<effectStyle id="2001" path="/cache/artistEffect/style/hash"><font path="/fonts/QCut.ttf"><size=38.4>[QCut]</size></font></effectStyle>',
+				'<effectStyle id="2001" path="/cache/artistEffect/style/hash"><font path="/fonts/Offcut.ttf"><size=38.4>[Offcut]</size></font></effectStyle>',
 			version: "2",
 		});
 		expect(

@@ -152,7 +152,7 @@ describe.runIf(process.platform === "darwin")(
 				})
 			).resolves.toMatchObject({ executionBackend: "same-model-coreml-v1" });
 			expect(warning).toHaveBeenCalledWith(
-				"QCut could not prepare the audited Jianying Bach runtime.",
+				"Offcut could not prepare the audited Jianying Bach runtime.",
 				expect.any(Error)
 			);
 		});
@@ -199,7 +199,7 @@ describe.runIf(process.platform === "darwin")(
 
 			expect(runtimeMocks.resolveJianyingSaliencyBridge).toHaveBeenCalledOnce();
 			expect(warning).toHaveBeenCalledWith(
-				"QCut could not prepare the same-model CoreML video-object runtime.",
+				"Offcut could not prepare the same-model CoreML video-object runtime.",
 				expect.any(Error)
 			);
 		});
@@ -220,7 +220,7 @@ describe.runIf(process.platform === "darwin")(
 			).resolves.toBeNull();
 
 			expect(warning).toHaveBeenCalledWith(
-				"QCut could not prepare the host video-object runtime.",
+				"Offcut could not prepare the host video-object runtime.",
 				expect.any(Error)
 			);
 		});

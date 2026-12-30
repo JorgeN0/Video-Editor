@@ -152,7 +152,7 @@ const privateRuntimeRoot = join(
 	homedir(),
 	"Library",
 	"Application Support",
-	"QCut",
+	"Offcut",
 	"PrivateRuntimes",
 	"JianyingFilter",
 	"current"
@@ -169,7 +169,7 @@ const researchRoot = join(
 	homedir(),
 	"Library",
 	"Application Support",
-	"QCut",
+	"Offcut",
 	"Research",
 	"JianyingFilter"
 );
@@ -230,7 +230,7 @@ async function screenshotCategory({
 }
 
 test.describe("Jianying Filter Lab category expansion", () => {
-	test.skip(!enabled, "Requires the QCut private runtime snapshot and video");
+	test.skip(!enabled, "Requires the Offcut private runtime snapshot and video");
 
 	// biome-ignore lint/correctness/noEmptyPattern: the test launches its own isolated Electron process.
 	test("loads the 85-filter expansion and retains earlier batches without Jianying", async ({}) => {
@@ -307,7 +307,7 @@ test.describe("Jianying Filter Lab category expansion", () => {
 			await expect(lab).toBeVisible();
 			await expect(
 				lab.getByTestId("jianying-filter-runtime-status")
-			).toContainText("QCut 离线运行已就绪", { timeout: 120_000 });
+			).toContainText("Offcut 离线运行已就绪", { timeout: 120_000 });
 			await lab.getByRole("button", { name: "重新扫描本机剪映缓存" }).click();
 			await expect(
 				lab.getByText(/显示 721 · 可用 721\/\d+ · 缓存 \d+/)
@@ -329,7 +329,9 @@ test.describe("Jianying Filter Lab category expansion", () => {
 						api.inspectLocalRuntime({ refresh: true }),
 					]);
 					if (!runtime.offlineReady) {
-						throw new Error("QCut private filter runtime is not offline-ready");
+						throw new Error(
+							"Offcut private filter runtime is not offline-ready"
+						);
 					}
 					type LoadedFilter = {
 						resourceId: string;

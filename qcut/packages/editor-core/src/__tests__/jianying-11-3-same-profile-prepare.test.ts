@@ -248,7 +248,7 @@ describe("Jianying 11.3 beta 2 same-profile preparation", () => {
 		});
 	});
 
-	it("blocks QCut structure additions instead of deleting unknown Jianying data", () => {
+	it("blocks Offcut structure additions instead of deleting unknown Jianying data", () => {
 		const snapshot = createSnapshot();
 		snapshot.tracks = [
 			...snapshot.tracks,

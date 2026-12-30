@@ -54,7 +54,7 @@ function cacheRoot() {
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"JianyingBasicVideo",
 		"deflicker"
 	);

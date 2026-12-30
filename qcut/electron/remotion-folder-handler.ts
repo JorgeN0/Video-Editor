@@ -3,7 +3,7 @@
  *
  * Provides IPC handlers for loading and managing Remotion project folders.
  * Enables scanning, parsing compositions, and bundling components for
- * integration with the QCut timeline.
+ * integration with the Offcut timeline.
  *
  * @module electron/remotion-folder-handler
  */

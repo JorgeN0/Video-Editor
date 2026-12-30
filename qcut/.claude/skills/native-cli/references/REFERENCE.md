@@ -131,13 +131,13 @@ Review mode writes `review-comments.json`, `review-comments.csv`,
 videos are split automatically and also write `review-split-manifest.json`.
 
 ```bash
-qcut analyze video -i video.mp4 --analysis-type review --review-language zh --max-tokens 16000 --json -o /tmp/qcut-output
+offcut analyze video -i video.mp4 --analysis-type review --review-language zh --max-tokens 16000 --json -o /tmp/qcut-output
 ```
 
 ### `analyze shots`
 
 Detect shot boundaries offline with the Jianying 智能镜头分割 model, executed
-from QCut's private runtime snapshot on Apple Silicon (no Jianying launch, no
+from Offcut's private runtime snapshot on Apple Silicon (no Jianying launch, no
 network).
 
 | Flag | Short | Type | Default | Description |
@@ -168,10 +168,10 @@ needs a `python3` with torch (or `QCUT_JIANYING_SHOT_SPLIT_PYTHON`) and the
 `torch_available` and `torch_message` alongside the bridge status.
 
 ```bash
-qcut analyze shots -i footage.mp4 --json
-qcut analyze shots -i footage.mp4 --fps 12 --output shots.json
-qcut analyze shots -i footage.mp4 --engine both --json
-qcut analyze shots --check --json
+offcut analyze shots -i footage.mp4 --json
+offcut analyze shots -i footage.mp4 --fps 12 --output shots.json
+offcut analyze shots -i footage.mp4 --engine both --json
+offcut analyze shots --check --json
 ```
 
 ### `analyze transcribe`
@@ -245,20 +245,20 @@ Extract highlight clips from a video using subtitle-based LLM analysis. Runs a 4
 **Examples:**
 ```bash
 # Basic usage (auto-detect subtitle file)
-qcut autoclip -i video.mp4 -o /tmp/clips
+offcut autoclip -i video.mp4 -o /tmp/clips
 
 # With explicit SRT and higher threshold
-qcut autoclip -i video.mp4 -s subs.srt --min-score 0.8
+offcut autoclip -i video.mp4 -s subs.srt --min-score 0.8
 
 # Dry run (analysis only, no cutting)
-qcut autoclip -i video.mp4 -s subs.srt --dry-run
+offcut autoclip -i video.mp4 -s subs.srt --dry-run
 
 # Run only step 1 (outline extraction)
-qcut autoclip -i video.mp4 -s subs.srt --step 1
+offcut autoclip -i video.mp4 -s subs.srt --step 1
 
 # Full workflow: transcribe → autoclip
 whisper video.mp4 --model small --output_format srt --output_dir /tmp/
-qcut autoclip -i video.mp4 -s /tmp/video.srt -o /tmp/clips
+offcut autoclip -i video.mp4 -s /tmp/video.srt -o /tmp/clips
 ```
 
 ---
@@ -286,16 +286,16 @@ Translate video or audio into another language using HeyGen Translate (Speed) vi
 **Examples:**
 ```bash
 # Translate local video to Spanish
-qcut analyze translate -i video.mp4 -l Spanish
+offcut analyze translate -i video.mp4 -l Spanish
 
 # Translate audio file to Chinese (auto-outputs audio)
-qcut analyze translate -i podcast.mp3 -l Chinese
+offcut analyze translate -i podcast.mp3 -l Chinese
 
 # Translate video, output audio file
-qcut analyze translate -i video.mp4 -l Japanese --output-audio
+offcut analyze translate -i video.mp4 -l Japanese --output-audio
 
 # Multi-speaker video to Japanese
-qcut analyze translate -i interview.mp4 -l Japanese --speakers 2 -o /tmp/translated
+offcut analyze translate -i interview.mp4 -l Japanese --speakers 2 -o /tmp/translated
 ```
 
 ---
@@ -354,7 +354,7 @@ Use `--help --json` at any level to get structured JSON help output:
 ### Level 1: Root overview
 
 ```bash
-qcut --help --json
+offcut --help --json
 ```
 
 Returns version, all categories, every command (name + description + category), and global flags.
@@ -362,7 +362,7 @@ Returns version, all categories, every command (name + description + category), 
 ### Level 2: Command detail
 
 ```bash
-qcut generate-image --help --json
+offcut generate-image --help --json
 ```
 
 Returns command name, description, category, usage string, required flags, optional flags, and examples.
@@ -370,7 +370,7 @@ Returns command name, description, category, usage string, required flags, optio
 ### Level 3: Parameter detail
 
 ```bash
-qcut generate-image --help model --json
+offcut generate-image --help model --json
 ```
 
 Returns a single flag's name, type, description, short alias, required status, default value, and enum values.
@@ -386,7 +386,7 @@ All levels return a unified JSON envelope: `{ "status": "ok", "data": { ... } }`
 **Error output (TTY):** Error message on stderr, with an optional recovery hint when available:
 ```text
 error: Missing API key for fal
-hint: Set the key with: qcut-pipeline set-key --name <provider> --value <key>
+hint: Set the key with: offcut-pipeline set-key --name <provider> --value <key>
 [exit:4 | 0.1s]
 ```
 
@@ -460,7 +460,7 @@ Pipeline-specific JSONL progress events (also on stderr with `--stream`):
 ## Standalone Screen Recording
 
 Top-level commands that record the screen without needing the editor UI
-open. Spawn a hidden headless QCut instance, record, exit. Added in
+open. Spawn a hidden headless Offcut instance, record, exit. Added in
 Phase 1 of the dual-mode recording plan — see
 `docs/task/recordly/22-cli-standalone-phase1-record-command.md` for
 architecture and
@@ -488,9 +488,9 @@ Output: `.mp4` file plus optional `.cursor.json` telemetry sidecar.
 Examples:
 
 ```bash
-qcut record --record-duration 10 -o demo.mp4
-qcut record --source screen:0:0 --cursor-sway 1.0 -o polished.mp4
-qcut record -o long-demo.mp4   # Ctrl-C to stop
+offcut record --record-duration 10 -o demo.mp4
+offcut record --source screen:0:0 --cursor-sway 1.0 -o polished.mp4
+offcut record -o long-demo.mp4   # Ctrl-C to stop
 ```
 
 ### `record-daemon`
@@ -510,14 +510,14 @@ State files: `~/.qcut/.headless-record.pid`, `~/.qcut/.headless-record.port`.
 Examples:
 
 ```bash
-qcut record-daemon --json           # { "running": true, "pid": 12345, "port": 8765 }
-qcut record-daemon --stop --json    # { "stopped": true, "pid": 12345, ... }
-qcut record-daemon --start --json   # { "started": true, "port": 8765 }
+offcut record-daemon --json           # { "running": true, "pid": 12345, "port": 8795 }
+offcut record-daemon --stop --json    # { "stopped": true, "pid": 12345, ... }
+offcut record-daemon --start --json   # { "started": true, "port": 8795 }
 ```
 
 ### Auto-spawn scope for `editor:screen-recording:*`
 
-When QCut is closed and any of these commands runs, the CLI launches a
+When Offcut is closed and any of these commands runs, the CLI launches a
 hidden headless recorder transparently (opt out with `--no-auto-launch`):
 
 - `editor:screen-recording:sources`

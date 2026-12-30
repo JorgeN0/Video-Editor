@@ -1,5 +1,5 @@
 /**
- * QCut import transaction (JYI-010).
+ * Offcut import transaction (JYI-010).
  *
  * The renderer-side commit of a draft import: re-validates the bundle with
  * the SAME shared parser the runtime used, verifies the digest byte-level,

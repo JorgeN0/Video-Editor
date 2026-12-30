@@ -15,59 +15,23 @@ import {
 	warnIfDeprecated,
 } from "../native-pipeline/cli/aliases.js";
 import { parseCliArgs } from "../native-pipeline/cli/cli.js";
-import { ModelRegistry } from "../native-pipeline/infra/registry.js";
-import { initRegistry, resetInitState } from "../native-pipeline/init.js";
 
 describe("Command Groups", () => {
-	beforeEach(() => {
-		ModelRegistry.clear();
-		resetInitState();
-		initRegistry();
-	});
-
 	describe("resolveCommandGroup", () => {
-		it("resolves 'gen image' to 'generate-image'", () => {
-			const result = resolveCommandGroup(["gen", "image"]);
-			expect(result).toEqual({ command: "generate-image", remainingArgs: [] });
+		it("resolves 'edit stamp' to 'stamp-image'", () => {
+			const result = resolveCommandGroup(["edit", "stamp"]);
+			expect(result).toEqual({ command: "stamp-image", remainingArgs: [] });
 		});
 
-		it("resolves 'flow idea2video' to 'vimax:idea2video'", () => {
-			const result = resolveCommandGroup(["flow", "idea2video"]);
-			expect(result).toEqual({
-				command: "vimax:idea2video",
-				remainingArgs: [],
-			});
-		});
-
-		it("resolves 'system models' to 'list-models'", () => {
-			const result = resolveCommandGroup(["system", "models"]);
-			expect(result).toEqual({ command: "list-models", remainingArgs: [] });
-		});
-
-		it("resolves 'analyze transcribe' to 'transcribe'", () => {
-			const result = resolveCommandGroup(["analyze", "transcribe"]);
-			expect(result).toEqual({ command: "transcribe", remainingArgs: [] });
-		});
-
-		it("resolves 'gen tts' to 'generate-speech'", () => {
-			const result = resolveCommandGroup(["gen", "tts"]);
-			expect(result).toEqual({ command: "generate-speech", remainingArgs: [] });
-		});
-
-		it("resolves 'analyze translate' to 'translate-video'", () => {
-			const result = resolveCommandGroup(["analyze", "translate"]);
-			expect(result).toEqual({ command: "translate-video", remainingArgs: [] });
-		});
-
-		it("resolves 'edit autoclip' to 'autoclip'", () => {
-			const result = resolveCommandGroup(["edit", "autoclip"]);
-			expect(result).toEqual({ command: "autoclip", remainingArgs: [] });
+		it("resolves 'system doctor' to 'system-doctor'", () => {
+			const result = resolveCommandGroup(["system", "doctor"]);
+			expect(result).toEqual({ command: "system-doctor", remainingArgs: [] });
 		});
 
 		it("passes remaining args through", () => {
-			const result = resolveCommandGroup(["gen", "image", "--text", "cat"]);
+			const result = resolveCommandGroup(["edit", "stamp", "--text", "cat"]);
 			expect(result).toEqual({
-				command: "generate-image",
+				command: "stamp-image",
 				remainingArgs: ["--text", "cat"],
 			});
 		});
@@ -117,7 +81,7 @@ describe("Command Groups", () => {
 		});
 
 		it("returns null for known group with unknown action", () => {
-			expect(resolveCommandGroup(["gen", "unknown"])).toBeNull();
+			expect(resolveCommandGroup(["edit", "unknown"])).toBeNull();
 		});
 
 		it("returns null for empty argv", () => {
@@ -125,21 +89,19 @@ describe("Command Groups", () => {
 		});
 
 		it("returns null when action is a flag (group --help)", () => {
-			expect(resolveCommandGroup(["gen", "--help"])).toBeNull();
+			expect(resolveCommandGroup(["edit", "--help"])).toBeNull();
 		});
 	});
 
 	describe("isCommandGroup", () => {
 		it("returns true for known groups", () => {
-			expect(isCommandGroup("gen")).toBe(true);
 			expect(isCommandGroup("analyze")).toBe(true);
 			expect(isCommandGroup("edit")).toBe(true);
-			expect(isCommandGroup("flow")).toBe(true);
 			expect(isCommandGroup("system")).toBe(true);
 		});
 
 		it("returns false for unknown names", () => {
-			expect(isCommandGroup("generate-image")).toBe(false);
+			expect(isCommandGroup("stamp-image")).toBe(false);
 			expect(isCommandGroup("audio")).toBe(false);
 			expect(isCommandGroup("unknown")).toBe(false);
 		});
@@ -147,9 +109,9 @@ describe("Command Groups", () => {
 
 	describe("getCommandGroup", () => {
 		it("returns group definition", () => {
-			const group = getCommandGroup("gen");
+			const group = getCommandGroup("edit");
 			expect(group).toBeDefined();
-			expect(group!.label).toBe("Generation");
+			expect(group!.label).toBe("Editing & Production");
 		});
 
 		it("returns undefined for unknown group", () => {
@@ -170,12 +132,6 @@ describe("Command Groups", () => {
 });
 
 describe("Handler Map", () => {
-	beforeEach(() => {
-		ModelRegistry.clear();
-		resetInitState();
-		initRegistry();
-	});
-
 	it("has a handler for every non-editor command in COMMANDS_REGISTRY", () => {
 		const missing: string[] = [];
 		for (const commandName of Object.keys(COMMANDS_REGISTRY)) {
@@ -272,23 +228,15 @@ describe("Aliases & Deprecation", () => {
 
 	it("warns for flat command not resolved via group", () => {
 		const spy = vi.spyOn(console, "error").mockImplementation(() => {});
-		warnIfDeprecated("generate-image", false);
+		warnIfDeprecated("stamp-image", false);
 		expect(spy).toHaveBeenCalledWith(expect.stringContaining("DEPRECATED"));
-		expect(spy).toHaveBeenCalledWith(expect.stringContaining("gen image"));
+		expect(spy).toHaveBeenCalledWith(expect.stringContaining("edit stamp"));
 		spy.mockRestore();
-	});
-
-	it("warns with analyze transcribe for old transcribe command", () => {
-		const spy = vi.spyOn(console, "error").mockImplementation(() => {});
-		warnIfDeprecated("transcribe", false);
-		expect(spy).toHaveBeenCalledWith(
-			expect.stringContaining("analyze transcribe")
-		);
 	});
 
 	it("does not warn for group-resolved command", () => {
 		const spy = vi.spyOn(console, "error").mockImplementation(() => {});
-		warnIfDeprecated("generate-image", true);
+		warnIfDeprecated("stamp-image", true);
 		expect(spy).not.toHaveBeenCalled();
 	});
 
@@ -300,7 +248,7 @@ describe("Aliases & Deprecation", () => {
 
 	it("does not warn in quiet mode", () => {
 		const spy = vi.spyOn(console, "error").mockImplementation(() => {});
-		warnIfDeprecated("generate-image", false, true);
+		warnIfDeprecated("stamp-image", false, true);
 		expect(spy).not.toHaveBeenCalled();
 	});
 
@@ -315,12 +263,6 @@ describe("Aliases & Deprecation", () => {
 });
 
 describe("editor area without an action", () => {
-	beforeEach(() => {
-		ModelRegistry.clear();
-		resetInitState();
-		initRegistry();
-	});
-
 	function runArgs(argv: string[]) {
 		const exit = vi.spyOn(process, "exit").mockImplementation((code) => {
 			throw new Error(`exit:${code}`);

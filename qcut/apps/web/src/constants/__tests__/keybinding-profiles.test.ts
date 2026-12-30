@@ -27,7 +27,7 @@ describe("keybinding profiles", () => {
 		);
 	});
 
-	it("maps the visible QCut and CapCut crop shortcut to the crop action", () => {
+	it("maps the visible Offcut and CapCut crop shortcut to the crop action", () => {
 		const qcutProfile = KEYBINDING_PROFILES.find(
 			(profile) => profile.id === "qcut"
 		);

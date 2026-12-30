@@ -15,7 +15,6 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { TIMELINE_CONSTANTS } from "@/constants/timeline-constants";
-import { useOnlineStatus } from "@/hooks/use-online-status";
 import { resolveTextTemplateAssetEntry } from "@/lib/assets/qcut-asset-manifest";
 import {
 	translate,
@@ -27,18 +26,14 @@ import { getTextTemplateCatalogThumbnailUrl } from "@/lib/text/text-resource-cat
 import {
 	getLocalizedTextTemplateCategoryLabel,
 	getLocalizedTextTemplateDefinition,
-	getLocalizedTextTemplateDefinitionName,
 	getLocalizedTextTemplateGroupLabel,
 	getLocalizedTextTemplatePackSlotLabel,
 } from "@/lib/text/text-template-i18n";
 import {
-	downloadTextTemplateResource,
-	loadTextTemplateThumbnailBlob,
 	resolveTextTemplatePackForTimeline,
 	resolveTextTemplateForTimeline,
 } from "@/lib/text/text-template-resource";
 import { cn } from "@/lib/utils";
-import { useAssetLibraryStore } from "@/stores/asset-library-store";
 import { usePlaybackStore } from "@/stores/editor/playback-store";
 import { useSearchStore } from "@/stores/search-store";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
@@ -47,16 +42,9 @@ import type {
 	JianyingTextStyleLabStyleSummary,
 } from "@/types/electron";
 import {
-	assetManifestVersionKey,
-	type AssetManifestEntry,
-	type AssetRuntimeState,
-} from "@qcut/editor-core";
-import {
 	ChevronDown,
-	Download,
 	FileText,
 	FlaskConical,
-	Gem,
 	Heart,
 	Layers3,
 	Maximize2,
@@ -74,18 +62,11 @@ import {
 } from "react";
 import {
 	getTextDefinitionsForLibraryCategory,
-	getTextTemplateDownloadStatus,
-	getTextTemplateResourceAccess,
-	isTextTemplateDownloaded,
 	isTextTemplateFavorite,
 	loadTextLibraryState,
-	markTextTemplateDownloaded,
-	markTextTemplateDownloadFailed,
 	markTextTemplateUsed,
 	storeTextLibraryState,
 	toggleFavoriteTextTemplate,
-	type TextTemplateDownloadStatus,
-	type TextTemplateResourceAccess,
 	type TextLibraryState,
 } from "@/lib/text/text-library-state";
 import { rankTextTemplateSearchResults } from "@/lib/text/text-library-search";
@@ -138,12 +119,7 @@ import {
 } from "./text-style-lab/text-style-lab-mapping";
 import { TextTemplateThumbnail } from "./text-template-thumbnail";
 
-type TextLibraryStatusFilter =
-	| "all"
-	| "free"
-	| "premium"
-	| "downloaded"
-	| "favorites";
+type TextLibraryStatusFilter = "all" | "favorites";
 
 type TextLibraryStyleFilter =
 	| "all"
@@ -168,12 +144,9 @@ type TextLibraryMarketFilter =
 type TextLibrarySourceFilter = "all" | "designer" | "generated";
 
 type TextLibraryResourceReadinessSummary = {
-	cached: number;
 	designerImported: number;
 	generatedFallback: number;
-	remoteUncached: number;
-	status: "empty" | "designer-ready" | "needs-cache" | "needs-designer-pack";
-	svipLocked: number;
+	status: "empty" | "designer-ready" | "needs-designer-pack";
 	total: number;
 };
 
@@ -190,9 +163,6 @@ const TEXT_LIBRARY_STATUS_FILTERS: readonly {
 	labelKey: TranslationKey;
 }[] = [
 	{ id: "all", labelKey: "textLibrary.filter.status.all" },
-	{ id: "free", labelKey: "textLibrary.filter.status.free" },
-	{ id: "premium", labelKey: "textLibrary.filter.status.premium" },
-	{ id: "downloaded", labelKey: "textLibrary.filter.status.downloaded" },
 	{ id: "favorites", labelKey: "textLibrary.filter.status.favorites" },
 ];
 
@@ -569,20 +539,12 @@ export function getTextTemplateCardThumbnailPreview({
 
 function TextTemplate({
 	definition,
-	downloadStatus,
-	isDownloaded,
 	isFavorite,
-	resourceAccess,
-	onDownload,
 	onToggleFavorite,
 	onUseTemplate,
 }: {
 	definition: TextTemplateDefinition;
-	downloadStatus: TextTemplateDownloadStatus;
-	isDownloaded: boolean;
 	isFavorite: boolean;
-	resourceAccess: TextTemplateResourceAccess;
-	onDownload: (props: { definition: TextTemplateDefinition }) => void;
 	onToggleFavorite: (props: { templateId: string }) => void;
 	onUseTemplate: (props: { templateId: string }) => void;
 }) {
@@ -616,9 +578,6 @@ function TextTemplate({
 			copySlots: editableTemplatePack?.copySlots ?? [],
 		})
 	);
-	const [cachedThumbnailUrl, setCachedThumbnailUrl] = useState<
-		string | undefined
-	>();
 	const isTemplatePack = Boolean(editableTemplatePack);
 	const localizedCopySlots = useMemo(
 		() =>
@@ -637,7 +596,6 @@ function TextTemplate({
 	const resolveTemplate = async () => {
 		return resolveTextTemplateForTimeline({
 			definition: localizedDefinition,
-			enabled: isDownloaded,
 			fallbackTemplate: template,
 		});
 	};
@@ -648,10 +606,6 @@ function TextTemplate({
 		currentTime?: number;
 		customCopyValues?: readonly string[];
 	} = {}) => {
-		if (resourceAccess === "svip-required") {
-			toast.error(t("textLibrary.toast.svipRequired"));
-			return;
-		}
 		const time = currentTime ?? usePlaybackStore.getState().currentTime;
 		const resolvedTemplate = await resolveTemplate();
 		const fallbackTemplatePack = buildTextTemplatePack({
@@ -662,7 +616,6 @@ function TextTemplate({
 		const timedTemplatePack = await resolveTextTemplatePackForTimeline({
 			currentTime: time,
 			definition: localizedDefinition,
-			enabled: isDownloaded,
 			fallbackPack: fallbackTemplatePack,
 			fallbackTemplate: resolvedTemplate,
 		});
@@ -740,12 +693,6 @@ function TextTemplate({
 		setCopyDialogOpen(false);
 		void addToTimeline({ customCopyValues: copyValues });
 	};
-	const downloadLabel = getTextTemplateDownloadLabel({
-		downloadStatus,
-		isDownloaded,
-		locale,
-		resourceAccess,
-	});
 	const copyActionLabel = getTextTemplatePackCopyActionLabel({
 		locale,
 		slotCount: editableTemplatePack?.copySlots.length ?? 0,
@@ -784,38 +731,10 @@ function TextTemplate({
 	);
 	const cardThumbnailPreview = getTextTemplateCardThumbnailPreview({
 		templatePack: editableTemplatePack,
-		thumbnailUrl:
-			cachedThumbnailUrl ??
-			getTextTemplateCatalogThumbnailUrl({ definition: localizedDefinition }),
+		thumbnailUrl: getTextTemplateCatalogThumbnailUrl({
+			definition: localizedDefinition,
+		}),
 	});
-
-	useEffect(() => {
-		const thumbnailAsset = resolveTextTemplateAssetEntry({ definition });
-		if (
-			downloadStatus !== "cached" ||
-			thumbnailAsset.delivery !== "remote" ||
-			typeof URL === "undefined" ||
-			typeof URL.createObjectURL !== "function"
-		) {
-			setCachedThumbnailUrl(undefined);
-			return;
-		}
-		let cancelled = false;
-		let objectUrl: string | undefined;
-		loadTextTemplateThumbnailBlob({ definition })
-			.then((blob) => {
-				if (!blob || cancelled) return;
-				objectUrl = URL.createObjectURL(blob);
-				setCachedThumbnailUrl(objectUrl);
-			})
-			.catch(() => {
-				if (!cancelled) setCachedThumbnailUrl(undefined);
-			});
-		return () => {
-			cancelled = true;
-			if (objectUrl) URL.revokeObjectURL(objectUrl);
-		};
-	}, [definition, downloadStatus]);
 
 	return (
 		<div className="group relative w-full">
@@ -897,18 +816,11 @@ function TextTemplate({
 							))}
 						</div>
 					)}
-					{definition.premium && (
-						<div className="absolute left-1 top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-cyan-300 text-slate-950 shadow-sm">
-							<Gem aria-hidden="true" className="h-2.5 w-2.5">
-								<title>{t("textLibrary.card.premiumAsset")}</title>
-							</Gem>
-						</div>
-					)}
 					{provenanceBadge && (
 						<div
 							className={cn(
 								"absolute top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full shadow-sm ring-1 ring-white/10",
-								definition.premium ? "left-5" : "left-1",
+								"left-1",
 								provenanceBadge.source === "designer-imported"
 									? "bg-emerald-300 text-slate-950"
 									: "bg-black/55 text-amber-200"
@@ -955,30 +867,6 @@ function TextTemplate({
 									: t("textLibrary.card.favorite")}
 							</title>
 						</Heart>
-					</button>
-					<button
-						type="button"
-						aria-label={downloadLabel}
-						disabled={downloadStatus === "downloading"}
-						className={cn(
-							"absolute bottom-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-black/55 text-white transition-colors hover:bg-black/80",
-							isDownloaded && "bg-white/85 text-slate-900 hover:bg-white",
-							downloadStatus === "downloading" &&
-								"cursor-wait bg-cyan-400 text-slate-950 hover:bg-cyan-400",
-							downloadStatus === "failed" &&
-								"bg-rose-500 text-white hover:bg-rose-600"
-						)}
-						onClick={(event) => {
-							event.stopPropagation();
-							onDownload({ definition });
-						}}
-						onKeyDown={(event) => {
-							event.stopPropagation();
-						}}
-					>
-						<Download aria-hidden="true" className="h-3.5 w-3.5">
-							<title>{downloadLabel}</title>
-						</Download>
 					</button>
 				</div>
 				<span className="sr-only" title={template.name}>
@@ -1113,19 +1001,15 @@ function TemplateGrid({
 	definitions,
 	mode = "panel",
 	libraryState,
-	onDownload,
 	onToggleFavorite,
 	onUseTemplate,
-	runtimeByAssetKey,
 }: {
 	columnCountForWidth?: (props: { width: number }) => number;
 	definitions: readonly TextTemplateDefinition[];
 	mode?: "panel" | "expanded";
 	libraryState: TextLibraryState;
-	onDownload: (props: { definition: TextTemplateDefinition }) => void;
 	onToggleFavorite: (props: { templateId: string }) => void;
 	onUseTemplate: (props: { templateId: string }) => void;
-	runtimeByAssetKey: Readonly<Record<string, AssetRuntimeState>>;
 }) {
 	const gridRef = useRef<HTMLDivElement | null>(null);
 	const [gridWidth, setGridWidth] = useState(0);
@@ -1154,153 +1038,31 @@ function TemplateGrid({
 				gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
 			}}
 		>
-			{definitions.map((definition) => {
-				const downloadStatus = getTextTemplateRuntimeDownloadStatus({
-					definition,
-					runtimeByAssetKey,
-					state: libraryState,
-				});
-				return (
-					<TextTemplate
-						key={definition.id}
-						definition={definition}
-						downloadStatus={downloadStatus}
-						isDownloaded={downloadStatus === "cached"}
-						isFavorite={isTextTemplateFavorite({
-							definition,
-							state: libraryState,
-						})}
-						resourceAccess={getTextTemplateResourceAccess({
-							definition,
-							state: libraryState,
-						})}
-						onDownload={onDownload}
-						onToggleFavorite={onToggleFavorite}
-						onUseTemplate={onUseTemplate}
-					/>
-				);
-			})}
+			{definitions.map((definition) => (
+				<TextTemplate
+					key={definition.id}
+					definition={definition}
+					isFavorite={isTextTemplateFavorite({
+						definition,
+						state: libraryState,
+					})}
+					onToggleFavorite={onToggleFavorite}
+					onUseTemplate={onUseTemplate}
+				/>
+			))}
 		</div>
 	);
 }
 
-export function getTextTemplateRuntimeDownloadStatus({
-	definition,
-	runtimeByAssetKey,
-	state,
-}: {
-	definition: TextTemplateDefinition;
-	runtimeByAssetKey: Readonly<Record<string, AssetRuntimeState>>;
-	state: TextLibraryState;
-}): TextTemplateDownloadStatus {
-	const asset = resolveTextTemplateAssetEntry({ definition });
-	const assetKey = assetManifestVersionKey({
-		kind: asset.kind,
-		id: asset.id,
-		version: asset.version,
-	});
-	if (asset.delivery !== "remote") {
-		return getTextTemplateResourceAccess({ definition, state }) ===
-			"svip-required"
-			? "failed"
-			: "cached";
-	}
-	const runtime = runtimeByAssetKey[assetKey];
-	if (
-		runtime?.downloadStatus === "downloading" ||
-		runtime?.downloadStatus === "queued" ||
-		runtime?.cacheStatus === "caching"
-	) {
-		return "downloading";
-	}
-	if (hasCompleteTextTemplateRuntimeCache({ asset, runtime })) {
-		return "cached";
-	}
-	if (
-		runtime?.downloadStatus === "failed" ||
-		runtime?.cacheStatus === "failed"
-	) {
-		return "failed";
-	}
-	return getTextTemplateDownloadStatus({
-		definition,
-		state,
-	}) === "failed"
-		? "failed"
-		: "remote";
-}
-
-function hasCompleteTextTemplateRuntimeCache({
-	asset,
-	runtime,
-}: {
-	asset: AssetManifestEntry;
-	runtime?: AssetRuntimeState;
-}): boolean {
-	if (!runtime) return false;
-	if (
-		runtime.downloadStatus !== "downloaded" ||
-		runtime.cacheStatus !== "cached"
-	) {
-		return false;
-	}
-	const cachedFiles = runtime.cachedFiles ?? [];
-	return asset.files.every((file) =>
-		cachedFiles.some(
-			(cachedFile) =>
-				cachedFile.role === file.role &&
-				cachedFile.url === file.url &&
-				(file.checksumSha256 === undefined ||
-					cachedFile.checksumSha256 === file.checksumSha256)
-		)
-	);
-}
-
-export function getTextTemplateBatchCacheTargets({
-	definitions,
-	libraryState,
-	online,
-	runtimeByAssetKey,
-}: {
-	definitions: readonly TextTemplateDefinition[];
-	libraryState: TextLibraryState;
-	online: boolean;
-	runtimeByAssetKey: Readonly<Record<string, AssetRuntimeState>>;
-}): TextTemplateDefinition[] {
-	return definitions.filter((definition) => {
-		if (
-			getTextTemplateResourceAccess({ definition, state: libraryState }) !==
-			"allowed"
-		) {
-			return false;
-		}
-		const asset = resolveTextTemplateAssetEntry({ definition });
-		if (asset.delivery === "remote" && !online) return false;
-		const downloadStatus = getTextTemplateRuntimeDownloadStatus({
-			definition,
-			runtimeByAssetKey,
-			state: libraryState,
-		});
-		return downloadStatus === "remote";
-	});
-}
-
 export function getTextLibraryResourceReadinessSummary({
 	definitions,
-	libraryState,
-	runtimeByAssetKey,
 }: {
 	definitions: readonly TextTemplateDefinition[];
-	libraryState: TextLibraryState;
-	runtimeByAssetKey: Readonly<Record<string, AssetRuntimeState>>;
 }): TextLibraryResourceReadinessSummary {
 	const summary: TextLibraryResourceReadinessSummary = {
-		cached: 0,
 		designerImported: 0,
 		generatedFallback: 0,
-		remoteUncached: 0,
 		status: "empty",
-		svipLocked: 0,
 		total: definitions.length,
 	};
 	for (const definition of definitions) {
@@ -1311,36 +1073,12 @@ export function getTextLibraryResourceReadinessSummary({
 		if (source === "generated") {
 			summary.generatedFallback += 1;
 		}
-		const resourceAccess = getTextTemplateResourceAccess({
-			definition,
-			state: libraryState,
-		});
-		if (resourceAccess === "svip-required") {
-			summary.svipLocked += 1;
-		}
-		const downloadStatus = getTextTemplateRuntimeDownloadStatus({
-			definition,
-			runtimeByAssetKey,
-			state: libraryState,
-		});
-		if (downloadStatus === "cached") {
-			summary.cached += 1;
-		}
-		if (downloadStatus === "remote") {
-			summary.remoteUncached += 1;
-		}
 	}
 	if (summary.total === 0) return summary;
 	if (summary.generatedFallback > 0) {
 		return {
 			...summary,
 			status: "needs-designer-pack",
-		};
-	}
-	if (summary.remoteUncached > 0) {
-		return {
-			...summary,
-			status: "needs-cache",
 		};
 	}
 	return {
@@ -1361,9 +1099,6 @@ export function getTextLibraryResourceReadinessLabel({
 	}
 	if (summary.status === "designer-ready") {
 		return translate({ locale, key: "textLibrary.readiness.designerReady" });
-	}
-	if (summary.status === "needs-cache") {
-		return translate({ locale, key: "textLibrary.readiness.needsCache" });
 	}
 	return translate({ locale, key: "textLibrary.readiness.needsDesignerPack" });
 }
@@ -1483,11 +1218,6 @@ function TextLibraryResourceReadinessBar({
 					count: summary.generatedFallback,
 				})}
 			</span>
-			<span className="shrink-0 rounded-md bg-muted px-2 py-1">
-				{t("textLibrary.metrics.pendingCache", {
-					count: summary.remoteUncached,
-				})}
-			</span>
 			{designerGoalSummary.generatedFallback > 0 && (
 				<span className="shrink-0 rounded-md bg-muted px-2 py-1">
 					{t("textLibrary.metrics.catalogFallback", {
@@ -1495,42 +1225,8 @@ function TextLibraryResourceReadinessBar({
 					})}
 				</span>
 			)}
-			{summary.svipLocked > 0 && (
-				<span className="shrink-0 rounded-md bg-muted px-2 py-1">
-					{t("textLibrary.metrics.svipLocked", {
-						count: summary.svipLocked,
-					})}
-				</span>
-			)}
 		</div>
 	);
-}
-
-async function mapTextTemplateCacheTargets<TItem, TResult>({
-	concurrency,
-	items,
-	mapper,
-}: {
-	concurrency: number;
-	items: readonly TItem[];
-	mapper: (props: { item: TItem }) => Promise<TResult>;
-}): Promise<TResult[]> {
-	if (items.length === 0) return [];
-	const results: TResult[] = [];
-	let nextIndex = 0;
-	const workerCount = Math.min(Math.max(1, concurrency), items.length);
-	const runNext = (): Promise<void> => {
-		const index = nextIndex;
-		nextIndex += 1;
-		const item = items[index];
-		if (item === undefined) return Promise.resolve();
-		return mapper({ item }).then((result) => {
-			results[index] = result;
-			return runNext();
-		});
-	};
-	await Promise.all(Array.from({ length: workerCount }, runNext));
-	return results;
 }
 
 export function getTextTemplateGridColumnCount({
@@ -1553,32 +1249,6 @@ export function getExpandedTextTemplateGridColumnCount({
 	if (width >= 400) return TEXT_TEMPLATE_GRID_COLUMNS.standard;
 	if (width >= 280) return TEXT_TEMPLATE_GRID_COLUMNS.narrow;
 	return TEXT_TEMPLATE_GRID_COLUMNS.compact;
-}
-
-function getTextTemplateDownloadLabel({
-	downloadStatus,
-	isDownloaded,
-	locale,
-	resourceAccess,
-}: {
-	downloadStatus: TextTemplateDownloadStatus;
-	isDownloaded: boolean;
-	locale: AppLocale;
-	resourceAccess: TextTemplateResourceAccess;
-}): string {
-	if (isDownloaded) {
-		return translate({ locale, key: "textLibrary.download.downloaded" });
-	}
-	if (downloadStatus === "failed" && resourceAccess === "svip-required") {
-		return translate({ locale, key: "textLibrary.download.svipRequired" });
-	}
-	if (downloadStatus === "downloading") {
-		return translate({ locale, key: "textLibrary.download.downloading" });
-	}
-	if (downloadStatus === "failed") {
-		return translate({ locale, key: "textLibrary.download.retry" });
-	}
-	return translate({ locale, key: "textLibrary.download.download" });
 }
 
 function MarkdownTemplate({
@@ -1679,6 +1349,10 @@ export function TextLibraryNav({
 	onSelectStyleLabView?: (view: StyleLabView) => void;
 }) {
 	const { locale, t } = useTranslation();
+	const moreStylesLabel = getLocalizedTextTemplateCategoryLabel({
+		category: { id: "downloaded", label: "已下载" },
+		locale,
+	});
 	return (
 		<nav
 			aria-label={t("textLibrary.navLabel")}
@@ -1733,6 +1407,8 @@ export function TextLibraryNav({
 						{isExpanded && (
 							<div className="space-y-0.5 pl-2">
 								{group.categories.map((category) => {
+									// Listed once, at the end of the rail.
+									if (category.id === "downloaded") return null;
 									const isActive = category.id === activeCategoryId;
 
 									return (
@@ -1803,6 +1479,24 @@ export function TextLibraryNav({
 					onSelect={(next) => onSelectStyleLabView?.(next)}
 				/>
 			)}
+			<button
+				type="button"
+				title={moreStylesLabel}
+				className={cn(
+					"h-6 w-full truncate rounded-md px-1.5 text-left text-[0.72rem] font-medium transition-colors",
+					activeCategoryId === "downloaded" && !styleLabOpen
+						? "bg-accent text-cyan-300 shadow-inner"
+						: "text-muted-foreground hover:bg-accent/70 hover:text-foreground"
+				)}
+				onClick={() => onSelectCategory({ categoryId: "downloaded" })}
+				onKeyDown={(event) => {
+					if (!isActivationKey({ event })) return;
+					event.preventDefault();
+					onSelectCategory({ categoryId: "downloaded" });
+				}}
+			>
+				{moreStylesLabel}
+			</button>
 		</nav>
 	);
 }
@@ -1837,20 +1531,12 @@ function TextLibrarySearchField({
 function matchesStatusFilter({
 	definition,
 	filter,
-	runtimeDownloadStatus,
 	state,
 }: {
 	definition: TextTemplateDefinition;
 	filter: TextLibraryStatusFilter;
-	runtimeDownloadStatus?: TextTemplateDownloadStatus;
 	state: TextLibraryState;
 }): boolean {
-	if (filter === "free") return !definition.premium;
-	if (filter === "premium") return definition.premium;
-	if (filter === "downloaded") {
-		if (runtimeDownloadStatus) return runtimeDownloadStatus === "cached";
-		return isTextTemplateDownloaded({ definition, state });
-	}
 	if (filter === "favorites") {
 		return isTextTemplateFavorite({ definition, state });
 	}
@@ -1977,8 +1663,6 @@ function ExpandedTextLibraryDialog({
 	emptyMessage,
 	expandedGroupIds,
 	libraryState,
-	onCacheVisibleTemplates,
-	onDownload,
 	onOpenChange,
 	onSearchQueryChange,
 	onSelectMarketFilter,
@@ -1991,7 +1675,6 @@ function ExpandedTextLibraryDialog({
 	onToggleFavorite,
 	onUseTemplate,
 	open,
-	runtimeByAssetKey,
 	searchQuery,
 	smartTextStatus,
 	marketFilter,
@@ -2007,8 +1690,6 @@ function ExpandedTextLibraryDialog({
 	emptyMessage: string;
 	expandedGroupIds: ReadonlySet<TextTemplateGroupId>;
 	libraryState: TextLibraryState;
-	onCacheVisibleTemplates: () => void;
-	onDownload: (props: { definition: TextTemplateDefinition }) => void;
 	onOpenChange: (open: boolean) => void;
 	onSearchQueryChange: (props: { query: string }) => void;
 	onSelectMarketFilter: (filter: TextLibraryMarketFilter) => void;
@@ -2021,7 +1702,6 @@ function ExpandedTextLibraryDialog({
 	onToggleFavorite: (props: { templateId: string }) => void;
 	onUseTemplate: (props: { templateId: string }) => void;
 	open: boolean;
-	runtimeByAssetKey: Readonly<Record<string, AssetRuntimeState>>;
 	searchQuery: string;
 	smartTextStatus: string;
 	marketFilter: TextLibraryMarketFilter;
@@ -2037,26 +1717,9 @@ function ExpandedTextLibraryDialog({
 				<DialogHeader className="px-4 pt-4">
 					<div className="flex items-center justify-between gap-4 pr-8">
 						<DialogTitle className="text-base">{activeHeading}</DialogTitle>
-						<div className="flex items-center gap-2">
-							<span className="text-xs text-muted-foreground">
-								{smartTextStatus}
-							</span>
-							<button
-								type="button"
-								aria-label={t("textLibrary.cacheCurrent")}
-								className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-								onClick={onCacheVisibleTemplates}
-								onKeyDown={(event) => {
-									if (!isActivationKey({ event })) return;
-									event.preventDefault();
-									onCacheVisibleTemplates();
-								}}
-							>
-								<Download aria-hidden="true" className="h-3.5 w-3.5">
-									<title>{t("textLibrary.cacheCurrent")}</title>
-								</Download>
-							</button>
-						</div>
+						<span className="text-xs text-muted-foreground">
+							{smartTextStatus}
+						</span>
 					</div>
 					<DialogDescription className="sr-only">
 						{t("textLibrary.expand")}
@@ -2111,10 +1774,8 @@ function ExpandedTextLibraryDialog({
 								definitions={definitions}
 								mode="expanded"
 								libraryState={libraryState}
-								onDownload={onDownload}
 								onToggleFavorite={onToggleFavorite}
 								onUseTemplate={onUseTemplate}
-								runtimeByAssetKey={runtimeByAssetKey}
 							/>
 						) : (
 							<div className="py-16 text-center text-xs text-muted-foreground">
@@ -2227,13 +1888,6 @@ export function TextView() {
 	const { locale, t } = useTranslation();
 	const tracks = useTimelineStore((state) => state.tracks);
 	const transcriptions = useSearchStore((state) => state.transcriptions);
-	const runtimeByAssetKey = useAssetLibraryStore(
-		(state) => state.runtimeByAssetKey
-	);
-	const updateRuntimeState = useAssetLibraryStore(
-		(state) => state.updateRuntimeState
-	);
-	const online = useOnlineStatus();
 	const [activeCategoryId, setActiveCategoryId] =
 		useState<TextTemplateCategoryId>(DEFAULT_TEXT_TEMPLATE_CATEGORY_ID);
 	// 花字库 starts collapsed like Jianying; groups expand on demand.
@@ -2325,22 +1979,10 @@ export function TextView() {
 					marketplaceOverrides,
 				});
 		return searchBase.filter((definition) => {
-			const runtimeDownloadStatus = getTextTemplateRuntimeDownloadStatus({
-				definition,
-				runtimeByAssetKey,
-				state: libraryState,
-			});
-			if (
-				activeCategory.id === "downloaded" &&
-				runtimeDownloadStatus !== "cached"
-			) {
-				return false;
-			}
 			return (
 				matchesStatusFilter({
 					definition,
 					filter: statusFilter,
-					runtimeDownloadStatus,
 					state: libraryState,
 				}) &&
 				matchesStyleFilter({ definition, filter: styleFilter }) &&
@@ -2359,7 +2001,6 @@ export function TextView() {
 		marketplaceOverrides,
 		normalizedSearchQuery,
 		projectAwareDefinitions,
-		runtimeByAssetKey,
 		sourceFilter,
 		statusFilter,
 		styleFilter,
@@ -2368,10 +2009,8 @@ export function TextView() {
 		() =>
 			getTextLibraryResourceReadinessSummary({
 				definitions: visibleDefinitions,
-				libraryState,
-				runtimeByAssetKey,
 			}),
-		[visibleDefinitions, libraryState, runtimeByAssetKey]
+		[visibleDefinitions]
 	);
 	const designerGoalSummary = useMemo(
 		() =>
@@ -2428,7 +2067,7 @@ export function TextView() {
 	}) => {
 		const updates = buildTextStyleLabUpdates({ animations, style });
 		if (!updates) {
-			toast.error("该花字依赖 QCut 尚未支持的纹理或运行时效果");
+			toast.error("该花字依赖 Offcut 尚未支持的纹理或运行时效果");
 			return;
 		}
 		const timeline = useTimelineStore.getState();
@@ -2486,145 +2125,6 @@ export function TextView() {
 			return next;
 		});
 	};
-	const handleDownload = async ({
-		definition,
-	}: {
-		definition: TextTemplateDefinition;
-	}) => {
-		const access = getTextTemplateResourceAccess({
-			definition,
-			state: libraryState,
-		});
-		const asset = resolveTextTemplateAssetEntry({ definition });
-		if (access !== "allowed") {
-			setLibraryState((current) =>
-				markTextTemplateDownloadFailed({
-					definition,
-					errorCode: "SVIP_REQUIRED",
-					state: current,
-				})
-			);
-			toast.error(t("textLibrary.toast.svipRequired"));
-			return;
-		}
-		if (asset.delivery !== "remote") {
-			const resource = await downloadTextTemplateResource({ definition });
-			updateRuntimeState({
-				asset,
-				patch: {
-					cacheHitCount: resource.cacheHitCount,
-					cachedBytes: resource.cachedBytes,
-					cachedFileCount: resource.cachedFileCount,
-					cachedFiles: resource.files,
-					cacheKey: resource.cacheKey,
-					cacheStatus: "cached",
-					downloadStatus: "downloaded",
-					error: "",
-					progress: 1,
-				},
-			});
-			setLibraryState((current) =>
-				markTextTemplateDownloaded({ definition, state: current })
-			);
-			toast.success(
-				t("textLibrary.toast.ready", {
-					name: getLocalizedTextTemplateDefinitionName({ definition, locale }),
-				})
-			);
-			return;
-		}
-		if (!online) {
-			updateRuntimeState({
-				asset,
-				patch: {
-					cacheStatus: "failed",
-					downloadStatus: "failed",
-					error: "OFFLINE",
-					progress: 0,
-				},
-			});
-			setLibraryState((current) =>
-				markTextTemplateDownloadFailed({
-					definition,
-					errorCode: "OFFLINE",
-					state: current,
-				})
-			);
-			toast.error(t("textLibrary.toast.offline"));
-			return;
-		}
-		const runtime = useAssetLibraryStore.getState().getRuntimeState({ asset });
-		if (
-			runtime.downloadStatus === "downloading" ||
-			runtime.cacheStatus === "caching"
-		) {
-			return;
-		}
-		updateRuntimeState({
-			asset,
-			patch: {
-				cacheStatus: "caching",
-				downloadStatus: "downloading",
-				error: "",
-				progress: 0,
-			},
-		});
-		try {
-			const resource = await downloadTextTemplateResource({
-				definition,
-				onProgress: ({ progress }) =>
-					updateRuntimeState({
-						asset,
-						patch: {
-							cacheStatus: "caching",
-							downloadStatus: "downloading",
-							progress,
-						},
-					}),
-			});
-			updateRuntimeState({
-				asset,
-				patch: {
-					cacheHitCount: resource.cacheHitCount,
-					cachedBytes: resource.cachedBytes,
-					cachedFileCount: resource.cachedFileCount,
-					cachedFiles: resource.files,
-					cacheKey: resource.cacheKey,
-					cacheStatus: "cached",
-					downloadStatus: "downloaded",
-					error: "",
-					progress: 1,
-				},
-			});
-			setLibraryState((current) =>
-				markTextTemplateDownloaded({ definition, state: current })
-			);
-			toast.success(
-				t("textLibrary.toast.downloaded", {
-					name: getLocalizedTextTemplateDefinitionName({ definition, locale }),
-				})
-			);
-		} catch (error) {
-			const message = error instanceof Error ? error.message : String(error);
-			updateRuntimeState({
-				asset,
-				patch: {
-					cacheStatus: "failed",
-					downloadStatus: "failed",
-					error: message,
-					progress: 0,
-				},
-			});
-			setLibraryState((current) =>
-				markTextTemplateDownloadFailed({
-					definition,
-					errorCode: "DOWNLOAD_FAILED",
-					state: current,
-				})
-			);
-			toast.error(t("textLibrary.toast.downloadFailed", { message }));
-		}
-	};
 	const handleToggleFavorite = ({ templateId }: { templateId: string }) => {
 		setLibraryState((current) =>
 			toggleFavoriteTextTemplate({ state: current, templateId })
@@ -2638,99 +2138,6 @@ export function TextView() {
 			markTextTemplateUsed({ state: current, templateId })
 		);
 	};
-	const handleCacheVisibleTemplates = async () => {
-		const targets = getTextTemplateBatchCacheTargets({
-			definitions: visibleDefinitions,
-			libraryState,
-			online,
-			runtimeByAssetKey,
-		});
-		if (targets.length === 0) {
-			toast.info(t("textLibrary.toast.nothingToCache"));
-			return;
-		}
-		const results = await mapTextTemplateCacheTargets({
-			concurrency: 4,
-			items: targets,
-			mapper: async ({ item: definition }) => {
-				const asset = resolveTextTemplateAssetEntry({ definition });
-				updateRuntimeState({
-					asset,
-					patch: {
-						cacheStatus: "caching",
-						downloadStatus: "downloading",
-						error: "",
-						progress: 0,
-					},
-				});
-				try {
-					const resource = await downloadTextTemplateResource({
-						definition,
-						onProgress: ({ progress }) =>
-							updateRuntimeState({
-								asset,
-								patch: {
-									cacheStatus: "caching",
-									downloadStatus: "downloading",
-									progress,
-								},
-							}),
-					});
-					updateRuntimeState({
-						asset,
-						patch: {
-							cacheHitCount: resource.cacheHitCount,
-							cachedBytes: resource.cachedBytes,
-							cachedFileCount: resource.cachedFileCount,
-							cachedFiles: resource.files,
-							cacheKey: resource.cacheKey,
-							cacheStatus: "cached",
-							downloadStatus: "downloaded",
-							error: "",
-							progress: 1,
-						},
-					});
-					setLibraryState((current) =>
-						markTextTemplateDownloaded({ definition, state: current })
-					);
-					return { ok: true };
-				} catch (error) {
-					const message =
-						error instanceof Error ? error.message : String(error);
-					updateRuntimeState({
-						asset,
-						patch: {
-							cacheStatus: "failed",
-							downloadStatus: "failed",
-							error: message,
-							progress: 0,
-						},
-					});
-					setLibraryState((current) =>
-						markTextTemplateDownloadFailed({
-							definition,
-							errorCode: "DOWNLOAD_FAILED",
-							state: current,
-						})
-					);
-					return { ok: false };
-				}
-			},
-		});
-		const cachedCount = results.filter((result) => result.ok).length;
-		const failedCount = results.length - cachedCount;
-		if (failedCount > 0) {
-			toast.error(
-				t("textLibrary.toast.cachePartial", {
-					cached: cachedCount,
-					failed: failedCount,
-				})
-			);
-			return;
-		}
-		toast.success(t("textLibrary.toast.cacheComplete", { count: cachedCount }));
-	};
-
 	return (
 		<div className="h-full min-h-0 p-2" data-testid="text-panel">
 			<ResizablePanelGroup orientation="horizontal">
@@ -2784,21 +2191,6 @@ export function TextView() {
 										</span>
 										<button
 											type="button"
-											aria-label={t("textLibrary.cacheCurrent")}
-											className="flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-											onClick={() => void handleCacheVisibleTemplates()}
-											onKeyDown={(event) => {
-												if (!isActivationKey({ event })) return;
-												event.preventDefault();
-												void handleCacheVisibleTemplates();
-											}}
-										>
-											<Download aria-hidden="true" className="h-3.5 w-3.5">
-												<title>{t("textLibrary.cacheCurrent")}</title>
-											</Download>
-										</button>
-										<button
-											type="button"
 											aria-label={t("textLibrary.expand")}
 											className="flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
 											onClick={() => setExpandedLibraryOpen(true)}
@@ -2843,10 +2235,8 @@ export function TextView() {
 								<TemplateGrid
 									definitions={visibleDefinitions}
 									libraryState={libraryState}
-									onDownload={handleDownload}
 									onToggleFavorite={handleToggleFavorite}
 									onUseTemplate={handleUseTemplate}
-									runtimeByAssetKey={runtimeByAssetKey}
 								/>
 							) : (
 								<div className="py-12 text-center text-xs text-muted-foreground">
@@ -2873,8 +2263,6 @@ export function TextView() {
 				emptyMessage={emptyMessage}
 				expandedGroupIds={expandedGroupIds}
 				libraryState={libraryState}
-				onCacheVisibleTemplates={() => void handleCacheVisibleTemplates()}
-				onDownload={handleDownload}
 				onOpenChange={setExpandedLibraryOpen}
 				onSearchQueryChange={handleSearchQueryChange}
 				onSelectMarketFilter={setMarketFilter}
@@ -2886,7 +2274,6 @@ export function TextView() {
 				onToggleFavorite={handleToggleFavorite}
 				onUseTemplate={handleUseTemplate}
 				open={expandedLibraryOpen}
-				runtimeByAssetKey={runtimeByAssetKey}
 				searchQuery={searchQuery}
 				smartTextStatus={smartTextStatus}
 				marketFilter={marketFilter}

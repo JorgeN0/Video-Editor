@@ -120,7 +120,7 @@ function sanitizeDraftDirectoryName({
 		.replace(/\s+/g, " ")
 		.trim()
 		.slice(0, 64);
-	return sanitized || "QCut-JianYing-Draft";
+	return sanitized || "Offcut-JianYing-Draft";
 }
 
 function isInsideJianyingDraftStore({

@@ -43,7 +43,7 @@ async function collectFileInventory({
 			const metadata = await lstat(path.join(root, relativePath));
 			if (metadata.isDirectory()) return null;
 			if (!metadata.isFile()) {
-				throw new Error(`QCut 花字备份拒绝非常规文件：${relativePath}`);
+				throw new Error(`Offcut 花字备份拒绝非常规文件：${relativePath}`);
 			}
 			return {
 				relativePath,
@@ -142,7 +142,7 @@ function assertInventoryCopied({
 	);
 	if (missing) {
 		throw new Error(
-			`QCut 花字备份校验失败：${container}/${missing.relativePath}`
+			`Offcut 花字备份校验失败：${container}/${missing.relativePath}`
 		);
 	}
 }

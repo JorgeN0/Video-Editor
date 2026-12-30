@@ -8,34 +8,7 @@ import { useMediaStore } from "@/stores/media/media-store";
 import { useSoundsStore } from "@/stores/media/sounds-store";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 import type { MediaElement, TimelineTrack } from "@/types/timeline";
-import type { SoundEffect } from "@/types/sounds";
 import { SoundsView } from "../sounds";
-
-interface AudioSearchMockResult {
-	results: SoundEffect[];
-	isLoading: boolean;
-	isLoadingMore: boolean;
-	error?: string;
-	hasNextPage: boolean;
-	totalCount: number;
-	loadMore: () => Promise<boolean>;
-}
-
-const audioSearchMock = vi.hoisted(() => ({
-	current: {
-		results: [],
-		isLoading: false,
-		isLoadingMore: false,
-		error: undefined,
-		hasNextPage: false,
-		totalCount: 0,
-		loadMore: vi.fn(async () => false),
-	} as AudioSearchMockResult,
-}));
-
-vi.mock("@/hooks/media/use-audio-library-search", () => ({
-	useAudioLibrarySearch: () => audioSearchMock.current,
-}));
 
 vi.mock("@/hooks/media/use-audio-preview", () => ({
 	useAudioPreview: () => ({
@@ -58,58 +31,21 @@ vi.mock("@/lib/audio/audio-artwork", () => ({
 		`data:image/webp;base64,generated-${seed}`,
 }));
 
-vi.mock("../sounds-ai-voice", () => ({
-	AIVoiceView: () => <div>AI voice view</div>,
-}));
-
-vi.mock("../sounds-ai-music", () => ({
-	AiMusicView: () => <div>AI music view</div>,
-}));
-
 const AUDIO_VISIBLE_BATCH_SIZE = 60;
 
-/** A catalog large enough that mounting all of it would be the bug. */
-const EXTENDED_CATALOG = Array.from({ length: 90 }, (_, index) => ({
-	id: -1_000_001 - index,
-	name: `Extended Track ${index}`,
-	description: "",
-	url: `https://cdn.example.test/track-${index}.mp3`,
-	previewUrl: `https://cdn.example.test/track-${index}.mp3`,
+/** A library large enough that mounting all of it would be the bug. */
+const MANY_PROJECT_AUDIO = Array.from({ length: 90 }, (_, index) => ({
+	id: `project-audio-${index}`,
+	name: `track-${index}.mp3`,
+	type: "audio" as const,
+	file: new File(["audio"], `track-${index}.mp3`, { type: "audio/mpeg" }),
+	url: `blob:track-${index}`,
 	duration: 120,
-	filesize: 0,
-	type: "audio/mpeg",
-	channels: 2,
-	bitrate: 0,
-	bitdepth: 16,
-	samplerate: 44_100,
-	username: "Test Artist",
-	tags: ["music"],
-	license: "https://creativecommons.org/licenses/by/4.0/",
-	created: "2026-01-01T00:00:00.000Z",
-	downloads: 0,
-	rating: 5,
-	ratingCount: 1,
-	source: "qcut" as const,
-	kind: "music" as const,
 }));
 
-// Held in a mutable box so only the paging tests opt into a large catalog.
-const extendedCatalog = vi.hoisted(() => ({ tracks: [] as unknown[] }));
-
-vi.mock("@/hooks/media/use-extended-audio-catalog", () => ({
-	useExtendedAudioCatalog: () => extendedCatalog.tracks,
-}));
-
-function mountedMusicCards(): number {
-	return document.querySelectorAll('[data-testid^="audio-library-item-music-"]')
+function mountedCards(): number {
+	return document.querySelectorAll('[data-testid^="audio-library-item-"]')
 		.length;
-}
-
-function totalMusicTracks(): number {
-	return (
-		BUILT_IN_AUDIO.filter((sound) => sound.kind === "music").length +
-		EXTENDED_CATALOG.length
-	);
 }
 
 describe("SoundsView", () => {
@@ -125,16 +61,6 @@ describe("SoundsView", () => {
 	});
 
 	beforeEach(() => {
-		extendedCatalog.tracks = [];
-		audioSearchMock.current = {
-			results: [],
-			isLoading: false,
-			isLoadingMore: false,
-			error: undefined,
-			hasNextPage: false,
-			totalCount: 0,
-			loadMore: vi.fn(async () => false),
-		};
 		localStorage.clear();
 		useLocaleStore.getState().setLocale({ locale: "zh" });
 		useMediaPanelStore.setState({
@@ -144,7 +70,6 @@ describe("SoundsView", () => {
 				folders: false,
 				music: false,
 				sfx: true,
-				lab: false,
 			},
 		});
 		useSoundsStore.setState({
@@ -253,11 +178,13 @@ describe("SoundsView", () => {
 		);
 	});
 
-	it("generates cover artwork when catalog metadata has no image", () => {
-		extendedCatalog.tracks = EXTENDED_CATALOG;
+	it("generates cover artwork when an item has no image", () => {
+		useMediaStore.setState({ mediaItems: MANY_PROJECT_AUDIO.slice(0, 1) });
 		render(<SoundsView />);
 
-		expect(screen.getByTestId("audio-artwork-music--1000001")).toHaveAttribute(
+		fireEvent.click(screen.getByText("项目音频"));
+
+		expect(screen.getByRole("presentation")).toHaveAttribute(
 			"src",
 			expect.stringMatching(/^data:image\/webp;base64,generated-/)
 		);
@@ -454,87 +381,47 @@ describe("SoundsView", () => {
 		});
 	});
 
-	it("reveals the catalog in larger bounded batches", () => {
-		extendedCatalog.tracks = EXTENDED_CATALOG;
+	it("reveals a large library in bounded batches", () => {
+		useMediaStore.setState({ mediaItems: MANY_PROJECT_AUDIO });
 		render(<SoundsView />);
+		fireEvent.click(screen.getByText("项目音频"));
 
-		expect(mountedMusicCards()).toBe(AUDIO_VISIBLE_BATCH_SIZE);
-		// The count still reports the whole catalog, not just what is mounted.
-		expect(screen.getByText(`${totalMusicTracks()} 项`)).toBeVisible();
+		expect(mountedCards()).toBe(AUDIO_VISIBLE_BATCH_SIZE);
+		// The count still reports the whole library, not just what is mounted.
+		expect(screen.getByText("90 项")).toBeVisible();
 
 		fireEvent.click(screen.getByRole("button", { name: "加载更多" }));
 
-		expect(mountedMusicCards()).toBe(
-			Math.min(totalMusicTracks(), AUDIO_VISIBLE_BATCH_SIZE * 2)
-		);
+		expect(mountedCards()).toBe(90);
+		expect(
+			screen.queryByRole("button", { name: "加载更多" })
+		).not.toBeInTheDocument();
 	});
 
-	it("reveals a newly fetched remote page with one load-more action", async () => {
-		const bundledMusicCount = BUILT_IN_AUDIO.filter(
-			(sound) => sound.kind === "music"
-		).length;
-		const firstRemotePage = EXTENDED_CATALOG.slice(
-			0,
-			AUDIO_VISIBLE_BATCH_SIZE - bundledMusicCount
-		);
-		const secondRemotePage = EXTENDED_CATALOG.slice(
-			firstRemotePage.length,
-			firstRemotePage.length + 24
-		);
-		const loadMore = vi.fn(async () => true);
-		audioSearchMock.current = {
-			results: firstRemotePage,
-			isLoading: false,
-			isLoadingMore: false,
-			error: undefined,
-			hasNextPage: true,
-			totalCount: firstRemotePage.length + secondRemotePage.length,
-			loadMore,
-		};
-		const { rerender } = render(<SoundsView />);
-
-		expect(mountedMusicCards()).toBe(AUDIO_VISIBLE_BATCH_SIZE);
-		await act(async () => {
-			fireEvent.click(screen.getByRole("button", { name: "加载更多" }));
-			await Promise.resolve();
+	it("hides saved entries that only exist online", () => {
+		useSoundsStore.setState({
+			savedSounds: [
+				{
+					id: 42,
+					kind: "sound-effect",
+					name: "Online Rain",
+					username: "someone",
+					previewUrl: "https://cdn.example.test/rain.mp3",
+					duration: 3,
+					tags: [],
+					license: "https://creativecommons.org/publicdomain/zero/1.0/",
+					savedAt: "2026-07-17T00:00:00.000Z",
+				},
+			],
 		});
-		expect(loadMore).toHaveBeenCalledOnce();
-
-		audioSearchMock.current = {
-			...audioSearchMock.current,
-			results: [...firstRemotePage, ...secondRemotePage],
-			hasNextPage: false,
-		};
-		rerender(<SoundsView />);
-
-		expect(mountedMusicCards()).toBe(
-			bundledMusicCount + firstRemotePage.length + secondRemotePage.length
-		);
-	});
-
-	// Drawing a real waveform downloads and decodes the whole track, so a grid
-	// of full-length remote songs would pull hundreds of megabytes to decorate
-	// a 28px strip.
-	it("does not decode remote catalog tracks just to draw their waveform", () => {
-		extendedCatalog.tracks = EXTENDED_CATALOG;
 		render(<SoundsView />);
 
-		const remoteTrackTestIds = new Set(
-			EXTENDED_CATALOG.map((track) => `audio-library-item-music-${track.id}`)
-		);
-		const remoteCards = screen
-			.getAllByTestId(/^audio-library-item-music-/)
-			.filter((card) =>
-				remoteTrackTestIds.has(card.getAttribute("data-testid") ?? "")
-			);
+		fireEvent.click(screen.getByText("收藏"));
 
-		expect(remoteCards.length).toBeGreaterThan(0);
-		for (const card of remoteCards) {
-			expect(card.querySelector('[data-testid="audio-waveform"]')).toBeNull();
-		}
+		expect(screen.queryByText("Online Rain")).not.toBeInTheDocument();
 	});
 
-	it("still draws waveforms for bundled tracks, whose audio is local", () => {
+	it("draws waveforms for bundled tracks, whose audio is local", () => {
 		render(<SoundsView />);
 
 		const bundled = BUILT_IN_AUDIO.find((sound) => sound.kind === "music");
@@ -546,23 +433,5 @@ describe("SoundsView", () => {
 		expect(
 			bundledCard?.querySelector('[data-testid="audio-waveform"]')
 		).not.toBeNull();
-	});
-
-	it("stops offering more once the whole catalog is mounted", () => {
-		extendedCatalog.tracks = EXTENDED_CATALOG;
-		render(<SoundsView />);
-
-		// Bounded so a regression that never exhausts the list fails instead of
-		// looping forever.
-		for (let click = 0; click < 20; click += 1) {
-			const button = screen.queryByRole("button", { name: "加载更多" });
-			if (!button) break;
-			fireEvent.click(button);
-		}
-
-		expect(mountedMusicCards()).toBe(totalMusicTracks());
-		expect(
-			screen.queryByRole("button", { name: "加载更多" })
-		).not.toBeInTheDocument();
 	});
 });

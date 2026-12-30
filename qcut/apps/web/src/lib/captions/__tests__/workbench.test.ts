@@ -2,13 +2,11 @@ import { describe, expect, it } from "vitest";
 import type { TranscriptionSegment } from "@/types/captions";
 import {
 	applyCaptionPostProcess,
-	applyCaptionRewrites,
 	applyBatchReplace,
 	createPlainTextExport,
 	getCaptionTextHighlights,
 	getQualityFlags,
 	mergeAdjacentSegments,
-	parseCaptionRewriteResponse,
 	splitSegment,
 	transformSegments,
 } from "../workbench";
@@ -51,14 +49,14 @@ describe("caption workbench utilities", () => {
 			segments,
 			rule: {
 				find: "qcut",
-				replace: "QCut",
+				replace: "Offcut",
 				caseSensitive: false,
 			},
 		});
 
 		expect(replaced.map((item) => item.text)).toEqual([
-			"hello QCut",
-			"QCut captions",
+			"hello Offcut",
+			"Offcut captions",
 		]);
 		expect(replaced[1]?.start).toBe(1);
 	});
@@ -127,7 +125,7 @@ describe("caption workbench utilities", () => {
 				text: "This caption is too dense and probably needs review",
 				noSpeechProb: 0.6,
 			}),
-			hotWords: ["QCut"],
+			hotWords: ["Offcut"],
 		});
 
 		expect(flags.map((flag) => flag.id)).toEqual(
@@ -177,34 +175,16 @@ describe("caption workbench utilities", () => {
 
 	it("highlights hot words, filler words, and suspicious tokens", () => {
 		const highlights = getCaptionTextHighlights({
-			text: "um QCut ??? works",
-			hotWords: ["QCut"],
+			text: "um Offcut ??? works",
+			hotWords: ["Offcut"],
 		});
 
 		expect(highlights).toEqual(
 			expect.arrayContaining([
 				{ text: "um", kind: "filler" },
-				{ text: "QCut", kind: "hotword" },
+				{ text: "Offcut", kind: "hotword" },
 				{ text: "???", kind: "suspicious" },
 			])
 		);
-	});
-
-	it("parses and applies AI rewrite responses", () => {
-		const segments = [
-			segment({ id: 1, start: 0, end: 1, text: "old one" }),
-			segment({ id: 2, start: 1, end: 2, text: "old two" }),
-		];
-		const rewrites = parseCaptionRewriteResponse({
-			content: '```json\n[{"id":1,"text":"new one"}]\n```',
-		});
-
-		const result = applyCaptionRewrites({ segments, rewrites });
-
-		expect(result.changedCount).toBe(1);
-		expect(result.segments.map((item) => item.text)).toEqual([
-			"new one",
-			"old two",
-		]);
 	});
 });

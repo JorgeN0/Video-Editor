@@ -147,7 +147,7 @@ async function acquireInstallLock({
 		const details = await describeExistingInstallLock({ lockPath });
 		throw new Error(
 			`A CapCut migration install lock already exists at ${lockPath}${details}. ` +
-				"Quit QCut and CapCut, confirm the recorded process is no longer running, " +
+				"Quit Offcut and CapCut, confirm the recorded process is no longer running, " +
 				"then inspect and remove only this lock and its referenced orphan staging or unregistered draft directory before retrying."
 		);
 	}

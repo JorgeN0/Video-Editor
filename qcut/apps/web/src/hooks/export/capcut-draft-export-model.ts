@@ -139,7 +139,7 @@ export function getUnavailableReason({
 }): string | null {
 	if (!project) return "Open a project before exporting a CapCut draft.";
 	if (!electronAPI) {
-		return "CapCut draft export is available in the QCut desktop app.";
+		return "CapCut draft export is available in the Offcut desktop app.";
 	}
 	if (!resolveTargetPlatform({ platform: electronAPI.platform })) {
 		return "CapCut draft export currently supports macOS.";
@@ -150,7 +150,7 @@ export function getUnavailableReason({
 		!electronAPI.jianyingDraftExport ||
 		!electronAPI.mediaImport
 	) {
-		return "Update the QCut desktop app to enable CapCut draft export.";
+		return "Update the Offcut desktop app to enable CapCut draft export.";
 	}
 	return null;
 }

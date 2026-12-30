@@ -16,7 +16,7 @@ const cards = Array.from({ length: 40 }, (_, index) => ({
 }));
 const list = vi.fn(async () => ({ count: 40, cards }));
 const settings = {
-	name: "Local 1 · QCut Metal",
+	name: "Local 1 · Offcut Metal",
 	nativeEffect: { provider: "qcut-metal-lut-v1" },
 };
 const load = vi.fn(async () => settings);
@@ -48,7 +48,7 @@ describe("independent local LUT library", () => {
 			<IndependentLutLibrary
 				onApply={vi.fn()}
 				activeEffect={{
-					name: "电影柔光 · QCut CPU",
+					name: "电影柔光 · Offcut CPU",
 					enabled: true,
 					intensity: 37,
 				}}
@@ -72,11 +72,11 @@ describe("independent local LUT library", () => {
 		);
 		await screen.findByText("本地滤镜 · 40");
 		expect(
-			screen.queryByRole("button", { name: "应用 Local 40 QCut Metal" })
+			screen.queryByRole("button", { name: "应用 Local 40 Offcut Metal" })
 		).toBeNull();
 		fireEvent.click(screen.getByRole("button", { name: "下一页 LUT" }));
 		expect(
-			screen.getByRole("button", { name: "应用 Local 40 QCut Metal" })
+			screen.getByRole("button", { name: "应用 Local 40 Offcut Metal" })
 		).toBeVisible();
 		fireEvent.change(screen.getByRole("searchbox"), {
 			target: { value: "40" },
@@ -93,7 +93,7 @@ describe("independent local LUT library", () => {
 			<IndependentLutLibrary onApply={vi.fn()} onApplyMultiPass={apply} />
 		);
 		fireEvent.click(
-			await screen.findByRole("button", { name: "应用 Local 1 QCut Metal" })
+			await screen.findByRole("button", { name: "应用 Local 1 Offcut Metal" })
 		);
 		await waitFor(() =>
 			expect(apply).toHaveBeenCalledWith({ settings, layerName: settings.name })
@@ -110,7 +110,7 @@ describe("independent local LUT library", () => {
 			<IndependentLutLibrary onApply={vi.fn()} onApplyMultiPass={apply} />
 		);
 		fireEvent.click(
-			await screen.findByRole("button", { name: "应用 Local 1 QCut Metal" })
+			await screen.findByRole("button", { name: "应用 Local 1 Offcut Metal" })
 		);
 		expect(await screen.findByRole("alert")).toHaveTextContent(
 			"Local cube removed"

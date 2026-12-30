@@ -22,7 +22,7 @@ export async function paintCoverTextLayer({
 	signal?.throwIfAborted();
 	if (layer.fontAsset) {
 		const api = privateFontAPI();
-		if (!api) throw new Error("封面本机字体需要 QCut 桌面版字体实验室");
+		if (!api) throw new Error("封面本机字体需要 Offcut 桌面版字体实验室");
 		const coverage = await api.inspect({
 			fontId: layer.fontAsset.assetId,
 			text: layer.content,
@@ -37,7 +37,7 @@ export async function paintCoverTextLayer({
 		return;
 	}
 	const api = window.electronAPI?.jianyingTextRuntime;
-	if (!api) throw new Error("封面原生花字需要 QCut 桌面版花字实验室");
+	if (!api) throw new Error("封面原生花字需要 Offcut 桌面版花字实验室");
 	const requestId = `cover:${crypto.randomUUID()}`;
 	const entry = createJianyingTextRenderEntry({
 		element: {

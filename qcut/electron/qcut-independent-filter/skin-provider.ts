@@ -46,7 +46,7 @@ export function filterExecutionPaths({
 		environment,
 		defaultRuntime: join(
 			homedir(),
-			"Library/Application Support/QCut/PrivateRuntimes/IndependentBeauty/current"
+			"Library/Application Support/Offcut/PrivateRuntimes/IndependentBeauty/current"
 		),
 	});
 }

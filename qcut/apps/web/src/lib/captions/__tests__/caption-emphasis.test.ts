@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
 	applyEmphasisUpdates,
-	captionsToSegments,
 	clearEmphasisUpdates,
 	DEFAULT_EMPHASIS_PRESET_ID,
 	findEmphasisPreset,
@@ -48,13 +47,6 @@ describe("caption emphasis helpers", () => {
 		expect(findEmphasisPreset({ presetId: "variety-pop" }).id).toBe(
 			"variety-pop"
 		);
-	});
-
-	it("maps captions to labeler segments with index ids", () => {
-		const [segment] = captionsToSegments({
-			captions: [{ text: "hi", startTime: 1.5, duration: 2 }],
-		});
-		expect(segment).toMatchObject({ id: 0, start: 1.5, end: 3.5, text: "hi" });
 	});
 
 	it("takes the lane's base look from the first plain caption", () => {

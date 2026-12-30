@@ -56,7 +56,7 @@ const METADATA: StickerLabMediaMetadata = {
 function getMediaDirectory(): string {
 	return path.join(
 		testState.documentsRoot,
-		"QCut",
+		"Offcut",
 		"Projects",
 		PROJECT_ID,
 		"media"

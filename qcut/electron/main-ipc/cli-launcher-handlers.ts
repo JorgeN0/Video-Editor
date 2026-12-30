@@ -1,5 +1,5 @@
 /**
- * IPC for the `qcut` launcher: the renderer's About & updates panel reads
+ * IPC for the `offcut` launcher: the renderer's About panel reads
  * its state and installs it, pointing at this very app.
  * @module electron/main-ipc/cli-launcher-handlers
  */
@@ -92,12 +92,12 @@ export function refreshInstalledCliLauncher({
 		});
 		if (result.refreshed) {
 			logger.log(
-				`qcut launcher at ${result.state.path} now points at this app`
+				`offcut launcher at ${result.state.path} now points at this app`
 			);
 		}
 	} catch (error) {
 		logger.warn(
-			`Could not refresh the qcut launcher: ${error instanceof Error ? error.message : String(error)}`
+			`Could not refresh the offcut launcher: ${error instanceof Error ? error.message : String(error)}`
 		);
 	}
 }

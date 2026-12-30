@@ -1,5 +1,4 @@
 import type { AudioSettingsEditorBindings } from "./audio-properties-types";
-import { AudioVoiceConversionSettings } from "./audio-ai-voice-settings";
 import { AudioVoicePresetControls } from "./audio-preset-controls";
 
 export function AudioVoiceSettings({
@@ -10,7 +9,6 @@ export function AudioVoiceSettings({
 	return (
 		<div data-testid="audio-voice-settings">
 			<AudioVoicePresetControls bindings={bindings} />
-			<AudioVoiceConversionSettings bindings={bindings} />
 		</div>
 	);
 }

@@ -177,7 +177,7 @@ function buildMediaItemsSnapshot({
 				name: item.name,
 				type: item.type,
 				// Both `url` and `thumbnailUrl` can be `data:` URIs in
-				// QCut's media store (especially for AI-generated content
+				// Offcut's media store (especially for AI-generated content
 				// before it's persisted to disk). Strip both unless the
 				// caller opts in via `includeThumbnails: true`.
 				url: includeThumbnails ? item.url : stripThumbnailIfBase64(item.url),
@@ -456,7 +456,6 @@ function buildEditorStateSnapshot({
 				group: panelStore.activeGroup ?? null,
 				tab: panelStore.activeTab ?? null,
 				editSubgroup: panelStore.activeEditSubgroup ?? null,
-				aiTab: panelStore.aiActiveTab ?? null,
 			},
 			activeTool: {
 				id: null,

@@ -33,7 +33,7 @@ let authenticatedRequestCount: number;
 function snapshotPath(): string {
 	return path.join(
 		electron.documents,
-		"QCut",
+		"Offcut",
 		"Projects",
 		projectId,
 		"project.json"

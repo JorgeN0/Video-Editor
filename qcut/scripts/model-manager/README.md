@@ -1,6 +1,6 @@
-# QCut 本地模型
+# Offcut 本地模型
 
-在桌面菜单打开 **本地模型 → 安装全部缺失模型**。macOS 包含五个模型包和一套独立美颜运行时，其他平台准备智能分镜、美体和滤镜 v5.0 三个模型包。也可以单独选择一个功能。安装会先校验缓存，只有缺少可用本地副本时才联系私有模型仓库。检查本地模型只读已安装文件，可以断网使用。
+在桌面菜单打开 **本地模型 → 安装全部缺失模型**。macOS 包含五个模型包和一套独立美颜运行时，其他平台准备智能分镜、美体和滤镜 v5.0 三个模型包。也可以单独选择一个功能。安装会先校验缓存，缺少的文件从 `QCUT_MODEL_ARCHIVES` 指向的本地目录读取，不联网下载。检查本地模型只读已安装文件，可以断网使用。
 
 | 功能 | 安装内容 | 在编辑器中使用 |
 | --- | --- | --- |
@@ -11,13 +11,9 @@
 | 滤镜人像抠图与天空分割（macOS） | 人像 v15 和 SkySeg 两份 ONNX，共约 169 MiB，复用独立美颜运行时 | 准备好人像模型、Python 和匹配的滤镜素材后，粉蓝烟花与偏振镜自动出现在独立滤镜中。天空蒙版可单独导出 |
 | 美颜运行时与视频跟踪（macOS） | 363 个运行时文件、视频跟踪策略、Python 环境，并自动准备上述 26 个骨架模型 | 在「美颜美体」中选择「自研」，默认使用 CPU。已打开的面板会刷新 |
 
-**下载授权** 使用 GitHub CLI 登录有权读取私有模型仓库的账号。首次使用可以执行 `gh auth login --hostname github.com`。下载由主进程调用本机的 `gh`，校验私有仓库身份、读取权限、发布标签、附件大小和摘要。客户端不附带共享凭据。分镜、美体和滤镜的推理子进程会过滤 GitHub 令牌环境变量。撤销读取权限会影响后续下载，已经下载的文件仍可离线使用。
-
-首次联网安装三个模型包会下载约 225 MB 的私有附件。分镜和美体共用一份 ONNX 压缩包。美颜运行时还需要约 73 MB 的私有附件、Python 依赖和安装临时空间。安装不包含其他 PT 或 PT2 压缩包。
-
 ## 一键接入独立美颜和视频跟踪
 
-1. 在支持 Metal 的 Mac 上安装 Python 3.12、uv、Bun 和 Apple 命令行开发工具。首次联网需要登录有权限的 GitHub CLI。启动器会查找 PATH、常见 Homebrew 目录和用户工具目录，也可分别设置绝对路径 `QCUT_BEAUTY_BASE_PYTHON`、`QCUT_BEAUTY_UV`、`QCUT_INDEPENDENT_BEAUTY_BUN`。
+1. 在支持 Metal 的 Mac 上安装 Python 3.12、uv、Bun 和 Apple 命令行开发工具。启动器会查找 PATH、常见 Homebrew 目录和用户工具目录，也可分别设置绝对路径 `QCUT_BEAUTY_BASE_PYTHON`、`QCUT_BEAUTY_UV`、`QCUT_INDEPENDENT_BEAUTY_BUN`。
 2. 打开 **本地模型 → 安装美颜运行时与视频跟踪**（Local Models → Install Beauty Runtime and Tracking）。独立运行时、跟踪策略和 CPU 骨架会一起安装。已有的骨架模型自动复用。
 3. 在时间线选中视频，进入 **美颜美体 → 自研 → 美体**。调节瘦身、长腿等参数，检查暂停预览。连续播放前点击「准备效果预览」。原有照片美体 V3 应用和可选的 CoreML 加速需要分别配置。
 4. 在 **本地模型 → 检查本地模型** 复查。首次自检超时时也可以使用这项操作，运行时通过检查后会刷新已打开的面板。若文件损坏，重新选择安装。管理器为新版本创建独立目录，在文件、Python、Bun、Swift、Metal 探针通过后才切换生效目录。旧目录保留，已启动的渲染可继续。自定义 `QCUT_INDEPENDENT_BEAUTY_RUNTIME` 或 `QCUT_INDEPENDENT_BEAUTY_PYTHON` 优先于托管目录，切换前请确认这两项设置。
@@ -28,18 +24,18 @@
 
 ## 命令行
 
-在 QCut 源码的 `qcut/` 目录执行。输出为 JSON，任何请求失败时退出码非零。
+在 Offcut 源码的 `qcut/` 目录执行。输出为 JSON，任何请求失败时退出码非零。
 
 ```sh
 bun scripts/model-manager/cli.ts list
 bun scripts/model-manager/cli.ts prepare filter-v51
-bun scripts/model-manager/cli.ts check filter-v51 --offline
+bun scripts/model-manager/cli.ts check filter-v51
 bun scripts/model-manager/cli.ts prepare beauty-runtime
 bun scripts/model-manager/cli.ts check beauty-runtime
 bun scripts/model-manager/cli.ts prepare all
 bun scripts/model-manager/cli.ts check all
-bun scripts/model-manager/cli.ts prepare shot-split --offline
-bun scripts/model-manager/cli.ts get onnx-6cb814bb30 --offline
+bun scripts/model-manager/cli.ts prepare shot-split
+bun scripts/model-manager/cli.ts get onnx-6cb814bb30
 ```
 
 `prepare` 和 `check` 接受 `all`、`shot-split`、`body-photo`、`filter-v50`、`filter-v51`（macOS）、`filter-scenes`（macOS）或 `beauty-runtime`（macOS）。`get` 按 ID 取单个文件，调用方自行处理相关契约、模型加载器与输入预处理。需要在编辑器里使用时选 `prepare`。
@@ -48,20 +44,20 @@ bun scripts/model-manager/cli.ts get onnx-6cb814bb30 --offline
 
 ## 人像抠图和天空蒙版
 
-在 macOS 选择 **本地模型 → 安装滤镜人像抠图与天空分割**。有私有仓库读取权限时可以一步装齐两份模型和共享运行时。首次使用下列导出命令也会准备依赖。输出路径已存在时默认退出，明确传入 `--replace` 才会在验证成功后替换。无需剪映进程或其动态库。
+在 macOS 选择 **本地模型 → 安装滤镜人像抠图与天空分割**。本地附件齐全时可以一步装齐两份模型和共享运行时。首次使用下列导出命令也会准备依赖。输出路径已存在时默认退出，明确传入 `--replace` 才会在验证成功后替换。无需剪映进程或其动态库。
 
 默认模式在加载模型前检查目标目录能否创建硬链接。这样即使其他程序在渲染期间创建同名文件，也能保留该文件。如果磁盘不支持硬链接，请换到支持的目录。只有允许覆盖目标文件时才使用 `--replace`。
 
 ```sh
 bun scripts/model-manager/cli.ts prepare filter-scenes
-bun scripts/model-manager/cli.ts check filter-scenes --offline
-bun scripts/model-manager/scene-mask.ts portrait photo.jpg person.png --offline
-bun scripts/model-manager/scene-mask.ts sky clouds.mov sky.mkv --offline
+bun scripts/model-manager/cli.ts check filter-scenes
+bun scripts/model-manager/scene-mask.ts portrait photo.jpg person.png
+bun scripts/model-manager/scene-mask.ts sky clouds.mov sky.mkv
 ```
 
 - PNG 取显示方向的首帧。MKV 是无音轨的 8 位灰度 FFV1，逐帧输出并使用输入平均帧率。可变帧率素材的原始时间戳不会保留。白色表示前景或天空，灰度表示覆盖率。推理输入最多 2073600 像素，蒙版输出恢复至显示尺寸。
 - 主进程可调用 [createSceneMaskSource](../../electron/qcut-independent-filter/scene-mask-source.ts)。按媒体源创建实例，依次传入 RGBA、尺寸、`sourceKey` 和 `timestampSeconds`，在 `finally` 调用 `dispose()`。返回的单通道字节从左上开始排列。人像使用短边 360 的采样配置，偏振镜使用 192，天空输出 320 × 320。
-- [私有附件](https://github.com/Quriosity-agent/qcut-models/releases/tag/filter-scenes-v1.0.0) 对应 `packs/filter-scenes/v1.0.0`。离线准备时在 `QCUT_MODEL_ARCHIVES/filter-scenes-v1.0.0` 保留两个原始 ONNX 附件。已有运行时验证失败时先检查本地模型和 Python 环境，再从菜单修复。请勿将模型、缓存或测试素材加入 Git。
+- 安装时在 `QCUT_MODEL_ARCHIVES/filter-scenes-v1.0.0` 保留两个原始 ONNX 附件。已有运行时验证失败时先检查本地模型和 Python 环境，再从菜单修复。请勿将模型、缓存或测试素材加入 Git。
 - 人像模型输入是居中的 BGR，输出经裁剪回映、双向光流、轮廓迟滞和边缘量化。多人遮挡时，背景中的人物可能没有进入前景。偏振镜只读取人像蒙版。三个室外视频共 288 帧移除天空节点后原生结果未变。
 - [SkySeg](https://huggingface.co/JianyuanWang/skyseg) 是独立通用模型，使用 RGB 输入和 ImageNet 归一化。需检查室内舞台灯光、蓝色棚拍背景、玻璃和逆光发丝。该模型没有经过剪映天空网络逐像素验收。授权说明随私有附件提供。
 - 春日樱、鲜花增色仅在参考运行时显著性蒙版恒为空时通过验证。需要已安装 v5.1 Core ML 的独立肤区蒙版，启动前设置 `QCUT_FILTER_EMPTY_SALIENCY=1`。默认关闭，不能将这种结果推广到已启用显著性模型的安装。
@@ -77,20 +73,18 @@ bun scripts/model-manager/scene-mask.ts sky clouds.mov sky.mkv --offline
 
 ## 外盘和离线安装
 
-把缓存和现有私有备份放在 Git 工作区以外的不同目录。下面的变量要在启动 QCut 或运行命令前设置。通过 Dock 启动的程序通常不会继承终端环境变量。
+把缓存和现有私有备份放在 Git 工作区以外的不同目录。下面的变量要在启动 Offcut 或运行命令前设置。通过 Dock 启动的程序通常不会继承终端环境变量。
 
 ```sh
 export QCUT_MODEL_CACHE="/path/to/external/qcut-model-cache"
 export QCUT_MODEL_ARCHIVES="/path/to/private/guide/archives"
 export UV_FIND_LINKS="/path/to/mac-python312-wheels"
-export QCUT_MODEL_OFFLINE=1
-bun scripts/model-manager/cli.ts prepare all --offline
+bun scripts/model-manager/cli.ts prepare all
 bun scripts/model-manager/cli.ts check all
 ```
 
-- `QCUT_MODEL_CACHE` 必须是 Git 工作区以外的绝对路径。安装前会检查实际路径以及上级目录，包括符号链接指向的工作区。macOS 默认在用户主目录下的 `Library/Application Support/QCut/PrivateRuntimes/Models`。功能包按功能和版本分目录，已下载的附件按摘要复用。
-- 可选的 `QCUT_MODEL_ARCHIVES` 指向已下载的根目录，保留每个 Release 标签的子目录及附件原名。管理器只读该目录。美颜运行时需要 `independent-beauty-2026.12.22/beauty-runtime-v1.pack` 和 `converted-models-2026.12.22/qcut-onnx.zip`。首次离线安装请把 Python 3.12 对应平台的完整依赖包放在 `UV_FIND_LINKS` 指向的目录。若已安装，重开无需保留该变量。
-- `QCUT_MODEL_OFFLINE=1` 禁止管理器发出下载请求。离线缺失时返回错误。检查发现损坏后再运行安装，可从完整的缓存附件或外盘副本恢复。
+- `QCUT_MODEL_CACHE` 必须是 Git 工作区以外的绝对路径。安装前会检查实际路径以及上级目录，包括符号链接指向的工作区。macOS 默认在用户主目录下的 `Library/Application Support/Offcut/PrivateRuntimes/Models`。功能包按功能和版本分目录，已安装的附件按摘要复用。
+- 可选的 `QCUT_MODEL_ARCHIVES` 指向已下载的根目录，保留每个 Release 标签的子目录及附件原名。管理器只读该目录。美颜运行时需要 `independent-beauty-2026.12.22/beauty-runtime-v1.pack` 和 `converted-models-2026.12.22/qcut-onnx.zip`。首次安装请把 Python 3.12 对应平台的完整依赖包放在 `UV_FIND_LINKS` 指向的目录。若已安装，重开无需保留该变量。
 - 可将 `QCUT_BEAUTY_RUNTIME_SOURCE` 指向可信的本地运行时源目录，以此代替运行时附件。管理器只从目录复制清单中的 364 项，忽略现有的虚拟环境、可执行宿主和其他文件。骨架包单独校验。
 - macOS 上安装 v5.1 后无需设置环境变量。整数初始化和首次刷新在 CPU 上运行，后续浮点刷新使用 ONNX Runtime 的 Core ML 提供方。滤镜列表在读取素材尺寸前加载，因此自动启用需同时安装美颜运行时的 7 种整数模型和滤镜 v5.1 的 10 种补充模型。例如 4:3 横屏需要 176×128，21:9 横屏需要 256×128，两者均来自补充包。缺少可用运行时的 v5.1 卡不再自动调用剪映。
 - 自定义运行时或 Python 路径时需同时指定 `QCUT_FILTER_SKIN_BACKEND=independent-coreml` 或 `independent`（CPU，只支持部分卡）。若旧项目存的是剪映蒙版，可显式设置 `QCUT_FILTER_SKIN_BACKEND=jianying-local` 还原，或在新后端下重新应用滤镜。保存的蒙版类型与当前引擎不一致时，预览和导出会拒绝混用。
@@ -103,7 +97,7 @@ import { ensureFeature, ensureModel, listModels } from "./model-manager/manager.
 
 const catalog = listModels();
 const { root, cached } = await ensureFeature({ feature: "shot-split" });
-const { file } = await ensureModel({ id: "onnx-6cb814bb30", offline: true });
+const { file } = await ensureModel({ id: "onnx-6cb814bb30" });
 ```
 
 `ensureFeature({ feature, checkOnly: true })` 只检查当前版本的已安装文件。正常准备过程先校验完整下载附件，再按固定压缩范围解出选中的条目，校验各文件的字节数和 SHA-256 后才发布整个功能包。缓存损坏时保留带有 `.invalid-` 后缀的旧目录，便于排查。机密数据不进入代码仓库、安装包或测试夹具。
@@ -124,4 +118,4 @@ cmp "$TMPDIR/registry-check.json" electron/model-manager/registry.json
 bun x vitest run --project node electron/__tests__/model-manager-*.test.ts
 ```
 
-单元测试使用合成字节和临时目录，不需要仓库凭据。集成验证时另用空缓存测试授权安装及离线重开，核对分镜切点、同图同强度的照片美体输出、视频美体的逐帧 RGBA 和跳播恢复、横竖屏滤镜的 RGBA，并检查模式切换和旧环境变量。
+单元测试使用合成字节和临时目录，不需要仓库凭据。集成验证时另用空缓存测试本地安装及重开，核对分镜切点、同图同强度的照片美体输出、视频美体的逐帧 RGBA 和跳播恢复、横竖屏滤镜的 RGBA，并检查模式切换和旧环境变量。

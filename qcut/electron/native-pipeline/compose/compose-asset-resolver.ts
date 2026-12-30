@@ -8,11 +8,7 @@ import {
 	readLocalReference,
 	resolveDefaultLocalReferenceRoot,
 } from "../stickers/local-reference-catalog/index.js";
-import {
-	materializeComposeSoundLabReference,
-	resolveComposeSoundLabReference,
-	resolveComposeTransitionReference,
-} from "./compose-lab-resource-resolver.js";
+import { resolveComposeTransitionReference } from "./compose-lab-resource-resolver.js";
 import type {
 	ComposeAssetReference,
 	ComposePatch,
@@ -35,7 +31,7 @@ export interface ComposeAssetEvidence {
 	detail?: string;
 }
 
-/** Portable per-asset record: QCut-side identity and digest only, no paths. */
+/** Portable per-asset record: Offcut-side identity and digest only, no paths. */
 export interface ResolvedComposeAssetReport {
 	operationId: string;
 	provider: ComposeAssetReference["provider"];
@@ -61,8 +57,6 @@ export interface ComposeAssetResolverDependencies {
 		fileName: string;
 		checksumSha256: string;
 	}>;
-	resolveSoundLabReference?: typeof resolveComposeSoundLabReference;
-	materializeSoundLabReference?: typeof materializeComposeSoundLabReference;
 	resolveTransitionReference?: typeof resolveComposeTransitionReference;
 }
 
@@ -222,19 +216,6 @@ export async function resolveComposeAssetReference({
 					},
 				});
 			}
-			if (reference.assetId.includes(":")) {
-				return report({
-					operationId,
-					reference,
-					status: "downloadable",
-					evidence: {
-						backend: "iconify",
-						cacheStatus: "none",
-						verification: "unverified",
-						detail: "Fetched and rasterized on apply.",
-					},
-				});
-			}
 			return report({
 				operationId,
 				reference,
@@ -247,102 +228,18 @@ export async function resolveComposeAssetReference({
 				},
 			});
 		}
-		case "sound-effect": {
-			if (
-				reference.provider !== "qcut" ||
-				!reference.assetId.startsWith("sound-effects-lab:")
-			) {
-				return report({
-					operationId,
-					reference,
-					status: reference.provider === "qcut" ? "cloud-only" : "missing",
-					evidence: {
-						backend:
-							reference.provider === "qcut"
-								? "sound-effects-lab"
-								: "local-file",
-						cacheStatus: "none",
-						verification: "unverified",
-						detail:
-							reference.provider === "qcut"
-								? "Use a sound-effects-lab:<id> reference from the authenticated catalog."
-								: "Sound effects need a localPath or a recognized Sound Effects Lab identity.",
-					},
-				});
-			}
-			try {
-				const resolveSound =
-					dependencies.resolveSoundLabReference ??
-					resolveComposeSoundLabReference;
-				const resolution = await resolveSound({ reference });
-				if (!resolution) {
-					return report({
-						operationId,
-						reference,
-						status: "missing",
-						evidence: {
-							backend: "sound-effects-lab",
-							cacheStatus: "none",
-							verification: "unverified",
-							detail:
-								"The asset identity is not a Sound Effects Lab reference.",
-						},
-					});
-				}
-				if (resolution.status === "missing") {
-					return report({
-						operationId,
-						reference,
-						status: "missing",
-						evidence: {
-							backend: "sound-effects-lab",
-							cacheStatus: "none",
-							verification: "unverified",
-							detail: resolution.detail,
-						},
-					});
-				}
-				if (resolution.status === "reference-only") {
-					return report({
-						operationId,
-						reference,
-						status: "unsupported",
-						evidence: {
-							backend: "sound-effects-lab",
-							cacheStatus: "reference-only",
-							verification: "unverified",
-							detail: resolution.detail,
-						},
-					});
-				}
-				return report({
-					operationId,
-					reference,
-					status: resolution.status === "ready" ? "cached" : "downloadable",
-					bytes: resolution.asset.byteSize,
-					evidence: {
-						backend: "sound-effects-lab",
-						cacheStatus:
-							resolution.status === "ready"
-								? "local-catalog"
-								: "authenticated-download",
-						verification: "unverified",
-					},
-				});
-			} catch (error) {
-				return report({
-					operationId,
-					reference,
-					status: "cloud-only",
-					evidence: {
-						backend: "sound-effects-lab",
-						cacheStatus: "none",
-						verification: "unverified",
-						detail: error instanceof Error ? error.message : String(error),
-					},
-				});
-			}
-		}
+		case "sound-effect":
+			return report({
+				operationId,
+				reference,
+				status: "missing",
+				evidence: {
+					backend: "local-file",
+					cacheStatus: "none",
+					verification: "unverified",
+					detail: "Sound effects need a localPath.",
+				},
+			});
 		case "transition": {
 			const resolveTransition =
 				dependencies.resolveTransitionReference ??
@@ -393,7 +290,7 @@ export async function resolveComposeAssetReference({
 					backend: reference.provider,
 					cacheStatus: "none",
 					verification: "unverified",
-					detail: "Generated media resolves through a cloud job artifact.",
+					detail: "Generated media resolves from saved project media.",
 				},
 			});
 		default:
@@ -468,8 +365,7 @@ function issueForReport({
 			path,
 			operationId: resolved.operationId,
 			message: `Asset ${resolved.assetId} (${resolved.assetType}) is not available: ${resolved.evidence.detail ?? "missing"}`,
-			fixHint:
-				"Sign in if required, then cache or download the asset before applying.",
+			fixHint: "Give the asset a local file before applying.",
 		};
 	}
 	if (resolved.status === "unsupported" || resolved.status === "cloud-only") {
@@ -573,32 +469,6 @@ export async function materializeComposePatchAssets({
 }): Promise<ComposePatch> {
 	const operations: ComposePatchOperation[] = [];
 	for (const operation of patch.operations) {
-		if (operation.kind === "add-sound-effect" && !operation.asset.localPath) {
-			const materializeSound =
-				dependencies.materializeSoundLabReference ??
-				materializeComposeSoundLabReference;
-			const materialized = await materializeSound({
-				reference: operation.asset,
-				scratchDirectory,
-			});
-			if (materialized) {
-				operations.push({
-					...operation,
-					asset: {
-						...operation.asset,
-						localPath: materialized.localPath,
-						cacheKey: materialized.sha256,
-						provenance: {
-							...operation.asset.provenance,
-							backend: "sound-effects-lab",
-							sha256: materialized.sha256,
-							bytes: materialized.bytes,
-						},
-					},
-				});
-				continue;
-			}
-		}
 		if (
 			operation.kind !== "add-sticker" ||
 			operation.asset.localPath ||

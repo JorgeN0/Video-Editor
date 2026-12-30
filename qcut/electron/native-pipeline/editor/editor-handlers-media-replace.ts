@@ -149,14 +149,14 @@ export async function mediaReplace(
 				`The replace could not be started: ${reason}. No clip was changed` +
 				(cleanup.removed
 					? "."
-					: `; ${newName} (${newMediaId}) is still in the project ("qcut editor:media:delete --project-id ${projectId} --media-id ${newMediaId}" removes it).`),
+					: `; ${newName} (${newMediaId}) is still in the project ("offcut editor:media:delete --project-id ${projectId} --media-id ${newMediaId}" removes it).`),
 		};
 	}
 	// What is left when the transaction itself could not be ended: it stays
 	// open with the clips changed so far, which play the new file until the
 	// editor rolls it back, so the import must not be removed under them.
 	const leftOpen = (failure: string) =>
-		`(${failure}). Transaction ${transactionId} may still be open; the editor rolls it back when it times out, and "qcut editor:transaction:rollback --transaction-id ${transactionId}" does it now. ${newName} (${newMediaId}) was left in the project, since clips may still play it; once none does, "qcut editor:media:delete --project-id ${projectId} --media-id ${newMediaId}" removes it.`;
+		`(${failure}). Transaction ${transactionId} may still be open; the editor rolls it back when it times out, and "offcut editor:transaction:rollback --transaction-id ${transactionId}" does it now. ${newName} (${newMediaId}) was left in the project, since clips may still play it; once none does, "offcut editor:media:delete --project-id ${projectId} --media-id ${newMediaId}" removes it.`;
 	for (const clip of clips) {
 		try {
 			await client.patch(
@@ -193,7 +193,7 @@ export async function mediaReplace(
 					`${refusedClip}. No clip was changed` +
 					(cleanup.removed
 						? "."
-						: `; ${newName} (${newMediaId}) is still in the project ("qcut editor:media:delete --project-id ${projectId} --media-id ${newMediaId}" removes it).`),
+						: `; ${newName} (${newMediaId}) is still in the project ("offcut editor:media:delete --project-id ${projectId} --media-id ${newMediaId}" removes it).`),
 			};
 		}
 	}
@@ -243,7 +243,7 @@ export async function mediaReplace(
 			data: {
 				...replaced,
 				oldMediaRemoved: false,
-				warning: `${old.name ?? oldMediaId} could not be removed${removal.reason ? ` (${removal.reason})` : ""}; "qcut editor:media:delete --project-id ${projectId} --media-id ${oldMediaId}" removes it`,
+				warning: `${old.name ?? oldMediaId} could not be removed${removal.reason ? ` (${removal.reason})` : ""}; "offcut editor:media:delete --project-id ${projectId} --media-id ${oldMediaId}" removes it`,
 			},
 		};
 	}
@@ -296,7 +296,7 @@ export async function mediaReplace(
 				oldMediaRemoved: true,
 				warning: names?.some((item) => item.name === newName)
 					? `${newName} could not be given the name ${old.name} back (${reason}); it keeps ${newName}`
-					: `${newName} may not have been given the name ${old.name} back (${reason}); "qcut editor:media:list --project-id ${projectId}" shows the name and id it has now`,
+					: `${newName} may not have been given the name ${old.name} back (${reason}); "offcut editor:media:list --project-id ${projectId}" shows the name and id it has now`,
 			},
 		};
 	}

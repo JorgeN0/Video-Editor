@@ -54,14 +54,14 @@ export type DraftInteropWritebackStatus =
 	  }
 	| { status: "ready" };
 
-/** Private local association between a QCut project and its foreign source. */
+/** Private local association between an Offcut project and its foreign source. */
 export interface DraftInteropProjectBindingV1 {
 	schemaVersion: 1;
 	importId: string;
 	profileId: string;
 	bundleDigest: string;
 	sourceFileSha256: string[];
-	/** Stable foreign semantic id to QCut entity id mapping from import. */
+	/** Stable foreign semantic id to Offcut entity id mapping from import. */
 	internalIdBySemanticId: Record<string, string>;
 	/** Normalized import baseline. Raw source bytes remain encrypted separately. */
 	baselineDocument?: DraftInteropDocumentV1;

@@ -30,13 +30,13 @@ afterEach(async () => {
 });
 
 describe("local media protocol", () => {
-	it("serves only derived deflicker media inside the QCut cache root", async () => {
+	it("serves only derived deflicker media inside the Offcut cache root", async () => {
 		const cacheFile = path.join(
 			root,
 			"home",
 			"Library",
 			"Caches",
-			"QCut",
+			"Offcut",
 			"JianyingBasicVideo",
 			"deflicker",
 			"derived.mp4"

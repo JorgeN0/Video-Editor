@@ -13,7 +13,7 @@ const runtimeManifestPath = path.join(
 	process.env.HOME ?? "",
 	"Library",
 	"Application Support",
-	"QCut",
+	"Offcut",
 	"PrivateRuntimes",
 	"JianyingBasicVideo",
 	"current",
@@ -128,11 +128,11 @@ test.describe("Jianying private-cache deflicker", () => {
 		process.platform !== "darwin" ||
 			!existsSync(runtimeManifestPath) ||
 			!existsSync(sourcePath),
-		"Requires macOS, the local QCut private runtime, and the real-person source"
+		"Requires macOS, the local Offcut private runtime, and the real-person source"
 	);
 	test.use({ captureScreenshotVideo: false });
 
-	test("processes and replaces a real video from the visible QCut UI", async ({
+	test("processes and replaces a real video from the visible Offcut UI", async ({
 		electronApp,
 		page,
 	}) => {
@@ -176,7 +176,7 @@ test.describe("Jianying private-cache deflicker", () => {
 		expect(state.mediaName).toMatch(/-deflicker\.mp4$/);
 		expect(state.fileSize).toBeGreaterThan(100_000);
 		expect(state.localPath).toContain(
-			"/Library/Caches/QCut/JianyingBasicVideo/deflicker/"
+			"/Library/Caches/Offcut/JianyingBasicVideo/deflicker/"
 		);
 		await expect(strengthInput).toHaveValue("0");
 

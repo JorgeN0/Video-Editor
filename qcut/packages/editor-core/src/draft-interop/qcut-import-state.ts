@@ -106,7 +106,7 @@ function buildTextElement({
 
 /**
  * Materializes an imported jianying-local region effect (L7). The instance
- * mirrors what the effect lab creates: empty qcut parameters (the local
+ * mirrors what the effect lab creates: empty offcut parameters (the local
  * runtime renders the package), sliders at package defaults, and the
  * "brightness" effectType placeholder the lab convention uses for
  * parameterless presets.

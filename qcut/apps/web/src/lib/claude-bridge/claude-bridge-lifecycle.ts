@@ -26,10 +26,6 @@ import {
 	setupClaudeProjectCrudBridge,
 } from "@/lib/claude-bridge/claude-project-crud-bridge";
 import {
-	cleanupClaudeMoyinBridge,
-	setupClaudeMoyinBridge,
-} from "@/lib/claude-bridge/claude-moyin-bridge";
-import {
 	cleanupClaudeTransactionBridge,
 	setupClaudeTransactionBridge,
 } from "@/lib/claude-bridge/claude-transaction-bridge";
@@ -136,11 +132,6 @@ export function setupClaudeBridgeLifecycle({
 		onError,
 	});
 	runBridgeStep({
-		message: "[ClaudeBridge] Failed to setup moyin bridge",
-		step: setupClaudeMoyinBridge,
-		onError,
-	});
-	runBridgeStep({
 		message: "[ClaudeBridge] Failed to setup state bridge",
 		step: setupClaudeStateBridge,
 		onError,
@@ -224,11 +215,6 @@ export function setupClaudeBridgeLifecycle({
 		runBridgeStep({
 			message: "[ClaudeBridge] Failed to cleanup project CRUD bridge",
 			step: cleanupClaudeProjectCrudBridge,
-			onError,
-		});
-		runBridgeStep({
-			message: "[ClaudeBridge] Failed to cleanup moyin bridge",
-			step: cleanupClaudeMoyinBridge,
 			onError,
 		});
 		runBridgeStep({

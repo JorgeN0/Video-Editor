@@ -48,7 +48,7 @@ describe("notification bridge", () => {
 
 		expect(writes).toHaveLength(1);
 		expect(writes[0].sessionId).toBe("pty-abc");
-		expect(writes[0].data).toContain("[QCut]");
+		expect(writes[0].data).toContain("[Offcut]");
 		expect(writes[0].data).toContain('User imported media file "clip.mp4"');
 	});
 
@@ -81,7 +81,7 @@ describe("notification bridge", () => {
 
 		const history = notificationBridge.getHistory();
 		expect(history).toHaveLength(50);
-		expect(history[0]).toContain("[QCut]");
+		expect(history[0]).toContain("[Offcut]");
 		expect(notificationBridge.getHistory({ limit: 5 })).toHaveLength(5);
 	});
 });

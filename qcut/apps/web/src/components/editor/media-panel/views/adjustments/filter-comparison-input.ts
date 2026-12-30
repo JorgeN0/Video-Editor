@@ -20,7 +20,7 @@ export function comparisonTestImage(): ComparisonInput {
 			rgba[offset + 3] = 255;
 		}
 	}
-	return { name: "QCut 测试图", width, height, rgba, resized: false };
+	return { name: "Offcut 测试图", width, height, rgba, resized: false };
 }
 
 export async function readComparisonImage({

@@ -1,4 +1,4 @@
-# QCut Editor CLI — Media & Project Commands
+# Offcut Editor CLI — Media & Project Commands
 
 See [editor-core.md](editor-core.md) for connection options, flags, and workflows.
 
@@ -9,7 +9,7 @@ See [editor-core.md](editor-core.md) for connection options, flags, and workflow
 ### List media
 
 ```bash
-qcut editor:media:list --project-id <id>
+offcut editor:media:list --project-id <id>
 ```
 
 Each item carries what you need to place it, read from the file with ffprobe
@@ -34,7 +34,7 @@ object.
 ### Get media info
 
 ```bash
-qcut editor:media:info --project-id <id> --media-id <id>
+offcut editor:media:info --project-id <id> --media-id <id>
 ```
 
 An id that is not in the project is an error (`Media not found: <id>`, HTTP
@@ -43,11 +43,11 @@ An id that is not in the project is an error (`Media not found: <id>`, HTTP
 ### Import local file
 
 ```bash
-qcut editor:media:import --project-id <id> --source /path/to/video.mp4
+offcut editor:media:import --project-id <id> --source /path/to/video.mp4
 ```
 
 An import copies the file into the project
-(`Documents/QCut/Projects/<project-id>/media/`). The project plays its copy
+(`Documents/Offcut/Projects/<project-id>/media/`). The project plays its copy
 from then on, so changing the original afterwards changes nothing in the
 project.
 
@@ -60,7 +60,7 @@ on playing the first. To put a new render in an item's place, use
 ### Import from URL
 
 ```bash
-qcut editor:media:import-url \
+offcut editor:media:import-url \
   --project-id <id> \
   --url "https://example.com/video.mp4" \
   --filename "my-video.mp4"
@@ -69,7 +69,7 @@ qcut editor:media:import-url \
 ### Batch import (max 20 items)
 
 ```bash
-qcut editor:media:batch-import \
+offcut editor:media:batch-import \
   --project-id <id> \
   --items '[{"path":"/path/to/a.mp4"},{"url":"https://example.com/b.mp4"}]'
 
@@ -77,7 +77,7 @@ qcut editor:media:batch-import \
 # From file: --items @imports.json
 
 # Import and lay the video/audio end to end at the end of a track
-qcut editor:media:batch-import \
+offcut editor:media:batch-import \
   --project-id <id> \
   --sources "/clips/01.mp4,/clips/02.mp4,/clips/03.mp4" \
   --append-to-track <track-id>
@@ -99,7 +99,7 @@ length of their own; add them with a `duration`).
 ### Extract a frame
 
 ```bash
-qcut editor:media:extract-frame \
+offcut editor:media:extract-frame \
   --project-id <id> \
   --media-id <id> \
   --start-time 5.0 \
@@ -109,7 +109,7 @@ qcut editor:media:extract-frame \
 ### Rename media
 
 ```bash
-qcut editor:media:rename \
+offcut editor:media:rename \
   --project-id <id> \
   --media-id <id> \
   --new-name "final-cut.mp4" --json
@@ -172,7 +172,7 @@ the new file is imported, every clip that played the old item plays the new
 one, and the old item is removed.
 
 ```bash
-qcut editor:media:replace \
+offcut editor:media:replace \
   --project-id <id> --media-id <old-media-id> --source ./shake_03.mov --force --json
 ```
 
@@ -205,7 +205,7 @@ It sits in the confirm tier (`--force`): it removes a media item.
 The editor copies every media file into its own store when it imports it;
 the preview and the renderer export play that copy. The native export and
 `media list` read the file in the project folder. So a file written over in
-`Documents/QCut/Projects/<project-id>/media/` under the same name left the
+`Documents/Offcut/Projects/<project-id>/media/` under the same name left the
 two apart: the preview showed the old picture, the export held the new one.
 
 The editor now reads such a file again. It compares each file's size and
@@ -217,7 +217,7 @@ modification time with what it copied, and reads the ones that changed:
 - when asked:
 
 ```bash
-qcut editor media refresh --project-id <id> --json
+offcut editor media refresh --project-id <id> --json
 # { "checked": 197, "refreshed": [{ "id": "media_…", "name": "shake.mp4" }], "failed": [] }
 ```
 
@@ -241,7 +241,7 @@ replace` checks every clip against the new file first.
 ### Delete media
 
 ```bash
-qcut editor:media:delete --project-id <id> --media-id <id>
+offcut editor:media:delete --project-id <id> --media-id <id>
 ```
 
 The clips on the timeline that play the item are removed with it.
@@ -253,7 +253,7 @@ The clips on the timeline that play the item are removed with it.
 ### Get settings
 
 ```bash
-qcut editor:project:settings --project-id <id>
+offcut editor:project:settings --project-id <id>
 ```
 
 These are read from the project's `project.qcut`. Changes made in the editor
@@ -263,7 +263,7 @@ so this agrees with `editor:timeline:export`.
 ### Update settings
 
 ```bash
-qcut editor:project:update-settings \
+offcut editor:project:update-settings \
   --project-id <id> \
   --data '{"fps":30,"width":1920,"height":1080}'
 ```
@@ -276,25 +276,25 @@ over `--data` when both are given). Passing only `"aspectRatio"` inside
 `"9:16"` → 608×1080), so prefer `--ratio` for named presets:
 
 ```bash
-qcut editor:project:update-settings --project-id <id> --ratio 9:16
+offcut editor:project:update-settings --project-id <id> --ratio 9:16
 ```
 
 ### Get statistics
 
 ```bash
-qcut editor:project:stats --project-id <id>
+offcut editor:project:stats --project-id <id>
 ```
 
 ### Get summary (markdown)
 
 ```bash
-qcut editor:project:summary --project-id <id>
+offcut editor:project:summary --project-id <id>
 ```
 
 ### Generate pipeline report
 
 ```bash
-qcut editor:project:report \
+offcut editor:project:report \
   --project-id <id> \
   --output-dir ./reports \
   --clear-log
@@ -303,13 +303,13 @@ qcut editor:project:report \
 ### Create project
 
 ```bash
-qcut editor:project:create --new-name "My New Project"
+offcut editor:project:create --new-name "My New Project"
 
 # Canvas and frame rate matching your footage
-qcut editor:project:create --name "Door Plan" --match-media /clips/01.mp4
+offcut editor:project:create --name "Door Plan" --match-media /clips/01.mp4
 
 # Or set them directly (explicit flags win over --match-media)
-qcut editor:project:create --name "Door Plan" --width 1280 --height 720 --fps 24
+offcut editor:project:create --name "Door Plan" --width 1280 --height 720 --fps 24
 ```
 
 Without these flags a new project starts on the default preset canvas, and
@@ -321,13 +321,13 @@ taken from a clip automatically; use `--match-media` or `--fps`.
 ### Delete project
 
 ```bash
-qcut editor:project:delete --project-id <id>
+offcut editor:project:delete --project-id <id>
 ```
 
 ### Rename project
 
 ```bash
-qcut editor:project:rename --project-id <id> --new-name "New Name"
+offcut editor:project:rename --project-id <id> --new-name "New Name"
 ```
 
 Only the name changes: an open project keeps everything else as the editor
@@ -336,7 +336,7 @@ holds it, a closed one as it is stored.
 ### Duplicate project
 
 ```bash
-qcut editor:project:duplicate --project-id <id>
+offcut editor:project:duplicate --project-id <id>
 ```
 
 The copy is named "原名（副本）" (then "（副本 2）"…) and carries everything the
@@ -349,7 +349,7 @@ binding is not copied. Large projects can take a while (the command waits up to 
 ### List all projects
 
 ```bash
-qcut editor:project:list --json
+offcut editor:project:list --json
 ```
 
 Returns all projects with `id`, `name`, `createdAt`, `updatedAt`.
@@ -358,10 +358,10 @@ Returns all projects with `id`, `name`, `createdAt`, `updatedAt`.
 
 ```bash
 # Minimal (~200 tokens): counts + settings only
-qcut editor:project:info --project-id <id> --json
+offcut editor:project:info --project-id <id> --json
 
 # Full (~2000 tokens): includes media[], subtitles[], generated[], exports[], jobs[]
-qcut editor:project:info --project-id <id> --full --json
+offcut editor:project:info --project-id <id> --full --json
 ```
 
 | Flag | Type | Default | Description |
@@ -370,7 +370,7 @@ qcut editor:project:info --project-id <id> --full --json
 | `--full` | boolean | `false` | Include all arrays (media, subtitles, generated, exports, jobs) |
 
 The result's `isActive` says whether the project is the one the editor has
-open, so `qcut editor project info --json` answers "which project is open".
+open, so `offcut editor project info --json` answers "which project is open".
 With no project open and no `--project-id` the command fails and says so.
 
 A project's `updatedAt` (here and in `project list`) moves whenever its
@@ -379,8 +379,8 @@ timeline or media changes, from the editor or the CLI.
 ### Export project state to disk
 
 ```bash
-qcut editor:project:export-state --project-id <id>
-qcut editor:project:export-state --project-id <id> --output ./state.json
+offcut editor:project:export-state --project-id <id>
+offcut editor:project:export-state --project-id <id> --output ./state.json
 ```
 
 | Flag | Type | Default | Description |
@@ -395,7 +395,7 @@ open; otherwise `timelineUnavailable` says why.
 ### Import project state (planned)
 
 ```bash
-qcut editor:project:import-state --project-id <id> --data @state.json
+offcut editor:project:import-state --project-id <id> --data @state.json
 ```
 
 | Flag | Type | Description |

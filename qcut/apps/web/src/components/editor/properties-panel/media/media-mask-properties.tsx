@@ -220,7 +220,7 @@ export function MediaMaskProperties({
 				...selectedMask.tracking,
 				direction,
 				status: "processing",
-				source: selectedMask.type === "person" ? "mediapipe" : "sam3",
+				source: "mediapipe",
 				progress: 0,
 				anchorFrame: currentFrame,
 			},
@@ -433,7 +433,7 @@ export function MediaMaskProperties({
 								</Button>
 							) : null}
 
-							{isCutoutMask ? (
+							{selectedMask.type === "person" ? (
 								<MediaMaskTrackingControls
 									mask={selectedMask}
 									onTrack={onTrack ? startTracking : undefined}
@@ -517,16 +517,7 @@ export function MediaMaskProperties({
 								</summary>
 								<div className="mt-3 space-y-3">
 									{isCutoutMask ? null : (
-										<>
-											<div className="space-y-4">{extendedMaskControls}</div>
-											<MediaMaskTrackingControls
-												mask={selectedMask}
-												onTrack={onTrack ? startTracking : undefined}
-												onPause={pauseTracking}
-												onResume={resumeTracking}
-												onFixFrame={fixTrackingFrame}
-											/>
-										</>
+										<div className="space-y-4">{extendedMaskControls}</div>
 									)}
 									<MediaMaskStrokeProperties
 										stroke={selectedMask.stroke}

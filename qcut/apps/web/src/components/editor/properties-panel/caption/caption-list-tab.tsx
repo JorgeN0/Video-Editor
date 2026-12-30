@@ -1,5 +1,5 @@
 import { useCallback, useId, useMemo, useState } from "react";
-import { Eraser, Highlighter, Loader2, Trash2 } from "lucide-react";
+import { Eraser, Highlighter, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -15,14 +15,12 @@ import { PRESET_LABEL_KEYS } from "@/components/captions/caption-preset-grid";
 import { activateOnKeyboard } from "@/components/captions/caption-style-controls";
 import {
 	applyEmphasisUpdates,
-	captionsToSegments,
 	clearEmphasisUpdates,
 	DEFAULT_EMPHASIS_PRESET_ID,
 	findEmphasisPreset,
 	pickEmphasisCandidates,
 } from "@/lib/captions/caption-emphasis";
 import { CAPTION_STYLE_PRESETS } from "@/lib/captions/caption-style-presets";
-import { selectKeySegments } from "@/lib/captions/smart-recognition";
 import { formatClockTime } from "@/lib/captions/workbench";
 import { useTranslation } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -69,7 +67,6 @@ export function CaptionListTab({
 	const [emphasisPresetId, setEmphasisPresetId] = useState(
 		DEFAULT_EMPHASIS_PRESET_ID
 	);
-	const [isPicking, setIsPicking] = useState(false);
 	const keywordStyleId = useId();
 	const captions = useMemo(
 		() => laneCaptions({ tracks, trackId }),
@@ -91,7 +88,7 @@ export function CaptionListTab({
 				toast.info(t("caption.list.noCandidates"));
 				return;
 			}
-			// Read the lane live: auto-highlight lands after an async labeler call.
+			// Read the lane live so the updates match its current captions.
 			const updates = applyEmphasisUpdates({
 				captions: laneCaptions({
 					tracks: useTimelineStore.getState().tracks,
@@ -110,27 +107,8 @@ export function CaptionListTab({
 		[emphasisPresetId, pushHistory, t, trackId, updateCaptionElement]
 	);
 
-	// Ask the labeler first; without a configured model fall back to the
-	// local quote heuristic so the button always does something.
-	const autoHighlight = useCallback(async () => {
-		setIsPicking(true);
-		try {
-			let ids: string[] = [];
-			try {
-				const chosen = await selectKeySegments({
-					segments: captionsToSegments({ captions }),
-				});
-				ids = captions
-					.filter((_, index) => chosen.has(index))
-					.map((caption) => caption.id);
-			} catch {
-				ids = [];
-			}
-			if (ids.length === 0) ids = pickEmphasisCandidates({ captions });
-			applyEmphasis(ids);
-		} finally {
-			setIsPicking(false);
-		}
+	const autoHighlight = useCallback(() => {
+		applyEmphasis(pickEmphasisCandidates({ captions }));
 	}, [applyEmphasis, captions]);
 
 	const restyleEmphasized = useCallback(
@@ -318,21 +296,17 @@ export function CaptionListTab({
 						size="sm"
 						variant="secondary"
 						className="h-8 text-xs"
-						disabled={isPicking || captions.length === 0}
-						onClick={() => void autoHighlight()}
+						disabled={captions.length === 0}
+						onClick={autoHighlight}
 						onKeyDown={(event) =>
 							activateOnKeyboard({
 								event,
-								action: () => void autoHighlight(),
+								action: autoHighlight,
 							})
 						}
 						data-testid="caption-auto-highlight"
 					>
-						{isPicking ? (
-							<Loader2 className="size-3.5 animate-spin" />
-						) : (
-							<Highlighter className="size-3.5" />
-						)}
+						<Highlighter className="size-3.5" />
 						{t("caption.list.autoHighlight")}
 					</Button>
 					<Button

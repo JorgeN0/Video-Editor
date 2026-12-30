@@ -31,7 +31,7 @@ describe("claude helpers getProjectPath", () => {
 
 		expect(mockGetPath).toHaveBeenCalledWith("documents");
 		expect(result).toBe(
-			path.join("/mock/Documents", "QCut", "Projects", "project_123")
+			path.join("/mock/Documents", "Offcut", "Projects", "project_123")
 		);
 	});
 
@@ -45,7 +45,7 @@ describe("claude helpers getProjectPath", () => {
 		expect(mockGetPath).toHaveBeenCalledWith("documents");
 		expect(mockHomedir).toHaveBeenCalledOnce();
 		expect(result).toBe(
-			path.join("/mock-home", "Documents", "QCut", "Projects", "project_456")
+			path.join("/mock-home", "Documents", "Offcut", "Projects", "project_456")
 		);
 	});
 });

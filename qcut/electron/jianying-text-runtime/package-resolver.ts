@@ -177,13 +177,13 @@ async function resolveRootPackage({
 	const role =
 		reference.packageKind === "TextStyle" ? "effect-style" : "sticker";
 	const recoveryMessage = jianyingTextRecoveryFailureMessage({
-		reason: recovered.recoveryReason ?? "download-failed",
+		reason: recovered.recoveryReason ?? "not-local",
 		resourceId: reference.resourceId,
 		role,
 	});
 	throw new JianyingTextPackageError({
 		code: "package-missing",
-		message: `${recoveryMessage} 请刷新花字实验室以补全 QCut 私有备份。`,
+		message: `${recoveryMessage} 请刷新花字实验室以补全 Offcut 私有备份。`,
 	});
 }
 
@@ -364,7 +364,7 @@ export async function resolveJianyingTextPackage({
 		const remaining = blockingDependencies.length - 3;
 		throw new JianyingTextPackageError({
 			code: "dependency-missing",
-			message: `QCut 花字私有备份缺少动态依赖 ${dependencySummary}${remaining > 0 ? ` 等 ${blockingDependencies.length} 项` : ""}，请刷新花字实验室以补全备份。`,
+			message: `Offcut 花字私有备份缺少动态依赖 ${dependencySummary}${remaining > 0 ? ` 等 ${blockingDependencies.length} 项` : ""}，请刷新花字实验室以补全备份。`,
 			diagnostics: scriptResources?.diagnostics,
 			missingDependencies,
 		});
@@ -395,7 +395,7 @@ export async function resolveJianyingTextPackage({
 						code: "script-host-compatible-package-missing" as const,
 						severity: "warning" as const,
 						message:
-							"当前运行时缺少此自定义轮廓所需的兼容脚本宿主；QCut 已保留文字与动画并省略该装饰层。",
+							"当前运行时缺少此自定义轮廓所需的兼容脚本宿主；Offcut 已保留文字与动画并省略该装饰层。",
 						resourceId: reference.resourceId,
 					},
 				]

@@ -34,7 +34,7 @@ const settings = ({
 	...structuredClone(DEFAULT_MEDIA_COLOR_SETTINGS),
 	multiPass: {
 		enabled: true,
-		name: "电影柔光 · QCut CPU",
+		name: "电影柔光 · Offcut CPU",
 		intensity,
 		presetId: "soft-glow-ui-snapshot",
 		fidelity: "native-local",

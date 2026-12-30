@@ -1,6 +1,6 @@
 /**
  * Track and clip colours, end to end through the CLI against an isolated
- * QCut instance:
+ * Offcut instance:
  *
  * - an audio track created with `--color red` shows a red strip on its header;
  * - clips appended to it show red with no colour of their own (audio clips used

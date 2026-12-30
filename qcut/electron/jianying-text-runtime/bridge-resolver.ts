@@ -180,7 +180,7 @@ export async function materializeJianyingTextRuntimeBridge({
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"jianying-text-runtime-launch"
 	),
 }: {
@@ -251,7 +251,7 @@ async function compileDevelopmentBridge({
 			os.homedir(),
 			"Library",
 			"Caches",
-			"QCut",
+			"Offcut",
 			"jianying-text-runtime-bridge",
 			fingerprint,
 			JIANYING_TEXT_RUNTIME_BRIDGE_FILE_NAME

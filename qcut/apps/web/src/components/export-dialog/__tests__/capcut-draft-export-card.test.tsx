@@ -235,7 +235,7 @@ function createElectronAPI({
 		mediaImport: {
 			checkSymlinkSupport: vi.fn(async () => true),
 			getMediaPath: vi.fn(
-				async () => "/Documents/QCut/Projects/project-1/media/imported"
+				async () => "/Documents/Offcut/Projects/project-1/media/imported"
 			),
 			import: vi.fn(async () => ({
 				fileSize: 10,
@@ -243,7 +243,7 @@ function createElectronAPI({
 				originalPath: "/outside/clip.mov",
 				success: true,
 				targetPath:
-					"/Documents/QCut/Projects/project-1/media/imported/export-grant.mov",
+					"/Documents/Offcut/Projects/project-1/media/imported/export-grant.mov",
 			})),
 			locateOriginal: vi.fn(async () => null),
 			relinkMedia: vi.fn(async () => ({
@@ -252,7 +252,7 @@ function createElectronAPI({
 				originalPath: "/outside/clip.mov",
 				success: true,
 				targetPath:
-					"/Documents/QCut/Projects/project-1/media/imported/relinked.mov",
+					"/Documents/Offcut/Projects/project-1/media/imported/relinked.mov",
 			})),
 			remove,
 			validateSymlink: vi.fn(async () => true),
@@ -319,7 +319,7 @@ describe("CapCutDraftExportCard", () => {
 				media: [
 					expect.objectContaining({
 						sourcePath:
-							"/Documents/QCut/Projects/project-1/media/imported/export-grant.mov",
+							"/Documents/Offcut/Projects/project-1/media/imported/export-grant.mov",
 					}),
 				],
 			},
@@ -335,7 +335,7 @@ describe("CapCutDraftExportCard", () => {
 		await screen.findByText("Draft bundle created");
 		expect(
 			screen.getByText(
-				"Automatic installation is available only for this bundle in the current QCut session."
+				"Automatic installation is available only for this bundle in the current Offcut session."
 			)
 		).toBeInTheDocument();
 		expect(api.commitCapCut81Migration).toHaveBeenCalledWith({
@@ -520,7 +520,7 @@ describe("CapCutDraftExportCard", () => {
 				importMethod: "copy",
 				originalPath: request.sourcePath,
 				success: true,
-				targetPath: `/Documents/QCut/Projects/project-1/media/imported/${request.mediaId}.mov`,
+				targetPath: `/Documents/Offcut/Projects/project-1/media/imported/${request.mediaId}.mov`,
 			};
 		});
 		const { rerender } = render(
@@ -562,7 +562,7 @@ describe("CapCutDraftExportCard", () => {
 			importMethod: "copy",
 			originalPath: "/outside/clip.mov",
 			success: true,
-			targetPath: `/Documents/QCut/Projects/project-1/media/imported/${olderGrantIds[0]}.mov`,
+			targetPath: `/Documents/Offcut/Projects/project-1/media/imported/${olderGrantIds[0]}.mov`,
 		});
 		olderImports[1].resolve(
 			olderGenerationOutcome === "complete"
@@ -571,7 +571,7 @@ describe("CapCutDraftExportCard", () => {
 						importMethod: "copy",
 						originalPath: "/outside/unused.mov",
 						success: true,
-						targetPath: `/Documents/QCut/Projects/project-1/media/imported/${olderGrantIds[1]}.mov`,
+						targetPath: `/Documents/Offcut/Projects/project-1/media/imported/${olderGrantIds[1]}.mov`,
 					}
 				: {
 						error: "copy failed",

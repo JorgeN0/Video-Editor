@@ -39,7 +39,7 @@ describe("printCommandHelp", () => {
 		}
 		expect(output).toContain("--narration");
 		// The root overview leaks in when the fallback regresses.
-		expect(output).not.toContain("AI content generation CLI");
+		expect(output).not.toContain("Local video editor CLI");
 	});
 
 	it("renders each flag once, with the registry's own dashes", () => {
@@ -53,7 +53,7 @@ describe("printCommandHelp", () => {
 
 	it("shows a short flag beside its long form", () => {
 		const output = captureStdout({
-			run: () => printCommandHelp("generate-image"),
+			run: () => printCommandHelp("stamp-image"),
 		});
 
 		expect(output).toContain("-t, --text");
@@ -86,9 +86,9 @@ describe("printCommandHelp", () => {
 		const root = captureStdout({ run: () => printHelp() });
 		const group = captureStdout({ run: () => printGroupHelp("analyze") });
 
-		expect(root).toContain("AI content generation CLI");
+		expect(root).toContain("Local video editor CLI");
 		expect(group).toContain("Actions:");
-		expect(group).not.toContain("AI content generation CLI");
+		expect(group).not.toContain("Local video editor CLI");
 	});
 });
 

@@ -3,7 +3,6 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { PreviewAgentView } from "../preview-agent-view";
 import { usePtyTerminalStore } from "@/stores/pty-terminal-store";
 import {
-	getDefaultOpenRouterModel,
 	getDefaultClaudeModel,
 } from "@/types/cli-provider";
 
@@ -59,7 +58,6 @@ const resetStore = () => {
 		cols: 80,
 		rows: 24,
 		cliProvider: "claude",
-		selectedModel: getDefaultOpenRouterModel(),
 		selectedClaudeModel: getDefaultClaudeModel(),
 		isGeminiMode: false,
 		projectId: null,
@@ -109,7 +107,6 @@ describe("PreviewAgentView", () => {
 						exitCode: null,
 						error: null,
 						cliProvider: "claude",
-						selectedModel: null,
 						selectedClaudeModel: null,
 						isGeminiMode: false,
 						activeSkill: null,
@@ -143,7 +140,6 @@ describe("PreviewAgentView", () => {
 						exitCode: null,
 						error: null,
 						cliProvider: "claude",
-						selectedModel: null,
 						selectedClaudeModel: null,
 						isGeminiMode: false,
 						activeSkill: null,
@@ -175,7 +171,6 @@ describe("PreviewAgentView", () => {
 						exitCode: null,
 						error: null,
 						cliProvider: "claude",
-						selectedModel: null,
 						selectedClaudeModel: null,
 						isGeminiMode: false,
 						activeSkill: null,

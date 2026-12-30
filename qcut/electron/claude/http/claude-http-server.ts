@@ -1,21 +1,14 @@
 /**
  * Claude HTTP Server
- * Exposes QCut's Claude API over HTTP so Claude Code can control QCut externally.
+ * Exposes Offcut's Claude API over HTTP so Claude Code can control Offcut externally.
  *
  * Architecture:
- *   Claude Code --> HTTP --> localhost:8765 --> extracted handler functions --> QCut
+ *   Claude Code --> HTTP --> localhost:8795 --> extracted handler functions --> Offcut
  *
  * Uses shared route definitions from claude-http-shared-routes.ts with direct
  * BrowserWindow access (main process).
  */
 
-import { getLastUpdate } from "../../update-history.js";
-import { findStudio } from "../../ai-studio/control.js";
-import { registerStudioRoutes } from "./claude-http-studio-routes.js";
-import {
-	formatLastUpdateHeader,
-	LAST_UPDATE_HEADER,
-} from "../../update-notice.js";
 import { getMainWindowState } from "../../main-window-recovery.js";
 import { httpRequestTimeoutMs } from "./claude-http-request-timeout.js";
 import { createServer } from "node:http";
@@ -56,12 +49,6 @@ import { getProjectStats } from "../handlers/claude-project-handler.js";
 import { executeBatchCuts } from "../handlers/claude-cuts-handler.js";
 import { executeDeleteRange } from "../handlers/claude-range-handler.js";
 import {
-	startAutoEditJob,
-	getAutoEditJobStatus,
-	listAutoEditJobs,
-	cancelAutoEditJob,
-} from "../handlers/claude-auto-edit-handler.js";
-import {
 	registerSharedRoutes,
 	type WindowAccessor,
 } from "./claude-http-shared-routes.js";
@@ -98,8 +85,6 @@ import {
 	resetPlaybackDiagnosticsInRenderer,
 } from "./claude-http-playback-routes.js";
 import { registerAgentPointerRoutes } from "./claude-http-pointer-routes.js";
-import { registerUpdateRoutes } from "./claude-http-update-routes.js";
-import { getUpdateStatus, setUpdatesPaused } from "../../update-control.js";
 import {
 	hitTestEditorPoint,
 	readTimelineRulerLabels,
@@ -137,7 +122,6 @@ import {
 	registerClaudeConsoleRoutes,
 } from "./claude-http-console-routes.js";
 import { runMainProcessDeepHealthChecks } from "../handlers/claude-health-handler.js";
-import { getAuthToken, setAuthToken } from "../../license-handler.js";
 import { authorizeClaudeHttpRequest } from "./claude-http-auth.js";
 
 let server: Server | null = null;
@@ -149,7 +133,7 @@ const REQUEST_TIMEOUT_MS = 30_000;
  */
 function getWindow(): BrowserWindow {
 	const win = BrowserWindow.getAllWindows()[0];
-	if (!win) throw new HttpError(503, "No active QCut window");
+	if (!win) throw new HttpError(503, "No active Offcut window");
 	return win;
 }
 
@@ -165,11 +149,11 @@ function setCorsHeaders(res: ServerResponse): void {
 
 /** Start the local HTTP API server for Claude and MCP integrations. */
 export function startClaudeHTTPServer(
-	port = Number.parseInt(process.env.QCUT_API_PORT ?? "8765", 10)
+	port = Number.parseInt(process.env.QCUT_API_PORT ?? "8795", 10)
 ): void {
-	const resolvedPort = Number.isFinite(port) && port > 0 ? port : 8765;
+	const resolvedPort = Number.isFinite(port) && port > 0 ? port : 8795;
 	if (resolvedPort !== port) {
-		claudeLog.warn("HTTP", "Invalid QCUT_API_PORT, falling back to 8765");
+		claudeLog.warn("HTTP", "Invalid QCUT_API_PORT, falling back to 8795");
 	}
 	if (server) {
 		claudeLog.warn("HTTP", "Server already running, skipping start");
@@ -234,8 +218,6 @@ export function startClaudeHTTPServer(
 		getProjectStats: (projectId) => getProjectStats(getWindow(), projectId),
 		/** Returns the current app version. */
 		getAppVersion: () => app.getVersion(),
-		/** The last update QCut found it had at launch. */
-		getLastUpdate,
 		/** Enables notification forwarding for a session. */
 		enableNotifications: (sessionId) =>
 			Promise.resolve(notificationBridge.enable({ sessionId })),
@@ -309,15 +291,6 @@ export function startClaudeHTTPServer(
 		/** Has the renderer read again the media files that changed on disk. */
 		requestMediaRefresh: (payload) =>
 			requestMediaRefreshFromRenderer({ payload, win: getWindow() }),
-		/** Starts an auto-edit job in the main process. */
-		startAutoEditJob: async (projectId, request) =>
-			startAutoEditJob(projectId, request, getWindow()),
-		/** Returns the current status for an auto-edit job. */
-		getAutoEditJobStatus: async (jobId) => getAutoEditJobStatus(jobId),
-		/** Lists active and recent auto-edit jobs. */
-		listAutoEditJobs: async () => listAutoEditJobs(),
-		/** Cancels an auto-edit job. */
-		cancelAutoEditJob: async (jobId) => cancelAutoEditJob(jobId),
 		/** Executes batched cut operations. */
 		executeBatchCuts: async (request) => executeBatchCuts(getWindow(), request),
 		/** Executes a range deletion operation. */
@@ -384,10 +357,6 @@ export function startClaudeHTTPServer(
 		pullSnapshot: () => pullPlaybackDiagnosticsFromRenderer(getWindow()),
 		resetCollector: () => resetPlaybackDiagnosticsInRenderer(getWindow()),
 	});
-	registerUpdateRoutes(router, {
-		getStatus: async () => getUpdateStatus(),
-		setPaused: async (paused) => setUpdatesPaused({ paused }),
-	});
 	registerAgentPointerRoutes(router, {
 		getState: async (request) => pointerController(request).getState(request),
 		batch: (request) => pointerController(request).batch(request),
@@ -421,17 +390,6 @@ export function startClaudeHTTPServer(
 	// ==========================================================================
 	// Navigator routes (project listing + editor navigation)
 	// ==========================================================================
-	registerStudioRoutes(router, {
-		sync: async (request) =>
-			findStudio({ windows: BrowserWindow.getAllWindows() }).sync(request),
-		assets: async (request) =>
-			findStudio({ windows: BrowserWindow.getAllWindows() }).assets(request),
-		current: async () =>
-			findStudio({ windows: BrowserWindow.getAllWindows() }).current(),
-		open: (options) =>
-			findStudio({ windows: BrowserWindow.getAllWindows() }).open(options),
-	});
-
 	router.get("/api/claude/navigator/projects", async () => {
 		const win = getWindow();
 		return await Promise.race([
@@ -494,76 +452,10 @@ export function startClaudeHTTPServer(
 	});
 
 	// ==========================================================================
-	// Auth routes (token management)
-	// ==========================================================================
-	router.get("/api/claude/auth/token", async () => {
-		const token = await getAuthToken();
-		return {
-			authenticated: token.length > 0,
-		};
-	});
-
-	router.post("/api/claude/auth/token", async (req) => {
-		if (!req.body?.token || typeof req.body.token !== "string") {
-			throw new HttpError(400, "Missing 'token' in request body");
-		}
-		setAuthToken({ token: req.body.token });
-		return { success: true };
-	});
-
-	router.delete("/api/claude/auth/token", async () => {
-		setAuthToken({ token: "" });
-		return { success: true };
-	});
-
-	router.post("/api/claude/auth/activate", async (req) => {
-		if (!req.body?.token || typeof req.body.token !== "string") {
-			throw new HttpError(400, "Missing 'token' in request body");
-		}
-		const token = req.body.token.trim();
-		if (!token) {
-			throw new HttpError(400, "Token cannot be empty");
-		}
-		const LICENSE_SERVER_URL =
-			process.env.QCUT_LICENSE_SERVER_URL ||
-			"https://qcut-license-server.zdhpeter.workers.dev";
-		const hostname = require("node:os").hostname();
-		const response = await fetch(`${LICENSE_SERVER_URL}/api/license/activate`, {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: `Bearer ${token}`,
-			},
-			body: JSON.stringify({
-				deviceFingerprint: `cli-${hostname}`,
-				deviceName: hostname,
-			}),
-		});
-		if (!response.ok) {
-			const text = await response.text().catch(() => "");
-			throw new HttpError(
-				response.status,
-				`Activation failed: ${text || response.statusText}`
-			);
-		}
-		const data = (await response.json().catch(() => ({}))) as Record<
-			string,
-			unknown
-		>;
-		setAuthToken({ token });
-		return { activated: true, ...data };
-	});
-
-	// ==========================================================================
 	// Create and start the server
 	// ==========================================================================
 	server = createServer((req, res) => {
 		setCorsHeaders(res);
-		// Every answer says what QCut last updated from, for the CLI to note.
-		const lastUpdate = getLastUpdate();
-		if (lastUpdate) {
-			res.setHeader(LAST_UPDATE_HEADER, formatLastUpdateHeader(lastUpdate));
-		}
 		let requestCorrelationId = "";
 		try {
 			requestCorrelationId = generateId("corr");

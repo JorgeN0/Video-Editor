@@ -69,7 +69,7 @@ it.runIf(Boolean(process.env.CI))(
 );
 
 describe.skipIf(!hasRealFfmpeg)(
-	"QCut local audio runtime - real FFmpeg",
+	"Offcut local audio runtime - real FFmpeg",
 	{ timeout: 60_000 },
 	() => {
 		beforeAll(() => {
@@ -109,7 +109,7 @@ describe.skipIf(!hasRealFfmpeg)(
 			fs.rmSync(directory, { recursive: true, force: true });
 		});
 
-		it("renders independently and reuses the QCut content-addressed cache", async () => {
+		it("renders independently and reuses the Offcut content-addressed cache", async () => {
 			const request = {
 				requestId: "first",
 				sourcePath,

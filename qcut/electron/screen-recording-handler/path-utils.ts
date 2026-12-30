@@ -94,7 +94,7 @@ function normalizeOutputPathExtension({
 	});
 }
 
-/** Return the directory for saved recordings (~/Movies/QCut Recordings). */
+/** Return the directory for saved recordings (~/Movies/Offcut Recordings). */
 export function getRecordingsDir(): string {
 	try {
 		return path.join(app.getPath("videos"), DEFAULT_RECORDINGS_DIR_NAME);

@@ -1,16 +1,16 @@
 ---
 name: qcut-toolkit
-description: Unified QCut media toolkit — organize project files, process media with FFmpeg, generate AI content, control the QCut editor with native CLI commands, generate video prompts, and test MCP preview. Use when the user asks about any media workflow, file organization, video processing, AI generation, editor control, video prompts, or content pipeline task.
+description: Unified Offcut media toolkit — organize project files, process media with FFmpeg, generate AI content, control the Offcut editor with native CLI commands, generate video prompts, and test MCP preview. Use when the user asks about any media workflow, file organization, video processing, AI generation, editor control, video prompts, or content pipeline task.
 argument-hint: [task description]
 ---
 
-# QCut Toolkit
+# Offcut Toolkit
 
-Unified entry point for QCut's sub-skills. Route tasks to the appropriate sub-skill based on what the user needs.
+Unified entry point for Offcut's sub-skills. Route tasks to the appropriate sub-skill based on what the user needs.
 
 ## Voiceover Policy
 
-Finished narration must use ByteDance Seed Audio through QCut:
+Finished narration must use ByteDance Seed Audio through Offcut:
 
 ```bash
 bun run pipeline gen tts -m seed_audio -t "<directed narration>" \
@@ -47,7 +47,7 @@ Handles:
 Handles:
 - Word-level transcription for filler, stutter, and silence decisions
 - Non-destructive FFmpeg trim/concat with retained cut metadata
-- Shared QCut portrait filters and restrained skin smoothing through the native CLI
+- Shared Offcut portrait filters and restrained skin smoothing through the native CLI
 - Person cutout and still-image background replacement through the native CLI
 - Post-cut retranscription so subtitle timing cannot drift
 - Editable MP4 plus sidecar SRT, alongside a hard-captioned publishing MP4
@@ -66,7 +66,7 @@ Handles:
 - Shot-language inventory turned into licensed-footage search queries with attribution manifest
 - Segment picking against per-act target shot lengths
 - Per-act emotional narration through Seed Audio, one pass per language
-- QCut project assembly (import, timeline, subtitles, export) via the editor CLI
+- Offcut project assembly (import, timeline, subtitles, export) via the editor CLI
 - Final audio bed mixed outside the editor: ambience, segmented music, ducked narration
 - Level and frame verification of the exported file, not just the timeline
 
@@ -124,14 +124,14 @@ Handles:
 **Skill path:** `.claude/skills/qcut-toolkit/ipad-cli/SKILL.md`
 
 Handles:
-- Building, deploying, and launching QCut on real iPad or simulator
+- Building, deploying, and launching Offcut on real iPad or simulator
 - Sending deep link commands via Darwin notifications (real device) or `simctl openurl` (simulator)
 - Taking screenshots remotely (`pymobiledevice3` tunnel for device, `simctl io` for simulator)
 - E2E testing: navigate to editor, trigger exports, check state, FPS benchmarks
 - Managing pymobiledevice3 tunnels for advanced device access
 
 ### 9. jianying-reference — Jianying Effect Reverse-Engineering
-**When:** Matching a QCut effect to Jianying's (剪映) behavior, finding out exactly how a Jianying text animation / filter / transition is implemented, harvesting its effect-package source, capturing stepped reference frames
+**When:** Matching an Offcut effect to Jianying's (剪映) behavior, finding out exactly how a Jianying text animation / filter / transition is implemented, harvesting its effect-package source, capturing stepped reference frames
 **Invoke:** `/jianying-reference`
 **Skill path:** `.claude/skills/qcut-toolkit/jianying-reference/SKILL.md`
 
@@ -203,7 +203,7 @@ User: "Take my raw footage, trim the first 30 seconds, compress it, then generat
 All sub-skills follow the same project structure:
 
 ```
-Documents/QCut/Projects/{project-name}/
+Documents/Offcut/Projects/{project-name}/
 ├── input/              ← native-cli init-project / organize-project
 │   ├── images/
 │   ├── videos/

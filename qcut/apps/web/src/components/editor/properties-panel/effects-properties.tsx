@@ -291,7 +291,7 @@ export function EffectsProperties({ elementId }: EffectsPropertiesProps) {
 	};
 
 	// Jianying lab effects expose the package's own normalized sliders instead
-	// of QCut parameters. The values feed the export-time render request.
+	// of Offcut parameters. The values feed the export-time render request.
 	const renderJianyingAdjustControls = (effect: EffectInstance) => {
 		const parameters = effect.adjustParameters ?? [];
 		if (

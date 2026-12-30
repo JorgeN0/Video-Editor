@@ -15,7 +15,7 @@ const storeMocks = vi.hoisted(() => {
 		id: "title",
 		type: "text" as const,
 		name: "Title",
-		content: "QCut",
+		content: "Offcut",
 		fontSize: 48,
 		fontFamily: "Inter",
 		color: "#ffffff",
@@ -205,7 +205,7 @@ describe("Claude text animation bridge", () => {
 					},
 				},
 			})
-		).toThrow("Invalid QCut text animation configuration");
+		).toThrow("Invalid Offcut text animation configuration");
 		expect(() =>
 			getClaudeTextProperties({
 				element: {
@@ -213,7 +213,7 @@ describe("Claude text animation bridge", () => {
 					textAnimations: futureTextAnimations(),
 				},
 			})
-		).toThrow("Unsupported QCut text animation schema version: 2");
+		).toThrow("Unsupported Offcut text animation schema version: 2");
 		expect(() =>
 			getClaudeTextProperties({
 				element: {
@@ -221,7 +221,7 @@ describe("Claude text animation bridge", () => {
 					textAnimations: "fade",
 				},
 			})
-		).toThrow("Invalid QCut text animation configuration");
+		).toThrow("Invalid Offcut text animation configuration");
 	});
 
 	it("validates text animation updates before applying any partial mutation", () => {

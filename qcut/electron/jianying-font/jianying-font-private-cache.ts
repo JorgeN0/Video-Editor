@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { qcutStandaloneUserDataRoot } from "../jianying-effect/user-data-paths.js";
 import type { JianyingFontFormat } from "./jianying-font-lab-contract.js";
 
-/** QCut-owned private font store under the platform user-data directory. */
+/** Offcut-owned private font store under the platform user-data directory. */
 export function jianyingPrivateFontRoot() {
 	return join(qcutStandaloneUserDataRoot(), "PrivateAssets", "JianyingFonts");
 }

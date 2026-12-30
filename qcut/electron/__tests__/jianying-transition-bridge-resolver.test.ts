@@ -56,7 +56,7 @@ function fakeBridge({
 }
 
 describe("Jianying transition bridge resolver", () => {
-	it("resolves the user-local QCut runtime bridge path", () => {
+	it("resolves the user-local Offcut runtime bridge path", () => {
 		expect(
 			qcutPrivateRuntimeBridgePath({ homeDirectory: "/Users/tester" })
 		).toBe(
@@ -64,7 +64,7 @@ describe("Jianying transition bridge resolver", () => {
 				"/Users/tester",
 				"Library",
 				"Application Support",
-				"QCut",
+				"Offcut",
 				"RuntimeBridges",
 				"jianying-transition-bridge"
 			)

@@ -23,55 +23,6 @@ export interface FileInfo {
 	type: string;
 }
 
-/** Parameters for searching sounds via Freesound API */
-export interface SoundSearchParams {
-	query?: string;
-	page?: number;
-	pageSize?: number;
-	duration?: string;
-	sort?: string;
-}
-
-/** Parameters for downloading a sound file */
-export interface SoundDownloadParams {
-	soundId: number;
-	previewUrl: string;
-	name: string;
-}
-
-/** Data for initiating a transcription request */
-export interface TranscriptionRequestData {
-	id: string;
-	filename: string;
-	language?: string;
-	decryptionKey?: string;
-	iv?: string;
-	/**
-	 * Serializable cancel token ID (replaces AbortController which can't cross IPC).
-	 * Use this ID to call transcribe.cancel(cancelToken) to abort the operation.
-	 */
-	cancelToken?: string;
-}
-
-/** Result from a transcription operation */
-export interface TranscriptionResult {
-	success: boolean;
-	text?: string;
-	segments?: TranscriptionSegment[];
-	language?: string;
-	error?: string;
-	message?: string;
-	id?: string;
-}
-
-/** A segment of transcribed text with timing information */
-export interface TranscriptionSegment {
-	id: number;
-	start: number;
-	end: number;
-	text: string;
-}
-
 export interface AIFillerWordItem {
 	id: string;
 	text: string;
@@ -87,13 +38,7 @@ export interface AnalyzeFillersResult {
 		reason: string;
 		scope?: "word" | "sentence";
 	}>;
-	provider?: "openrouter" | "gemini" | "anthropic" | "pattern";
-}
-
-/** Result from a cancellation operation */
-export interface CancelResult {
-	success: boolean;
-	message?: string;
+	provider?: "pattern";
 }
 
 export interface ExportSession {
@@ -194,40 +139,6 @@ export interface AudioFile {
 	preservePitch?: boolean;
 }
 
-export interface ApiKeyConfig {
-	FREESOUND_API_KEY?: string;
-	FAL_API_KEY?: string;
-	GEMINI_API_KEY?: string;
-	GMI_API_KEY?: string;
-	freesoundApiKey?: string;
-	falApiKey?: string;
-	geminiApiKey?: string;
-	openRouterApiKey?: string;
-	anthropicApiKey?: string;
-	elevenLabsApiKey?: string;
-	gmiApiKey?: string;
-	runwayApiKey?: string;
-}
-
-export type ApiKeySource = "environment" | "electron" | "file";
-
-export interface ApiKeyStatus {
-	set: boolean;
-	source: ApiKeySource | "not-set";
-	shadowedBy: ApiKeySource[];
-}
-
-export interface ApiKeysStatus {
-	anthropicApiKey: ApiKeyStatus;
-	elevenLabsApiKey: ApiKeyStatus;
-	falApiKey: ApiKeyStatus;
-	freesoundApiKey: ApiKeyStatus;
-	geminiApiKey: ApiKeyStatus;
-	gmiApiKey: ApiKeyStatus;
-	openRouterApiKey: ApiKeyStatus;
-	runwayApiKey: ApiKeyStatus;
-}
-
 export interface SaveAIVideoOptions {
 	fileName: string;
 	fileData: ArrayBuffer | Uint8Array;
@@ -246,16 +157,6 @@ export interface SaveAIVideoResult {
 	localPath?: string;
 	fileName?: string;
 	fileSize?: number;
-	error?: string;
-}
-
-export interface GitHubStarsResponse {
-	stars: number;
-}
-
-export interface FalUploadResult {
-	success: boolean;
-	url?: string;
 	error?: string;
 }
 

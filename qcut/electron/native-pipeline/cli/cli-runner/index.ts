@@ -12,7 +12,6 @@ export {
 } from "./types.js";
 export {
 	createProgressReporter,
-	guessExtFromCommand,
 	renderProgressBar,
 } from "./progress.js";
 export {

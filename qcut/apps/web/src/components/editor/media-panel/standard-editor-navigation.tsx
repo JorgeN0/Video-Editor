@@ -106,13 +106,6 @@ export function StandardEditorNavigation() {
 						{t("workspace.aiAssist")}
 					</DropdownMenuItem>
 					<DropdownMenuItem
-						onSelect={() => setActiveGroup("ai-create")}
-						data-testid="workspace-ai-create"
-					>
-						<BotIcon className="size-4" />
-						{t("workspace.aiCreate")}
-					</DropdownMenuItem>
-					<DropdownMenuItem
 						onSelect={() => setActiveGroup("agents")}
 						data-testid="workspace-agents"
 					>

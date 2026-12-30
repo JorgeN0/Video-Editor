@@ -34,7 +34,7 @@ async function transactionList(client: EditorApiClient): Promise<CLIResult> {
 			success: true,
 			data: {
 				...data,
-				hint: `The editor holds ${held}, which QCut no longer tracks; it blocks new transactions. End it with: qcut editor transaction rollback --transaction-id ${held}`,
+				hint: `The editor holds ${held}, which Offcut no longer tracks; it blocks new transactions. End it with: offcut editor transaction rollback --transaction-id ${held}`,
 			},
 		};
 	}
@@ -58,7 +58,7 @@ export async function handleTransactionCommand(
 		return {
 			success: false,
 			error:
-				"Missing --transaction-id (qcut editor transaction list shows the open ones)",
+				"Missing --transaction-id (offcut editor transaction list shows the open ones)",
 		};
 	}
 	if (action === "status") {

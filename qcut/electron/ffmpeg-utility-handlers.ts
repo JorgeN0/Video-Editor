@@ -285,7 +285,7 @@ export function setupUtilityHandlers(tempManager: TempManager): void {
 
 			const ffmpegPath = getFFmpegPath();
 
-			const tempDir = path.join(app.getPath("temp"), "qcut-audio-extraction");
+			const tempDir = path.join(app.getPath("temp"), "offcut-audio-extraction");
 			if (!fs.existsSync(tempDir)) {
 				fs.mkdirSync(tempDir, { recursive: true });
 			}

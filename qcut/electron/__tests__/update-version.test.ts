@@ -97,6 +97,6 @@ describe("update version mapping", () => {
 		).toBeLessThan(0);
 		expect(() =>
 			compareReleaseVersions({ left: "not-a-version", right: "2026.7.1201" })
-		).toThrow("Invalid QCut release version");
+		).toThrow("Invalid Offcut release version");
 	});
 });

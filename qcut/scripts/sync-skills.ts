@@ -43,9 +43,9 @@ const CODEX_OPENAI_METADATA: Record<
 > = {
 	"codex-delegate": {
 		displayName: "Codex Delegate",
-		shortDescription: "Decide when to delegate QCut work to Codex",
+		shortDescription: "Decide when to delegate Offcut work to Codex",
 		defaultPrompt:
-			"Use this skill to decide whether a QCut task should be handled directly or delegated to Codex CLI, then follow the recommended path.",
+			"Use this skill to decide whether an Offcut task should be handled directly or delegated to Codex CLI, then follow the recommended path.",
 	},
 	"libtv-skill": {
 		displayName: "LibTV Media",
@@ -60,10 +60,10 @@ const CODEX_OPENAI_METADATA: Record<
 			"Use the Linear CLI skill to inspect, create, update, or organize Linear issues from this repository.",
 	},
 	"native-cli": {
-		displayName: "QCut Native CLI",
-		shortDescription: "Run QCut pipeline and editor automation commands",
+		displayName: "Offcut Native CLI",
+		shortDescription: "Run Offcut pipeline and editor automation commands",
 		defaultPrompt:
-			"Use QCut's native CLI for AI generation, media analysis, transcription, YAML pipelines, ViMax production, project management, or deterministic editor automation.",
+			"Use Offcut's native CLI for AI generation, media analysis, transcription, YAML pipelines, ViMax production, project management, or deterministic editor automation.",
 	},
 	"pr-comments": {
 		displayName: "PR Comments",
@@ -72,10 +72,11 @@ const CODEX_OPENAI_METADATA: Record<
 			"Use this skill to export GitHub PR review comments, preprocess review feedback, and address actionable CodeRabbit, Gemini, Devin, or human review comments.",
 	},
 	"qcut-toolkit": {
-		displayName: "QCut Toolkit",
-		shortDescription: "Use QCut media, FFmpeg, AI generation, and editor tools",
+		displayName: "Offcut Toolkit",
+		shortDescription:
+			"Use Offcut media, FFmpeg, AI generation, and editor tools",
 		defaultPrompt:
-			"Use the QCut toolkit for media workflows, file organization, video processing, AI generation, editor control, video prompts, or content pipeline tasks.",
+			"Use the Offcut toolkit for media workflows, file organization, video processing, AI generation, editor control, video prompts, or content pipeline tasks.",
 	},
 };
 

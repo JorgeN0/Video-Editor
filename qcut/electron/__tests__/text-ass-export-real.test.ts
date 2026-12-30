@@ -62,7 +62,7 @@ describe.skipIf(!fs.existsSync(ffmpegPath))(
 				id: "text-real",
 				type: "text",
 				name: "Text",
-				content: "QCut Text\nExport Ready",
+				content: "Offcut Text\nExport Ready",
 				fontSize: 48,
 				fontFamily: "Arial",
 				color: "#fff4cc",

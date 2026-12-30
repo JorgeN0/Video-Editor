@@ -19,7 +19,6 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import type { AudioChannelMode, AudioDenoiseSettings } from "@/types/timeline";
-import { AudioSeparationSettings } from "./audio-ai-voice-settings";
 import {
 	AudioPitchSettings,
 	AudioVoiceEnhancementSettings,
@@ -322,7 +321,6 @@ export function AudioBasicSettings({
 			</AudioModuleSection>
 
 			<AudioVoiceEnhancementSettings bindings={bindings} />
-			<AudioSeparationSettings bindings={bindings} />
 			<AudioPitchSettings bindings={bindings} />
 
 			<AudioModuleSection

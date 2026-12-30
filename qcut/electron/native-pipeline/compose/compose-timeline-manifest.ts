@@ -221,7 +221,7 @@ export function timelineManifestFromComposePatch({
 	projectId?: string;
 	snapshot?: ComposeSnapshot;
 	bindings?: ComposeEditorAssetBindings;
-	/** Existing main track id so media clips land on QCut's main track. */
+	/** Existing main track id so media clips land on Offcut's main track. */
 	mainVideoTrackId?: string;
 }): ComposeTimelineManifestPlan {
 	const textElements: LanedElement[] = [];

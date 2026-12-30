@@ -21,10 +21,10 @@ describe("state files", () => {
 
 	it("round-trips pid and port", () => {
 		writePidFile(12345);
-		writePortFile(8765);
+		writePortFile(8795);
 		expect(readFileSync(PID_FILE, "utf8").trim()).toBe("12345");
-		expect(readFileSync(PORT_FILE, "utf8").trim()).toBe("8765");
-		expect(readDaemonInfo()).toEqual({ pid: 12345, port: 8765 });
+		expect(readFileSync(PORT_FILE, "utf8").trim()).toBe("8795");
+		expect(readDaemonInfo()).toEqual({ pid: 12345, port: 8795 });
 	});
 
 	it("clearStateFiles removes both", () => {
@@ -42,7 +42,7 @@ describe("state files", () => {
 
 	it("readDaemonInfo returns null for malformed content", () => {
 		writePidFile(NaN as unknown as number); // writes "NaN"
-		writePortFile(8765);
+		writePortFile(8795);
 		expect(readDaemonInfo()).toBeNull();
 	});
 });

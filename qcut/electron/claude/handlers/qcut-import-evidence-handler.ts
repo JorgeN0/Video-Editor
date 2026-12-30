@@ -25,7 +25,7 @@ export async function requestQCutImportEvidenceFromRenderer({
 	win: BrowserWindow;
 }): Promise<QCutPersistedImportEvidenceSnapshot> {
 	if (win.isDestroyed() || win.webContents.isDestroyed()) {
-		throw new Error("QCut main window is unavailable.");
+		throw new Error("Offcut main window is unavailable.");
 	}
 	return new Promise((resolve, reject) => {
 		const requestId = generateId("import_evidence");

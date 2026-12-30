@@ -9,7 +9,7 @@ test.describe("Project Persistence & Export (Subtask 1C)", () => {
 		await createTestProject(page, "Persistence Test Project");
 
 		// Test project state management
-		// Projects are automatically saved in QCut, so we test the persistence layer
+		// Projects are automatically saved in Offcut, so we test the persistence layer
 
 		// 1. Verify project is in active state
 		const timeline = page.getByTestId("timeline-track");

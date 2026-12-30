@@ -152,7 +152,7 @@ function serializeSecondaryLut({
 	mix: number;
 }): string {
 	const rows = [
-		'TITLE "QCut Secondary Curves"',
+		'TITLE "Offcut Secondary Curves"',
 		`LUT_3D_SIZE ${LUT_SIZE}`,
 		"DOMAIN_MIN 0 0 0",
 		"DOMAIN_MAX 1 1 1",

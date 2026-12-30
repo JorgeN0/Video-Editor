@@ -68,7 +68,7 @@ afterEach(() => {
 	fs.rmSync(directory, { recursive: true, force: true });
 });
 
-describe("QCut local audio runtime", () => {
+describe("Offcut local audio runtime", () => {
 	it("keys cache entries by source bytes and signal-affecting settings", async () => {
 		const firstAudio = audioSettings({
 			overrides: {
@@ -152,7 +152,7 @@ describe("QCut local audio runtime", () => {
 		expect(fs.existsSync(freshPartialPath)).toBe(true);
 	});
 
-	it("builds one lossless local command from the canonical QCut effect chain", () => {
+	it("builds one lossless local command from the canonical Offcut effect chain", () => {
 		const audio = audioSettings({
 			overrides: {
 				channelMode: "left",
@@ -173,7 +173,7 @@ describe("QCut local audio runtime", () => {
 		);
 	});
 
-	it("reports QCut-owned readiness without claiming missing models", () => {
+	it("reports Offcut-owned readiness without claiming missing models", () => {
 		const status = inspectQcutAudioRuntime({
 			cacheDirectory: path.join(directory, "cache"),
 			modelCacheDirectory: path.join(directory, "models"),

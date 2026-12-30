@@ -1,3 +1,4 @@
+import { REAL_FFMPEG, REAL_FFPROBE } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -38,14 +39,8 @@ import { buildFFmpegArgs } from "../ffmpeg-args-builder";
  * 20 to 40 levels off on its saturated bars.
  */
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
-const ffprobePath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffprobe"
-);
+const ffmpegPath = REAL_FFMPEG;
+const ffprobePath = REAL_FFPROBE;
 const tempDir = path.resolve(__dirname, "../../.tmp/source-color-test");
 const W = 1280;
 const H = 720;
@@ -190,7 +185,7 @@ function tagsOf(file: string): { stream: string; frames: string[] } {
 			{ encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }
 		)
 			.stdout.split("\n")
-			.map((line) => line.replace(/,+$/, "").trim())
+			.map((line) => line.trim().replace(/,+$/, ""))
 			.filter(Boolean);
 	return {
 		stream: probe(

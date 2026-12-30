@@ -1,4 +1,4 @@
-import { AudioLines, Loader2, ScanSearch, Sparkles } from "lucide-react";
+import { AudioLines, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type {
 	ProjectAudioRecommendations,
@@ -23,17 +23,11 @@ const SIGNAL_LABELS: Record<ProjectAudioSignal, TranslationKey> = {
 };
 
 export function ProjectAudioRecommendationSummary({
-	canAnalyzeVisuals,
-	isAnalyzingVisuals,
 	isPlacing,
-	onAnalyzeVisuals,
 	onAutoPlace,
 	recommendations,
 }: {
-	canAnalyzeVisuals: boolean;
-	isAnalyzingVisuals: boolean;
 	isPlacing: boolean;
-	onAnalyzeVisuals: () => void;
 	onAutoPlace: () => void;
 	recommendations: ProjectAudioRecommendations;
 }) {
@@ -50,45 +44,6 @@ export function ProjectAudioRecommendationSummary({
 					captions: recommendations.captionCount,
 				})}
 			</p>
-			<div className="mt-2 flex items-center justify-between gap-2">
-				<p className="min-w-0 text-[9px] text-muted-foreground">
-					{recommendations.visionAnalyzedCount > 0
-						? t("audioLibrary.recommendation.visionReady", {
-								count: recommendations.visionAnalyzedCount,
-							})
-						: t("audioLibrary.recommendation.visionDescription")}
-				</p>
-				<Button
-					type="button"
-					variant="outline"
-					size="sm"
-					className="h-7 shrink-0 text-[10px]"
-					disabled={!canAnalyzeVisuals || isAnalyzingVisuals}
-					title={
-						canAnalyzeVisuals
-							? undefined
-							: t("audioLibrary.recommendation.visionUnavailable")
-					}
-					onClick={onAnalyzeVisuals}
-					onKeyDown={(event) => {
-						if (event.key === "Enter" || event.key === " ") {
-							event.preventDefault();
-							onAnalyzeVisuals();
-						}
-					}}
-				>
-					{isAnalyzingVisuals ? (
-						<Loader2 className="size-3 animate-spin" />
-					) : (
-						<ScanSearch className="size-3" />
-					)}
-					{isAnalyzingVisuals
-						? t("audioLibrary.recommendation.visionAnalyzing")
-						: recommendations.visionAnalyzedCount > 0
-							? t("audioLibrary.recommendation.visionRefresh")
-							: t("audioLibrary.recommendation.visionAnalyze")}
-				</Button>
-			</div>
 			<div className="mt-2 flex flex-wrap gap-1">
 				{recommendations.signals.map((signal) => (
 					<span

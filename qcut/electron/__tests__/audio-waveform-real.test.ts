@@ -1,13 +1,11 @@
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { extractAudioWaveform } from "../ffmpeg/audio-waveform";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 const tempDirectory = path.resolve(__dirname, "../../.tmp/audio-waveform-real");
 const sourcePath = path.join(
 	tempDirectory,

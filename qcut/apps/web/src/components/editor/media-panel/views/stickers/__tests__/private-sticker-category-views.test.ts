@@ -1,14 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
 	createLocalBridgeStickerCatalog,
-	createPrivateStickerCatalog,
-	createPrivateStickerCatalogs,
+	createLocalBridgeStickerCatalogs,
 } from "@/lib/stickers/__tests__/fixtures/local-sticker-catalog";
 import { buildPrivateStickerCategoryViews } from "../components/private-sticker-category-views";
 
 describe("private sticker category views", () => {
 	it("merges matching categories as a 12-item view without fabricating a catalog", () => {
-		const catalogs = createPrivateStickerCatalogs({ itemCount: 4 });
+		const catalogs = createLocalBridgeStickerCatalogs({ itemCount: 4 });
 		const secondCategory = catalogs[1]?.categories[0];
 		const thirdCategory = catalogs[2]?.categories[0];
 		if (!secondCategory || !thirdCategory) {
@@ -23,7 +22,7 @@ describe("private sticker category views", () => {
 		expect(views[0]).toMatchObject({
 			id: "hot",
 			label: "热门",
-			sourcePanel: "剪映贴纸面板 · 3 批参照",
+			sourcePanel: "剪映贴纸面板 · 3 批本地参照",
 		});
 		expect(views[0]?.items).toHaveLength(12);
 		expect(views[0]?.items.map((item) => item.id)).toEqual(
@@ -39,7 +38,7 @@ describe("private sticker category views", () => {
 	});
 
 	it("preserves the first-seen category order and a single source panel", () => {
-		const catalogs = createPrivateStickerCatalogs();
+		const catalogs = createLocalBridgeStickerCatalogs();
 		const secondCatalog = catalogs[1];
 		const sourceCategory = secondCatalog?.categories[0];
 		if (!secondCatalog || !sourceCategory) {
@@ -55,26 +54,18 @@ describe("private sticker category views", () => {
 		const views = buildPrivateStickerCategoryViews({ catalogs });
 
 		expect(views.map((category) => category.id)).toEqual(["hot", "mood"]);
-		expect(views[1]?.sourcePanel).toBe(
-			"剪映贴纸面板 / 情绪 / endpoint row 1490"
-		);
+		expect(views[1]?.sourcePanel).toBe("剪映贴纸面板 · 1 批本地参照");
 	});
 
-	it("deduplicates matching items and prefers the local reference", () => {
-		const remoteCatalog = createPrivateStickerCatalog();
-		const duplicateId = remoteCatalog.categories[0]?.items[0]?.id;
-		if (!duplicateId) throw new Error("Expected a private sticker fixture");
-		const localCatalog = createLocalBridgeStickerCatalog({ id: duplicateId });
+	it("deduplicates matching items and keeps the first reference", () => {
+		const first = createLocalBridgeStickerCatalog({ batchId: "batch-1" });
+		const second = createLocalBridgeStickerCatalog({ batchId: "batch-2" });
 
 		const [view] = buildPrivateStickerCategoryViews({
-			catalogs: [remoteCatalog, localCatalog],
+			catalogs: [first, second],
 		});
 
-		expect(view?.items).toHaveLength(2);
-		expect(view?.items[0]).toMatchObject({
-			asset: { kind: "local-reference" },
-			id: duplicateId,
-		});
-		expect(view?.sourcePanel).toBe("剪映贴纸面板 · 1 批本地参照");
+		expect(view?.items).toEqual(first.categories[0]?.items);
+		expect(view?.sourcePanel).toBe("剪映贴纸面板 · 2 批本地参照");
 	});
 });

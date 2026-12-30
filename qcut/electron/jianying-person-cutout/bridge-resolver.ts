@@ -142,7 +142,7 @@ export async function resolveJianyingPersonCutoutBridge() {
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"jianying-person-cutout-bridge",
 		fingerprint,
 		JIANYING_PERSON_CUTOUT_BRIDGE_FILE_NAME

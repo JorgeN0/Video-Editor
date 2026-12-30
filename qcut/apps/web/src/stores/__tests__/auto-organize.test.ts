@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
 import { useMediaStore } from "../media-store";
 import { DEFAULT_FOLDER_IDS } from "../media-store-types";
+import { useFolderStore } from "../folder-store";
 
 // Mock the debug utilities
 vi.mock("@/lib/debug/debug-config", () => ({
@@ -64,6 +65,19 @@ describe("Auto-Organize Media", () => {
 			mediaItems: [],
 			isLoading: false,
 			hasInitialized: false,
+		});
+		// Older project that still has the AI Generated folder
+		useFolderStore.setState({
+			folders: [
+				{
+					id: DEFAULT_FOLDER_IDS.AI_GENERATED,
+					name: "AI Generated",
+					parentId: null,
+					isExpanded: true,
+					createdAt: 1,
+					updatedAt: 1,
+				},
+			],
 		});
 	});
 
@@ -149,6 +163,23 @@ describe("Auto-Organize Media", () => {
 			expect(
 				updatedItems.find((m) => m.id === "ai-video-1")?.folderIds
 			).toContain(DEFAULT_FOLDER_IDS.AI_GENERATED);
+		});
+
+		it("should organize AI media by type when there is no AI folder", () => {
+			useFolderStore.setState({ folders: [] });
+			useMediaStore.setState({
+				mediaItems: [
+					createMockMediaItem("ai-video-1", "video", {
+						metadata: { source: "fal-ai" },
+					}),
+				],
+			});
+
+			useMediaStore.getState().autoOrganizeByType();
+
+			expect(useMediaStore.getState().mediaItems[0].folderIds).toEqual([
+				DEFAULT_FOLDER_IDS.VIDEOS,
+			]);
 		});
 
 		it("should skip already-organized media", async () => {

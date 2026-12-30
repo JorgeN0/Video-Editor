@@ -14,13 +14,13 @@ import {
 const DOCUMENTS_DIRECTORY = "/documents";
 const CAPCUT_DRAFT_EXPORT_DIRECTORY = join(
 	DOCUMENTS_DIRECTORY,
-	"QCut",
+	"Offcut",
 	"Exports",
 	"CapCut Drafts"
 );
 const CAPCUT_ALLOWED_SOURCE_DIRECTORY = join(
 	DOCUMENTS_DIRECTORY,
-	"QCut",
+	"Offcut",
 	"Projects"
 );
 const CAPCUT_DRAFT_STORE_DIRECTORY = join(

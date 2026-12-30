@@ -16,7 +16,7 @@ export function getJianyingTextRenderCacheRoot() {
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"jianying-text-runtime",
 		"renders"
 	);

@@ -1,9 +1,9 @@
 /**
- * Filter lab: score QCut's filter recipes against the Jianying LUTs that are
+ * Filter lab: score Offcut's filter recipes against the Jianying LUTs that are
  * already cached locally, so recipe tuning has a measured target.
  *
  * Reads only what Jianying downloaded during normal use. Nothing is fetched
- * from their servers and no LUT is copied into QCut — the reference exists to
+ * from their servers and no LUT is copied into Offcut — the reference exists to
  * score our own recipes.
  *
  * @module electron/native-pipeline/cli/cli-handlers-filter-lab
@@ -329,7 +329,7 @@ async function resolveColours({
 	return { colours: gridColours({}), basis: "uniform-grid" };
 }
 
-/** Scores one cached Jianying LUT against every QCut preset. */
+/** Scores one cached Jianying LUT against every Offcut preset. */
 export async function handleFilterLabCompare({
 	resourceId,
 	lutId,
@@ -380,7 +380,7 @@ export async function handleFilterLabCompare({
 }
 
 /**
- * Scores every cached LUT and reports where QCut's library is furthest from
+ * Scores every cached LUT and reports where Offcut's library is furthest from
  * the reference — the gap map that recipe work should be aimed at.
  */
 export async function handleFilterLabMatch({

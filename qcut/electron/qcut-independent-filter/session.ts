@@ -181,7 +181,7 @@ export async function createIndependentFilterSession(
 	const read = ({ size }: { size: number }) =>
 		new Promise<Buffer>((resolve, rejectRead) => {
 			if (failure || closed) {
-				rejectRead(failure ?? new Error("QCut Metal session is closed."));
+				rejectRead(failure ?? new Error("Offcut Metal session is closed."));
 				return;
 			}
 			if (waiting) {
@@ -189,7 +189,7 @@ export async function createIndependentFilterSession(
 				return;
 			}
 			const timer = setTimeout(() => {
-				reject(new Error(`QCut Metal timed out. ${stderr}`));
+				reject(new Error(`Offcut Metal timed out. ${stderr}`));
 				child.kill("SIGKILL");
 			}, 20_000);
 			waiting = { size, resolve, reject: rejectRead, timer };
@@ -215,7 +215,7 @@ export async function createIndependentFilterSession(
 	});
 	child.stdin.on("error", reject);
 	child.on("close", (code) => {
-		reject(new Error(`QCut Metal host closed (${code}). ${stderr}`));
+		reject(new Error(`Offcut Metal host closed (${code}). ${stderr}`));
 		resolveExit();
 	});
 	const write = ({ bytes }: { bytes: Uint8Array }) =>
@@ -227,7 +227,7 @@ export async function createIndependentFilterSession(
 	const dispose = async () => {
 		if (!closed) {
 			closed = true;
-			reject(new Error("QCut Metal session disposed."));
+			reject(new Error("Offcut Metal session disposed."));
 			child.kill("SIGKILL");
 		}
 		const independentMask =
@@ -270,8 +270,8 @@ export async function createIndependentFilterSession(
 				if (!cubeSize) validateIndependentFilterIdentity(request);
 				parseFilterLabRenderLocalEffectRequest({ request });
 				if (closed || failure)
-					throw failure ?? new Error("QCut Metal session is closed.");
-				if (queued >= 8) throw new Error("QCut Metal render queue is full.");
+					throw failure ?? new Error("Offcut Metal session is closed.");
+				if (queued >= 8) throw new Error("Offcut Metal render queue is full.");
 			} catch (error) {
 				return Promise.reject(error);
 			}
@@ -282,7 +282,7 @@ export async function createIndependentFilterSession(
 			const operation = tail
 				.then(async (): Promise<IndependentFilterResult> => {
 					if (failure || closed)
-						throw failure ?? new Error("QCut Metal session is closed.");
+						throw failure ?? new Error("Offcut Metal session is closed.");
 					const auxiliary = maskSource
 						? encodeSkinMask({
 								mask:
@@ -301,7 +301,7 @@ export async function createIndependentFilterSession(
 								})
 							: new Uint8Array();
 					if (failure || closed)
-						throw failure ?? new Error("QCut Metal session is closed.");
+						throw failure ?? new Error("Offcut Metal session is closed.");
 					const header = Buffer.alloc(12);
 					header.writeUInt32LE(width, 0);
 					header.writeUInt32LE(height, 4);

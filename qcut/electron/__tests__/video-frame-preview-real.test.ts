@@ -1,3 +1,4 @@
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { spawnSync } from "child_process";
 import fs from "fs";
@@ -9,10 +10,7 @@ import {
 } from "../ffmpeg/video-frame-preview";
 import type { VideoFramePreviewOptions, VideoVisual } from "../ffmpeg/types";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 const tempDir = path.resolve(__dirname, "../../.tmp/video-frame-preview-real");
 const sourcePath = path.join(tempDir, "shaky-source.mp4");
 

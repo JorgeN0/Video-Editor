@@ -210,7 +210,7 @@ describe("JianYing draft silent-loss policy", () => {
 			{
 				code: "UNSUPPORTED_HIDDEN_TRACK",
 				message:
-					"Track hidden-track is hidden in QCut and cannot be preserved as a disabled track in the target draft.",
+					"Track hidden-track is hidden in Offcut and cannot be preserved as a disabled track in the target draft.",
 				severity: "error",
 				trackId: "hidden-track",
 			},
@@ -218,7 +218,7 @@ describe("JianYing draft silent-loss policy", () => {
 				code: "UNSUPPORTED_HIDDEN_ELEMENT",
 				elementId: "hidden-element",
 				message:
-					"Element hidden-element on track visible-track is hidden in QCut and cannot be preserved as a disabled element in the target draft.",
+					"Element hidden-element on track visible-track is hidden in Offcut and cannot be preserved as a disabled element in the target draft.",
 				severity: "error",
 				trackId: "visible-track",
 			},

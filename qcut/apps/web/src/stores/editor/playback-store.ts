@@ -208,7 +208,7 @@ export const usePlaybackStore = create<PlaybackStore>((set, get) => ({
 		_mutableCurrentTime = clampedTime;
 		// A seek ends a hover preview: with the pointer resting on the timeline
 		// the paused preview kept showing the hovered frame, so a seek from the
-		// keyboard or `qcut editor timeline seek` moved the time but not the
+		// keyboard or `offcut editor timeline seek` moved the time but not the
 		// picture. The next pointer move starts a new hover preview.
 		set({ currentTime: clampedTime, previewScrubTime: null });
 

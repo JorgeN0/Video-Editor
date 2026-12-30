@@ -1,13 +1,13 @@
 export const EFFECT_OVERLAY_RESOURCE_IDS = {
 	borderToday: "qcut-themed:frames-frame-10",
-	borderHighlight: "qcut-themed:frames-frame-17",
-	borderSnapshot: "qcut-themed:frames-frame-24",
+	borderHighlight: "qcut-themed:frames-frame-20",
+	borderSnapshot: "qcut-themed:frames-frame-27",
 	lightSparkle: "qcut-motion-emphasis:sparkle-pop",
 	lightCreatorSparkle: "qcut-motion-creator:creator-sparkle-pop",
 	lightBurst: "qcut-themed:summer-burst-02",
 	heartBeat: "qcut-motion-emphasis:heart-beat",
 	heartCreatorBeat: "qcut-motion-creator:creator-heart-beat",
-	heartRomance: "qcut-themed:romance-frame-24",
+	heartRomance: "qcut-themed:romance-frame-27",
 } as const;
 
 export interface EffectOverlayResourceReference {
@@ -24,11 +24,11 @@ export const EFFECT_OVERLAY_RESOURCE_REFERENCES: Readonly<
 	},
 	[EFFECT_OVERLAY_RESOURCE_IDS.borderHighlight]: {
 		collection: "qcut-themed",
-		icon: "frames-frame-17",
+		icon: "frames-frame-20",
 	},
 	[EFFECT_OVERLAY_RESOURCE_IDS.borderSnapshot]: {
 		collection: "qcut-themed",
-		icon: "frames-frame-24",
+		icon: "frames-frame-27",
 	},
 	[EFFECT_OVERLAY_RESOURCE_IDS.lightSparkle]: {
 		collection: "qcut-motion-emphasis",
@@ -52,6 +52,6 @@ export const EFFECT_OVERLAY_RESOURCE_REFERENCES: Readonly<
 	},
 	[EFFECT_OVERLAY_RESOURCE_IDS.heartRomance]: {
 		collection: "qcut-themed",
-		icon: "romance-frame-24",
+		icon: "romance-frame-27",
 	},
 };

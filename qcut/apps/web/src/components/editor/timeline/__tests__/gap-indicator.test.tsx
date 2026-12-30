@@ -68,12 +68,7 @@ describe("GapIndicator", () => {
 		mockRestoreTracks.mockReset();
 		mockPausePlayback.mockReset();
 		mockPlaybackState.isPlaying = false;
-		useGapStore.getState().resetGapState();
-		useGapStore.setState({
-			gapModel: "fal-ai/ltx-video/v0.2.3",
-			gapCameraMotion: "none",
-			generatingGap: null,
-		});
+		useGapStore.getState().clearGapSelection();
 	});
 
 	it("opens the gap menu on left click", async () => {
@@ -82,7 +77,7 @@ describe("GapIndicator", () => {
 		fireEvent.click(screen.getByTestId("gap-indicator"));
 
 		await waitFor(() => {
-			expect(screen.getByText("Fill with Video")).toBeInTheDocument();
+			expect(screen.getByText("Close gap")).toBeInTheDocument();
 		});
 
 		expect(useGapStore.getState().selectedGap).toEqual(gap);
@@ -108,7 +103,7 @@ describe("GapIndicator", () => {
 		fireEvent.contextMenu(screen.getByTestId("gap-indicator"));
 
 		await waitFor(() => {
-			expect(screen.getByText("Fill with Video")).toBeInTheDocument();
+			expect(screen.getByText("Close gap")).toBeInTheDocument();
 		});
 
 		expect(mockPausePlayback).toHaveBeenCalledTimes(1);
@@ -130,24 +125,6 @@ describe("GapIndicator", () => {
 		expect(useGapStore.getState().selectedGap).toBeNull();
 	});
 
-	it("keeps the selected gap when starting generation", async () => {
-		render(<GapIndicator gap={gap} trackHeight={48} zoomLevel={1} />);
-
-		fireEvent.click(screen.getByTestId("gap-indicator"));
-
-		await waitFor(() => {
-			expect(screen.getByText("Fill with Image")).toBeInTheDocument();
-		});
-
-		fireEvent.click(screen.getByText("Fill with Video"));
-
-		await waitFor(() => {
-			expect(useGapStore.getState().gapGenerateMode).toBe("text-to-video");
-		});
-
-		expect(useGapStore.getState().selectedGap).toEqual(gap);
-	});
-
 	it("keeps menu clicks from bubbling back into the timeline", async () => {
 		const parentClick = vi.fn();
 		const parentPointerDown = vi.fn();
@@ -160,13 +137,13 @@ describe("GapIndicator", () => {
 
 		fireEvent.click(screen.getByTestId("gap-indicator"));
 
-		const fillWithVideo = await screen.findByText("Fill with Video");
+		const closeGap = await screen.findByText("Close gap");
 
 		parentClick.mockClear();
 		parentPointerDown.mockClear();
 
-		fireEvent.pointerDown(fillWithVideo);
-		fireEvent.click(fillWithVideo);
+		fireEvent.pointerDown(closeGap);
+		fireEvent.click(closeGap);
 
 		expect(parentPointerDown).not.toHaveBeenCalled();
 		expect(parentClick).not.toHaveBeenCalled();

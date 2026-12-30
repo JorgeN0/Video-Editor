@@ -124,7 +124,7 @@ const RICH_TEXT_CASES = [
 	{
 		resourceId: "7224099290560384313",
 		packageHash: "ee581a8fc0338a25c756e8c3f91344c1",
-		content: "主标题QCut😀\n第二行混合Style\n第三行长文本自动适配",
+		content: "主标题Offcut😀\n第二行混合Style\n第三行长文本自动适配",
 	},
 	{
 		resourceId: "7599874183467699518",

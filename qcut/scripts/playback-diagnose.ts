@@ -2,7 +2,7 @@
 /**
  * Playback diagnostics CLI.
  *
- * Drives the running QCut editor through the Claude HTTP API, samples the
+ * Drives the running Offcut editor through the Claude HTTP API, samples the
  * renderer's playback diagnostics collector while a clip plays, and prints
  * a stutter report: master-clock health, main-thread long tasks, media
  * element churn (seeks / stalls / source reloads), dropped frames, and
@@ -14,7 +14,7 @@
  * Auth: pass --token or set QCUT_API_TOKEN when the app was launched with one.
  */
 
-const BASE_URL = process.env.QCUT_API_URL ?? "http://127.0.0.1:8765";
+const BASE_URL = process.env.QCUT_API_URL ?? "http://127.0.0.1:8795";
 
 interface CliArgs {
 	project: string | null;

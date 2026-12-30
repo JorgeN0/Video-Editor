@@ -26,8 +26,8 @@ with_project "cli-e2e-suite-03" PID
 
 panels_left=(media text stickers sounds ai)
 for panel in "${panels_left[@]}"; do
-	qcut editor:ui:switch-panel --panel "$panel" --json >/dev/null
-	state=$(unwrap "$(qcut editor:state:snapshot --include editor --json)")
+	offcut editor:ui:switch-panel --panel "$panel" --json >/dev/null
+	state=$(unwrap "$(offcut editor:state:snapshot --include editor --json)")
 	# The renderer surface varies (editor.panelView / editor.activePanel /
 	# ui.activePanel). Match any path ending in `panel*` or `activePanel`.
 	reported=$(jq -r '
@@ -49,7 +49,7 @@ done
 
 # --- properties panel sub-tabs ---
 for sub in export api-keys properties; do
-	qcut editor:ui:switch-panel --panel "$sub" --json >/dev/null
+	offcut editor:ui:switch-panel --panel "$sub" --json >/dev/null
 	log_ok "properties sub-tab '$sub' accepted"
 done
 

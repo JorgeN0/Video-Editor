@@ -160,7 +160,7 @@ export function useJianyingDraftImport({
 	const chooseAndPlan = useCallback(async () => {
 		const bridge = getBridge();
 		if (bridge === null) {
-			setErrorMessage("Draft import is available in the QCut desktop app.");
+			setErrorMessage("Draft import is available in the Offcut desktop app.");
 			setPhase("error");
 			return;
 		}

@@ -73,7 +73,7 @@ function mediaDirectory() {
 			process.getBuiltinModule("node:os").homedir(),
 			"Library",
 			"Application Support",
-			"QCut",
+			"Offcut",
 			"TransitionMedia",
 			"v1"
 		);

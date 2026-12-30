@@ -352,7 +352,9 @@ export function mapStaticText({
 		);
 	}
 	if (material.raw.type !== "text") {
-		return blocked("subtitle semantics are not mapped to a QCut text element");
+		return blocked(
+			"subtitle semantics are not mapped to an Offcut text element"
+		);
 	}
 	if (
 		!Number.isFinite(canvasWidth) ||

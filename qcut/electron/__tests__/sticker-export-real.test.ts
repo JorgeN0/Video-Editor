@@ -4,7 +4,7 @@
  * Actually runs FFmpeg with a test video and sticker image to verify
  * that sticker overlays are composited correctly in the output.
  *
- * Requires: staged QCut FFmpeg in CI or a matching system toolchain locally.
+ * Requires: staged Offcut FFmpeg in CI or a matching system toolchain locally.
  */
 
 import { describe, it, expect, beforeAll, afterAll } from "vitest";

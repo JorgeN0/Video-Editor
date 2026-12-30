@@ -77,7 +77,7 @@ export async function beautyMatrixProviders({
 		environment: process.env,
 	});
 	const app = await realpath(packagedApp);
-	const executable = path.join(app, "Contents/MacOS/QCut AI Video Editor");
+	const executable = path.join(app, "Contents/MacOS/Offcut");
 	if ((await realpath(process.execPath)) !== (await realpath(executable)))
 		throw new Error(
 			"Audit must run inside the selected packaged Electron executable"

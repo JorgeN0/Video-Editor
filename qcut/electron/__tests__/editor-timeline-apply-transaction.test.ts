@@ -58,7 +58,7 @@ function options(): CLIRunOptions {
 }
 
 /**
- * An editor whose transaction QCut ended while the apply was still adding
+ * An editor whose transaction Offcut ended while the apply was still adding
  * clips: the batch meets a track that is gone, and the rollback is refused
  * because the transaction is no longer active.
  */
@@ -121,7 +121,7 @@ function editorWhoseTransactionExpired({
 }
 
 describe("the transaction around timeline apply", () => {
-	it("allows a small manifest a minute and a programme-length one QCut's cap", () => {
+	it("allows a small manifest a minute and a programme-length one Offcut's cap", () => {
 		const small = applyTransactionTimeoutMs({ manifest });
 		expect(small).toBeGreaterThanOrEqual(60_000);
 		expect(small).toBeLessThan(70_000);
@@ -145,7 +145,7 @@ describe("the transaction around timeline apply", () => {
 		);
 	});
 
-	it("asks QCut for a transaction that lasts as long as the manifest needs", async () => {
+	it("asks Offcut for a transaction that lasts as long as the manifest needs", async () => {
 		const { client, post } = editorWhoseTransactionExpired({
 			timelineAfter: BEFORE,
 			transaction: { state: "timedOut", error: "Timed out after 61000ms" },
@@ -160,7 +160,7 @@ describe("the transaction around timeline apply", () => {
 		});
 	});
 
-	it("reports rolledBack when QCut's timeout already put the timeline back", async () => {
+	it("reports rolledBack when Offcut's timeout already put the timeline back", async () => {
 		const { client } = editorWhoseTransactionExpired({
 			timelineAfter: BEFORE,
 			transaction: { state: "timedOut", error: "Timed out after 61000ms" },
@@ -253,7 +253,7 @@ describe("the transaction around timeline apply", () => {
 		);
 	});
 
-	it("says how to end a transaction QCut still holds", async () => {
+	it("says how to end a transaction Offcut still holds", async () => {
 		const { client } = editorWhoseTransactionExpired({
 			timelineAfter: BEFORE,
 			transaction: { state: "active" },
@@ -266,7 +266,7 @@ describe("the transaction around timeline apply", () => {
 		expect(
 			(result.data as { rollback: { detail: string } }).rollback.detail
 		).toContain(
-			"qcut editor transaction rollback --transaction-id transaction-1"
+			"offcut editor transaction rollback --transaction-id transaction-1"
 		);
 		expect(result.error).toBe(
 			"Element batch failed: Element 'shot-1' failed: Track not found: main-track"
@@ -297,7 +297,7 @@ describe("the transaction around timeline apply", () => {
 				by: "none",
 				timelineMatchesBefore: false,
 				detail:
-					"QCut no longer tracked the transaction and ended it without restoring the timeline",
+					"Offcut no longer tracked the transaction and ended it without restoring the timeline",
 			},
 		});
 		// Nothing had changed yet: the timeline is what it was, and says so.

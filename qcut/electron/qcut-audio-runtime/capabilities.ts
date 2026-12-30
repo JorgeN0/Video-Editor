@@ -25,18 +25,22 @@ const MODEL_FEATURES = [
 	[
 		"neural-denoise",
 		"deep-filter",
-		"QCut neural denoise model is not installed",
+		"Offcut neural denoise model is not installed",
 	],
-	["stem-separation", "demucs", "QCut stem separation model is not installed"],
+	[
+		"stem-separation",
+		"demucs",
+		"Offcut stem separation model is not installed",
+	],
 	[
 		"voice-conversion",
 		"voice-conversion",
-		"QCut voice conversion model is not installed",
+		"Offcut voice conversion model is not installed",
 	],
 	[
 		"audio-translation",
 		"audio-translation",
-		"QCut speech translation models are not installed",
+		"Offcut speech translation models are not installed",
 	],
 ] as const;
 

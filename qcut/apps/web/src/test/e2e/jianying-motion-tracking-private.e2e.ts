@@ -15,7 +15,7 @@ const runtimeManifest = path.join(
 	homedir(),
 	"Library",
 	"Application Support",
-	"QCut",
+	"Offcut",
 	"PrivateRuntimes",
 	"JianyingTracking",
 	"current",
@@ -27,7 +27,7 @@ const evidenceDirectory =
 		homedir(),
 		"Library",
 		"Application Support",
-		"QCut",
+		"Offcut",
 		"ResearchEvidence",
 		"JianyingTracking",
 		"ui-e2e",
@@ -111,7 +111,7 @@ test.describe("Jianying motion tracking private desktop runtime", () => {
 		"Requires a private tracking snapshot and QCUT_JIANYING_MOTION_TRACKING_E2E_SOURCE"
 	);
 
-	test("tracks through the QCut UI and persists mask keyframes", async ({
+	test("tracks through the Offcut UI and persists mask keyframes", async ({
 		page,
 	}) => {
 		test.setTimeout(180_000);

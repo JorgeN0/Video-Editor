@@ -1,5 +1,5 @@
 /**
- * The field test of 2026-11-17 (QCut 2026.11.15.3 on a 4:51 film), replayed
+ * The field test of 2026-11-17 (Offcut 2026.11.15.3 on a 4:51 film), replayed
  * against a real editor through the command line:
  * - B: `media rename` takes the clips along, an unknown media id is an
  *   error, a clip without media stops the native export, and `media
@@ -194,10 +194,10 @@ interface MediaListed {
 const FILM = { x: 200, y: 100 };
 const CARD = { x: 30, y: 20 };
 
-test.use({ captureScreenshotVideo: false, appCredentials: "empty" });
+test.use({ captureScreenshotVideo: false });
 test.setTimeout(1_200_000);
 
-test("QCut 1117 field test: renamed and overwritten media, a grade under an overlay, ranges, seek", async ({
+test("Offcut 1117 field test: renamed and overwritten media, a grade under an overlay, ranges, seek", async ({
 	apiPort,
 	page,
 }) => {

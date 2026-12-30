@@ -27,7 +27,7 @@ if (typeof document === "undefined") {
 	});
 }
 
-describe("QCut Test Infrastructure", () => {
+describe("Offcut Test Infrastructure", () => {
 	it("should run basic arithmetic test", () => {
 		expect(2 + 2).toBe(4);
 	});

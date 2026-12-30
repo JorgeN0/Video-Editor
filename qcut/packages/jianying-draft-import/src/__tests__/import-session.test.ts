@@ -241,7 +241,7 @@ async function writeJianyingStaticTextCompoundRoot({
 	const inner = content.materials.drafts[0]?.draft;
 	if (inner === undefined)
 		throw new Error("compound fixture has no inner draft");
-	const text = "QCut Plain 123 ";
+	const text = "Offcut Plain 123 ";
 	inner.materials = {
 		material_animations: [
 			{

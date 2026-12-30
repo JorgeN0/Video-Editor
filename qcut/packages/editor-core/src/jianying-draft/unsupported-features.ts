@@ -347,7 +347,7 @@ export function collectLossyMediaFeatureIssues({
 			element,
 			issues,
 			message:
-				"QCut template binding metadata is not represented in the draft.",
+				"Offcut template binding metadata is not represented in the draft.",
 		});
 	}
 	if (element.colorLabel?.trim()) {
@@ -377,7 +377,7 @@ export function collectLossyMediaFeatureIssues({
 		addFeatureIssue({
 			element,
 			issues,
-			message: "QCut effects are not represented in the plaintext baseline.",
+			message: "Offcut effects are not represented in the plaintext baseline.",
 			severity: "error",
 		});
 	}
@@ -479,7 +479,7 @@ export function collectLossyMediaFeatureIssues({
 		addFeatureIssue({
 			element,
 			issues,
-			message: "Advanced QCut audio processing is not mapped yet.",
+			message: "Advanced Offcut audio processing is not mapped yet.",
 			severity: "error",
 		});
 	}
@@ -533,7 +533,7 @@ export function collectLossyTrackMetadataIssues({
 		issues.push({
 			code: "UNSUPPORTED_TRACK_METADATA",
 			severity: "warning",
-			message: `Track ${track.id} cannot retain its QCut main-track designation without changing render order.`,
+			message: `Track ${track.id} cannot retain its Offcut main-track designation without changing render order.`,
 			trackId: track.id,
 		});
 	}
@@ -541,7 +541,7 @@ export function collectLossyTrackMetadataIssues({
 		issues.push({
 			code: "UNSUPPORTED_TRACK_METADATA",
 			severity: "warning",
-			message: `Track ${track.id} is explicitly non-main in QCut but becomes the target draft's implicit main video track.`,
+			message: `Track ${track.id} is explicitly non-main in Offcut but becomes the target draft's implicit main video track.`,
 			trackId: track.id,
 		});
 	}

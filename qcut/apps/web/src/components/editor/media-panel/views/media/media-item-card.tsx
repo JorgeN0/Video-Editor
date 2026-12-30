@@ -3,7 +3,6 @@ import { memo, type MouseEvent } from "react";
 import type { MediaItem } from "@/stores/media/media-store-types";
 import type { MediaFolder } from "@/stores/media/media-store-types";
 import {
-	Edit,
 	Layers,
 	Copy,
 	FolderInput,
@@ -43,7 +42,6 @@ interface MediaItemCardProps {
 	addToFolder: ((mediaId: string, folderId: string) => void) | undefined;
 	removeFromFolder: ((mediaId: string, folderId: string) => void) | undefined;
 	onToggleSelect: (id: string, e?: MouseEvent) => void;
-	onEdit: (e: MouseEvent, item: MediaItem) => void;
 	onRemove: (e: MouseEvent, id: string) => void;
 	viewMode: "grid" | "list";
 	usageCount: number;
@@ -77,7 +75,6 @@ export const MediaItemCard = memo(function MediaItemCard({
 	addToFolder,
 	removeFromFolder,
 	onToggleSelect,
-	onEdit,
 	onRemove,
 	viewMode,
 	usageCount,
@@ -176,13 +173,6 @@ export const MediaItemCard = memo(function MediaItemCard({
 						Add as Overlay
 					</ContextMenuItem>
 				)}
-				{item.type === "image" && (
-					<ContextMenuItem onClick={(e) => onEdit(e, item)}>
-						<Edit className="h-4 w-4 mr-2" />
-						Image edit
-					</ContextMenuItem>
-				)}
-
 				{/* Add to Folders (multi-folder support) */}
 				<ContextMenuSub>
 					<ContextMenuSubTrigger>

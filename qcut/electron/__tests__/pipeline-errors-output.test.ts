@@ -8,14 +8,11 @@ import {
 	PipelineConfigurationError,
 	StepExecutionError,
 	ServiceNotAvailableError,
-	APIKeyError,
-	CostLimitExceededError,
 	ParallelExecutionError,
 	ValidationError,
 	ConfigurationError,
 	PipelineExecutionError,
 	FileOperationError,
-	CostCalculationError,
 	getExitCode,
 	formatErrorForCli,
 } from "../native-pipeline/output/errors.js";
@@ -37,10 +34,6 @@ describe("Exception hierarchy & exit codes", () => {
 		expect(new ServiceNotAvailableError("x", "fal").exitCode).toBe(
 			ExitCode.API_CALL_FAILED
 		);
-		expect(new APIKeyError("x", "fal").exitCode).toBe(ExitCode.API_KEY_MISSING);
-		expect(new CostLimitExceededError("x", 10, 20).exitCode).toBe(
-			ExitCode.PIPELINE_FAILED
-		);
 		expect(new ParallelExecutionError("x", 2, 5).exitCode).toBe(
 			ExitCode.PIPELINE_FAILED
 		);
@@ -52,20 +45,12 @@ describe("Exception hierarchy & exit codes", () => {
 		expect(new FileOperationError("x", "/tmp/foo").exitCode).toBe(
 			ExitCode.FILE_NOT_FOUND
 		);
-		expect(new CostCalculationError("x").exitCode).toBe(ExitCode.GENERAL_ERROR);
 	});
 
 	it("error subclasses carry contextual properties", () => {
 		const step = new StepExecutionError("step failed", 3, "text_to_image");
 		expect(step.stepIndex).toBe(3);
 		expect(step.stepType).toBe("text_to_image");
-
-		const api = new APIKeyError("missing", "google");
-		expect(api.provider).toBe("google");
-
-		const cost = new CostLimitExceededError("too much", 5, 10);
-		expect(cost.limit).toBe(5);
-		expect(cost.actual).toBe(10);
 
 		const parallel = new ParallelExecutionError("failed", 2, 5);
 		expect(parallel.failedSteps).toBe(2);
@@ -76,9 +61,6 @@ describe("Exception hierarchy & exit codes", () => {
 	});
 
 	it("getExitCode maps platform errors correctly", () => {
-		expect(getExitCode(new APIKeyError("x", "fal"))).toBe(
-			ExitCode.API_KEY_MISSING
-		);
 		expect(getExitCode(new PipelineConfigurationError("x"))).toBe(
 			ExitCode.INVALID_ARGS
 		);
@@ -88,10 +70,10 @@ describe("Exception hierarchy & exit codes", () => {
 
 	it("formatErrorForCli returns message and exit code", () => {
 		const { message, exitCode } = formatErrorForCli(
-			new APIKeyError("no key", "fal")
+			new PipelineConfigurationError("no key")
 		);
 		expect(message).toBe("no key");
-		expect(exitCode).toBe(ExitCode.API_KEY_MISSING);
+		expect(exitCode).toBe(ExitCode.INVALID_ARGS);
 	});
 
 	it("formatErrorForCli includes stack in debug mode", () => {
@@ -105,7 +87,6 @@ describe("Exception hierarchy & exit codes", () => {
 		expect(ExitCode.GENERAL_ERROR).toBe(1);
 		expect(ExitCode.INVALID_ARGS).toBe(2);
 		expect(ExitCode.MODEL_NOT_FOUND).toBe(3);
-		expect(ExitCode.API_KEY_MISSING).toBe(4);
 		expect(ExitCode.API_CALL_FAILED).toBe(5);
 		expect(ExitCode.PIPELINE_FAILED).toBe(6);
 		expect(ExitCode.FILE_NOT_FOUND).toBe(7);

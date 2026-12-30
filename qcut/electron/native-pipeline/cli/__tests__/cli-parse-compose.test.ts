@@ -62,7 +62,7 @@ describe("compose CLI registration", () => {
 			json: true,
 		});
 		expect(getCommand("compose-validate")?.flags[0].description).toContain(
-			"qcut compose schema"
+			"offcut compose schema"
 		);
 	});
 });

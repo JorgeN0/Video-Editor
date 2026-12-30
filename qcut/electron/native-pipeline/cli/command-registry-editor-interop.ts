@@ -13,10 +13,10 @@ export const INTEROP_COMMANDS: Record<string, CommandDef> = {
 	"editor:interop:jianying-export": {
 		name: "editor:interop:jianying-export",
 		description:
-			"Write supported edits from a persisted QCut project into a registered Jianying Professional project",
+			"Write supported edits from a persisted Offcut project into a registered Jianying Professional project",
 		category: "editor",
 		flags: [
-			flag("--project-id", "string", "Persisted QCut project ID", {
+			flag("--project-id", "string", "Persisted Offcut project ID", {
 				required: true,
 			}),
 			flag("--format", "string", "Draft target format", {
@@ -24,15 +24,17 @@ export const INTEROP_COMMANDS: Record<string, CommandDef> = {
 				enum: ["jianying"],
 			}),
 		],
-		examples: ["qcut draft export --format jianying --project-id <id> --json"],
+		examples: [
+			"offcut draft export --format jianying --project-id <id> --json",
+		],
 	},
 	"editor:interop:import-snapshot": {
 		name: "editor:interop:import-snapshot",
 		description:
-			"Capture trusted persisted QCut state for a completed draft import",
+			"Capture trusted persisted Offcut state for a completed draft import",
 		category: "editor",
 		flags: [
-			flag("--project-id", "string", "Persisted QCut project ID", {
+			flag("--project-id", "string", "Persisted Offcut project ID", {
 				required: true,
 			}),
 			flag(
@@ -44,20 +46,20 @@ export const INTEROP_COMMANDS: Record<string, CommandDef> = {
 			flag("--output", "string", "New JSON evidence file to create"),
 		],
 		examples: [
-			"qcut editor interop import-snapshot --project-id <id> --bundle-digest <sha256> --output qcut-import-snapshot.json --json",
+			"offcut editor interop import-snapshot --project-id <id> --bundle-digest <sha256> --output qcut-import-snapshot.json --json",
 		],
 	},
 	"editor:interop:writeback": {
 		name: "editor:interop:writeback",
 		description:
-			"Write supported QCut timing edits back to an exact imported draft",
+			"Write supported Offcut timing edits back to an exact imported draft",
 		category: "editor",
 		flags: [
-			flag("--project-id", "string", "Persisted QCut project ID", {
+			flag("--project-id", "string", "Persisted Offcut project ID", {
 				required: true,
 			}),
 		],
-		examples: ["qcut editor interop writeback --project-id <id> --json"],
+		examples: ["offcut editor interop writeback --project-id <id> --json"],
 	},
 	"editor:interop:writeback-recover": {
 		name: "editor:interop:writeback-recover",
@@ -72,7 +74,7 @@ export const INTEROP_COMMANDS: Record<string, CommandDef> = {
 			),
 		],
 		examples: [
-			"qcut editor interop writeback-recover --recovery-token <token> --json",
+			"offcut editor interop writeback-recover --recovery-token <token> --json",
 		],
 	},
 };

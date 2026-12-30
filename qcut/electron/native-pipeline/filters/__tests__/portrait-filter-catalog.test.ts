@@ -9,7 +9,7 @@ import {
 } from "../portrait-filter-catalog";
 
 describe("CLI portrait filter catalog", () => {
-	test("stays byte-for-value aligned with QCut portrait filter cards", () => {
+	test("stays byte-for-value aligned with Offcut portrait filter cards", () => {
 		const sourcePresets = getFilterPresetsByCategory({ category: "portrait" });
 		expect(PORTRAIT_FILTER_PRESETS.map((preset) => preset.id)).toEqual(
 			sourcePresets.map((preset) => preset.id)

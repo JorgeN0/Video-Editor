@@ -4,7 +4,7 @@
  * analyze, events, notifications, navigator, screen recording bridge,
  * UI, state, and project CRUD sub-namespaces.
  *
- * This is the largest API surface — desktop-only in QCut Lite.
+ * This is the largest API surface — desktop-only in Offcut Lite.
  *
  * @module @qcut/platform-core/types/claude-api
  */
@@ -342,8 +342,6 @@ export interface PlatformClaudeDiagnosticsAPI {
 // ---------------------------------------------------------------------------
 
 export interface PlatformClaudeAnalyzeAPI {
-	run(projectId: string, options?: Record<string, unknown>): Promise<unknown>;
-	models(): Promise<unknown[]>;
 	scenes(
 		projectId: string,
 		options: {
@@ -351,8 +349,6 @@ export interface PlatformClaudeAnalyzeAPI {
 			/** `auto` (default) tries jianying, then onnx, then ffmpeg. */
 			engine?: PlatformSceneEngineChoice;
 			threshold?: number;
-			aiAnalysis?: boolean;
-			model?: string;
 		}
 	): Promise<{
 		/** The engine that ran. */

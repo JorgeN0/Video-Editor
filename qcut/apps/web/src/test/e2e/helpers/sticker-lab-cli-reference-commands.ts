@@ -15,7 +15,7 @@ export interface StickerLabCliAddResult {
 }
 
 const PROJECT_READINESS_ERROR =
-	"No active editor project could be confirmed. Try again after QCut finishes loading.";
+	"No active editor project could be confirmed. Try again after Offcut finishes loading.";
 
 function waitForRetry({ delayMs }: { delayMs: number }): Promise<void> {
 	return new Promise((resolve) => setTimeout(resolve, delayMs));

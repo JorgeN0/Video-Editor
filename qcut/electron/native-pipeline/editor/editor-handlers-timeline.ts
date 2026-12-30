@@ -2,7 +2,7 @@
  * Editor Handlers — Timeline + Editing
  *
  * CLI handlers for editor:timeline:* and editor:editing:* commands.
- * Each handler proxies to the QCut HTTP API via EditorApiClient.
+ * Each handler proxies to the Offcut HTTP API via EditorApiClient.
  *
  * @module electron/native-pipeline/editor-handlers-timeline
  */
@@ -29,7 +29,6 @@ import {
 	elementColor,
 	elementFilter,
 } from "./editor-handlers-element-grade.js";
-import { jsonPending } from "../cli/json-output.js";
 import { timelineApplyManifest } from "./editor-timeline-apply.js";
 import {
 	readColorOption,
@@ -42,12 +41,6 @@ import {
 	handleAudioMixCommand,
 	handleTrackAudioCommand,
 } from "./editor-handlers-audio-mix.js";
-
-type ProgressFn = (progress: {
-	stage: string;
-	percent: number;
-	message: string;
-}) => void;
 
 const BATCH_LIMIT = 50;
 const TIMELINE_ACTIONS = [
@@ -81,8 +74,7 @@ const TIMELINE_ACTIONS = [
 /** Dispatch timeline and editing sub-commands to their handlers. */
 export async function handleTimelineEditingCommand(
 	client: EditorApiClient,
-	options: CLIRunOptions,
-	onProgress: ProgressFn
+	options: CLIRunOptions
 ): Promise<CLIResult> {
 	const parts = options.command.split(":");
 	const module = parts[1];
@@ -93,7 +85,7 @@ export async function handleTimelineEditingCommand(
 			return await dispatchTimeline(client, action, options);
 		}
 		if (module === "editing") {
-			return await dispatchEditing(client, action, options, onProgress);
+			return await dispatchEditing(client, action, options);
 		}
 		if (module === "track") {
 			return await dispatchTrack(client, action, options);
@@ -982,8 +974,7 @@ async function timelineTrim(
 async function dispatchEditing(
 	client: EditorApiClient,
 	action: string,
-	opts: CLIRunOptions,
-	onProgress: ProgressFn
+	opts: CLIRunOptions
 ): Promise<CLIResult> {
 	switch (action) {
 		case "batch-cuts":
@@ -992,16 +983,6 @@ async function dispatchEditing(
 			return editingDeleteRange(client, opts);
 		case "insert-gap":
 			return editingInsertGap(client, opts);
-		case "auto-edit":
-			return editingAutoEdit(client, opts, onProgress);
-		case "auto-edit-status":
-			return editingAutoEditStatus(client, opts);
-		case "auto-edit-list":
-			return editingAutoEditList(client, opts);
-		case "suggest-cuts":
-			return editingSuggestCuts(client, opts, onProgress);
-		case "suggest-status":
-			return editingSuggestStatus(client, opts);
 		default:
 			return {
 				success: false,
@@ -1090,172 +1071,4 @@ async function editingDeleteRange(
 		body
 	);
 	return { success: true, data: snapped ? { ...data, snapped } : data };
-}
-
-// ---------------------------------------------------------------------------
-// Editing — Auto-Edit
-// ---------------------------------------------------------------------------
-
-/** Handle editing auto edit. */
-async function editingAutoEdit(
-	client: EditorApiClient,
-	opts: CLIRunOptions,
-	onProgress: ProgressFn
-): Promise<CLIResult> {
-	if (!opts.projectId) return { success: false, error: "Missing --project-id" };
-	if (!opts.elementId) return { success: false, error: "Missing --element-id" };
-	if (!opts.mediaId) return { success: false, error: "Missing --media-id" };
-
-	const body: Record<string, unknown> = {
-		elementId: opts.elementId,
-		mediaId: opts.mediaId,
-	};
-	if (opts.removeFillers) body.removeFillers = true;
-	if (opts.removeSilences) body.removeSilences = true;
-	if (opts.dryRun) body.dryRun = true;
-	if (opts.provider) body.provider = opts.provider;
-	if (opts.language) body.language = opts.language;
-	if (opts.threshold !== undefined) body.silenceThreshold = opts.threshold;
-
-	// Async mode with polling
-	if (opts.poll) {
-		const startResult = await client.post<{ jobId: string }>(
-			`/api/claude/timeline/${opts.projectId}/auto-edit/start`,
-			body
-		);
-
-		if (opts.json) jsonPending(startResult.jobId);
-		onProgress({
-			stage: "polling",
-			percent: 0,
-			message: `Auto-edit job ${startResult.jobId} started...`,
-		});
-
-		const result = await client.pollJob(
-			`/api/claude/timeline/${opts.projectId}/auto-edit/jobs/${startResult.jobId}`,
-			{
-				debugTrace: opts.debugTrace === true,
-				interval: (opts.pollInterval ?? 3) * 1000,
-				timeout: (opts.timeout ?? 300) * 1000,
-				onProgress: (job) => {
-					onProgress({
-						stage: "polling",
-						percent: job.progress ?? 0,
-						message: job.message ?? `Status: ${job.status}`,
-					});
-				},
-			}
-		);
-
-		return { success: true, data: result };
-	}
-
-	// Sync mode
-	const data = await client.post(
-		`/api/claude/timeline/${opts.projectId}/auto-edit`,
-		body
-	);
-	return { success: true, data };
-}
-
-/** Handle editing auto edit status. */
-async function editingAutoEditStatus(
-	client: EditorApiClient,
-	opts: CLIRunOptions
-): Promise<CLIResult> {
-	if (!opts.projectId) return { success: false, error: "Missing --project-id" };
-	if (!opts.jobId) return { success: false, error: "Missing --job-id" };
-
-	const data = await client.get(
-		`/api/claude/timeline/${opts.projectId}/auto-edit/jobs/${opts.jobId}`
-	);
-	return { success: true, data };
-}
-
-/** Handle editing auto edit list. */
-async function editingAutoEditList(
-	client: EditorApiClient,
-	opts: CLIRunOptions
-): Promise<CLIResult> {
-	if (!opts.projectId) return { success: false, error: "Missing --project-id" };
-
-	const data = await client.get(
-		`/api/claude/timeline/${opts.projectId}/auto-edit/jobs`
-	);
-	return { success: true, data };
-}
-
-// ---------------------------------------------------------------------------
-// Editing — Suggest Cuts
-// ---------------------------------------------------------------------------
-
-/** Handle editing suggest cuts. */
-async function editingSuggestCuts(
-	client: EditorApiClient,
-	opts: CLIRunOptions,
-	onProgress: ProgressFn
-): Promise<CLIResult> {
-	if (!opts.projectId) return { success: false, error: "Missing --project-id" };
-	if (!opts.mediaId) return { success: false, error: "Missing --media-id" };
-
-	const body: Record<string, unknown> = { mediaId: opts.mediaId };
-	if (opts.provider) body.provider = opts.provider;
-	if (opts.language) body.language = opts.language;
-	if (opts.threshold !== undefined) body.sceneThreshold = opts.threshold;
-	if (opts.includeFillers) body.includeFillers = true;
-	if (opts.includeSilences) body.includeSilences = true;
-	if (opts.includeScenes) body.includeScenes = true;
-
-	// Note: suggest-cuts lives under /analyze/ on the server
-	if (opts.poll) {
-		const startResult = await client.post<{ jobId: string }>(
-			`/api/claude/analyze/${opts.projectId}/suggest-cuts/start`,
-			body
-		);
-
-		if (opts.json) jsonPending(startResult.jobId);
-		onProgress({
-			stage: "polling",
-			percent: 0,
-			message: `Suggest-cuts job ${startResult.jobId} started...`,
-		});
-
-		const result = await client.pollJob(
-			`/api/claude/analyze/${opts.projectId}/suggest-cuts/jobs/${startResult.jobId}`,
-			{
-				interval: (opts.pollInterval ?? 3) * 1000,
-				timeout: (opts.timeout ?? 300) * 1000,
-				onProgress: (job) => {
-					onProgress({
-						stage: "polling",
-						percent: job.progress ?? 0,
-						message: job.message ?? `Status: ${job.status}`,
-					});
-				},
-			}
-		);
-
-		return { success: true, data: result };
-	}
-
-	// Sync mode
-	const data = await client.post(
-		`/api/claude/analyze/${opts.projectId}/suggest-cuts`,
-		body
-	);
-	return { success: true, data };
-}
-
-/** Handle editing suggest status. */
-async function editingSuggestStatus(
-	client: EditorApiClient,
-	opts: CLIRunOptions
-): Promise<CLIResult> {
-	if (!opts.projectId) return { success: false, error: "Missing --project-id" };
-	if (!opts.jobId) return { success: false, error: "Missing --job-id" };
-
-	const data = await client.get(
-		`/api/claude/analyze/${opts.projectId}/suggest-cuts/jobs/${opts.jobId}`
-	);
-	return { success: true, data };
 }

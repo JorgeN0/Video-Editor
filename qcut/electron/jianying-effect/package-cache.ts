@@ -70,7 +70,7 @@ async function clonePackageEntry({
 	budget.files += 1;
 	budget.bytes += metadata.size;
 	if (budget.files > MAX_PACKAGE_FILES || budget.bytes > MAX_PACKAGE_BYTES) {
-		throw new Error("特效包超过 QCut 本机缓存限制。");
+		throw new Error("特效包超过 Offcut 本机缓存限制。");
 	}
 	await copyFile(sourcePath, destinationPath, constants.COPYFILE_FICLONE);
 }
@@ -97,10 +97,10 @@ async function cachePackage({
 		return finalPath;
 	}
 	if (!(await isReadyQCutEffectPackage({ packagePath: sourcePath }))) {
-		throw new Error("本机特效包不完整，无法保存到 QCut 缓存。");
+		throw new Error("本机特效包不完整，无法保存到 Offcut 缓存。");
 	}
 	if (path.resolve(sourcePath) === path.resolve(finalPath)) {
-		throw new Error("QCut 特效缓存目录不完整。");
+		throw new Error("Offcut 特效缓存目录不完整。");
 	}
 
 	await mkdir(path.dirname(finalPath), { recursive: true, mode: 0o700 });
@@ -112,7 +112,7 @@ async function cachePackage({
 			budget: { files: 0, bytes: 0 },
 		});
 		if (!(await isReadyQCutEffectPackage({ packagePath: pendingPath }))) {
-			throw new Error("QCut 特效缓存写入不完整。");
+			throw new Error("Offcut 特效缓存写入不完整。");
 		}
 		if (await isReadyQCutEffectPackage({ packagePath: finalPath })) {
 			return finalPath;

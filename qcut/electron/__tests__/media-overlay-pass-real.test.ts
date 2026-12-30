@@ -7,6 +7,7 @@
  * red box and a half-transparent blue band.
  */
 
+import { REAL_FFMPEG, REAL_FFPROBE } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -18,14 +19,8 @@ import {
 } from "../claude/handlers/claude-export-handler/media-overlay-pass";
 import type { ExportSegment } from "../claude/handlers/claude-export-handler/types";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
-const ffprobePath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffprobe"
-);
+const ffmpegPath = REAL_FFMPEG;
+const ffprobePath = REAL_FFPROBE;
 const tempDir = path.resolve(__dirname, "../../.tmp/media-overlay-pass-test");
 const W = 320;
 const H = 180;

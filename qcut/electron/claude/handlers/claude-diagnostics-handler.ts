@@ -105,8 +105,8 @@ export function analyzeError(
 		];
 		result.suggestedFixes = [
 			"Close other applications that may be using the file",
-			"Run QCut as administrator (Windows) or check file permissions (Mac)",
-			"Check your antivirus settings and whitelist QCut",
+			"Run Offcut as administrator (Windows) or check file permissions (Mac)",
+			"Check your antivirus settings and whitelist Offcut",
 			"Copy the file to a different location and re-import",
 		];
 	}
@@ -136,7 +136,7 @@ export function analyzeError(
 			"Close other applications to free up memory",
 			"Use proxy media (lower resolution) for editing",
 			"Split the project into smaller parts",
-			"Restart QCut to clear memory",
+			"Restart Offcut to clear memory",
 			"Consider upgrading your RAM if this happens frequently",
 		];
 	}
@@ -240,7 +240,7 @@ export function analyzeError(
 		];
 		result.suggestedFixes = [
 			"Try restarting the application",
-			"Check for updates to QCut",
+			"Check for updates to Offcut",
 			"Report this issue on GitHub with the error details",
 		];
 	}

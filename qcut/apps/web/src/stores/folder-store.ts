@@ -122,7 +122,7 @@ interface FolderActions {
 	clearFolders: () => void;
 
 	/**
-	 * Initialize default folders (Videos, Audio, Images, AI Generated) if they don't exist.
+	 * Initialize default folders (Videos, Audio, Images) if they don't exist.
 	 * Called automatically when loading a project.
 	 */
 	initializeDefaultFolders: () => void;
@@ -502,11 +502,6 @@ export const useFolderStore = create<FolderStore>((set, get) => {
 					{ id: DEFAULT_FOLDER_IDS.VIDEOS, name: "Videos", color: "#3b82f6" },
 					{ id: DEFAULT_FOLDER_IDS.AUDIO, name: "Audio", color: "#22c55e" },
 					{ id: DEFAULT_FOLDER_IDS.IMAGES, name: "Images", color: "#f59e0b" },
-					{
-						id: DEFAULT_FOLDER_IDS.AI_GENERATED,
-						name: "AI Generated",
-						color: "#a855f7",
-					},
 				];
 
 			const newFolders: MediaFolder[] = [];

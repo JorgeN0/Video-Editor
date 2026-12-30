@@ -166,7 +166,7 @@ export function generateASS(
 	clips: CaptionElement[],
 	options: ASSGeneratorOptions
 ): string {
-	const { resolution, title = "QCut Export" } = options;
+	const { resolution, title = "Offcut Export" } = options;
 
 	const styleMap = new Map<string, SubtitleStyle>();
 	for (const clip of clips) {

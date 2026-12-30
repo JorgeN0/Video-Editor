@@ -403,7 +403,7 @@ export async function buildCliTimeline({
 					const textId = timeline.addElementToTrack(textTrack, {
 						type: "text",
 						name: "cli-text",
-						content: "QCut CLI export benchmark",
+						content: "Offcut CLI export benchmark",
 						startTime: 0,
 						duration: seconds,
 						trimStart: 0,

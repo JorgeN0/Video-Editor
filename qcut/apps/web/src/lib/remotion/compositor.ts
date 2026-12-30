@@ -1,7 +1,7 @@
 /**
  * Frame Compositor
  *
- * Merges QCut canvas with pre-rendered Remotion frames.
+ * Merges Offcut canvas with pre-rendered Remotion frames.
  * Handles layer ordering, blending modes, and transformations.
  *
  * @module lib/remotion/compositor

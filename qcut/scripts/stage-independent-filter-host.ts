@@ -24,24 +24,24 @@ if (process.platform === "darwin") {
 		INDEPENDENT_FILTER_HOST
 	);
 	await compileIndependentFilterHost({ projectRoot, outputPath });
-	console.log(`Staged QCut independent Metal host: ${outputPath}`);
+	console.log(`Staged Offcut independent Metal host: ${outputPath}`);
 	const effectPath = resolve(projectRoot, "electron/resources/bin", LUMI_HOST);
 	await compileLumiHost({ projectRoot, outputPath: effectPath });
-	console.log(`Staged QCut independent effect host: ${effectPath}`);
+	console.log(`Staged Offcut independent effect host: ${effectPath}`);
 	const softGlowPath = resolve(
 		projectRoot,
 		"electron/resources/bin",
 		SOFT_GLOW_HOST
 	);
 	await compileSoftGlowHost({ projectRoot, outputPath: softGlowPath });
-	console.log(`Staged QCut independent CPU soft glow host: ${softGlowPath}`);
+	console.log(`Staged Offcut independent CPU soft glow host: ${softGlowPath}`);
 	const fogCpuPath = resolve(
 		projectRoot,
 		"electron/resources/bin",
 		FOG_CPU_HOST
 	);
 	await compileFogCpuHost({ projectRoot, outputPath: fogCpuPath });
-	console.log(`Staged QCut Fog C++ reference: ${fogCpuPath}`);
+	console.log(`Staged Offcut Fog C++ reference: ${fogCpuPath}`);
 } else {
-	console.log("Skipping QCut Metal host: macOS only.");
+	console.log("Skipping Offcut Metal host: macOS only.");
 }

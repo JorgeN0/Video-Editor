@@ -44,7 +44,7 @@ export async function getScreenRecordingPermission(
 }
 
 /**
- * Start QCut screen recording via the renderer bridge.
+ * Start Offcut screen recording via the renderer bridge.
  */
 export async function startScreenRecordingForE2E(
 	page: Page,
@@ -73,7 +73,7 @@ export async function startScreenRecordingForE2E(
 }
 
 /**
- * Stop QCut screen recording via the renderer bridge.
+ * Stop Offcut screen recording via the renderer bridge.
  */
 export async function stopScreenRecordingForE2E(
 	page: Page,

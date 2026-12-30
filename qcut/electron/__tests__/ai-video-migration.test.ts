@@ -79,7 +79,7 @@ describe("getAIVideoDir", () => {
 	it("returns Documents-based path with correct structure", () => {
 		const result = getAIVideoDir("test-project");
 		const segments = result.split(path.sep);
-		expect(segments).toContain("QCut");
+		expect(segments).toContain("Offcut");
 		expect(segments).toContain("Projects");
 		expect(segments).toContain("test-project");
 		expect(segments).toContain("media");

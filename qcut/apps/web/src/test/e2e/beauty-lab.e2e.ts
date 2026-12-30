@@ -356,7 +356,7 @@ test("Beauty Lab real native render, verified replay, controls, ZIP and responsi
 		);
 		await lab.getByLabel("对照来源", { exact: true }).click();
 		await page
-			.getByRole("option", { name: "QCut 导出对照", exact: true })
+			.getByRole("option", { name: "Offcut 导出对照", exact: true })
 			.click();
 		await expect(lab.getByRole("status", { name: "实验室状态" })).toContainText(
 			"qcut-export:0"

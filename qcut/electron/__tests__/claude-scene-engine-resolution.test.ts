@@ -70,9 +70,6 @@ vi.mock("node:fs", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("node:fs")>();
 	return { ...actual, existsSync: () => true, mkdirSync: () => undefined };
 });
-vi.mock("../api-key-handler.js", () => ({
-	getDecryptedApiKeys: vi.fn(async () => ({})),
-}));
 
 import {
 	detectScenes,

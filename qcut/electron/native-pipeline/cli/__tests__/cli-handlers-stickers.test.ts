@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import {
 	handleStickerOverlay,
-	handleStickerSearch,
 	type StickerOverlayDependencies,
 } from "../cli-handlers-stickers";
 import { parseCliArgs } from "../cli";
@@ -28,17 +27,7 @@ function baseOptions({
 }
 
 describe("sticker CLI", () => {
-	test("parses grouped search and overlay commands", () => {
-		const search = parseCliArgs([
-			"edit",
-			"sticker-search",
-			"--query",
-			"warning",
-			"--collection",
-			"fluent-emoji",
-			"--limit",
-			"8",
-		]);
+	test("parses the grouped overlay command", () => {
 		const overlay = parseCliArgs([
 			"edit",
 			"sticker-overlay",
@@ -50,61 +39,11 @@ describe("sticker CLI", () => {
 			"enhanced.mp4",
 		]);
 
-		expect(search).toMatchObject({
-			command: "sticker-search",
-			query: "warning",
-			collection: "fluent-emoji",
-			limit: 8,
-		});
 		expect(overlay).toMatchObject({
 			command: "sticker-overlay",
 			input: "video.mp4",
 			plan: "stickers.json",
 			output: "enhanced.mp4",
-		});
-	});
-
-	test("returns structured sticker search results", async () => {
-		const dependencies: StickerOverlayDependencies = {
-			search: async ({ query, collection }) => ({
-				query,
-				collection,
-				total: 1,
-				results: [
-					{
-						id: "fluent-emoji:warning",
-						collection: "fluent-emoji",
-						icon: "warning",
-						name: "Warning",
-						previewUrl: "https://example.test/warning.svg",
-					},
-				],
-			}),
-			materialize: async () => {
-				throw new Error("unexpected materialize");
-			},
-			probeVideo: async () => {
-				throw new Error("unexpected probe");
-			},
-			renderVideo: async () => {
-				throw new Error("unexpected render");
-			},
-		};
-		const result = await handleStickerSearch(
-			{
-				...baseOptions({ command: "sticker-search", outputDir: "/tmp" }),
-				query: "warning",
-				collection: "fluent-emoji",
-			},
-			() => undefined,
-			new AbortController().signal,
-			dependencies
-		);
-
-		expect(result.success).toBe(true);
-		expect(result.data).toMatchObject({
-			total: 1,
-			results: [{ id: "fluent-emoji:warning" }],
 		});
 	});
 
@@ -122,7 +61,7 @@ describe("sticker CLI", () => {
 				version: 1,
 				stickers: [
 					{
-						stickerId: "fluent-emoji:warning",
+						source: "warning.svg",
 						startTime: 1,
 						duration: 1.5,
 						x: 40,
@@ -138,9 +77,6 @@ describe("sticker CLI", () => {
 		);
 		let renderArgs: string[] = [];
 		const dependencies: StickerOverlayDependencies = {
-			search: async () => {
-				throw new Error("unexpected search");
-			},
 			materialize: async ({ item, outputDirectory }) => {
 				const path = join(outputDirectory, "warning.png");
 				writeFileSync(path, "png");
@@ -193,7 +129,7 @@ describe("sticker CLI", () => {
 				version: 1,
 				stickers: [
 					{
-						stickerId: "fluent-emoji-flat:warning",
+						source: "warning.png",
 						startTime: 1,
 						duration: 1,
 						x: 40,
@@ -214,9 +150,6 @@ describe("sticker CLI", () => {
 			() => undefined,
 			new AbortController().signal,
 			{
-				search: async () => {
-					throw new Error("unexpected search");
-				},
 				materialize: async ({ item, outputDirectory }) => {
 					const path = join(outputDirectory, "warning.png");
 					writeFileSync(path, "png");

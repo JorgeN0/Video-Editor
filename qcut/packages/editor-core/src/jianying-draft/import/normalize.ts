@@ -566,7 +566,7 @@ function normalizeSegment({
 		issues.push({
 			code: "FEATURE_OPAQUE",
 			severity: "warning",
-			message: `segment cannot be edited in QCut (${classified.kind})`,
+			message: `segment cannot be edited in Offcut (${classified.kind})`,
 			path: segment.jsonPointer,
 			subjectId: segment.id,
 		});

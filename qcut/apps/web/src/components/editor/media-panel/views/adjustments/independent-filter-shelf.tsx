@@ -30,7 +30,7 @@ export function IndependentFilterShelf({
 		setError("");
 		const api = window.electronAPI?.qcutIndependentFilter;
 		if (!api) {
-			setError("QCut Metal 不可用：需要 macOS 桌面版。");
+			setError("Offcut Metal 不可用：需要 macOS 桌面版。");
 			return;
 		}
 		api
@@ -62,8 +62,8 @@ export function IndependentFilterShelf({
 					type="button"
 					size="icon"
 					variant="text"
-					title="重新检查 QCut Metal"
-					aria-label="重新检查 QCut Metal"
+					title="重新检查 Offcut Metal"
+					aria-label="重新检查 Offcut Metal"
 					onClick={() => setAttempt((value) => value + 1)}
 					onKeyDown={(event) => {
 						if (event.key === "Escape") event.currentTarget.blur();
@@ -91,7 +91,7 @@ export function IndependentFilterShelf({
 			<div className="grid grid-cols-3 gap-2">
 				<button
 					type="button"
-					aria-label="应用 迷雾 QCut Metal"
+					aria-label="应用 迷雾 Offcut Metal"
 					disabled={!settings || !onApplyMultiPass}
 					className="min-w-0 rounded-md border border-border text-left disabled:opacity-50 hover:border-primary focus-visible:outline focus-visible:outline-primary"
 					onClick={() => {
@@ -118,7 +118,7 @@ export function IndependentFilterShelf({
 					</div>
 					<div className="space-y-0.5 p-2 text-xs">
 						<div>迷雾 / Fog</div>
-						<div className="text-muted-foreground">QCut Metal</div>
+						<div className="text-muted-foreground">Offcut Metal</div>
 					</div>
 				</button>
 			</div>

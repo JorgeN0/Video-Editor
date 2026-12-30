@@ -200,7 +200,7 @@ function active(value: number): boolean {
 
 /**
  * Returns the constrained transform, or null when the request is out of the
- * native domain (QCut policy: reject rather than guess).
+ * native domain (Offcut policy: reject rather than guess).
  */
 export function constrainMotion({
 	constraint,

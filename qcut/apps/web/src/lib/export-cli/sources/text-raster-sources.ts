@@ -430,7 +430,7 @@ async function renderJianyingTextRasterJob({
 	const reference = job.element.jianyingTextStyle;
 	const api = window.electronAPI?.jianyingTextRuntime;
 	if (!reference || !api) {
-		throw new Error("剪映原版动态花字渲染仅在 QCut 桌面版中可用");
+		throw new Error("剪映原版动态花字渲染仅在 Offcut 桌面版中可用");
 	}
 	const requestId = `export:${sanitizeSequenceElementId({ elementId: sessionId })}:${sanitizeSequenceElementId({ elementId: job.element.id })}`;
 	let cancellationSent = false;

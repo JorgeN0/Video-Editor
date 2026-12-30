@@ -18,11 +18,9 @@ describe("media-panel store", () => {
 			activeEditSubgroup: "ai-edit",
 			lastTabPerGroup: {
 				media: "media",
-				"ai-create": "ai",
 				agents: "remotion",
 				edit: "word-timeline",
 			},
-			aiActiveTab: "text",
 		});
 	});
 
@@ -40,7 +38,6 @@ describe("media-panel store", () => {
 				"filters",
 				"adjustments",
 				"templates",
-				"digital-human",
 			]);
 		});
 
@@ -85,14 +82,9 @@ describe("media-panel store", () => {
 		it("returns correct group for each tab", () => {
 			expect(getGroupForTab("media")).toBe("media");
 			expect(getGroupForTab("project-folder")).toBe("media");
-			expect(getGroupForTab("ai")).toBe("ai-create");
-			expect(getGroupForTab("text2image")).toBe("ai-create");
-			expect(getGroupForTab("sounds")).toBe("ai-create");
-
 			expect(getGroupForTab("segmentation")).toBe("edit");
 
 			expect(getGroupForTab("word-timeline")).toBe("edit");
-			expect(getGroupForTab("video-edit")).toBe("edit");
 
 			expect(getGroupForTab("text")).toBe("edit");
 			expect(getGroupForTab("stickers")).toBe("edit");
@@ -112,26 +104,26 @@ describe("media-panel store", () => {
 		it("sets activeGroup and restores last tab for that group", () => {
 			const { setActiveGroup } = useMediaPanelStore.getState();
 
-			setActiveGroup("ai-create");
+			setActiveGroup("agents");
 			const state = useMediaPanelStore.getState();
-			expect(state.activeGroup).toBe("ai-create");
-			expect(state.activeTab).toBe("ai"); // default last tab for ai-create
+			expect(state.activeGroup).toBe("agents");
+			expect(state.activeTab).toBe("remotion"); // last tab set for agents
 		});
 
 		it("restores previously used tab when switching back", () => {
 			const store = useMediaPanelStore.getState();
 
-			// Go to ai-create, pick text2image
-			store.setActiveGroup("ai-create");
-			store.setActiveTab("text2image");
+			// Go to agents, pick pty
+			store.setActiveGroup("agents");
+			store.setActiveTab("pty");
 
 			// Switch away to edit
 			store.setActiveGroup("edit");
 			expect(useMediaPanelStore.getState().activeTab).toBe("word-timeline");
 
-			// Switch back to ai-create — should remember text2image
-			store.setActiveGroup("ai-create");
-			expect(useMediaPanelStore.getState().activeTab).toBe("text2image");
+			// Switch back to agents — should remember pty
+			store.setActiveGroup("agents");
+			expect(useMediaPanelStore.getState().activeTab).toBe("pty");
 		});
 	});
 
@@ -149,12 +141,19 @@ describe("media-panel store", () => {
 		it("does not affect other groups in lastTabPerGroup", () => {
 			const { setActiveTab } = useMediaPanelStore.getState();
 
-			setActiveTab("video-edit");
+			setActiveTab("segmentation");
 			const state = useMediaPanelStore.getState();
-			expect(state.lastTabPerGroup.edit).toBe("video-edit");
+			expect(state.lastTabPerGroup.edit).toBe("segmentation");
 			// Other groups unchanged
 			expect(state.lastTabPerGroup.media).toBe("media");
-			expect(state.lastTabPerGroup["ai-create"]).toBe("ai");
+			expect(state.lastTabPerGroup.agents).toBe("remotion");
+		});
+
+		it("falls back to media for a tab that no longer exists", () => {
+			useMediaPanelStore.getState().setActiveTab("ai" as Tab);
+			const state = useMediaPanelStore.getState();
+			expect(state.activeTab).toBe("media");
+			expect(state.activeGroup).toBe("media");
 		});
 	});
 });

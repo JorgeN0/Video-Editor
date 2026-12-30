@@ -13,7 +13,7 @@ import * as os from "os";
 import * as path from "path";
 import * as fs from "fs";
 
-const APP_NAME = "qcut-pipeline";
+const APP_NAME = "offcut-pipeline";
 
 /**
  * Resolve config directory.

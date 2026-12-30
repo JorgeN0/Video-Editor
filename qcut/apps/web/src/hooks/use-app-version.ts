@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 /**
- * Date-based QCut release version (e.g. "2026.07.26.5"), or null while
+ * Date-based Offcut release version (e.g. "2026.07.26.5"), or null while
  * loading and outside Electron.
  */
 export function useAppVersion(): string | null {

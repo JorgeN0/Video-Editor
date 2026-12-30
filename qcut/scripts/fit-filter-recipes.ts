@@ -1,5 +1,5 @@
 /**
- * Fits QCut's filter recipe family to reference LUTs and reports how close it
+ * Fits Offcut's filter recipe family to reference LUTs and reports how close it
  * can get, measured through the real `transformFilterColor` pipeline.
  *
  * A recipe's `polynomialCorrection` is a complete degree-5 polynomial in
@@ -15,7 +15,7 @@
  *     levels of error there — visible the moment a filter meets saturated
  *     graphics.
  *
- * Nothing from the reference cache is copied into QCut; the references are read
+ * Nothing from the reference cache is copied into Offcut; the references are read
  * only to score our own coefficients.
  *
  * Usage: bun run scripts/fit-filter-recipes.ts [--emit <dir>]

@@ -228,7 +228,7 @@ describe("JianYing draft baseline", () => {
 			elementId: element.id,
 			mediaId: verticalMedia.id,
 			message:
-				"Media vertical-video has a different aspect ratio from the project canvas; QCut cover geometry has not yet been verified against CapCut 8.1.",
+				"Media vertical-video has a different aspect ratio from the project canvas; Offcut cover geometry has not yet been verified against CapCut 8.1.",
 			severity: "error",
 			trackId: "vertical-track",
 		});

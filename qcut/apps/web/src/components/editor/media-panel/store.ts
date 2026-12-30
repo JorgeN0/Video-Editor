@@ -6,21 +6,14 @@ import {
 	BlendIcon,
 	LucideIcon,
 	TypeIcon,
-	WandIcon,
-	BotIcon,
-	VolumeXIcon,
 	PaletteIcon,
-	Wand2Icon,
 	ScissorsIcon,
 	Layers,
 	SquareTerminalIcon,
-	MessageSquareIcon,
 	TextSelect,
 	FolderSync,
 	FolderOpenIcon,
 	WrenchIcon,
-	ArrowUpFromLineIcon,
-	ClapperboardIcon,
 	SearchIcon,
 	AudioLinesIcon,
 	CaptionsIcon,
@@ -28,7 +21,6 @@ import {
 	SlidersHorizontalIcon,
 	SlidersVerticalIcon,
 	CodeXmlIcon,
-	UserSquareIcon,
 } from "lucide-react";
 import { create } from "zustand";
 import type { AudioLibrarySectionId } from "@/lib/audio/audio-library-catalog";
@@ -40,44 +32,24 @@ export type Tab =
 	| "mixer"
 	| "captions"
 	| "stickers"
-	| "video-edit"
 	| "effects"
 	| "transitions"
 	| "filters"
 	| "adjustments"
 	| "templates"
-	| "text2image"
 	| "nano-edit"
-	| "ai"
-	| "sounds"
 	| "segmentation"
 	| "remotion"
 	| "hyperframes"
 	| "pty"
 	| "word-timeline"
 	| "project-folder"
-	| "upscale"
-	| "moyin"
-	| "ai-chat"
-	| "digital-human"
 	| "search";
 
 export const tabs: { [key in Tab]: { icon: LucideIcon; label: string } } = {
 	media: {
 		icon: VideoIcon,
 		label: "素材",
-	},
-	text2image: {
-		icon: WandIcon,
-		label: "AI Images",
-	},
-	ai: {
-		icon: BotIcon,
-		label: "AI Video",
-	},
-	upscale: {
-		icon: ArrowUpFromLineIcon,
-		label: "Video Upscale",
 	},
 	"nano-edit": {
 		icon: PaletteIcon,
@@ -102,10 +74,6 @@ export const tabs: { [key in Tab]: { icon: LucideIcon; label: string } } = {
 	stickers: {
 		icon: StickerIcon,
 		label: "贴纸",
-	},
-	"video-edit": {
-		icon: Wand2Icon,
-		label: "Audio Studio",
 	},
 	remotion: {
 		icon: Layers,
@@ -144,10 +112,6 @@ export const tabs: { [key in Tab]: { icon: LucideIcon; label: string } } = {
 		icon: ScissorsIcon,
 		label: "Segment (WIP)",
 	},
-	sounds: {
-		icon: VolumeXIcon,
-		label: "AI Audio",
-	},
 	effects: {
 		icon: SparklesIcon,
 		label: "特效",
@@ -156,27 +120,15 @@ export const tabs: { [key in Tab]: { icon: LucideIcon; label: string } } = {
 		icon: ArrowLeftRightIcon,
 		label: "转场",
 	},
-	moyin: {
-		icon: ClapperboardIcon,
-		label: "Director",
-	},
-	"ai-chat": {
-		icon: MessageSquareIcon,
-		label: "AI Chat",
-	},
 	search: {
 		icon: SearchIcon,
 		label: "Search",
-	},
-	"digital-human": {
-		icon: UserSquareIcon,
-		label: "数字人",
 	},
 };
 
 // --- Tab Groups ---
 
-export type TabGroup = "media" | "ai-create" | "agents" | "edit";
+export type TabGroup = "media" | "agents" | "edit";
 
 export type EditSubgroup = "ai-edit" | "manual-edit";
 
@@ -194,8 +146,8 @@ export interface TabGroupDef {
 
 const editSubgroups: Record<EditSubgroup, Subgroup> = {
 	"ai-edit": {
-		label: "AI Assist",
-		tabs: ["word-timeline", "upscale", "video-edit", "segmentation"],
+		label: "Smart tools",
+		tabs: ["word-timeline", "segmentation"],
 	},
 	"manual-edit": {
 		label: "Manual Edit",
@@ -210,7 +162,6 @@ const editSubgroups: Record<EditSubgroup, Subgroup> = {
 			"filters",
 			"adjustments",
 			"templates",
-			"digital-human",
 		],
 	},
 };
@@ -227,21 +178,15 @@ export const STANDARD_EDITOR_TABS = [
 	"filters",
 	"adjustments",
 	"templates",
-	"digital-human",
 ] as const satisfies readonly Tab[];
 
 export type StandardEditorTab = (typeof STANDARD_EDITOR_TABS)[number];
 export type SoundsPanelTab = AudioLibrarySectionId;
 
 /** Collapsible groups in the sounds panel sidebar (Jianying-style). */
-export type AudioSidebarGroupId = "my" | "folders" | "music" | "sfx" | "lab";
+export type AudioSidebarGroupId = "my" | "folders" | "music" | "sfx";
 
 export const tabGroups: { [key in TabGroup]: TabGroupDef } = {
-	"ai-create": {
-		icon: SparklesIcon,
-		label: "Create",
-		tabs: ["ai", "text2image", "moyin", "sounds"],
-	},
 	edit: {
 		icon: ScissorsIcon,
 		label: "Edit",
@@ -259,7 +204,7 @@ export const tabGroups: { [key in TabGroup]: TabGroupDef } = {
 	agents: {
 		icon: WrenchIcon,
 		label: "Agents",
-		tabs: ["nano-edit", "ai-chat", "pty", "remotion", "hyperframes"],
+		tabs: ["nano-edit", "pty", "remotion", "hyperframes"],
 	},
 };
 
@@ -295,12 +240,6 @@ interface MediaPanelStore {
 
 	lastTabPerGroup: Record<TabGroup, Tab>;
 
-	// AI-specific state
-	aiActiveTab: "text" | "image" | "avatar" | "upscale" | "angles";
-	setAiActiveTab: (
-		tab: "text" | "image" | "avatar" | "upscale" | "angles"
-	) => void;
-
 	activeSoundsTab: SoundsPanelTab;
 	setActiveSoundsTab: (tab: SoundsPanelTab) => void;
 
@@ -316,7 +255,6 @@ interface MediaPanelStore {
 
 const defaultLastTabPerGroup: Record<TabGroup, Tab> = {
 	media: "media",
-	"ai-create": "ai",
 	agents: "nano-edit",
 	edit: "word-timeline",
 };
@@ -324,14 +262,16 @@ const defaultLastTabPerGroup: Record<TabGroup, Tab> = {
 export const useMediaPanelStore = create<MediaPanelStore>((set) => ({
 	activeGroup: "media",
 	setActiveGroup: (group) =>
-		set((state) => ({
-			activeGroup: group,
-			activeTab: state.lastTabPerGroup[group],
-		})),
+		set((state) => {
+			// Callers outside the app (bridges, debug eval) can ask for a removed group.
+			const activeGroup = group in tabGroups ? group : "media";
+			return { activeGroup, activeTab: state.lastTabPerGroup[activeGroup] };
+		}),
 
 	activeTab: "media",
-	setActiveTab: (tab) =>
+	setActiveTab: (requested) =>
 		set((state) => {
+			const tab = requested in tabs ? requested : "media";
 			const group = getGroupForTab(tab);
 			const editSubgroup =
 				group === "edit" ? getEditSubgroupForTab(tab) : undefined;
@@ -357,9 +297,6 @@ export const useMediaPanelStore = create<MediaPanelStore>((set) => ({
 
 	lastTabPerGroup: { ...defaultLastTabPerGroup },
 
-	// AI-specific state defaults
-	aiActiveTab: "text",
-	setAiActiveTab: (tab) => set({ aiActiveTab: tab }),
 	activeSoundsTab: "music-latest",
 	setActiveSoundsTab: (activeSoundsTab) => set({ activeSoundsTab }),
 
@@ -369,7 +306,6 @@ export const useMediaPanelStore = create<MediaPanelStore>((set) => ({
 		folders: false,
 		music: false,
 		sfx: true,
-		lab: false,
 	},
 	setAudioGroupCollapsed: ({ group, collapsed }) =>
 		set((state) => ({

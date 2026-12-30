@@ -353,7 +353,7 @@ describe("Default Folder Auto-Creation", () => {
 		).toBeDefined();
 		expect(
 			folders.find((f) => f.id === DEFAULT_FOLDER_IDS.AI_GENERATED)
-		).toBeDefined();
+		).toBeUndefined();
 	});
 
 	it("should have correct names and colors for default folders", async () => {
@@ -376,12 +376,6 @@ describe("Default Folder Auto-Creation", () => {
 		);
 		expect(imagesFolder?.name).toBe("Images");
 		expect(imagesFolder?.color).toBe("#f59e0b");
-
-		const aiFolder = folders.find(
-			(f) => f.id === DEFAULT_FOLDER_IDS.AI_GENERATED
-		);
-		expect(aiFolder?.name).toBe("AI Generated");
-		expect(aiFolder?.color).toBe("#a855f7");
 	});
 
 	it("should not duplicate default folders if they already exist", async () => {
@@ -405,7 +399,7 @@ describe("Default Folder Auto-Creation", () => {
 		);
 
 		expect(videoFolders).toHaveLength(1); // No duplicates
-		expect(folders.length).toBe(4); // 1 existing + 3 new
+		expect(folders.length).toBe(3); // 1 existing + 2 new
 	});
 
 	it("should set default folders as expanded and at root level", async () => {
@@ -432,8 +426,28 @@ describe("Default Folder Auto-Creation", () => {
 				expect.objectContaining({ id: DEFAULT_FOLDER_IDS.VIDEOS }),
 				expect.objectContaining({ id: DEFAULT_FOLDER_IDS.AUDIO }),
 				expect.objectContaining({ id: DEFAULT_FOLDER_IDS.IMAGES }),
-				expect.objectContaining({ id: DEFAULT_FOLDER_IDS.AI_GENERATED }),
 			])
 		);
+	});
+
+	it("should keep an existing AI Generated folder from an older project", async () => {
+		mockLoadFolders.mockResolvedValue([
+			{
+				id: DEFAULT_FOLDER_IDS.AI_GENERATED,
+				name: "AI Generated",
+				parentId: null,
+				isExpanded: true,
+				createdAt: 1,
+				updatedAt: 1,
+			},
+		]);
+
+		await useFolderStore.getState().loadFolders("test-project-123");
+
+		expect(
+			useFolderStore
+				.getState()
+				.folders.filter((f) => f.id === DEFAULT_FOLDER_IDS.AI_GENERATED)
+		).toHaveLength(1);
 	});
 });

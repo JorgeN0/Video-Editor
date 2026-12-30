@@ -61,7 +61,7 @@ Probe the editable master and every selected clip before conversion. Record
 duration, dimensions, frame rate, pixel format, color primaries, transfer,
 matrix, and audio streams.
 
-Use QCut's bundled FFmpeg 8 when color-managed conversion is required. Confirm the
+Use Offcut's bundled FFmpeg 8 when color-managed conversion is required. Confirm the
 binary with `ffmpeg -version`; do not silently fall back to an older system build
 that lacks the same `zscale` behavior.
 

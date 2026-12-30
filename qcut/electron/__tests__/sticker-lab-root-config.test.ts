@@ -70,7 +70,7 @@ describe("persistent Sticker Lab root", () => {
 			})
 		).toMatchObject({
 			source: "default",
-			rootPath: path.join(library, "QCut Sticker Lab"),
+			rootPath: path.join(library, "Offcut Sticker Lab"),
 		});
 	});
 

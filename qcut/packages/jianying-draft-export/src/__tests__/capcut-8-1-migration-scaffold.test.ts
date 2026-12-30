@@ -19,7 +19,7 @@ function createOptions({
 		createdAtMicroseconds: 1_700_000_000_000_000,
 		draftFolderName: "qcut-migration",
 		draftId: DRAFT_ID,
-		draftName: "QCut Migration",
+		draftName: "Offcut Migration",
 		durationMicroseconds: 4_000_000,
 		finalBundleRootPath,
 		projectId: PROJECT_ID,

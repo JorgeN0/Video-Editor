@@ -140,9 +140,7 @@ export function resolveQCutCliUserDataDirectory({
 		(segment, index) =>
 			segment === "dist" && modulePathSegments[index + 1] === "electron"
 	);
-	const productDirectory = isCompiledElectronRuntime
-		? "QCut AI Video Editor"
-		: "qcut";
+	const productDirectory = isCompiledElectronRuntime ? "Offcut" : "qcut";
 	if (platform === "darwin") {
 		return pathApi.join(
 			homeDirectory,

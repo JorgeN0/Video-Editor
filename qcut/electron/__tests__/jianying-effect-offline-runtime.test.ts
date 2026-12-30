@@ -113,7 +113,7 @@ afterEach(async () => {
 	);
 });
 
-describe("QCut effect offline runtime", () => {
+describe("Offcut effect offline runtime", () => {
 	it.skipIf(process.platform !== "darwin")(
 		"keeps an independent runtime after its sources disappear",
 		async () => {

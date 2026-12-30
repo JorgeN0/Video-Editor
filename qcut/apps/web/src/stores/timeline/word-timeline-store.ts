@@ -7,7 +7,6 @@
  * @module stores/word-timeline-store
  */
 
-import { platform } from "@qcut/platform-core";
 import { create } from "zustand";
 import type {
 	WordTimelineData,
@@ -16,17 +15,9 @@ import type {
 	RawWordItem,
 	WordFilterState,
 } from "@/types/word-timeline";
+import { isFillerWord } from "@/lib/captions/workbench";
 import { WORD_FILTER_STATE } from "@/types/word-timeline";
 import { retimeLyricsWords } from "@/lib/audio/audio-lyrics";
-
-interface AnalyzeFillersResponse {
-	filteredWordIds: Array<{
-		id: string;
-		reason: string;
-		scope?: "word" | "sentence";
-	}>;
-	provider?: "openrouter" | "gemini" | "anthropic" | "pattern";
-}
 
 interface FilterHistoryChange {
 	id: string;
@@ -40,8 +31,6 @@ interface WordTimelineState {
 	selectedWordId: string | null;
 	isLoading: boolean;
 	error: string | null;
-	isAnalyzing: boolean;
-	analysisError: string | null;
 	filterHistory: FilterHistoryChange[][];
 }
 
@@ -70,7 +59,7 @@ interface WordTimelineActions {
 		},
 		fileName: string
 	) => Promise<void>;
-	analyzeFillers: () => Promise<void>;
+	analyzeFillers: () => void;
 	selectWord: (wordId: string | null) => void;
 	setFilterState: (wordId: string, filterState: WordFilterState) => void;
 	cycleFilterState: (wordId: string) => void;
@@ -105,8 +94,6 @@ const initialState: WordTimelineState = {
 	selectedWordId: null,
 	isLoading: false,
 	error: null,
-	isAnalyzing: false,
-	analysisError: null,
 	filterHistory: [],
 };
 
@@ -319,7 +306,6 @@ export const useWordTimelineStore = create<WordTimelineStore>((set, get) => ({
 				selectedWordId: null,
 				isLoading: false,
 				error: null,
-				analysisError: null,
 				filterHistory: [],
 			});
 		} catch (error) {
@@ -351,7 +337,6 @@ export const useWordTimelineStore = create<WordTimelineStore>((set, get) => ({
 				selectedWordId: null,
 				isLoading: false,
 				error: null,
-				analysisError: null,
 				filterHistory: [],
 			});
 		} catch (error) {
@@ -383,11 +368,10 @@ export const useWordTimelineStore = create<WordTimelineStore>((set, get) => ({
 				selectedWordId: null,
 				isLoading: false,
 				error: null,
-				analysisError: null,
 				filterHistory: [],
 			});
 
-			await get().analyzeFillers();
+			get().analyzeFillers();
 		} catch (error) {
 			const message =
 				error instanceof Error
@@ -397,72 +381,39 @@ export const useWordTimelineStore = create<WordTimelineStore>((set, get) => ({
 		}
 	},
 
-	analyzeFillers: async () => {
+	analyzeFillers: () => {
 		const { data } = get();
 		if (!data) {
 			return;
 		}
 
-		set({ isAnalyzing: true, analysisError: null });
-		try {
-			const analyzer = platform().analyzeFillers;
-			if (!analyzer) {
-				set({ isAnalyzing: false });
-				return;
+		const words = data.words.map((word) => {
+			const isUserOverride =
+				word.filterState === WORD_FILTER_STATE.USER_REMOVE ||
+				word.filterState === WORD_FILTER_STATE.USER_KEEP;
+			if (isUserOverride) {
+				return word;
 			}
 
-			const result = (await analyzer({
-				words: data.words,
-				languageCode: data.language_code || "unknown",
-			})) as AnalyzeFillersResponse;
-
-			const reasonById = new Map<string, string>();
-			for (const item of result.filteredWordIds || []) {
-				if (!item.id) {
-					continue;
-				}
-				reasonById.set(item.id, item.reason || "AI suggestion");
-			}
-
-			const words = data.words.map((word) => {
-				const reason = reasonById.get(word.id);
-				const isUserOverride =
-					word.filterState === WORD_FILTER_STATE.USER_REMOVE ||
-					word.filterState === WORD_FILTER_STATE.USER_KEEP;
-				if (isUserOverride) {
+			if (word.type !== "word" || !isFillerWord({ text: word.text })) {
+				if (word.filterState !== WORD_FILTER_STATE.AI) {
 					return word;
 				}
-
-				if (!reason) {
-					if (word.filterState !== WORD_FILTER_STATE.AI) {
-						return word;
-					}
-					return {
-						...word,
-						filterState: WORD_FILTER_STATE.NONE,
-						filterReason: undefined,
-					};
-				}
-
 				return {
 					...word,
-					filterState: WORD_FILTER_STATE.AI,
-					filterReason: reason,
+					filterState: WORD_FILTER_STATE.NONE,
+					filterReason: undefined,
 				};
-			});
+			}
 
-			set({
-				data: { ...data, words },
-				isAnalyzing: false,
-			});
-		} catch (error) {
-			const message =
-				error instanceof Error ? error.message : "AI analysis failed";
-			set({
-				isAnalyzing: false,
-				analysisError: message,
-			});
-		}
+			return {
+				...word,
+				filterState: WORD_FILTER_STATE.AI,
+				filterReason: "filler word",
+			};
+		});
+
+		set({ data: { ...data, words } });
 	},
 
 	selectWord: (wordId: string | null) => {
@@ -586,13 +537,12 @@ export const useWordTimelineStore = create<WordTimelineStore>((set, get) => ({
 			set({
 				data: { ...data, words },
 				filterHistory: [],
-				analysisError: null,
 			});
-			await get().analyzeFillers();
+			get().analyzeFillers();
 		} catch (error) {
 			const message =
 				error instanceof Error ? error.message : "Failed to reset filters";
-			set({ analysisError: message });
+			set({ error: message });
 		}
 	},
 
@@ -658,9 +608,7 @@ export const useWordTimelineStore = create<WordTimelineStore>((set, get) => ({
 		set({
 			...snapshot,
 			isLoading: false,
-			isAnalyzing: false,
 			error: null,
-			analysisError: null,
 		});
 	},
 

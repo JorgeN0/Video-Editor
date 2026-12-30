@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseCleanAudioOptions } from "../../autoclip/clean-audio-runner.js";
+import { parseCleanAudioOptions } from "../../editorial/clean-audio-runner.js";
 import { parseCliArgs } from "../cli.js";
 
 describe("parseCliArgs — clean-audio flags", () => {

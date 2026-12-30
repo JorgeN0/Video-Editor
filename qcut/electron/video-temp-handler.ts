@@ -46,7 +46,7 @@ export async function saveVideoToTemp(
 		);
 	}
 
-	const tempDir = path.join(app.getPath("temp"), "qcut-videos");
+	const tempDir = path.join(app.getPath("temp"), "offcut-videos");
 
 	// Check available disk space (optional but recommended)
 	try {
@@ -108,7 +108,7 @@ export async function saveVideoToTemp(
  * @param sessionId - Session ID to clean up
  */
 export async function cleanupVideoFiles(sessionId: string): Promise<void> {
-	const tempDir = path.join(app.getPath("temp"), "qcut-videos");
+	const tempDir = path.join(app.getPath("temp"), "offcut-videos");
 
 	// Check if directory exists asynchronously
 	try {
@@ -136,7 +136,7 @@ export async function cleanupVideoFiles(sessionId: string): Promise<void> {
  * Clean up all video temp files (called on app quit)
  */
 export async function cleanupAllVideoFiles(): Promise<void> {
-	const tempDir = path.join(app.getPath("temp"), "qcut-videos");
+	const tempDir = path.join(app.getPath("temp"), "offcut-videos");
 
 	try {
 		await fs.promises.access(tempDir, fs.constants.F_OK);

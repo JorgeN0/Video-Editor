@@ -8,7 +8,6 @@
  */
 
 import type { CLIRunOptions, CLIResult } from "./cli-runner/types.js";
-import { readHiddenInput } from "./interactive.js";
 import { createEditorClient } from "../editor/editor-api-client.js";
 import type { EditorApiClient } from "../editor/editor-api-client.js";
 import {
@@ -28,7 +27,6 @@ import { handleTimelineEditingCommand } from "../editor/editor-handlers-timeline
 import { handleAnalysisCommand } from "../editor/editor-handlers-analysis.js";
 import { handleCaptionsCommand } from "../editor/editor-handlers-captions.js";
 import { handleTransactionCommand } from "../editor/editor-handlers-transaction.js";
-import { handleUpdatesCommand } from "../editor/editor-handlers-updates.js";
 import { handleHistoryStep } from "../editor/editor-handlers-history.js";
 import { handleBeatsCommand } from "../editor/editor-handlers-beats.js";
 import { handleGenerateExportCommand } from "../editor/editor-handlers-generate.js";
@@ -60,7 +58,6 @@ import {
 import { resolveEditorInstance } from "./instance-selection.js";
 import { ensureEditorProjectReady } from "../editor/editor-project-readiness.js";
 import { runEditorDemo } from "./editor-demo-run.js";
-import { handleStudioCommand } from "../editor/editor-handlers-studio.js";
 import {
 	moveScreenshot,
 	resolveScreenshotOutputPath,
@@ -238,11 +235,11 @@ export async function handleEditorCommand(
 		// Track the port we actually health-probed so the "not running"
 		// error message doesn't lie about which URL failed after
 		// auto-spawn picks a dynamic port.
-		let effectivePort = options.port ?? process.env.QCUT_API_PORT ?? "8765";
+		let effectivePort = options.port ?? process.env.QCUT_API_PORT ?? "8795";
 
 		// Phase 2 auto-spawn: for `editor:screen-recording:*` only, try to
 		// launch a hidden headless recorder so the command works without
-		// the user needing to open QCut. Opt-out via `--no-auto-launch`.
+		// the user needing to open Offcut. Opt-out via `--no-auto-launch`.
 		if (
 			!healthy &&
 			!options.noAutoLaunch &&
@@ -251,14 +248,14 @@ export async function handleEditorCommand(
 			onProgress({
 				stage: "launching-headless",
 				percent: 0,
-				message: "QCut not running — launching headless recorder...",
+				message: "Offcut not running — launching headless recorder...",
 			});
 			try {
 				const { port: daemonPort } = await ensureHeadlessDaemon();
-				// The daemon may have bound a dynamic port (8765 was busy),
+				// The daemon may have bound a dynamic port (8795 was busy),
 				// so re-create the client against the actual port before
 				// re-checking health — otherwise we'd retry the stale port
-				// and report "QCut not running" while the daemon is alive.
+				// and report "Offcut not running" while the daemon is alive.
 				// Reassigning `client` (declared `let` above) so all
 				// downstream dispatches in this handler hit the live port.
 				effectivePort = String(daemonPort);
@@ -282,7 +279,7 @@ export async function handleEditorCommand(
 			const host = options.host ?? process.env.QCUT_API_HOST ?? "127.0.0.1";
 			return {
 				success: false,
-				error: `QCut editor not running at http://${host}:${effectivePort}\nStart QCut with: bun run electron:dev`,
+				error: `Offcut editor not running at http://${host}:${effectivePort}\nStart Offcut with: bun run electron:dev`,
 			};
 		}
 		markSessionHealthChecked();
@@ -293,9 +290,6 @@ export async function handleEditorCommand(
 	const module = parts[1];
 
 	try {
-		if (module === "studio") {
-			return await handleStudioCommand({ client, options, signal });
-		}
 		if (module === "jianying-transition") {
 			return await handleJianyingTransitionCommand({ options, signal });
 		}
@@ -304,9 +298,6 @@ export async function handleEditorCommand(
 		}
 		const result = await (async (): Promise<CLIResult> => {
 			switch (module) {
-				case "auth":
-					return await handleAuthCommand(client, options);
-
 				case "health":
 					return await handleEditorHealth(client, options);
 
@@ -319,26 +310,18 @@ export async function handleEditorCommand(
 				case "track":
 				case "mix":
 				case "element":
-					return await handleTimelineEditingCommand(
-						client,
-						options,
-						onProgress
-					);
+					return await handleTimelineEditingCommand(client, options);
 
 				case "analyze":
-				case "transcribe":
-					return await handleAnalysisCommand(client, options, onProgress);
+					return await handleAnalysisCommand(client, options);
 
 				case "captions":
 					return await handleCaptionsCommand(client, options);
 				case "transaction":
 					return await handleTransactionCommand(client, options);
-				case "updates":
-					return await handleUpdatesCommand(client, options);
 				case "beats":
 					return await handleBeatsCommand(client, options);
 
-				case "generate":
 				case "export":
 				case "diagnostics":
 				case "mcp":
@@ -406,19 +389,13 @@ export async function handleEditorCommand(
 				case "errors":
 					return await handleErrorsCommand({ client, options, signal });
 
-				case "moyin":
-					return await handleMoyinCommand(client, options);
-
-				case "novel":
-					return await handleNovelCommand(client, options, onProgress);
-
 				case "screenshot":
 					return await handleScreenshotCommand(client, options);
 
 				default:
 					return {
 						success: false,
-						error: `Unknown editor module: ${module}. Available: auth, health, media, project, timeline, editing, track, element, analyze, transcribe, captions, transaction, search, generate, export, diagnostics, mcp, remotion, sticker, transition-lab, jianying-transition, navigator, screen-recording, ui, snapshot, pointer, keyboard, demo, diff, session, console, errors, moyin, novel, screenshot, undo, redo, state`,
+						error: `Unknown editor module: ${module}. Available: auth, health, media, project, timeline, editing, track, element, analyze, captions, transaction, search, export, diagnostics, mcp, remotion, sticker, transition-lab, jianying-transition, navigator, screen-recording, ui, snapshot, pointer, keyboard, demo, diff, session, console, errors, screenshot, undo, redo, state`,
 					};
 			}
 		})();
@@ -530,7 +507,8 @@ async function handleNavigatorCommand(
 				return {
 					success: false,
 					error:
-						data.error ?? `QCut could not open project '${options.projectId}'`,
+						data.error ??
+						`Offcut could not open project '${options.projectId}'`,
 					data,
 				};
 			}
@@ -719,7 +697,7 @@ async function handleUiCommand(
 				return {
 					success: false,
 					error:
-						"Missing --panel. Available: media, text, audio, mixer, stickers, video-edit, effects, transitions, filters, text2image, nano-edit, ai, sounds, segmentation, remotion, pty, word-timeline, project-folder, upscale, moyin, ai-chat. Aliases: terminal, skills, library, ai-video, ai-images, audio-studio, smart-speech, project. Use --tab for moyin inner tabs: overview (structure), characters, scenes, shots, generate",
+						"Missing --panel. Available: media, text, audio, mixer, stickers, video-edit, effects, transitions, filters, segmentation, remotion, pty, word-timeline, project-folder. Aliases: terminal, library, audio-studio, project",
 				};
 			}
 			const body: Record<string, string> = { panel };
@@ -763,226 +741,8 @@ async function handleUiCommand(
 }
 
 /**
- * Handle `editor:moyin:*` commands.
- * - `set-script` — push script text into the moyin textarea
- * - `parse` — trigger the "Parse Script" button
- * - `status` — poll pipeline progress
- */
-async function handleMoyinCommand(
-	client: EditorApiClient,
-	options: CLIRunOptions
-): Promise<CLIResult> {
-	const parts = options.command.split(":");
-	const action = parts[2]; // "set-script", "parse", "status"
-
-	switch (action) {
-		case "set-script": {
-			if (options.text && options.script) {
-				return {
-					success: false,
-					error:
-						"--text and --script are mutually exclusive. Use --text for inline text or --script for a file path.",
-				};
-			}
-			if (!options.text && !options.script) {
-				return {
-					success: false,
-					error:
-						"Missing --text or --script. Provide script text inline or as a file path.",
-				};
-			}
-			// If --script is a file path, read it
-			let scriptText = options.text ?? "";
-			if (options.script) {
-				try {
-					const fs = await import("node:fs/promises");
-					scriptText = await fs.readFile(options.script, "utf-8");
-				} catch (error) {
-					const reason = error instanceof Error ? error.message : String(error);
-					return {
-						success: false,
-						error: `Failed to read script file: ${options.script}. ${reason}`,
-					};
-				}
-			}
-			const data = await client.post("/api/claude/moyin/set-script", {
-				text: scriptText,
-			});
-			return { success: true, data };
-		}
-		case "parse": {
-			const payload: Record<string, unknown> = {};
-			if (typeof options.model === "string" && options.model.length > 0) {
-				payload.model = options.model;
-			}
-			const data = await client.post("/api/claude/moyin/parse", payload);
-			return { success: true, data };
-		}
-		case "status": {
-			const data = await client.get("/api/claude/moyin/status");
-			return { success: true, data };
-		}
-		case "export": {
-			const data = await client.get("/api/claude/moyin/export");
-			const fs = await import("node:fs/promises");
-			const path = await import("node:path");
-			const os = await import("node:os");
-			// Default: ~/Documents/QCut/exports/moyin-export-{timestamp}.json
-			let outputPath = options.output;
-			if (!outputPath) {
-				const docsDir = path.join(os.homedir(), "Documents", "QCut", "exports");
-				const ts = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-				outputPath = path.join(docsDir, `moyin-export-${ts}.json`);
-			}
-			try {
-				const absPath = path.resolve(outputPath);
-				await fs.mkdir(path.dirname(absPath), { recursive: true });
-				await fs.writeFile(absPath, JSON.stringify(data, null, 2));
-				const exportData =
-					typeof data === "object" && data !== null ? data : {};
-				return {
-					success: true,
-					data: {
-						...(exportData as Record<string, unknown>),
-						exportedTo: absPath,
-					},
-				};
-			} catch (error) {
-				const reason = error instanceof Error ? error.message : String(error);
-				return {
-					success: false,
-					error: `Failed to write export file: ${outputPath}. ${reason}`,
-				};
-			}
-		}
-		case "generate": {
-			if (!options.idea) {
-				return {
-					success: false,
-					error:
-						"Missing --idea. Provide a description/idea for script generation.",
-				};
-			}
-			const body: Record<string, string> = { idea: options.idea };
-			if (options.genre) body.genre = options.genre;
-			if (options.targetDuration) body.targetDuration = options.targetDuration;
-			const data = await client.post("/api/claude/moyin/generate", body);
-			return { success: true, data };
-		}
-		default:
-			return {
-				success: false,
-				error: `Unknown moyin action: ${action}. Available: set-script, parse, status, export, generate`,
-			};
-	}
-}
-
-/**
- * Handle `editor:novel:parse` command.
- * Sends novel text to the running editor for parsing via HTTP,
- * using ndjson streaming to show step-by-step progress.
- */
-async function handleNovelCommand(
-	client: EditorApiClient,
-	options: CLIRunOptions,
-	onProgress: ProgressFn
-): Promise<CLIResult> {
-	const parts = options.command.split(":");
-	const action = parts[2]; // "parse"
-
-	switch (action) {
-		case "parse": {
-			let text: string;
-			let source: string;
-
-			if (options.example) {
-				const { EXAMPLE_NOVEL_EN } = await import(
-					"../../moyin/novel-parse-example.js"
-				);
-				text = EXAMPLE_NOVEL_EN;
-				source = "built-in example";
-			} else if (options.input) {
-				try {
-					const fs = await import("node:fs/promises");
-					text = await fs.readFile(options.input, "utf-8");
-				} catch (error) {
-					const reason = error instanceof Error ? error.message : String(error);
-					return {
-						success: false,
-						error: `Failed to read input file: ${options.input}. ${reason}`,
-					};
-				}
-				source = options.input;
-			} else {
-				return {
-					success: false,
-					error:
-						"Missing --input or --example. Provide a novel text file or use --example to try the built-in demo.",
-				};
-			}
-
-			if (!text.trim()) {
-				return { success: false, error: "Input file is empty." };
-			}
-
-			onProgress({
-				stage: "novel-parse",
-				percent: 5,
-				message: `Read ${text.length} chars from ${source}`,
-			});
-
-			const body: Record<string, unknown> = {
-				text,
-				language: options.language ?? "auto",
-				stream: true,
-			};
-			if (options.maxClips != null) body.maxClips = options.maxClips;
-
-			const data = await client.postStream(
-				"/api/claude/novel/parse",
-				body,
-				(line) => {
-					try {
-						const msg = JSON.parse(line);
-						if (msg.type === "progress") {
-							onProgress({
-								stage: msg.step,
-								percent: msg.percent,
-								message: msg.message,
-							});
-						}
-					} catch {}
-				}
-			);
-
-			// Write to output file if specified
-			if (options.output) {
-				const fs = await import("node:fs/promises");
-				await fs.writeFile(
-					options.output,
-					JSON.stringify(data, null, 2),
-					"utf-8"
-				);
-				return {
-					success: true,
-					data: { message: `Wrote ${options.output}`, result: data },
-					outputPath: options.output,
-				};
-			}
-
-			return { success: true, data };
-		}
-		default:
-			return {
-				success: false,
-				error: `Unknown novel action: ${action}. Available: parse`,
-			};
-	}
-}
-
-/**
  * Handle `editor:screenshot:*` commands.
- * - `capture` — take a screenshot of the QCut window
+ * - `capture` — take a screenshot of the Offcut window
  */
 async function handleScreenshotCommand(
 	client: EditorApiClient,
@@ -1019,80 +779,4 @@ async function handleScreenshotCommand(
 				error: `Unknown screenshot action: ${action}. Available: capture`,
 			};
 	}
-}
-
-/**
- * Handle `editor:auth:*` commands.
- * - `token` — get or set the current auth token
- * - `activate` — set token and activate license
- * - `logout` — clear the auth token
- */
-/** Exported for tests; dispatched from handleEditorCommand. */
-export async function handleAuthCommand(
-	client: EditorApiClient,
-	options: CLIRunOptions
-): Promise<CLIResult> {
-	const parts = options.command.split(":");
-	const action = parts[2];
-
-	switch (action) {
-		case "token": {
-			const newToken = options.fromStdin
-				? await readAuthTokenInput()
-				: options.set;
-			if (options.fromStdin && !newToken) {
-				return { success: false, error: "No auth token was entered" };
-			}
-			if (newToken) {
-				const data = await client.post("/api/claude/auth/token", {
-					token: newToken,
-				});
-				return { success: true, data };
-			}
-			const data = await client.get<{ token: string; authenticated: boolean }>(
-				"/api/claude/auth/token"
-			);
-			if (!options.reveal && data.token) {
-				data.token = maskAuthToken(data.token);
-			}
-			return { success: true, data };
-		}
-		case "activate": {
-			const token = options.fromStdin
-				? await readAuthTokenInput()
-				: options.token;
-			if (!token) {
-				return {
-					success: false,
-					error: "Missing --token (or pass --from-stdin to enter it hidden)",
-				};
-			}
-			const data = await client.post("/api/claude/auth/activate", {
-				token,
-			});
-			return { success: true, data };
-		}
-		case "logout": {
-			const data = await client.delete("/api/claude/auth/token");
-			return { success: true, data };
-		}
-		default:
-			return {
-				success: false,
-				error: `Unknown auth action: ${action}. Available: token, activate, logout`,
-			};
-	}
-}
-
-/** Keep the token off argv: hidden prompt on a TTY, raw stdin when piped. */
-async function readAuthTokenInput(): Promise<string> {
-	return (await readHiddenInput("Enter auth token: ")).trim();
-}
-
-/** Show only the ends of long tokens and nothing of short ones. */
-function maskAuthToken(token: string): string {
-	if (token.length > 8) {
-		return `${token.substring(0, 4)}...${token.substring(token.length - 4)}`;
-	}
-	return "****";
 }

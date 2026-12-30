@@ -1,7 +1,7 @@
 /**
  * Filter Provenance Check (FLP-008)
  *
- * QCut's interop features may DISCOVER and USE the user's locally installed
+ * Offcut's interop features may DISCOVER and USE the user's locally installed
  * Jianying/CapCut runtime (draft export, font preflight, the filter-lab
  * oracle). What they must never do is REDISTRIBUTE it: no private runtime
  * binary, segmentation model, effect package, or cache database may be
@@ -131,7 +131,7 @@ export function checkBuildManifest(build: {
 				rule: rule.rule,
 				subject: entry,
 				why: rule.why,
-				fix: "Ship only QCut-owned resources (resources/, electron/resources/, build/).",
+				fix: "Ship only Offcut-owned resources (resources/, electron/resources/, build/).",
 			});
 		}
 	}
@@ -139,7 +139,7 @@ export function checkBuildManifest(build: {
 }
 
 export function readTrackedPaths({ cwd }: { cwd: string }): string[] {
-	// Scan from the Git top level, not the qcut package directory: a private
+	// Scan from the Git top level, not the offcut package directory: a private
 	// artifact committed outside qcut/ must fail the gate too.
 	const rootOutput = execFileSync("git", ["rev-parse", "--show-toplevel"], {
 		encoding: "utf-8",

@@ -37,31 +37,31 @@ const BROWSE_FLAGS = [
 const nativeCommands: Record<string, CommandDef> = {
 	"effect-lab-list": command({
 		name: "effect-lab-list",
-		description: "List effects available to QCut's local Effect Lab",
+		description: "List effects available to Offcut's local Effect Lab",
 		flags: BROWSE_FLAGS,
 		examples: [
-			"qcut effect-lab list --supported-only --limit 20 --json",
-			"qcut effect-lab list --panel face-prop --json",
+			"offcut effect-lab list --supported-only --limit 20 --json",
+			"offcut effect-lab list --panel face-prop --json",
 		],
 	}),
 	"effect-lab-search": command({
 		name: "effect-lab-search",
-		description: "Search QCut's local Effect Lab by title, ID, or category",
+		description: "Search Offcut's local Effect Lab by title, ID, or category",
 		flags: BROWSE_FLAGS.map((definition) =>
 			definition.name === "--query"
 				? { ...definition, required: true }
 				: definition
 		),
 		examples: [
-			'qcut effect-lab search --query "发光" --json',
-			'qcut effect-lab search --query "运镜" --supported-only --limit 10 --json',
+			'offcut effect-lab search --query "发光" --json',
+			'offcut effect-lab search --query "运镜" --supported-only --limit 10 --json',
 		],
 	}),
 	"effect-lab-doctor": command({
 		name: "effect-lab-doctor",
 		description: "Check the local Effect Lab runtime, bridge, and cache",
 		flags: [],
-		examples: ["qcut effect-lab doctor --json"],
+		examples: ["offcut effect-lab doctor --json"],
 	}),
 	"effect-lab-render": command({
 		name: "effect-lab-render",
@@ -70,7 +70,7 @@ const nativeCommands: Record<string, CommandDef> = {
 			flag(
 				"--effect",
 				"string",
-				"Effect title, QCut ID, effect ID, or resource ID",
+				"Effect title, Offcut ID, effect ID, or resource ID",
 				{
 					required: true,
 				}
@@ -91,8 +91,8 @@ const nativeCommands: Record<string, CommandDef> = {
 			),
 		],
 		examples: [
-			'qcut effect-lab render --effect "胶片框" --input input.mp4 --output output.mp4',
-			"qcut effect-lab render --effect 7538317048565203509 --input input.mp4 --adjust effects_adjust_intensity=0.8 --json",
+			'offcut effect-lab render --effect "胶片框" --input input.mp4 --output output.mp4',
+			"offcut effect-lab render --effect 7538317048565203509 --input input.mp4 --adjust effects_adjust_intensity=0.8 --json",
 		],
 	}),
 };
@@ -102,7 +102,7 @@ export const EFFECT_LAB_COMMANDS: Record<string, CommandDef> = {
 	"effect-lab-list-independent": command({
 		name: "effect-lab-list-independent",
 		description:
-			"List built-in QCut effects available without a native runtime",
+			"List built-in Offcut effects available without a native runtime",
 		flags: [
 			...BROWSE_FLAGS,
 			flag(
@@ -112,14 +112,14 @@ export const EFFECT_LAB_COMMANDS: Record<string, CommandDef> = {
 			),
 		],
 		examples: [
-			"qcut effect-lab list-independent --catalog-only --json",
-			"qcut effect-lab list-independent --query 迷茫 --supported-only --json",
+			"offcut effect-lab list-independent --catalog-only --json",
+			"offcut effect-lab list-independent --query 迷茫 --supported-only --json",
 		],
 	}),
 	"effect-lab-render-independent": command({
 		name: "effect-lab-render-independent",
 		description:
-			"Render an independent effect on a video or still image with QCut and FFmpeg",
+			"Render an independent effect on a video or still image with Offcut and FFmpeg",
 		flags: [
 			...nativeCommands["effect-lab-render"].flags.map((entry) => {
 				if (entry.name === "--input")
@@ -143,10 +143,10 @@ export const EFFECT_LAB_COMMANDS: Record<string, CommandDef> = {
 			),
 		],
 		examples: [
-			'qcut effect-lab render-independent --effect "马赛克" --adjust effects_adjust_blur=0.25 --input in.mp4 --output out.mp4',
-			'qcut effect-lab render-independent --effect "迷茫" --input portrait.png --duration 3 --output clip.mp4 --json',
-			'qcut effect-lab render-independent --effect "窗口叠层" --input layered.png --duration 2 --output overlay.mkv --json',
-			'qcut effect-lab render-independent --effect "悬空展示" --input a.mp4 --effect-input b.png --effect-input c.mp4 --output gallery.mp4',
+			'offcut effect-lab render-independent --effect "马赛克" --adjust effects_adjust_blur=0.25 --input in.mp4 --output out.mp4',
+			'offcut effect-lab render-independent --effect "迷茫" --input portrait.png --duration 3 --output clip.mp4 --json',
+			'offcut effect-lab render-independent --effect "窗口叠层" --input layered.png --duration 2 --output overlay.mkv --json',
+			'offcut effect-lab render-independent --effect "悬空展示" --input a.mp4 --effect-input b.png --effect-input c.mp4 --output gallery.mp4',
 		],
 	}),
 };

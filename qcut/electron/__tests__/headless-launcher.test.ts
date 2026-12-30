@@ -121,15 +121,15 @@ describe("resolveQcutBinaryPath", () => {
 		// Set an obviously bogus path so the env short-circuit bypasses
 		// filesystem checks entirely — we only want to verify the env path
 		// is returned verbatim. To test the throw branch we clear env and
-		// rely on the fact that /Applications/QCut.app etc. won't exist in CI.
+		// rely on the fact that /Applications/Offcut.app etc. won't exist in CI.
 		delete process.env.QCUT_BINARY_PATH;
 		try {
 			const resolved = resolveQcutBinaryPath();
-			// If something was found (dev machine has QCut installed) just
+			// If something was found (dev machine has Offcut installed) just
 			// assert it's a non-empty string and move on.
 			expect(resolved).toMatch(/.+/);
 		} catch (err) {
-			expect((err as Error).message).toMatch(/QCut binary not found/);
+			expect((err as Error).message).toMatch(/Offcut binary not found/);
 		}
 	});
 });

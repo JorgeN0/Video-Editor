@@ -4,28 +4,15 @@ import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import { visualizer } from "rollup-plugin-visualizer";
 import path from "path";
-import {
-	createLicenseServerBuildConfig,
-	resolveLicenseServerDevelopmentCacheDirectory,
-} from "../../electron/license-server-build-config";
-import { createLicenseServerBuildPlugin } from "./license-server-build-plugin";
 import { jianyingCoverCachePlugin } from "./jianying-cover-cache-plugin";
 
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd(), "");
 	const buildTarget = env.VITE_BUILD_TARGET ?? "electron";
 	const isWebBuild = buildTarget === "web";
-	const licenseServerBuildConfig = createLicenseServerBuildConfig({
-		configuredUrl: env.VITE_LICENSE_SERVER_URL,
-	});
-	const developmentCacheDirectory =
-		resolveLicenseServerDevelopmentCacheDirectory({
-			webRoot: __dirname,
-		});
 
 	return {
 		base: isWebBuild ? "/" : "./", // "/" for web hosting, "./" for Electron file://
-		cacheDir: developmentCacheDirectory,
 		publicDir: "public", // Ensure public directory is properly copied
 		define: {
 			// Required for React scheduler in Electron production builds
@@ -36,9 +23,6 @@ export default defineConfig(({ mode }) => {
 			),
 			// Expose build target for runtime checks
 			"__QCUT_BUILD_TARGET__": JSON.stringify(buildTarget),
-			"import.meta.env.VITE_LICENSE_SERVER_URL": JSON.stringify(
-				licenseServerBuildConfig.licenseServerUrl
-			),
 		},
 		resolve: {
 			alias: {
@@ -80,22 +64,21 @@ export default defineConfig(({ mode }) => {
 		},
 		plugins: [
 			jianyingCoverCachePlugin(),
-			createLicenseServerBuildPlugin({
-				buildConfig: licenseServerBuildConfig,
-			}),
 			tsconfigPaths(), // Support for TypeScript path mapping
 			TanStackRouterVite({
 				routesDirectory: "src/routes",
 				generatedRouteTree: "src/routeTree.gen.ts",
 			}),
 			react(),
-			visualizer({
-				filename: "dist/bundle-analysis.html",
-				open: false, // Set to true to auto-open in browser after build
-				gzipSize: true,
-				brotliSize: true,
-				template: "treemap", // Options: sunburst, treemap, network
-			}),
+			// ANALYZE_BUNDLE=1 writes a size report; it has no place in the app.
+			process.env.ANALYZE_BUNDLE &&
+				visualizer({
+					filename: "dist/bundle-analysis.html",
+					open: false, // Set to true to auto-open in browser after build
+					gzipSize: true,
+					brotliSize: true,
+					template: "treemap", // Options: sunburst, treemap, network
+				}),
 		],
 		build: {
 			outDir: "dist",

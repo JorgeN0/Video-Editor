@@ -1,9 +1,8 @@
 /**
- * Editor Handlers — Generate + Export + Diagnostics + MCP
+ * Editor Handlers — Export + Diagnostics + MCP
  *
- * CLI handlers for editor:generate:*, editor:export:*,
- * editor:diagnostics:*, and editor:mcp:* commands.
- * Each handler proxies to the QCut HTTP API via EditorApiClient.
+ * CLI handlers for editor:export:*, editor:diagnostics:*, and editor:mcp:*
+ * commands. Each handler proxies to the Offcut HTTP API via EditorApiClient.
  *
  * @module electron/native-pipeline/editor-handlers-generate
  */
@@ -56,8 +55,6 @@ export async function handleGenerateExportCommand(
 
 	try {
 		switch (module) {
-			case "generate":
-				return await dispatchGenerate(client, action, options, onProgress);
 			case "export":
 				return await dispatchExport(client, action, options, onProgress);
 			case "diagnostics":
@@ -73,158 +70,6 @@ export async function handleGenerateExportCommand(
 			error: err instanceof Error ? err.message : String(err),
 		};
 	}
-}
-
-// ---------------------------------------------------------------------------
-// Generate dispatcher
-// ---------------------------------------------------------------------------
-
-/** Route generate sub-commands to their handlers. */
-async function dispatchGenerate(
-	client: EditorApiClient,
-	action: string,
-	opts: CLIRunOptions,
-	onProgress: ProgressFn
-): Promise<CLIResult> {
-	switch (action) {
-		case "start":
-			return generateStart(client, opts, onProgress);
-		case "status":
-			return generateStatus(client, opts);
-		case "list-jobs":
-			return generateListJobs(client, opts);
-		case "cancel":
-			return generateCancel(client, opts);
-		case "models":
-			return generateModels(client);
-		case "estimate-cost":
-			return generateEstimateCost(client, opts);
-		default:
-			return { success: false, error: `Unknown generate action: ${action}` };
-	}
-}
-
-// ---------------------------------------------------------------------------
-// Generate handlers
-// ---------------------------------------------------------------------------
-
-/** Start an AI generation job via the editor API. */
-async function generateStart(
-	client: EditorApiClient,
-	opts: CLIRunOptions,
-	onProgress: ProgressFn
-): Promise<CLIResult> {
-	if (!opts.projectId) return { success: false, error: "Missing --project-id" };
-	if (!opts.model) return { success: false, error: "Missing --model" };
-	if (!opts.text && !opts.prompt)
-		return { success: false, error: "Missing --prompt or --text" };
-
-	const body: Record<string, unknown> = {
-		model: opts.model,
-		prompt: opts.text ?? opts.prompt,
-	};
-	if (opts.imageUrl) body.imageUrl = opts.imageUrl;
-	if (opts.videoUrl) body.videoUrl = opts.videoUrl;
-	if (opts.duration) body.duration = parseFloat(opts.duration);
-	if (opts.aspectRatio) body.aspectRatio = opts.aspectRatio;
-	if (opts.resolution) body.resolution = opts.resolution;
-	if (opts.negativePrompt) body.negativePrompt = opts.negativePrompt;
-	if (opts.addToTimeline) body.addToTimeline = true;
-	if (opts.trackId) body.trackId = opts.trackId;
-	if (opts.startTime !== undefined) body.startTime = opts.startTime;
-
-	const startResult = await client.post<{ jobId: string }>(
-		`/api/claude/generate/${opts.projectId}/start`,
-		body
-	);
-
-	if (!opts.poll) {
-		return { success: true, data: startResult };
-	}
-
-	if (opts.json) jsonPending(startResult.jobId);
-	onProgress({
-		stage: "polling",
-		percent: 0,
-		message: `Generate job ${startResult.jobId} started...`,
-	});
-
-	const result = await client.pollJob(
-		`/api/claude/generate/${opts.projectId}/jobs/${startResult.jobId}`,
-		{
-			interval: (opts.pollInterval ?? 3) * 1000,
-			timeout: (opts.timeout ?? 300) * 1000,
-			onProgress: (job) => {
-				onProgress({
-					stage: "polling",
-					percent: job.progress ?? 0,
-					message: job.message ?? `Status: ${job.status}`,
-				});
-			},
-		}
-	);
-
-	return { success: true, data: result };
-}
-
-/** Query the status of a running generation job. */
-async function generateStatus(
-	client: EditorApiClient,
-	opts: CLIRunOptions
-): Promise<CLIResult> {
-	if (!opts.projectId) return { success: false, error: "Missing --project-id" };
-	if (!opts.jobId) return { success: false, error: "Missing --job-id" };
-
-	const data = await client.get(
-		`/api/claude/generate/${opts.projectId}/jobs/${opts.jobId}`
-	);
-	return { success: true, data };
-}
-
-/** List all generation jobs for a project. */
-async function generateListJobs(
-	client: EditorApiClient,
-	opts: CLIRunOptions
-): Promise<CLIResult> {
-	if (!opts.projectId) return { success: false, error: "Missing --project-id" };
-
-	const data = await client.get(`/api/claude/generate/${opts.projectId}/jobs`);
-	return { success: true, data };
-}
-
-/** Cancel a running generation job. */
-async function generateCancel(
-	client: EditorApiClient,
-	opts: CLIRunOptions
-): Promise<CLIResult> {
-	if (!opts.projectId) return { success: false, error: "Missing --project-id" };
-	if (!opts.jobId) return { success: false, error: "Missing --job-id" };
-
-	const data = await client.post(
-		`/api/claude/generate/${opts.projectId}/jobs/${opts.jobId}/cancel`
-	);
-	return { success: true, data };
-}
-
-/** List available AI generation models. */
-async function generateModels(client: EditorApiClient): Promise<CLIResult> {
-	const data = await client.get("/api/claude/generate/models");
-	return { success: true, data };
-}
-
-/** Estimate the cost of a generation job before starting. */
-async function generateEstimateCost(
-	client: EditorApiClient,
-	opts: CLIRunOptions
-): Promise<CLIResult> {
-	if (!opts.model) return { success: false, error: "Missing --model" };
-
-	const body: Record<string, unknown> = { model: opts.model };
-	if (opts.duration) body.duration = parseFloat(opts.duration);
-	if (opts.resolution) body.resolution = opts.resolution;
-
-	const data = await client.post("/api/claude/generate/estimate-cost", body);
-	return { success: true, data };
 }
 
 // ---------------------------------------------------------------------------

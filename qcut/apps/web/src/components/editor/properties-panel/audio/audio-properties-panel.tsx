@@ -285,9 +285,6 @@ export function AudioPropertiesPanel({
 		onSeekFrame: (frame) => seek(element.startTime + frame / fps),
 		onAnalyzeLoudness: analyzeLoudness,
 		onRunAiDenoise: audioAiActions.runAiDenoise,
-		onRunSeparation: audioAiActions.runSeparation,
-		onRunVoiceConversion: audioAiActions.runVoiceConversion,
-		onRunCover: audioAiActions.runCover,
 		onInteractionStart: beginInteraction,
 		onInteractionEnd: endInteraction,
 	};
@@ -421,7 +418,7 @@ export function AudioPropertiesPanel({
 						value="lyrics"
 						className="h-9 min-w-0 rounded-none border-b-2 border-transparent px-1 text-[10px] data-[state=active]:border-primary data-[state=active]:bg-transparent"
 					>
-						{t("audioProperties.tab.lyrics")}
+						{t("audioProperties.lyrics.title")}
 					</TabsTrigger>
 				</TabsList>
 				<TabsContent value="basic" className="m-0 px-3">
@@ -453,7 +450,6 @@ export function AudioPropertiesPanel({
 					<AudioLyricsSettings
 						element={element}
 						trackId={trackId}
-						mediaItem={mediaItem}
 						bindings={bindings}
 					/>
 				</TabsContent>

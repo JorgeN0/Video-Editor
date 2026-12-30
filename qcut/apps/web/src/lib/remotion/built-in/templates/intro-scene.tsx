@@ -391,7 +391,7 @@ export const IntroScene: React.FC<Partial<IntroSceneProps>> = ({
 // ============================================================================
 
 /**
- * Intro Scene template component definition for QCut
+ * Intro Scene template component definition for Offcut
  */
 export const IntroSceneDefinition: RemotionComponentDefinition = {
 	id: "built-in-intro-scene",

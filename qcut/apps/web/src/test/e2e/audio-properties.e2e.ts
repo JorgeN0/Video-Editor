@@ -218,7 +218,7 @@ test.describe("Professional audio properties", () => {
 		const denoiseModule = panel.getByTestId("audio-module-denoise");
 		await panel.getByLabel("启用音频降噪").click();
 		await denoiseModule.locator("summary").click();
-		await denoiseModule.getByLabel("QCut 本地人声降噪").click();
+		await denoiseModule.getByLabel("Offcut 本地人声降噪").click();
 		await expect(
 			denoiseModule.getByRole("button", { name: "开始处理" })
 		).toBeVisible();
@@ -227,7 +227,6 @@ test.describe("Professional audio properties", () => {
 			animations: "disabled",
 		});
 
-		await expect(panel.getByTestId("audio-module-separation")).toBeVisible();
 		await panel.getByLabel("启用人声美化").click();
 		await panel
 			.getByTestId("audio-module-voice-enhance")
@@ -252,9 +251,6 @@ test.describe("Professional audio properties", () => {
 		await panel.getByRole("tab", { name: "换音色" }).click();
 		await expect(
 			panel.getByTestId("audio-voice-preset-controls")
-		).toBeVisible();
-		await expect(
-			panel.getByTestId("audio-module-voice-conversion")
 		).toBeVisible();
 		await panel.screenshot({
 			path: path.join(outputDir, "04-audio-voice.png"),
@@ -285,9 +281,8 @@ test.describe("Professional audio properties", () => {
 			animations: "disabled",
 		});
 
-		await panel.getByRole("tab", { name: "改词翻唱" }).click();
+		await panel.getByRole("tab", { name: "歌词" }).click();
 		await expect(panel.getByTestId("audio-lyrics-settings")).toBeVisible();
-		await expect(panel.getByTestId("audio-cover-settings")).toBeVisible();
 		await panel.screenshot({
 			path: path.join(outputDir, "07-audio-lyrics-cover.png"),
 			animations: "disabled",

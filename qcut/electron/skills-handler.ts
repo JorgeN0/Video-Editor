@@ -72,7 +72,7 @@ try {
  */
 function getProjectSkillsPath(projectId: string): string {
 	const documentsPath = app.getPath("documents");
-	return path.join(documentsPath, "QCut", "Projects", projectId, "skills");
+	return path.join(documentsPath, "Offcut", "Projects", projectId, "skills");
 }
 
 /**

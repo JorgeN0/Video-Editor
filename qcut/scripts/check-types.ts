@@ -4,15 +4,12 @@ const TYPECHECK_TARGETS = [
 	"apps/web/tsconfig.json",
 	"apps/web/tsconfig.e2e.json",
 	"electron/tsconfig.json",
-	"packages/agent-worker/tsconfig.json",
 	"packages/editor-core/tsconfig.json",
 	"packages/jianying-draft-export/tsconfig.json",
 	"packages/jianying-draft-import/tsconfig.json",
-	"packages/license-server/tsconfig.json",
 	"packages/platform-core/tsconfig.json",
 	"packages/platform-desktop/tsconfig.json",
 	"packages/platform-web/tsconfig.json",
-	"packages/qcut-relay/tsconfig.json",
 	"scripts/tsconfig.json",
 ] as const;
 

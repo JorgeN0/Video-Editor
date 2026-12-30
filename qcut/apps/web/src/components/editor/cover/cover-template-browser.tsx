@@ -189,7 +189,7 @@ export function CoverTemplateBrowser({
 						onClick={() => setLibrary("qcut")}
 						onKeyDown={(event) => activateCoverControl({ event })}
 					>
-						{locale === "zh" ? "QCut 原创" : "QCut originals"}
+						{locale === "zh" ? "原创" : "Originals"}
 					</button>
 				</div>
 			)}

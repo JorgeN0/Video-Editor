@@ -1,13 +1,13 @@
 /**
  * E2E — headless daemon idle self-exit.
  *
- * Spawns the real QCut binary with `--headless-recorder --daemon` and an
+ * Spawns the real Offcut binary with `--headless-recorder --daemon` and an
  * artificially short idle timeout, then confirms the process exits on its
  * own. Gated behind `E2E_STANDALONE=1` because it needs a packaged or
  * dev-built Electron binary on disk — not available in unit-test CI.
  *
  * To run:
- *   QCUT_BINARY_PATH=/path/to/QCut.app/Contents/MacOS/QCut \
+ *   QCUT_BINARY_PATH=/path/to/Offcut.app/Contents/MacOS/Offcut \
  *   QCUT_HEADLESS_IDLE_TIMEOUT_MS=3000 \
  *   E2E_STANDALONE=1 \
  *   bun run test electron/__tests__/headless-idle-exit.e2e.ts

@@ -2,12 +2,12 @@
  * Remotion Export Engine
  *
  * Specialized export engine that handles Remotion elements by pre-rendering
- * them to frame sequences and compositing with QCut canvas content.
+ * them to frame sequences and compositing with Offcut canvas content.
  *
  * Export phases:
  * 1. Analyzing - Identify Remotion elements and calculate frame requirements
  * 2. Pre-rendering - Render Remotion components to frame sequences
- * 3. Compositing - Merge QCut canvas with Remotion frames
+ * 3. Compositing - Merge Offcut canvas with Remotion frames
  * 4. Encoding - Encode final video
  * 5. Cleanup - Remove temporary files
  *
@@ -155,7 +155,7 @@ const PHASE_WEIGHTS: Record<RemotionExportPhase, number> = {
  *
  * Extends the base ExportEngine to handle Remotion elements by:
  * 1. Pre-rendering Remotion components to frame sequences
- * 2. Compositing pre-rendered frames with QCut canvas
+ * 2. Compositing pre-rendered frames with Offcut canvas
  * 3. Encoding the final composited video
  */
 export class RemotionExportEngine extends ExportEngine {
@@ -384,7 +384,7 @@ export class RemotionExportEngine extends ExportEngine {
 
 		// Create a custom render function that composites Remotion frames
 		this.renderFrame = async (currentTime: number): Promise<void> => {
-			// First, render QCut elements (video, images, text, etc.)
+			// First, render Offcut elements (video, images, text, etc.)
 			await originalRenderFrame(currentTime);
 
 			// Then composite Remotion elements on top

@@ -85,7 +85,7 @@ vi.mock("../claude/handlers/claude-media-handler", () => ({
 				id: "valid-video",
 				name: "test.mp4",
 				type: "video",
-				path: "/mock/Documents/QCut/Projects/test/media/test.mp4",
+				path: "/mock/Documents/Offcut/Projects/test/media/test.mp4",
 				size: 10_000,
 				createdAt: Date.now(),
 				modifiedAt: Date.now(),
@@ -104,18 +104,6 @@ vi.mock("../claude/handlers/claude-media-handler", () => ({
 		}
 		return null;
 	}),
-}));
-
-const { mockGetDecryptedApiKeys } = vi.hoisted(() => ({
-	mockGetDecryptedApiKeys: vi.fn(async () => ({
-		falApiKey: "test-fal-key",
-		geminiApiKey: "",
-		anthropicApiKey: "",
-	})),
-}));
-
-vi.mock("../api-key-handler", () => ({
-	getDecryptedApiKeys: mockGetDecryptedApiKeys,
 }));
 
 vi.mock("../ffmpeg/utils", () => ({
@@ -174,19 +162,6 @@ const { mockReadFile } = vi.hoisted(() => ({
 vi.mock("node:fs/promises", () => ({
 	default: { readFile: mockReadFile },
 	readFile: mockReadFile,
-}));
-
-// Mock Gemini SDK
-const { mockGenerateContent } = vi.hoisted(() => ({
-	mockGenerateContent: vi.fn(),
-}));
-
-vi.mock("@google/generative-ai", () => ({
-	GoogleGenerativeAI: class MockGoogleGenerativeAI {
-		getGenerativeModel() {
-			return { generateContent: mockGenerateContent };
-		}
-	},
 }));
 
 // ---------------------------------------------------------------------------
@@ -347,7 +322,7 @@ describe("detectScenes ONNX routing", () => {
 		});
 		expect(mockDetectOnnx).toHaveBeenCalledWith({
 			request: {
-				sourcePath: "/mock/Documents/QCut/Projects/test/media/test.mp4",
+				sourcePath: "/mock/Documents/Offcut/Projects/test/media/test.mp4",
 			},
 		});
 		expect(result).toEqual({
@@ -364,8 +339,6 @@ describe("detectScenes ONNX routing", () => {
 			averageShotDuration: 3,
 		});
 		expect(mockSpawn).not.toHaveBeenCalled();
-		expect(mockGetDecryptedApiKeys).not.toHaveBeenCalled();
-		expect(mockGenerateContent).not.toHaveBeenCalled();
 	});
 
 	it("keeps a single full-duration shot when there are no cuts", async () => {
@@ -379,11 +352,9 @@ describe("detectScenes ONNX routing", () => {
 		const result = await detectScenes("test-project", {
 			mediaId: "valid-video",
 			engine: "onnx",
-			aiAnalysis: false,
 		});
 		expect(result.scenes).toEqual([{ timestamp: 0, confidence: 1 }]);
 		expect(result.averageShotDuration).toBe(4);
-		expect(mockGetDecryptedApiKeys).not.toHaveBeenCalled();
 	});
 
 	it("does not fall back to FFmpeg after an ONNX error", async () => {
@@ -394,7 +365,6 @@ describe("detectScenes ONNX routing", () => {
 			detectScenes("test-project", { mediaId: "valid-video", engine: "onnx" })
 		).rejects.toThrow("Private ONNX contract missing");
 		expect(mockSpawn).not.toHaveBeenCalled();
-		expect(mockGetDecryptedApiKeys).not.toHaveBeenCalled();
 	});
 
 	it.each([
@@ -416,24 +386,6 @@ describe("detectScenes ONNX routing", () => {
 		);
 		expect(mockDetectOnnx).not.toHaveBeenCalled();
 		expect(mockSpawn).not.toHaveBeenCalled();
-	});
-
-	it.each([
-		"false",
-		"true",
-		1,
-		null,
-	])("rejects nonboolean AI opt-in %j", async (aiAnalysis) => {
-		const request = {
-			mediaId: "valid-video",
-			engine: "onnx",
-			aiAnalysis,
-		} as unknown as import("../types/claude-api").SceneDetectionRequest;
-		await expect(detectScenes("test-project", request)).rejects.toThrow(
-			"aiAnalysis must be a boolean"
-		);
-		expect(mockGetDecryptedApiKeys).not.toHaveBeenCalled();
-		expect(mockDetectOnnx).not.toHaveBeenCalled();
 	});
 
 	it("rejects FFmpeg-only threshold for the fixed ONNX profile", async () => {
@@ -559,96 +511,5 @@ describe("detectScenesWithFFmpeg (mocked)", () => {
 		await expect(detectScenesWithFFmpeg("/mock/video.mp4")).rejects.toThrow(
 			"FFmpeg code 1"
 		);
-	});
-});
-
-// ---------------------------------------------------------------------------
-// Mocked Gemini AI Enrichment
-// ---------------------------------------------------------------------------
-
-describe("detectScenes with AI enrichment (mocked)", () => {
-	beforeEach(() => {
-		vi.clearAllMocks();
-		mockExistsSync.mockReturnValue(true);
-		mockSpawn.mockReset();
-		mockReadFile.mockReset();
-		mockGenerateContent.mockReset();
-		mockGetDecryptedApiKeys.mockReset();
-		mockGetDecryptedApiKeys.mockResolvedValue({
-			falApiKey: "test-fal-key",
-			geminiApiKey: "test-gemini-key",
-			anthropicApiKey: "",
-		});
-
-		// Default: FFmpeg spawn returns one scene at t=3.0
-		const { EventEmitter } = require("node:events");
-		mockSpawn.mockImplementation(() => {
-			const proc = new EventEmitter();
-			proc.kill = vi.fn();
-			proc.stderr = new EventEmitter();
-			process.nextTick(() => {
-				proc.stderr.emit(
-					"data",
-					Buffer.from(
-						"[Parsed_showinfo_1 @ 0x1] n: 0 pts: 0 pts_time:3.000 duration: 1\n"
-					)
-				);
-				proc.emit("close", 0);
-			});
-			return proc;
-		});
-	});
-
-	it("enriches scenes with Gemini AI analysis", async () => {
-		mockReadFile.mockResolvedValue(Buffer.from("fake-jpeg-data"));
-		mockGenerateContent.mockResolvedValue({
-			response: {
-				text: () =>
-					JSON.stringify({
-						description: "Wide shot of office",
-						shotType: "wide",
-						transitionType: "cut",
-					}),
-			},
-		});
-
-		const result = await detectScenes("test-project", {
-			mediaId: "valid-video",
-			aiAnalysis: true,
-		});
-
-		expect(result.totalScenes).toBe(2); // scene 0 + scene at 3.0
-		// AI enrichment should have been called for each scene
-		expect(mockGenerateContent).toHaveBeenCalled();
-	});
-
-	it("skips AI enrichment when Gemini key is missing", async () => {
-		mockGetDecryptedApiKeys.mockResolvedValueOnce({
-			falApiKey: "test-fal-key",
-			geminiApiKey: "",
-			anthropicApiKey: "",
-		});
-
-		const result = await detectScenes("test-project", {
-			mediaId: "valid-video",
-			aiAnalysis: true,
-		});
-
-		expect(result.totalScenes).toBeGreaterThanOrEqual(1);
-		expect(mockGenerateContent).not.toHaveBeenCalled();
-	});
-
-	it("gracefully handles Gemini API errors", async () => {
-		mockReadFile.mockResolvedValue(Buffer.from("fake-jpeg-data"));
-		mockGenerateContent.mockRejectedValue(new Error("Gemini rate limited"));
-
-		const result = await detectScenes("test-project", {
-			mediaId: "valid-video",
-			aiAnalysis: true,
-		});
-
-		// Should still return FFmpeg scenes even if AI fails
-		expect(result.totalScenes).toBeGreaterThanOrEqual(1);
-		expect(result.scenes[0].timestamp).toBe(0);
 	});
 });

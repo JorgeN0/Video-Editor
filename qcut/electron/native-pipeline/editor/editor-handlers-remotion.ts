@@ -2,7 +2,7 @@
  * Editor Handlers — Remotion
  *
  * CLI handlers for `editor:remotion:*` commands.
- * Proxies to the QCut HTTP API to list, inspect, update, and export
+ * Proxies to the Offcut HTTP API to list, inspect, update, and export
  * Remotion elements on the timeline.
  *
  * @module electron/native-pipeline/editor/editor-handlers-remotion

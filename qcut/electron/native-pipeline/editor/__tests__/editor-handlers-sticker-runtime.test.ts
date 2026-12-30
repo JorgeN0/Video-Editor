@@ -7,7 +7,7 @@ import {
 	type StickerHandlerDependencies,
 } from "../editor-handlers-sticker";
 
-const ROOT_PATH = "/private/QCut Sticker Lab";
+const ROOT_PATH = "/private/Offcut Sticker Lab";
 const BATCH_ID = "jianying-2026-08-30-batch-19";
 const STICKER_ID = "19005";
 const PRIMARY_CHECKSUM = "a".repeat(64);

@@ -55,10 +55,6 @@ import { PreviewViewOptionsMenu } from "./preview-panel/preview-view-options-men
 import { CoverButton } from "./cover/cover-editor";
 import { PreviewScopeDock } from "./preview-panel/preview-scope-dock";
 import type { ActiveElement } from "./preview-panel/types";
-import {
-	MCP_MEDIA_TOOL_NAME,
-	buildMcpMediaAppHtml,
-} from "./preview-panel/mcp-media-app";
 import { useEffectsRendering } from "./preview-panel/use-effects-rendering";
 import { EffectCompanionAudioPlayers } from "./effects/effect-companion-audio-players";
 import { usePreviewDrag } from "./preview-panel/use-preview-drag";
@@ -332,12 +328,10 @@ export function PreviewPanel() {
 	const showSafeAreas = usePreviewViewStore((state) => state.showSafeAreas);
 	const toggleSafeAreas = usePreviewViewStore((state) => state.toggleSafeAreas);
 	const showRulers = usePreviewViewStore((state) => state.showRulers);
-	const externalHtml = useMcpAppStore((state) => state.activeHtml);
-	const externalToolName = useMcpAppStore((state) => state.toolName);
-	const localMcpActive = useMcpAppStore((state) => state.localMcpActive);
+	const activeHtml = useMcpAppStore((state) => state.activeHtml);
+	const activeToolName = useMcpAppStore((state) => state.toolName);
 	const setMcpApp = useMcpAppStore((state) => state.setMcpApp);
 	const clearMcpApp = useMcpAppStore((state) => state.clearMcpApp);
-	const setLocalMcpActive = useMcpAppStore((state) => state.setLocalMcpActive);
 	const previewMode = usePreviewModeStore((state) => state.previewMode);
 	const setPreviewMode = usePreviewModeStore((state) => state.setPreviewMode);
 	const isExpanded = usePreviewModeStore((state) => state.isPreviewExpanded);
@@ -345,41 +339,8 @@ export function PreviewPanel() {
 		(state) => state.setPreviewExpanded
 	);
 
-	// The built-in media app calls the editor HTTP API directly, so it needs
-	// the per-launch bearer token the main process minted.
-	const [editorApiToken, setEditorApiToken] = useState<string | null>(null);
-	useEffect(() => {
-		if (!localMcpActive || editorApiToken !== null) return;
-		let cancelled = false;
-		window.electronAPI?.claude
-			?.getApiToken?.()
-			.then((token) => {
-				if (!cancelled) setEditorApiToken(token ?? "");
-			})
-			.catch(() => {
-				if (!cancelled) setEditorApiToken("");
-			});
-		return () => {
-			cancelled = true;
-		};
-	}, [localMcpActive, editorApiToken]);
-
-	// Local MCP: derive HTML fresh from template every render (auto-reload on HMR)
-	// External MCP: use stored HTML from IPC
-	const activeHtml = localMcpActive
-		? buildMcpMediaAppHtml({
-				projectId: activeProject?.id ?? null,
-				apiToken: editorApiToken,
-			})
-		: externalHtml;
-	const activeToolName = localMcpActive
-		? MCP_MEDIA_TOOL_NAME
-		: externalToolName;
-	const isMcpMediaAppActive = localMcpActive;
 	debugLog(
-		"[MCP] render — localMcpActive:",
-		localMcpActive,
-		"activeHtml length:",
+		"[MCP] render — activeHtml length:",
 		activeHtml?.length ?? 0,
 		"toolName:",
 		activeToolName
@@ -512,17 +473,15 @@ export function PreviewPanel() {
 			if (!mode) return;
 			const newMode = mode as PreviewMode;
 			debugLog("[PreviewMode] switching to:", newMode);
-			if (newMode === "mcp" && !activeHtml) {
-				// Activate built-in MCP app if no external HTML
-				setLocalMcpActive(true);
-			}
-			if (newMode !== "mcp" && localMcpActive) {
-				setLocalMcpActive(false);
-			}
 			setPreviewMode(newMode);
 		},
-		[activeHtml, localMcpActive, setLocalMcpActive, setPreviewMode]
+		[setPreviewMode]
 	);
+
+	// The MCP tab is only there while it has a page to show
+	useEffect(() => {
+		if (previewMode === "mcp" && !activeHtml) setPreviewMode("video");
+	}, [previewMode, activeHtml, setPreviewMode]);
 
 	useEffect(() => {
 		const handlePlaybackSeek = (event: Event) => {
@@ -1198,7 +1157,7 @@ export function PreviewPanel() {
 		<PreviewModeToggle value={previewMode} onValueChange={handleModeChange} />
 	);
 
-	if (previewMode === "mcp") {
+	if (previewMode === "mcp" && activeHtml) {
 		return (
 			<div
 				className="h-full w-full flex flex-col min-h-0 min-w-0 bg-panel rounded-sm"
@@ -1211,19 +1170,13 @@ export function PreviewPanel() {
 					{modeToggle}
 				</div>
 				<div className="flex-1 min-h-0 p-3">
-					{activeHtml ? (
-						<iframe
-							key={activeHtml?.length ?? 0}
-							title={activeToolName || "MCP app preview"}
-							srcDoc={activeHtml}
-							sandbox="allow-scripts allow-forms"
-							className="h-full w-full border rounded bg-background"
-						/>
-					) : (
-						<div className="h-full flex items-center justify-center text-muted-foreground text-sm">
-							No MCP app active
-						</div>
-					)}
+					<iframe
+						key={activeHtml.length}
+						title={activeToolName || "MCP app preview"}
+						srcDoc={activeHtml}
+						sandbox="allow-scripts allow-forms"
+						className="h-full w-full border rounded bg-background"
+					/>
 				</div>
 			</div>
 		);

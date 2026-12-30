@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/lib/i18n";
 
 /**
- * About & updates → command line tool: installs a `qcut` command on PATH that
+ * About → command line tool: installs an `offcut` command on PATH that
  * runs the tool bundled with this very app, so it never lags behind the app.
  */
 

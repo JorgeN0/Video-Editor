@@ -1,3 +1,4 @@
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -9,10 +10,7 @@ import { resolveColorFilterSettings } from "../../apps/web/src/lib/filters/filte
 import { buildAdjustmentFilter } from "../ffmpeg-video-transform";
 import type { VideoVisual } from "../ffmpeg/types";
 
-const ffmpegPath = resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 
 function renderRgbSamples({
 	input,

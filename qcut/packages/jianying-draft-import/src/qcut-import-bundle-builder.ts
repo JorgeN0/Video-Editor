@@ -2,9 +2,9 @@
  * QCutImportBundle builder (JYI-009).
  *
  * Assembles the shared bundle from a consumed plan artifact, the semantic
- * document, and the QCut timeline plan. Internal ids derive
+ * document, and the Offcut timeline plan. Internal ids derive
  * deterministically from the artifact's requestFingerprint, so re-planning
- * the same source yields the same QCut entity ids. The digest is sha256
+ * the same source yields the same Offcut entity ids. The digest is sha256
  * over the canonical serialization defined in editor-core — the renderer
  * re-hashes the same canonical string before staging anything.
  *

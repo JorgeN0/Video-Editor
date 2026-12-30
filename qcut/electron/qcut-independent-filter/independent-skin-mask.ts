@@ -54,7 +54,7 @@ function workerPaths({ v50, scene }: { v50: boolean; scene: boolean }) {
 		resolve(__dirname, "../../research/independent-beauty", relative),
 		resolve(__dirname, "../../../research/independent-beauty", relative),
 	].find((path) => existsSync(path));
-	if (!script) throw new Error("QCut independent filter worker is missing.");
+	if (!script) throw new Error("Offcut independent filter worker is missing.");
 	const { runtimeRoot: runtime, python } = filterExecutionPaths({
 		environment: process.env,
 	});

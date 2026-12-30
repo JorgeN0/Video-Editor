@@ -1,5 +1,5 @@
 import type { TranslationKey } from "@/lib/i18n";
-import type { AudioKeyframeProperty, AudioStemName } from "@/types/timeline";
+import type { AudioKeyframeProperty } from "@/types/timeline";
 
 export const AUDIO_KEYFRAME_LABEL_KEYS: Record<
 	AudioKeyframeProperty,
@@ -21,18 +21,6 @@ export const AUDIO_KEYFRAME_LABEL_KEYS: Record<
 	compressorRatio: "audioProperties.label.compressorRatio",
 	reverbMix: "audioProperties.label.reverbMix",
 	echoMix: "audioProperties.label.echoMix",
-};
-
-export const AUDIO_STEM_LABEL_KEYS: Partial<
-	Record<AudioStemName, TranslationKey>
-> = {
-	vocals: "audioProperties.stem.vocals",
-	instrumental: "audioProperties.stem.instrumental",
-	drums: "audioProperties.stem.drums",
-	bass: "audioProperties.stem.bass",
-	other: "audioProperties.stem.other",
-	guitar: "audioProperties.stem.guitar",
-	piano: "audioProperties.stem.piano",
 };
 
 export const AUDIO_PRESET_NAME_KEYS: Partial<Record<string, TranslationKey>> = {

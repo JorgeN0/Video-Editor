@@ -83,11 +83,11 @@ describe("which media files changed in the project folder", () => {
 
 	it("matches a path whichever slash it is written with", () => {
 		const item = mediaItem({
-			localPath: "C:\\Users\\Me\\QCut\\Projects\\p1\\media\\shake.mp4",
+			localPath: "C:\\Users\\Me\\Offcut\\Projects\\p1\\media\\shake.mp4",
 			bytes: 300,
 		});
 		const file = diskFile({
-			path: "C:/Users/Me/QCut/Projects/p1/media/shake.mp4",
+			path: "C:/Users/Me/Offcut/Projects/p1/media/shake.mp4",
 		});
 		expect(
 			planMediaSourceRefresh({ diskFiles: [file], mediaItems: [item] }).changed
@@ -101,11 +101,11 @@ describe("which media files changed in the project folder", () => {
 	 */
 	it("sets case aside only where the folder's file system does", () => {
 		const item = mediaItem({
-			localPath: "C:\\Users\\Me\\QCut\\Projects\\p1\\media\\Shake.MP4",
+			localPath: "C:\\Users\\Me\\Offcut\\Projects\\p1\\media\\Shake.MP4",
 			bytes: 300,
 		});
 		const file = diskFile({
-			path: "c:/users/me/qcut/projects/p1/media/shake.mp4",
+			path: "c:/users/me/offcut/projects/p1/media/shake.mp4",
 		});
 		expect(
 			planMediaSourceRefresh({

@@ -17,7 +17,6 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CliLauncherSection } from "@/components/editor/properties-panel/settings/cli-launcher-section";
-import { UpdateSettingsSection } from "@/components/editor/properties-panel/settings/update-settings-section";
 import { openKeyboardShortcuts } from "@/components/keyboard-shortcuts-help";
 import { useTranslation } from "@/lib/i18n";
 import type { TimeCode } from "@/lib/time";
@@ -286,7 +285,6 @@ export const GlobalSettingsDialog = () => {
 								{t("settings.openShortcuts")}
 							</button>
 						</SettingRow>
-						<UpdateSettingsSection />
 						<CliLauncherSection />
 					</TabsContent>
 				</Tabs>

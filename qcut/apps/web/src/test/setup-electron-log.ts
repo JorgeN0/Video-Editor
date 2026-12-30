@@ -1,6 +1,6 @@
 /**
  * Keeps main-process test logs on the console: under Node, electron-log
- * would append them to ~/Library/Logs/qcut/main.log, the user's own QCut log.
+ * would append them to ~/Library/Logs/qcut/main.log, the user's own Offcut log.
  */
 import { createRequire } from "node:module";
 

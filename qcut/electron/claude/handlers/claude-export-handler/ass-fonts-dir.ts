@@ -12,10 +12,21 @@
  * itself (FreeType reports each face's weight and slant) and costs only the
  * fonts used. Families it cannot find still come from the provider.
  *
+ * On every platform a script naming a bundled family gets such a folder too,
+ * of copies: links need admin rights on Windows, and ffmpeg cannot read the
+ * packaged files inside app.asar.
+ *
  * @module electron/claude/handlers/claude-export-handler/ass-fonts-dir
  */
-import { mkdirSync, readdirSync, symlinkSync, unlinkSync } from "node:fs";
+import {
+	copyFileSync,
+	mkdirSync,
+	readdirSync,
+	symlinkSync,
+	unlinkSync,
+} from "node:fs";
 import path from "node:path";
+import { isBundledFontFamily } from "../../../types/bundled-fonts.js";
 import { assFontFilesForFamilies } from "./ass-font-metrics.js";
 
 /**
@@ -62,11 +73,14 @@ export function assFamiliesFromScript(script: string): string[] {
 	return [...families];
 }
 
+/** The names this module gives the files it puts in a fonts folder. */
+const PLACED_FONT_PATTERN = /^\d+-.+\.(ttf|otf|ttc)$/i;
+
 /**
- * Builds `directory` with links to the font files of the families the
- * scripts name and returns it. Off macOS, or when none of the families is
- * installed in a font folder, it returns the platform folder instead (the
- * behaviour before; Windows and Linux are not changed).
+ * Builds `directory` with the font files of the families the scripts name and
+ * returns it: copies when one of them is bundled, else links on macOS. With no
+ * bundled family off macOS, or when no family is found, it returns the
+ * platform folder instead.
  */
 export function prepareAssFontsDirectory({
 	scripts,
@@ -80,23 +94,28 @@ export function prepareAssFontsDirectory({
 	fontDirectories?: string[];
 	platform?: NodeJS.Platform;
 }): string | undefined {
-	if (platform !== "darwin") return platformAssFontsDirectory(platform);
 	const families = [...new Set(scripts.flatMap(assFamiliesFromScript))];
+	const bundled = families.some(isBundledFontFamily);
+	if (platform !== "darwin" && !bundled) {
+		return platformAssFontsDirectory(platform);
+	}
 	const files = assFontFilesForFamilies({
 		families,
 		directories: fontDirectories,
 	});
 	if (files.length === 0) return platformAssFontsDirectory(platform);
 	mkdirSync(directory, { recursive: true });
-	// libass loads every file in the folder, so links an earlier export left
-	// in the same folder go first. Only links are removed; this never made
-	// anything else there.
+	// libass loads every file in the folder, so what an earlier export left in
+	// the same folder goes first: links, and files named as this names them.
 	for (const entry of readdirSync(directory, { withFileTypes: true })) {
-		if (entry.isSymbolicLink()) unlinkSync(path.join(directory, entry.name));
+		if (entry.isSymbolicLink() || PLACED_FONT_PATTERN.test(entry.name)) {
+			unlinkSync(path.join(directory, entry.name));
+		}
 	}
+	const place = bundled ? copyFileSync : symlinkSync;
 	for (const [index, file] of files.entries()) {
 		// Same-named files exist in different folders (a user's Arial).
-		symlinkSync(file, path.join(directory, `${index}-${path.basename(file)}`));
+		place(file, path.join(directory, `${index}-${path.basename(file)}`));
 	}
 	return directory;
 }

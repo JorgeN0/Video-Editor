@@ -24,19 +24,19 @@ function parseProcessRequest({
 	value: unknown;
 }): QcutAudioProcessRequest {
 	if (typeof value !== "object" || value === null || Array.isArray(value)) {
-		throw new Error("QCut audio process request must be an object");
+		throw new Error("Offcut audio process request must be an object");
 	}
 	const requestId = Reflect.get(value, "requestId");
 	const sourcePath = Reflect.get(value, "sourcePath");
 	const audio = Reflect.get(value, "audio");
 	if (typeof requestId !== "string") {
-		throw new Error("QCut audio requestId must be a string");
+		throw new Error("Offcut audio requestId must be a string");
 	}
 	if (typeof sourcePath !== "string") {
-		throw new Error("QCut audio sourcePath must be a string");
+		throw new Error("Offcut audio sourcePath must be a string");
 	}
 	if (typeof audio !== "object" || audio === null || Array.isArray(audio)) {
-		throw new Error("QCut audio settings must be an object");
+		throw new Error("Offcut audio settings must be an object");
 	}
 	return { requestId, sourcePath, audio: audio as AudioSettings };
 }
@@ -60,7 +60,7 @@ export function registerQcutAudioRuntimeHandlers(): void {
 		QCUT_AUDIO_RUNTIME_CANCEL_CHANNEL,
 		(_event: IpcMainInvokeEvent, value: unknown) => {
 			if (typeof value !== "string" || value.length === 0) {
-				throw new Error("QCut audio cancel requestId must be a string");
+				throw new Error("Offcut audio cancel requestId must be a string");
 			}
 			return cancelQcutAudioProcess({ requestId: value });
 		}

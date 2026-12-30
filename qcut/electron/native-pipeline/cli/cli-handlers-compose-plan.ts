@@ -1,7 +1,6 @@
 import { mkdir, writeFile, rename } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { createComposeJobStore } from "../compose/providers/compose-job-store.js";
 import { dirname, join, resolve } from "node:path";
 import {
 	COMPOSE_PROTOCOL_VERSION,
@@ -14,10 +13,6 @@ import {
 	type ComposeSnapshot,
 } from "../compose/compose-protocol.js";
 import { createComposeProviderAdapter } from "../compose/providers/index.js";
-import {
-	composeResourceQuery,
-	discoverComposeResources,
-} from "../compose/compose-resource-broker.js";
 import { loadComposeJsonArgument } from "./cli-handlers-compose-editor.js";
 import type {
 	CLIResult,
@@ -40,35 +35,13 @@ const MAX_POLL_ATTEMPTS = 120;
 
 export interface ComposePlanDependencies {
 	createAdapter: typeof createComposeProviderAdapter;
-	discoverResources: typeof discoverComposeResources;
 	pollDelayMs: number;
 }
 
 const DEFAULT_DEPENDENCIES: ComposePlanDependencies = {
 	createAdapter: createComposeProviderAdapter,
-	discoverResources: discoverComposeResources,
 	pollDelayMs: 1_000,
 };
-
-function mergeResourceCandidates({
-	existing,
-	discovered,
-}: {
-	existing: ComposeSnapshot["availableResources"];
-	discovered: ComposeSnapshot["availableResources"];
-}): ComposeSnapshot["availableResources"] {
-	const byIdentity = new Map<
-		string,
-		ComposeSnapshot["availableResources"][number]
-	>();
-	for (const resource of [...existing, ...discovered]) {
-		byIdentity.set(
-			`${resource.provider}:${resource.assetType}:${resource.assetId}`,
-			resource
-		);
-	}
-	return [...byIdentity.values()];
-}
 
 async function resolveComposeIntent({
 	value,
@@ -130,28 +103,15 @@ export async function handleComposePlan(
 	const startedAt = Date.now();
 	let activeJob: ComposeJob | undefined;
 	try {
-		const resumed = options.jobId
-			? await createComposeJobStore().read({ id: options.jobId })
-			: undefined;
-		if (resumed && (options.snapshot || options.intent))
-			throw new Error(
-				"Resume uses the original snapshot and intent; omit --snapshot and --intent."
-			);
-		if (!options.snapshot && !resumed) {
-			throw new Error("compose plan needs --snapshot or --job-id to resume.");
+		if (!options.snapshot) {
+			throw new Error("compose plan needs --snapshot.");
 		}
-		let snapshot =
-			resumed?.snapshot ??
-			((await loadComposeJsonArgument({
-				value: options.snapshot ?? "",
-			})) as ComposeSnapshot);
-		const intent =
-			resumed?.intent ??
-			(await resolveComposeIntent({ value: options.intent }));
-		const providerName = resumed?.job.provider ?? options.provider ?? "local";
-		if (resumed && options.provider && options.provider !== providerName)
-			throw new Error("Cannot change a resumed job's provider.");
-		if (!["qcut", "openrouter", "fal", "local"].includes(providerName)) {
+		const snapshot = (await loadComposeJsonArgument({
+			value: options.snapshot,
+		})) as ComposeSnapshot;
+		const intent = await resolveComposeIntent({ value: options.intent });
+		const providerName = options.provider ?? "local";
+		if (providerName !== "local") {
 			throw new Error(`Unknown compose provider: ${providerName}`);
 		}
 		if (
@@ -160,34 +120,6 @@ export async function handleComposePlan(
 			})
 		)
 			throw new Error("Invalid Compose snapshot.");
-		if (
-			!resumed &&
-			(providerName === "qcut" ||
-				providerName === "openrouter" ||
-				providerName === "fal")
-		) {
-			const broker = await dependencies.discoverResources({
-				query: composeResourceQuery({
-					snapshot,
-					intentQuery: intent.options.resourceQuery,
-				}),
-				signal,
-			});
-			snapshot = {
-				...snapshot,
-				availableResources: mergeResourceCandidates({
-					existing: Array.isArray(snapshot.availableResources)
-						? snapshot.availableResources
-						: [],
-					discovered: broker.resources,
-				}),
-				resourceWarnings: [
-					...(snapshot.resourceWarnings ?? []),
-					...broker.warnings,
-				],
-				capabilities: { ...snapshot.capabilities, ...broker.capabilities },
-			};
-		}
 		const adapter = dependencies.createAdapter({
 			provider: providerName as ComposeJob["provider"],
 		});
@@ -197,7 +129,7 @@ export async function handleComposePlan(
 			percent: 10,
 			message: `Planning with the ${providerName} provider...`,
 		});
-		let job = resumed?.job ?? (await adapter.createJob({ snapshot, intent }));
+		let job = await adapter.createJob({ snapshot, intent });
 		activeJob = job;
 		await persistComposeJob({ job, outputDir: options.outputDir });
 		if (!TERMINAL_JOB_STATUSES.has(job.status)) {
@@ -244,13 +176,7 @@ export async function handleComposePlan(
 		if (job.status !== "completed") {
 			return {
 				success: false,
-				error:
-					job.error?.message ??
-					`Compose plan is ${job.status}.` +
-						((providerName === "qcut" || providerName === "fal") &&
-						!TERMINAL_JOB_STATUSES.has(job.status)
-							? ` Resume with --job-id ${job.id}; the remote job was not canceled.`
-							: ""),
+				error: job.error?.message ?? `Compose plan is ${job.status}.`,
 				data: { job, jobPath },
 				duration: (Date.now() - startedAt) / 1000,
 			};
@@ -295,9 +221,7 @@ export async function handleComposePlan(
 		return {
 			success: false,
 			error: `Compose plan failed: ${error instanceof Error ? error.message : String(error)}`,
-			...(activeJob
-				? { data: { job: activeJob, resumeJobId: activeJob.id } }
-				: {}),
+			...(activeJob ? { data: { job: activeJob } } : {}),
 			duration: (Date.now() - startedAt) / 1000,
 		};
 	}

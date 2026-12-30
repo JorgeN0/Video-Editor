@@ -19,12 +19,12 @@ describe("notification PTY integration", () => {
 			},
 		});
 
-		manager.output("pty-1", "[QCut] 10:00:00 - User imported media");
+		manager.output("pty-1", "[Offcut] 10:00:00 - User imported media");
 
 		expect(postMessage).toHaveBeenCalledWith({
 			type: "pty:data",
 			sessionId: "pty-1",
-			data: "[QCut] 10:00:00 - User imported media\r\n",
+			data: "[Offcut] 10:00:00 - User imported media\r\n",
 		});
 	});
 
@@ -34,7 +34,7 @@ describe("notification PTY integration", () => {
 			postMessage,
 		} as unknown as import("node:worker_threads").MessagePort);
 
-		manager.output("missing-session", "[QCut] ignored");
+		manager.output("missing-session", "[Offcut] ignored");
 
 		expect(postMessage).not.toHaveBeenCalled();
 	});

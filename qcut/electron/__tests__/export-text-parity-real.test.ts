@@ -152,7 +152,7 @@ function textElement(overrides: Partial<TextElement> = {}): TextElement {
 		id: "text-1",
 		type: "text",
 		name: "Text",
-		content: "QCut Hxg",
+		content: "Offcut Hxg",
 		fontSize: 96,
 		fontFamily: "Arial",
 		color: "#ffffff",
@@ -273,7 +273,7 @@ describe.skipIf(!fs.existsSync(ffmpegPath))(
 								textElement({
 									fontSize: 52,
 									lineHeight: 1.8,
-									content: "QCut Export\nSecond line",
+									content: "Offcut Export\nSecond line",
 									verticalAlign,
 								})
 							),

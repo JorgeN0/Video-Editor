@@ -478,7 +478,7 @@ function createNormalizedSnapshot({
 					{
 						backgroundColor: "transparent",
 						color: "#ffffff",
-						content: "QCut",
+						content: "Offcut",
 						duration: 2,
 						fontAsset: {
 							assetId: `sha256:${"a".repeat(64)}`,

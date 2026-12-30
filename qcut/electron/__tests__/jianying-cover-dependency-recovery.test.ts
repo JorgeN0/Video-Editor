@@ -7,11 +7,7 @@ import { createCoverDependencyResolver } from "../jianying-cover/jianying-cover-
 import { identifyCoverDependency } from "../jianying-cover/jianying-cover-dependencies";
 import { findJianyingLocalPackagesByHash } from "../jianying-text-runtime/local-package-index";
 import { findJianyingTextResourceCatalogCandidates } from "../jianying-text-runtime/resource-catalog";
-import {
-	installJianyingTextCatalogCandidate,
-	isTrustedJianyingResourceUrl,
-} from "../jianying-text-runtime/resource-recovery-installer";
-import { downloadJianyingFilterPackage } from "../jianying-filter/jianying-filter-download";
+import { installJianyingTextCatalogCandidate } from "../jianying-text-runtime/resource-recovery-installer";
 
 vi.mock("../jianying-text-runtime/local-package-index", () => ({
 	findJianyingLocalPackagesByHash: vi.fn(),
@@ -21,11 +17,6 @@ vi.mock("../jianying-text-runtime/resource-catalog", () => ({
 }));
 vi.mock("../jianying-text-runtime/resource-recovery-installer", () => ({
 	installJianyingTextCatalogCandidate: vi.fn(),
-	extractValidatedJianyingResourceArchive: vi.fn(),
-	isTrustedJianyingResourceUrl: vi.fn(),
-}));
-vi.mock("../jianying-filter/jianying-filter-download", () => ({
-	downloadJianyingFilterPackage: vi.fn(),
 }));
 
 const oldHash = "a".repeat(32);
@@ -49,7 +40,6 @@ const candidate = {
 	packageHash: newHash,
 	title: "Style",
 	timestamp: "2026-09-06",
-	downloadUrls: ["https://example.bytecdn.com/verified.zip"],
 };
 let root: string;
 
@@ -57,26 +47,24 @@ beforeEach(async () => {
 	vi.resetAllMocks();
 	root = await mkdtemp(path.join(tmpdir(), "cover-recovery-"));
 	vi.mocked(findJianyingLocalPackagesByHash).mockResolvedValue([]);
-	vi.mocked(isTrustedJianyingResourceUrl).mockReturnValue(true);
 	vi.mocked(findJianyingTextResourceCatalogCandidates).mockResolvedValue(
 		new Map()
 	);
 	vi.mocked(installJianyingTextCatalogCandidate).mockResolvedValue({
 		resourceId,
 		state: "unavailable",
-		reason: "download-failed",
+		reason: "not-local",
 	});
 });
 afterEach(async () => rm(root, { recursive: true, force: true }));
 
-function resolver({ allowDownload = false }: { allowDownload?: boolean } = {}) {
+function resolver() {
 	return createCoverDependencyResolver({
 		cacheRoots: [root],
 		databaseRoots: [root],
 		recoveryRoot: root,
 		filterRoot: root,
 		applicationResources: root,
-		allowDownload,
 	});
 }
 
@@ -140,35 +128,7 @@ describe("lab-backed cover recovery", () => {
 		expect(findJianyingTextResourceCatalogCandidates).not.toHaveBeenCalled();
 		expect(installJianyingTextCatalogCandidate).not.toHaveBeenCalled();
 	});
-	it("records catalog-backed version remapping and uses the word-art installer for InfoSticker", async () => {
-		const packagePath = await packageDirectory();
-		vi.mocked(findJianyingTextResourceCatalogCandidates).mockResolvedValue(
-			new Map([[resourceId, [candidate]]])
-		);
-		vi.mocked(installJianyingTextCatalogCandidate).mockResolvedValue({
-			resourceId,
-			state: "recovered",
-			packageHash: newHash,
-			packagePath,
-		});
-		const result = await resolver({ allowDownload: true })({
-			reference,
-			materials,
-		});
-		expect(result.source?.resolution).toEqual({
-			method: "catalog-version",
-			source: "text-lab",
-			resourceId,
-			catalogResourceId,
-			packageHash: newHash,
-			label: "Style",
-		});
-		expect(installJianyingTextCatalogCandidate).toHaveBeenCalledWith(
-			expect.objectContaining({ role: "word-art", candidate })
-		);
-		expect(JSON.stringify(result)).not.toContain("https:");
-	});
-	it("never downloads by default and reports a catalog miss", async () => {
+	it("reports a catalog miss", async () => {
 		expect(await resolver()({ reference, materials })).toEqual({
 			reason: "catalog-missing",
 		});
@@ -179,14 +139,6 @@ describe("lab-backed cover recovery", () => {
 			reason: "package-not-downloaded",
 		});
 		expect(installJianyingTextCatalogCandidate).not.toHaveBeenCalled();
-	});
-	it("does not turn a failed recovery into a cached dependency", async () => {
-		vi.mocked(findJianyingTextResourceCatalogCandidates).mockResolvedValue(
-			new Map([[resourceId, [candidate]]])
-		);
-		expect(
-			await resolver({ allowDownload: true })({ reference, materials })
-		).toEqual({ reason: "package-recovery-failed" });
 	});
 	it("does not call an opaque word-art archive a complete dependency", async () => {
 		const packagePath = await packageDirectory();
@@ -205,67 +157,8 @@ describe("lab-backed cover recovery", () => {
 			packagePath,
 		});
 		expect(
-			await resolver({ allowDownload: true })({ reference, materials })
-		).toEqual({ reason: "package-recovery-failed" });
-	});
-	it("prefers the original hash over a newer version", async () => {
-		vi.mocked(findJianyingTextResourceCatalogCandidates).mockResolvedValue(
-			new Map([
-				[resourceId, [candidate, { ...candidate, packageHash: oldHash }]],
-			])
-		);
-		await resolver({ allowDownload: true })({ reference, materials });
-		expect(
-			vi.mocked(installJianyingTextCatalogCandidate).mock.calls[0][0].candidate
-				.packageHash
-		).toBe(oldHash);
-	});
-	it("delegates filter installation to the existing filter lab", async () => {
-		const packagePath = await packageDirectory();
-		vi.mocked(findJianyingTextResourceCatalogCandidates).mockResolvedValue(
-			new Map([[resourceId, [candidate]]])
-		);
-		vi.mocked(downloadJianyingFilterPackage).mockResolvedValue({
-			resourceId,
-			version: newHash,
-			packagePath,
-		});
-		const result = await resolver({ allowDownload: true })({
-			reference: `filter/${oldHash}`,
-			materials: {
-				effects: [
-					{
-						...materials.effects[0],
-						path: `filter/${oldHash}`,
-						type: "filter",
-					},
-				],
-			},
-		});
-		expect(result.source?.resolution.source).toBe("filter-lab");
-		expect(downloadJianyingFilterPackage).toHaveBeenCalledWith(
-			expect.objectContaining({ managedRoot: path.join(root, "artistEffect") })
-		);
-		expect(installJianyingTextCatalogCandidate).not.toHaveBeenCalled();
-	});
-	it("does not send untrusted catalog URLs to the filter downloader", async () => {
-		vi.mocked(findJianyingTextResourceCatalogCandidates).mockResolvedValue(
-			new Map([[resourceId, [candidate]]])
-		);
-		vi.mocked(isTrustedJianyingResourceUrl).mockReturnValue(false);
-		await resolver({ allowDownload: true })({
-			reference: `filter/${oldHash}`,
-			materials: {
-				effects: [
-					{
-						...materials.effects[0],
-						path: `filter/${oldHash}`,
-						type: "filter",
-					},
-				],
-			},
-		});
-		expect(downloadJianyingFilterPackage).not.toHaveBeenCalled();
+			await resolver()({ reference, materials })
+		).toEqual({ reason: "package-not-downloaded" });
 	});
 	it("copies an explicit system-font dependency, not a font with an unavailable ID", async () => {
 		await mkdir(path.join(root, "Font/SystemFont"), { recursive: true });

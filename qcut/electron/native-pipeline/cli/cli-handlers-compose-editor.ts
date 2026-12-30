@@ -101,13 +101,12 @@ export async function handleComposeSnapshot(
 		onProgress({
 			stage: "validating",
 			percent: 10,
-			message: "Reading the live QCut timeline...",
+			message: "Reading the live Offcut timeline...",
 		});
 		const client = dependencies.createClient(options);
 		const snapshot = await dependencies.capture({
 			client,
 			projectId: options.projectId,
-			visualAnalysis: options.analysisType === "visual",
 			includeAnalysis: true,
 			signal,
 		});
@@ -363,7 +362,6 @@ export async function handleComposeApply(
 				patch: { ...patch, operations },
 				client,
 				projectId,
-				scratchDirectory: resolve(options.outputDir, "compose-assets"),
 			});
 		} catch (error) {
 			// The preparer already rolled back its own sticker imports.

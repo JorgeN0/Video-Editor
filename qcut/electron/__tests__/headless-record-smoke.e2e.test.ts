@@ -1,17 +1,17 @@
 /**
- * E2E — `qcut record` standalone smoke test.
+ * E2E — `offcut record` standalone smoke test.
  *
- * Runs the CLI record command against a real packaged QCut binary,
+ * Runs the CLI record command against a real packaged Offcut binary,
  * captures a short video, verifies the output file exists and is
  * non-empty. Uses ffprobe if available to confirm the MP4 is playable.
  *
  * Gated behind `E2E_STANDALONE=1` because it needs:
- *   - A packaged QCut binary (set `QCUT_BINARY_PATH=...`)
+ *   - A packaged Offcut binary (set `QCUT_BINARY_PATH=...`)
  *   - Screen-recording OS permission granted
  *   - A real display (not headless CI)
  *
  * Example (macOS):
- *   QCUT_BINARY_PATH=/Applications/QCut.app/Contents/MacOS/QCut \
+ *   QCUT_BINARY_PATH=/Applications/Offcut.app/Contents/MacOS/Offcut \
  *   E2E_STANDALONE=1 \
  *   bun run test electron/__tests__/headless-record-smoke.e2e.ts
  */
@@ -34,7 +34,7 @@ function cleanup(path: string): void {
 	}
 }
 
-describeOrSkip("qcut record — standalone smoke", () => {
+describeOrSkip("offcut record — standalone smoke", () => {
 	const outputs: string[] = [];
 
 	afterEach(() => {

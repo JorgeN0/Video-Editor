@@ -49,7 +49,7 @@ export async function assertProjectIsOpen({
 		}
 		throw new HttpError(
 			503,
-			"No active editor project could be confirmed. Try again after QCut finishes loading."
+			"No active editor project could be confirmed. Try again after Offcut finishes loading."
 		);
 	}
 	if (!openProjectId) {

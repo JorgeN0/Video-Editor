@@ -44,7 +44,7 @@ function asset({ descriptor }: { descriptor: unknown }): AssetManifestEntry {
 		license: {
 			attributionRequired: false,
 			commercialUse: "allowed",
-			name: "QCut",
+			name: "Offcut",
 		},
 		metadata: { stickerRuntime: descriptor },
 		name: "Runtime test",

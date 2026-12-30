@@ -4,7 +4,6 @@
  * Registers search-related API endpoints:
  * - GET  /api/claude/search/:projectId         — search transcriptions
  * - GET  /api/claude/search/:projectId/status   — transcription status per media
- * - POST /api/claude/search/:projectId/index    — trigger batch transcription
  *
  * @module electron/claude/http/claude-http-search-routes
  */
@@ -293,31 +292,6 @@ export function registerSearchRoutes(router: Router): void {
 			projectId,
 			totalTranscribed: transcriptions.length,
 			media: status,
-		};
-	});
-
-	/**
-	 * POST /api/claude/search/:projectId/index
-	 * Trigger transcription for untranscribed media.
-	 * Note: This is a placeholder — actual transcription is handled
-	 * by the existing transcription pipeline. This endpoint returns
-	 * info about what needs transcription.
-	 */
-	router.post("/api/claude/search/:projectId/index", async (req) => {
-		const projectId = req.params.projectId;
-		const body = req.body ?? {};
-		const scopeMediaId = body.mediaId as string | undefined;
-
-		const transcriptions = loadProjectTranscriptions(projectId);
-		const transcribedIds = new Set(transcriptions.map((t) => t.mediaId));
-
-		return {
-			projectId,
-			alreadyTranscribed: transcribedIds.size,
-			scopeMediaId,
-			message:
-				"Use editor:transcribe:run to transcribe media, then re-index. " +
-				"Transcriptions are auto-saved for search.",
 		};
 	});
 

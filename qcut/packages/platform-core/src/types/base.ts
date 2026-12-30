@@ -43,8 +43,6 @@ export enum PlatformCapability {
 	Storage = "storage",
 	/** Theme detection and switching */
 	Theme = "theme",
-	/** Sound search and download */
-	Sounds = "sounds",
 	/** Temporary audio file management */
 	AudioTemp = "audio-temp",
 	/** Temporary video file management and AI video save */
@@ -53,30 +51,16 @@ export enum PlatformCapability {
 	Screenshot = "screenshot",
 	/** Screen recording (source selection, start/stop) */
 	ScreenRecording = "screen-recording",
-	/** Audio transcription (Gemini, ElevenLabs) */
-	Transcription = "transcription",
 	/** FFmpeg operations (export, frame processing, health checks) */
 	FFmpeg = "ffmpeg",
-	/** API key secure storage */
-	ApiKeys = "api-keys",
 	/** Shell operations (open folder, open URL) */
 	Shell = "shell",
-	/** GitHub API access */
-	GitHub = "github",
-	/** FAL.ai upload proxy (CORS bypass) */
-	FalUpload = "fal-upload",
-	/** Gemini chat with streaming */
-	GeminiChat = "gemini-chat",
-	/** License activation and credit management */
-	License = "license",
 	/** PTY terminal sessions */
 	Pty = "pty",
 	/** MCP app bridge */
 	Mcp = "mcp",
 	/** Skills management */
 	Skills = "skills",
-	/** AI content generation pipeline */
-	AiPipeline = "ai-pipeline",
 	/** Media import with symlinks */
 	MediaImport = "media-import",
 	/** Project folder management */
@@ -89,12 +73,8 @@ export enum PlatformCapability {
 	RemotionFolder = "remotion-folder",
 	/** HyperFrames HTML import, preview, and deterministic rendering */
 	Hyperframes = "hyperframes",
-	/** Moyin script-to-storyboard */
-	Moyin = "moyin",
-	/** Auto-updates */
+	/** Command-line launcher */
 	Updates = "updates",
-	/** YouTube upload */
-	YouTube = "youtube",
 	/** AI filler word analysis */
 	FillerAnalysis = "filler-analysis",
 	/** File path resolution from File objects */

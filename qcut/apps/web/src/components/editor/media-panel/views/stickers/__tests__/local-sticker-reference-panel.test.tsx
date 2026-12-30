@@ -10,8 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
 	createLocalBridgeStickerCatalog,
 	createLocalStickerCatalog,
-	createPrivateStickerCatalog,
-	createPrivateStickerCatalogs,
+	createLocalBridgeStickerCatalogs,
 	createRemoteStickerCatalog,
 } from "@/lib/stickers/__tests__/fixtures/local-sticker-catalog";
 import { LocalStickerReferencePanel } from "../components/local-sticker-reference-panel";
@@ -20,7 +19,6 @@ import { buildPrivateStickerCategoryViews } from "../components/private-sticker-
 const referenceMocks = vi.hoisted(() => ({
 	loadFile: vi.fn(),
 	loadRuntimePackage: vi.fn(),
-	loadThumbnail: vi.fn(),
 }));
 
 vi.mock("@/lib/stickers/local-sticker-reference", async (importOriginal) => {
@@ -32,7 +30,6 @@ vi.mock("@/lib/stickers/local-sticker-reference", async (importOriginal) => {
 		...actual,
 		loadStickerLabReferenceFile: referenceMocks.loadFile,
 		loadStickerLabReferenceRuntimePackage: referenceMocks.loadRuntimePackage,
-		loadStickerLabThumbnail: referenceMocks.loadThumbnail,
 	};
 });
 
@@ -81,18 +78,6 @@ describe("LocalStickerReferencePanel", () => {
 				})
 		);
 		referenceMocks.loadRuntimePackage.mockReset().mockResolvedValue(undefined);
-		referenceMocks.loadThumbnail.mockReset();
-		// Remote references preview through the ungated thumbnail tier.
-		referenceMocks.loadThumbnail.mockImplementation(
-			async ({
-				reference,
-			}: {
-				reference: { fileName: string; mimeType: string };
-			}) =>
-				new File([new Uint8Array([137, 80, 78, 71])], reference.fileName, {
-					type: reference.mimeType,
-				})
-		);
 		URL.createObjectURL = vi.fn(
 			(file: File) => `blob:sticker-lab/${file.name}`
 		);
@@ -626,7 +611,7 @@ describe("LocalStickerReferencePanel", () => {
 		);
 	});
 
-	it("previews remote references through the ungated thumbnail tier", async () => {
+	it("reloads bundled references when their source changes", async () => {
 		const catalog = createRemoteStickerCatalog();
 		const { rerender } = render(
 			<LocalStickerReferencePanel
@@ -641,16 +626,13 @@ describe("LocalStickerReferencePanel", () => {
 			name: "添加贴纸 popular-1到时间线",
 		});
 		await waitFor(() => expect(button).toBeEnabled());
-		// Browsing must not touch the entitlement-gated full asset.
-		expect(referenceMocks.loadThumbnail).toHaveBeenCalledTimes(2);
-		expect(referenceMocks.loadFile).not.toHaveBeenCalled();
+		expect(referenceMocks.loadFile).toHaveBeenCalledTimes(2);
 
 		const updatedCatalog = structuredClone(catalog);
 		const updatedReference = updatedCatalog.categories[0]?.items[0];
 		if (!updatedReference) throw new Error("Expected a remote sticker fixture");
-		updatedReference.asset.objectKey =
-			"catalogs/qcut-original-test/assets/popular-1-updated.gif";
-		updatedReference.asset.checksumSha256 = "b".repeat(64);
+		updatedReference.sourceAsset.path =
+			"apps/web/public/stickers/qcut-original/capybara/popular-1-updated.svg";
 		rerender(
 			<LocalStickerReferencePanel
 				catalog={updatedCatalog}
@@ -661,44 +643,16 @@ describe("LocalStickerReferencePanel", () => {
 		);
 
 		await waitFor(() =>
-			expect(referenceMocks.loadThumbnail).toHaveBeenCalledTimes(4)
+			expect(referenceMocks.loadFile).toHaveBeenCalledTimes(4)
 		);
-		expect(referenceMocks.loadThumbnail).toHaveBeenCalledWith({
+		expect(referenceMocks.loadFile).toHaveBeenCalledWith({
 			reference: expect.objectContaining({
-				asset: expect.objectContaining({
-					objectKey: "catalogs/qcut-original-test/assets/popular-1-updated.gif",
+				sourceAsset: expect.objectContaining({
+					path: "apps/web/public/stickers/qcut-original/capybara/popular-1-updated.svg",
 				}),
 			}),
 			signal: expect.any(AbortSignal),
 		});
-	});
-
-	it("reads a missing entitlement as locked rather than broken", async () => {
-		// This is the default path for every user outside the allow list, so it
-		// must not look like a failure.
-		referenceMocks.loadFile.mockRejectedValue(
-			new Error("Asset request failed: 403")
-		);
-		const catalog = createRemoteStickerCatalog();
-		render(
-			<LocalStickerReferencePanel
-				catalog={catalog}
-				error={null}
-				isLoading={false}
-				onSelect={async () => {}}
-			/>
-		);
-
-		const button = screen.getByRole("button", {
-			name: "添加贴纸 popular-1到时间线",
-		});
-		await waitFor(() => expect(button).toBeEnabled());
-		fireEvent.click(button);
-
-		await waitFor(() =>
-			expect(screen.getByText("仅限内测账号使用")).toBeInTheDocument()
-		);
-		expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 	});
 
 	it("shows four references from each private batch in one 12-item category view", async () => {
@@ -709,7 +663,7 @@ describe("LocalStickerReferencePanel", () => {
 				isLoading={false}
 				onSelect={async () => {}}
 				privateCategories={privateCategoryViews({
-					catalogs: createPrivateStickerCatalogs({ itemCount: 4 }),
+					catalogs: createLocalBridgeStickerCatalogs({ itemCount: 4 }),
 				})}
 				selection={{ catalogKey: "private", categoryId: "hot" }}
 			/>
@@ -720,7 +674,7 @@ describe("LocalStickerReferencePanel", () => {
 				screen.getAllByTestId("local-sticker-reference-item")
 			).toHaveLength(12)
 		);
-		expect(screen.getByText("剪映贴纸面板 · 3 批参照")).toBeInTheDocument();
+		expect(screen.getByText("剪映贴纸面板 · 3 批本地参照")).toBeInTheDocument();
 	});
 
 	it("keeps public original stickers visible beside a local reference root error", async () => {
@@ -784,7 +738,7 @@ describe("LocalStickerReferencePanel", () => {
 		});
 	});
 
-	it("falls back to the private catalogue when the public manifest fails", async () => {
+	it("falls back to the local references when the public manifest fails", async () => {
 		// No explicit selection: with the public manifest broken the resolver
 		// must land on the reference slice instead of the error state.
 		render(
@@ -794,7 +748,7 @@ describe("LocalStickerReferencePanel", () => {
 				isLoading={false}
 				onSelect={async () => {}}
 				privateCategories={privateCategoryViews({
-					catalogs: [createPrivateStickerCatalog()],
+					catalogs: [createLocalBridgeStickerCatalog()],
 				})}
 			/>
 		);
@@ -807,85 +761,7 @@ describe("LocalStickerReferencePanel", () => {
 		// The public catalog's failure must not mask the private view.
 		expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 		expect(screen.getAllByTestId("local-sticker-reference-item")).toHaveLength(
-			2
+			1
 		);
-	});
-
-	it("previews private references through the cached original loader", async () => {
-		render(
-			<LocalStickerReferencePanel
-				catalog={createRemoteStickerCatalog()}
-				error={null}
-				isLoading={false}
-				onSelect={async () => {}}
-				privateCategories={privateCategoryViews({
-					catalogs: [createPrivateStickerCatalog()],
-				})}
-				selection={{ catalogKey: "private", categoryId: "hot" }}
-			/>
-		);
-
-		await waitFor(() =>
-			expect(referenceMocks.loadFile).toHaveBeenCalledTimes(2)
-		);
-
-		// Private previews go through the IndexedDB-cached original loader —
-		// the uncached thumbnail tier would re-download megabytes of GIF on
-		// every category switch.
-		for (const call of referenceMocks.loadThumbnail.mock.calls) {
-			expect(call[0].reference.asset.objectKey).not.toMatch(/^jianying\//);
-		}
-		expect(referenceMocks.loadFile).toHaveBeenCalledWith(
-			expect.objectContaining({
-				provenance: expect.objectContaining({
-					creator: "Jianying (harvested reference)",
-					license: expect.objectContaining({ commercialUse: "restricted" }),
-				}),
-			})
-		);
-	});
-
-	it("names the catalogues that failed while others still load", () => {
-		render(
-			<LocalStickerReferencePanel
-				catalog={createRemoteStickerCatalog()}
-				error={null}
-				isLoading={false}
-				onSelect={async () => {}}
-				privateCategories={privateCategoryViews({
-					catalogs: [createPrivateStickerCatalog()],
-				})}
-				unavailablePrivateCatalogIds={["jianying-2026-08-01-batch-2"]}
-			/>
-		);
-
-		const warning = screen.getByTestId("sticker-lab-private-catalog-warning");
-		expect(warning).toHaveTextContent("1 个参照素材包未能载入");
-		expect(warning).toHaveTextContent("只显示部分贴纸");
-		expect(warning).toHaveTextContent("jianying-2026-08-01-batch-2");
-	});
-
-	it("still reports the failure when every catalogue is unavailable", () => {
-		// The worst case, and the one a deployment regression actually produces:
-		// no private catalogue loads. A warning gated on the private view would
-		// leave the shortfall as silent as before.
-		render(
-			<LocalStickerReferencePanel
-				catalog={createRemoteStickerCatalog()}
-				error={null}
-				isLoading={false}
-				onSelect={async () => {}}
-				privateCategories={[]}
-				unavailablePrivateCatalogIds={[
-					"jianying-2026-07-31",
-					"jianying-2026-08-01-batch-2",
-					"jianying-2026-08-01-batch-3",
-				]}
-			/>
-		);
-
-		const warning = screen.getByTestId("sticker-lab-private-catalog-warning");
-		expect(warning).toHaveTextContent("3 个参照素材包未能载入");
-		expect(warning).toHaveTextContent("暂时无法显示");
 	});
 });

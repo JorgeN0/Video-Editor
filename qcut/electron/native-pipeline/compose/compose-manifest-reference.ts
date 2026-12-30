@@ -1,5 +1,5 @@
 /**
- * The compose manifest format as `qcut compose schema` prints it: every field
+ * The compose manifest format as `offcut compose schema` prints it: every field
  * with its type, default, and meaning, plus a working example.
  *
  * compose-manifest-reference.test.ts keeps this in step with the zod schema in
@@ -164,7 +164,7 @@ export const COMPOSE_MANIFEST_FIELDS: readonly ComposeManifestField[] = [
 		path: "clips[].filters[].resourceId",
 		type: "string of digits",
 		required: true,
-		description: "Filter Lab resource id, from `qcut filter-lab list`.",
+		description: "Filter Lab resource id, from `offcut filter-lab list`.",
 	},
 	{
 		path: "clips[].filters[].intensity",

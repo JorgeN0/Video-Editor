@@ -70,7 +70,7 @@ export async function requestQCutJianyingProjectImportFromRenderer({
 		value: request,
 	});
 	if (win.isDestroyed() || win.webContents.isDestroyed()) {
-		throw new Error("QCut main window is unavailable.");
+		throw new Error("Offcut main window is unavailable.");
 	}
 	return new Promise((resolve, reject) => {
 		const requestId = generateId("jianying_project_import");

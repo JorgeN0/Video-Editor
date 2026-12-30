@@ -7,7 +7,7 @@ import { sign, withTransitionBridgeEntitlements } from "../sign-mac.mjs";
 
 vi.mock("@electron/osx-sign", () => ({ signAsync: vi.fn() }));
 
-const app = path.resolve("/tmp/QCut AI Video Editor.app");
+const app = path.resolve("/tmp/Offcut.app");
 const bridgePath = path.join(
 	app,
 	"Contents/Resources/bin/jianying-transition-bridge"
@@ -60,7 +60,7 @@ describe("macOS transition bridge signing", () => {
 		});
 		for (const filePath of [
 			app,
-			path.join(app, "Contents/MacOS/QCut AI Video Editor"),
+			path.join(app, "Contents/MacOS/Offcut"),
 			path.join(app, "Contents/Resources/bin/ffmpeg"),
 			path.join(app, "Contents/Resources/bin/jianying-text-runtime-bridge"),
 			path.join(app, "Contents/Frameworks/jianying-transition-bridge"),

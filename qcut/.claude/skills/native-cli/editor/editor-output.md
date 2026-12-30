@@ -1,4 +1,4 @@
-# QCut Editor CLI — Export, Recording & Utilities
+# Offcut Editor CLI — Export, Recording & Utilities
 
 See [editor-core.md](editor-core.md) for connection options, flags, and workflows.
 
@@ -9,13 +9,13 @@ See [editor-core.md](editor-core.md) for connection options, flags, and workflow
 ### List presets
 
 ```bash
-qcut editor:export:presets
+offcut editor:export:presets
 ```
 
 ### Get recommended settings
 
 ```bash
-qcut editor:export:recommend --project-id <id> --target tiktok
+offcut editor:export:recommend --project-id <id> --target tiktok
 ```
 
 Targets: `youtube` (YouTube), `tiktok` (TikTok), `instagram-reel` (Instagram Reels), `twitter` (X/Twitter), etc.
@@ -24,50 +24,50 @@ Targets: `youtube` (YouTube), `tiktok` (TikTok), `instagram-reel` (Instagram Ree
 
 ```bash
 # The project's own size and frame rate (the default)
-qcut editor:export:start \
+offcut editor:export:start \
   --project-id <id> --output ~/Movies/开场_粗剪.mp4 --poll
 
 # With preset
-qcut editor:export:start \
+offcut editor:export:start \
   --project-id <id> --preset youtube-1080p --poll
 
 # Custom settings
-qcut editor:export:start \
+offcut editor:export:start \
   --project-id <id> \
   --data '{"width":1920,"height":1080,"fps":30,"format":"mp4"}' \
   --output-dir ./exports --poll --timeout 600
 
 # Only 2:35.583–3:05.75 of the timeline, as it plays in the full export
-qcut editor:export:start \
+offcut editor:export:start \
   --project-id <id> --start-time 155.583 --end-time 185.75 \
   --output ~/Movies/开场_09段.mp4 --poll
 
 # With cursor + auto-zoom enhancements
-qcut editor:export:start \
+offcut editor:export:start \
   --project-id <id> --preset youtube-1080p \
   --cursor-sway 1.0 --cursor-blur 0.3 --auto-zoom --poll
 
 # GIF export with options
-qcut editor:export:start \
+offcut editor:export:start \
   --project-id <id> --format gif \
   --gif-fps 20 --gif-loop --gif-quality 10 --poll
 
 # An exact file, with one WAV per bus beside it
-qcut editor:export:start \
+offcut editor:export:start \
   --project-id <id> --output ~/Movies/开场_粗剪.mp4 --stems --poll
 
 # A clean plate: the picture and sound without the title and caption tracks
-qcut editor:export:start \
+offcut editor:export:start \
   --project-id <id> --exclude-tracks <titles-track>,<captions-track> \
   --output ~/Movies/开场_底片.mp4 --poll
 
 # An intermediate for a later grade: the project's picture at 24 Mbps
-qcut editor:export:start \
+offcut editor:export:start \
   --project-id <id> --data '{"bitrate":"24Mbps"}' \
   --output ~/Movies/开场_中间片.mp4 --poll
 
 # Keep the intermediate files and the FFmpeg commands, to look into a result
-qcut editor:export:start \
+offcut editor:export:start \
   --project-id <id> --keep-temp --output ~/Movies/开场_查.mp4 --poll --json
 ```
 
@@ -83,7 +83,7 @@ Where the file goes:
 | `--keep-temp` | Keeps the export's intermediate files and its FFmpeg commands (see [Keeping the intermediate files](#keeping-the-intermediate-files)) |
 
 With none of them the export goes to
-`Documents/QCut/Exports/<project name>-<YYYY-MM-DD-HHMMSS>.<format>`.
+`Documents/Offcut/Exports/<project name>-<YYYY-MM-DD-HHMMSS>.<format>`.
 Characters a file name cannot hold become `-`, a name with nothing left is
 replaced by the project id, and a name already in the folder gets `-2`, `-3`…
 so an export never writes over an earlier one.
@@ -319,7 +319,7 @@ the folder as `intermediates`:
 | `mixed-master.wav` | The mix before limiting and encoding |
 
 The folder holds full-size video and PCM, so it is large; delete it when
-done. `QCUT_EXPORT_KEEP_TEMP=1` in QCut's environment keeps the files of
+done. `QCUT_EXPORT_KEEP_TEMP=1` in Offcut's environment keeps the files of
 every export in the same way. Without either, `main.log` still has the whole
 command of the media overlay pass (`Drawing 21 media overlay(s): ffmpeg …`),
 inputs included.
@@ -343,15 +343,15 @@ inputs included.
 ### Job management
 
 ```bash
-qcut editor:export:status --project-id <id> --job-id <id>
-qcut editor:export:list-jobs --project-id <id>
-qcut editor:export:cancel --project-id <id> --job-id <id>   # stops a native export; partial output removed
+offcut editor:export:status --project-id <id> --job-id <id>
+offcut editor:export:list-jobs --project-id <id>
+offcut editor:export:cancel --project-id <id> --job-id <id>   # stops a native export; partial output removed
 ```
 
 `--poll --json` keeps stdout to one JSON document, the final result; the
 `{"status":"pending","jobId":…}` line that announces the job goes to stderr,
 as does any progress. When a poll runs out of time the export goes on in
-QCut: `export status` follows it, `export cancel` stops it. A cancelled job
+Offcut: `export status` follows it, `export cancel` stops it. A cancelled job
 ends with `status: "cancelled"` and no file at the output path. Exports that
 run in the editor window (the muxer engine) cannot be cancelled from the CLI.
 
@@ -367,7 +367,7 @@ encoding pushes the true peak over the ceiling, what happens depends on
 `--peak-correction` (`peakCorrection` in the HTTP request; native exports
 only):
 
-- `local` (default): QCut lowers only the moments around the overshoot and
+- `local` (default): Offcut lowers only the moments around the overshoot and
   re-encodes, up to six attempts: every 100 ms block whose true peak is
   within 0.75 dB of the ceiling comes down to 1.25 dB under it (with one
   codec window either side, easing in and out over 20 ms), because encoding
@@ -376,7 +376,7 @@ only):
   does not move the level of the whole export. The loud moments it lowers
   come down relative to the rest, so the loudness range shrinks a little.
 - `whole`: the whole mix comes down by the overshoot plus 0.3 dB and is
-  encoded again (QCut before 2026.10.29.3). Level relationships stay as
+  encoded again (Offcut before 2026.10.29.3). Level relationships stay as
   mixed, but the whole export's level follows the encoder's worst moment,
   so a small change anywhere can move it by tenths of a dB.
 - `check`: nothing is lowered. The first encode is published as it is and
@@ -440,12 +440,12 @@ encoding correction can change the final audio level relative to preview.
 ## Diagnostics Commands
 
 ```bash
-qcut editor:diagnostics:analyze \
+offcut editor:diagnostics:analyze \
   --message "Canvas rendering failed" \
   --stack "Error at line 42 in renderer.ts"
 
 # With context
-qcut editor:diagnostics:analyze \
+offcut editor:diagnostics:analyze \
   --message "Export stalled at 50%" \
   --data '{"exportFormat":"mp4","resolution":"4k"}'
 ```
@@ -456,11 +456,11 @@ qcut editor:diagnostics:analyze \
 
 ```bash
 # Inline HTML
-qcut editor:mcp:forward-html \
+offcut editor:mcp:forward-html \
   --html "<h1>Hello World</h1>"
 
 # From file
-qcut editor:mcp:forward-html \
+offcut editor:mcp:forward-html \
   --html @preview.html --tool-name "my-mcp-tool"
 ```
 
@@ -470,50 +470,50 @@ qcut editor:mcp:forward-html \
 
 > **Auto-spawn behaviour (Phase 2 dual-mode recording):** every
 > `editor:screen-recording:*` command auto-launches a hidden headless
-> QCut if the editor app isn't already running. You do not need to
-> start QCut manually. Pass `--no-auto-launch` to opt out and get the
-> old "Cannot connect to QCut" error instead.
+> Offcut if the editor app isn't already running. You do not need to
+> start Offcut manually. Pass `--no-auto-launch` to opt out and get the
+> old "Cannot connect to Offcut" error instead.
 >
 > For a one-shot command that doesn't need the editor UI at all, use
-> `qcut record` (see the "Standalone Recording" section below).
+> `offcut record` (see the "Standalone Recording" section below).
 
 ### List capture sources
 
 ```bash
-qcut editor:screen-recording:sources
+offcut editor:screen-recording:sources
 ```
 
 ### Start recording
 
 ```bash
 # Record default screen
-qcut editor:screen-recording:start --project-id <id>
+offcut editor:screen-recording:start --project-id <id>
 
 # Record specific source
-qcut editor:screen-recording:start \
+offcut editor:screen-recording:start \
   --project-id <id> --source-id "screen:2:0" --filename my-recording
 
 # Force-stop existing session first
-qcut editor:screen-recording:start --project-id <id> --force
+offcut editor:screen-recording:start --project-id <id> --force
 ```
 
 ### Stop recording
 
 ```bash
-qcut editor:screen-recording:stop --project-id <id>
-qcut editor:screen-recording:stop --project-id <id> --discard
+offcut editor:screen-recording:stop --project-id <id>
+offcut editor:screen-recording:stop --project-id <id> --discard
 ```
 
 ### Force-stop (emergency)
 
 ```bash
-qcut editor:screen-recording:force-stop --project-id <id> --force
+offcut editor:screen-recording:force-stop --project-id <id> --force
 ```
 
 ### Get recording status
 
 ```bash
-qcut editor:screen-recording:status --project-id <id>
+offcut editor:screen-recording:status --project-id <id>
 ```
 
 ### Record → Enhance → Export workflow
@@ -522,48 +522,48 @@ qcut editor:screen-recording:status --project-id <id>
 PROJECT=<project-id>
 
 # 1. List sources
-qcut editor:screen-recording:sources
+offcut editor:screen-recording:sources
 
 # 2. Record
-qcut editor:screen-recording:start \
+offcut editor:screen-recording:start \
   --project-id $PROJECT --source-id "screen:2:0" --filename demo
 
 # ... do your demo ...
 
 # 3. Stop
-qcut editor:screen-recording:stop --project-id $PROJECT
+offcut editor:screen-recording:stop --project-id $PROJECT
 
 # 4. Import into project
-qcut editor:media:import \
-  --project-id $PROJECT --source ~/Movies/QCut\ Recordings/demo.mp4
+offcut editor:media:import \
+  --project-id $PROJECT --source ~/Movies/Offcut\ Recordings/demo.mp4
 
 # 5. Add to timeline
-qcut editor:timeline:add-element \
+offcut editor:timeline:add-element \
   --project-id $PROJECT --data '{"type":"video","mediaId":"<media-id>","startTime":0}'
 
 # 6. Export with enhancements
-qcut editor:export:start \
+offcut editor:export:start \
   --project-id $PROJECT --preset youtube-1080p \
   --cursor-sway 1.0 --cursor-blur 0.3 --auto-zoom --poll
 ```
 
-Recordings save to `~/Movies/QCut Recordings/` with a `.cursor.json` telemetry sidecar for cursor position tracking. The `--auto-zoom` flag uses this telemetry to generate zoom regions from click clusters and cursor dwell areas.
+Recordings save to `~/Movies/Offcut Recordings/` with a `.cursor.json` telemetry sidecar for cursor position tracking. The `--auto-zoom` flag uses this telemetry to generate zoom regions from click clusters and cursor dwell areas.
 
-### Standalone recording — `qcut record` (no editor needed)
+### Standalone recording — `offcut record` (no editor needed)
 
-`qcut record` spawns its own hidden QCut instance, captures for a fixed
+`offcut record` spawns its own hidden Offcut instance, captures for a fixed
 duration, writes an MP4, and exits. Ideal for scripts and CI jobs where
 opening the editor UI is overkill.
 
 ```bash
 # Record primary screen for 10 seconds
-qcut record --record-duration 10 -o demo.mp4
+offcut record --record-duration 10 -o demo.mp4
 
 # Pick a source (use editor:screen-recording:sources to discover IDs)
-qcut record --source "screen:0:0" --record-duration 15 -o demo.mp4
+offcut record --source "screen:0:0" --record-duration 15 -o demo.mp4
 
 # Interactive — press Ctrl-C to stop
-qcut record -o long-demo.mp4
+offcut record -o long-demo.mp4
 ```
 
 | Flag | Description |
@@ -578,16 +578,16 @@ qcut record -o long-demo.mp4
 | `--system-audio` | Capture system audio (default: true) |
 | `--no-auto-launch` | Fail if no headless recorder can be spawned |
 
-### Daemon management — `qcut record-daemon`
+### Daemon management — `offcut record-daemon`
 
 When `editor:screen-recording:*` auto-spawns a headless recorder, it
 stays alive for 30s of inactivity to amortise cold-start across
 subsequent CLI calls. Manual control is rarely needed but available:
 
 ```bash
-qcut record-daemon             # --status (default): print pid + port
-qcut record-daemon --stop      # SIGTERM the running daemon
-qcut record-daemon --start     # Spawn a daemon explicitly (no-op if one is running)
+offcut record-daemon             # --status (default): print pid + port
+offcut record-daemon --stop      # SIGTERM the running daemon
+offcut record-daemon --start     # Spawn a daemon explicitly (no-op if one is running)
 ```
 
 State files: `~/.qcut/.headless-record.pid` and `~/.qcut/.headless-record.port`.
@@ -603,7 +603,7 @@ for architecture details.
 ### Switch editor panel
 
 ```bash
-qcut editor:ui:switch-panel --panel media
+offcut editor:ui:switch-panel --panel media
 ```
 
 Available left panels: `media`, `text`, `audio`, `mixer`, `stickers`, `video-edit`, `effects`, `transitions`, `filters`, `text2image`, `nano-edit`, `ai`, `sounds`, `segmentation`, `remotion`, `pty`, `word-timeline`, `project-folder`, `upscale`, `moyin`
@@ -611,9 +611,9 @@ Available left panels: `media`, `text`, `audio`, `mixer`, `stickers`, `video-edi
 ### Switch properties panel tab
 
 ```bash
-qcut editor:ui:switch-panel --panel export
-qcut editor:ui:switch-panel --panel api-keys
-qcut editor:ui:switch-panel --panel properties
+offcut editor:ui:switch-panel --panel export
+offcut editor:ui:switch-panel --panel api-keys
+offcut editor:ui:switch-panel --panel properties
 ```
 
 Available properties sub-tabs: `properties`, `export`, `api-keys`
@@ -625,14 +625,14 @@ Available properties sub-tabs: `properties`, `export`, `api-keys`
 ### Set script
 
 ```bash
-qcut editor:moyin:set-script --text "Scene 1: A dark room..."
-qcut editor:moyin:set-script --script @screenplay.txt
+offcut editor:moyin:set-script --text "Scene 1: A dark room..."
+offcut editor:moyin:set-script --script @screenplay.txt
 ```
 
 ### Parse script
 
 ```bash
-qcut editor:moyin:parse
+offcut editor:moyin:parse
 ```
 
 Triggers the "Parse Script" button in the director panel.
@@ -640,7 +640,7 @@ Triggers the "Parse Script" button in the director panel.
 ### Get pipeline status
 
 ```bash
-qcut editor:moyin:status
+offcut editor:moyin:status
 ```
 
 Returns `parseStatus` and pipeline step progress.
@@ -652,15 +652,15 @@ Returns `parseStatus` and pipeline step progress.
 ### Capture screenshot
 
 ```bash
-# Saved as ~/Movies/QCut Recordings/qcut-screenshot.png
-qcut editor:screenshot:capture --filename "qcut-screenshot.png"
+# Saved as ~/Movies/Offcut Recordings/qcut-screenshot.png
+offcut editor:screenshot:capture --filename "qcut-screenshot.png"
 
 # Saved wherever you say (.png is added when missing)
-qcut editor:screenshot:capture --output ./evidence/after-sfx.png
+offcut editor:screenshot:capture --output ./evidence/after-sfx.png
 ```
 
-Takes a screenshot of the QCut editor window. `--filename` only names the
-file inside QCut's recordings folder; `--output` moves it to the given path
+Takes a screenshot of the Offcut editor window. `--filename` only names the
+file inside Offcut's recordings folder; `--output` moves it to the given path
 and returns that path as `filePath`.
 
 ---
@@ -670,8 +670,8 @@ and returns that path as `filePath`.
 ### Undo / Redo
 
 ```bash
-qcut editor:undo --json
-qcut editor:redo --json
+offcut editor:undo --json
+offcut editor:redo --json
 ```
 
 Each answers with the step it took back or redid (`label`) and what that
@@ -682,13 +682,13 @@ editor-state-control.md.
 
 ```bash
 # Full snapshot (all sections)
-qcut editor:state:snapshot --json
+offcut editor:state:snapshot --json
 
 # Partial snapshot (specific sections)
-qcut editor:state:snapshot --include timeline,playhead --json
+offcut editor:state:snapshot --include timeline,playhead --json
 
 # Include raw base64 thumbnails (off by default)
-qcut editor:state:snapshot --include media --with-thumbnails --json
+offcut editor:state:snapshot --include media --with-thumbnails --json
 ```
 
 **Sections**: `timeline`, `selection`, `playhead`, `media`, `editor` (or `ui`), `project`

@@ -3,7 +3,7 @@
  * graded programme produces: 30 tracks, 216 clips, 63 of them carrying their
  * own 3D LUT, about 22 MB of JSON. The editor used to re-read every clip
  * (LUT included) on each change, so the apply either outlived its 30 s
- * transaction ("Track not found" once QCut rolled the timeline back under
+ * transaction ("Track not found" once Offcut rolled the timeline back under
  * it) or held the editor past the 5 s project check.
  */
 

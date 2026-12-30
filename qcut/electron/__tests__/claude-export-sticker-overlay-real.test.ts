@@ -4,6 +4,7 @@
  * start of the export.
  */
 
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -11,10 +12,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildStickerOverlayPass } from "../claude/handlers/claude-export-handler/sticker-overlay.js";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 
 function run(args: string[]) {
 	const result = spawnSync(ffmpegPath, ["-v", "error", "-y", ...args]);

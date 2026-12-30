@@ -91,14 +91,6 @@ vi.mock("../ffmpeg/utils", () => ({
 	}),
 }));
 
-vi.mock("../api-key-handler", () => ({
-	getDecryptedApiKeys: vi.fn(async () => ({
-		falApiKey: "",
-		geminiApiKey: "",
-		anthropicApiKey: "",
-	})),
-}));
-
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
@@ -198,105 +190,6 @@ describe.skipIf(!HAS_TEST_VIDEO)("Scene Detection (real FFmpeg)", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Frame Extraction — Real FFmpeg
-// ---------------------------------------------------------------------------
-
-describe.skipIf(!HAS_TEST_VIDEO)("Frame Extraction (real FFmpeg)", () => {
-	it("extracts a frame at timestamp 0", async () => {
-		const outputPath = join(TEMP_DIR, "frame-0.jpg");
-
-		await extractFrameWithFFmpeg(TEST_VIDEO, 0, outputPath);
-
-		expect(existsSync(outputPath)).toBe(true);
-		const stat = statSync(outputPath);
-		expect(stat.size).toBeGreaterThan(0);
-	}, 15_000);
-
-	it("extracts a frame at timestamp 4.5 (blue scene)", async () => {
-		const outputPath = join(TEMP_DIR, "frame-4.5.jpg");
-
-		await extractFrameWithFFmpeg(TEST_VIDEO, 4.5, outputPath);
-
-		expect(existsSync(outputPath)).toBe(true);
-		const stat = statSync(outputPath);
-		expect(stat.size).toBeGreaterThan(100); // Should be a real JPEG
-	}, 15_000);
-
-	it("extracts frames at multiple timestamps", async () => {
-		const timestamps = [0, 1.5, 3, 4.5, 6, 7.5];
-		const paths: string[] = [];
-
-		for (const ts of timestamps) {
-			const outputPath = join(TEMP_DIR, `multi-frame-${ts}.jpg`);
-			await extractFrameWithFFmpeg(TEST_VIDEO, ts, outputPath);
-			paths.push(outputPath);
-		}
-
-		for (const p of paths) {
-			expect(existsSync(p)).toBe(true);
-			expect(statSync(p).size).toBeGreaterThan(0);
-		}
-	}, 30_000);
-
-	it("extracted frames are valid JPEG files", async () => {
-		const outputPath = join(TEMP_DIR, "jpeg-check.jpg");
-		await extractFrameWithFFmpeg(TEST_VIDEO, 1, outputPath);
-
-		const buffer = await readFile(outputPath);
-		// JPEG files start with FF D8 FF
-		expect(buffer[0]).toBe(0xff);
-		expect(buffer[1]).toBe(0xd8);
-		expect(buffer[2]).toBe(0xff);
-	}, 15_000);
-});
-
-// ---------------------------------------------------------------------------
-// 2.1: Audio Extraction — Real FFmpeg
-// ---------------------------------------------------------------------------
-
-import { extractAudio } from "../claude/handlers/claude-transcribe-handler";
-
-describe.skipIf(!HAS_TEST_VIDEO)("Audio Extraction (real FFmpeg)", () => {
-	it("extracts audio from video to MP3", async () => {
-		const audioPath = await extractAudio(TEST_VIDEO);
-
-		expect(existsSync(audioPath)).toBe(true);
-		const stat = statSync(audioPath);
-		expect(stat.size).toBeGreaterThan(0);
-		expect(audioPath).toMatch(/\.mp3$/);
-
-		// Clean up
-		rmSync(audioPath, { force: true });
-	}, 30_000);
-
-	it("extracted audio is a valid MP3 file", async () => {
-		const audioPath = await extractAudio(TEST_VIDEO);
-
-		const buffer = await readFile(audioPath);
-		// MP3 files start with FF FB or FF F3 or ID3 tag
-		const isMP3 =
-			(buffer[0] === 0xff && (buffer[1] & 0xe0) === 0xe0) ||
-			(buffer[0] === 0x49 && buffer[1] === 0x44 && buffer[2] === 0x33); // ID3
-		expect(isMP3).toBe(true);
-
-		// Clean up
-		rmSync(audioPath, { force: true });
-	}, 30_000);
-
-	it("extracted audio has reasonable size for 9s video", async () => {
-		const audioPath = await extractAudio(TEST_VIDEO);
-		const stat = statSync(audioPath);
-
-		// 9 seconds at 64kbps mono ≈ 72KB, but with overhead probably 5-100KB
-		expect(stat.size).toBeGreaterThan(1000);
-		expect(stat.size).toBeLessThan(500_000);
-
-		// Clean up
-		rmSync(audioPath, { force: true });
-	}, 30_000);
-});
-
-// ---------------------------------------------------------------------------
 // parseShowInfoOutput with real FFmpeg output
 // ---------------------------------------------------------------------------
 
@@ -341,40 +234,3 @@ describe.skipIf(!HAS_TEST_VIDEO)(
 		}, 15_000);
 	}
 );
-
-// ---------------------------------------------------------------------------
-// Helper: Frame extraction using real FFmpeg (mirrors vision-handler logic)
-// ---------------------------------------------------------------------------
-
-function extractFrameWithFFmpeg(
-	videoPath: string,
-	timestamp: number,
-	outputPath: string
-): Promise<void> {
-	const ffmpegPath = execFileSync("which", ["ffmpeg"]).toString().trim();
-
-	return new Promise((resolve, reject) => {
-		const proc = spawn(
-			ffmpegPath,
-			[
-				"-ss",
-				String(timestamp),
-				"-i",
-				videoPath,
-				"-vframes",
-				"1",
-				"-q:v",
-				"3",
-				"-y",
-				outputPath,
-			],
-			{ windowsHide: true, stdio: ["ignore", "pipe", "pipe"] }
-		);
-
-		proc.on("close", (code) => {
-			if (code === 0) resolve();
-			else reject(new Error(`Frame extraction failed (code ${code})`));
-		});
-		proc.on("error", reject);
-	});
-}

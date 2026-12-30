@@ -154,7 +154,7 @@ export async function resolveVideoObjectBachBridge() {
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"jianying-video-object-bach-bridge",
 		fingerprint,
 		VIDEO_OBJECT_BACH_BRIDGE_FILE_NAME

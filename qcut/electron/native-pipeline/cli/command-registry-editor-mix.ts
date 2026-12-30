@@ -69,8 +69,8 @@ export function createAudioMixEditorCommands({
 			"Set a track's level (dB) or pan curve over timeline time; it replaces the fixed value while it has points",
 			[projectId, trackId, param, points, clear],
 			[
-				'qcut editor track audio-automation --project-id <id> --track-id <track> --param gainDb --points \'[{"time":12,"value":0},{"time":12.3,"value":-6}]\' --json',
-				"qcut editor track audio-automation --project-id <id> --track-id <track> --param pan --clear --json",
+				'offcut editor track audio-automation --project-id <id> --track-id <track> --param gainDb --points \'[{"time":12,"value":0},{"time":12.3,"value":-6}]\' --json',
+				"offcut editor track audio-automation --project-id <id> --track-id <track> --param pan --clear --json",
 			]
 		),
 		"editor:track:audio-get": ed(
@@ -78,7 +78,7 @@ export function createAudioMixEditorCommands({
 			"Show a track's mixer settings: level, pan, bus, solo, mute, ducking, effects",
 			[projectId, trackId],
 			[
-				"qcut editor track audio-get --project-id <id> --track-id <track> --json",
+				"offcut editor track audio-get --project-id <id> --track-id <track> --json",
 			]
 		),
 		"editor:track:audio-set": ed(
@@ -98,33 +98,33 @@ export function createAudioMixEditorCommands({
 				effects("Track"),
 			],
 			[
-				"qcut editor track audio-set --project-id <id> --track-id <track> --gain-db -6 --bus sfx --json",
-				'qcut editor track audio-set --project-id <id> --track-id <ambience> --ducking \'{"enabled":true,"sourceTrackIds":["<guns>"],"reductionDb":-6}\' --json',
+				"offcut editor track audio-set --project-id <id> --track-id <track> --gain-db -6 --bus sfx --json",
+				'offcut editor track audio-set --project-id <id> --track-id <ambience> --ducking \'{"enabled":true,"sourceTrackIds":["<guns>"],"reductionDb":-6}\' --json',
 			]
 		),
 		"editor:track:mute": ed(
 			"editor:track:mute",
 			"Mute a track (--off to unmute)",
 			[projectId, trackId, off],
-			["qcut editor track mute --project-id <id> --track-id <track> --json"]
+			["offcut editor track mute --project-id <id> --track-id <track> --json"]
 		),
 		"editor:track:solo": ed(
 			"editor:track:solo",
 			"Solo a track: only soloed tracks are heard (--off to unsolo)",
 			[projectId, trackId, off],
-			["qcut editor track solo --project-id <id> --track-id <track> --json"]
+			["offcut editor track solo --project-id <id> --track-id <track> --json"]
 		),
 		"editor:mix:export": ed(
 			"editor:mix:export",
 			"Show the whole mix: master, buses, and every audio track's settings and what is heard",
 			[projectId],
-			["qcut editor mix export --project-id <id> --json"]
+			["offcut editor mix export --project-id <id> --json"]
 		),
 		"editor:mix:bus-list": ed(
 			"editor:mix:bus-list",
 			"List the master and buses with the tracks feeding each",
 			[projectId],
-			["qcut editor mix bus-list --project-id <id> --json"]
+			["offcut editor mix bus-list --project-id <id> --json"]
 		),
 		"editor:mix:bus-create": ed(
 			"editor:mix:bus-create",
@@ -142,7 +142,7 @@ export function createAudioMixEditorCommands({
 				effects("Bus"),
 			],
 			[
-				'qcut editor mix bus-create --project-id <id> --name "SFX" --bus-id sfx --json',
+				'offcut editor mix bus-create --project-id <id> --name "SFX" --bus-id sfx --json',
 			]
 		),
 		"editor:mix:bus-set": ed(
@@ -159,7 +159,7 @@ export function createAudioMixEditorCommands({
 				effects("Bus"),
 			],
 			[
-				"qcut editor mix bus-set --project-id <id> --bus-id sfx --gain-db -3 --json",
+				"offcut editor mix bus-set --project-id <id> --bus-id sfx --gain-db -3 --json",
 			]
 		),
 		"editor:mix:bus-remove": ed(
@@ -192,9 +192,9 @@ export function createAudioMixEditorCommands({
 				noWait,
 			],
 			[
-				"qcut editor mix loudness --project-id <id> --json",
-				"qcut editor mix loudness --project-id <id> --engine browser --json",
-				"qcut editor mix loudness --project-id <id> --start-time 155.583 --end-time 185.75 --json",
+				"offcut editor mix loudness --project-id <id> --json",
+				"offcut editor mix loudness --project-id <id> --engine browser --json",
+				"offcut editor mix loudness --project-id <id> --start-time 155.583 --end-time 185.75 --json",
 			]
 		),
 		"editor:mix:bus-automation": ed(
@@ -208,7 +208,7 @@ export function createAudioMixEditorCommands({
 				clear,
 			],
 			[
-				'qcut editor mix bus-automation --project-id <id> --bus-id music --param gainDb --points \'[{"time":0,"value":-6},{"time":4,"value":0}]\' --json',
+				'offcut editor mix bus-automation --project-id <id> --bus-id music --param gainDb --points \'[{"time":0,"value":-6},{"time":4,"value":0}]\' --json',
 			]
 		),
 		"editor:mix:stems": ed(
@@ -221,19 +221,19 @@ export function createAudioMixEditorCommands({
 				pollInterval,
 				noWait,
 			],
-			["qcut editor mix stems --project-id <id> --output-dir ./stems --json"]
+			["offcut editor mix stems --project-id <id> --output-dir ./stems --json"]
 		),
 		"editor:mix:job-status": ed(
 			"editor:mix:job-status",
 			"Status and result of a loudness or stems render job",
 			[projectId, f("--job-id", "string", "Job ID", { required: true })],
-			["qcut editor mix job-status --project-id <id> --job-id <job> --json"]
+			["offcut editor mix job-status --project-id <id> --job-id <job> --json"]
 		),
 		"editor:mix:master-set": ed(
 			"editor:mix:master-set",
 			"Change the master's level, pan, mute or effects",
 			[projectId, gainDb("Master"), pan("Master"), mute, effects("Master")],
-			["qcut editor mix master-set --project-id <id> --gain-db -1 --json"]
+			["offcut editor mix master-set --project-id <id> --gain-db -1 --json"]
 		),
 	};
 }

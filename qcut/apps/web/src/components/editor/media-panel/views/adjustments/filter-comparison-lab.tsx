@@ -69,13 +69,13 @@ export function FilterComparisonLab() {
 			<div className="space-y-1">
 				<h3 className="text-sm font-medium">迷雾 · 算法对照</h3>
 				<p className="text-xs text-muted-foreground">
-					同一图片和强度，比较 QCut Metal 与独立
+					同一图片和强度，比较 Offcut Metal 与独立
 					C++。图片在本机处理，不修改时间线。
 				</p>
 			</div>
 			{!supported && (
 				<p role="alert" className="text-xs">
-					请在支持算法对照的 QCut macOS 桌面版中打开。
+					请在支持算法对照的 Offcut macOS 桌面版中打开。
 				</p>
 			)}
 			<label className="block space-y-1 text-xs">

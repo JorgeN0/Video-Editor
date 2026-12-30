@@ -8,16 +8,16 @@ import {
 	assFontMetrics,
 	type AssFontMetrics,
 } from "./ass-font-metrics.js";
-import {
-	assCaptionText,
-	captionEventText,
-	escapeAssText,
-} from "./caption-ass-lines.js";
+import { captionEventText, escapeAssText } from "./caption-ass-lines.js";
 import { canvasTextAssBaselineOffset } from "../../../types/canvas-text-baseline.js";
 import {
 	createNativeCaptionMeasurer,
 	prepareCaptionBackground,
 } from "./caption-background.js";
+import {
+	wrapCaptionLines,
+	type CaptionTextMeasurer,
+} from "./caption-layout.js";
 import {
 	assCaptionFade,
 	assRoundedBoxDrawing,
@@ -943,7 +943,53 @@ function captionStackOffsets({
 	return offsets;
 }
 
-/** Build an ASS subtitle document that preserves core QCut text styling. */
+/**
+ * A text element's lines, wrapped where the preview's box wraps them, each with
+ * how far below the block's one-line position it sits.
+ */
+function textElementRows({
+	overlay,
+	family,
+	measureText,
+}: {
+	overlay: TextOverlay;
+	family: string;
+	measureText: CaptionTextMeasurer;
+}): Array<{ dy: number; text: string; shadowText: string }> {
+	const maxWidth = Math.max(
+		1,
+		(overlay.boxWidth ?? 640) - (overlay.boxPadding ?? 12) * 2
+	);
+	const lines = overlay.content.split(/\r?\n/).flatMap((paragraph) =>
+		wrapCaptionLines({
+			request: {
+				text: paragraph,
+				fontFamily: family,
+				fontSize: overlay.fontSize,
+				fontWeight: overlayWeight(overlay),
+				italic: overlay.fontStyle === "italic",
+				letterSpacing: overlay.letterSpacing,
+			},
+			maxWidth,
+			measureText,
+		})
+	);
+	const advance = overlay.fontSize * overlay.lineHeight;
+	// How many lines of the block sit above the line its alignment anchors.
+	const above = {
+		top: 0,
+		middle: (lines.length - 1) / 2,
+		bottom: lines.length - 1,
+	}[overlay.boxVerticalAlign ?? "middle"];
+	return lines.flatMap((line, index) => {
+		const text = escapeAssText(line);
+		return text
+			? [{ dy: (index - above) * advance, text, shadowText: text }]
+			: [];
+	});
+}
+
+/** Build an ASS subtitle document that preserves core Offcut text styling. */
 export function buildTextAss({
 	overlays,
 	width,
@@ -955,17 +1001,13 @@ export function buildTextAss({
 }): string {
 	const styles: string[] = [];
 	const events: string[] = [];
-	const measureText = overlays.some(
-		(overlay) => overlay.positioning === "caption-anchor"
-	)
-		? createNativeCaptionMeasurer()
-		: undefined;
+	const measureText = createNativeCaptionMeasurer();
 	const preparedCaptions = new Map<
 		string,
 		ReturnType<typeof prepareCaptionBackground>
 	>();
 	for (const overlay of overlays) {
-		if (overlay.positioning !== "caption-anchor" || !measureText) continue;
+		if (overlay.positioning !== "caption-anchor") continue;
 		preparedCaptions.set(
 			overlay.id,
 			prepareCaptionBackground({
@@ -1117,38 +1159,34 @@ export function buildTextAss({
 			overlay.positioning === "canvas-offset" && overlay.rotation !== 0
 				? `\\org(${(width / 2 + overlay.x).toFixed(2)},${(height / 2 + overlay.y).toFixed(2)})`
 				: "";
-		// \q1 wraps greedily at the event margins, the way the preview's box does.
-		const shared = `\\q${caption ? 2 : 1}${origin}\\frz${(-overlay.rotation).toFixed(2)}${fade}${weightTag}`;
-		const tags = `${motionAt(0, 0)}${shared}`;
+		// \q2: every break is ours, so libass wraps nothing.
+		const shared = `\\q2${origin}\\frz${(-overlay.rotation).toFixed(2)}${fade}${weightTag}`;
 		const margins = `${placement.marginL},${placement.marginR},0`;
 		const glow = assGlowTags({ overlay });
-		const eventText =
-			caption?.text ??
-			assCaptionText({
-				runs: [
-					{
-						lines: overlay.content.split(/\r?\n/).map(escapeAssText),
-						fontSize: overlay.fontSize,
-						assFontSize: fontSize,
-						fontTags: "",
-					},
-				],
-				lineSpacing: overlay.lineHeight,
-			});
 		// Soft shadows first, each on its own layer under the text: the letters
 		// in the shadow's colour (the second line's own colour left out).
 		const shadows = overlay.shadows ?? [];
-		// A bilingual shadow inherits its layer's color rather than the second
-		// language's fill; other text reuses the already-spaced glyph event.
-		const shadowText =
-			shadows.length && caption
-				? (captionEventText({
-						overlay,
-						fontSize,
-						fontFamilyFor: assFontFamily,
-						colorTags: false,
-					}).text ?? eventText)
-				: eventText;
+		// A caption is one block. A text element is an event per line, so that
+		// baselines are exactly fontSize × lineHeight apart: libass has no line
+		// height, and its own is the font's, which `\N` cannot shrink.
+		const rows = caption
+			? [
+					{
+						dy: 0,
+						text: caption.text,
+						// A bilingual shadow inherits its layer's color rather than
+						// the second language's fill.
+						shadowText: shadows.length
+							? captionEventText({
+									overlay,
+									fontSize,
+									fontFamilyFor: assFontFamily,
+									colorTags: false,
+								}).text
+							: caption.text,
+					},
+				]
+			: textElementRows({ overlay, family, measureText });
 		if (textBox) {
 			const boxWidth = overlay.boxWidth ?? 640;
 			const boxHeight = overlay.boxHeight ?? 180;
@@ -1171,21 +1209,24 @@ export function buildTextAss({
 			);
 		}
 		const firstLayer = textBox || captionBox ? 1 : 0;
-		for (const [layer, shadow] of shadows.entries()) {
-			events.push(
-				`Dialogue: ${firstLayer + layer},${start},${end},${styleName},,${margins},,{${motionAt(shadow.x, shadow.y)}${shared}${assShadowTags({ shadow, overlay })}}${shadowText}`
-			);
-		}
 		const base = firstLayer + shadows.length;
-		if (glow) {
-			// The glow is the same text on a lower layer, blurred in the glow colour.
+		for (const row of rows) {
+			const lineTags = `${motionAt(0, row.dy)}${shared}`;
+			for (const [layer, shadow] of shadows.entries()) {
+				events.push(
+					`Dialogue: ${firstLayer + layer},${start},${end},${styleName},,${margins},,{${motionAt(shadow.x, shadow.y + row.dy)}${shared}${assShadowTags({ shadow, overlay })}}${row.shadowText}`
+				);
+			}
+			if (glow) {
+				// The glow is the same text on a lower layer, blurred in the glow colour.
+				events.push(
+					`Dialogue: ${base},${start},${end},${styleName},,${margins},,{${lineTags}${glow}}${row.text}`
+				);
+			}
 			events.push(
-				`Dialogue: ${base},${start},${end},${styleName},,${margins},,{${tags}${glow}}${eventText}`
+				`Dialogue: ${base + (glow ? 1 : 0)},${start},${end},${styleName},,${margins},,{${lineTags}}${row.text}`
 			);
 		}
-		events.push(
-			`Dialogue: ${base + (glow ? 1 : 0)},${start},${end},${styleName},,${margins},,{${tags}}${eventText}`
-		);
 	}
 	return [
 		"[Script Info]",

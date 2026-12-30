@@ -217,7 +217,7 @@ describe("unsupported patch fields", () => {
 		expect(lastMediaUpdate()).toEqual({ blendEnabled: false });
 	});
 
-	it("refuses a blend mode QCut does not have, listing the ones it has", () => {
+	it("refuses a blend mode Offcut does not have, listing the ones it has", () => {
 		expect(
 			applyElementChanges({
 				elementId: "clip",

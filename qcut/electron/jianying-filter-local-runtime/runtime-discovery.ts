@@ -90,7 +90,7 @@ function transitionPrivateRuntimeCurrent() {
 		os.homedir(),
 		"Library",
 		"Application Support",
-		"QCut",
+		"Offcut",
 		"PrivateRuntimes",
 		"JianyingTransition",
 		"current"
@@ -230,7 +230,7 @@ async function inspectRuntime(): Promise<JianyingFilterLocalRuntimeInspection> {
 		return {
 			status: status({
 				state: "bridge-missing",
-				message: "QCut 剪映人像滤镜本机桥未安装或构建失败。",
+				message: "Offcut 剪映人像滤镜本机桥未安装或构建失败。",
 				bridgeReady: false,
 				runtimeReady: false,
 				modelReady: false,

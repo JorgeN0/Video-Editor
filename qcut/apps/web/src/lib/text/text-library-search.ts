@@ -1,5 +1,4 @@
 import {
-	getTextTemplateDownloadStatus,
 	isTextTemplateFavorite,
 	type TextLibraryState,
 } from "./text-library-state";
@@ -1235,8 +1234,6 @@ function getStateAwareBoost({
 }): number {
 	const recentIndex = state.recentIds.indexOf(definition.id);
 	const recentBoost = recentIndex >= 0 ? Math.max(0, 18 - recentIndex * 2) : 0;
-	const downloadedBoost =
-		getTextTemplateDownloadStatus({ definition, state }) === "cached" ? 14 : 0;
 	const favoriteBoost = isTextTemplateFavorite({ definition, state }) ? 16 : 0;
 	const premiumBoost = definition.premium ? 3 : 0;
 	const metadata = getTextTemplateMarketplaceMetadata({
@@ -1248,7 +1245,6 @@ function getStateAwareBoost({
 
 	return (
 		recentBoost +
-		downloadedBoost +
 		favoriteBoost +
 		premiumBoost +
 		heatBoost +

@@ -8,7 +8,7 @@ import { readDaemonInfo } from "../../headless-recorder/lifecycle.js";
 import { stateDir as resolveStateDir } from "../infra/xdg-paths.js";
 import type { CLIRunOptions, CLIResult } from "./cli-runner/types.js";
 
-const DEFAULT_INSTANCE_PORTS = [8765, 8878];
+const DEFAULT_INSTANCE_PORTS = [8795, 8898];
 const INSTANCE_PROBE_TIMEOUT_MS = 600;
 
 export interface QCutInstance {
@@ -210,7 +210,7 @@ export async function resolveEditorInstance(
 	const host = options.host ?? process.env.QCUT_API_HOST?.trim() ?? "127.0.0.1";
 	const explicitPort = parsePort(options.port);
 	if (options.port !== undefined && !explicitPort) {
-		throw new Error(`Invalid QCut instance port: ${options.port}`);
+		throw new Error(`Invalid Offcut instance port: ${options.port}`);
 	}
 	if (explicitPort) {
 		return { host, port: String(explicitPort), source: "--port" };
@@ -236,10 +236,10 @@ export async function resolveEditorInstance(
 	});
 	if (instances.length > 1) {
 		const choices = instances
-			.map((instance) => `${instance.url} (${instance.appVersion ?? "QCut"})`)
+			.map((instance) => `${instance.url} (${instance.appVersion ?? "Offcut"})`)
 			.join(", ");
 		throw new Error(
-			`Multiple QCut instances are running: ${choices}. Select one with "qcut instances use --port <port>" or pass --port for this command.`
+			`Multiple Offcut instances are running: ${choices}. Select one with "offcut instances use --port <port>" or pass --port for this command.`
 		);
 	}
 	if (instances.length === 1) {
@@ -250,7 +250,7 @@ export async function resolveEditorInstance(
 		};
 	}
 
-	return { host, port: "8765", source: "default" };
+	return { host, port: "8795", source: "default" };
 }
 
 export async function handleInstancesCommand(
@@ -293,7 +293,7 @@ export async function handleInstancesCommand(
 		if (!instance && !options.force) {
 			return {
 				success: false,
-				error: `No QCut instance responded at http://${host}:${port}. Start it first or add --force to remember the address anyway.`,
+				error: `No Offcut instance responded at http://${host}:${port}. Start it first or add --force to remember the address anyway.`,
 			};
 		}
 		const selected = saveSelectedInstance({

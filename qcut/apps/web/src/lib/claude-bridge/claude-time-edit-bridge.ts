@@ -34,7 +34,7 @@ type TimeEditBridgeAPI = {
 function assertProjectOpen({ projectId }: { projectId: string }): void {
 	if (useProjectStore.getState().loadedProjectId !== projectId) {
 		throw new Error(
-			`Project ${projectId} is not open in the editor; open it first (qcut editor navigator open --project-id ${projectId})`
+			`Project ${projectId} is not open in the editor; open it first (offcut editor navigator open --project-id ${projectId})`
 		);
 	}
 }

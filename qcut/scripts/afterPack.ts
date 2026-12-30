@@ -72,7 +72,7 @@ async function afterPack(context: AfterPackContext): Promise<void> {
 	}
 
 	const appOutDir: string = context.appOutDir;
-	const exePath: string = path.join(appOutDir, "QCut AI Video Editor.exe");
+	const exePath: string = path.join(appOutDir, "Offcut.exe");
 	const icoPath: string = path.join(
 		context.packager.projectDir,
 		"build",

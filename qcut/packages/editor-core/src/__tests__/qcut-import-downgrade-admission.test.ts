@@ -76,7 +76,7 @@ function createDocument({
 	};
 }
 
-describe("qcut import downgrade admission (L0)", () => {
+describe("offcut import downgrade admission (L0)", () => {
 	it("keeps exact segments crossing without a downgrades list", () => {
 		const plan = mapInteropDocumentToQCutPlan({
 			document: createDocument({

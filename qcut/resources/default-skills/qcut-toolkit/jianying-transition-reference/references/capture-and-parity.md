@@ -5,8 +5,8 @@
 Separate three questions:
 
 1. Is this the same catalog and package version?
-2. Is QCut using the same timing, progress curve, and parameters?
-3. Do QCut preview and exported frames match Jianying closely enough?
+2. Is Offcut using the same timing, progress curve, and parameters?
+3. Do Offcut preview and exported frames match Jianying closely enough?
 
 A visual side-by-side is useful, but it does not replace fixed-progress pixel
 measurements.
@@ -21,7 +21,7 @@ Use at least 120 frames per clip so every tested transition has enough handles.
 - **B/incoming:** green/magenta grid with different cell spacing, mirrored
   corner labels, opposite diagonal, and a large per-frame number.
 - Keep hard edges, flat fields, fine detail, and transparent-free full frames.
-- Use the same color space, resolution, FPS, and codec in Jianying and QCut.
+- Use the same color space, resolution, FPS, and codec in Jianying and Offcut.
 
 The asymmetry reveals horizontal/vertical flips and wrong source coordinates.
 Frame numbers reveal off-by-one sampling. Fine detail exposes blur and scaling.
@@ -63,12 +63,12 @@ off-by-one instead of shifting captures until they look better.
 At each stop capture:
 
 1. Jianying preview player, cropped to the exact video viewport.
-2. QCut preview player at the same viewport size and device pixel ratio.
+2. Offcut preview player at the same viewport size and device pixel ratio.
 3. A lossless frame from Jianying export.
-4. A lossless frame from QCut/FFmpeg export.
+4. A lossless frame from Offcut/FFmpeg export.
 
 Preview and export have separate references because display transforms,
-scaling, and UI capture can differ from encoded pixels. Never compare a QCut
+scaling, and UI capture can differ from encoded pixels. Never compare an Offcut
 preview screenshot against a Jianying export frame.
 
 For preview captures:
@@ -160,7 +160,7 @@ bun scripts/inspect-transition.ts parity-report \
   --formula "C(p) = (1 - p) A + p B"
 ```
 
-The inspector resolves FFmpeg from `--ffmpeg-path`, `FFMPEG_PATH`, QCut's
+The inspector resolves FFmpeg from `--ffmpeg-path`, `FFMPEG_PATH`, Offcut's
 bundled binary, or `PATH`, in that order.
 
 ## Metrics and confidence

@@ -78,7 +78,7 @@ export function applyCoverTemplate({
 	templateId: string;
 }): CoverDesignV1 {
 	const template = COVER_TEMPLATES.find((entry) => entry.id === templateId);
-	if (!template) throw new Error("Unknown QCut cover template");
+	if (!template) throw new Error("Unknown Offcut cover template");
 	const manual = design.layers
 		.slice(1)
 		.filter(

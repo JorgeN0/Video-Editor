@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 import { createLazyFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
-	ChevronLeft,
 	FileInput,
 	LayoutGrid,
 	List,
@@ -11,11 +10,8 @@ import {
 	X,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { AppUpdateButton } from "@/components/app-update-button";
-import { AiStudioLink } from "@/components/ai-studio-link";
 import { DeleteProjectDialog } from "@/components/delete-project-dialog";
 import { JianyingDraftImportCard } from "@/components/import-dialog/jianying-draft-import-card";
-import { AiStatusIndicator } from "@/components/project/ai-status-indicator";
 import { CreateProjectTile } from "@/components/project/create-project-tile";
 import { NoProjects, NoResults } from "@/components/project/empty-state";
 import { ProjectCard } from "@/components/project/project-card";
@@ -28,7 +24,6 @@ import {
 	ProjectListHeader,
 	ProjectListRow,
 } from "@/components/project/project-list-row";
-import { ProjectsUserChip } from "@/components/project/projects-user-chip";
 import { RecentActivity } from "@/components/project/recent-activity";
 import { StartCreatingBanner } from "@/components/project/start-creating-banner";
 import { StudioBackground } from "@/components/project/studio-background";
@@ -197,21 +192,8 @@ function ProjectsPage() {
 		<div className="relative min-h-screen bg-background">
 			<StudioBackground />
 			{/* Top bar */}
-			<div className="pt-6 px-6 flex items-center justify-between w-full h-16">
-				<div className="flex items-center gap-4">
-					<Link
-						to="/"
-						className="flex items-center gap-1 hover:text-muted-foreground transition-colors"
-					>
-						<ChevronLeft className="size-5! shrink-0" />
-						<span className="text-sm font-medium">{t("projects.back")}</span>
-					</Link>
-					<div className="h-5 w-px bg-border/60" />
-					<ProjectsUserChip />
-					<AiStudioLink />
-				</div>
+			<div className="pt-6 px-6 flex items-center justify-end w-full h-16">
 				<div className="flex items-center gap-3">
-					<AppUpdateButton />
 					{appVersion && (
 						<span
 							className="text-xs text-muted-foreground"
@@ -287,7 +269,6 @@ function ProjectsPage() {
 							<h1 className="text-2xl md:text-3xl font-bold tracking-tight">
 								{t("projects.title")}
 							</h1>
-							<AiStatusIndicator />
 						</div>
 						<p className="text-sm text-muted-foreground">
 							{t(

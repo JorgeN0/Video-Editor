@@ -39,7 +39,7 @@ const CASES = [
 	},
 	{
 		id: "qcut-export",
-		name: "QCut Export Research Replay",
+		name: "Offcut Export Research Replay",
 		directory: "campaign-01",
 		index: 1,
 	},

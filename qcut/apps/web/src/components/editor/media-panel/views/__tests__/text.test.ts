@@ -1,22 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
-	EMPTY_TEXT_LIBRARY_STATE,
-	markTextTemplateDownloaded,
-} from "@/lib/text/text-library-state";
-import {
 	TEXT_TEMPLATE_DEFINITIONS,
 	getTextTemplateDefinitionsByCategory,
 	type TextTemplateDefinition,
 } from "@/lib/text/text-template-registry";
-import type { AssetRuntimeState } from "@qcut/editor-core";
-
-type RemoteTextRuntimeRole = "thumbnail" | "source" | "package";
 import {
 	applyTextTemplatePackBatchCopyText,
 	applyTextTemplatePackCopyPaste,
 	applyTextTemplatePackCopyValues,
 	buildTextTemplateDragData,
-	getTextTemplateBatchCacheTargets,
 	getTextLibraryResourceReadinessLabel,
 	getTextLibraryResourceReadinessSummary,
 	getTextLibraryNavWidthClass,
@@ -31,7 +23,6 @@ import {
 	getTextTemplatePackCopyBadgeLabel,
 	getTextTemplatePackLayerBadgeLabel,
 	getTextTemplatePackSlotPreviewLabels,
-	getTextTemplateRuntimeDownloadStatus,
 	getExpandedTextTemplateGridColumnCount,
 	getTextTemplateGridColumnCount,
 	matchesMarketplaceFilter,
@@ -39,30 +30,6 @@ import {
 	sortTextDefinitionsForBrowsing,
 } from "../text";
 import { buildTextTemplatePack } from "@/lib/text/text-template-packs";
-
-function createRemoteOnlyDefinition(): TextTemplateDefinition {
-	return {
-		id: "remote-only-text",
-		name: "Remote only text",
-		category: "red",
-		groupId: "fancy",
-		variantId: "plain",
-		content: "花字",
-		stylePresetId: "clean-white",
-		keywords: ["remote"],
-		premium: false,
-		downloaded: false,
-		resource: {
-			assetId: "text-remote-only",
-			packageId: "text-remote-only",
-			version: 1,
-			entitlement: "free",
-			cacheKey: "text-assets/text-remote-only/plain@1",
-			sizeKb: 128,
-		},
-		catalogVisible: true,
-	};
-}
 
 function createLegacyDesignerDefinition({
 	category = "red",
@@ -81,50 +48,7 @@ function createLegacyDesignerDefinition({
 		stylePresetId: "clean-white",
 		keywords: ["legacy", "designer"],
 		premium: false,
-		downloaded: true,
 		catalogVisible: true,
-	};
-}
-
-function createRemoteTextRuntime({
-	cachedFiles = ["thumbnail", "source", "package"],
-}: {
-	cachedFiles?: readonly RemoteTextRuntimeRole[];
-} = {}): Record<string, AssetRuntimeState> {
-	const assetKey = "text-template:text-remote-only@1";
-	const fileByRole = {
-		thumbnail: {
-			cacheKey: `${assetKey}:thumbnail:0`,
-			fromCache: true,
-			role: "thumbnail",
-			url: "https://assets.qcut.app/text-assets/text-remote-only/plain@1/thumbnail.webp",
-		},
-		source: {
-			cacheKey: `${assetKey}:source:1`,
-			fromCache: true,
-			role: "source",
-			url: "https://assets.qcut.app/text-assets/text-remote-only/plain@1/template.json",
-		},
-		package: {
-			cacheKey: `${assetKey}:package:2`,
-			fromCache: true,
-			role: "package",
-			url: "https://assets.qcut.app/text-assets/text-remote-only/plain@1/template.qctext",
-		},
-	} satisfies Record<
-		RemoteTextRuntimeRole,
-		NonNullable<AssetRuntimeState["cachedFiles"]>[number]
-	>;
-	return {
-		[assetKey]: {
-			assetKey,
-			cacheStatus: "cached",
-			downloadStatus: "downloaded",
-			favorite: false,
-			progress: 1,
-			cachedFileCount: cachedFiles.length,
-			cachedFiles: cachedFiles.map((role) => fileByRole[role]),
-		},
 	};
 }
 
@@ -601,15 +525,11 @@ describe("text view layout", () => {
 
 		const summary = getTextLibraryResourceReadinessSummary({
 			definitions: [definition],
-			libraryState: EMPTY_TEXT_LIBRARY_STATE,
-			runtimeByAssetKey: {},
 		});
 
 		expect(summary).toMatchObject({
-			cached: 1,
 			designerImported: 0,
 			generatedFallback: 1,
-			remoteUncached: 0,
 			status: "needs-designer-pack",
 			total: 1,
 		});
@@ -688,156 +608,5 @@ describe("text view layout", () => {
 		);
 	});
 
-	it("keeps designer-imported resources pending until runtime cache is complete", () => {
-		const summary = getTextLibraryResourceReadinessSummary({
-			definitions: [createLegacyDesignerDefinition()],
-			libraryState: EMPTY_TEXT_LIBRARY_STATE,
-			runtimeByAssetKey: {},
-		});
 
-		expect(summary).toMatchObject({
-			cached: 0,
-			designerImported: 1,
-			generatedFallback: 0,
-			remoteUncached: 1,
-			status: "needs-cache",
-			total: 1,
-		});
-		expect(getTextLibraryResourceReadinessLabel({ summary })).toBe(
-			"缺本地缓存"
-		);
-	});
-
-	it("treats bundled generated text resources as cached in the grid", () => {
-		const definition = getTextTemplateDefinitionsByCategory({
-			category: "red",
-		}).find((candidate) => !candidate.downloaded && !candidate.premium);
-		if (!definition)
-			throw new Error("Expected a bundled generated text fixture");
-
-		expect(
-			getTextTemplateRuntimeDownloadStatus({
-				definition,
-				runtimeByAssetKey: {},
-				state: EMPTY_TEXT_LIBRARY_STATE,
-			})
-		).toBe("cached");
-	});
-
-	it("serves bundled premium text resources without an SVIP grant", () => {
-		const definition = getTextTemplateDefinitionsByCategory({
-			category: "red",
-		}).find((candidate) => candidate.premium);
-		if (!definition) throw new Error("Expected a premium text fixture");
-
-		expect(
-			getTextTemplateRuntimeDownloadStatus({
-				definition,
-				runtimeByAssetKey: {},
-				state: EMPTY_TEXT_LIBRARY_STATE,
-			})
-		).toBe("cached");
-	});
-
-	it("keeps unknown remote-only text resources downloadable", () => {
-		expect(
-			getTextTemplateRuntimeDownloadStatus({
-				definition: createRemoteOnlyDefinition(),
-				runtimeByAssetKey: {},
-				state: EMPTY_TEXT_LIBRARY_STATE,
-			})
-		).toBe("remote");
-	});
-
-	it("requires complete cached remote resource files before showing downloaded", () => {
-		const definition = createRemoteOnlyDefinition();
-		const downloadedState = markTextTemplateDownloaded({
-			definition,
-			now: 100,
-			state: EMPTY_TEXT_LIBRARY_STATE,
-		});
-
-		expect(
-			getTextTemplateRuntimeDownloadStatus({
-				definition,
-				runtimeByAssetKey: {},
-				state: downloadedState,
-			})
-		).toBe("remote");
-
-		expect(
-			getTextTemplateRuntimeDownloadStatus({
-				definition,
-				runtimeByAssetKey: createRemoteTextRuntime(),
-				state: downloadedState,
-			})
-		).toBe("cached");
-
-		expect(
-			getTextTemplateRuntimeDownloadStatus({
-				definition,
-				runtimeByAssetKey: createRemoteTextRuntime({
-					cachedFiles: ["thumbnail", "source"],
-				}),
-				state: downloadedState,
-			})
-		).toBe("remote");
-	});
-
-	it("selects only cacheable visible templates for batch caching", () => {
-		const localDefinition = getTextTemplateDefinitionsByCategory({
-			category: "red",
-		}).find((candidate) => !candidate.premium);
-		const premiumDefinition = getTextTemplateDefinitionsByCategory({
-			category: "red",
-		}).find((candidate) => candidate.premium);
-		const remoteDefinition = createRemoteOnlyDefinition();
-		if (!localDefinition || !premiumDefinition) {
-			throw new Error("Expected text cache fixtures");
-		}
-
-		expect(
-			getTextTemplateBatchCacheTargets({
-				definitions: [localDefinition, premiumDefinition, remoteDefinition],
-				libraryState: EMPTY_TEXT_LIBRARY_STATE,
-				online: false,
-				runtimeByAssetKey: {},
-			}).map((definition) => definition.id)
-		).toEqual([]);
-
-		expect(
-			getTextTemplateBatchCacheTargets({
-				definitions: [remoteDefinition],
-				libraryState: EMPTY_TEXT_LIBRARY_STATE,
-				online: true,
-				runtimeByAssetKey: {
-					"text-template:text-remote-only@1": {
-						assetKey: "text-template:text-remote-only@1",
-						cacheStatus: "caching",
-						downloadStatus: "downloading",
-						favorite: false,
-						progress: 0.4,
-					},
-				},
-			})
-		).toEqual([]);
-		expect(
-			getTextTemplateBatchCacheTargets({
-				definitions: [remoteDefinition],
-				libraryState: EMPTY_TEXT_LIBRARY_STATE,
-				online: true,
-				runtimeByAssetKey: createRemoteTextRuntime({
-					cachedFiles: ["thumbnail", "source", "package"],
-				}),
-			})
-		).toEqual([]);
-		expect(
-			getTextTemplateBatchCacheTargets({
-				definitions: [remoteDefinition],
-				libraryState: EMPTY_TEXT_LIBRARY_STATE,
-				online: true,
-				runtimeByAssetKey: {},
-			})
-		).toEqual([remoteDefinition]);
-	});
 });

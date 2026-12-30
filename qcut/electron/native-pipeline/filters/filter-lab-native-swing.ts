@@ -110,7 +110,7 @@ function hasFileName({ paths, name }: { paths: string[]; name: string }) {
 }
 
 /**
- * Recognizes complete scene graphs that the QCut Swing host has exercised.
+ * Recognizes complete scene graphs that the Offcut Swing host has exercised.
  * A cached folder alone is not render support, and an unknown algorithm node
  * must not reach the native runtime.
  */

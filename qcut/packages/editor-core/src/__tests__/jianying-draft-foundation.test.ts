@@ -115,7 +115,7 @@ describe("JianYing draft primitives", () => {
 		expect(collectLossyMediaFeatureIssues({ element })).toContainEqual(
 			expect.objectContaining({
 				code: "UNSUPPORTED_MEDIA_FEATURE",
-				message: "Advanced QCut audio processing is not mapped yet.",
+				message: "Advanced Offcut audio processing is not mapped yet.",
 				severity: "error",
 			})
 		);

@@ -1,5 +1,5 @@
 /**
- * The mixer, end to end: set through the CLI against an isolated QCut, then
+ * The mixer, end to end: set through the CLI against an isolated Offcut, then
  * heard in real exports from every engine: the in-browser muxer, the
  * renderer's FFmpeg export, and the native export the CLI uses by default.
  *

@@ -15,21 +15,8 @@ Thank you for your interest in contributing to QCut! This document provides guid
 1. Fork the repository
 2. Clone your fork locally
 3. Navigate to the web app directory: `cd apps/web`
-4. Copy `.env.example` to `.env.local`:
-
-   ```bash
-   # Unix/Linux/Mac
-   cp .env.example .env.local
-
-   # Windows Command Prompt
-   copy .env.example .env.local
-
-   # Windows PowerShell
-   Copy-Item .env.example .env.local
-   ```
-
-5. Install dependencies: `bun install`
-6. Start the development server: `bun run dev`
+4. Install dependencies: `bun install`
+5. Start the development server: `bun run dev`
 
 > **Note:** If you see an error like `Unsupported URL Type "workspace:*"` when running `npm install`, you have two options:
 >
@@ -57,7 +44,7 @@ Thank you for your interest in contributing to QCut! This document provides guid
 
 The current HTML-based preview is essentially a prototype - the binary approach will be the "real deal." To avoid wasted effort, please focus on other areas of the application until this refactor is complete.
 
-If you're unsure whether your idea falls into the preview category, feel free to ask us [directly in discord](https://discord.gg/zmR9N35cjK) or create a GitHub issue!
+If you're unsure whether your idea falls into the preview category, create an issue in this repository's GitHub issues.
 
 ## Development Setup
 
@@ -69,16 +56,14 @@ If you're unsure whether your idea falls into the preview category, feel free to
    bun install
    ```
 
-2. Optionally copy `apps/web/.env.example` to `apps/web/.env.local` to set `VITE_*` options. AI provider keys can also be added later in the app's API key settings.
-
-3. Build once, then start the desktop app:
+2. Build once, then start the desktop app:
 
    ```bash
    bun run build
    bun run electron
    ```
 
-4. For hot reload, run the Vite dev server and Electron in two terminals:
+3. For hot reload, run the Vite dev server and Electron in two terminals:
 
    ```bash
    bun run --cwd apps/web dev  # terminal 1: Vite dev server

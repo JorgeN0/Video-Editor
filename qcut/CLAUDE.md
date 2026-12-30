@@ -65,7 +65,6 @@ qcut/
 │   ├── auth/                # @qcut/auth
 │   ├── db/                  # @qcut/db
 │   ├── license-server/      # License management service
-│   └── video-agent-skill/   # Git submodule: AICP source, tests, YAML pipelines
 ├── electron/                # Electron main process
 │   ├── main.ts              # Main process entry
 │   ├── preload.ts           # Renderer bridge

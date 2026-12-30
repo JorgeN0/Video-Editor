@@ -1,7 +1,7 @@
 {
 	"name": "@qcut/jianying-draft-export",
 	"version": "0.0.1",
-	"description": "Safe standalone JianYing draft package writer for QCut",
+	"description": "Safe standalone JianYing draft package writer for Offcut",
 	"main": "./src/index.ts",
 	"types": "./src/index.ts",
 	"exports": {

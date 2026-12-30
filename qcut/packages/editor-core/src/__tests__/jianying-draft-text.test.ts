@@ -192,7 +192,7 @@ describe("JianYing text and caption mapping", () => {
 		expect(content.styles[0]?.shadows).toHaveLength(1);
 	});
 
-	it("emits QCut captions as auto-wrapping subtitle materials", () => {
+	it("emits Offcut captions as auto-wrapping subtitle materials", () => {
 		const element = createCaptionElement();
 		const result = buildJianyingDraft({
 			draftOutputDirectory: "/exports/captions",

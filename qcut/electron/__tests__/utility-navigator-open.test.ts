@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 /**
  * N12.2 (2026-10-28 trailer report): right after `project:duplicate` +
  * `navigator open`, edit commands failed with "No active editor project" or
- * "Timeout waiting for transaction begin". In the packaged app :8765 is
+ * "Timeout waiting for transaction begin". In the packaged app :8795 is
  * served by the utility process, whose open route gave up after 10 s while
  * the editor waits up to 20 s for a project to load: a large project came
  * back "timed out" while it was still loading.

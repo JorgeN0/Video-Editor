@@ -298,7 +298,7 @@ function manualRetouchCacheBase() {
 			os.homedir(),
 			"Library",
 			"Application Support",
-			"QCut",
+			"Offcut",
 			"Caches",
 			"JianyingManualRetouch"
 		)
@@ -589,7 +589,7 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 			return {
 				...baseStatus,
 				state: "bridge-missing" as const,
-				message: "QCut 剪映美颜美体本机宿主未安装或构建失败。",
+				message: "Offcut 剪映美颜美体本机宿主未安装或构建失败。",
 				available: false,
 				offlineReady: false,
 			};

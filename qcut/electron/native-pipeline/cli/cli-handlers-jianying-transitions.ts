@@ -104,7 +104,7 @@ function resolveRenderPreset({
 		);
 		if (media)
 			throw new Error(
-				`Missing or incompatible local QCut media for ${media.id}. On macOS import it with research/independent-transitions/import_ae_media.py --packages <Packages> --preset ${media.id}.`
+				`Missing or incompatible local Offcut media for ${media.id}. On macOS import it with research/independent-transitions/import_ae_media.py --packages <Packages> --preset ${media.id}.`
 			);
 		const choices = INDEPENDENT_TRANSITIONS.map(({ id }) => id).join(", ");
 		throw new Error(
@@ -117,7 +117,7 @@ function resolveRenderPreset({
 	}
 	if (transition.runtimeKind === "ai-generation") {
 		throw new Error(
-			`Transition Lab preset “${transition.localizedName}” requires QCut AI first/last-frame generation and cannot use transition render --input-a/--input-b.`
+			`Transition Lab preset “${transition.localizedName}” requires Offcut AI first/last-frame generation and cannot use transition render --input-a/--input-b.`
 		);
 	}
 	return transition;

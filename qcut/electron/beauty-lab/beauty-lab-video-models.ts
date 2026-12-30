@@ -55,7 +55,6 @@ export function createVideoSkeletonResolver({
 				feature,
 				environment,
 				checkOnly: true,
-				offline: true,
 			});
 			verified = stamp;
 		}

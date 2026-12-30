@@ -79,7 +79,7 @@ export function useSkillRunner() {
 				id: skill.id,
 				name: skill.name,
 				content: skill.content,
-				folderName: skill.folderName, // For OpenRouter --project-doc flag
+				folderName: skill.folderName, // Skill folder name
 			});
 
 			// 3. Ensure the terminal uses a skill-capable provider

@@ -719,7 +719,7 @@ const PACK_SEEDS: Record<ThemedStickerCategoryId, ThemedStickerPackSeed> = {
 	},
 	"line-friends": {
 		count: 48,
-		name: "QCut Line Friends",
+		name: "Line Friends",
 		localizedName: "线条伙伴",
 		palette: {
 			accent: "#f8f9fa",

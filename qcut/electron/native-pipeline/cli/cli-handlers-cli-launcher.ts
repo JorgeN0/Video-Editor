@@ -1,12 +1,12 @@
 /**
- * `qcut cli install` / `qcut cli status`: put the command bundled with the
- * installed QCut app on PATH, and say which qcut command a terminal runs.
+ * `offcut cli install` / `offcut cli status`: put the command bundled with the
+ * installed Offcut app on PATH, and say which offcut command a terminal runs.
  *
  * @module electron/native-pipeline/cli/cli-handlers-cli-launcher
  */
 
 import { existsSync } from "node:fs";
-import { discoverInstalledQCutApp } from "../../app-update-discovery.js";
+import { discoverInstalledQCutApp } from "./installed-app.js";
 import {
 	bundledCliScriptPath,
 	CliLauncherError,
@@ -30,7 +30,7 @@ export function resolveBundledCliTarget(): {
 	if (!app.installed || !app.executablePath) {
 		return {
 			appPath: app.path,
-			error: `No installed QCut app found (looked at ${app.path}); install QCut first, or set QCUT_APP_PATH`,
+			error: `No installed Offcut app found (looked at ${app.path}); install Offcut first, or set QCUT_APP_PATH`,
 		};
 	}
 	const cliScriptPath = bundledCliScriptPath({
@@ -81,7 +81,7 @@ export async function handleCliInstall(
 	if (!existsSync(resolved.target.cliScriptPath)) {
 		return {
 			success: false,
-			error: `${resolved.target.cliScriptPath} does not exist; this QCut build has no bundled command line tool`,
+			error: `${resolved.target.cliScriptPath} does not exist; this Offcut build has no bundled command line tool`,
 		};
 	}
 	try {
@@ -110,7 +110,7 @@ export async function handleCliInstall(
 		}
 		return {
 			success: false,
-			error: `Could not write the qcut launcher: ${error instanceof Error ? error.message : String(error)}`,
+			error: `Could not write the offcut launcher: ${error instanceof Error ? error.message : String(error)}`,
 		};
 	}
 }
@@ -138,10 +138,10 @@ export async function handleCliStatus(): Promise<CLIResult> {
 			hints: [
 				...(state.installed
 					? []
-					: ["No launcher installed; run `qcut cli install`"]),
+					: ["No launcher installed; run `offcut cli install`"]),
 				...(state.installed && state.managed && !launcherPointsAtApp
 					? [
-							"The launcher points at another QCut install; run `qcut cli install` to refresh it",
+							"The launcher points at another Offcut install; run `offcut cli install` to refresh it",
 						]
 					: []),
 				...launcherHints({ state }),

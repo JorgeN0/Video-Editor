@@ -33,8 +33,8 @@ import {
 import { qcutStandaloneUserDataRoot } from "./user-data-paths.js";
 
 /**
- * Effect packages download lazily — a machine typically knows hundreds of
- * catalog entries but holds only the handful the user has actually applied.
+ * A machine typically knows hundreds of catalog entries but holds only the
+ * handful the user has actually applied.
  * The catalog is therefore discovered per machine rather than checked in:
  * catalog rows come from Jianying's cached HTTP responses, and an entry is
  * only offered once its package is present on disk.
@@ -100,7 +100,7 @@ function qcutUserDataRoot(): string {
 	return qcutStandaloneUserDataRoot();
 }
 
-/** Where QCut unpacks packages it downloads on demand. */
+/** Where Offcut unpacks packages it downloads on demand. */
 export function qcutManagedEffectPackageRoot(): string | null {
 	const override = process.env.QCUT_JIANYING_EFFECT_MANAGED_PACKAGE_ROOT;
 	if (override) return override;
@@ -327,7 +327,7 @@ async function loadEffectCatalogState(): Promise<EffectCatalogState> {
 			categories: merged.categories,
 		}).catch((cause) => {
 			console.warn(
-				"[jianying-effect] failed to persist QCut catalog cache",
+				"[jianying-effect] failed to persist Offcut catalog cache",
 				cause
 			);
 		});
@@ -389,9 +389,8 @@ export async function discoverJianyingEffectLibrary(): Promise<JianyingEffectLib
 	for (const item of catalog.items) {
 		const packagePath = packages.get(item.md5);
 		const installed = packagePath !== undefined;
-		const downloadable = item.itemUrls.length > 0;
-		// Neither on disk nor fetchable — nothing QCut could ever do with it.
-		if (!installed && !downloadable) continue;
+		// Only packages already on disk can be used.
+		if (!installed) continue;
 
 		const unsupportedRequirements = item.requirements.filter(
 			(requirement) => !SUPPORTED_REQUIREMENTS.has(requirement)
@@ -412,10 +411,6 @@ export async function discoverJianyingEffectLibrary(): Promise<JianyingEffectLib
 		// These packages preprocess a still image for a remote AI portrait job;
 		// they have no local visual effect graph to place on a video timeline.
 		if (packageInspection?.remoteGeneration) continue;
-		// Keep verified downloadable algorithm effects visible, but do not fill
-		// the panel with hundreds of unavailable experiments that remain locked.
-		if (!installed && support.requiresAlgorithm && !support.supported) continue;
-
 		keptItems.push(item);
 		definitions.push({
 			id: `jy-effect-${item.effectId}`,
@@ -437,7 +432,7 @@ export async function discoverJianyingEffectLibrary(): Promise<JianyingEffectLib
 			unsupportedReason: support.unsupportedReason,
 			requiresAlgorithm: support.requiresAlgorithm,
 			installed,
-			downloadable,
+			downloadable: false,
 		});
 	}
 

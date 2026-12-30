@@ -16,8 +16,8 @@ function runtimeLabel({
 	status: JianyingFilterLocalRuntimeStatus | null;
 }) {
 	if (!status) return "检查本机运行时";
-	if (status.offlineReady) return "QCut 离线运行已就绪";
-	if (status.snapshotReady) return "QCut 备份需要刷新";
+	if (status.offlineReady) return "Offcut 离线运行已就绪";
+	if (status.snapshotReady) return "Offcut 备份需要刷新";
 	if (status.state === "ready") return "当前使用剪映本机资源";
 	return status.message;
 }
@@ -111,10 +111,14 @@ export function JianyingFilterRuntimeStatus() {
 				className="size-6 shrink-0"
 				disabled={!ready || backingUp}
 				title={
-					status?.snapshotReady ? "刷新 QCut 本机备份" : "创建 QCut 本机备份"
+					status?.snapshotReady
+						? "刷新 Offcut 本机备份"
+						: "创建 Offcut 本机备份"
 				}
 				aria-label={
-					status?.snapshotReady ? "刷新 QCut 本机备份" : "创建 QCut 本机备份"
+					status?.snapshotReady
+						? "刷新 Offcut 本机备份"
+						: "创建 Offcut 本机备份"
 				}
 				onClick={() => void backup()}
 				onKeyDown={(event) => {

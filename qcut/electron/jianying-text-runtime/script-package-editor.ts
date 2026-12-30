@@ -317,7 +317,7 @@ function copyCacheRoot() {
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"jianying-text-runtime",
 		"package-copies"
 	);

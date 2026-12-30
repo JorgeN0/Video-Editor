@@ -7,7 +7,7 @@ interface JianyingEffectRuntimeViewState {
 	error: string;
 }
 
-const DESKTOP_ONLY_MESSAGE = "特效实验室仅在 QCut 桌面版中可用。";
+const DESKTOP_ONLY_MESSAGE = "特效实验室仅在 Offcut 桌面版中可用。";
 
 export function useJianyingEffectRuntime({
 	enabled = true,

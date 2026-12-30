@@ -1,6 +1,4 @@
 import {
-	CloudOff,
-	Download,
 	Layers3,
 	LoaderCircle,
 	Palette,
@@ -19,24 +17,20 @@ import { useJianyingFilterThumbnail } from "./use-jianying-filter-thumbnail";
 
 /**
  * Grid tile for one filter: thumbnail first, the way Jianying's own browser
- * presents them. The apply target is the whole tile; favourite and download
- * sit on top as overlays rather than nested buttons, which would be invalid.
+ * presents them. The apply target is the whole tile; favourite sits on top as
+ * an overlay rather than a nested button, which would be invalid.
  */
 export function JianyingFilterLabTile({
 	filter,
 	loading,
 	favorite,
-	downloading = false,
 	onApply,
-	onDownload,
 	onToggleFavorite,
 }: {
 	filter: JianyingFilterLabFilterSummary;
 	loading: boolean;
 	favorite: boolean;
-	downloading?: boolean;
 	onApply: ({ filter }: { filter: JianyingFilterLabFilterSummary }) => void;
-	onDownload?: ({ filter }: { filter: JianyingFilterLabFilterSummary }) => void;
 	onToggleFavorite: ({
 		filter,
 	}: {
@@ -47,10 +41,6 @@ export function JianyingFilterLabTile({
 		resourceId: filter.resourceId,
 		hasThumbnail: filter.hasThumbnail,
 	});
-	const canDownload =
-		Boolean(onDownload) &&
-		filter.downloadable &&
-		filter.cacheStatus !== "cached";
 	return (
 		<div
 			className="group relative min-w-0"
@@ -91,8 +81,6 @@ export function JianyingFilterLabTile({
 						/>
 					) : loading ? (
 						<LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
-					) : filter.cacheStatus === "uncached" ? (
-						<CloudOff className="size-4" aria-hidden="true" />
 					) : filter.implementation === "dual-lut" ||
 						filter.implementation === "face-region-lut" ? (
 						<Layers3 className="size-4" aria-hidden="true" />
@@ -134,26 +122,6 @@ export function JianyingFilterLabTile({
 			>
 				<Star className={cn("size-3", favorite && "fill-current")} />
 			</button>
-
-			{canDownload ? (
-				<button
-					type="button"
-					className="absolute right-1 top-1 grid size-6 place-items-center rounded-sm bg-background/70 text-muted-foreground backdrop-blur-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary disabled:opacity-50"
-					disabled={downloading}
-					aria-label={`下载 ${filter.title}`}
-					title={downloading ? "正在下载" : "下载滤镜包"}
-					onClick={() => onDownload?.({ filter })}
-					onKeyDown={(event) => {
-						if (event.key === "Escape") event.currentTarget.blur();
-					}}
-				>
-					{downloading ? (
-						<LoaderCircle className="size-3 animate-spin" aria-hidden="true" />
-					) : (
-						<Download className="size-3" aria-hidden="true" />
-					)}
-				</button>
-			) : null}
 		</div>
 	);
 }

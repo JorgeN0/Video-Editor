@@ -1,6 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, extname, resolve } from "node:path";
-import { downloadIconifyStickerSvg } from "./iconify-sticker-client.js";
 import type { StickerOverlayItem } from "./sticker-overlay-plan.js";
 
 interface ImageLike {
@@ -93,33 +92,21 @@ export async function materializeSticker({
 	outputDirectory,
 	index,
 	planDirectory,
-	signal,
 }: {
 	item: StickerOverlayItem;
 	outputDirectory: string;
 	index: number;
 	planDirectory: string;
-	signal?: AbortSignal;
 }): Promise<MaterializedSticker> {
 	mkdirSync(outputDirectory, { recursive: true });
 	const requestedSize = Math.max(item.width, item.height ?? item.width, 512);
-	const identity = item.stickerId ?? item.source ?? `sticker-${index + 1}`;
+	const identity = item.source;
 	const outputPath = resolve(
 		outputDirectory,
 		`${String(index + 1).padStart(2, "0")}-${safeFileStem({ value: identity })}.png`
 	);
 
-	if (item.stickerId) {
-		const svg = await downloadIconifyStickerSvg({
-			stickerId: item.stickerId,
-			size: requestedSize,
-			signal,
-		});
-		await rasterizeSvg({ svg, outputPath, size: requestedSize });
-		return { item, path: outputPath };
-	}
-
-	const sourcePath = resolve(planDirectory, item.source ?? "");
+	const sourcePath = resolve(planDirectory, item.source);
 	if (!existsSync(sourcePath)) {
 		throw new Error(`Sticker source not found: ${sourcePath}`);
 	}

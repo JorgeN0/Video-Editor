@@ -1,5 +1,5 @@
 /**
- * Bakes every registered QCut filter preset into a cube the native filter lab
+ * Bakes every registered Offcut filter preset into a cube the native filter lab
  * can score against reference LUTs. Electron cannot import the web recipe
  * modules directly because they resolve types through the `@/` alias.
  *

@@ -2,23 +2,18 @@
  * Editor Handlers — Sticker
  *
  * CLI handlers for editor:sticker:* commands.
- * Supports adding (catalog or custom image), updating, and removing stickers.
+ * Supports adding (Sticker Lab or custom image), updating, and removing stickers.
  *
  * @module electron/native-pipeline/editor/editor-handlers-sticker
  */
 
-import fs, { mkdtempSync, rmSync } from "node:fs";
+import fs from "node:fs";
 import { randomUUID } from "node:crypto";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { searchIconifyStickers } from "../stickers/iconify-sticker-client.js";
 import {
 	discoverLocalReferences,
 	readLocalReference,
 	type LocalStickerLabAsset,
 } from "../stickers/local-reference-catalog/index.js";
-import { materializeSticker } from "../stickers/sticker-asset-materializer.js";
-import { parseStickerOverlayPlan } from "../stickers/sticker-overlay-plan.js";
 import type { EditorApiClient } from "./editor-api-client.js";
 import type { CLIRunOptions, CLIResult } from "../cli/cli-runner/types.js";
 import { resolveStickerLabRootOverride } from "../cli/sticker-lab-root.js";
@@ -55,8 +50,6 @@ export async function handleStickerCommand(
 	const action = parts[2];
 
 	switch (action) {
-		case "search":
-			return stickerSearch(options);
 		case "add":
 			return stickerAdd(client, options, dependencies);
 		case "update":
@@ -68,30 +61,8 @@ export async function handleStickerCommand(
 		default:
 			return {
 				success: false,
-				error: `Unknown sticker action: ${action}. Available: search, add, update, remove, list`,
+				error: `Unknown sticker action: ${action}. Available: add, update, remove, list`,
 			};
-	}
-}
-
-// ---------------------------------------------------------------------------
-// Search stickers
-// ---------------------------------------------------------------------------
-
-async function stickerSearch(opts: CLIRunOptions): Promise<CLIResult> {
-	try {
-		const query = opts.query?.trim();
-		if (!query) return { success: false, error: "Missing --query" };
-		const data = await searchIconifyStickers({
-			query,
-			collection: opts.collection,
-			limit: opts.limit,
-		});
-		return { success: true, data };
-	} catch (error) {
-		return {
-			success: false,
-			error: `Sticker search failed: ${error instanceof Error ? error.message : String(error)}`,
-		};
 	}
 }
 
@@ -122,48 +93,6 @@ async function addTimelineSticker({
 			});
 		}
 		throw timelineError;
-	}
-}
-
-async function materializeCatalogSticker({
-	stickerId,
-	width,
-}: {
-	stickerId: string;
-	width: number;
-}): Promise<{ path: string; cleanup: () => void }> {
-	const outputDirectory = mkdtempSync(join(tmpdir(), "qcut-editor-sticker-"));
-	try {
-		const item = parseStickerOverlayPlan({
-			value: {
-				version: 1,
-				stickers: [
-					{
-						stickerId,
-						startTime: 0,
-						duration: 1,
-						x: 0,
-						y: 0,
-						width,
-						fadeIn: 0,
-						fadeOut: 0,
-					},
-				],
-			},
-		}).stickers[0];
-		const materialized = await materializeSticker({
-			item,
-			outputDirectory,
-			index: 0,
-			planDirectory: process.cwd(),
-		});
-		return {
-			path: materialized.path,
-			cleanup: () => rmSync(outputDirectory, { recursive: true, force: true }),
-		};
-	} catch (error) {
-		rmSync(outputDirectory, { recursive: true, force: true });
-		throw error;
 	}
 }
 
@@ -212,11 +141,11 @@ async function stickerAdd(
 	if (usesStickerLab && !opts.stickerId?.trim()) {
 		return { success: false, error: "Missing --sticker-id" };
 	}
-	if (!opts.stickerId && !opts.source)
+	if (!usesStickerLab && !opts.source)
 		return {
 			success: false,
 			error:
-				"Missing --sticker-id or --source. Provide a catalog sticker ID or a path to a custom image.",
+				"Missing --source. Provide a path to a custom image, or use --provider sticker-lab.",
 		};
 
 	const startTime = opts.startTime ?? 0;
@@ -273,20 +202,6 @@ async function stickerAdd(
 		});
 		if (!stickerAssetId) {
 			stickerAssetId = `custom_${mediaId}`;
-		}
-	} else if (stickerAssetId?.includes(":")) {
-		const materialized = await materializeCatalogSticker({
-			stickerId: stickerAssetId,
-			width: opts.width ?? 512,
-		});
-		try {
-			mediaId = await importStickerSource({
-				client,
-				projectId: opts.projectId,
-				source: materialized.path,
-			});
-		} finally {
-			materialized.cleanup();
 		}
 	}
 

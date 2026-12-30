@@ -227,8 +227,8 @@ export function CoverPrivateLibrary({
 						{detail.textLayout?.requiresNative && !nativeAvailable && (
 							<p>
 								{zh
-									? "原生花字需 QCut 桌面版"
-									: "Native word art requires QCut desktop"}
+									? "原生花字需 Offcut 桌面版"
+									: "Native word art requires Offcut desktop"}
 							</p>
 						)}
 						{detail.textLayout?.ready && (

@@ -37,7 +37,7 @@ function preserveStrongerValue({
 }
 
 /**
- * Experimental Media Lab eye-detail treatment built from QCut's local portrait
+ * Experimental Media Lab eye-detail treatment built from Offcut's local portrait
  * controls. It brightens eye detail and softens eye bags; it does not detect,
  * estimate, or redirect gaze and must not be presented as gaze-to-camera.
  */

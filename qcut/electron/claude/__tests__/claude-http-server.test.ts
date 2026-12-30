@@ -624,7 +624,7 @@ describe("Claude HTTP Server", () => {
 		expect(res.body.data.window).toEqual({
 			hasWindow: false,
 			count: 0,
-			note: "QCut's window is closed; editor commands reopen it.",
+			note: "Offcut's window is closed; editor commands reopen it.",
 			// No renderer process was lost (editor-renderer-watch.test.ts).
 			renderer: { status: "ok", crashCount: 0 },
 		});
@@ -1721,7 +1721,7 @@ describe("Claude HTTP Server", () => {
 			}),
 		});
 		expect(res.status).toBe(404);
-		expect(res.body.error).toContain("No QCut window with id 99");
+		expect(res.body.error).toContain("No Offcut window with id 99");
 		expect(sendCommand).not.toHaveBeenCalled();
 		expect(sendInputEvent).not.toHaveBeenCalled();
 	});
@@ -1745,7 +1745,7 @@ describe("Claude HTTP Server", () => {
 					height: 800,
 				}),
 			});
-		describe(first.mockWindow, 1, "QCut");
+		describe(first.mockWindow, 1, "Offcut");
 		describe(second.mockWindow, 2, "Filter Lab");
 		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([
 			first.mockWindow,
@@ -1772,7 +1772,7 @@ describe("Claude HTTP Server", () => {
 			expect(windows.body.data).toEqual({
 				count: 2,
 				windows: [
-					expect.objectContaining({ id: 1, title: "QCut", main: true }),
+					expect.objectContaining({ id: 1, title: "Offcut", main: true }),
 					expect.objectContaining({ id: 2, title: "Filter Lab", main: false }),
 				],
 			});
@@ -1881,7 +1881,7 @@ describe("Claude HTTP Server", () => {
 		expect(invalid.status).toBe(400);
 	});
 
-	it("pointer routes use background CDP input without focusing QCut", async () => {
+	it("pointer routes use background CDP input without focusing Offcut", async () => {
 		const { focus, mockWindow, sendCommand, sendInputEvent } =
 			createPointerWindow();
 		vi.mocked(BrowserWindow.getAllWindows).mockReturnValue([mockWindow]);

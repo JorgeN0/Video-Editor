@@ -83,10 +83,10 @@ async function findTelemetryForSource(
 	const platform = process.platform;
 	const recordingsDir =
 		platform === "darwin"
-			? path.join(home, "Movies", "QCut Recordings")
+			? path.join(home, "Movies", "Offcut Recordings")
 			: platform === "win32"
-				? path.join(home, "Videos", "QCut Recordings")
-				: path.join(home, "Videos", "QCut Recordings");
+				? path.join(home, "Videos", "Offcut Recordings")
+				: path.join(home, "Videos", "Offcut Recordings");
 
 	const recordingsPath = path.join(recordingsDir, path.basename(sourcePath));
 	if (recordingsPath !== sourcePath) {

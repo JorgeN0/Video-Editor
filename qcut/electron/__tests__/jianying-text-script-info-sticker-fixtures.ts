@@ -104,7 +104,7 @@ export const JIANYING_SCRIPT_INFO_STICKER_CORPUS = [
 ] as const;
 
 export const JIANYING_SCRIPT_INFO_STICKER_STRESS_TEXT =
-	"这是一个很长的QCut花字兼容验证😀Mixed123\n第二行é🇦🇺";
+	"这是一个很长的Offcut花字兼容验证😀Mixed123\n第二行é🇦🇺";
 
 export function createJianyingScriptInfoStickerReference({
 	resourceId,

@@ -237,7 +237,7 @@ export function buildBasicGradeLutFilter({
 	basic: VideoColorBasicSettings;
 }): string {
 	const filePath = materializeVideoCubeLut({
-		name: "QCut basic grade",
+		name: "Offcut basic grade",
 		cube: buildBasicGradeCube({ basic }),
 		intensity: 100,
 		skinProtection: 0,

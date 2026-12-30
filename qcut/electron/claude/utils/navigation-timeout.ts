@@ -1,5 +1,5 @@
 /**
- * How long QCut waits for the editor to confirm a project opened. The
+ * How long Offcut waits for the editor to confirm a project opened. The
  * renderer answers an open request only once the project has loaded, and
  * gives up itself after 20 s; this leaves room for that answer to arrive.
  *

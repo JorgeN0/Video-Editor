@@ -56,7 +56,7 @@ export function FilterComparisonResults({
 				对照完成 · {result.width} × {result.height} · 强度 {result.intensity}%
 			</p>
 			<div className="grid grid-cols-2 gap-2">
-				<ComparisonPicture image={result.candidate} label="QCut Metal 输出" />
+				<ComparisonPicture image={result.candidate} label="Offcut Metal 输出" />
 				<ComparisonPicture image={result.reference} label="独立 C++ 参考输出" />
 				<ComparisonPicture image={result.input} label="共同输入" />
 				<ComparisonPicture
@@ -79,7 +79,8 @@ export function FilterComparisonResults({
 				</dd>
 			</dl>
 			<p className="text-xs text-muted-foreground">
-				误差单位为 0–255 色阶。这里比较 QCut 的两种实现，不代表与剪映画面一致。
+				误差单位为 0–255 色阶。这里比较 Offcut
+				的两种实现，不代表与剪映画面一致。
 			</p>
 			<label className="block space-y-1 text-xs">
 				<span>C++ 计算阶段</span>

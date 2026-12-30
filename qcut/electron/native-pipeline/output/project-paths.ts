@@ -5,7 +5,7 @@
  * scripts → storyboard → videos) reads and writes artifacts under a
  * single predictable root:
  *
- *     ~/Documents/QCut/projects/<slug>/
+ *     ~/Documents/Offcut/projects/<slug>/
  *         project.json
  *         novel.md
  *         characters.json
@@ -72,7 +72,7 @@ export function safeProjectSlug(value: string): string {
 export function getProjectsRoot(): string {
 	const override = process.env.QCUT_PROJECTS_DIR;
 	if (override && override.trim().length > 0) return override;
-	return path.join(os.homedir(), "Documents", "QCut", "projects");
+	return path.join(os.homedir(), "Documents", "Offcut", "projects");
 }
 
 /** All resolved paths for a single project slug. */

@@ -127,41 +127,6 @@ export function createSkillsAPI(): NonNullable<ElectronAPI["skills"]> {
 }
 
 // ============================================================================
-// AI Pipeline
-// ============================================================================
-
-/** Create the AI content pipeline API for the renderer process. */
-export function createAIPipelineAPI(): NonNullable<ElectronAPI["aiPipeline"]> {
-	return {
-		check: () => ipcRenderer.invoke("ai-pipeline:check"),
-		status: () => ipcRenderer.invoke("ai-pipeline:status"),
-		generate: (options) => ipcRenderer.invoke("ai-pipeline:generate", options),
-		listModels: () => ipcRenderer.invoke("ai-pipeline:list-models"),
-		estimateCost: (options) =>
-			ipcRenderer.invoke("ai-pipeline:estimate-cost", options),
-		cancel: (sessionId) => ipcRenderer.invoke("ai-pipeline:cancel", sessionId),
-		refresh: () => ipcRenderer.invoke("ai-pipeline:refresh"),
-		onProgress: (callback) => {
-			const handler = (
-				_event: IpcRendererEvent,
-				progress: {
-					stage: string;
-					percent: number;
-					message: string;
-					model?: string;
-					eta?: number;
-					sessionId?: string;
-				}
-			) => callback(progress);
-			ipcRenderer.on("ai-pipeline:progress", handler);
-			return () => {
-				ipcRenderer.removeListener("ai-pipeline:progress", handler);
-			};
-		},
-	};
-}
-
-// ============================================================================
 // Media Import
 // ============================================================================
 
@@ -891,9 +856,6 @@ export function createClaudeAPI(): NonNullable<ElectronAPI["claude"]> {
 				ipcRenderer.invoke("claude:diagnostics:analyze", error),
 		},
 		analyze: {
-			run: (projectId, options) =>
-				ipcRenderer.invoke("claude:analyze:run", projectId, options),
-			models: () => ipcRenderer.invoke("claude:analyze:models"),
 			engines: () => ipcRenderer.invoke("claude:analyze:engines"),
 			scenes: (projectId, options) =>
 				ipcRenderer.invoke("claude:analyze:scenes", projectId, options),
@@ -1334,180 +1296,15 @@ export function createHyperframesAPI(): ElectronAPI["hyperframes"] {
 }
 
 // ============================================================================
-// Moyin (Script-to-Storyboard)
+// CLI Launcher
 // ============================================================================
 
-/** Create the Moyin script/storyboard API for the renderer process. */
-export function createMoyinAPI(): NonNullable<ElectronAPI["moyin"]> {
-	return {
-		parseScript: (options) => ipcRenderer.invoke("moyin:parse-script", options),
-		generateStoryboard: (options) =>
-			ipcRenderer.invoke("moyin:generate-storyboard", options),
-		callLLM: (options) => ipcRenderer.invoke("moyin:call-llm", options),
-		generateImage: (options) =>
-			ipcRenderer.invoke("moyin:generate-image", options),
-		generateVideo: (options) =>
-			ipcRenderer.invoke("moyin:generate-video", options),
-		isClaudeAvailable: () => ipcRenderer.invoke("moyin:is-claude-available"),
-		saveTempScript: (options: { rawScript: string }) =>
-			ipcRenderer.invoke("moyin:save-temp-script", options),
-		cleanupTempScript: (filePath: string) =>
-			ipcRenderer.invoke("moyin:cleanup-temp-script", filePath),
-		onParsed: (callback) => {
-			ipcRenderer.removeAllListeners("claude:moyin:parsed");
-			ipcRenderer.on("claude:moyin:parsed", (_, data) => callback(data));
-		},
-		removeParseListener: () => {
-			ipcRenderer.removeAllListeners("claude:moyin:parsed");
-		},
-		onSetScript: (callback: (data: { text: string }) => void) => {
-			ipcRenderer.removeAllListeners("claude:moyin:set-script");
-			ipcRenderer.on(
-				"claude:moyin:set-script",
-				(_: unknown, data: { text: string }) => callback(data)
-			);
-		},
-		onTriggerParse: (callback: (data?: { model?: string }) => void) => {
-			ipcRenderer.removeAllListeners("claude:moyin:trigger-parse");
-			ipcRenderer.on(
-				"claude:moyin:trigger-parse",
-				(_: unknown, data: { model?: string }) => callback(data)
-			);
-		},
-		onGenerateScript: (
-			callback: (data: {
-				idea: string;
-				genre?: string;
-				targetDuration?: string;
-			}) => void
-		) => {
-			ipcRenderer.removeAllListeners("claude:moyin:generate-script");
-			ipcRenderer.on(
-				"claude:moyin:generate-script",
-				(
-					_: unknown,
-					data: { idea: string; genre?: string; targetDuration?: string }
-				) => callback(data)
-			);
-		},
-		onStatusRequest: (callback: (data: { requestId: string }) => void) => {
-			ipcRenderer.removeAllListeners("claude:moyin:status:request");
-			ipcRenderer.on(
-				"claude:moyin:status:request",
-				(_: unknown, data: { requestId: string }) => callback(data)
-			);
-		},
-		sendStatusResponse: (
-			requestId: string,
-			result?: Record<string, unknown>,
-			error?: string
-		) => {
-			ipcRenderer.send("claude:moyin:status:response", {
-				requestId,
-				result,
-				error,
-			});
-		},
-		onExportRequest: (callback: (data: { requestId: string }) => void) => {
-			ipcRenderer.removeAllListeners("claude:moyin:export:request");
-			ipcRenderer.on(
-				"claude:moyin:export:request",
-				(_: unknown, data: { requestId: string }) => callback(data)
-			);
-		},
-		sendExportResponse: (
-			requestId: string,
-			result?: Record<string, unknown>,
-			error?: string
-		) => {
-			ipcRenderer.send("claude:moyin:export:response", {
-				requestId,
-				result,
-				error,
-			});
-		},
-		removeMoyinBridgeListeners: () => {
-			ipcRenderer.removeAllListeners("claude:moyin:set-script");
-			ipcRenderer.removeAllListeners("claude:moyin:trigger-parse");
-			ipcRenderer.removeAllListeners("claude:moyin:generate-script");
-			ipcRenderer.removeAllListeners("claude:moyin:status:request");
-			ipcRenderer.removeAllListeners("claude:moyin:export:request");
-		},
-	};
-}
-
-// ============================================================================
-// Updates & Release Notes
-// ============================================================================
-
-/** Create the auto-updates and release notes API for the renderer process. */
+/** Create the `qcut` command launcher API for the renderer process. */
 export function createUpdatesAPI(): NonNullable<ElectronAPI["updates"]> {
 	return {
-		checkForUpdates: () => ipcRenderer.invoke("check-for-updates"),
-		downloadUpdate: () => ipcRenderer.invoke("download-update"),
-		getState: () => ipcRenderer.invoke("get-update-state"),
-		getPreferences: () => ipcRenderer.invoke("get-update-preferences"),
-		setPreferences: (preferences) =>
-			ipcRenderer.invoke("set-update-preferences", preferences),
-		installUpdate: () => ipcRenderer.invoke("install-update"),
-		getReleaseNotes: (version?) =>
-			ipcRenderer.invoke("get-release-notes", version),
-		getChangelog: () => ipcRenderer.invoke("get-changelog"),
 		cliLauncher: {
 			getState: () => ipcRenderer.invoke("get-cli-launcher-state"),
 			install: (options) => ipcRenderer.invoke("install-cli-launcher", options),
-		},
-		onUpdateAvailable: (callback) => {
-			const handler = (
-				_: IpcRendererEvent,
-				data: {
-					version: string;
-					releaseNotes?: string;
-					releaseDate?: string;
-				}
-			) => callback(data);
-			ipcRenderer.on("update-available", handler);
-			return () => ipcRenderer.removeListener("update-available", handler);
-		},
-		onDownloadProgress: (callback) => {
-			const handler = (
-				_: IpcRendererEvent,
-				data: { percent: number; transferred: number; total: number }
-			) => callback(data);
-			ipcRenderer.on("download-progress", handler);
-			return () => ipcRenderer.removeListener("download-progress", handler);
-		},
-		onUpdateDownloaded: (callback) => {
-			const handler = (_: IpcRendererEvent, data: { version: string }) =>
-				callback(data);
-			ipcRenderer.on("update-downloaded", handler);
-			return () => ipcRenderer.removeListener("update-downloaded", handler);
-		},
-		onStateChanged: (callback) => {
-			const handler = (
-				_: IpcRendererEvent,
-				state: Parameters<typeof callback>[0]
-			) => callback(state);
-			ipcRenderer.on("update-state-changed", handler);
-			return () => ipcRenderer.removeListener("update-state-changed", handler);
-		},
-		plugin: {
-			checkForUpdates: () =>
-				ipcRenderer.invoke("check-for-codex-plugin-updates"),
-			installUpdate: () => ipcRenderer.invoke("install-codex-plugin-update"),
-			getState: () => ipcRenderer.invoke("get-codex-plugin-update-state"),
-			onStateChanged: (callback) => {
-				const handler = (
-					_: IpcRendererEvent,
-					state: Parameters<typeof callback>[0]
-				) => callback(state);
-				ipcRenderer.on("codex-plugin-update-state-changed", handler);
-				return () =>
-					ipcRenderer.removeListener(
-						"codex-plugin-update-state-changed",
-						handler
-					);
-			},
 		},
 	};
 }

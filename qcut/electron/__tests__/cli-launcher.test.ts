@@ -23,10 +23,9 @@ import {
 } from "../cli-launcher.js";
 
 const target = {
-	executablePath:
-		"/Applications/QCut AI Video Editor.app/Contents/MacOS/QCut AI Video Editor",
+	executablePath: "/Applications/Offcut.app/Contents/MacOS/Offcut",
 	cliScriptPath:
-		"/Applications/QCut AI Video Editor.app/Contents/Resources/app.asar/electron/native-pipeline/cli/cli.js",
+		"/Applications/Offcut.app/Contents/Resources/app.asar/electron/native-pipeline/cli/cli.js",
 };
 
 const dirs: string[] = [];
@@ -40,10 +39,10 @@ afterEach(() => {
 		rmSync(dir, { recursive: true, force: true });
 });
 
-describe("qcut launcher", () => {
-	it("lives in ~/.local/bin, or a QCut folder under LOCALAPPDATA on Windows", () => {
+describe("offcut launcher", () => {
+	it("lives in ~/.local/bin, or an Offcut folder under LOCALAPPDATA on Windows", () => {
 		expect(cliLauncherPath({ platform: "darwin", home: "/Users/me" })).toBe(
-			"/Users/me/.local/bin/qcut"
+			"/Users/me/.local/bin/offcut"
 		);
 		expect(
 			cliLauncherPath({
@@ -51,25 +50,25 @@ describe("qcut launcher", () => {
 				home: "C:\\Users\\me",
 				env: { LOCALAPPDATA: "C:\\Users\\me\\AppData\\Local" },
 			})
-		).toBe("C:\\Users\\me\\AppData\\Local\\QCut\\bin\\qcut.cmd");
+		).toBe("C:\\Users\\me\\AppData\\Local\\Offcut\\bin\\offcut.cmd");
 	});
 
 	it("knows where each install layout keeps the bundled command", () => {
 		expect(
 			bundledCliScriptPath({
-				appPath: "/Applications/QCut.app",
+				appPath: "/Applications/Offcut.app",
 				kind: "mac-zip",
 			})
 		).toBe(
-			"/Applications/QCut.app/Contents/Resources/app.asar/electron/native-pipeline/cli/cli.js"
+			"/Applications/Offcut.app/Contents/Resources/app.asar/electron/native-pipeline/cli/cli.js"
 		);
 		expect(
 			bundledCliScriptPath({
-				appPath: "C:\\Programs\\QCut",
+				appPath: "C:\\Programs\\Offcut",
 				kind: "windows-nsis",
 			})
 		).toBe(
-			"C:\\Programs\\QCut\\resources\\app.asar\\electron\\native-pipeline\\cli\\cli.js"
+			"C:\\Programs\\Offcut\\resources\\app.asar\\electron\\native-pipeline\\cli\\cli.js"
 		);
 		expect(
 			bundledCliScriptPath({
@@ -81,9 +80,9 @@ describe("qcut launcher", () => {
 
 	it("runs the app as Node with the bundled script and survives quotes in paths", () => {
 		const quoted = {
-			executablePath: "/Volumes/Pete's Disk/QCut.app/Contents/MacOS/QCut",
+			executablePath: "/Volumes/Pete's Disk/Offcut.app/Contents/MacOS/Offcut",
 			cliScriptPath:
-				"/Volumes/Pete's Disk/QCut.app/Contents/Resources/app.asar/cli.js",
+				"/Volumes/Pete's Disk/Offcut.app/Contents/Resources/app.asar/cli.js",
 		};
 		const script = buildCliLauncherScript({
 			target: quoted,
@@ -98,16 +97,16 @@ describe("qcut launcher", () => {
 
 		const windows = buildCliLauncherScript({
 			target: {
-				executablePath: "C:\\Programs\\QCut\\QCut AI Video Editor.exe",
-				cliScriptPath: "C:\\Programs\\QCut\\resources\\app.asar\\cli.js",
+				executablePath: "C:\\Programs\\Offcut\\Offcut.exe",
+				cliScriptPath: "C:\\Programs\\Offcut\\resources\\app.asar\\cli.js",
 			},
 			platform: "win32",
 		});
 		expect(windows).toContain("set ELECTRON_RUN_AS_NODE=1");
 		expect(windows).toContain('"%QCUT_APP_EXECUTABLE%" "%QCUT_CLI_SCRIPT%" %*');
 		expect(parseCliLauncher({ content: windows })).toEqual({
-			executablePath: "C:\\Programs\\QCut\\QCut AI Video Editor.exe",
-			cliScriptPath: "C:\\Programs\\QCut\\resources\\app.asar\\cli.js",
+			executablePath: "C:\\Programs\\Offcut\\Offcut.exe",
+			cliScriptPath: "C:\\Programs\\Offcut\\resources\\app.asar\\cli.js",
 		});
 		expect(
 			parseCliLauncher({ content: '#!/bin/sh\nexec bun x qcut "$@"\n' })
@@ -118,34 +117,34 @@ describe("qcut launcher", () => {
 		// cmd.exe expands %name% as it reads a line, so a literal % is doubled
 		// in the file and single again when read back.
 		const percent = {
-			executablePath: "C:\\Users\\100%\\QCut\\QCut AI Video Editor.exe",
-			cliScriptPath: "C:\\Users\\100%\\QCut\\resources\\app.asar\\cli.js",
+			executablePath: "C:\\Users\\100%\\Offcut\\Offcut.exe",
+			cliScriptPath: "C:\\Users\\100%\\Offcut\\resources\\app.asar\\cli.js",
 		};
 		const script = buildCliLauncherScript({
 			target: percent,
 			platform: "win32",
 		});
 		expect(script).toContain(
-			'set "QCUT_APP_EXECUTABLE=C:\\Users\\100%%\\QCut\\QCut AI Video Editor.exe"'
+			'set "QCUT_APP_EXECUTABLE=C:\\Users\\100%%\\Offcut\\Offcut.exe"'
 		);
 		expect(parseCliLauncher({ content: script })).toEqual(percent);
 		expect(() =>
 			buildCliLauncherScript({
-				target: { ...percent, executablePath: 'C:\\Odd"Name\\QCut.exe' },
+				target: { ...percent, executablePath: 'C:\\Odd"Name\\Offcut.exe' },
 				platform: "win32",
 			})
 		).toThrow(CliLauncherError);
 	});
 
-	it("lists qcut commands PATH resolves before the launcher", () => {
+	it("lists offcut commands PATH resolves before the launcher", () => {
 		const root = tempDir();
 		const bunBin = join(root, "bun-bin");
 		const localBin = join(root, "local-bin");
 		const laterBin = join(root, "later-bin");
 		for (const dir of [bunBin, localBin, laterBin]) mkdirSync(dir);
-		writeFileSync(join(bunBin, "qcut"), "#!/bin/sh\n");
-		writeFileSync(join(laterBin, "qcut"), "#!/bin/sh\n");
-		const launcherPath = join(localBin, "qcut");
+		writeFileSync(join(bunBin, "offcut"), "#!/bin/sh\n");
+		writeFileSync(join(laterBin, "offcut"), "#!/bin/sh\n");
+		const launcherPath = join(localBin, "offcut");
 
 		// Real folders on the host, so the host's platform and separator apply
 		// (a Windows path carries a drive colon that ":" would split).
@@ -154,7 +153,7 @@ describe("qcut launcher", () => {
 				launcherPath,
 				PATH: [bunBin, localBin, laterBin].join(delimiter),
 			})
-		).toEqual({ onPath: true, shadowedBy: [join(bunBin, "qcut")] });
+		).toEqual({ onPath: true, shadowedBy: [join(bunBin, "offcut")] });
 		expect(
 			findQcotOnPathCompat({
 				launcherPath,
@@ -162,13 +161,13 @@ describe("qcut launcher", () => {
 			})
 		).toEqual({
 			onPath: false,
-			shadowedBy: [join(bunBin, "qcut"), join(laterBin, "qcut")],
+			shadowedBy: [join(bunBin, "offcut"), join(laterBin, "offcut")],
 		});
 	});
 
 	it("installs an executable launcher, refuses foreign files unless told, and refreshes a moved target", () => {
 		const root = tempDir();
-		const launcherPath = join(root, "bin", "qcut");
+		const launcherPath = join(root, "bin", "offcut");
 		const env = { PATH: join(root, "bin") };
 		// Real files on the host: the host's platform decides the script shape,
 		// the PATH separator and whether execute bits exist.
@@ -195,7 +194,7 @@ describe("qcut launcher", () => {
 
 		const moved = {
 			...target,
-			executablePath: "/Users/me/Applications/QCut.app/Contents/MacOS/QCut",
+			executablePath: "/Users/me/Applications/Offcut.app/Contents/MacOS/Offcut",
 		};
 		const refreshed = refreshCliLauncher({
 			target: moved,

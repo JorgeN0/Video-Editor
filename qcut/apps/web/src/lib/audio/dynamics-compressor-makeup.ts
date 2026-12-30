@@ -2,7 +2,7 @@
  * Chromium's DynamicsCompressorNode multiplies everything it outputs by a
  * fixed "makeup" gain taken from its static curve: (1 / curve(1.0))^0.6, the
  * Web Audio processing model. It applies whether or not the signal is being
- * compressed (a −1 dB limiter lifts the whole mix by 0.57 dB), while QCut's
+ * compressed (a −1 dB limiter lifts the whole mix by 0.57 dB), while Offcut's
  * compressor promises the user's makeup gain and its limiter a ceiling, as
  * the FFmpeg export implements them. The browser graphs divide this gain back
  * out after each node, using this mirror of Chromium's float32 curve.
@@ -147,7 +147,7 @@ export function dynamicsCompressorMakeupGain({
 	return f(f(1 / fullRangeGain) ** 0.6);
 }
 
-/** The compressor's knee: Chromium's default, which every QCut graph keeps. */
+/** The compressor's knee: Chromium's default, which every Offcut graph keeps. */
 export const COMPRESSOR_KNEE_DB = 30;
 /** The limiter: a hard-kneed ratio-20 compressor. */
 export const LIMITER_KNEE_DB = 0;

@@ -3,7 +3,7 @@ import type { JianyingAdjustValue } from "@/types/effects";
 import type { TimelineTrack } from "@/types/timeline";
 
 /**
- * Lab effects render through the Jianying runtime rather than QCut's own
+ * Lab effects render through the Jianying runtime rather than Offcut's own
  * stages, so they cannot join the FFmpeg graph. They are applied as a post-pass
  * over the exported file, one clip window at a time, the same way Transition
  * Lab renders its transitions after the main export.
@@ -128,7 +128,7 @@ export async function applyJianyingTimelineEffects({
 
 	const api = window.electronAPI?.jianyingEffects;
 	if (!api) {
-		throw new Error("特效实验室导出仅在 QCut 桌面版中可用。");
+		throw new Error("特效实验室导出仅在 Offcut 桌面版中可用。");
 	}
 
 	// Each pass consumes the previous pass's output so stacked effects compose
@@ -158,7 +158,7 @@ export async function applyJianyingTimelineEffects({
 					((index + 1) / requests.length) *
 						(EFFECT_PROGRESS_END - EFFECT_PROGRESS_START)
 				),
-			`已用${request.backend === "independent" ? "QCut 独立引擎" : "本机剪映引擎"}渲染 ${index + 1}/${requests.length} 个特效`
+			`已用${request.backend === "independent" ? "Offcut 独立引擎" : "本机剪映引擎"}渲染 ${index + 1}/${requests.length} 个特效`
 		);
 	}
 

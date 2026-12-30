@@ -2,11 +2,11 @@
 
 This file contains detailed specifications for models, API endpoints, and troubleshooting.
 
-## Current Integration Notes (QCut)
+## Current Integration Notes (Offcut)
 
-- Primary workflow is QCut bundled AICP (no local Python/pip setup required).
-- In QCut app mode, set API keys in `Editor -> Settings -> API Keys`.
-- QCut injects `FAL_KEY` for generation commands at process spawn.
+- Primary workflow is Offcut bundled AICP (no local Python/pip setup required).
+- In Offcut app mode, set API keys in `Editor -> Settings -> API Keys`.
+- Offcut injects `FAL_KEY` for generation commands at process spawn.
 - In standalone CLI mode, you must export keys manually (for example `FAL_KEY`).
 - Treat `aicp list-models` output as source of truth for local model availability.
 - `list-models` may emit provider/runtime warnings in standalone mode.
@@ -300,7 +300,7 @@ Common codes: `eng` (English), `spa` (Spanish), `fra` (French), `deu` (German), 
 
 ## Video Analysis HTTP API
 
-QCut's Claude HTTP server (port 8765) exposes video analysis endpoints that accept video from three sources.
+Offcut's Claude HTTP server (port 8795) exposes video analysis endpoints that accept video from three sources.
 
 ### Endpoints
 
@@ -370,7 +370,7 @@ QCut's Claude HTTP server (port 8765) exposes video analysis endpoints that acce
 }
 ```
 
-**Output directory:** `~/Documents/QCut/Projects/{projectId}/analysis/`
+**Output directory:** `~/Documents/Offcut/Projects/{projectId}/analysis/`
 
 ### Electron IPC
 
@@ -449,7 +449,7 @@ Benefits:
 ### Common Issues
 
 **"API key not found"**
-- QCut app mode:
+- Offcut app mode:
   - Open `Editor -> Settings -> API Keys`
   - Set `FAL API Key`
   - Retry generation
@@ -461,12 +461,12 @@ Benefits:
 - Run `aicp list-models` and select a model from that output.
 - Verify model spelling matches exactly.
 - Confirm provider account access where required.
-- If standalone mode shows provider directory/module warnings, use QCut app mode or rebuild runtime with required integrations.
+- If standalone mode shows provider directory/module warnings, use Offcut app mode or rebuild runtime with required integrations.
 
 **"Output directory not found"**
 - For CLI usage, pass `--output-dir` to a writable path.
 - If CLI ignores output dir, inspect default `output/` folder.
-- In QCut app mode, output path recovery is handled by app-side fallback logic.
+- In Offcut app mode, output path recovery is handled by app-side fallback logic.
 
 **"GCP authentication failed"**
 - Run `gcloud auth login`
@@ -482,7 +482,7 @@ LOG_LEVEL=DEBUG aicp run-chain --config config.yaml
 
 ## Output Organization
 
-Generated files follow QCut's standard project structure:
+Generated files follow Offcut's standard project structure:
 ```
 media/
 ├── generated/
@@ -507,4 +507,4 @@ Results JSON contains:
 - Output file paths
 - Cost breakdown
 
-**Note:** This structure aligns with QCut's native-cli project-organization commands (`init-project`, `organize-project`, `structure-info`).
+**Note:** This structure aligns with Offcut's native-cli project-organization commands (`init-project`, `organize-project`, `structure-info`).

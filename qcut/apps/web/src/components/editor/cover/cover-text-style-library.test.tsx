@@ -185,7 +185,7 @@ describe("cover text style library", () => {
 	it("reports unavailable desktop lab without substituting fake cards", () => {
 		vi.mocked(useJianyingTextStyleLab).mockReturnValue({
 			checking: false,
-			error: "花字实验室仅在 QCut 桌面版中可用",
+			error: "花字实验室仅在 Offcut 桌面版中可用",
 			result: { ...result, styles: [], count: 0 },
 			refresh: vi.fn(),
 		});

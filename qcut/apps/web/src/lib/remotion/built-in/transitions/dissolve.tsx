@@ -182,7 +182,7 @@ export const Dissolve: React.FC<Partial<DissolveProps>> = ({
 // ============================================================================
 
 /**
- * Dissolve transition component definition for QCut
+ * Dissolve transition component definition for Offcut
  */
 export const DissolveDefinition: RemotionComponentDefinition = {
 	id: "built-in-dissolve",

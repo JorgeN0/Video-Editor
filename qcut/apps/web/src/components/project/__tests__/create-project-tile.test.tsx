@@ -1,10 +1,15 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { CreateProjectTile } from "../create-project-tile";
+import { useLocaleStore } from "@/stores/locale-store";
 
 vi.mock("lucide-react", () => ({
 	Plus: () => <svg data-testid="plus-icon" />,
 }));
+
+const startingLocale = useLocaleStore.getState().locale;
+beforeEach(() => useLocaleStore.setState({ locale: "zh" }));
+afterEach(() => useLocaleStore.setState({ locale: startingLocale }));
 
 describe("CreateProjectTile", () => {
 	it("renders the localized create project label", () => {

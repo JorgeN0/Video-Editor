@@ -9,7 +9,7 @@ export interface LanedElement {
 
 /**
  * Partitions elements into non-overlapping lanes and emits one track per
- * lane. QCut tracks refuse overlapping elements, but overlapping compose
+ * lane. Offcut tracks refuse overlapping elements, but overlapping compose
  * operations (layered sound effects, simultaneous stickers) are legitimate —
  * they belong on parallel tracks, the way an editor would lay them out.
  */

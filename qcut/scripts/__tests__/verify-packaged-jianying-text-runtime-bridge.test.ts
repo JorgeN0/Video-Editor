@@ -31,7 +31,7 @@ async function createFixture({
 	const packagedPath = path.join(
 		distRoot,
 		"mac-arm64",
-		"QCut AI Video Editor.app",
+		"Offcut.app",
 		"Contents",
 		"Resources",
 		"bin",

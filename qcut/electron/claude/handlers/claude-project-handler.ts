@@ -606,13 +606,3 @@ export function setupClaudeProjectIPC(): void {
 
 	claudeLog.info(HANDLER_NAME, "Project IPC handlers registered");
 }
-
-// CommonJS export for main.ts compatibility
-module.exports = {
-	setupClaudeProjectIPC,
-	getProjectSettings,
-	updateProjectSettings,
-	broadcastProjectSettingsUpdate,
-	getProjectStats,
-	getEmptyStats,
-};

@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -43,10 +44,7 @@ vi.mock(
  */
 
 const DISSOLVE_ID = "jianying-local-6724845717472416269";
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 const WIDTH = 1280;
 const HEIGHT = 720;
 const FPS = 30;

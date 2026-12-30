@@ -355,7 +355,7 @@ export async function writeTrustedCapCut81MigrationBundle({
 }: WriteTrustedCapCut81MigrationBundleOptions): Promise<CapCut81MigrationBundleWriteResult> {
 	const ffprobeVersion = await requireCapCut81Ffprobe({ ffprobePath });
 	const safeDraftName = sanitizeName({
-		fallback: "QCut CapCut Migration",
+		fallback: "Offcut CapCut Migration",
 		maximumLength: 128,
 		value: draftName,
 	});
@@ -367,7 +367,7 @@ export async function writeTrustedCapCut81MigrationBundle({
 		},
 	};
 	const bundleName = sanitizeName({
-		fallback: "QCut-CapCut-Migration",
+		fallback: "Offcut-CapCut-Migration",
 		maximumLength: 48,
 		value: safeDraftName,
 	});

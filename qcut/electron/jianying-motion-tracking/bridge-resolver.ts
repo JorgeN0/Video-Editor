@@ -128,7 +128,7 @@ export async function resolveJianyingMotionTrackingBridge({
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"JianyingMotionTrackingBridge",
 		fingerprint,
 		JIANYING_MOTION_TRACKING_BRIDGE_FILE_NAME

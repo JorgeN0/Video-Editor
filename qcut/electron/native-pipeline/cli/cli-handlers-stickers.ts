@@ -13,10 +13,6 @@ import { basename, dirname, extname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { getFFmpegPath, getFFprobePath } from "../../ffmpeg/paths.js";
 import {
-	searchIconifyStickers,
-	type StickerSearchResponse,
-} from "../stickers/iconify-sticker-client.js";
-import {
 	materializeSticker,
 	type MaterializedSticker,
 } from "../stickers/sticker-asset-materializer.js";
@@ -44,13 +40,11 @@ export interface StickerOverlayDependencies {
 		outputDirectory,
 		index,
 		planDirectory,
-		signal,
 	}: {
 		item: StickerOverlayItem;
 		outputDirectory: string;
 		index: number;
 		planDirectory: string;
-		signal: AbortSignal;
 	}) => Promise<MaterializedSticker>;
 	probeVideo: ({
 		filePath,
@@ -66,17 +60,6 @@ export interface StickerOverlayDependencies {
 		args: string[];
 		signal: AbortSignal;
 	}) => Promise<void>;
-	search: ({
-		query,
-		collection,
-		limit,
-		signal,
-	}: {
-		query: string;
-		collection?: string;
-		limit?: number;
-		signal: AbortSignal;
-	}) => Promise<StickerSearchResponse>;
 }
 
 async function probeVideo({
@@ -150,35 +133,10 @@ const DEFAULT_DEPENDENCIES: StickerOverlayDependencies = {
 	materialize: materializeSticker,
 	probeVideo,
 	renderVideo,
-	search: searchIconifyStickers,
 };
 
 function errorMessage({ error }: { error: unknown }): string {
 	return error instanceof Error ? error.message : String(error);
-}
-
-export async function handleStickerSearch(
-	options: CLIRunOptions,
-	_onProgress: ProgressFn,
-	signal: AbortSignal,
-	dependencies: StickerOverlayDependencies = DEFAULT_DEPENDENCIES
-): Promise<CLIResult> {
-	try {
-		const query = options.query?.trim();
-		if (!query) throw new Error("Missing --query");
-		const data = await dependencies.search({
-			query,
-			collection: options.collection,
-			limit: options.limit,
-			signal,
-		});
-		return { success: true, data };
-	} catch (error) {
-		return {
-			success: false,
-			error: `Sticker search failed: ${errorMessage({ error })}`,
-		};
-	}
 }
 
 function resolveSoundEffectPath({
@@ -210,12 +168,12 @@ function validateOverlayBounds({
 		item.y + (item.height ?? item.width) <= 0
 	) {
 		throw new Error(
-			`Sticker ${item.id ?? item.stickerId ?? item.source} is outside the ${probe.width}x${probe.height} canvas`
+			`Sticker ${item.id ?? item.source} is outside the ${probe.width}x${probe.height} canvas`
 		);
 	}
 	if (item.startTime + item.duration > probe.duration + 0.1) {
 		throw new Error(
-			`Sticker ${item.id ?? item.stickerId ?? item.source} ends after the video`
+			`Sticker ${item.id ?? item.source} ends after the video`
 		);
 	}
 }
@@ -312,7 +270,6 @@ export async function handleStickerOverlay(
 					outputDirectory: assetDirectory,
 					index,
 					planDirectory,
-					signal,
 				})
 			)
 		);

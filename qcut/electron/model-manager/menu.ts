@@ -2,7 +2,6 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { app, BrowserWindow, dialog } from "electron";
 import { type ModelFeature, includesModelPack } from "./paths.js";
-import { ModelAccessError } from "./release.js";
 
 type Pack = {
 	feature: ModelFeature | "beauty-runtime";
@@ -11,13 +10,12 @@ type Pack = {
 
 type Request = {
 	packs: Pack[];
-	offline: boolean;
+	checkOnly: boolean;
 	zh: boolean;
 };
 
 type Result = {
 	ok: boolean;
-	accessError?: boolean;
 	text: string;
 };
 
@@ -35,14 +33,14 @@ function beautyEngineRoot() {
 
 async function preparePack({
 	feature,
-	offline,
+	checkOnly,
 	includeSkeleton,
 }: {
 	feature: Pack["feature"];
-	offline: boolean;
+	checkOnly: boolean;
 	includeSkeleton: boolean;
 }) {
-	const options = { offline, checkOnly: offline };
+	const options = { checkOnly };
 	if (feature === "beauty-runtime") {
 		const { ensureBeautyRuntime } = await import("./beauty-runtime.js");
 		return ensureBeautyRuntime({
@@ -66,7 +64,7 @@ function refreshBeautyWindows() {
 	}
 }
 
-async function prepare({ packs, offline, zh }: Request) {
+async function prepare({ packs, checkOnly, zh }: Request) {
 	const verified = zh ? "本地已验证" : "Verified locally";
 	const installed = zh ? "已安装并验证" : "Installed and verified";
 	const unavailable = zh ? "模型不可用" : "Model unavailable";
@@ -76,10 +74,10 @@ async function prepare({ packs, offline, zh }: Request) {
 		try {
 			const { cached } = await preparePack({
 				feature,
-				offline,
+				checkOnly,
 				includeSkeleton: packs.length === 1,
 			});
-			const status = cached || offline ? verified : installed;
+			const status = cached || checkOnly ? verified : installed;
 			rows.push({
 				ok: true,
 				text: packs.length === 1 ? status : `${name} — ${status}`,
@@ -89,7 +87,6 @@ async function prepare({ packs, offline, zh }: Request) {
 				error instanceof Error && error.message ? error.message : unavailable;
 			rows.push({
 				ok: false,
-				accessError: error instanceof ModelAccessError,
 				text: packs.length === 1 ? reason : `${name} — ${reason}`,
 			});
 		}
@@ -100,31 +97,17 @@ async function prepare({ packs, offline, zh }: Request) {
 function report({
 	packs,
 	rows,
-	offline,
+	checkOnly,
 	zh,
 }: Request & { rows: Result[] }): Electron.MessageBoxOptions {
 	const verified = rows.filter((row) => row.ok).length;
 	const failed = verified !== rows.length;
 	const notes: string[] = [];
-	if (offline && failed) {
+	if (failed) {
 		notes.push(
 			zh
-				? "本次只检查本地文件。请从“本地模型”菜单安装缺失的模型。"
-				: "Checked local files only. Choose Install in Local Models to download missing packs."
-		);
-	}
-	if (!offline && failed && process.env.QCUT_MODEL_OFFLINE === "1") {
-		notes.push(
-			zh
-				? "当前只允许离线安装。请检查 QCUT_MODEL_ARCHIVES 指向的备份，或关闭离线模式后重试。"
-				: "Offline installation only. Check QCUT_MODEL_ARCHIVES or disable offline mode and retry."
-		);
-	}
-	if (!offline && rows.some(({ accessError }) => accessError)) {
-		notes.push(
-			zh
-				? "下载需要 GitHub CLI (gh)。请用有私有模型库访问权限的账号登录后重试。"
-				: "Downloads require GitHub CLI (gh). Sign in with an account that can access the private model repository and retry."
+				? "仅使用本机文件。请将 QCUT_MODEL_ARCHIVES 指向包含模型包的文件夹。"
+				: "Models come only from files on this computer. Point QCUT_MODEL_ARCHIVES at a folder that has the model packs."
 		);
 	}
 	if (packs.some(({ feature }) => feature === "beauty-runtime")) {
@@ -141,8 +124,8 @@ function report({
 		if (failed) {
 			notes.push(
 				zh
-					? "独立美颜需要 Python 3.12、uv、Bun 和支持 Metal 的 Mac。离线首次安装还需 Python 依赖包。"
-					: "Independent Beauty requires Python 3.12, uv, Bun and a Metal-capable Mac. Offline setup also needs cached Python packages."
+					? "独立美颜需要 Python 3.12、uv、Bun 和支持 Metal 的 Mac。首次安装还需本机的 Python 依赖包。"
+					: "Independent Beauty requires Python 3.12, uv, Bun and a Metal-capable Mac. First setup also needs Python packages that are already on this computer."
 			);
 		}
 	}
@@ -167,10 +150,10 @@ function report({
 				: "Filter v5.0 requires Python. QCUT_FILTER_SKIN_BACKEND=jianying-local still takes precedence when set."
 		);
 	}
-	if (verified && !offline) {
+	if (verified && !checkOnly) {
 		notes.push(
 			zh
-				? "无需重启 QCut。若工具仍显示缺少模型，请重新打开该工具。"
+				? "无需重启 Offcut。若工具仍显示缺少模型，请重新打开该工具。"
 				: "No restart needed. Reopen the tool if it still reports a missing model."
 		);
 	}
@@ -296,10 +279,10 @@ export function localModelsMenu(): Electron.MenuItemConstructorOptions {
 
 	function action({
 		selected,
-		offline = false,
+		checkOnly = false,
 	}: {
 		selected: Pack[];
-		offline?: boolean;
+		checkOnly?: boolean;
 	}) {
 		return async (item: Electron.MenuItem) => {
 			if (busy) return;
@@ -311,7 +294,7 @@ export function localModelsMenu(): Electron.MenuItemConstructorOptions {
 			try {
 				for (const entry of actions) entry.enabled = false;
 				win?.setProgressBar(2);
-				const request = { packs: selected, offline, zh };
+				const request = { packs: selected, checkOnly, zh };
 				const rows = await prepare(request);
 				if (
 					selected.some(
@@ -344,7 +327,7 @@ export function localModelsMenu(): Electron.MenuItemConstructorOptions {
 		submenu: [
 			{
 				label: zh ? "检查本地模型" : "Check Installed Models",
-				click: action({ selected: packs, offline: true }),
+				click: action({ selected: packs, checkOnly: true }),
 			},
 			{
 				label: zh ? "安装全部缺失模型" : "Install All Missing Models",

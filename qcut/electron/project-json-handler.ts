@@ -17,11 +17,11 @@ import { EditorApiClient } from "./native-pipeline/editor/editor-api-client.js";
 const LOG_PREFIX = "[ProjectJSON]";
 
 /**
- * Get the project directory path from Documents/QCut/Projects/<projectId>.
+ * Get the project directory path from Documents/Offcut/Projects/<projectId>.
  */
 function getProjectDir(projectId: string): string {
 	const sanitized = projectId.replace(/[/\\]/g, "").replace(/\.\./g, "");
-	return path.join(app.getPath("documents"), "QCut", "Projects", sanitized);
+	return path.join(app.getPath("documents"), "Offcut", "Projects", sanitized);
 }
 
 /** Register IPC handlers for writing and reading project.json snapshots. */

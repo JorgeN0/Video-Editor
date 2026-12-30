@@ -162,7 +162,7 @@ function collectHiddenTimelineIssues({
 			issues.push({
 				code: "UNSUPPORTED_HIDDEN_TRACK",
 				severity: "error",
-				message: `Track ${track.id} is hidden in QCut and cannot be preserved as a disabled track in the target draft.`,
+				message: `Track ${track.id} is hidden in Offcut and cannot be preserved as a disabled track in the target draft.`,
 				trackId: track.id,
 			});
 		}
@@ -174,7 +174,7 @@ function collectHiddenTimelineIssues({
 			issues.push({
 				code: "UNSUPPORTED_HIDDEN_ELEMENT",
 				severity: "error",
-				message: `Element ${element.id} on track ${track.id} is hidden in QCut and cannot be preserved as a disabled element in the target draft.`,
+				message: `Element ${element.id} on track ${track.id} is hidden in Offcut and cannot be preserved as a disabled element in the target draft.`,
 				elementId: element.id,
 				trackId: track.id,
 			});
@@ -362,7 +362,7 @@ export function validateJianyingMediaElement({
 			code: "UNVERIFIED_MEDIA_FIT",
 			elementId: element.id,
 			mediaId: media.id,
-			message: `Media ${media.id} has a different aspect ratio from the project canvas; QCut cover geometry has not yet been verified against CapCut 8.1.`,
+			message: `Media ${media.id} has a different aspect ratio from the project canvas; Offcut cover geometry has not yet been verified against CapCut 8.1.`,
 			severity: "error",
 			trackId: track.id,
 		});

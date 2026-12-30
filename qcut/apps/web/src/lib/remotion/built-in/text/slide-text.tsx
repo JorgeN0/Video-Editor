@@ -311,7 +311,7 @@ export const SlideText: React.FC<Partial<SlideTextProps>> = ({
 // ============================================================================
 
 /**
- * Slide Text component definition for QCut
+ * Slide Text component definition for Offcut
  */
 export const SlideTextDefinition: RemotionComponentDefinition = {
 	id: "built-in-slide-text",

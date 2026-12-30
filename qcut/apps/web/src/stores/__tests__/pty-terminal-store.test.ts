@@ -4,10 +4,7 @@ import { usePtyTerminalStore } from "@/stores/pty-terminal-store";
 import { mockElectronAPI, setupElectronMock } from "@/test/mocks/electron";
 import { initPlatform } from "@qcut/platform-core";
 import { createDesktopAdapter } from "@qcut/platform-desktop";
-import {
-	getDefaultOpenRouterModel,
-	getDefaultClaudeModel,
-} from "@/types/cli-provider";
+import { getDefaultClaudeModel, type CliProvider } from "@/types/cli-provider";
 
 describe("usePtyTerminalStore", () => {
 	let cleanupElectron: () => void;
@@ -30,7 +27,6 @@ describe("usePtyTerminalStore", () => {
 			cols: 80,
 			rows: 24,
 			cliProvider: "claude",
-			selectedModel: getDefaultOpenRouterModel(),
 			selectedClaudeModel: getDefaultClaudeModel(),
 			isGeminiMode: false,
 			projectId: null,
@@ -62,7 +58,6 @@ describe("usePtyTerminalStore", () => {
 			expect(result.current.cols).toBe(80);
 			expect(result.current.rows).toBe(24);
 			expect(result.current.cliProvider).toBe("claude");
-			expect(result.current.selectedModel).toBe("anthropic/claude-sonnet-4");
 			expect(result.current.isGeminiMode).toBe(false);
 			expect(result.current.projectId).toBeNull();
 			expect(result.current.workingDirectory).toBe("");
@@ -127,101 +122,7 @@ describe("usePtyTerminalStore", () => {
 			);
 		});
 
-		it("should spawn OpenRouter Agent with its model and API key", async () => {
-			// Setup API key mock to return a valid key
-			vi.mocked(mockElectronAPI.apiKeys.get).mockResolvedValueOnce({
-				falApiKey: "",
-				freesoundApiKey: "",
-				geminiApiKey: "",
-				openRouterApiKey: "sk-or-test-key",
-				anthropicApiKey: "",
-				elevenLabsApiKey: "",
-				gmiApiKey: "",
-			});
-
-			const { result } = renderHook(() => usePtyTerminalStore());
-
-			act(() => {
-				result.current.setCliProvider("openrouter");
-				result.current.setSelectedModel("anthropic/claude-sonnet-4");
-			});
-
-			await act(async () => {
-				await result.current.connect();
-			});
-
-			expect(mockElectronAPI.pty!.spawn).toHaveBeenCalledWith(
-				expect.objectContaining({
-					command: expect.stringContaining(
-						"npx open-codex --provider openrouter"
-					),
-					env: expect.objectContaining({
-						OPENROUTER_API_KEY: "sk-or-test-key",
-					}),
-				})
-			);
-		});
-
-		it("should include the selected model in the OpenRouter command", async () => {
-			// Setup API key mock
-			vi.mocked(mockElectronAPI.apiKeys.get).mockResolvedValueOnce({
-				falApiKey: "",
-				freesoundApiKey: "",
-				geminiApiKey: "",
-				openRouterApiKey: "sk-or-test-key",
-				anthropicApiKey: "",
-				elevenLabsApiKey: "",
-				gmiApiKey: "",
-			});
-
-			const { result } = renderHook(() => usePtyTerminalStore());
-
-			act(() => {
-				result.current.setCliProvider("openrouter");
-				result.current.setSelectedModel("openai/gpt-4o");
-			});
-
-			await act(async () => {
-				await result.current.connect();
-			});
-
-			expect(mockElectronAPI.pty!.spawn).toHaveBeenCalledWith(
-				expect.objectContaining({
-					command: expect.stringContaining("--model openai/gpt-4o"),
-				})
-			);
-		});
-
-		it("should fail when OpenRouter Agent is selected without an API key", async () => {
-			// API key mock returns empty key
-			vi.mocked(mockElectronAPI.apiKeys.get).mockResolvedValueOnce({
-				falApiKey: "",
-				freesoundApiKey: "",
-				geminiApiKey: "",
-				openRouterApiKey: "",
-				anthropicApiKey: "",
-				elevenLabsApiKey: "",
-				gmiApiKey: "",
-			});
-
-			const { result } = renderHook(() => usePtyTerminalStore());
-
-			act(() => {
-				result.current.setCliProvider("openrouter");
-			});
-
-			await act(async () => {
-				await result.current.connect();
-			});
-
-			expect(result.current.status).toBe("error");
-			expect(result.current.error).toContain(
-				"OpenRouter API key not configured"
-			);
-			expect(mockElectronAPI.pty!.spawn).not.toHaveBeenCalled();
-		});
-
-		it("should spawn the official Codex CLI without reading OpenRouter keys", async () => {
+		it("should spawn the official Codex CLI", async () => {
 			const { result } = renderHook(() => usePtyTerminalStore());
 
 			act(() => {
@@ -236,7 +137,6 @@ describe("usePtyTerminalStore", () => {
 				await result.current.connect();
 			});
 
-			expect(mockElectronAPI.apiKeys.get).not.toHaveBeenCalled();
 			expect(mockElectronAPI.pty!.spawn).toHaveBeenCalledWith({
 				cols: 80,
 				rows: 24,
@@ -245,7 +145,7 @@ describe("usePtyTerminalStore", () => {
 				env: {
 					QCUT_PROJECT_ID: "project-123",
 					QCUT_PROJECT_ROOT: "/tmp/qcut-project",
-					QCUT_API_BASE_URL: "http://127.0.0.1:8765",
+					QCUT_API_BASE_URL: "http://127.0.0.1:8795",
 				},
 			});
 		});
@@ -489,28 +389,19 @@ describe("usePtyTerminalStore", () => {
 			);
 		});
 
-		it("should update selected model", () => {
+		it("should fall back to Claude Code for a removed provider", () => {
 			const { result } = renderHook(() => usePtyTerminalStore());
+			const removed = "openrouter" as CliProvider;
 
 			act(() => {
-				result.current.setSelectedModel("openai/gpt-4o");
+				result.current.setCliProvider(removed);
 			});
-
-			expect(result.current.selectedModel).toBe("openai/gpt-4o");
-		});
-
-		it("should clear selected model", () => {
-			const { result } = renderHook(() => usePtyTerminalStore());
+			expect(result.current.cliProvider).toBe("claude");
 
 			act(() => {
-				result.current.setSelectedModel("openai/gpt-4o");
+				result.current.createSession(removed);
 			});
-
-			act(() => {
-				result.current.setSelectedModel(null);
-			});
-
-			expect(result.current.selectedModel).toBeNull();
+			expect(result.current.cliProvider).toBe("claude");
 		});
 	});
 
@@ -617,51 +508,6 @@ describe("usePtyTerminalStore", () => {
 				expect.stringContaining("Test Skill")
 			);
 			expect(result.current.skillPromptSent).toBe(true);
-		});
-
-		it("should not send skill prompt for OpenRouter Agent", async () => {
-			// Setup API key mock
-			vi.mocked(mockElectronAPI.apiKeys.get).mockResolvedValue({
-				falApiKey: "",
-				freesoundApiKey: "",
-				geminiApiKey: "",
-				openRouterApiKey: "sk-or-test-key",
-				anthropicApiKey: "",
-				elevenLabsApiKey: "",
-				gmiApiKey: "",
-			});
-
-			const { result } = renderHook(() => usePtyTerminalStore());
-
-			act(() => {
-				result.current.setCliProvider("openrouter");
-			});
-
-			// Connect
-			await act(async () => {
-				await result.current.connect();
-			});
-
-			const skill = {
-				id: "test-skill",
-				name: "Test Skill",
-				content: "Test skill content",
-			};
-
-			act(() => {
-				result.current.setActiveSkill(skill);
-			});
-
-			// Clear previous write calls from connection
-			vi.mocked(mockElectronAPI.pty!.write).mockClear();
-
-			act(() => {
-				result.current.sendSkillPrompt();
-			});
-
-			// OpenRouter receives the skill through --project-doc at launch.
-			expect(mockElectronAPI.pty!.write).not.toHaveBeenCalled();
-			expect(result.current.skillPromptSent).toBe(false);
 		});
 
 		it("should send skill prompt for the official Codex CLI", async () => {
@@ -796,7 +642,6 @@ describe("usePtyTerminalStore", () => {
 			act(() => {
 				result.current.setDimensions(100, 50);
 				result.current.setCliProvider("codex");
-				result.current.setSelectedModel("openai/gpt-4o");
 				result.current.setWorkingDirectory("/test");
 				result.current.setActiveSkill({
 					id: "skill",
@@ -815,7 +660,6 @@ describe("usePtyTerminalStore", () => {
 			expect(result.current.cols).toBe(80);
 			expect(result.current.rows).toBe(24);
 			expect(result.current.cliProvider).toBe("claude");
-			expect(result.current.selectedModel).toBe("anthropic/claude-sonnet-4");
 			expect(result.current.isGeminiMode).toBe(false);
 			expect(result.current.projectId).toBeNull();
 			expect(result.current.workingDirectory).toBe("");

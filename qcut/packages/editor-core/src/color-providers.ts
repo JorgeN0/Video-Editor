@@ -8,7 +8,7 @@
  * runs FFmpeg with the effect quietly removed and no error anywhere.
  */
 
-/** A QCut renderer can still consume a separately generated skin mask. */
+/** An Offcut renderer can still consume a separately generated skin mask. */
 export const INDEPENDENT_FILTER_PROVIDERS = [
 	"qcut-metal-fog-v1",
 	"qcut-metal-lut-v1",

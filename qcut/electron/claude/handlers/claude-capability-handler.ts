@@ -57,14 +57,6 @@ const CAPABILITIES: Capability[] = [
 		category: CLAUDE_CAPABILITY_CATEGORIES.STATE,
 	},
 	{
-		name: "state.moyin.pipeline",
-		version: "1.0.0",
-		description:
-			"Moyin/director panel script injection and parse status actions.",
-		since: "1.0.0",
-		category: CLAUDE_CAPABILITY_CATEGORIES.STATE,
-	},
-	{
 		name: "media.library",
 		version: "1.0.0",
 		description: "Media listing, info lookup, rename, and delete operations.",
@@ -79,16 +71,9 @@ const CAPABILITIES: Capability[] = [
 		category: CLAUDE_CAPABILITY_CATEGORIES.MEDIA,
 	},
 	{
-		name: "media.import.url",
-		version: "1.0.0",
-		description: "Import media from remote URLs.",
-		since: "1.0.0",
-		category: CLAUDE_CAPABILITY_CATEGORIES.MEDIA,
-	},
-	{
 		name: "media.import.batch",
 		version: "1.0.0",
-		description: "Batch media import from paths and URLs.",
+		description: "Batch media import from local paths.",
 		since: "1.0.0",
 		category: CLAUDE_CAPABILITY_CATEGORIES.MEDIA,
 	},
@@ -109,7 +94,7 @@ const CAPABILITIES: Capability[] = [
 	{
 		name: "media.screenshot",
 		version: "1.0.0",
-		description: "QCut window screenshot capture.",
+		description: "Offcut window screenshot capture.",
 		since: "1.0.0",
 		category: CLAUDE_CAPABILITY_CATEGORIES.MEDIA,
 	},
@@ -199,13 +184,6 @@ const CAPABILITIES: Capability[] = [
 		category: CLAUDE_CAPABILITY_CATEGORIES.TIMELINE,
 	},
 	{
-		name: "timeline.autoEdit",
-		version: "1.0.0",
-		description: "Auto-edit jobs and job polling endpoints.",
-		since: "1.0.0",
-		category: CLAUDE_CAPABILITY_CATEGORIES.TIMELINE,
-	},
-	{
 		name: "export.presets",
 		version: "1.0.0",
 		description: "Export preset listing and recommendation endpoints.",
@@ -235,38 +213,9 @@ const CAPABILITIES: Capability[] = [
 		category: CLAUDE_CAPABILITY_CATEGORIES.ANALYSIS,
 	},
 	{
-		name: "analysis.models",
-		version: "1.0.0",
-		description:
-			"Model listing endpoints for analysis and generation workflows.",
-		since: "1.0.0",
-		category: CLAUDE_CAPABILITY_CATEGORIES.ANALYSIS,
-	},
-	{
-		name: "analysis.transcription",
-		version: "1.0.0",
-		description: "Transcription endpoints and async job management.",
-		since: "1.0.0",
-		category: CLAUDE_CAPABILITY_CATEGORIES.ANALYSIS,
-	},
-	{
-		name: "analysis.suggestCuts",
-		version: "1.0.0",
-		description: "AI cut suggestion endpoints and async status polling.",
-		since: "1.0.0",
-		category: CLAUDE_CAPABILITY_CATEGORIES.ANALYSIS,
-	},
-	{
 		name: "analysis.search",
 		version: "1.0.0",
 		description: "Transcription search endpoints for content discovery.",
-		since: "1.0.0",
-		category: CLAUDE_CAPABILITY_CATEGORIES.ANALYSIS,
-	},
-	{
-		name: "analysis.generate",
-		version: "1.0.0",
-		description: "AI generation endpoints and async job management.",
 		since: "1.0.0",
 		category: CLAUDE_CAPABILITY_CATEGORIES.ANALYSIS,
 	},

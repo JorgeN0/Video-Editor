@@ -77,7 +77,7 @@ export function getLegacyQCutJianyingTextRecoveryRoot() {
 		homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"jianying-text-runtime",
 		"recovered-resources"
 	);
@@ -314,7 +314,7 @@ export async function ensureQCutJianyingTextPrivateArchive(
 	if (sourcePresent.some((value) => !value)) {
 		if (existing) return existing;
 		throw new Error(
-			"QCut 尚未建立花字私有备份，且没有找到可导入的剪映花字缓存。"
+			"Offcut 尚未建立花字私有备份，且没有找到可导入的剪映花字缓存。"
 		);
 	}
 	const key = `${archiveRoot}\0${sourceCacheRoot}\0${recoverySourceRoot}\0${projectEvidenceSourceRoot}`;

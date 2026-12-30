@@ -62,7 +62,7 @@ const cleanFailureReceipt = z.object({
 });
 
 /**
- * Whether a failed static audit may run again without restarting QCut.
+ * Whether a failed static audit may run again without restarting Offcut.
  *
  * Only a job that never started, or one that reported its own failure or honoured
  * a user cancellation without SIGKILL, qualifies — and the latter two only when

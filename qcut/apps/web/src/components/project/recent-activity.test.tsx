@@ -5,24 +5,15 @@ import type { TProject } from "@/types/project";
 
 // Store mocks
 const mockExportStore = vi.fn();
-const mockText2ImageStore = vi.fn();
 
 vi.mock("@/stores/export-store", () => ({
 	useExportStore: (selector: (s: unknown) => unknown) =>
 		mockExportStore(selector),
 }));
 
-vi.mock("@/stores/ai/text2image-store", () => ({
-	useText2ImageStore: (selector: (s: unknown) => unknown) =>
-		mockText2ImageStore(selector),
-}));
-
 vi.mock("lucide-react", () => ({
 	Film: (props: Record<string, unknown>) => <span {...props}>Film</span>,
 	Pencil: (props: Record<string, unknown>) => <span {...props}>Pencil</span>,
-	Sparkles: (props: Record<string, unknown>) => (
-		<span {...props}>Sparkles</span>
-	),
 }));
 
 import { RecentActivity } from "./recent-activity";
@@ -33,7 +24,6 @@ afterEach(() => {
 
 beforeEach(() => {
 	mockExportStore.mockReturnValue([]);
-	mockText2ImageStore.mockReturnValue([]);
 });
 
 const makeProject = (name: string, daysAgo: number): TProject => ({
@@ -74,27 +64,5 @@ describe("RecentActivity", () => {
 		mockExportStore.mockReturnValue([{ success: true, timestamp: new Date() }]);
 		const { getByText } = render(<RecentActivity projects={[]} />);
 		expect(getByText(/Last render: just now/)).toBeInTheDocument();
-	});
-
-	it("shows AI generation count for today", () => {
-		mockText2ImageStore.mockReturnValue([
-			{ createdAt: new Date() },
-			{ createdAt: new Date() },
-		]);
-		const { getByText } = render(<RecentActivity projects={[]} />);
-		expect(getByText(/2 AI generations today/)).toBeInTheDocument();
-	});
-
-	it("shows singular AI generation text for 1 generation", () => {
-		mockText2ImageStore.mockReturnValue([{ createdAt: new Date() }]);
-		const { getByText } = render(<RecentActivity projects={[]} />);
-		expect(getByText(/1 AI generation today/)).toBeInTheDocument();
-	});
-
-	it("shows last generation time when no generations today", () => {
-		const yesterday = new Date(Date.now() - 86400000 * 2);
-		mockText2ImageStore.mockReturnValue([{ createdAt: yesterday }]);
-		const { getByText } = render(<RecentActivity projects={[]} />);
-		expect(getByText(/Last generation:/)).toBeInTheDocument();
 	});
 });

@@ -1,13 +1,13 @@
 ---
 name: ipad-cli
-description: Build, deploy, and remotely control QCut on a real iPad or simulator. Use when the user asks to install on iPad, test on iPad, take iPad screenshots, run E2E tests on device, or send CLI commands to the iPad app.
+description: Build, deploy, and remotely control Offcut on a real iPad or simulator. Use when the user asks to install on iPad, test on iPad, take iPad screenshots, run E2E tests on device, or send CLI commands to the iPad app.
 argument-hint: [command or task]
 disable-model-invocation: true
 ---
 
 # iPad CLI — Real Device & Simulator Automation
 
-Remote control QCut on a real iPad or iOS Simulator from the command line. Build, deploy, navigate, trigger exports, take screenshots, and run E2E tests — all without touching the device.
+Remote control Offcut on a real iPad or iOS Simulator from the command line. Build, deploy, navigate, trigger exports, take screenshots, and run E2E tests — all without touching the device.
 
 ## Quick Reference
 
@@ -35,7 +35,7 @@ Mac CLI ──► xcrun devicectl notification post ──► Darwin Notificatio
                                             handleDeepLink(url:) ──► webView.evaluateJavaScript()
                                                         │
                                                         ▼
-                                            NSLog("[QCut CLI] Result: ...")
+                                            NSLog("[Offcut CLI] Result: ...")
 ```
 
 **Key insight:** `xcrun devicectl` cannot open URLs on real devices (only simulators via `simctl openurl`). The workaround is **Darwin notifications** — the Swift app listens for named notifications and maps them to deep link commands.
@@ -209,9 +209,9 @@ PYEOF
 )
 xcrun simctl openurl booted "qcut://eval?js=$ENCODED"
 
-# Read logs (results appear as NSLog "[QCut CLI] Result: ...")
+# Read logs (results appear as NSLog "[Offcut CLI] Result: ...")
 sleep 2
-xcrun simctl spawn booted log show --last 5s --style compact 2>&1 | grep "QCut CLI"
+xcrun simctl spawn booted log show --last 5s --style compact 2>&1 | grep "Offcut CLI"
 
 # Screenshot
 xcrun simctl io booted screenshot /tmp/sim-screenshot.png
@@ -230,7 +230,7 @@ saveExportedVideo(blob, filename)
         ├── navigator.share({files: [File]})  ← Primary (opens share sheet)
         │   └── User taps "Save to Files" / "Save Video" / AirDrop / etc.
         │
-        ├── Capacitor Filesystem (fallback)   ← Saves to Files > On My iPad > QCut/
+        ├── Capacitor Filesystem (fallback)   ← Saves to Files > On My iPad > Offcut/
         │
         └── <a download> click (last resort)  ← Browser download
 ```

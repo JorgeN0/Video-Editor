@@ -52,7 +52,7 @@ export async function exportJianyingPersonCutout({
 	const readFile = window.electronAPI?.readFile;
 	const getPathForFile = window.electronAPI?.getPathForFile;
 	if (!api || !readFile || !getPathForFile) {
-		throw new Error("精细抠像需要 QCut 桌面版");
+		throw new Error("精细抠像需要 Offcut 桌面版");
 	}
 	const sourcePath = explicitSourcePath ?? getPathForFile(file);
 	if (!sourcePath) throw new Error("无法读取所选视频");

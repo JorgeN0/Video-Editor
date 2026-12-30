@@ -70,7 +70,7 @@ export interface ExportHistoryEntry {
 interface ExportStore {
 	// Dialog state
 	isDialogOpen: boolean;
-	panelView: "properties" | "export" | "settings";
+	panelView: "properties" | "export";
 
 	// Export settings
 	settings: ExportSettings;
@@ -96,7 +96,7 @@ interface ExportStore {
 
 	// Actions
 	setDialogOpen: (open: boolean) => void;
-	setPanelView: (view: "properties" | "export" | "settings") => void;
+	setPanelView: (view: "properties" | "export") => void;
 	updateSettings: (settings: Partial<ExportSettings>) => void;
 	updateProgress: (progress: Partial<ExportProgress>) => void;
 	setError: (error: string | null) => void;

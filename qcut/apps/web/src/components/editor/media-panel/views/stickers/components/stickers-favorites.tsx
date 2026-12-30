@@ -2,6 +2,7 @@
 
 import { Heart } from "lucide-react";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { hasStickerAsset } from "@/lib/assets/qcut-asset-manifest";
 import { findStickerCatalogItem } from "@/lib/stickers/sticker-catalog";
 import { useAssetLibraryStore } from "@/stores/asset-library-store";
 import { StickerGrid } from "./sticker-grid";
@@ -19,7 +20,12 @@ export function StickersFavorites({
 	const favorites = useAssetLibraryStore((state) => state.favorites);
 	const stickerIds = Object.keys(favorites)
 		.filter((identity) => identity.startsWith("sticker:"))
-		.map((identity) => identity.slice("sticker:".length));
+		.map((identity) => identity.slice("sticker:".length))
+		// Saved favorites may point at online icons that no longer exist.
+		.filter((iconId) => {
+			const [collectionPrefix, icon] = iconId.split(":");
+			return hasStickerAsset({ collectionPrefix, icon });
+		});
 
 	if (stickerIds.length === 0) {
 		return (

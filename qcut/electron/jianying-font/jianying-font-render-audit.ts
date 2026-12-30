@@ -122,7 +122,7 @@ function createRendererAuditSource({
 						context.fillStyle = "#fff";
 						context.font = \`64px "\${font.cssFamily}"\u0060;
 						context.textBaseline = "top";
-						const probe = \`\${font.fullName} QCut 2026 剪映\u0060;
+						const probe = \`\${font.fullName} Offcut 2026 剪映\u0060;
 						const measuredWidth = context.measureText(probe).width;
 						context.fillText(probe, 4, 4);
 						const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;

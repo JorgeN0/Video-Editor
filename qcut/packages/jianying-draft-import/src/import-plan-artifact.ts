@@ -26,7 +26,7 @@ import type { DraftSourceSnapshot } from "./snapshot-reader.js";
 
 export const IMPORT_PLAN_ARTIFACT_SCHEMA_VERSION = 1 as const;
 
-/** Identity of the QCut build a plan is bound to. */
+/** Identity of the Offcut build a plan is bound to. */
 export interface ImportPlanBuildIdentity {
 	appVersion: string;
 	interopSchemaVersion: number;

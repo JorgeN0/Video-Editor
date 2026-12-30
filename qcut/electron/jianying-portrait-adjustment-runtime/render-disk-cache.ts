@@ -32,7 +32,7 @@ export function createPortraitRenderDiskCache({
 			os.homedir(),
 			"Library",
 			"Caches",
-			"QCut",
+			"Offcut",
 			"native-source-window-v1"
 		),
 	maxBytes = PORTRAIT_RENDER_CACHE_MAX_BYTES,

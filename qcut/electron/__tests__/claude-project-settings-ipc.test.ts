@@ -42,7 +42,7 @@ function storedProject(projectId: string): Record<string, unknown> {
 		readFileSync(
 			path.join(
 				electron.documents,
-				"QCut",
+				"Offcut",
 				"Projects",
 				projectId,
 				"project.qcut"

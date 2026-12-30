@@ -1,3 +1,4 @@
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { beforeAll, describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -9,11 +10,9 @@ import {
 	TEXT_VISUAL_AUDIT_ROOT,
 } from "../../apps/web/src/test/e2e/text-visual-audit-cases";
 import { buildFFmpegArgs } from "../ffmpeg-args-builder";
+import { escapeFfmpegFilterPath } from "../ffmpeg/color-lut-file";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 const exportOutputDir = path.join(TEXT_VISUAL_AUDIT_ROOT, "export");
 const workDir = path.join(TEXT_VISUAL_AUDIT_ROOT, "work");
 const sourcePath = path.join(workDir, "source.mp4");
@@ -145,7 +144,7 @@ describe.skipIf(!fs.existsSync(ffmpegPath))(
 
 			const beforeVideoPath = path.join(workDir, "screen-before.mp4");
 			const beforeFilter = [
-				`color=c=black@0.0:s=960x540:d=2:r=30,format=rgba,ass=filename='${screenAssPath}':alpha=1[text]`,
+				`color=c=black@0.0:s=960x540:d=2:r=30,format=rgba,ass=filename='${escapeFfmpegFilterPath(screenAssPath)}':alpha=1[text]`,
 				"[0:v]format=rgba,split=2[base_original][base_blend]",
 				"[text]split=2[text_blend][text_alpha]",
 				"[base_blend][text_blend]blend=all_mode=screen[blended]",

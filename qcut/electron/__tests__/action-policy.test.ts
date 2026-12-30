@@ -89,14 +89,14 @@ describe("action policy", () => {
 	it("builds a policy subject from command plus sensitive flags", () => {
 		const subject = buildActionPolicySubject({
 			options: defaultOptions({
-				command: "editor:auth:token",
-				set: "secret-token",
-				reveal: true,
+				command: "editor:console",
+				clear: true,
+				discard: true,
 				projectId: "proj1",
 			}),
 		});
 
-		expect(subject).toBe("editor:auth:token --set --reveal");
+		expect(subject).toBe("editor:console --clear --discard");
 	});
 
 	it("classifies default destructive commands as confirm", () => {
@@ -109,30 +109,17 @@ describe("action policy", () => {
 		expect(result.matchedPattern).toBe("editor:timeline:batch-delete");
 	});
 
-	it("classifies flag-sensitive auth mutations as confirm", () => {
+	it("classifies flag-sensitive mutations as confirm", () => {
 		const result = evaluateActionPolicy({
 			options: defaultOptions({
-				command: "editor:auth:token",
-				set: "secret-token",
+				command: "editor:console",
+				clear: true,
 			}),
 			policy: DEFAULT_ACTION_POLICY,
 		});
 
 		expect(result.decision).toBe("confirm");
-		expect(result.matchedPattern).toBe("editor:auth:token --set");
-	});
-
-	it("classifies hidden token input as a confirm-tier auth mutation", () => {
-		const result = evaluateActionPolicy({
-			options: defaultOptions({
-				command: "editor:auth:token",
-				fromStdin: true,
-			}),
-			policy: DEFAULT_ACTION_POLICY,
-		});
-
-		expect(result.decision).toBe("confirm");
-		expect(result.matchedPattern).toBe("editor:auth:token --from-stdin");
+		expect(result.matchedPattern).toBe("editor:console --clear");
 	});
 
 	it("allows default read-only commands", () => {
@@ -191,33 +178,33 @@ describe("action policy", () => {
 		}
 	});
 
-	it("keeps masked auth token reads in allow tier", () => {
+	it("keeps console reads in allow tier", () => {
 		const result = evaluateActionPolicy({
 			options: defaultOptions({
-				command: "editor:auth:token",
+				command: "editor:console",
 			}),
 			policy: DEFAULT_ACTION_POLICY,
 		});
 
 		expect(result.decision).toBe("allow");
-		expect(result.matchedPattern).toBe("editor:auth:token");
+		expect(result.matchedPattern).toBe("editor:console");
 	});
 
 	it("prefers flag-sensitive confirm rules over command-only allow rules", () => {
 		const result = evaluateActionPolicy({
 			options: defaultOptions({
-				command: "editor:auth:token",
-				set: "secret-token",
+				command: "editor:console",
+				clear: true,
 			}),
 			policy: {
-				allow: ["editor:auth:token"],
-				confirm: ["editor:auth:token --set"],
+				allow: ["editor:console"],
+				confirm: ["editor:console --clear"],
 				deny: [],
 			},
 		});
 
 		expect(result.decision).toBe("confirm");
-		expect(result.matchedPattern).toBe("editor:auth:token --set");
+		expect(result.matchedPattern).toBe("editor:console --clear");
 	});
 
 	it("loads a custom JSON policy file", () => {
@@ -321,20 +308,20 @@ describe("action policy", () => {
 		expect(handleEditorCommand).not.toHaveBeenCalled();
 	});
 
-	it("blocks flag-sensitive auth token mutations without --force", async () => {
+	it("blocks flag-sensitive mutations without --force", async () => {
 		const runner = new CLIPipelineRunner();
 
 		const result = await runner.run(
 			defaultOptions({
-				command: "editor:auth:token",
-				set: "secret-token",
+				command: "editor:console",
+				clear: true,
 			}),
 			vi.fn()
 		);
 
 		expect(result.success).toBe(false);
 		expect(result.error).toContain("requires confirmation");
-		expect(result.error).toContain("editor:auth:token --set");
+		expect(result.error).toContain("editor:console --clear");
 		expect(handleEditorCommand).not.toHaveBeenCalled();
 	});
 
@@ -354,12 +341,12 @@ describe("action policy", () => {
 		expect(handleEditorCommand).toHaveBeenCalledTimes(1);
 	});
 
-	it("allows read-only auth token access without --force", async () => {
+	it("allows read-only console access without --force", async () => {
 		const runner = new CLIPipelineRunner();
 
 		const result = await runner.run(
 			defaultOptions({
-				command: "editor:auth:token",
+				command: "editor:console",
 			}),
 			vi.fn()
 		);

@@ -92,7 +92,7 @@ type Timeline = {
 	tracks: Array<{ id: string; elements: Element[] }>;
 };
 
-test.use({ captureScreenshotVideo: false, appCredentials: "empty" });
+test.use({ captureScreenshotVideo: false });
 test.setTimeout(600_000);
 
 test("replace-media keeps the clip and closed projects read from storage", async ({
@@ -297,7 +297,7 @@ test("replace-media keeps the clip and closed projects read from storage", async
 			const folder = path.join(
 				homedir(),
 				"Documents",
-				"QCut",
+				"Offcut",
 				"Projects",
 				projectId
 			);

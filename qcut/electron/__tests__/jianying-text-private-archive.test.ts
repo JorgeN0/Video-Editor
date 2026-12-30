@@ -27,8 +27,8 @@ async function writeFixture({
 	await writeFile(filePath, value, "utf8");
 }
 
-describe("QCut Jianying text private archive", () => {
-	it("archives under the platform QCut user-data directory unless overridden", () => {
+describe("Offcut Jianying text private archive", () => {
+	it("archives under the platform Offcut user-data directory unless overridden", () => {
 		vi.stubEnv("QCUT_JIANYING_TEXT_PRIVATE_ARCHIVE_ROOT", undefined);
 		vi.stubEnv("QCUT_USER_DATA_DIR", join(tmpdir(), "qcut-text-user-data"));
 		expect(getQCutJianyingTextPrivateArchiveRoot()).toBe(
@@ -167,7 +167,7 @@ describe("QCut Jianying text private archive", () => {
 		).not.toBeNull();
 	});
 
-	it("uses a completed QCut archive after the Jianying source disappears", async () => {
+	it("uses a completed Offcut archive after the Jianying source disappears", async () => {
 		const first = await ensureQCutJianyingTextPrivateArchive({
 			archiveRoot,
 			sourceCacheRoot,
@@ -225,7 +225,7 @@ describe("QCut Jianying text private archive", () => {
 		expect(await readFile(backedUpConfig, "utf8")).toContain("TextStyle");
 	});
 
-	it("keeps QCut-downloaded packages in the private manifest", async () => {
+	it("keeps Offcut-downloaded packages in the private manifest", async () => {
 		const archive = await ensureQCutJianyingTextPrivateArchive({
 			archiveRoot,
 			sourceCacheRoot,
@@ -237,7 +237,7 @@ describe("QCut Jianying text private archive", () => {
 				"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
 				"config.json"
 			),
-			value: '{"kind":"QCut-private-download"}',
+			value: '{"kind":"Offcut-private-download"}',
 		});
 
 		const refreshed = await ensureQCutJianyingTextPrivateArchive({

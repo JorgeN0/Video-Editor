@@ -332,7 +332,7 @@ export const TitleCard: React.FC<Partial<TitleCardProps>> = ({
 // ============================================================================
 
 /**
- * Title Card template component definition for QCut
+ * Title Card template component definition for Offcut
  */
 export const TitleCardDefinition: RemotionComponentDefinition = {
 	id: "built-in-title-card",

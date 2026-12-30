@@ -88,7 +88,7 @@ function createSnapshot({
 			fps: 30,
 			height,
 			id: "project-proof",
-			name: "QCut JianYing Proof",
+			name: "Offcut JianYing Proof",
 			sceneId: "scene-proof",
 			width,
 		},

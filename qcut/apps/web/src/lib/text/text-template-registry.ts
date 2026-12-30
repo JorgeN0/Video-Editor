@@ -662,7 +662,6 @@ export interface TextTemplateDefinition {
 	stylePresetId: string;
 	keywords: readonly string[];
 	premium: boolean;
-	downloaded: boolean;
 	resource?: TextTemplateResource;
 	catalogVisible?: boolean;
 	overrides?: Partial<TextElement>;
@@ -674,7 +673,6 @@ type TextTemplateVariant = {
 	stylePresetId: string;
 	keywords: readonly string[];
 	premium?: boolean;
-	downloaded?: boolean;
 	getContent?: (category: TextTemplateCategorySeed) => string;
 	buildOverrides: (props: {
 		category: TextTemplateCategorySeed;
@@ -703,7 +701,6 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 		label: "基础",
 		stylePresetId: "clean-white",
 		keywords: ["基础", "干净", "白色", "plain", "clean"],
-		downloaded: true,
 		buildOverrides: ({ category }) => ({
 			fontSize: category.id === "basic" ? 48 : 64,
 			color: category.palette.primary,
@@ -745,7 +742,6 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 		label: "标签",
 		stylePresetId: "rounded-label",
 		keywords: ["标签", "贴片", "底板", "label", "badge"],
-		downloaded: true,
 		buildOverrides: ({ category }) => ({
 			fontSize: 56,
 			color: category.palette.dark,
@@ -839,7 +835,6 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 		label: "贴纸",
 		stylePresetId: "rounded-label",
 		keywords: ["贴纸", "白边", "可爱", "sticker"],
-		downloaded: true,
 		buildOverrides: ({ category, index }) => ({
 			fontSize: 66,
 			color: category.palette.secondary,
@@ -1010,7 +1005,6 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 		label: "气泡",
 		stylePresetId: "pink-neon",
 		keywords: ["气泡", "圆润", "可爱", "bubble"],
-		downloaded: true,
 		buildOverrides: ({ category }) => ({
 			fontSize: 66,
 			color: category.palette.secondary,
@@ -1168,7 +1162,6 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 		label: "柔卡",
 		stylePresetId: "highlight",
 		keywords: ["柔和", "卡片", "清新", "soft"],
-		downloaded: true,
 		buildOverrides: ({ category }) => ({
 			fontSize: 60,
 			color: category.palette.dark,
@@ -2009,7 +2002,11 @@ function buildGeneratedDefinition({
 	const overrides = variant.buildOverrides({ category, index });
 	return {
 		id: isDefaultText ? "default-text" : `${category.id}-${variant.id}`,
-		name: isDefaultText ? "Default text" : `${category.label}${variant.label}`,
+		name: isDefaultText
+			? "Default text"
+			: category.id === "downloaded"
+				? variant.label
+				: `${category.label}${variant.label}`,
 		category: category.id as TextTemplateCategoryId,
 		groupId,
 		variantId: variant.id,
@@ -2026,7 +2023,6 @@ function buildGeneratedDefinition({
 			...variant.keywords,
 		],
 		premium: variant.premium ?? false,
-		downloaded: variant.downloaded ?? false,
 		resource: buildTextTemplateResource({ category, groupId, variant }),
 		catalogVisible: true,
 		overrides: usesTransparentTextTemplateBackground({ groupId })
@@ -2063,7 +2059,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "soft-shadow",
 		keywords: ["heading", "title", "标题"],
 		premium: false,
-		downloaded: true,
 		overrides: { fontSize: 84, fontWeight: "bold", width: 900, height: 220 },
 	},
 	{
@@ -2076,7 +2071,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "subtitle",
 		keywords: ["subtitle", "caption", "说明"],
 		premium: false,
-		downloaded: true,
 		overrides: { width: 820, height: 160 },
 	},
 	{
@@ -2089,7 +2083,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "editorial",
 		keywords: ["editorial", "title", "标题"],
 		premium: false,
-		downloaded: true,
 		overrides: { fontSize: 76, width: 800, height: 220 },
 	},
 	{
@@ -2102,7 +2095,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "yellow-pop",
 		keywords: ["social", "hook", "smart", "口播", "重点"],
 		premium: false,
-		downloaded: true,
 		overrides: {
 			fontSize: 72,
 			curve: -18,
@@ -2121,7 +2113,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "pink-neon",
 		keywords: ["social", "question", "口播", "问题"],
 		premium: false,
-		downloaded: true,
 		overrides: {
 			fontSize: 68,
 			width: 780,
@@ -2139,7 +2130,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "highlight",
 		keywords: ["social", "tip", "口播", "提示"],
 		premium: false,
-		downloaded: true,
 		overrides: { fontSize: 60, width: 600, height: 180 },
 	},
 	{
@@ -2152,7 +2142,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "red-label",
 		keywords: ["social", "breaking", "cover", "封面"],
 		premium: false,
-		downloaded: true,
 		overrides: {
 			fontSize: 58,
 			width: 620,
@@ -2170,7 +2159,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "rounded-label",
 		keywords: ["label", "badge", "角标"],
 		premium: false,
-		downloaded: true,
 		overrides: { width: 620, height: 150 },
 	},
 	{
@@ -2183,7 +2171,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "dark-bubble",
 		keywords: ["label", "bubble", "角标"],
 		premium: false,
-		downloaded: true,
 		overrides: { width: 600, height: 150 },
 	},
 	{
@@ -2196,7 +2183,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "yellow-callout",
 		keywords: ["callout", "important", "引用"],
 		premium: false,
-		downloaded: true,
 		overrides: { rotation: -3, width: 520, height: 150 },
 	},
 	{
@@ -2209,7 +2195,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "blue-outline",
 		keywords: ["outline", "label", "章节"],
 		premium: false,
-		downloaded: true,
 		overrides: { fontSize: 64, width: 720, height: 190 },
 	},
 	{
@@ -2222,7 +2207,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "cyan-neon",
 		keywords: ["cyan", "neon", "发光"],
 		premium: false,
-		downloaded: true,
 		overrides: {
 			fontSize: 80,
 			width: 700,
@@ -2240,7 +2224,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "pink-neon",
 		keywords: ["pink", "neon", "发光"],
 		premium: false,
-		downloaded: true,
 		overrides: { fontSize: 76, width: 760, height: 230 },
 	},
 	{
@@ -2253,7 +2236,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "yellow-pop",
 		keywords: ["curved", "pop", "热门"],
 		premium: false,
-		downloaded: true,
 		overrides: { fontSize: 72, curve: 20, width: 760, height: 240 },
 	},
 	{
@@ -2266,7 +2248,6 @@ const LEGACY_TEXT_TEMPLATE_DEFINITIONS: readonly TextTemplateDefinition[] = [
 		stylePresetId: "editorial",
 		keywords: ["quote", "editorial", "引用"],
 		premium: false,
-		downloaded: true,
 		overrides: { fontSize: 60, width: 860, height: 220 },
 	},
 ];

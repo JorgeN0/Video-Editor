@@ -264,7 +264,7 @@ test("Beauty Lab candidate card/person switches, zero restore, cancel and retry"
 			expect(afterCancel.blockers).toContain(RESTART);
 			await expect(
 				lab.getByRole("status", { name: "实验室状态" })
-			).toContainText("需重启 QCut");
+			).toContainText("需重启 Offcut");
 			retry = "restart-required";
 		}
 

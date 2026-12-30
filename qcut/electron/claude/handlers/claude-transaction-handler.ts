@@ -307,7 +307,7 @@ function beginRejectionMessage({ error }: { error?: string }): string {
 	const message = error || "Renderer rejected transaction begin";
 	const held = /Active transaction: (\S+)/.exec(message)?.[1];
 	if (!held || getManagedTransaction({ transactionId: held })) return message;
-	return `${message}. QCut no longer tracks that transaction; end it with \`qcut editor transaction rollback --transaction-id ${held}\` (nothing is restored), or wait: it ends on its own once it expires.`;
+	return `${message}. Offcut no longer tracks that transaction; end it with \`offcut editor transaction rollback --transaction-id ${held}\` (nothing is restored), or wait: it ends on its own once it expires.`;
 }
 
 /**
@@ -378,7 +378,7 @@ async function discardOrphanedTransaction({
 			updatedAt: now,
 			expiresAt: held.expiresAt,
 			error:
-				"Discarded: QCut no longer tracked this transaction; the timeline was left as it is",
+				"Discarded: Offcut no longer tracked this transaction; the timeline was left as it is",
 		},
 		orphaned: true,
 	};

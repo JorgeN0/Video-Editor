@@ -10,24 +10,14 @@ const mockExportStore = {
 		filename: string;
 	}>,
 };
-const mockText2ImageStore = {
-	generationHistory: [] as Array<{ createdAt: Date }>,
-};
-
 vi.mock("@/stores/export-store", () => ({
 	useExportStore: (selector: (s: typeof mockExportStore) => unknown) =>
 		selector(mockExportStore),
 }));
 
-vi.mock("@/stores/ai/text2image-store", () => ({
-	useText2ImageStore: (selector: (s: typeof mockText2ImageStore) => unknown) =>
-		selector(mockText2ImageStore),
-}));
-
 vi.mock("lucide-react", () => ({
 	Film: () => <svg data-testid="film-icon" />,
 	Pencil: () => <svg data-testid="pencil-icon" />,
-	Sparkles: () => <svg data-testid="sparkles-icon" />,
 }));
 
 const makeProject = (overrides: Partial<TProject> = {}): TProject => ({
@@ -46,7 +36,6 @@ const makeProject = (overrides: Partial<TProject> = {}): TProject => ({
 describe("RecentActivity", () => {
 	beforeEach(() => {
 		mockExportStore.exportHistory = [];
-		mockText2ImageStore.generationHistory = [];
 	});
 
 	it("shows empty message when no activity", () => {
@@ -57,15 +46,6 @@ describe("RecentActivity", () => {
 	it("shows last edited project name", () => {
 		render(<RecentActivity projects={[makeProject({ name: "My Video" })]} />);
 		expect(screen.getByText(/Last edited: My Video/)).toBeTruthy();
-	});
-
-	it("shows AI generation count for today", () => {
-		mockText2ImageStore.generationHistory = [
-			{ createdAt: new Date() },
-			{ createdAt: new Date() },
-		];
-		render(<RecentActivity projects={[makeProject()]} />);
-		expect(screen.getByText(/2 AI generations today/)).toBeTruthy();
 	});
 
 	it("shows last render time", () => {

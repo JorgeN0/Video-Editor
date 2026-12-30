@@ -1,7 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CAPTION_STYLE_PRESETS } from "@/lib/captions/workbench";
 import { CaptionPresetGrid } from "../caption-preset-grid";
+import { useLocaleStore } from "@/stores/locale-store";
+
+const startingLocale = useLocaleStore.getState().locale;
+beforeEach(() => useLocaleStore.setState({ locale: "zh" }));
+afterEach(() => useLocaleStore.setState({ locale: startingLocale }));
 
 describe("CaptionPresetGrid", () => {
 	it("renders visual previews for every shared preset", () => {

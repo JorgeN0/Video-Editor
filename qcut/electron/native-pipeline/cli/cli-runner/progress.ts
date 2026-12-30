@@ -5,21 +5,6 @@
 
 import type { ProgressFn } from "./types.js";
 
-export function guessExtFromCommand(command: string): string {
-	switch (command) {
-		case "generate-image":
-			return ".png";
-		case "create-video":
-		case "generate-avatar":
-			return ".mp4";
-		case "generate-speech":
-		case "convert-speech":
-			return ".wav";
-		default:
-			return ".bin";
-	}
-}
-
 export function createProgressReporter(options: {
 	json: boolean;
 	quiet: boolean;

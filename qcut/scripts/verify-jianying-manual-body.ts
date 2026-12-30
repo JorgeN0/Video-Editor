@@ -16,7 +16,7 @@ const sourcePath =
 		os.homedir(),
 		"Library",
 		"Application Support",
-		"QCut",
+		"Offcut",
 		"Research",
 		"JianyingFilter",
 		"body-multiface-2026-08-25",
@@ -28,7 +28,7 @@ const outputDirectory =
 		os.homedir(),
 		"Library",
 		"Application Support",
-		"QCut",
+		"Offcut",
 		"Research",
 		"JianyingFilter",
 		"manual-body-private-runtime-e2e",
@@ -165,7 +165,7 @@ async function run() {
 		if (!status.offlineReady) throw new Error(status.message);
 		if (manualPackages.some(({ source }) => source !== "qcut-private")) {
 			throw new Error(
-				"Manual body packages did not resolve from QCut private storage"
+				"Manual body packages did not resolve from Offcut private storage"
 			);
 		}
 		const results: {

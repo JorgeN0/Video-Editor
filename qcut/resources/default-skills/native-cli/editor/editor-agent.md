@@ -1,4 +1,4 @@
-# QCut Editor CLI — Agent Automation
+# Offcut Editor CLI — Agent Automation
 
 Commands for AI agent workflows: accessibility snapshots, console capture, visual diffs, session persistence, and action policy.
 
@@ -14,13 +14,13 @@ Get a ref-based accessibility tree of the visible editor UI. Each interactive el
 
 ```bash
 # Full snapshot (capped at 256 KB / 500 elements by default)
-qcut editor:snapshot --json
+offcut editor:snapshot --json
 
 # Only actionable elements, limited depth
-qcut editor:snapshot --interactive --depth 2 --json
+offcut editor:snapshot --interactive --depth 2 --json
 
 # Lift the size cap for a giant view (still bounded by Electron IPC ~1MB)
-qcut editor:snapshot --max-bytes 524288 --max-nodes 1000 --json
+offcut editor:snapshot --max-bytes 524288 --max-nodes 1000 --json
 ```
 
 | Flag | Type | Default | Description |
@@ -48,7 +48,7 @@ Branch on `response.truncated === true` to handle this case. The default cap exi
 ### Click an element
 
 ```bash
-qcut editor:snapshot:click --ref @e1 --json
+offcut editor:snapshot:click --ref @e1 --json
 ```
 
 Clicks the element tagged with the given ref from the latest snapshot.
@@ -56,7 +56,7 @@ Clicks the element tagged with the given ref from the latest snapshot.
 ### Fill a text input
 
 ```bash
-qcut editor:snapshot:fill --ref @e2 --text "Updated title" --json
+offcut editor:snapshot:fill --ref @e2 --text "Updated title" --json
 ```
 
 Fills a text input or contenteditable element by ref.
@@ -64,7 +64,7 @@ Fills a text input or contenteditable element by ref.
 ### Select a dropdown option
 
 ```bash
-qcut editor:snapshot:select --ref @e3 --value "720p" --force --json
+offcut editor:snapshot:select --ref @e3 --value "720p" --force --json
 ```
 
 Selects an option from a `<select>`, combobox, or listbox by ref. Matches by option value or visible text.
@@ -73,10 +73,10 @@ Selects an option from a `<select>`, combobox, or listbox by ref. Matches by opt
 
 ```bash
 # Check
-qcut editor:snapshot:check --ref @e4 --checked --force --json
+offcut editor:snapshot:check --ref @e4 --checked --force --json
 
 # Uncheck
-qcut editor:snapshot:check --ref @e4 --no-checked --force --json
+offcut editor:snapshot:check --ref @e4 --no-checked --force --json
 ```
 
 `select` and `check` mutate the editor, so they sit in the action policy's
@@ -100,34 +100,34 @@ Toggles a checkbox, radio button, or switch role by ref.
 
 ## Console Capture
 
-Read, filter, and stream console messages from the QCut renderer process.
+Read, filter, and stream console messages from the Offcut renderer process.
 
 ### List messages
 
 ```bash
 # Last 50 messages (default)
-qcut editor:console --json
+offcut editor:console --json
 
 # Filter by level
-qcut editor:console --level error --json
+offcut editor:console --level error --json
 
 # Messages from last 30 seconds
-qcut editor:console --since 30s --json
+offcut editor:console --since 30s --json
 
 # Errors shortcut
-qcut editor:errors --json
+offcut editor:errors --json
 ```
 
 ### Clear buffer
 
 ```bash
-qcut editor:console --clear --json
+offcut editor:console --clear --json
 ```
 
 ### Stream real-time
 
 ```bash
-qcut editor:console --stream
+offcut editor:console --stream
 ```
 
 Streams live console entries via SSE until interrupted (Ctrl+C).
@@ -155,7 +155,7 @@ Compare saved snapshots or screenshots to verify that actions had the expected e
 ### Snapshot diff
 
 ```bash
-qcut editor:diff:snapshot --before before.json --after after.json --json
+offcut editor:diff:snapshot --before before.json --after after.json --json
 ```
 
 Compares two saved accessibility snapshot JSON files. Returns `added`, `removed`, `changed` counts and element-level details. Elements are matched semantically (by role + name) rather than by raw ref.
@@ -164,10 +164,10 @@ Compares two saved accessibility snapshot JSON files. Returns `added`, `removed`
 
 ```bash
 # Default threshold (10)
-qcut editor:diff:screenshot --before before.png --after after.png --json
+offcut editor:diff:screenshot --before before.png --after after.png --json
 
 # Custom sensitivity
-qcut editor:diff:screenshot --before a.png --after b.png --threshold 20 --json
+offcut editor:diff:screenshot --before a.png --after b.png --threshold 20 --json
 ```
 
 Pixel-level PNG comparison using sharp. Generates a diff image (changed pixels in red) saved alongside the before file.
@@ -189,33 +189,33 @@ Pixel-level PNG comparison using sharp. Generates a diff image (changed pixels i
 
 ## Session Persistence
 
-Save and restore named CLI sessions. Sessions store `projectId`, `lastPanel`, `lastTab`, and command history under QCut's resolved state directory.
+Save and restore named CLI sessions. Sessions store `projectId`, `lastPanel`, `lastTab`, and command history under Offcut's resolved state directory.
 
 ### Save session
 
 ```bash
-qcut editor:session:save --session-name my-session --project-id <id> --panel moyin --tab characters --json
+offcut editor:session:save --session-name my-session --project-id <id> --panel moyin --tab characters --json
 ```
 
 ### Load session
 
 ```bash
-qcut editor:session:load --session-name my-session --json
+offcut editor:session:load --session-name my-session --json
 ```
 
 ### List sessions
 
 ```bash
-qcut editor:session:list --json
+offcut editor:session:list --json
 # → { "status": "ok", "data": { "command": "editor:session:list", "data": { "sessions": [...], "count": 3 } } }
-qcut editor:session:list --json --flat
+offcut editor:session:list --json --flat
 # → { "sessions": [...], "count": 3 }
 ```
 
 ### Delete session
 
 ```bash
-qcut editor:session:delete --session-name my-session --json
+offcut editor:session:delete --session-name my-session --json
 ```
 
 ### Resume a session
@@ -224,10 +224,10 @@ Use `--resume` with any command to hydrate options from a saved session and auto
 
 ```bash
 # One-shot with resume
-qcut editor:timeline:export --resume my-session --json
+offcut editor:timeline:export --resume my-session --json
 
 # Interactive REPL with resume
-qcut --session --resume my-session
+offcut --session --resume my-session
 ```
 
 ### Session command summary
@@ -254,7 +254,7 @@ Safety layer that categorizes commands into allow/confirm/deny buckets.
 ### Custom policy file
 
 ```bash
-qcut editor:snapshot:click --ref @e1 --policy ./agent-policy.json --json
+offcut editor:snapshot:click --ref @e1 --policy ./agent-policy.json --json
 ```
 
 Policy JSON format:
@@ -288,21 +288,21 @@ Policy rules can target specific flag combinations:
 
 ```bash
 # 1. Take a snapshot to discover UI elements
-qcut editor:snapshot --interactive --json
+offcut editor:snapshot --interactive --json
 
 # 2. Interact with elements by ref
-qcut editor:snapshot:click --ref @e5 --json
-qcut editor:snapshot:fill --ref @e8 --text "New title" --json
+offcut editor:snapshot:click --ref @e5 --json
+offcut editor:snapshot:fill --ref @e8 --text "New title" --json
 
 # 3. Verify the action succeeded — check for errors
-qcut editor:console --level error --since 5s --json
+offcut editor:console --level error --since 5s --json
 
 # 4. Take a second snapshot and diff
-qcut editor:snapshot --interactive --json > after.json
-qcut editor:diff:snapshot --before before.json --after after.json --json
+offcut editor:snapshot --interactive --json > after.json
+offcut editor:diff:snapshot --before before.json --after after.json --json
 
 # 5. Save session for later resumption
-qcut editor:session:save --session-name my-workflow --json
+offcut editor:session:save --session-name my-workflow --json
 ```
 
 ---

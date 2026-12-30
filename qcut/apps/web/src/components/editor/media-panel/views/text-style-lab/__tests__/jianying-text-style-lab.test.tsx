@@ -513,7 +513,7 @@ describe("JianyingTextStyleLabPanel", () => {
 	it("reports when the desktop cache API is unavailable", async () => {
 		render(<LabHarness onApply={vi.fn()} onClose={vi.fn()} />);
 		expect(
-			await screen.findByText("花字实验室仅在 QCut 桌面版中可用")
+			await screen.findByText("花字实验室仅在 Offcut 桌面版中可用")
 		).toBeInTheDocument();
 	});
 });

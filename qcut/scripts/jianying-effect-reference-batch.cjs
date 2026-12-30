@@ -1,6 +1,6 @@
 // Batch-render reference clips for JianYing effects through the local runtime
 // bridge (the same machinery as the 特效实验室), building the ground-truth
-// library that drives QCut-native effect reimplementation.
+// library that drives Offcut-native effect reimplementation.
 //
 // Run with node (NOT bun — the catalog needs node:sqlite):
 //   node scripts/jianying-effect-reference-batch.cjs [--limit N] [--panel effects2|face-prop] [--only id1,id2]
@@ -117,7 +117,7 @@ function effectPackageRoots() {
 	const home = os.homedir();
 	const qcutManagedRoot =
 		process.env.QCUT_JIANYING_EFFECT_MANAGED_PACKAGE_ROOT ||
-		path.join(home, "Library/Application Support/QCut/JianyingEffectPackages");
+		path.join(home, "Library/Application Support/Offcut/JianyingEffectPackages");
 	return [
 		qcutManagedRoot,
 		path.join(home, "Movies/JianyingPro/User Data/Cache/effect"),
@@ -192,7 +192,7 @@ async function readFullCatalog() {
 	return [...byEffectId.values()];
 }
 
-/** md5 → package dir; prove QCut's managed copy before using source caches. */
+/** md5 → package dir; prove Offcut's managed copy before using source caches. */
 function indexExistingPackages() {
 	const packages = new Map();
 	for (const root of [...effectPackageRoots(), PACKAGE_ROOT]) {

@@ -11,6 +11,5 @@ export {
 	type CLIResult,
 	type ProgressFn,
 	createProgressReporter,
-	guessExtFromCommand,
 	renderProgressBar,
 } from "./cli-runner/index.js";

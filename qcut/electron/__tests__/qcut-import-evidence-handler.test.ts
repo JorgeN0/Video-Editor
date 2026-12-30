@@ -103,7 +103,7 @@ beforeEach(() => {
 	ipcListeners.clear();
 });
 
-describe("QCut persisted import evidence main-process handler", () => {
+describe("Offcut persisted import evidence main-process handler", () => {
 	it("ignores a forged subframe response and accepts the main frame", async () => {
 		const { mainFrame, webContents, win } = createWindow();
 		const promise = requestQCutImportEvidenceFromRenderer({

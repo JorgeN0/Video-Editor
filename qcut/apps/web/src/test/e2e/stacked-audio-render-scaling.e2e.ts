@@ -8,7 +8,7 @@
  *
  * This spec measures only. It never calls the exporter and never changes
  * production behaviour, so its numbers describe Chromium's WebAudio rendering
- * cost rather than QCut's scheduling code.
+ * cost rather than Offcut's scheduling code.
  */
 
 import { expect } from "@playwright/test";

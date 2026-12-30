@@ -3,7 +3,7 @@ import type { TextKeyframeDocument } from "./keyframe-documents-entrance-a";
 /**
  * Caption-pool ports. The six sources here are karaoke word-sync drivers —
  * their clock is `textTimeData.words[i].start_time/end_time` from speech
- * alignment, one word animating per spoken slot. QCut's preset system has no
+ * alignment, one word animating per spoken slot. Offcut's preset system has no
  * word clock, so every document below keeps the per-word CURVES verbatim and
  * substitutes the speech clock with word-unit stagger: words animate in
  * layout order at an even rhythm instead of on speech onsets. That

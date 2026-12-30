@@ -23,12 +23,14 @@ function parseCliJsonEnvelopes({
 		.map((document) => document.trim())
 		.filter(Boolean);
 	if (documents.length === 0) {
-		throw new Error(`QCut CLI produced no JSON envelopes: ${stdout}`);
+		throw new Error(`Offcut CLI produced no JSON envelopes: ${stdout}`);
 	}
 	return documents.map((document) => {
 		const parsed: unknown = JSON.parse(document);
 		if (!(parsed && typeof parsed === "object" && !Array.isArray(parsed))) {
-			throw new Error(`QCut CLI emitted a non-object JSON value: ${document}`);
+			throw new Error(
+				`Offcut CLI emitted a non-object JSON value: ${document}`
+			);
 		}
 		return parsed as QCutCliJsonEnvelope;
 	});
@@ -65,7 +67,7 @@ export function runQCutPipelineCli({
 			(error, stdout, stderr) => {
 				if (error) {
 					reject(
-						new Error(`QCut CLI failed: ${stderr || stdout || error.message}`)
+						new Error(`Offcut CLI failed: ${stderr || stdout || error.message}`)
 					);
 					return;
 				}

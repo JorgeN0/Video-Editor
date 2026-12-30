@@ -2,7 +2,7 @@
  * `editor:screenshot:capture --output <path>`: put the screenshot where the
  * caller asked.
  *
- * QCut always saves captures into its recordings folder, and `--filename`
+ * Offcut always saves captures into its recordings folder, and `--filename`
  * only names the file inside it. With `--output` the CLI moves the saved PNG
  * to the requested path afterwards, the way pointer-sequence recordings are
  * moved, so the editor's own save location stays unchanged.

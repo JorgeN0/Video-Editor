@@ -41,7 +41,7 @@ function createTextSnapshot({
 					{
 						backgroundColor: "transparent",
 						color: "#ffffff",
-						content: "QCut 剪辑",
+						content: "Offcut 剪辑",
 						duration: 2,
 						fontFamily: "Arial",
 						fontSize: 64,

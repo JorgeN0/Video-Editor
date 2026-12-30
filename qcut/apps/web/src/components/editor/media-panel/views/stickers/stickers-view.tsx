@@ -1,10 +1,6 @@
 "use client";
 
-import { AlertCircle } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
-import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { useDebounce } from "@/hooks/use-debounce";
+import { useMemo, useRef, useState, type ChangeEvent } from "react";
 import {
 	STICKER_CATEGORIES,
 	getStickerCategoryItems,
@@ -14,7 +10,6 @@ import {
 import type { StickerReferenceUsageMetadata } from "@/lib/stickers/local-sticker-reference";
 import type { PreparedStickerRuntimePackage } from "@/lib/stickers/sticker-runtime-package";
 import { useStickersStore } from "@/stores/stickers-store";
-import { AIStickerGenerator } from "./components/ai-sticker-generator";
 import {
 	LocalStickerReferencePanel,
 	resolveStickerLabSelection,
@@ -40,7 +35,6 @@ export function StickersView() {
 	const [selectedCategory, setSelectedCategory] =
 		useState<StickerCategoryId>("popular");
 	const [mode, setMode] = useState<StickerPanelMode>("library");
-	const [isSearching, setIsSearching] = useState(false);
 	const [labSelection, setLabSelection] = useState<StickerLabSelection | null>(
 		null
 	);
@@ -60,14 +54,7 @@ export function StickersView() {
 		selection: labSelection,
 	});
 
-	const {
-		searchResults,
-		recentStickers,
-		error,
-		searchIcons,
-		clearError,
-		clearSearchResults,
-	} = useStickersStore();
+	const recentStickers = useStickersStore((state) => state.recentStickers);
 	const {
 		handleStickerDownload: downloadSticker,
 		handleStickerSelect,
@@ -76,7 +63,6 @@ export function StickersView() {
 	const handleStickerDownload = async (iconId: string, name: string) => {
 		await downloadSticker(iconId, name);
 	};
-	const debouncedSearchQuery = useDebounce(searchQuery, 300);
 	const activeCategory = STICKER_CATEGORIES.find(
 		(category) => category.id === selectedCategory
 	);
@@ -84,7 +70,7 @@ export function StickersView() {
 		() => getStickerCategoryItems({ category: selectedCategory }),
 		[selectedCategory]
 	);
-	const curatedSearchResults = useMemo(
+	const searchResults = useMemo(
 		() =>
 			searchQuery.trim()
 				? searchStickerCatalog({ query: searchQuery }).map(
@@ -93,36 +79,6 @@ export function StickersView() {
 				: [],
 		[searchQuery]
 	);
-	const combinedSearchResults = useMemo(
-		() => [...new Set([...curatedSearchResults, ...searchResults])],
-		[curatedSearchResults, searchResults]
-	);
-
-	useEffect(() => {
-		if (!debouncedSearchQuery.trim()) {
-			clearSearchResults();
-			setIsSearching(false);
-			return;
-		}
-
-		const abortController = new AbortController();
-		const performSearch = async () => {
-			setIsSearching(true);
-			try {
-				await searchIcons(debouncedSearchQuery, abortController.signal);
-			} catch (searchError) {
-				if (searchError instanceof Error && searchError.name === "AbortError") {
-					return;
-				}
-				toast.error("Failed to search icons");
-			} finally {
-				if (!abortController.signal.aborted) setIsSearching(false);
-			}
-		};
-
-		performSearch();
-		return () => abortController.abort();
-	}, [clearSearchResults, debouncedSearchQuery, searchIcons]);
 
 	const handleFileChange = async ({
 		currentTarget,
@@ -194,27 +150,6 @@ export function StickersView() {
 				onChange={handleFileChange}
 			/>
 
-			{error && (
-				<div className="mx-3 mt-2 flex items-center gap-2 rounded border border-destructive/40 bg-destructive/10 px-2 py-1.5 text-xs text-destructive">
-					<AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
-					<span className="min-w-0 flex-1 truncate">{error}</span>
-					<Button
-						type="button"
-						variant="text"
-						size="sm"
-						className="h-6 px-2"
-						onClick={clearError}
-						onKeyDown={(event) => {
-							if (event.key === "Enter" || event.key === " ") {
-								event.currentTarget.click();
-							}
-						}}
-					>
-						关闭
-					</Button>
-				</div>
-			)}
-
 			<div className="flex min-h-0 flex-1 overflow-hidden">
 				<StickerSidebar
 					mode={mode}
@@ -245,9 +180,8 @@ export function StickersView() {
 					{searchQuery ? (
 						<div className="h-full overflow-y-auto">
 							<StickersSearchResults
-								searchResults={combinedSearchResults}
+								searchResults={searchResults}
 								searchQuery={searchQuery}
-								isSearching={isSearching}
 								onDownload={handleStickerDownload}
 								onSelect={handleStickerSelect}
 							/>
@@ -272,8 +206,6 @@ export function StickersView() {
 								onSelect={handleStickerSelect}
 							/>
 						</div>
-					) : mode === "ai" ? (
-						<AIStickerGenerator onAddGeneratedSticker={handleStickerUpload} />
 					) : mode === "shapes" ? (
 						<StickerShapeLibrary onSelect={handleLocalReferenceSelect} />
 					) : mode === "reference-lab" ? (
@@ -288,9 +220,6 @@ export function StickersView() {
 							onSelect={handleLocalReferenceSelect}
 							privateCategories={privateLabCategories}
 							selection={resolvedLabSelection}
-							unavailablePrivateCatalogIds={
-								localStickerCatalog.unavailablePrivateCatalogIds
-							}
 						/>
 					) : (
 						<div className="flex h-full min-h-0 flex-col">

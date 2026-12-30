@@ -379,7 +379,7 @@ describe("Beauty Lab live candidate validation (unit stubs, not runtime evidence
 		).toEqual(native);
 	});
 
-	it("rejects a hidden native dependency from an all-QCut descriptor", async () => {
+	it("rejects a hidden native dependency from an all-Offcut descriptor", async () => {
 		const { provider, render } = fixture();
 		render.mockImplementationOnce(async ({ ...request }) =>
 			makeResult({ request, native: ["detection"] })

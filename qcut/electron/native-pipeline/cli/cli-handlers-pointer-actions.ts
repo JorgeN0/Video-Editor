@@ -63,12 +63,12 @@ export function windowScopeError({
 	return {
 		success: false,
 		error:
-			"--window-id must be a positive whole number (see `qcut editor windows`)",
+			"--window-id must be a positive whole number (see `offcut editor windows`)",
 	};
 }
 
 /**
- * `editor windows` lists the QCut windows a `--window-id` can target;
+ * `editor windows` lists the Offcut windows a `--window-id` can target;
  * `editor windows focus` brings one (the first by default) to the front.
  */
 export async function handleWindowsCommand({

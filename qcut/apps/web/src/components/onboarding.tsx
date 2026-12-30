@@ -52,13 +52,13 @@ export function Onboarding() {
 	const getStepTitle = () => {
 		switch (step) {
 			case 0:
-				return "Welcome to QCut Beta! 🎉";
+				return "Import your media";
 			case 1:
-				return "⚠️ This is a super early beta!";
+				return "Edit on the timeline";
 			case 2:
-				return "🦋 Have fun testing!";
+				return "Export your video";
 			default:
-				return "QCut Onboarding";
+				return "Offcut Onboarding";
 		}
 	};
 
@@ -68,8 +68,8 @@ export function Onboarding() {
 				return (
 					<div className="space-y-5">
 						<div className="space-y-3">
-							<Title title="Welcome to QCut Beta! 🎉" />
-							<Description description="You're among the first to try QCut - the fully open source CapCut alternative." />
+							<Title title={getStepTitle()} />
+							<Description description="Add video, audio and images from your computer to the media panel." />
 						</div>
 						<NextButton onClick={handleNext}>Next</NextButton>
 					</div>
@@ -79,8 +79,7 @@ export function Onboarding() {
 					<div className="space-y-5">
 						<div className="space-y-3">
 							<Title title={getStepTitle()} />
-							<Description description="QCut started just one month ago. There's still a ton of things to do to make this editor amazing." />
-							<Description description="If you're curious, check out our roadmap [here](https://qcut.app/roadmap)" />
+							<Description description="Drag media onto the timeline, then trim, split and arrange your clips." />
 						</div>
 						<NextButton onClick={handleNext}>Next</NextButton>
 					</div>
@@ -90,7 +89,7 @@ export function Onboarding() {
 					<div className="space-y-5">
 						<div className="space-y-3">
 							<Title title={getStepTitle()} />
-							<Description description="Join our [Discord](https://discord.gg/zmR9N35cjK), chat with cool people and share feedback to help make QCut the best editor ever." />
+							<Description description="When you are done, press Export to save the finished video to your computer." />
 						</div>
 						<NextButton onClick={handleClose}>Finish</NextButton>
 					</div>
@@ -108,7 +107,7 @@ export function Onboarding() {
 				</DialogTitle>
 				<DialogDescription>
 					<span className="sr-only">
-						Welcome to QCut video editor. Follow this guide to get started.
+						Welcome to Offcut video editor. Follow this guide to get started.
 					</span>
 				</DialogDescription>
 				{renderStepContent()}
@@ -119,10 +118,6 @@ export function Onboarding() {
 
 function Title({ title }: { title: string }) {
 	return <h2 className="text-lg md:text-xl font-bold">{title}</h2>;
-}
-
-function Subtitle({ subtitle }: { subtitle: string }) {
-	return <h3 className="text-lg font-medium">{subtitle}</h3>;
 }
 
 function Description({ description }: { description: string }) {

@@ -50,7 +50,7 @@ function asset({
 			{ role: "source", url: `/assets/${id}.cube` },
 		],
 		license: {
-			name: "QCut bundled asset license",
+			name: "Offcut bundled asset license",
 			commercialUse,
 			attributionRequired,
 			attributionText,

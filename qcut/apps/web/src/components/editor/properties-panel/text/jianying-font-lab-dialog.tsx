@@ -30,14 +30,13 @@ import {
 } from "@/lib/fonts/local-font-runtime";
 import type { JianyingFontLabFontSummary } from "@/types/electron";
 import type { TextFontAssetReference } from "@/types/timeline";
-import { PrivateFontPackControl } from "./private-font-pack-control";
 import { useJianyingFontLab } from "./use-jianying-font-lab";
 
 const ALL_SOURCES = "all";
 const TRIAL_FONT_COUNT = 5;
 const SOURCE_OPTIONS = [
 	{ id: ALL_SOURCES, label: "全部本机字体" },
-	{ id: "qcut-cache", label: "QCut 自有缓存" },
+	{ id: "qcut-cache", label: "Offcut 自有缓存" },
 	{ id: "effect", label: "字体与效果" },
 	{ id: "artist-effect", label: "花字资源" },
 	{ id: "ai-text-template", label: "AI 文字模板" },
@@ -219,7 +218,6 @@ function JianyingFontLabBody({
 	onApply: ({ asset }: { asset: TextFontAssetReference }) => void;
 }) {
 	const { checking, result, error, refresh } = useJianyingFontLab();
-	const installPack = window.electronAPI?.jianyingFontLab?.installPrivatePack;
 	const [query, setQuery] = useState("");
 	const [source, setSource] = useState<FontSourceFilter>(ALL_SOURCES);
 	const [view, setView] = useState<FontView>("trial");
@@ -284,7 +282,7 @@ function JianyingFontLabBody({
 		const generation = ++selectionGeneration.current;
 		const api = window.electronAPI?.jianyingFontLab;
 		if (!api) {
-			setCoverageMessage("字体实验室仅在 QCut 桌面版中可用");
+			setCoverageMessage("字体实验室仅在 Offcut 桌面版中可用");
 			return;
 		}
 		setApplyingFontId(font.fontId);
@@ -348,23 +346,6 @@ function JianyingFontLabBody({
 					<RefreshCw className={cn("size-3.5", checking && "animate-spin")} />
 				</Button>
 			</div>
-
-			{result.privatePack && installPack ? (
-				<PrivateFontPackControl
-					pack={result.privatePack}
-					install={installPack}
-					disabled={checking}
-					onInstalled={async () => {
-						const catalog = await refresh({ force: true });
-						if (catalog?.privatePack?.cached) {
-							setSource("qcut-cache");
-							setView("all");
-							return true;
-						}
-						return false;
-					}}
-				/>
-			) : null}
 
 			<div className="flex items-center gap-1">
 				<Button

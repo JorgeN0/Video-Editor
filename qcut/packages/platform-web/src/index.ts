@@ -1,5 +1,5 @@
 /**
- * Web (browser) platform adapter — QCut Lite.
+ * Web (browser) platform adapter — Offcut Lite.
  *
  * Implements cross-platform capabilities using browser APIs.
  * Web-capable APIs not yet fully implemented return graceful defaults.
@@ -17,35 +17,22 @@ import {
 	type PlatformStorageAPI,
 	type PlatformThemeAPI,
 	type PlatformShellAPI,
-	type PlatformApiKeysAPI,
-	type PlatformApiKeysStatus,
-	type PlatformLicenseAPI,
-	type PlatformSoundsAPI,
 	type PlatformAudioAPI,
 	type PlatformVideoAPI,
 	type PlatformScreenshotAPI,
 	type PlatformScreenRecordingAPI,
 	type PlatformFFmpegAPI,
-	type PlatformTranscriptionAPI,
-	type PlatformFalAPI,
-	type PlatformGeminiChatAPI,
-	type PlatformPiAgentAPI,
-	type PlatformGitHubAPI,
-	type PlatformYouTubeAPI,
 	type PlatformPtyAPI,
 	type PlatformMcpAPI,
 	type PlatformSkillsAPI,
-	type PlatformAIPipelineAPI,
 	type PlatformMediaImportAPI,
 	type PlatformProjectFolderAPI,
 	type PlatformProjectJsonAPI,
 	type PlatformRemotionFolderAPI,
 	type PlatformHyperframesAPI,
-	type PlatformMoyinAPI,
 	type PlatformUpdatesAPI,
 	type PlatformStickerLabAPI,
 	type ThemeSource,
-	type LicenseInfo,
 } from "@qcut/platform-core";
 
 // ---------------------------------------------------------------------------
@@ -257,170 +244,16 @@ const filesAdapter: PlatformFilesAPI = {
 };
 
 // ---------------------------------------------------------------------------
-// API Keys — localStorage-based
-// ---------------------------------------------------------------------------
-
-const API_KEYS_KEY = "qcut:api-keys";
-
-const apiKeysAdapter: PlatformApiKeysAPI = {
-	async get() {
-		const raw = localStorage.getItem(API_KEYS_KEY);
-		return raw ? JSON.parse(raw) : {};
-	},
-	async set(keys) {
-		const current = await apiKeysAdapter.get();
-		localStorage.setItem(API_KEYS_KEY, JSON.stringify({ ...current, ...keys }));
-		return true;
-	},
-	async clear() {
-		localStorage.removeItem(API_KEYS_KEY);
-		return true;
-	},
-	async status() {
-		const keys = await apiKeysAdapter.get();
-		const result: PlatformApiKeysStatus = {};
-		for (const [key, value] of Object.entries(keys)) {
-			result[key] = { set: !!value, source: "localStorage", shadowedBy: [] };
-		}
-		return result;
-	},
-};
-
-// ---------------------------------------------------------------------------
-// License — Free tier (no server auth on web)
-// ---------------------------------------------------------------------------
-
-const FREE_LICENSE: LicenseInfo = {
-	plan: "free",
-	status: "active",
-	credits: {
-		planCredits: 0,
-		topUpCredits: 0,
-		totalCredits: 0,
-		planCreditsResetAt: "",
-	},
-	user: null,
-};
-
-const licenseAdapter: PlatformLicenseAPI = {
-	async check() {
-		return FREE_LICENSE;
-	},
-	async activate() {
-		return false;
-	},
-	async deactivate() {
-		return false;
-	},
-	async trackUsage() {
-		return true;
-	},
-	async deductCredits() {
-		return false;
-	},
-	async setAuthToken() {
-		return false;
-	},
-	async clearAuthToken() {
-		return true;
-	},
-	async getAuthToken() {
-		return "";
-	},
-	async emailLogin() {
-		return { success: false, error: "Authentication not available in browser" };
-	},
-	async emailSignup() {
-		return { success: false, error: "Authentication not available in browser" };
-	},
-	async getGoogleLoginUrl() {
-		return "";
-	},
-	onActivationToken: undefined,
-};
-
-// ---------------------------------------------------------------------------
-// AI Pipeline — graceful stub (web-capable via direct API)
-// ---------------------------------------------------------------------------
-
-const aiPipelineAdapter: PlatformAIPipelineAPI = {
-	async check() {
-		return { available: false, error: "AI pipeline not available in browser" };
-	},
-	async status() {
-		return {
-			available: false,
-			version: null,
-			source: "unavailable" as const,
-			compatible: false,
-			features: {},
-			error: "AI pipeline not available in browser",
-		};
-	},
-	async generate() {
-		return { success: false, error: "AI pipeline not available in browser" };
-	},
-	async listModels() {
-		return [];
-	},
-	async estimateCost() {
-		return null;
-	},
-	async cancel() {
-		return false;
-	},
-	async refresh() {
-		return {
-			available: false,
-			version: null,
-			source: "unavailable" as const,
-			compatible: false,
-			features: {},
-		};
-	},
-	onProgress() {
-		return () => {};
-	},
-};
-
-// ---------------------------------------------------------------------------
-// GitHub — graceful stub (web-capable via direct API)
-// ---------------------------------------------------------------------------
-
-const githubAdapter: PlatformGitHubAPI = {
-	async fetchStars() {
-		try {
-			const res = await fetch(
-				"https://api.github.com/repos/Quriosity-agent/qcut"
-			);
-			if (!res.ok) return { stars: 0 };
-			const data = await res.json();
-			return {
-				stars: data.stargazers_count ?? 0,
-				url: data.html_url,
-			};
-		} catch {
-			return { stars: 0 };
-		}
-	},
-};
-
-// ---------------------------------------------------------------------------
 // Graceful stubs for web-capable APIs not yet fully implemented
 // These return safe defaults instead of throwing.
 // ---------------------------------------------------------------------------
 
-const soundsGraceful = createGracefulNamespace<PlatformSoundsAPI>();
 const audioGraceful = createGracefulNamespace<PlatformAudioAPI>();
 const videoGraceful = createGracefulNamespace<PlatformVideoAPI>();
 const screenshotGraceful = createGracefulNamespace<PlatformScreenshotAPI>();
 const screenRecordingGraceful =
 	createGracefulNamespace<PlatformScreenRecordingAPI>();
 const ffmpegGraceful = createGracefulNamespace<PlatformFFmpegAPI>();
-const transcriptionGraceful =
-	createGracefulNamespace<PlatformTranscriptionAPI>();
-const falGraceful = createGracefulNamespace<PlatformFalAPI>();
-const geminiChatGraceful = createGracefulNamespace<PlatformGeminiChatAPI>();
 const mediaImportGraceful = createGracefulNamespace<PlatformMediaImportAPI>();
 
 // ---------------------------------------------------------------------------
@@ -428,9 +261,6 @@ const mediaImportGraceful = createGracefulNamespace<PlatformMediaImportAPI>();
 // These are truly desktop-only and calling code must gate on isElectron.
 // ---------------------------------------------------------------------------
 
-const youtubeStub = createUnsupportedNamespace<PlatformYouTubeAPI>(
-	PlatformCapability.YouTube
-);
 const ptyStub = createUnsupportedNamespace<PlatformPtyAPI>(
 	PlatformCapability.Pty
 );
@@ -451,9 +281,6 @@ const remotionFolderStub =
 	);
 const hyperframesStub = createUnsupportedNamespace<PlatformHyperframesAPI>(
 	PlatformCapability.Hyperframes
-);
-const moyinStub = createUnsupportedNamespace<PlatformMoyinAPI>(
-	PlatformCapability.Moyin
 );
 const updatesStub = createUnsupportedNamespace<PlatformUpdatesAPI>(
 	PlatformCapability.Updates
@@ -479,26 +306,17 @@ export function createWebAdapter(): PlatformAPI {
 		storage: storageAdapter,
 		theme: themeAdapter,
 		shell: shellAdapter,
-		apiKeys: apiKeysAdapter,
-		license: licenseAdapter,
-		github: githubAdapter,
-		aiPipeline: aiPipelineAdapter,
 
 		// Graceful stubs — web-capable but not yet fully implemented
 		// Return safe defaults instead of throwing
-		sounds: soundsGraceful,
 		audio: audioGraceful,
 		video: videoGraceful,
 		screenshot: screenshotGraceful,
 		screenRecording: screenRecordingGraceful,
 		ffmpeg: ffmpegGraceful,
-		transcription: transcriptionGraceful,
-		fal: falGraceful,
-		geminiChat: geminiChatGraceful,
 		mediaImport: mediaImportGraceful,
 
 		// Desktop-only stubs — throw PlatformUnsupportedError
-		youtube: youtubeStub,
 		pty: ptyStub,
 		mcp: mcpStub,
 		skills: skillsStub,
@@ -506,10 +324,8 @@ export function createWebAdapter(): PlatformAPI {
 		projectJson: projectJsonGraceful,
 		remotionFolder: remotionFolderStub,
 		hyperframes: hyperframesStub,
-		moyin: moyinStub,
 		updates: updatesStub,
 		stickerLab: stickerLabStub,
-		piAgent: undefined,
 		claude: undefined,
 	};
 }

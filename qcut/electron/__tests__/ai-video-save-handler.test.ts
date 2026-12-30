@@ -79,7 +79,7 @@ const REQUIRED_PROJECT_FOLDERS_LEN = REQUIRED_PROJECT_FOLDERS.length;
  * #3143145185), so always pass a path.
  */
 function enoent(
-	filePath = "/mock/Documents/QCut/Projects/proj-1/media/generated/videos/video.mp4"
+	filePath = "/mock/Documents/Offcut/Projects/proj-1/media/generated/videos/video.mp4"
 ): NodeJS.ErrnoException {
 	return Object.assign(
 		new Error(`ENOENT: no such file or directory, open '${filePath}'`),

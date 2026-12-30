@@ -274,7 +274,7 @@ async function prepareEffectDirectory({
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"jianying-video-object-effect",
 		fingerprint
 	);
@@ -470,7 +470,7 @@ async function resolveBachVideoObjectCandidate({
 		};
 	} catch (error) {
 		console.warn(
-			"QCut could not prepare the audited Jianying Bach runtime.",
+			"Offcut could not prepare the audited Jianying Bach runtime.",
 			error
 		);
 		return null;
@@ -521,7 +521,7 @@ async function resolveCoreMLVideoObjectCandidate({
 		};
 	} catch (error) {
 		console.warn(
-			"QCut could not prepare the same-model CoreML video-object runtime.",
+			"Offcut could not prepare the same-model CoreML video-object runtime.",
 			error
 		);
 		return null;
@@ -606,7 +606,7 @@ async function resolveLegacyHostVideoObjectCandidate({
 		};
 	} catch (error) {
 		console.warn(
-			"QCut could not prepare the host video-object runtime.",
+			"Offcut could not prepare the host video-object runtime.",
 			error
 		);
 		return null;
@@ -626,7 +626,7 @@ export async function resolveJianyingVideoObjectRuntimeCandidates({
 	try {
 		modelDirectory = await resolveVideoObjectModelDirectory({ roots });
 	} catch (error) {
-		console.warn("QCut could not locate the video-object model.", error);
+		console.warn("Offcut could not locate the video-object model.", error);
 		return [];
 	}
 	if (!modelDirectory) return [];

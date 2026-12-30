@@ -34,7 +34,7 @@ async function canonicalizeManagedRoot({
 
 function managedPreviewRoots(): string[] {
 	return [
-		path.join(app.getPath("documents"), "QCut", "Projects"),
+		path.join(app.getPath("documents"), "Offcut", "Projects"),
 		app.getPath("userData"),
 	];
 }

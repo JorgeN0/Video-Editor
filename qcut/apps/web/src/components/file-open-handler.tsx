@@ -22,7 +22,7 @@ const MIME_BY_EXTENSION: Record<string, string> = {
 };
 
 /**
- * Handles OS-level "Open With QCut" for video files: creates a new project,
+ * Handles OS-level "Open With Offcut" for video files: creates a new project,
  * imports the file as media, places it on the main track, and opens the editor.
  *
  * Mounted once at the app root; renders nothing.

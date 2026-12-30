@@ -1,7 +1,5 @@
 import { promises as fs } from "node:fs";
 import { basename, dirname, resolve } from "node:path";
-import type { PipelineExecutor } from "../execution/executor.js";
-import { extractWordTimestamps } from "../output/srt-generator.js";
 import { verifyEdit } from "../editorial/cut-verification.js";
 import { createEditPlan, readMediaIndex } from "../editorial/edit-plan.js";
 import { createMediaIndex } from "../editorial/media-index.js";
@@ -12,7 +10,6 @@ import {
 	readNarrationWords,
 	readScriptInput,
 } from "../editorial/narration.js";
-import { analyzeSourceSemantics } from "../editorial/semantic-analysis.js";
 import { renderTimelineView } from "../editorial/timeline-view.js";
 import type { NarrationWord } from "../editorial/types.js";
 import type {
@@ -20,9 +17,6 @@ import type {
 	CLIResult,
 	ProgressFn,
 } from "./cli-runner/types.js";
-import { handleTranscribe } from "./cli-handlers-media.js";
-
-const DEFAULT_SEMANTIC_MODEL = "openrouter_gemini_3_5_flash_video";
 
 function parsePositiveNumber({
 	value,
@@ -58,19 +52,6 @@ function parseNonNegativeNumber({
 	return parsed;
 }
 
-function normalizeTranscriptionWords({
-	value,
-}: {
-	value: unknown;
-}): NarrationWord[] {
-	const words = extractWordTimestamps(value) ?? [];
-	return words.map((word) => ({
-		text: word.word,
-		start: word.start,
-		end: word.end,
-	}));
-}
-
 function findIndexedSource({
 	index,
 	sourceRef,
@@ -91,7 +72,6 @@ function findIndexedSource({
 export async function handleAnalyzeIndex(
 	options: CLIRunOptions,
 	onProgress: ProgressFn,
-	executor: PipelineExecutor,
 	signal: AbortSignal
 ): Promise<CLIResult> {
 	const directory = options.dir || options.directory;
@@ -117,7 +97,6 @@ export async function handleAnalyzeIndex(
 		const outputDir = options.outputDirExplicit
 			? resolve(options.outputDir)
 			: resolve(directory, "analysis");
-		const semanticModel = options.model || DEFAULT_SEMANTIC_MODEL;
 		const result = await createMediaIndex({
 			directory,
 			outputDir,
@@ -125,33 +104,13 @@ export async function handleAnalyzeIndex(
 			sceneThreshold,
 			candidateDuration,
 			recursive: !options.noRecursive,
-			semanticModel: options.noAi ? undefined : semanticModel,
 			signal,
 			onProgress: (progress) =>
 				onProgress({
 					stage: progress.stage,
 					percent: progress.percent,
 					message: progress.message,
-					model: options.noAi ? undefined : semanticModel,
 				}),
-			analyzeSemantics: options.noAi
-				? undefined
-				: ({
-						path,
-						probe,
-						sceneBoundaries,
-						signal: semanticSignal,
-						onProgress: report,
-					}) =>
-						analyzeSourceSemantics({
-							path,
-							probe,
-							sceneBoundaries,
-							model: semanticModel,
-							executor,
-							signal: semanticSignal,
-							onProgress: report,
-						}),
 		});
 		return {
 			success: true,
@@ -180,7 +139,6 @@ export async function handleAnalyzeIndex(
 export async function handleAnalyzeInspect(
 	options: CLIRunOptions,
 	onProgress: ProgressFn,
-	_executor: PipelineExecutor,
 	signal: AbortSignal
 ): Promise<CLIResult> {
 	if (!options.mediaIndexPath) {
@@ -259,45 +217,11 @@ export async function handleAnalyzeInspect(
 
 async function resolvePlanWords({
 	options,
-	narration,
-	onProgress,
-	executor,
-	signal,
-	outputDir,
 }: {
 	options: CLIRunOptions;
-	narration?: string;
-	onProgress: ProgressFn;
-	executor: PipelineExecutor;
-	signal: AbortSignal;
-	outputDir: string;
-}): Promise<{ words: NarrationWord[]; warning?: string }> {
-	if (options.transcript) {
-		return { words: await readNarrationWords({ path: options.transcript }) };
-	}
-	if (!narration) return { words: [] };
-	const transcription = await handleTranscribe(
-		{
-			...options,
-			command: "transcribe",
-			input: narration,
-			model: undefined,
-			outputDir: resolve(outputDir, "transcription"),
-			outputDirExplicit: true,
-			rawJson: true,
-			srt: true,
-		},
-		onProgress,
-		executor,
-		signal
-	);
-	if (!transcription.success) {
-		return {
-			words: [],
-			warning: `Narration transcription failed; using script-weight timing: ${transcription.error}`,
-		};
-	}
-	return { words: normalizeTranscriptionWords({ value: transcription.data }) };
+}): Promise<{ words: NarrationWord[] }> {
+	if (!options.transcript) return { words: [] };
+	return { words: await readNarrationWords({ path: options.transcript }) };
 }
 
 async function renderPlanViews({
@@ -340,7 +264,6 @@ async function renderPlanViews({
 export async function handleEditPlan(
 	options: CLIRunOptions,
 	onProgress: ProgressFn,
-	executor: PipelineExecutor,
 	signal: AbortSignal
 ): Promise<CLIResult> {
 	if (!options.mediaIndexPath) {
@@ -372,14 +295,7 @@ export async function handleEditPlan(
 		const narrationDuration = narration
 			? await probeDuration({ path: narration }).catch(() => undefined)
 			: undefined;
-		const timing = await resolvePlanWords({
-			options,
-			narration,
-			onProgress,
-			executor,
-			signal,
-			outputDir,
-		});
+		const timing = await resolvePlanWords({ options });
 		const language =
 			options.language || detectScriptLanguage({ script: script.text });
 		const beats = buildScriptBeats({
@@ -403,7 +319,7 @@ export async function handleEditPlan(
 			transitionDuration,
 			outputDir,
 			narrationDuration,
-			warnings: timing.warning ? [timing.warning] : [],
+			warnings: [],
 		});
 		const views = options.noTimelineViews
 			? []
@@ -411,7 +327,7 @@ export async function handleEditPlan(
 		onProgress({
 			stage: "complete",
 			percent: 100,
-			message: "EDL and QCut timeline manifest ready",
+			message: "EDL and Offcut timeline manifest ready",
 		});
 		return {
 			success: true,
@@ -438,7 +354,6 @@ export async function handleEditPlan(
 export async function handleEditVerify(
 	options: CLIRunOptions,
 	onProgress: ProgressFn,
-	_executor: PipelineExecutor,
 	signal: AbortSignal
 ): Promise<CLIResult> {
 	if (!options.edl) return { success: false, error: "Missing --edl" };

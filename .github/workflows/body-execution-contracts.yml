@@ -2,7 +2,7 @@ name: Body execution contracts
 
 on:
   pull_request:
-    branches: [master]
+    branches: [main]
     paths:
       - qcut/research/independent-beauty/research/**
       - qcut/research/independent-beauty/probes/**
@@ -14,7 +14,7 @@ on:
       - qcut/scripts/test_body_coreml_editor_report.py
       - .github/workflows/body-execution-contracts.yml
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - qcut/research/independent-beauty/research/**
       - qcut/research/independent-beauty/probes/**

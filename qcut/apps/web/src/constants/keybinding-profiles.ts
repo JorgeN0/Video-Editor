@@ -47,7 +47,7 @@ const PROFESSIONAL_TOOL_BINDINGS: KeybindingConfig = {
 export const KEYBINDING_PROFILES: KeybindingProfile[] = [
 	{
 		id: "qcut",
-		name: "QCut Default",
+		name: "Offcut Default",
 		keybindings: {
 			...SHARED_EDIT_BINDINGS,
 			...PROFESSIONAL_TOOL_BINDINGS,
@@ -156,7 +156,7 @@ export const KEYBINDING_PROFILES: KeybindingProfile[] = [
 			// Jianying uses a real Control chord here, which this key layer
 			// cannot express, so the ⌘ form matches the qcut profile instead.
 			"ctrl+shift+s": "separate-audio-selected",
-			// JKL transport. QCut seeks a fixed step rather than shuttling.
+			// JKL transport. Offcut seeks a fixed step rather than shuttling.
 			j: "seek-backward",
 			k: "toggle-play",
 			l: "seek-forward",

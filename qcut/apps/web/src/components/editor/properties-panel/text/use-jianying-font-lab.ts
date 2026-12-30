@@ -29,7 +29,7 @@ export function useJianyingFontLab() {
 			setState({
 				checking: false,
 				result: EMPTY_RESULT,
-				error: "字体实验室仅在 QCut 桌面版中可用",
+				error: "字体实验室仅在 Offcut 桌面版中可用",
 			});
 			return null;
 		}

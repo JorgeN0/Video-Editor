@@ -2,12 +2,12 @@ name: Espresso probe regressions
 
 on:
   pull_request:
-    branches: [master]
+    branches: [main]
     paths:
       - qcut/research/local-model-pytorch/**
       - .github/workflows/espresso-probes.yml
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - qcut/research/local-model-pytorch/**
       - .github/workflows/espresso-probes.yml

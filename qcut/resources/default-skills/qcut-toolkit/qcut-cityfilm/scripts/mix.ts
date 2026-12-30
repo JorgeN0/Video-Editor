@@ -1,7 +1,7 @@
 /**
  * Renders the qcut-cityfilm audio bed and proves it landed.
  *
- * The picture comes out of QCut (it carries the source clips' ambience) and
+ * The picture comes out of Offcut (it carries the source clips' ambience) and
  * this module lays music + narration over it with one ffmpeg pass, then
  * measures the result. Graph construction lives in mix-graph.ts; everything
  * here is process execution and output parsing.
@@ -41,7 +41,7 @@ export interface LevelReading {
 
 export interface MixOptions {
 	plan: CityFilmPlan;
-	/** Picture exported from QCut; must carry an audio track for ambience. */
+	/** Picture exported from Offcut; must carry an audio track for ambience. */
 	videoPath: string;
 	outputPath: string;
 	levels?: MixLevels;

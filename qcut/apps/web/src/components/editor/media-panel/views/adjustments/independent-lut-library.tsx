@@ -69,7 +69,7 @@ function IndependentLutTile({
 	return (
 		<button
 			type="button"
-			aria-label={`应用 ${card.title} QCut ${card.independentKind === "cinematic-soft-glow" ? "CPU" : "Metal"}`}
+			aria-label={`应用 ${card.title} Offcut ${card.independentKind === "cinematic-soft-glow" ? "CPU" : "Metal"}`}
 			disabled={disabled}
 			className="min-w-0 overflow-hidden rounded-md border border-border text-left hover:border-primary disabled:opacity-50"
 			onClick={() => onApply(card)}
@@ -174,9 +174,9 @@ export function IndependentLutLibrary({
 	const current = Math.min(page, pages - 1);
 	const visible = matches.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
 	const active =
-		(activeEffect?.name.endsWith(" · QCut Metal") &&
-			activeEffect.name !== "迷雾 · QCut Metal") ||
-		activeEffect?.name === "电影柔光 · QCut CPU"
+		(activeEffect?.name.endsWith(" · Offcut Metal") &&
+			activeEffect.name !== "迷雾 · Offcut Metal") ||
+		activeEffect?.name === "电影柔光 · Offcut CPU"
 			? activeEffect
 			: undefined;
 	const apply = async (card: JianyingFilterCatalogCard) => {
@@ -234,7 +234,7 @@ export function IndependentLutLibrary({
 				<Search className="size-3.5 shrink-0" aria-hidden="true" />
 				<input
 					type="search"
-					aria-label="搜索 QCut 本地 LUT"
+					aria-label="搜索 Offcut 本地 LUT"
 					placeholder="搜索滤镜"
 					value={query}
 					onChange={(event) => {
@@ -245,7 +245,7 @@ export function IndependentLutLibrary({
 				/>
 			</div>
 			<select
-				aria-label="QCut LUT 分类"
+				aria-label="Offcut LUT 分类"
 				value={category}
 				onChange={(event) => {
 					setCategory(event.target.value);

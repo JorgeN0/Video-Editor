@@ -1,7 +1,6 @@
 import { IndependentEffectCover } from "./independent-effect-cover";
 import {
 	ChevronRight,
-	Download,
 	FlaskConical,
 	Gem,
 	Loader2,
@@ -40,8 +39,8 @@ function labPreset({
 		id: definition.id,
 		name: definition.name,
 		description: independent
-			? `${definition.name} · QCut 独立渲染`
-			: `${definition.name}由本机剪映运行时渲染，QCut 不内置或上传剪映特效文件。`,
+			? `${definition.name} · Offcut 独立渲染`
+			: `${definition.name}由本机剪映运行时渲染，Offcut 不内置或上传剪映特效文件。`,
 		category: "basic",
 		icon: independent ? "QC" : "JY",
 		parameters: {},
@@ -100,16 +99,11 @@ function EffectCoverTile({
 					</span>
 				</div>
 			)}
-			{definition.supported &&
-				(downloadState === "downloading" ? (
-					<div className="absolute inset-0 flex items-center justify-center bg-black/40">
-						<Loader2 className="size-4 animate-spin text-white" />
-					</div>
-				) : definition.installed ? null : (
-					<span className="absolute right-1 bottom-1 rounded-full bg-black/60 p-0.5">
-						<Download aria-hidden="true" className="size-3 text-white" />
-					</span>
-				))}
+			{definition.supported && downloadState === "downloading" && (
+				<div className="absolute inset-0 flex items-center justify-center bg-black/40">
+					<Loader2 className="size-4 animate-spin text-white" />
+				</div>
+			)}
 			{downloadState === "failed" && (
 				<span className="absolute inset-x-0 bottom-0 bg-red-600/80 py-0.5 text-center text-[9px] text-white">
 					缓存失败，点击重试
@@ -434,9 +428,6 @@ function EffectLabGrid({
 	const installedCount = visibleEffects.filter(
 		(effect) => effect.supported && effect.installed
 	).length;
-	const downloadableCount = visibleEffects.filter(
-		(effect) => effect.supported && !effect.installed
-	).length;
 
 	return (
 		<div className="flex h-full min-h-0" data-testid="effect-lab-panel">
@@ -445,7 +436,6 @@ function EffectLabGrid({
 					<span>
 						{query ? "搜索结果" : (activeCategory?.name ?? "全部")} · 已装{" "}
 						{installedCount}
-						{downloadableCount > 0 ? ` · 可下载 ${downloadableCount}` : ""}
 					</span>
 					<Button
 						size="sm"
@@ -517,7 +507,7 @@ export function JianyingEffectLabPanel(
 						)}
 						onClick={() => selectBackend({ backend: engine })}
 					>
-						{engine === "independent" ? "QCut 独立" : "剪映原生"}
+						{engine === "independent" ? "Offcut 独立" : "剪映原生"}
 					</button>
 				))}
 			</div>

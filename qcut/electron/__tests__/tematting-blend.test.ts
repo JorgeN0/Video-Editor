@@ -102,7 +102,7 @@ describe("TEMattingBlendEffectV2-compatible output", () => {
 		]);
 	});
 
-	it("records the actual QCut pipeline without claiming full Jianying hosting", () => {
+	it("records the actual Offcut pipeline without claiming full Jianying hosting", () => {
 		expect(
 			buildTemattingOutputMetadata({
 				implementation: TEMATTING_COMPATIBLE_BLEND,

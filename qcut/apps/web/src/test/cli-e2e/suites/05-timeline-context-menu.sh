@@ -32,7 +32,7 @@ SAMPLE_VIDEO="$(cd "$SCRIPT_DIR/../../e2e/fixtures/media" && pwd)/sample-video.m
 PID=""
 with_project "cli-e2e-suite-05-ctxmenu" PID
 
-qcut editor:media:import \
+offcut editor:media:import \
 	--project-id "$PID" \
 	--source "$SAMPLE_VIDEO" \
 	--add-to-timeline \
@@ -40,7 +40,7 @@ qcut editor:media:import \
 log_step "imported sample-video.mp4 and queued add-to-timeline"
 
 # --- discover the freshly-created element id ---
-timeline=$(unwrap "$(qcut editor:timeline:info --project-id "$PID" --json)")
+timeline=$(unwrap "$(offcut editor:timeline:info --project-id "$PID" --json)")
 element_id=$(jq -r '
 	.tracks
 	| map(.elements // [])
@@ -53,7 +53,7 @@ element_id=$(jq -r '
 log_step "media element id: $element_id"
 
 # --- dispatch synthetic contextmenu via the bridge ---
-ctx=$(unwrap "$(qcut editor:ui:context-menu \
+ctx=$(unwrap "$(offcut editor:ui:context-menu \
 	--element-id "$element_id" \
 	--json)")
 assert_json_eq "$ctx" '.found' 'true' \

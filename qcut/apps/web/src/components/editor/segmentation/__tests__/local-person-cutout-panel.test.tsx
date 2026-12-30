@@ -160,7 +160,7 @@ describe("LocalPersonCutoutPanel", () => {
 		);
 	});
 
-	it("persists fine-mode execution metadata and attaches the QCut matte", async () => {
+	it("persists fine-mode execution metadata and attaches the Offcut matte", async () => {
 		exportMock.mockResolvedValue(fineExportResult);
 		const onMaskReady = vi.fn(() => true);
 		const { addMediaItem, rerenderPanel } = renderPanel({ onMaskReady });

@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-	AudioLines,
 	AlignCenter,
 	AlignLeft,
 	AlignRight,
@@ -12,7 +11,6 @@ import {
 	MousePointer2,
 	RotateCcw,
 	Save,
-	Sparkles,
 	Strikethrough,
 	Trash2,
 	TriangleAlert,
@@ -71,14 +69,12 @@ import {
 } from "../property-item";
 import { KeyframeEditor } from "../keyframe-editor";
 import { buildCursorTextTrackingKeyframes } from "@/lib/text/cursor-text-tracking";
-import { useSpeechAvatarGeneration } from "@/hooks/use-speech-avatar-generation";
 import { useTranslation } from "@/lib/i18n";
 import {
 	TEXT_ALIGN_LABEL_KEYS,
 	TEXT_BLEND_MODE_KEYS,
 	TEXT_KEYFRAME_PROPERTY_KEYS,
 	TEXT_PRESET_NAME_KEYS,
-	TEXT_REWRITE_MODE_KEYS,
 	TEXT_VERTICAL_ALIGN_LABEL_KEYS,
 } from "./text-properties-i18n";
 import { TextAnimationProperties } from "./text-animation-properties";
@@ -582,7 +578,6 @@ export function TextProperties({
 	const [customPresets, setCustomPresets] = useState(loadCustomTextPresets);
 	const [keyframeProperty, setKeyframeProperty] =
 		useState<TextKeyframeProperty>("x");
-	const [isRewriting, setIsRewriting] = useState(false);
 	const [jianyingRuntimeStatus, setJianyingRuntimeStatus] = useState<
 		JianyingTextRuntimeStatus | "checking" | undefined
 	>();
@@ -627,29 +622,6 @@ export function TextProperties({
 			cancelled = true;
 		};
 	}, [element.jianyingTextStyle]);
-	const {
-		avatarImageId,
-		avatarImages,
-		canGenerateAvatar,
-		canGenerateSpeech,
-		createAvatar,
-		createSpeech,
-		generationKind,
-		isAvailable: isSpeechAvailable,
-		isGenerating: isGeneratingAI,
-		progress: speechProgress,
-		setAvatarImageId,
-		setSpeechModel,
-		speechModel,
-	} = useSpeechAvatarGeneration({
-		captionElementId: element.id,
-		text: element.content,
-		startTime: element.startTime,
-		duration: Math.max(
-			0.1,
-			element.duration - element.trimStart - element.trimEnd
-		),
-	});
 	const trackingTargets = tracks
 		.flatMap((track) => track.elements)
 		.filter((candidate) => candidate.type === "media");
@@ -763,33 +735,6 @@ export function TextProperties({
 
 	const deleteKeyframe = (id: string) => {
 		setPropertyKeyframes(propertyKeyframes.filter((item) => item.id !== id));
-	};
-
-	const rewriteText = async (mode: "shorter" | "punchier" | "professional") => {
-		if (!element.content.trim() || isRewriting) return;
-		setIsRewriting(true);
-
-		try {
-			const result = await platform().moyin.callLLM({
-				systemPrompt:
-					"You edit concise on-screen text for videos. Preserve the source language and meaning. Return only the rewritten text without quotation marks or commentary.",
-				userPrompt: `Rewrite this text to be ${mode}:\n\n${element.content}`,
-				temperature: 0.5,
-				maxTokens: 256,
-			});
-			if (!result.success || !result.text?.trim()) {
-				throw new Error(result.error || t("textProperties.toast.rewriteEmpty"));
-			}
-			update({ content: result.text.trim() });
-		} catch (error) {
-			toast.error(
-				error instanceof Error
-					? error.message
-					: t("textProperties.toast.rewriteFailed")
-			);
-		} finally {
-			setIsRewriting(false);
-		}
 	};
 
 	const applyCursorTracking = () => {
@@ -1149,142 +1094,6 @@ export function TextProperties({
 							>
 								<Save className="mr-2 size-4" />{" "}
 								{t("textProperties.action.saveCurrentStyle")}
-							</Button>
-						</div>
-					</PropertyGroup>
-
-					<PropertyGroup
-						title={t("textProperties.section.aiWriting")}
-						defaultExpanded={false}
-					>
-						<div className="space-y-4">
-							<PropertyItem direction="column">
-								<PropertyItemLabel>
-									{t("textProperties.label.rewrite")}
-								</PropertyItemLabel>
-								<PropertyItemValue>
-									<div className="grid grid-cols-3 gap-2">
-										{(["shorter", "punchier", "professional"] as const).map(
-											(mode) => (
-												<Button
-													key={mode}
-													type="button"
-													variant="outline"
-													size="sm"
-													className="h-8 px-2 text-[10px] capitalize"
-													disabled={isRewriting || !element.content.trim()}
-													onClick={() => rewriteText(mode)}
-												>
-													{isRewriting ? (
-														<Loader2 className="size-3 animate-spin" />
-													) : (
-														<Sparkles className="mr-1 size-3" />
-													)}
-													{t(TEXT_REWRITE_MODE_KEYS[mode])}
-												</Button>
-											)
-										)}
-									</div>
-								</PropertyItemValue>
-							</PropertyItem>
-
-							<PropertyItem direction="row">
-								<PropertyItemLabel>
-									{t("textProperties.label.voiceModel")}
-								</PropertyItemLabel>
-								<PropertyItemValue>
-									<Select value={speechModel} onValueChange={setSpeechModel}>
-										<SelectTrigger className="h-8 text-xs">
-											<SelectValue />
-										</SelectTrigger>
-										<SelectContent>
-											<SelectItem value="chatterbox_tts">Chatterbox</SelectItem>
-											<SelectItem value="chatterbox_tts_turbo">
-												Chatterbox Turbo
-											</SelectItem>
-											<SelectItem value="elevenlabs_v3">
-												ElevenLabs v3
-											</SelectItem>
-											<SelectItem value="qwen3_tts">Qwen3 TTS</SelectItem>
-										</SelectContent>
-									</Select>
-								</PropertyItemValue>
-							</PropertyItem>
-							<Button
-								type="button"
-								className="w-full"
-								disabled={!canGenerateSpeech}
-								title={
-									isSpeechAvailable
-										? t("textProperties.action.generateSpeech")
-										: t("textProperties.hint.configureFalKey")
-								}
-								onClick={createSpeech}
-							>
-								{isGeneratingAI && generationKind === "speech" ? (
-									<Loader2 className="mr-2 size-4 animate-spin" />
-								) : (
-									<AudioLines className="mr-2 size-4" />
-								)}
-								{isGeneratingAI && generationKind === "speech"
-									? (speechProgress?.message ??
-										t("textProperties.action.generatingSpeech"))
-									: t("textProperties.action.generateSpeech")}
-							</Button>
-						</div>
-					</PropertyGroup>
-
-					<PropertyGroup
-						title={t("textProperties.section.digitalHuman")}
-						defaultExpanded={false}
-					>
-						<div className="space-y-4">
-							<PropertyItem direction="row">
-								<PropertyItemLabel>
-									{t("textProperties.label.portrait")}
-								</PropertyItemLabel>
-								<PropertyItemValue>
-									<Select
-										value={avatarImageId}
-										onValueChange={setAvatarImageId}
-									>
-										<SelectTrigger className="h-8 text-xs">
-											<SelectValue
-												placeholder={t(
-													"textProperties.placeholder.chooseImage"
-												)}
-											/>
-										</SelectTrigger>
-										<SelectContent>
-											{avatarImages.map((image) => (
-												<SelectItem key={image.id} value={image.id}>
-													{image.name}
-												</SelectItem>
-											))}
-										</SelectContent>
-									</Select>
-								</PropertyItemValue>
-							</PropertyItem>
-							<Button
-								type="button"
-								className="w-full"
-								disabled={!canGenerateAvatar}
-								title={
-									avatarImages.length > 0
-										? t("textProperties.hint.generatePortrait")
-										: t("textProperties.hint.importPortraitFirst")
-								}
-								onClick={createAvatar}
-							>
-								{isGeneratingAI && generationKind === "avatar" ? (
-									<Loader2 className="mr-2 size-4 animate-spin" />
-								) : (
-									<Sparkles className="mr-2 size-4" />
-								)}
-								{isGeneratingAI && generationKind === "avatar"
-									? (speechProgress?.message ??
-										t("textProperties.action.generatingDigitalHuman"))
-									: t("textProperties.action.generateDigitalHuman")}
 							</Button>
 						</div>
 					</PropertyGroup>

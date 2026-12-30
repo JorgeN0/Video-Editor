@@ -109,7 +109,6 @@ export async function captureComposeSnapshot({
 	createdAt = new Date().toISOString(),
 	discoverResources = discoverComposeResources,
 	analyzeMedia = analyzeComposeMedia,
-	visualAnalysis = false,
 	includeAnalysis = true,
 	signal,
 }: {
@@ -119,7 +118,6 @@ export async function captureComposeSnapshot({
 	createdAt?: string;
 	discoverResources?: typeof discoverComposeResources;
 	analyzeMedia?: typeof analyzeComposeMedia;
-	visualAnalysis?: boolean;
 	includeAnalysis?: boolean;
 	signal?: AbortSignal;
 }): Promise<ComposeSnapshot> {
@@ -127,7 +125,7 @@ export async function captureComposeSnapshot({
 		projectId ?? (await resolveActiveProjectId({ client }));
 	if (!resolvedProjectId) {
 		throw new Error(
-			"No active QCut project. Open a project or pass --project-id."
+			"No active Offcut project. Open a project or pass --project-id."
 		);
 	}
 	const [timeline, settings] = await Promise.all([
@@ -234,16 +232,14 @@ export async function captureComposeSnapshot({
 		},
 		duration: timelineEnd > 0 ? timelineEnd : 1,
 	};
-	const analysis =
-		includeAnalysis || visualAnalysis
-			? await analyzeMedia({
-					client,
-					projectId: resolvedProjectId,
-					clips: analysisClips,
-					visual: visualAnalysis,
-					signal,
-				})
-			: { beats: [], shots: [], warnings: [] as string[] };
+	const analysis = includeAnalysis
+		? await analyzeMedia({
+				client,
+				projectId: resolvedProjectId,
+				clips: analysisClips,
+				signal,
+			})
+		: { beats: [], shots: [], warnings: [] as string[] };
 	const generatedMedia = await discoverComposeGeneratedMedia({
 		client,
 		projectId: resolvedProjectId,
@@ -255,7 +251,6 @@ export async function captureComposeSnapshot({
 		query: composeResourceQuery({
 			snapshot: { captions, shots: analysis.shots },
 		}),
-		signal,
 		generatedMedia,
 	});
 	const warnings = [...analysis.warnings, ...resourceBroker.warnings];

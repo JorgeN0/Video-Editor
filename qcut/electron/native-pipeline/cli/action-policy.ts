@@ -18,7 +18,6 @@ const POLICY_SENSITIVE_OPTION_FLAGS: Array<{
 }> = [
 	{ key: "set", flag: "--set" },
 	{ key: "reveal", flag: "--reveal" },
-	{ key: "fromStdin", flag: "--from-stdin" },
 	{ key: "clear", flag: "--clear" },
 	{ key: "discard", flag: "--discard" },
 	{ key: "replace", flag: "--replace" },
@@ -35,7 +34,6 @@ const DEFAULT_ALLOW_PATTERNS = [
 	"editor:health",
 	"editor:console",
 	"editor:errors",
-	"editor:auth:token",
 	"editor:media:list",
 	"editor:media:info",
 	"editor:project:settings",
@@ -49,12 +47,6 @@ const DEFAULT_ALLOW_PATTERNS = [
 	"editor:timeline:get-selection",
 	"editor:timeline:info",
 	"editor:analyze:*",
-	"editor:transcribe:status",
-	"editor:transcribe:list-jobs",
-	"editor:generate:status",
-	"editor:generate:list-jobs",
-	"editor:generate:models",
-	"editor:generate:estimate-cost",
 	"editor:export:presets",
 	"editor:export:recommend",
 	"editor:export:status",
@@ -85,11 +77,6 @@ const DEFAULT_ALLOW_PATTERNS = [
 ];
 
 const DEFAULT_CONFIRM_PATTERNS = [
-	"editor:auth:activate",
-	"editor:auth:logout",
-	"editor:auth:token --set",
-	"editor:auth:token --from-stdin",
-	"editor:auth:token --reveal",
 	"editor:console --clear",
 	"editor:errors --clear",
 	"editor:media:delete",

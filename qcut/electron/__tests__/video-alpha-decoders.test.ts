@@ -4,6 +4,7 @@
  * black and cover every track under it.
  */
 
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -14,10 +15,7 @@ import { videoAlphaFromStream } from "../ffmpeg/video-alpha";
 import { withAlphaDecoders } from "../ffmpeg/video-alpha-probe";
 import type { VideoSource } from "../ffmpeg/types";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 
 const vp9Alpha = videoAlphaFromStream({
 	stream: { codec_name: "vp9", pix_fmt: "yuv420p", tags: { alpha_mode: "1" } },

@@ -1,6 +1,6 @@
 /**
  * DraftInteropDocumentV1 — the bidirectional semantic layer between
- * JianYing/CapCut raw drafts and QCut (JYI-001).
+ * JianYing/CapCut raw drafts and Offcut (JYI-001).
  *
  * The document is pure, versioned, JSON-serializable data. It never embeds
  * editor-core timeline types (the editor must not carry raw-draft baggage)
@@ -102,8 +102,8 @@ export interface InteropVisualKeyframe {
 }
 
 /**
- * Canvas-space visual state shared by foreign drafts and QCut. All values are
- * already in QCut conventions: pixels from canvas center, degrees clockwise
+ * Canvas-space visual state shared by foreign drafts and Offcut. All values are
+ * already in Offcut conventions: pixels from canvas center, degrees clockwise
  * on screen, 1-based scale, 0..1 opacity — source-dialect conversions (e.g.
  * JianYing's half-canvas units and counterclockwise rotation) happen in the
  * profile mappers.
@@ -120,7 +120,7 @@ export interface InteropMediaVisual {
 	>;
 }
 
-/** Static text subset shared by foreign drafts and QCut. */
+/** Static text subset shared by foreign drafts and Offcut. */
 export interface InteropText {
 	content: string;
 	fontSizePx: number;
@@ -155,7 +155,7 @@ export type InteropSegmentKind =
 	| "unknown";
 
 /**
- * Declares how a downgrade segment is approximated in QCut (L0). Admission
+ * Declares how a downgrade segment is approximated in Offcut (L0). Admission
  * into the import plan is declaration-gated: a downgrade segment without one
  * stays skipped, so every approximation is explicit and evidence-backed.
  */
@@ -167,9 +167,9 @@ export interface InteropDowngradeDeclaration {
 }
 
 /**
- * A QCut fitted filter recipe a segment-attached foreign filter maps to (L6).
- * Values are in QCut vocabulary; the source resource id stays in the foreign
- * envelope. Intensity is the QCut 0-100 scale.
+ * An Offcut fitted filter recipe a segment-attached foreign filter maps to (L6).
+ * Values are in Offcut vocabulary; the source resource id stays in the foreign
+ * envelope. Intensity is the Offcut 0-100 scale.
  */
 export interface InteropFilterPreset {
 	presetId: string;
@@ -224,8 +224,8 @@ export interface InteropSegment {
 export type InteropTransitionType = "dissolve" | "unknown";
 
 /**
- * A QCut transition preset a foreign transition maps to (L5). Values are in
- * QCut vocabulary; the source resource id stays in the foreign envelope.
+ * An Offcut transition preset a foreign transition maps to (L5). Values are in
+ * Offcut vocabulary; the source resource id stays in the foreign envelope.
  */
 export interface InteropTransitionPreset {
 	presetId: string;

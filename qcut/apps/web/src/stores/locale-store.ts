@@ -7,10 +7,19 @@ interface LocaleState {
 	setLocale: ({ locale }: { locale: AppLocale }) => void;
 }
 
+/** Follows the computer's language until the user picks one in the app. */
+export function getStartingLocale({
+	language = navigator.language,
+}: {
+	language?: string;
+} = {}): AppLocale {
+	return language?.toLowerCase().startsWith("zh") ? "zh" : "en";
+}
+
 export const useLocaleStore = create<LocaleState>()(
 	persist(
 		(set) => ({
-			locale: "zh",
+			locale: getStartingLocale(),
 			setLocale: ({ locale }) => set({ locale }),
 		}),
 		{

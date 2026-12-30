@@ -143,7 +143,7 @@ Examples of claims to reject:
 
 ## Interoperability implications
 
-For QCut import/export work, prefer documented plaintext schemas from
+For Offcut import/export work, prefer documented plaintext schemas from
 Jianying-created subdrafts and backups. Preserve unknown JSON fields and keep
 version-specific profiles. Treat encrypted current drafts as an unsupported
 input until there is a lawful, reproducible, tested interface; do not build a

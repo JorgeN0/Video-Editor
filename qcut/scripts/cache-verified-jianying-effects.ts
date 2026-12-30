@@ -14,7 +14,7 @@ function configureLocalCacheRoots(): void {
 		home,
 		"Library",
 		"Application Support",
-		"QCut",
+		"Offcut",
 		"JianyingEffectPackages"
 	);
 	process.env.QCUT_JIANYING_EFFECT_PACKAGE_ROOT ??= uniquePaths({

@@ -22,7 +22,7 @@ vi.mock("../ffmpeg/video-preview-proxy.js", () => ({
 }));
 
 vi.mock("../screen-recording-handler/path-utils.js", () => ({
-	getRecordingsDir: () => "/mock/videos/QCut Recordings",
+	getRecordingsDir: () => "/mock/videos/Offcut Recordings",
 }));
 
 import {
@@ -47,9 +47,9 @@ describe("app maintenance handlers", () => {
 	it("reports the four storage locations", () => {
 		expect(getAppStorageInfo()).toEqual({
 			drafts: path.join("/mock/userData", "projects"),
-			projects: path.join("/mock/documents", "QCut", "Projects"),
-			recordings: "/mock/videos/QCut Recordings",
-			exports: path.join("/mock/documents", "QCut", "Exports"),
+			projects: path.join("/mock/documents", "Offcut", "Projects"),
+			recordings: "/mock/videos/Offcut Recordings",
+			exports: path.join("/mock/documents", "Offcut", "Exports"),
 		});
 	});
 

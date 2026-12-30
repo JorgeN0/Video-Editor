@@ -129,7 +129,7 @@ export async function resolveJianyingSaliencyBridge() {
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"jianying-saliency-script-bridge",
 		fingerprint,
 		JIANYING_SALIENCY_BRIDGE_FILE_NAME

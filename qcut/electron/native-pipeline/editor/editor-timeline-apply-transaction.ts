@@ -12,7 +12,7 @@ import {
 	type TimelineSnapshot,
 } from "./editor-timeline-manifest.js";
 
-/** QCut ends a transaction nobody extended after this long (its own cap). */
+/** Offcut ends a transaction nobody extended after this long (its own cap). */
 export const MAX_TRANSACTION_TIMEOUT_MS = 5 * 60_000;
 const BASE_TIMEOUT_MS = 60_000;
 const PER_ELEMENT_MS = 1_000;
@@ -20,10 +20,10 @@ const PER_TRACK_MS = 1_000;
 const PER_MEGABYTE_MS = 2_000;
 
 /**
- * How long the apply's transaction may stay open. QCut's default is 30 s,
+ * How long the apply's transaction may stay open. Offcut's default is 30 s,
  * which a programme-length manifest outlives: the editor then rolled the
  * timeline back under the apply and the next request found its track gone.
- * The allowance grows with what the manifest asks for, up to QCut's cap.
+ * The allowance grows with what the manifest asks for, up to Offcut's cap.
  */
 export function applyTransactionTimeoutMs({
 	manifest,
@@ -67,7 +67,7 @@ export interface ApplyRollbackOutcome {
 	rolledBack: boolean;
 	/** How that is known, or why it is not. */
 	rollback: {
-		/** `requested`: this command rolled it back. `timeout`: QCut did, when the transaction expired. */
+		/** `requested`: this command rolled it back. `timeout`: Offcut did, when the transaction expired. */
 		by: "requested" | "timeout" | "none";
 		transactionState?: string;
 		/** The timeline read after the failure matched the one read before the apply. */
@@ -89,7 +89,7 @@ function messageOf(error: unknown): string {
 
 /**
  * Ends the apply's transaction after a failure and reports what the
- * timeline is now. A rollback QCut accepts settles it. When QCut refuses
+ * timeline is now. A rollback Offcut accepts settles it. When Offcut refuses
  * (the transaction already ended, usually by its timeout), the timeline is
  * read back and compared with the one read before the apply, so
  * `rolledBack` says what is there instead of whether one request worked.
@@ -123,9 +123,9 @@ export async function rollbackFailedApply({
 		}
 		// An orphaned transaction is dropped where it stands, nothing restored.
 		notRestored =
-			"QCut no longer tracked the transaction and ended it without restoring the timeline";
+			"Offcut no longer tracked the transaction and ended it without restoring the timeline";
 	} catch (rollbackError) {
-		notRestored = `QCut refused the rollback: ${messageOf(rollbackError)}`;
+		notRestored = `Offcut refused the rollback: ${messageOf(rollbackError)}`;
 	}
 
 	let status: TransactionStatus | undefined;
@@ -141,7 +141,7 @@ export async function rollbackFailedApply({
 			rollback: {
 				by: "none",
 				transactionState,
-				detail: `${notRestored}. End it with \`qcut editor transaction rollback --transaction-id ${transactionId}\`.`,
+				detail: `${notRestored}. End it with \`offcut editor transaction rollback --transaction-id ${transactionId}\`.`,
 			},
 		};
 	}
@@ -184,7 +184,7 @@ export async function rollbackFailedApply({
 }
 
 /**
- * The apply's own error, with the cause in front when QCut ended the
+ * The apply's own error, with the cause in front when Offcut ended the
  * transaction first: what failed after that ("Track not found: …") is only
  * the first request to meet the rolled-back timeline.
  */
@@ -200,7 +200,7 @@ export function describeApplyFailure({
 	if (outcome?.rollback.transactionState !== "timedOut") return message;
 	const seconds = Math.round(timeoutMs / 1000);
 	const state = outcome.rolledBack
-		? "QCut rolled the timeline back to what it was before the apply"
-		: "QCut ended the transaction, but the timeline could not be confirmed as rolled back; read it before applying again";
+		? "Offcut rolled the timeline back to what it was before the apply"
+		: "Offcut ended the transaction, but the timeline could not be confirmed as rolled back; read it before applying again";
 	return `The apply ran past its ${seconds} s timeline transaction (the manifest is too large or the editor too busy to finish in that time). ${state}. The request that failed after that: ${message}`;
 }

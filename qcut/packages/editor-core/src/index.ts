@@ -1,5 +1,5 @@
 /**
- * @qcut/editor-core — Platform-agnostic editor domain logic for QCut.
+ * @qcut/editor-core — Platform-agnostic editor domain logic for Offcut.
  *
  * This package contains:
  * - Domain types (timeline, project, editor, captions)

@@ -127,7 +127,7 @@ describe("CapCut 8.1 static mask mapping", () => {
 		);
 	});
 
-	it("maps QCut ellipse geometry to the verified Circle resource", () => {
+	it("maps Offcut ellipse geometry to the verified Circle resource", () => {
 		const material = mapStaticMediaMaskToCapCut81({
 			elementId: "element-2",
 			mask: createMask({

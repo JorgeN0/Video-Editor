@@ -1,4 +1,4 @@
-export const DEFAULT_QCUT_API_PORT = 8765;
+export const DEFAULT_QCUT_API_PORT = 8795;
 
 export interface QCutRuntimeEndpoint {
 	host: "127.0.0.1";

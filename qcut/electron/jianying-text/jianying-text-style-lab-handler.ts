@@ -37,10 +37,6 @@ import {
 } from "./jianying-text-package-ownership.js";
 import { isDiscoverableJianyingTextCatalogEntry } from "./jianying-text-style-discovery.js";
 import { readJianyingTextStyleCoverImage } from "./jianying-text-style-cover-cache.js";
-import {
-	attachJianyingTextStyleCoverUrls,
-	resolveJianyingTextStyleCoverUrls,
-} from "./jianying-text-style-cover-metadata.js";
 import { readJianyingTextStyleGeneratedCover } from "./jianying-text-style-generated-cover.js";
 import { classifyLocalJianyingTextStyles } from "./jianying-text-style-local-categories.js";
 import {
@@ -94,11 +90,6 @@ export interface SetupJianyingTextStyleLabIPCOptions {
 	}: {
 		references: JianyingTextStyleCatalogEntry[];
 	}) => Promise<Map<string, JianyingTextPackageOwnership>>;
-	resolveCoverUrls?: ({
-		references,
-	}: {
-		references: JianyingTextStyleCatalogEntry[];
-	}) => Promise<Map<string, string>>;
 	readCover?: ({
 		entry,
 	}: {
@@ -106,10 +97,8 @@ export interface SetupJianyingTextStyleLabIPCOptions {
 	}) => Promise<Buffer>;
 	readCachedCover?: ({
 		entry,
-		sourceUrl,
 	}: {
 		entry: JianyingTextStyleCatalogEntry;
-		sourceUrl: string;
 	}) => Promise<JianyingCachedImage>;
 	readGeneratedCover?: ({
 		entry,
@@ -177,7 +166,7 @@ function requireCatalogEntry({
 	const entry = catalog.entries.find(
 		(candidate) => candidate.styleId === styleId
 	);
-	if (!entry) throw new Error("QCut 私有备份中没有找到该花字样式");
+	if (!entry) throw new Error("Offcut 私有备份中没有找到该花字样式");
 	return entry;
 }
 
@@ -210,26 +199,11 @@ export function setupJianyingTextStyleLabIPC({
 			projectRoot: archive.projectEvidenceRoot,
 		});
 	},
-	resolveCoverUrls = async ({ references }) => {
-		const archive = await ensureQCutJianyingTextPrivateArchive();
-		return resolveJianyingTextStyleCoverUrls({
-			references,
-			databaseRoot: archive.databaseRoot,
-		});
-	},
 	readCover = readJianyingTextStyleCover,
-	readCachedCover = async ({ entry, sourceUrl }) => {
+	readCachedCover = async ({ entry }) => {
 		const archive = await ensureQCutJianyingTextPrivateArchive();
 		return readJianyingTextStyleCoverImage({
 			cacheRoot: path.join(archive.archiveRoot, "Covers"),
-			produceFallback: async () =>
-				(
-					await readJianyingTextStyleGeneratedCover({
-						cacheRoot: path.join(archive.archiveRoot, "Covers"),
-						entry,
-					})
-				).bytes,
-			sourceUrl,
 			styleId: entry.styleId,
 		});
 	},
@@ -254,26 +228,21 @@ export function setupJianyingTextStyleLabIPC({
 		null;
 	let snapshotPromise: Promise<JianyingTextLabSnapshot | null> | null = null;
 	let snapshotWriteQueued = false;
-	const readRemoteCoverWithGeneratedFallback = async ({
+	const readCachedCoverWithGeneratedFallback = async ({
 		entry,
-		sourceUrl,
 	}: {
 		entry: JianyingTextStyleCatalogEntry;
-		sourceUrl: string;
 	}) => {
 		try {
-			return await readCachedCover({ entry, sourceUrl });
-		} catch (error) {
-			if (!entry.runtimeReference) throw error;
+			return await readCachedCover({ entry });
+		} catch {
 			return readGeneratedCover({ entry });
 		}
 	};
 	const selectCover = async ({
 		entry,
-		remoteCoverUrl,
 	}: {
 		entry: JianyingTextStyleCatalogEntry;
-		remoteCoverUrl: string | undefined;
 	}) => {
 		if (entry.coverPath) {
 			return {
@@ -281,13 +250,9 @@ export function setupJianyingTextStyleLabIPC({
 				mimeType: "image/png" as const,
 			};
 		}
-		if (remoteCoverUrl) {
-			return readRemoteCoverWithGeneratedFallback({
-				entry,
-				sourceUrl: remoteCoverUrl,
-			});
+		if (entry.runtimeReference) {
+			return readCachedCoverWithGeneratedFallback({ entry });
 		}
-		if (entry.runtimeReference) return readGeneratedCover({ entry });
 		return null;
 	};
 	const loadSnapshot = () => {
@@ -342,17 +307,10 @@ export function setupJianyingTextStyleLabIPC({
 			const ownershipCandidates = catalog.entries.filter(
 				({ styleId }) => !resolvedMetadata.metadata.has(styleId)
 			);
-			const coverUrlCandidates = catalog.entries.filter(
-				({ hasCover }) => !hasCover
-			);
-			const [ownership, coverUrls] = await Promise.all([
+			const ownership =
 				ownershipCandidates.length > 0
-					? resolveOwnership({ references: ownershipCandidates })
-					: Promise.resolve(new Map<string, JianyingTextPackageOwnership>()),
-				coverUrlCandidates.length > 0
-					? resolveCoverUrls({ references: coverUrlCandidates })
-					: Promise.resolve(new Map<string, string>()),
-			]);
+					? await resolveOwnership({ references: ownershipCandidates })
+					: new Map<string, JianyingTextPackageOwnership>();
 			const entries = catalog.entries.filter((entry) =>
 				isDiscoverableJianyingTextCatalogEntry({
 					entry,
@@ -365,11 +323,7 @@ export function setupJianyingTextStyleLabIPC({
 				ownership,
 				resolvedMetadata,
 			});
-			const metadata = attachJianyingTextStyleCoverUrls({
-				coverUrls,
-				metadata: classifiedMetadata.metadata,
-			});
-			const { categories, categoryGroups } = classifiedMetadata;
+			const { metadata, categories, categoryGroups } = classifiedMetadata;
 			return {
 				catalog: {
 					...catalog,
@@ -477,12 +431,9 @@ export function setupJianyingTextStyleLabIPC({
 		): Promise<JianyingTextStyleLabCoverResult> => {
 			assertTrustedMainFrame({ event, mainWindow: getMainWindow() });
 			const { styleId } = parseCoverRequest({ request });
-			const { catalog, metadata } = await readCatalog({ refresh: false });
+			const { catalog } = await readCatalog({ refresh: false });
 			const entry = requireCatalogEntry({ catalog, styleId });
-			const cover = await selectCover({
-				entry,
-				remoteCoverUrl: metadata.get(styleId)?.coverUrl,
-			});
+			const cover = await selectCover({ entry });
 			if (!cover) throw new Error("本机花字缓存没有缩略图");
 			return {
 				styleId,

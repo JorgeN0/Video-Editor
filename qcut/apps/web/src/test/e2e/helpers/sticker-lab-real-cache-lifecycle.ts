@@ -109,7 +109,7 @@ export async function findAvailableEditorApiPort({
 		server.close((error) => (error ? reject(error) : resolve()));
 	});
 	if (!address || typeof address === "string") {
-		throw new Error("Could not allocate a unique QCut editor API port");
+		throw new Error("Could not allocate a unique Offcut editor API port");
 	}
 	return address.port;
 }

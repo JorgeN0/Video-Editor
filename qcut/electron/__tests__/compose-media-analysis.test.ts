@@ -44,32 +44,14 @@ describe("Compose media analysis", () => {
 				return {
 					scenes: [{ timestamp: 0 }, { timestamp: 4 }, { timestamp: 9 }],
 				};
-			return {
-				frames: [
-					{
-						timestamp: 2,
-						description: "Opening shot",
-						objects: ["stage"],
-						mood: "calm",
-						composition: "wide",
-					},
-					{
-						timestamp: 4,
-						description: "Close-up",
-						objects: [],
-						mood: "calm",
-						composition: "centered",
-					},
-				],
-			};
+			return {};
 		});
 		const result = await analyzeComposeMedia({
 			client: { post } as unknown as EditorApiClient,
 			projectId: "project",
 			clips: [clip(), clip({ id: "repeat", startTime: 10, muted: true })],
-			visual: true,
 		});
-		expect(post).toHaveBeenCalledTimes(3);
+		expect(post).toHaveBeenCalledTimes(2);
 		expect(result.beats.map(({ timestamp }) => timestamp)).toEqual([4, 5]);
 		expect(
 			result.shots.map(({ startTime, duration }) => [startTime, duration])
@@ -79,10 +61,9 @@ describe("Compose media analysis", () => {
 			[10, 1],
 			[11, 2],
 		]);
-		expect(result.shots[0].label).toContain("Opening shot");
 		expect(result.warnings).toEqual([]);
 	});
-	it("does not call vision by default and reports unavailable analysis without leaking paths", async () => {
+	it("reports unavailable analysis without leaking paths", async () => {
 		const post = vi.fn().mockRejectedValue(new Error("/private/secret.mp4"));
 		const result = await analyzeComposeMedia({
 			client: { post } as unknown as EditorApiClient,

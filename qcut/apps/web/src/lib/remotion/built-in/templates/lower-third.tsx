@@ -290,7 +290,7 @@ export const LowerThird: React.FC<Partial<LowerThirdProps>> = ({
 // ============================================================================
 
 /**
- * Lower Third template component definition for QCut
+ * Lower Third template component definition for Offcut
  */
 export const LowerThirdDefinition: RemotionComponentDefinition = {
 	id: "built-in-lower-third",

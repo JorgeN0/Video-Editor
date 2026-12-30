@@ -28,7 +28,7 @@ export function useJianyingTextStyleLab({ enabled }: { enabled: boolean }) {
 			setState({
 				checking: false,
 				result: EMPTY_RESULT,
-				error: "花字实验室仅在 QCut 桌面版中可用",
+				error: "花字实验室仅在 Offcut 桌面版中可用",
 			});
 			return null;
 		}

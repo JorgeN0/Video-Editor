@@ -216,9 +216,6 @@ describe("text template registry", () => {
 		expect(
 			TEXT_TEMPLATE_DEFINITIONS.some((definition) => definition.premium)
 		).toBe(true);
-		expect(
-			TEXT_TEMPLATE_DEFINITIONS.some((definition) => definition.downloaded)
-		).toBe(true);
 		for (const definition of TEXT_TEMPLATE_DEFINITIONS) {
 			expect(definition.variantId.length).toBeGreaterThan(0);
 			expect(definition.keywords.length).toBeGreaterThanOrEqual(5);

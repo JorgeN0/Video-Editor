@@ -426,7 +426,7 @@ export function createVlogPaths({
 }
 
 export function renderUsage(): string {
-	return `QCut Vlog
+	return `Offcut Vlog
 
 Usage:
   bun scripts/main.ts <video> [options]

@@ -364,7 +364,7 @@ it.runIf(process.platform === "darwin")(
 			root,
 			"Library",
 			"Application Support",
-			"QCut",
+			"Offcut",
 			"TransitionMedia",
 			"v1"
 		);

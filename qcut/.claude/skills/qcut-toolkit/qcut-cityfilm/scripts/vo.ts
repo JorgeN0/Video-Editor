@@ -1,7 +1,7 @@
 /**
  * Batch emotional narration for the city-film workflow.
  *
- * Each cue is spoken by ByteDance Seed Audio through the QCut pipeline CLI
+ * Each cue is spoken by ByteDance Seed Audio through the Offcut pipeline CLI
  * (`bun run pipeline gen tts -m seed_audio -t "<text>" -o <dir>`), which always
  * writes `<dir>/speech.mp3`. Emotion is steered by prefixing the copy with the
  * act's parenthesised directive in the copy's own language — the plain prompt
@@ -80,7 +80,7 @@ export interface VoBatchOptions {
 	force?: boolean;
 	/** Executable that fronts `run pipeline ...`; defaults to Bun. */
 	executable?: string;
-	/** Must be the QCut repository root so `bun run pipeline` resolves. */
+	/** Must be the Offcut repository root so `bun run pipeline` resolves. */
 	cwd?: string;
 	/** Parent directory for the per-job scratch dirs. */
 	tempRoot?: string;

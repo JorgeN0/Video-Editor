@@ -76,7 +76,7 @@ async function findAvailablePort(): Promise<number> {
 	const address = server.address();
 	if (!address || typeof address === "string") {
 		server.close();
-		throw new Error("Could not allocate a QCut E2E API port");
+		throw new Error("Could not allocate an Offcut E2E API port");
 	}
 	await new Promise<void>((resolve, reject) => {
 		server.close((error) => (error ? reject(error) : resolve()));
@@ -113,7 +113,7 @@ function parseCliEnvelopes({ stdout }: { stdout: string }): CliEnvelope[] {
 		.map((document) => document.trim())
 		.filter(Boolean);
 	if (documents.length === 0) {
-		throw new Error(`QCut CLI produced no JSON: ${stdout}`);
+		throw new Error(`Offcut CLI produced no JSON: ${stdout}`);
 	}
 	return documents.map((document) => JSON.parse(document) as CliEnvelope);
 }
@@ -140,7 +140,7 @@ function runQCutCLI({
 			(error, stdout, stderr) => {
 				if (error) {
 					reject(
-						new Error(`QCut CLI failed: ${stderr || stdout || error.message}`)
+						new Error(`Offcut CLI failed: ${stderr || stdout || error.message}`)
 					);
 					return;
 				}
@@ -343,7 +343,7 @@ test.describe("Local video lab real-person CLI and UI", () => {
 		await createTestProject(page, "Media Lab Real Person E2E");
 		const projectId = projectIdFromPage({ page });
 		const apiPort = await electronApp.evaluate(
-			() => process.env.QCUT_API_PORT ?? "8765"
+			() => process.env.QCUT_API_PORT ?? "8795"
 		);
 		const projectSettings = await runQCutCLI({
 			apiPort,

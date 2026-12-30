@@ -7,15 +7,10 @@ vi.mock("../claude/handlers/claude-scene-handler.js", () => ({
 	detectScenes: vi.fn(),
 	inspectSceneEngines: vi.fn(),
 }));
-vi.mock("../claude/handlers/claude-analyze-handler.js", () => ({}));
-vi.mock("../claude/handlers/claude-transcribe-handler.js", () => ({}));
-vi.mock("../claude/handlers/claude-vision-handler.js", () => ({}));
 vi.mock("../claude/handlers/claude-filler-handler.js", () => ({}));
 vi.mock("../claude/handlers/claude-beats-handler.js", () => ({}));
 vi.mock("../claude/handlers/claude-cuts-handler.js", () => ({}));
 vi.mock("../claude/handlers/claude-range-handler.js", () => ({}));
-vi.mock("../claude/handlers/claude-auto-edit-handler.js", () => ({}));
-vi.mock("../claude/handlers/claude-suggest-handler.js", () => ({}));
 vi.mock("../claude/handlers/claude-media-handler.js", () => ({}));
 vi.mock("../claude/http/claude-http-search-routes.js", () => ({}));
 vi.mock("../claude/http/claude-http-meta-routes.js", () => ({}));

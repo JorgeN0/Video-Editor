@@ -68,14 +68,14 @@ export interface QCutImportBundleV1 {
 	document: DraftInteropDocumentV1;
 	timelinePlan: QCutImportTimelinePlanV1;
 	resourceStaging: QCutImportBundleResourceStaging[];
-	/** Deterministic semantic-id → QCut entity id mapping. */
+	/** Deterministic semantic-id → Offcut entity id mapping. */
 	internalIdBySemanticId: Record<string, string>;
 }
 
 export const QCUT_IMPORT_BUNDLE_DIGEST_PLACEHOLDER = "0".repeat(64);
 
 /**
- * Deterministic QCut entity id for an imported semantic node. Pure, shared
+ * Deterministic Offcut entity id for an imported semantic node. Pure, shared
  * by runtime and renderer, and stable for a given (seed, semanticId) pair —
  * re-planning the same source yields the same internal ids.
  */

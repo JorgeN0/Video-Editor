@@ -110,11 +110,7 @@ export function MediaTrackingProperties({
 					...mask.tracking,
 					direction,
 					status: "processing",
-					source: useMotionRuntime
-						? "jianying-bingo"
-						: mask.type === "person"
-							? "mediapipe"
-							: "sam3",
+					source: useMotionRuntime ? "jianying-bingo" : "mediapipe",
 					progress: 0,
 					anchorFrame: currentFrame,
 					error: undefined,
@@ -193,7 +189,7 @@ export function MediaTrackingProperties({
 						<SelectItem value="jianying-bingo">
 							本机研究运行时 · Bingo 11.3
 						</SelectItem>
-						<SelectItem value="qcut-mask">QCut 蒙版分割</SelectItem>
+						<SelectItem value="qcut-mask">Offcut 蒙版分割</SelectItem>
 					</SelectContent>
 				</Select>
 				{solver === "jianying-bingo" ? (
@@ -220,7 +216,7 @@ export function MediaTrackingProperties({
 					</div>
 				) : (
 					<p className="text-[10px] leading-4 text-muted-foreground">
-						人物使用本机分割，其他蒙版转到分割工作区继续分析。
+						人物蒙版使用本机分割；其他蒙版仅支持本机研究运行时。
 					</p>
 				)}
 			</div>
@@ -255,63 +251,65 @@ export function MediaTrackingProperties({
 									{correctionCount({ mask })} 个修正帧
 								</span>
 							</div>
-							<MediaMaskTrackingControls
-								mask={mask}
-								onTrack={
-									solver === "jianying-bingo" && !motionRuntimeAvailable
-										? undefined
-										: (direction) => launchTracking({ mask, direction })
-								}
-								onPause={() => {
-									void cancelActiveMaskTracking({
-										elementId,
-										maskId: mask.id,
-									});
-									patchMask({
-										mask,
-										updates: updateMaskTrackingStatus({
-											mask,
-											status: "paused",
-										}),
-									});
-								}}
-								onResume={async () => {
-									const direction = mask.tracking?.direction ?? "both";
-									patchMask({
-										mask,
-										updates: updateMaskTrackingStatus({
-											mask,
-											status: "processing",
-											progress: mask.tracking?.progress ?? 0,
-										}),
-									});
-									if (
-										await resumeActiveMaskTracking({
+							{solver === "qcut-mask" && mask.type !== "person" ? null : (
+								<MediaMaskTrackingControls
+									mask={mask}
+									onTrack={
+										solver === "jianying-bingo" && !motionRuntimeAvailable
+											? undefined
+											: (direction) => launchTracking({ mask, direction })
+									}
+									onPause={() => {
+										void cancelActiveMaskTracking({
 											elementId,
 											maskId: mask.id,
-										})
-									) {
-										return;
-									}
-									launchTracking({
-										mask,
-										direction,
-										solverOverride:
-											mask.tracking?.source === "jianying-bingo"
-												? "jianying-bingo"
-												: "qcut-mask",
-									});
-								}}
-								onFixFrame={() =>
-									patchMask({
-										mask,
-										updates: addMaskTrackingCorrectionKeyframes({
+										});
+										patchMask({
 											mask,
-											frame: currentFrame,
-										}),
-									})
-								}
-							/>
+											updates: updateMaskTrackingStatus({
+												mask,
+												status: "paused",
+											}),
+										});
+									}}
+									onResume={async () => {
+										const direction = mask.tracking?.direction ?? "both";
+										patchMask({
+											mask,
+											updates: updateMaskTrackingStatus({
+												mask,
+												status: "processing",
+												progress: mask.tracking?.progress ?? 0,
+											}),
+										});
+										if (
+											await resumeActiveMaskTracking({
+												elementId,
+												maskId: mask.id,
+											})
+										) {
+											return;
+										}
+										launchTracking({
+											mask,
+											direction,
+											solverOverride:
+												mask.tracking?.source === "jianying-bingo"
+													? "jianying-bingo"
+													: "qcut-mask",
+										});
+									}}
+									onFixFrame={() =>
+										patchMask({
+											mask,
+											updates: addMaskTrackingCorrectionKeyframes({
+												mask,
+												frame: currentFrame,
+											}),
+										})
+									}
+								/>
+							)}
 						</div>
 					))}
 				</div>

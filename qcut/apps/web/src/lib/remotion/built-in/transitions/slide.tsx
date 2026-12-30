@@ -180,7 +180,7 @@ export const Slide: React.FC<Partial<SlideProps>> = ({
 // ============================================================================
 
 /**
- * Slide transition component definition for QCut
+ * Slide transition component definition for Offcut
  */
 export const SlideDefinition: RemotionComponentDefinition = {
 	id: "built-in-slide-transition",

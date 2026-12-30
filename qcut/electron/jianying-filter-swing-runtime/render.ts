@@ -117,7 +117,7 @@ export async function createJianyingFilterSwingRenderSession({
 	}
 	const hostPath = await resolveJianyingPortraitAdjustmentHost();
 	if (!hostPath)
-		throw new Error("QCut native Swing filter host is unavailable");
+		throw new Error("Offcut native Swing filter host is unavailable");
 	const temporaryDirectory = await mkdtemp(
 		path.join(os.tmpdir(), "qcut-jianying-filter-swing-")
 	);

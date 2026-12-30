@@ -2,7 +2,7 @@
  * Locates or compiles the native shot-split bridge
  * (`research/jianying-shot-split-probe/shot-split-bridge.mm`) for the verified
  * private runtime. The binary is cached per source/runtime fingerprint under
- * `~/Library/Caches/QCut/JianyingShotSplitBridge`.
+ * `~/Library/Caches/Offcut/JianyingShotSplitBridge`.
  */
 
 import { execFile } from "node:child_process";
@@ -133,7 +133,7 @@ export async function resolveJianyingShotSplitBridge({
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"JianyingShotSplitBridge",
 		fingerprint,
 		JIANYING_SHOT_SPLIT_BRIDGE_FILE_NAME

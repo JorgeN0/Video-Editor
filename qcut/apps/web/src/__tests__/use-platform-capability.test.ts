@@ -32,7 +32,6 @@ describe("use-platform-capability", () => {
 		expect(PlatformCapability.Storage).toBeDefined();
 		expect(PlatformCapability.Theme).toBeDefined();
 		expect(PlatformCapability.Shell).toBeDefined();
-		expect(PlatformCapability.ApiKeys).toBeDefined();
 	});
 
 	it("PlatformCapability has expected desktop-only capabilities", () => {

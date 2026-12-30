@@ -7,13 +7,10 @@
 import { describe, it, expect } from "vitest";
 import {
 	CLI_PROVIDERS,
-	DEFAULT_OPENROUTER_MODELS,
 	getProviderConfig,
 	providerRequiresApiKey,
-	getDefaultOpenRouterModel,
 	type CliProvider,
 	type CliProviderConfig,
-	type OpenRouterModel,
 } from "../cli-provider";
 
 // ============================================================================
@@ -23,7 +20,6 @@ import {
 describe("CLI_PROVIDERS", () => {
 	it("should have all required providers defined", () => {
 		expect(CLI_PROVIDERS).toHaveProperty("gemini");
-		expect(CLI_PROVIDERS).toHaveProperty("openrouter");
 		expect(CLI_PROVIDERS).toHaveProperty("codex");
 		expect(CLI_PROVIDERS).toHaveProperty("claude");
 		expect(CLI_PROVIDERS).toHaveProperty("shell");
@@ -47,29 +43,6 @@ describe("CLI_PROVIDERS", () => {
 
 		it("should not support skill flag (uses prompt injection)", () => {
 			expect(gemini.supportsSkillFlag).toBe(false);
-		});
-	});
-
-	describe("openrouter provider", () => {
-		const openrouter = CLI_PROVIDERS.openrouter;
-
-		it("should have correct id and name", () => {
-			expect(openrouter.id).toBe("openrouter");
-			expect(openrouter.name).toBe("OpenRouter Agent");
-		});
-
-		it("should require API key", () => {
-			expect(openrouter.requiresApiKey).toBe(true);
-			expect(openrouter.apiKeyEnvVar).toBe("OPENROUTER_API_KEY");
-		});
-
-		it("should have a valid command", () => {
-			expect(openrouter.command).toBe("npx open-codex");
-		});
-
-		it("should support skill flag", () => {
-			expect(openrouter.supportsSkillFlag).toBe(true);
-			expect(openrouter.skillFlagFormat).toBe("--project-doc");
 		});
 	});
 
@@ -135,63 +108,6 @@ describe("CLI_PROVIDERS", () => {
 });
 
 // ============================================================================
-// OpenRouter Models Tests
-// ============================================================================
-
-describe("DEFAULT_OPENROUTER_MODELS", () => {
-	it("should have at least 6 default models", () => {
-		expect(DEFAULT_OPENROUTER_MODELS.length).toBeGreaterThanOrEqual(6);
-	});
-
-	it("should have MiniMax M2.1 as first model (default)", () => {
-		expect(DEFAULT_OPENROUTER_MODELS[0].id).toBe("minimax/minimax-m2.1");
-		expect(DEFAULT_OPENROUTER_MODELS[0].name).toBe("MiniMax M2.1");
-	});
-
-	it("should have all required fields in each model", () => {
-		const requiredFields: (keyof OpenRouterModel)[] = [
-			"id",
-			"name",
-			"provider",
-			"contextLength",
-			"pricing",
-		];
-
-		for (const model of DEFAULT_OPENROUTER_MODELS) {
-			for (const field of requiredFields) {
-				expect(model).toHaveProperty(field);
-			}
-
-			// Validate pricing structure
-			expect(model.pricing).toHaveProperty("prompt");
-			expect(model.pricing).toHaveProperty("completion");
-			expect(typeof model.pricing.prompt).toBe("number");
-			expect(typeof model.pricing.completion).toBe("number");
-		}
-	});
-
-	it("should have positive context lengths", () => {
-		for (const model of DEFAULT_OPENROUTER_MODELS) {
-			expect(model.contextLength).toBeGreaterThan(0);
-		}
-	});
-
-	it("should have valid model ID format (org/model)", () => {
-		for (const model of DEFAULT_OPENROUTER_MODELS) {
-			expect(model.id).toMatch(/^[\w-]+\/[\w.-]+$/);
-		}
-	});
-
-	it("should include models from multiple providers", () => {
-		const providers = new Set(DEFAULT_OPENROUTER_MODELS.map((m) => m.provider));
-		expect(providers.size).toBeGreaterThan(1);
-		expect(providers).toContain("Anthropic");
-		expect(providers).toContain("OpenAI");
-		expect(providers).toContain("Google");
-	});
-});
-
-// ============================================================================
 // Utility Function Tests
 // ============================================================================
 
@@ -208,12 +124,6 @@ describe("getProviderConfig", () => {
 		expect(config.name).toBe("OpenAI Codex CLI");
 	});
 
-	it("should return correct config for OpenRouter Agent", () => {
-		const config = getProviderConfig("openrouter");
-		expect(config.id).toBe("openrouter");
-		expect(config.name).toBe("OpenRouter Agent");
-	});
-
 	it("should return correct config for shell", () => {
 		const config = getProviderConfig("shell");
 		expect(config.id).toBe("shell");
@@ -222,7 +132,6 @@ describe("getProviderConfig", () => {
 
 	it("should return same object as CLI_PROVIDERS", () => {
 		expect(getProviderConfig("gemini")).toBe(CLI_PROVIDERS.gemini);
-		expect(getProviderConfig("openrouter")).toBe(CLI_PROVIDERS.openrouter);
 		expect(getProviderConfig("codex")).toBe(CLI_PROVIDERS.codex);
 		expect(getProviderConfig("shell")).toBe(CLI_PROVIDERS.shell);
 	});
@@ -233,28 +142,12 @@ describe("providerRequiresApiKey", () => {
 		expect(providerRequiresApiKey("gemini")).toBe(false);
 	});
 
-	it("should return true for OpenRouter Agent", () => {
-		expect(providerRequiresApiKey("openrouter")).toBe(true);
-	});
-
 	it("should return false for official Codex CLI", () => {
 		expect(providerRequiresApiKey("codex")).toBe(false);
 	});
 
 	it("should return false for shell", () => {
 		expect(providerRequiresApiKey("shell")).toBe(false);
-	});
-});
-
-describe("getDefaultOpenRouterModel", () => {
-	it("should return the default OpenRouter model ID", () => {
-		const defaultModel = getDefaultOpenRouterModel();
-		expect(defaultModel).toBe("anthropic/claude-sonnet-4");
-	});
-
-	it("should return a valid OpenRouter model ID", () => {
-		const defaultModel = getDefaultOpenRouterModel();
-		expect(defaultModel).toMatch(/^[\w-]+\/[\w.-]+$/);
 	});
 });
 
@@ -267,7 +160,6 @@ describe("Type Safety", () => {
 		// These should all be valid CliProvider values
 		const validProviders: CliProvider[] = [
 			"gemini",
-			"openrouter",
 			"codex",
 			"claude",
 			"shell",
@@ -281,7 +173,6 @@ describe("Type Safety", () => {
 	it("should have matching provider IDs as keys and values", () => {
 		const providers: CliProvider[] = [
 			"gemini",
-			"openrouter",
 			"codex",
 			"claude",
 			"shell",

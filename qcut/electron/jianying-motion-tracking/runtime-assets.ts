@@ -72,7 +72,7 @@ export function privateRuntimeBase() {
 		os.homedir(),
 		"Library",
 		"Application Support",
-		"QCut",
+		"Offcut",
 		"PrivateRuntimes"
 	);
 }

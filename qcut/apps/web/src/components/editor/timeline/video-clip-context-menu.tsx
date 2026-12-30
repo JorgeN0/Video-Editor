@@ -2,7 +2,6 @@ import type { MouseEventHandler } from "react";
 import {
 	AudioLines,
 	Camera,
-	Captions,
 	Check,
 	Clapperboard,
 	CircleOff,
@@ -18,7 +17,6 @@ import {
 	Gauge,
 	Link2,
 	Link2Off,
-	Music,
 	Palette,
 	RefreshCw,
 	Rewind,
@@ -29,7 +27,6 @@ import {
 	Sparkles,
 	SplitSquareHorizontal,
 	Trash2,
-	WandSparkles,
 } from "lucide-react";
 import { invokeAction } from "@/constants/actions";
 import {
@@ -128,12 +125,6 @@ interface VideoClipMenuActions {
 	keepRight: MouseEventHandler<HTMLDivElement>;
 	/** Split the clip by shots with the given engine ("auto" picks the best available). */
 	smartShotSplit: (engine: ShotSplitEngineChoice) => void;
-	openAiTextVideo: MouseEventHandler<HTMLDivElement>;
-	openAiImageVideo: MouseEventHandler<HTMLDivElement>;
-	openAiAudio: MouseEventHandler<HTMLDivElement>;
-	review: MouseEventHandler<HTMLDivElement>;
-	openSmartSpeech: MouseEventHandler<HTMLDivElement>;
-	recognizeSpeech: MouseEventHandler<HTMLDivElement>;
 	openVoiceSeparation: MouseEventHandler<HTMLDivElement>;
 	separateAudio: MouseEventHandler<HTMLDivElement>;
 	exportClip: MouseEventHandler<HTMLDivElement>;
@@ -163,16 +154,6 @@ interface MulticamClipOption {
 	id: string;
 	name: string;
 	active: boolean;
-}
-
-function LimitedBadge() {
-	const { t } = useTranslation();
-
-	return (
-		<span className="rounded-sm bg-cyan-500/15 px-1 py-0.5 text-[9px] font-medium text-cyan-600 dark:text-cyan-300">
-			{t("timeline.menu.test")}
-		</span>
-	);
 }
 
 export function VideoClipContextMenu({
@@ -282,32 +263,6 @@ export function VideoClipContextMenu({
 			/>
 			<ContextMenuSub>
 				<ContextMenuSubTrigger>
-					<WandSparkles />
-					{t("timeline.menu.aiGenerate")}
-				</ContextMenuSubTrigger>
-				<ContextMenuSubContent className="w-56">
-					<ContextMenuItem onClick={actions.openAiTextVideo}>
-						<Sparkles />
-						{t("timeline.menu.textToVideo")}
-					</ContextMenuItem>
-					<ContextMenuItem onClick={actions.openAiImageVideo}>
-						<Sparkles />
-						{t("timeline.menu.imageToVideo")}
-					</ContextMenuItem>
-					<ContextMenuItem onClick={actions.openAiAudio}>
-						<Music />
-						{t("timeline.menu.aiAudio")}
-					</ContextMenuItem>
-					<ContextMenuSeparator />
-					<ContextMenuItem onClick={actions.review}>
-						<Sparkles />
-						{t("timeline.menu.aiReview")}
-					</ContextMenuItem>
-				</ContextMenuSubContent>
-			</ContextMenuSub>
-
-			<ContextMenuSub>
-				<ContextMenuSubTrigger>
 					<Scissors />
 					{t("timeline.menu.basicEdit")}
 				</ContextMenuSubTrigger>
@@ -375,19 +330,6 @@ export function VideoClipContextMenu({
 					/>
 				</ContextMenuSubContent>
 			</ContextMenuSub>
-			<ContextMenuItem onClick={actions.openSmartSpeech}>
-				<AudioLines />
-				{t("timeline.menu.smartSpeech")}
-			</ContextMenuItem>
-			<ContextMenuItem onClick={actions.recognizeSpeech}>
-				<Captions />
-				{t("timeline.menu.recognize")}
-			</ContextMenuItem>
-			<ContextMenuItem onClick={actions.openAiAudio}>
-				<Sparkles />
-				{t("timeline.menu.generateAiAudio")}
-				<LimitedBadge />
-			</ContextMenuItem>
 			<ContextMenuSub>
 				<ContextMenuSubTrigger>
 					<AudioLines />

@@ -37,7 +37,6 @@ describe("portrait makeup resolution separates covers from render packages", () 
 		).toBe("data:image/png;base64,cover");
 		expect(mocks.covers).toHaveBeenCalledWith(
 			expect.objectContaining({
-				databaseRoots: [path.join("/private/runtime", "Cache", "ressdk_db")],
 				cacheRoot: path.join(
 					"/private/runtime",
 					"Cache",

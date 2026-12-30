@@ -133,15 +133,6 @@ describe("TanStack Router Navigation", () => {
 			);
 		});
 
-		it("should declare a blog route with a dynamic slug", () => {
-			const fs = require("node:fs");
-			const path = require("node:path");
-			const routeTreePath = path.resolve(__dirname, "../../routeTree.gen.ts");
-			const src = fs.readFileSync(routeTreePath, "utf8");
-			expect(/blog\.(\$|_)\w+/.test(src) || /\/blog\/\$\w+/.test(src)).toBe(
-				true
-			);
-		});
 	});
 
 	describe("Error Handling", () => {

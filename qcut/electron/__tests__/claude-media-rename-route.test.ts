@@ -76,7 +76,7 @@ const FOLLOW_THE_FILE = {
 };
 const TIMED_OUT = new Error("Renderer media rename timed out.");
 /** What a request gets that cannot be sent: the editor's window is gone. */
-const WINDOW_GONE = new Error("QCut main window is unavailable.");
+const WINDOW_GONE = new Error("Offcut main window is unavailable.");
 const NAME_TAKEN = new Error(
 	"old.mp4 was taken again before the rename could be undone"
 );
@@ -475,7 +475,7 @@ describe("a media rename the editor did not plainly refuse", () => {
 		const { message } = failure as Error;
 		expect(message).toContain("The file is back under old.mp4");
 		expect(message).toContain(
-			"the editor did not confirm that it names media_b2xk again (QCut main window is unavailable.)"
+			"the editor did not confirm that it names media_b2xk again (Offcut main window is unavailable.)"
 		);
 		expect(message).toContain("when the project is next opened");
 		expect(undoMediaRename).toHaveBeenCalledTimes(1);
@@ -734,7 +734,7 @@ describe("a media rename whose file cannot be put back", () => {
 		const { message } = failure as Error;
 		expect(message).toContain("The file stays renamed to new.mp4");
 		expect(message).toContain(
-			"The editor did not confirm that it follows the renamed file (QCut main window is unavailable.)"
+			"The editor did not confirm that it follows the renamed file (Offcut main window is unavailable.)"
 		);
 		expect(message).toContain("when the project is next opened");
 		expect(stagesNoted(noteUnsettledMediaRename)).toEqual([

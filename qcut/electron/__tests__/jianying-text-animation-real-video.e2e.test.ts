@@ -140,7 +140,7 @@ describeRealAnimations(
 	() => {
 		it.each(
 			samples
-		)("renders $label through the formal QCut route", async (sample) => {
+		)("renders $label through the formal Offcut route", async (sample) => {
 			const runtime = await inspectJianyingTextRuntime({ refresh: true });
 			expect(runtime.status.state).toBe("ready");
 			const reference = styleReference({ sample });

@@ -267,14 +267,14 @@ export function independentEffectLibrary({
 										profile.family === "lumi" ||
 										profile.family === "magnifier" ||
 										profile.family === "seek"
-									? "Requires the QCut macOS GPU helper and matching local effect material."
+									? "Requires the Offcut macOS GPU helper and matching local effect material."
 									: profile.family === "sequence"
-										? "Install the matching image sequence in the QCut effect cache."
+										? "Install the matching image sequence in the Offcut effect cache."
 										: profile.family === "plate"
-											? "Install the matching video texture in the QCut effect cache."
+											? "Install the matching video texture in the Offcut effect cache."
 											: kind === "vignette"
-												? "Install the matching vignette mask in the QCut effect cache."
-												: "Install the matching color ramp in the QCut effect cache.",
+												? "Install the matching vignette mask in the Offcut effect cache."
+												: "Install the matching color ramp in the Offcut effect cache.",
 					}),
 			requiresAlgorithm: false,
 			installed: ready,

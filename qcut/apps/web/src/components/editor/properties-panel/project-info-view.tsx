@@ -19,7 +19,7 @@ import { useEditorStore } from "@/stores/editor/editor-store";
 import { useAspectRatio } from "@/hooks/media/use-aspect-ratio";
 import { useTranslation } from "@/lib/i18n";
 
-/** QCut previews and exports through an 8-bit BT.709 SDR pipeline. */
+/** Offcut previews and exports through an 8-bit BT.709 SDR pipeline. */
 const PROJECT_COLOR_SPACE = "Rec.709 SDR";
 
 /**

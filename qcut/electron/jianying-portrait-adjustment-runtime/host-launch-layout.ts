@@ -24,7 +24,7 @@ export async function materializePortraitHostLaunch({
 	frameworkDirectory,
 	cacheRoot = path.join(
 		os.homedir(),
-		"Library/Caches/QCut/jianying-portrait-host-launch"
+		"Library/Caches/Offcut/jianying-portrait-host-launch"
 	),
 }: {
 	hostPath: string;

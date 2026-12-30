@@ -423,16 +423,16 @@ async function waitForExportArtifact({
 }): Promise<void> {
 	const snapshot = await readExportArtifactSnapshot({ filePath, page });
 	if (snapshot.error) {
-		throw new Error(`QCut export failed: ${snapshot.error}`);
+		throw new Error(`Offcut export failed: ${snapshot.error}`);
 	}
 	if (snapshot.sizeBytes > 1_000) return;
 	const hasStarted = started || snapshot.isExporting;
 	if (hasStarted && !snapshot.isExporting) {
-		throw new Error("QCut export finished without creating a video artifact");
+		throw new Error("Offcut export finished without creating a video artifact");
 	}
 	if (Date.now() >= deadline) {
 		throw new Error(
-			`Timed out waiting for QCut export artifact: ${JSON.stringify(snapshot)}`
+			`Timed out waiting for Offcut export artifact: ${JSON.stringify(snapshot)}`
 		);
 	}
 	await new Promise<void>((resolve) => setTimeout(resolve, 500));

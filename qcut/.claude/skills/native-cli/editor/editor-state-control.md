@@ -1,17 +1,17 @@
-# QCut Editor — State Control & Automation (HTTP-first)
+# Offcut Editor — State Control & Automation (HTTP-first)
 
 Advanced editor state control via HTTP API. For basic state operations, prefer the CLI:
 
 ```bash
-qcut editor:undo --json              # Undo last action
-qcut editor:redo --json              # Redo last undone action
-qcut editor:state:snapshot --json    # Full state snapshot
-qcut editor:state:snapshot --include timeline,playhead --json  # Partial
+offcut editor:undo --json              # Undo last action
+offcut editor:redo --json              # Redo last undone action
+offcut editor:state:snapshot --json    # Full state snapshot
+offcut editor:state:snapshot --include timeline,playhead --json  # Partial
 ```
 
-The endpoints below have no CLI wrappers — use `curl` directly (transactions excepted: see below). Requires QCut running.
+The endpoints below have no CLI wrappers — use `curl` directly (transactions excepted: see below). Requires Offcut running.
 
-> **Note:** In curl examples below, `...` is shorthand for `http://127.0.0.1:8765/api/claude`.
+> **Note:** In curl examples below, `...` is shorthand for `http://127.0.0.1:8795/api/claude`.
 
 ---
 
@@ -29,9 +29,9 @@ curl -N .../events/stream                    # SSE real-time
 
 ---
 
-## Notification Bridge (QCut → Claude Terminal)
+## Notification Bridge (Offcut → Claude Terminal)
 
-One-way bridge: forwards user actions from QCut into an active Claude PTY session as `[QCut] HH:MM:SS - description` context lines.
+One-way bridge: forwards user actions from Offcut into an active Claude PTY session as `[Offcut] HH:MM:SS - description` context lines.
 
 ```bash
 curl .../notifications/status                                              # Check status
@@ -61,14 +61,14 @@ Group multiple operations into a single undo entry. `editor:captions:import`
 opens one for its whole import.
 
 ```bash
-qcut editor transaction list --json                              # Open + recent, and what the editor holds
-qcut editor transaction status --transaction-id <id> --json
-qcut editor transaction rollback --transaction-id <id> --json    # End one (see below)
+offcut editor transaction list --json                              # Open + recent, and what the editor holds
+offcut editor transaction status --transaction-id <id> --json
+offcut editor transaction rollback --transaction-id <id> --json    # End one (see below)
 ```
 
 The HTTP routes, for scripts (each needs the bearer token the CLI sends for
-you; it is the `token` field of `~/.local/state/qcut-pipeline/instances/8765.json`,
-or `QCUT_API_TOKEN` when QCut was started with one):
+you; it is the `token` field of `~/.local/state/offcut-pipeline/instances/8795.json`,
+or `QCUT_API_TOKEN` when Offcut was started with one):
 
 ```bash
 curl -X POST .../transaction/begin -d '{"label":"Add intro","timeoutMs":30000}'  # → transactionId
@@ -88,7 +88,7 @@ rollback the editor does not answer in time leaves the transaction active
 with its timeout re-armed, so it can be retried and still expires.
 
 **Orphaned transactions**: `transaction list` reports `editor.orphaned: true`
-when the editor holds a transaction QCut no longer tracks (QCut 2026.10.27.1
+when the editor holds a transaction Offcut no longer tracks (Offcut 2026.10.27.1
 and older left one behind after a begin timeout; every later import then
 failed with `Nested transactions are not supported. Active transaction: …`).
 `transaction rollback --transaction-id <that id>` ends it **without

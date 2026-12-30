@@ -1,5 +1,5 @@
 /**
- * `qcut compose project --target editor`: builds a real, editable QCut
+ * `offcut compose project --target editor`: builds a real, editable Offcut
  * project from a compose manifest through the running desktop app.
  *
  * Flow: create/open the project, capture its compose snapshot, compile the
@@ -167,7 +167,7 @@ async function createEditorProject({
 	);
 	const projectId = data.projectId ?? data.id;
 	if (!projectId) {
-		throw new Error("QCut created the project but returned no project id.");
+		throw new Error("Offcut created the project but returned no project id.");
 	}
 	return projectId;
 }
@@ -336,7 +336,7 @@ export async function handleComposeEditorProject(
 		onProgress({
 			stage: "validating",
 			percent: 5,
-			message: "Preparing the target QCut project...",
+			message: "Preparing the target Offcut project...",
 		});
 		if (options.name) {
 			createdProjectId = await createEditorProject({

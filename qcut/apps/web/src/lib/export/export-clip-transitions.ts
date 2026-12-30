@@ -6,7 +6,7 @@
  * a seam and therefore exported every transition as a hard cut. This
  * module decides, once per export, what happens to each transition:
  *
- * - QCut transitions whose presentation maps exactly onto canvas 2D
+ * - Offcut transitions whose presentation maps exactly onto canvas 2D
  *   primitives (alpha, translate/rotate/scale, inset/polygon clips, solid
  *   backdrops, CSS filters) render on canvas through the same
  *   `getClipTransitionLayerPresentation` runtime the preview uses.
@@ -150,7 +150,7 @@ function unsupportedPresentationReason({
 }
 
 /**
- * Decides whether a QCut transition renders exactly on canvas by
+ * Decides whether an Offcut transition renders exactly on canvas by
  * evaluating the shared presentation for both layers across the
  * transition window. The result is derived from the runtime, not from a
  * hand-maintained type list, so it tracks presentation changes.

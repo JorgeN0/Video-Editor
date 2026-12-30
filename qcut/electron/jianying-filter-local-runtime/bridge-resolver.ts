@@ -122,7 +122,7 @@ async function compileDevelopmentBridge({
 			os.homedir(),
 			"Library",
 			"Caches",
-			"QCut",
+			"Offcut",
 			"jianying-filter-local-bridge",
 			fingerprint,
 			JIANYING_FILTER_LOCAL_BRIDGE_FILE_NAME

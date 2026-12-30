@@ -1,5 +1,5 @@
 /**
- * AI Enhancement & Export Integration E2E Tests
+ * Timeline Preview & Export Integration E2E Tests
  *
  * Tests the complete workflow for AI-powered video enhancement features
  * including accessing AI tools, applying effects, timeline integration,
@@ -19,15 +19,15 @@ import {
 } from "./helpers/electron-helpers";
 
 /**
- * Test suite for AI Enhancement & Export Integration (Test #4B)
+ * Test suite for Timeline Preview & Export Integration (Test #4B)
  * Covers subtasks 4B.1 through 4B.7 from the E2E testing priority document.
  */
-test.describe("AI Enhancement & Export Integration", () => {
+test.describe("Timeline Preview & Export Integration", () => {
 	test.beforeEach(async ({ page }, testInfo) => {
 		// Ensure we start from the projects hub before creating a fresh project per test
 		await navigateToProjects(page);
 
-		const projectName = `AI Enhancement ${testInfo.title}`;
+		const projectName = `Preview Export ${testInfo.title}`;
 		await createTestProject(page, projectName);
 		await importTestVideo(page);
 
@@ -35,76 +35,6 @@ test.describe("AI Enhancement & Export Integration", () => {
 			page.locator('[data-testid="media-item"]').first()
 		).toBeVisible();
 	});
-	/**
-	 * Test 4B.1: Access AI enhancement tools
-	 * Verifies user can access AI enhancement panel and features after importing media.
-	 */
-	test("4B.1 - Access AI enhancement tools", async ({ page }) => {
-		// Verify media item appears from setup
-		await expect(
-			page.locator('[data-testid="media-item"]').first()
-		).toBeVisible();
-
-		// Switch to AI panel in media panel
-		await ensurePanelTabActive(page, "ai-create", "ai");
-		await page.waitForSelector('[data-testid="ai-features-panel"]', {
-			state: "visible",
-		});
-
-		// Verify AI features panel is visible
-		await expect(
-			page.locator('[data-testid="ai-features-panel"]')
-		).toBeVisible();
-
-		// Verify AI enhancement panel exists
-		await expect(
-			page.locator('[data-testid="ai-enhancement-panel"]')
-		).toBeVisible();
-	});
-
-	/**
-	 * Test 4B.2: Apply AI enhancement effects to media
-	 * Tests the ability to select and apply AI enhancement effects to imported media.
-	 */
-	test("4B.2 - Apply AI enhancement effects to media", async ({ page }) => {
-		const mediaItems = page.locator('[data-testid="media-item"]');
-		const initialMediaCount = await mediaItems.count();
-
-		// Ensure we're in AI panel
-		await ensurePanelTabActive(page, "ai-create", "ai");
-		await page.waitForSelector('[data-testid="ai-enhancement-panel"]', {
-			state: "visible",
-		});
-
-		// Look for effect gallery or enhancement tools
-		const effectGallery = page.locator('[data-testid="ai-enhancement-panel"]');
-		await expect(effectGallery).toBeVisible();
-
-		// Look for enhancement effect options
-		const enhancementOptions = page
-			.locator('[data-testid*="effect"], [data-testid*="enhancement"], button')
-			.filter({
-				hasText: /enhance|effect|filter|style/i,
-			});
-
-		if ((await enhancementOptions.count()) > 0) {
-			// Select first available enhancement
-			await enhancementOptions.first().click();
-
-			// Wait for processing to complete
-			await page.waitForLoadState("networkidle");
-
-			// Switch back to the media tab to validate library contents since the AI tab hides media items
-			await ensureMediaTabActive(page);
-			await expect(mediaItems.first()).toBeVisible();
-
-			// Verify enhancement was applied (new asset created or existing modified)
-			expect(await mediaItems.count()).toBeGreaterThanOrEqual(
-				initialMediaCount
-			);
-		}
-	});
-
 	/**
 	 * Test 4B.3: Use enhanced media in timeline
 	 * Verifies enhanced media can be dragged to timeline and displays properly.
@@ -322,63 +252,6 @@ test.describe("AI Enhancement & Export Integration", () => {
 	});
 
 	/**
-	 * Test 4B.6: Batch apply AI enhancements to multiple assets
-	 * Tests bulk processing capabilities for applying AI enhancements to multiple media items.
-	 */
-	test("4B.6 - Batch apply AI enhancements to multiple assets", async ({
-		page,
-	}) => {
-		// Ensure we have multiple media items
-		await ensureMediaTabActive(page);
-		await page.click('[data-testid="import-media-button"]');
-		await page.waitForSelector('[data-testid="media-item"]', {
-			state: "visible",
-		});
-
-		// Switch to AI panel
-		await ensurePanelTabActive(page, "ai-create", "ai");
-		await page.waitForSelector('[data-testid="ai-enhancement-panel"]', {
-			state: "visible",
-		});
-
-		const mediaItems = page.locator('[data-testid="media-item"]');
-		const itemCount = await mediaItems.count();
-
-		if (itemCount > 1) {
-			// Look for batch processing or select all functionality
-			const selectAllOption = page
-				.locator('input[type="checkbox"]')
-				.filter({
-					hasText: /select all|batch|all items/i,
-				})
-				.first();
-
-			if (await selectAllOption.isVisible()) {
-				await selectAllOption.check();
-				await expect(selectAllOption).toBeChecked();
-			}
-
-			// Apply batch enhancement
-			const batchEnhanceButton = page
-				.locator("button")
-				.filter({
-					hasText: /apply all|batch enhance|enhance all/i,
-				})
-				.first();
-
-			if (await batchEnhanceButton.isVisible()) {
-				await batchEnhanceButton.click();
-				await page.waitForLoadState("networkidle"); // Allow time for batch processing
-			}
-		}
-
-		// Switch back to media panel to verify enhanced assets since AI tab hides media grid
-		await ensureMediaTabActive(page);
-		await expect(mediaItems.first()).toBeVisible();
-		expect(await mediaItems.count()).toBeGreaterThan(0);
-	});
-
-	/**
 	 * Test 4B.7: Integration with project export workflow
 	 * Tests the complete end-to-end workflow from AI enhancement to final export.
 	 */
@@ -484,62 +357,5 @@ test.describe("AI Enhancement & Export Integration", () => {
 				throw new Error("Export feedback UI did not appear.");
 			}
 		}
-	});
-
-	test("upscale image workflow", async ({ page }) => {
-		// Stub FAL endpoints so the test never leaves the sandboxed runner.
-		await page.route("https://fal.run/**", async (route) => {
-			await route.fulfill({
-				status: 200,
-				contentType: "application/json",
-				body: JSON.stringify({
-					status: "COMPLETED",
-					images: [{ url: "https://example.com/stub-upscale.png" }],
-				}),
-			});
-		});
-
-		// Provide a mock FAL API key via Electron storage so getFalApiKey()
-		// succeeds and the stubbed route is reached instead of throwing.
-		await page.evaluate(async () => {
-			const api = (window as any).electronAPI;
-			if (api?.apiKeys?.set) {
-				await api.apiKeys.set({ falApiKey: "test-fal-api-key-e2e" });
-			}
-		});
-
-		// Navigate to AI Images panel (text2image) which contains the upscale feature
-		await ensurePanelTabActive(page, "ai-create", "text2image");
-		await page.click('[data-testid="model-type-upscale"]');
-
-		const panel = page.locator('[data-testid="upscale-panel"]');
-		await expect(panel).toBeVisible();
-
-		// Switch models to ensure selector works
-		await page.click('[data-testid="upscale-model-option-seedvr-upscale"]');
-
-		const fixturePath = path.resolve(
-			process.cwd(),
-			"apps/web/src/test/e2e/fixtures/media/sample-image.png"
-		);
-		await page.setInputFiles("#upscale-image-input", fixturePath);
-
-		await page.click('[data-testid="upscale-image-button"]');
-
-		// Wait for upscale result - skip if API unavailable
-		const upscaleResult = page.locator(
-			'[data-testid="upscale-result-preview"]'
-		);
-		const hasResult = await upscaleResult
-			.isVisible({ timeout: 15_000 })
-			.catch(() => false);
-		if (!hasResult) {
-			test.skip(
-				true,
-				"Skipping: Upscale API unavailable or returned error (requires FAL.ai API key)"
-			);
-			return;
-		}
-		await expect(upscaleResult).toBeVisible();
 	});
 });

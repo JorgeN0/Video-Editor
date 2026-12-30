@@ -1,118 +1,10 @@
 /**
  * Integration and feature platform API namespace interfaces.
- * FAL, Gemini chat, GitHub, YouTube, PTY, MCP, skills, AI pipeline,
- * media import, project folder/JSON, Remotion, Moyin, updates.
+ * PTY, MCP, skills, media import, project folder/JSON, Remotion,
+ * HyperFrames, CLI launcher.
  *
  * @module @qcut/platform-core/types/integration-api
  */
-
-// ---------------------------------------------------------------------------
-// FAL AI (CORS bypass proxy)
-// ---------------------------------------------------------------------------
-
-export interface PlatformFalAPI {
-	uploadVideo(
-		videoData: Uint8Array,
-		filename: string,
-		apiKey: string
-	): Promise<{ success: boolean; url?: string; error?: string }>;
-	uploadImage(
-		imageData: Uint8Array,
-		filename: string,
-		apiKey: string
-	): Promise<{ success: boolean; url?: string; error?: string }>;
-	uploadAudio(
-		audioData: Uint8Array,
-		filename: string,
-		apiKey: string
-	): Promise<{ success: boolean; url?: string; error?: string }>;
-	queueFetch(
-		url: string,
-		apiKey: string
-	): Promise<{ ok: boolean; status: number; data: unknown }>;
-}
-
-// ---------------------------------------------------------------------------
-// Gemini Chat (streaming)
-// ---------------------------------------------------------------------------
-
-export interface PlatformGeminiChatAPI {
-	send(request: {
-		messages: Array<{ role: "user" | "assistant"; content: string }>;
-		attachments?: Array<{ path: string; mimeType: string; name: string }>;
-		model?: string;
-	}): Promise<{ success: boolean; error?: string }>;
-	onStreamChunk(callback: (data: { text: string }) => void): void;
-	onStreamComplete(callback: () => void): void;
-	onStreamError(callback: (data: { message: string }) => void): void;
-	removeListeners(): void;
-}
-
-// ---------------------------------------------------------------------------
-// Pi Agent (multi-model agent with tool calling)
-// ---------------------------------------------------------------------------
-
-export interface PlatformPiAgentAPI {
-	send(request: {
-		message: string;
-		settings?: { provider: string; model: string; apiKey?: string };
-		apiKey?: string;
-	}): Promise<{ success: boolean; error?: string }>;
-	onStreamChunk(callback: (data: { text: string }) => void): void;
-	onToolCall(
-		callback: (data: {
-			toolCallId: string;
-			toolName: string;
-			params: Record<string, unknown>;
-		}) => void
-	): void;
-	onToolResult(
-		callback: (data: {
-			toolCallId: string;
-			toolName: string;
-			result: unknown;
-			isError: boolean;
-		}) => void
-	): void;
-	onStreamComplete(callback: () => void): void;
-	onStreamError(callback: (data: { message: string }) => void): void;
-	removeListeners(): void;
-	reset(): Promise<{ success: boolean }>;
-	setModel(settings: {
-		provider: string;
-		model: string;
-		apiKey?: string;
-	}): Promise<{ success: boolean }>;
-	getModels(): Promise<{ provider: string; models: string[] }[]>;
-}
-
-// ---------------------------------------------------------------------------
-// GitHub
-// ---------------------------------------------------------------------------
-
-export interface PlatformGitHubAPI {
-	fetchStars(): Promise<{ stars: number; url?: string }>;
-}
-
-// ---------------------------------------------------------------------------
-// YouTube
-// ---------------------------------------------------------------------------
-
-export interface PlatformYouTubeAPI {
-	upload(options: {
-		filePath: string;
-		title: string;
-		description?: string;
-		tags?: string[];
-		privacy?: "public" | "unlisted" | "private";
-		categoryId?: string;
-		thumbnailPath?: string;
-	}): Promise<unknown>;
-	checkAuth(): Promise<unknown>;
-	onUploadProgress(
-		callback: (progress: { percent: number; message: string }) => void
-	): () => void;
-}
 
 // ---------------------------------------------------------------------------
 // PTY Terminal
@@ -195,59 +87,6 @@ export interface PlatformSkillsAPI {
 		warnings: string[];
 		error?: string;
 	}>;
-}
-
-// ---------------------------------------------------------------------------
-// AI Pipeline
-// ---------------------------------------------------------------------------
-
-export interface PlatformAIPipelineAPI {
-	check(): Promise<{ available: boolean; models?: string[]; error?: string }>;
-	status(): Promise<{
-		available: boolean;
-		version: string | null;
-		source: "native" | "bundled" | "system" | "python" | "unavailable";
-		compatible: boolean;
-		features: Record<string, boolean>;
-		error?: string;
-	}>;
-	generate(options: Record<string, unknown>): Promise<{
-		success: boolean;
-		outputPath?: string;
-		outputPaths?: string[];
-		error?: string;
-		errorCode?: string;
-		duration?: number;
-		cost?: number;
-		models?: string[];
-		data?: unknown;
-		mediaId?: string;
-		importedPath?: string;
-	}>;
-	listModels(): Promise<unknown>;
-	estimateCost(options: Record<string, unknown>): Promise<unknown>;
-	cancel(sessionId: string): Promise<boolean>;
-	refresh(): Promise<
-		| {
-				available: boolean;
-				version: string | null;
-				source: "native" | "bundled" | "system" | "python" | "unavailable";
-				compatible: boolean;
-				features: Record<string, boolean>;
-				error?: string;
-		  }
-		| undefined
-	>;
-	onProgress(
-		callback: (progress: {
-			stage: string;
-			percent: number;
-			message: string;
-			model?: string;
-			eta?: number;
-			sessionId?: string;
-		}) => void
-	): () => void;
 }
 
 // ---------------------------------------------------------------------------
@@ -427,82 +266,6 @@ export interface PlatformRemotionFolderAPI {
 }
 
 // ---------------------------------------------------------------------------
-// Moyin (Script-to-Storyboard)
-// ---------------------------------------------------------------------------
-
-export interface PlatformMoyinAPI {
-	parseScript(options: Record<string, unknown>): Promise<{
-		success: boolean;
-		data?: Record<string, unknown>;
-		error?: string;
-	}>;
-	generateStoryboard(options: Record<string, unknown>): Promise<{
-		success: boolean;
-		outputPaths?: string[];
-		error?: string;
-	}>;
-	callLLM(options: Record<string, unknown>): Promise<{
-		success: boolean;
-		text?: string;
-		error?: string;
-	}>;
-	/** Generate a storyboard image via FAL or GMI. */
-	generateImage(options: {
-		provider: "fal" | "gmi";
-		prompt: string;
-		size?: { width: number; height: number };
-		model?: string;
-	}): Promise<{
-		success: boolean;
-		url?: string;
-		error?: string;
-	}>;
-	/** Generate a video from an existing image via FAL or GMI. */
-	generateVideo(options: {
-		provider: "fal" | "gmi";
-		imageUrl: string;
-		prompt: string;
-		model?: string;
-	}): Promise<{
-		success: boolean;
-		url?: string;
-		error?: string;
-	}>;
-	isClaudeAvailable(): Promise<boolean>;
-	saveTempScript(options: { rawScript: string }): Promise<{
-		success: boolean;
-		filePath?: string;
-		projectRoot?: string;
-		error?: string;
-	}>;
-	cleanupTempScript(filePath: string): Promise<void>;
-	onParsed(callback: (data: Record<string, unknown>) => void): void;
-	removeParseListener(): void;
-	onSetScript(callback: (data: { text: string }) => void): void;
-	onTriggerParse(callback: (data?: { model?: string }) => void): void;
-	onGenerateScript(
-		callback: (data: {
-			idea: string;
-			genre?: string;
-			targetDuration?: string;
-		}) => void
-	): void;
-	onStatusRequest(callback: (data: { requestId: string }) => void): void;
-	sendStatusResponse(
-		requestId: string,
-		result?: Record<string, unknown>,
-		error?: string
-	): void;
-	onExportRequest(callback: (data: { requestId: string }) => void): void;
-	sendExportResponse(
-		requestId: string,
-		result?: Record<string, unknown>,
-		error?: string
-	): void;
-	removeMoyinBridgeListeners(): void;
-}
-
-// ---------------------------------------------------------------------------
 // Remotion Pre-Render (separate from folder operations)
 // ---------------------------------------------------------------------------
 
@@ -593,93 +356,7 @@ export interface PlatformHyperframesAPI {
 // Updates
 // ---------------------------------------------------------------------------
 
-export type PlatformUpdatePhase =
-	| "idle"
-	| "checking"
-	| "available"
-	| "downloading"
-	| "ready"
-	| "up-to-date"
-	| "error";
-
-export type PlatformAutomaticUpdateDecision =
-	| "automatic"
-	| "disabled"
-	| "too-large"
-	| "paused";
-
-export interface PlatformUpdatePreferences {
-	automaticUpdates: boolean;
-	maxAutomaticDownloadBytes: number;
-	/** Held back: nothing downloads by itself or installs when QCut quits. */
-	paused: boolean;
-}
-
-export interface PlatformStagedUpdateInfo {
-	version: string;
-	internalVersion: string;
-	releaseNotes?: string;
-	releaseDate?: string;
-	downloadSize?: number;
-}
-
-export interface PlatformUpdateState {
-	phase: PlatformUpdatePhase;
-	currentVersion: string;
-	version?: string;
-	internalVersion?: string;
-	releaseNotes?: string;
-	releaseDate?: string;
-	downloadSize?: number;
-	percent: number;
-	transferred: number;
-	total: number;
-	automaticDownload: boolean;
-	decision?: PlatformAutomaticUpdateDecision;
-	message?: string;
-	error?: string;
-	/** Downloaded update waiting for a restart; survives failed later checks. */
-	staged?: PlatformStagedUpdateInfo;
-	/** Most recent background check failure while an update is staged. */
-	lastCheckError?: string;
-	/** Updates held back: nothing downloads by itself or installs on quit. */
-	paused?: boolean;
-}
-
-export type PlatformCodexPluginUpdatePhase =
-	| "idle"
-	| "checking"
-	| "not-installed"
-	| "up-to-date"
-	| "available"
-	| "updating"
-	| "restart-required"
-	| "unavailable"
-	| "error";
-
-export interface PlatformCodexPluginUpdateState {
-	phase: PlatformCodexPluginUpdatePhase;
-	codexAvailable: boolean;
-	installed: boolean;
-	installedVersion?: string;
-	latestVersion?: string;
-	latestTag?: string;
-	marketplaceName?: string;
-	marketplaceSourceType?: string;
-	message?: string;
-	error?: string;
-}
-
-export interface PlatformCodexPluginUpdatesAPI {
-	checkForUpdates(): Promise<PlatformCodexPluginUpdateState>;
-	installUpdate(): Promise<PlatformCodexPluginUpdateState>;
-	getState(): Promise<PlatformCodexPluginUpdateState>;
-	onStateChanged(
-		callback: (state: PlatformCodexPluginUpdateState) => void
-	): () => void;
-}
-
-/** Where a `qcut` launcher points: the app binary run as Node, and its bundled command. */
+/** Where an `offcut` launcher points: the app binary run as Node, and its bundled command. */
 export interface PlatformCliLauncherTarget {
 	executablePath: string;
 	cliScriptPath: string;
@@ -688,7 +365,7 @@ export interface PlatformCliLauncherTarget {
 export interface PlatformCliLauncherState {
 	path: string;
 	installed: boolean;
-	/** True when the file at `path` was written by QCut. */
+	/** True when the file at `path` was written by Offcut. */
 	managed: boolean;
 	target?: PlatformCliLauncherTarget;
 	onPath: boolean;
@@ -718,33 +395,6 @@ export interface PlatformCliLauncherAPI {
 }
 
 export interface PlatformUpdatesAPI {
-	checkForUpdates(): Promise<PlatformUpdateState>;
-	downloadUpdate(): Promise<PlatformUpdateState>;
-	installUpdate(): Promise<void>;
-	getState(): Promise<PlatformUpdateState>;
-	getPreferences(): Promise<PlatformUpdatePreferences>;
-	setPreferences(
-		preferences: Partial<PlatformUpdatePreferences>
-	): Promise<PlatformUpdatePreferences>;
-	getReleaseNotes(version?: string): Promise<unknown>;
-	getChangelog(): Promise<unknown>;
-	onUpdateAvailable(
-		callback: (data: {
-			version: string;
-			releaseNotes?: string;
-			releaseDate?: string;
-		}) => void
-	): () => void;
-	onDownloadProgress(
-		callback: (data: {
-			percent: number;
-			transferred: number;
-			total: number;
-		}) => void
-	): () => void;
-	onUpdateDownloaded(callback: (data: { version: string }) => void): () => void;
-	onStateChanged(callback: (state: PlatformUpdateState) => void): () => void;
-	plugin?: PlatformCodexPluginUpdatesAPI;
 	cliLauncher?: PlatformCliLauncherAPI;
 }
 
@@ -769,6 +419,6 @@ export interface PlatformFillerAnalysisAPI {
 			reason: string;
 			scope?: "word" | "sentence";
 		}>;
-		provider?: "openrouter" | "gemini" | "anthropic" | "pattern";
+		provider?: "pattern";
 	}>;
 }

@@ -65,7 +65,7 @@ describe("Sticker Lab IPC handlers", () => {
 
 		expect(mocks.getPath).toHaveBeenCalledWith("videos");
 		expect(mocks.discoverLocalReferences).toHaveBeenCalledWith({
-			rootPath: path.resolve("/mock/videos", "QCut Sticker Lab"),
+			rootPath: path.resolve("/mock/videos", "Offcut Sticker Lab"),
 		});
 	});
 

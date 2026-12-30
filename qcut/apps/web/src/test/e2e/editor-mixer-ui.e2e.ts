@@ -1,6 +1,6 @@
 /**
  * The mixer panel and the CLI change the same mix: set from either side,
- * read back from the other, against an isolated QCut.
+ * read back from the other, against an isolated Offcut.
  *
  * - the CLI sets a track to -6 dB → the mixer's fader shows -6.0;
  * - the mixer sets it to -3 dB → the CLI reads -3;

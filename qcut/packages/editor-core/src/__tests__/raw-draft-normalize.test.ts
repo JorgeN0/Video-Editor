@@ -14,7 +14,7 @@ import type { TextElement } from "../types/timeline.js";
 /**
  * JYI-005 acceptance: deterministic semantic snapshots for the synthetic
  * 5.9 fixture and the CapCut 8.1 fixture, honest per-node capability, and
- * a QCut plan that maps only the exact media subset.
+ * an Offcut plan that maps only the exact media subset.
  */
 
 function createTextElement({

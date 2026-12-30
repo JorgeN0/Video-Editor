@@ -91,7 +91,7 @@ describe("portrait preset management", () => {
 		);
 		expect(() =>
 			parsePortraitPresetExport({ value: { kind: "something-else" } })
-		).toThrow("不是 QCut");
+		).toThrow("不是 Offcut");
 		expect(() =>
 			parsePortraitPresetExport({
 				value: { kind: "qcut-portrait-presets", version: 999, presets: [] },

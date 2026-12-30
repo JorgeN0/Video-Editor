@@ -335,7 +335,7 @@ describe("CapCut same-profile writeback client", () => {
 		expect(request.selectionToken).toBe("selection-1");
 	});
 
-	it("does not commit when the QCut snapshot changes during selection", async () => {
+	it("does not commit when the Offcut snapshot changes during selection", async () => {
 		const bytes = sourceBytes();
 		const api = bridge();
 		const verifySnapshotCurrent = vi.fn(async () => false);
@@ -354,7 +354,7 @@ describe("CapCut same-profile writeback client", () => {
 			ok: false,
 			reason: "qcut-state-changed",
 			message:
-				"The QCut project changed while the destination was selected. Review and retry the writeback.",
+				"The Offcut project changed while the destination was selected. Review and retry the writeback.",
 		});
 		expect(verifySnapshotCurrent).toHaveBeenCalledOnce();
 		expect(api.chooseCapCut81DraftDirectory).toHaveBeenCalledOnce();

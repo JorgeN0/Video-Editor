@@ -26,7 +26,7 @@ Options:
       --frames <n>         Contact-sheet frames (must fill whole sheets)
       --scene-threshold <n> Scene-cut sensitivity (default 0.4)
       --plan <file>        CityFilmPlan JSON
-      --video <file>       Picture exported from QCut
+      --video <file>       Picture exported from Offcut
       --output <file>      Mixed deliverable
       --concurrency <n>    Parallel TTS jobs (default 4)
       --force              Re-render VO that already exists

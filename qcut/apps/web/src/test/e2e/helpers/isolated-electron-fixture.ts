@@ -1,14 +1,14 @@
 /**
- * Playwright fixture launching an isolated QCut Electron instance.
+ * Playwright fixture launching an isolated Offcut Electron instance.
  *
  * A temporary user-data directory sidesteps the single-instance lock so the
- * test can coexist with a running QCut, and a dedicated QCUT_API_PORT keeps
+ * test can coexist with a running Offcut, and a dedicated QCUT_API_PORT keeps
  * the editor HTTP bridge off the user's port. Tests receive the allocated
  * port as the `apiPort` fixture.
  *
  * The editor HTTP API always requires a bearer token: the app takes
  * QCUT_API_TOKEN from its environment or mints one per launch and publishes
- * it under `<XDG_STATE_HOME>/qcut-pipeline/instances/<port>.json`. Both the
+ * it under `<XDG_STATE_HOME>/offcut-pipeline/instances/<port>.json`. Both the
  * token and a temporary XDG_STATE_HOME are exported to this worker's
  * `process.env` for the duration of the test, because helpers and CLI runs
  * spread `process.env` into their requests and child processes.

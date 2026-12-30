@@ -344,7 +344,7 @@ function parseJournal({ value }: { value: unknown }): CapCutWritebackJournalV1 {
 		failCapCut81SameProfileWriteback({
 			code: "RECOVERY_REQUIRED",
 			message:
-				"QCut writeback journal is malformed and requires manual recovery.",
+				"Offcut writeback journal is malformed and requires manual recovery.",
 		});
 	}
 	return value as CapCutWritebackJournalV1;
@@ -424,7 +424,7 @@ async function readJournal({
 		if (error instanceof CapCut81SameProfileWritebackError) throw error;
 		failCapCut81SameProfileWriteback({
 			code: "RECOVERY_REQUIRED",
-			message: "QCut writeback journal cannot be decoded.",
+			message: "Offcut writeback journal cannot be decoded.",
 		});
 	}
 }

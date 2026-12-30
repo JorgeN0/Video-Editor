@@ -143,7 +143,7 @@ export async function resolveVideoObjectCoreMLBridge() {
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"jianying-video-object-coreml-bridge",
 		fingerprint,
 		VIDEO_OBJECT_COREML_BRIDGE_FILE_NAME

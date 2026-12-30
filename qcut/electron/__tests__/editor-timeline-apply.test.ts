@@ -1311,7 +1311,7 @@ describe("timeline read-back catches dropped fields", () => {
 });
 
 /**
- * `timeline export` marks the track QCut cannot do without (`isMain`). A
+ * `timeline export` marks the track Offcut cannot do without (`isMain`). A
  * replace used to give the project's main track to the manifest's first media
  * track whatever the marks said: a timeline whose overlay track sat above its
  * main track came back with the overlay track as the main one, verified.
@@ -1500,7 +1500,7 @@ describe("which track a whole-timeline manifest makes the main one", () => {
 					{ alias: "titles", name: "Titles", type: "text", isMain: true },
 					{ alias: "main", name: "Main", type: "media" },
 				],
-				"Track 'titles' is marked isMain but is a text track; QCut's main track is a media track",
+				"Track 'titles' is marked isMain but is a text track; Offcut's main track is a media track",
 			],
 		] as const) {
 			const editor = makeTrackClient(project());

@@ -21,23 +21,17 @@ import type {
 import { publishSceneMask } from "./scene-mask-output";
 
 const usage = [
-	"bun scripts/model-manager/scene-mask.ts <portrait|sky> <input> <output.png|output.mkv> [--offline] [--replace]",
+	"bun scripts/model-manager/scene-mask.ts <portrait|sky> <input> <output.png|output.mkv> [--replace]",
 	"PNG uses the first displayed frame. MKV writes a silent FFV1 mask per input frame at the average frame rate.",
 	"White marks the selected pixels. Outputs are full-size 8-bit grayscale. Existing files require --replace.",
 ].join("\n");
 const execute = promisify(execFile);
 
-async function prepare({
-	offline,
-	signal,
-}: {
-	offline: boolean;
-	signal: AbortSignal;
-}) {
+async function prepare({ signal }: { signal: AbortSignal }) {
 	if (process.platform !== "darwin")
 		throw new Error("Managed filter runtimes require macOS.");
 	signal.throwIfAborted();
-	await ensureFeature({ feature: "filter-scenes", offline, signal });
+	await ensureFeature({ feature: "filter-scenes", signal });
 	signal.throwIfAborted();
 	// A slow environment check must not trigger reinstallation on an active volume.
 	const existing = installedBeautyRoot({ environment: process.env });
@@ -48,7 +42,6 @@ async function prepare({
 		),
 		checkOnly: Boolean(existing),
 		includeSkeleton: false,
-		offline,
 		signal,
 	});
 }
@@ -272,7 +265,6 @@ async function run({
 		args,
 		options: {
 			help: { type: "boolean" },
-			offline: { type: "boolean" },
 			replace: { type: "boolean" },
 		},
 		allowPositionals: true,
@@ -315,7 +307,7 @@ async function run({
 		signal,
 		async produce({ file }) {
 			const media = await probeFilterLabMedia({ filePath: input, signal });
-			await prepare({ offline: Boolean(values.offline), signal });
+			await prepare({ signal });
 			signal.throwIfAborted();
 			const frames = await render({
 				kind,

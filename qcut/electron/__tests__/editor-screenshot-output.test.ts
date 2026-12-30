@@ -28,9 +28,9 @@ import {
 const workDir = mkdtempSync(path.join(tmpdir(), "qcut-screenshot-output-"));
 afterAll(() => rmSync(workDir, { recursive: true, force: true }));
 
-/** A capture as QCut leaves it in its recordings folder. */
+/** A capture as Offcut leaves it in its recordings folder. */
 function savedCapture(name: string): string {
-	const filePath = path.join(workDir, "QCut Recordings", name);
+	const filePath = path.join(workDir, "Offcut Recordings", name);
 	mkdirSync(path.dirname(filePath), { recursive: true });
 	writeFileSync(filePath, "png-bytes");
 	return filePath;
@@ -81,7 +81,7 @@ describe("moveScreenshot over an existing file", () => {
 
 		await expect(
 			moveScreenshot({
-				sourcePath: path.join(workDir, "QCut Recordings", "gone.png"),
+				sourcePath: path.join(workDir, "Offcut Recordings", "gone.png"),
 				outputPath,
 			})
 		).rejects.toThrow();

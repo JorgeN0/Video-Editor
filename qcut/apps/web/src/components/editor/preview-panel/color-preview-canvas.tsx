@@ -163,7 +163,7 @@ export function ColorPreviewCanvas({
 	useEffect(() => {
 		return subscribeColorDegradation(({ detail, reason }) => {
 			if (reason === "qcut-independent-filter-unavailable") {
-				toast.error("QCut Metal 渲染失败，预览未更新", {
+				toast.error("Offcut Metal 渲染失败，预览未更新", {
 					description: detail,
 					id: reason,
 				});

@@ -4,14 +4,14 @@ import {
 	resolveQCutRuntimeEndpoint,
 } from "../claude/runtime-endpoint.js";
 
-describe("QCut runtime endpoint", () => {
+describe("Offcut runtime endpoint", () => {
 	it("uses the same dynamic port advertised by the running editor", () => {
 		expect(
-			resolveQCutRuntimeEndpoint({ env: { QCUT_API_PORT: "8878" } })
+			resolveQCutRuntimeEndpoint({ env: { QCUT_API_PORT: "8898" } })
 		).toEqual({
 			host: "127.0.0.1",
-			port: 8878,
-			baseUrl: "http://127.0.0.1:8878",
+			port: 8898,
+			baseUrl: "http://127.0.0.1:8898",
 		});
 	});
 
@@ -20,7 +20,7 @@ describe("QCut runtime endpoint", () => {
 		"0",
 		"-1",
 		"70000",
-		"8878.5",
+		"8898.5",
 		"8878oops",
 		"not-a-port",
 	])("falls back for invalid port %s", (value) => {

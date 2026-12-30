@@ -184,7 +184,7 @@ function createLutOverlapIssue({
 		elementId: element.id,
 		mediaId: element.mediaId,
 		message:
-			"CapCut adjustment tracks affect every visual layer beneath them, so a clip-scoped QCut LUT cannot be preserved while another visual element overlaps.",
+			"CapCut adjustment tracks affect every visual layer beneath them, so a clip-scoped Offcut LUT cannot be preserved while another visual element overlaps.",
 		severity: "error",
 		trackId: track.id,
 	};
@@ -202,7 +202,7 @@ function createMaskNameDowngradeIssue({
 		elementId: element.id,
 		mediaId: element.mediaId,
 		message:
-			"CapCut 8.1 uses the built-in Rectangle or Circle material name, so the custom QCut mask name is not preserved.",
+			"CapCut 8.1 uses the built-in Rectangle or Circle material name, so the custom Offcut mask name is not preserved.",
 		severity: "warning",
 		trackId: track.id,
 	};
@@ -233,7 +233,7 @@ function collectTransitionCanonicalizationIssues({
 			}
 			issues.push({
 				code: "CAPCUT_8_1_TRANSITION_DURATION_CANONICALIZED",
-				message: `CapCut 8.1 uses its verified ${CAPCUT_NATIVE_DISSOLVE_METADATA.defaultDuration}µs native Dissolve duration instead of QCut's ${sourceDuration}µs duration.`,
+				message: `CapCut 8.1 uses its verified ${CAPCUT_NATIVE_DISSOLVE_METADATA.defaultDuration}µs native Dissolve duration instead of Offcut's ${sourceDuration}µs duration.`,
 				severity: "warning",
 				trackId: track.id,
 			});

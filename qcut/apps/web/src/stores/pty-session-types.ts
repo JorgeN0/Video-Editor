@@ -17,7 +17,7 @@ export interface ActiveSkillContext {
 	id: string;
 	name: string;
 	content: string;
-	folderName?: string; // Skill folder name for OpenRouter's --project-doc flag
+	folderName?: string; // Skill folder name
 }
 
 /**
@@ -32,7 +32,6 @@ export interface SessionState {
 
 	/** CLI provider for this session */
 	cliProvider: CliProvider;
-	selectedModel: string | null;
 	selectedClaudeModel: string | null;
 	isGeminiMode: boolean;
 

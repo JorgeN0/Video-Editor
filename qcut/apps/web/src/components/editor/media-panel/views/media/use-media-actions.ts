@@ -3,12 +3,8 @@ import { useCallback, useRef, useState } from "react";
 import type { MediaItem } from "@/stores/media/media-store-types";
 import { toast } from "sonner";
 import { debugLog, debugError } from "@/lib/debug/debug-config";
-import { createObjectURL } from "@/lib/media/blob-manager";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 import { usePlaybackStore } from "@/stores/editor/playback-store";
-import { useAdjustmentStore } from "@/stores/ai/adjustment-store";
-import { useText2ImageStore } from "@/stores/ai/text2image-store";
-import { useMediaPanelStore } from "../../store";
 import { useTranslation } from "@/lib/i18n";
 import { assertRestrictedMediaExportAllowed } from "../../../../../../../../electron/types/restricted-media-export-policy";
 
@@ -80,7 +76,6 @@ export function downloadSelectedMediaItems({
  * - handleDownloadSelected(): download selected items
  * - handleFileChange(e): file input change handler that processes selected files
  * - handleRemove(e, id): remove a single media item by id
- * - handleEdit(e, item): open an image item for editing in the AI Images tab
  */
 export function useMediaActions({
 	mediaItems,
@@ -93,9 +88,6 @@ export function useMediaActions({
 	setSelectedIds,
 }: UseMediaActionsParams) {
 	const { t } = useTranslation();
-	const { setOriginalImage } = useAdjustmentStore();
-	const { setActiveTab } = useMediaPanelStore();
-	const setModelType = useText2ImageStore((s) => s.setModelType);
 
 	const fileInputRef = useRef<HTMLInputElement>(null);
 	const [isProcessing, setIsProcessing] = useState(false);
@@ -287,31 +279,6 @@ export function useMediaActions({
 		}
 	};
 
-	const handleEdit = async (e: React.MouseEvent, item: MediaItem) => {
-		e.stopPropagation();
-		if (item.type !== "image") {
-			toast.error("Only images can be edited");
-			return;
-		}
-		if (!item.file) {
-			toast.error("Image file not available for editing");
-			return;
-		}
-		try {
-			const imageUrl =
-				item.url ||
-				item.thumbnailUrl ||
-				createObjectURL(item.file, "adjustment-original");
-			setOriginalImage(item.file, imageUrl);
-			setModelType("adjustment");
-			setActiveTab("text2image");
-			toast.success(`"${item.name}" loaded in AI Images`);
-		} catch (error) {
-			debugError("Failed to load image for editing:", error);
-			toast.error("Failed to load image for editing");
-		}
-	};
-
 	return {
 		fileInputRef,
 		isProcessing,
@@ -328,6 +295,5 @@ export function useMediaActions({
 		handleDownloadSelected,
 		handleFileChange,
 		handleRemove,
-		handleEdit,
 	};
 }

@@ -3,7 +3,6 @@
 import {
 	Check,
 	CloudDownload,
-	Gem,
 	Loader2,
 	RefreshCw,
 	Store,
@@ -15,10 +14,8 @@ import { Progress } from "@/components/ui/progress";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import {
 	STICKER_STORE_PACKS,
-	canAccessStickerPack,
 	type StickerStorePack,
 } from "@/lib/stickers/sticker-pack-catalog";
-import { useLicenseStore } from "@/stores/license-store";
 import {
 	useStickerPackStore,
 	type StickerPackOperation,
@@ -45,14 +42,12 @@ function formatByteSize({ bytes }: { bytes: number }): string {
 function StickerPackActionIcon({
 	builtIn,
 	busy,
-	hasAccess,
 	installed,
 	operationStatus,
 	updateAvailable,
 }: {
 	builtIn: boolean;
 	busy: boolean;
-	hasAccess: boolean;
 	installed: boolean;
 	operationStatus?: StickerPackOperation["status"];
 	updateAvailable: boolean;
@@ -61,7 +56,6 @@ function StickerPackActionIcon({
 		return <Loader2 className="size-3 animate-spin" aria-hidden="true" />;
 	}
 	if (builtIn) return <Check className="size-3" aria-hidden="true" />;
-	if (!hasAccess) return <Gem className="size-3" aria-hidden="true" />;
 	if (updateAvailable || operationStatus === "failed") {
 		return <RefreshCw className="size-3" aria-hidden="true" />;
 	}
@@ -78,13 +72,6 @@ export function StickerStorefront({
 		(state) => state.operationsByPackId
 	);
 	const { installPack, removePack } = useStickerPackManager();
-	const license = useLicenseStore((state) => state.license);
-	const openPricingPage = useLicenseStore((state) => state.openPricingPage);
-	const planLabel =
-		license?.status === "active" && license.plan !== "free"
-			? license.plan.toLocaleUpperCase()
-			: "FREE";
-
 	return (
 		<div className="h-full overflow-y-auto" data-testid="sticker-storefront">
 			<header className="flex items-center justify-between px-3 py-3">
@@ -99,18 +86,10 @@ export function StickerStorefront({
 						</p>
 					</div>
 				</div>
-				<span className="rounded border border-border/70 px-1.5 py-0.5 text-[9px] font-semibold text-muted-foreground">
-					{planLabel}
-				</span>
 			</header>
 
 			<TooltipProvider>
 				{STICKER_STORE_PACKS.map((pack) => {
-					const hasAccess = canAccessStickerPack({
-						accessTier: pack.accessTier,
-						plan: license?.plan,
-						status: license?.status,
-					});
 					const installedRecord = installedPacks[pack.id];
 					const installed = installedRecord !== undefined;
 					const updateAvailable =
@@ -120,10 +99,9 @@ export function StickerStorefront({
 						operation?.status === "installing" ||
 						operation?.status === "removing";
 					const progressPercent = Math.round((operation?.progress ?? 0) * 100);
-					const locked = !hasAccess || !installed;
+					const locked = !installed;
 					let actionLabel = "下载";
 					if (pack.builtIn) actionLabel = "内置";
-					if (!hasAccess) actionLabel = "升级";
 					if (installed && !updateAvailable && !pack.builtIn) {
 						actionLabel = "移除";
 					}
@@ -134,13 +112,8 @@ export function StickerStorefront({
 					if (operation?.status === "removing") {
 						actionLabel = `移除 ${progressPercent}%`;
 					}
-					if (hasAccess && operation?.status === "failed") actionLabel = "重试";
+					if (operation?.status === "failed") actionLabel = "重试";
 					const handleLockedSelect = () => {
-						if (!hasAccess) {
-							toast.info(`${pack.localizedName} 需要 QCut Pro`);
-							openPricingPage();
-							return;
-						}
 						toast.info(`请先添加 ${pack.localizedName}`);
 					};
 					return (
@@ -159,11 +132,6 @@ export function StickerStorefront({
 											<h4 className="truncate text-[11px] font-medium">
 												{pack.localizedName}
 											</h4>
-											{pack.accessTier === "pro" && (
-												<Gem className="size-3 shrink-0 text-cyan-300">
-													<title>QCut Pro pack</title>
-												</Gem>
-											)}
 										</div>
 										<p className="mt-0.5 line-clamp-2 text-[9px] leading-3 text-muted-foreground">
 											{pack.description}
@@ -183,10 +151,6 @@ export function StickerStorefront({
 									className="h-7 shrink-0 gap-1 px-2 text-[10px]"
 									disabled={pack.builtIn || busy}
 									onClick={() => {
-										if (!hasAccess) {
-											openPricingPage();
-											return;
-										}
 										if (installed && !updateAvailable) {
 											void removePack({ pack }).then((removed) => {
 												if (removed)
@@ -218,7 +182,6 @@ export function StickerStorefront({
 									<StickerPackActionIcon
 										builtIn={pack.builtIn}
 										busy={busy}
-										hasAccess={hasAccess}
 										installed={installed}
 										operationStatus={operation?.status}
 										updateAvailable={updateAvailable}
@@ -244,7 +207,6 @@ export function StickerStorefront({
 								{packPreviewItems({ pack }).map((sticker) => (
 									<StickerItem
 										key={sticker.id}
-										accessTier={pack.accessTier}
 										animated={sticker.animated}
 										collection={sticker.collection}
 										icon={sticker.icon}

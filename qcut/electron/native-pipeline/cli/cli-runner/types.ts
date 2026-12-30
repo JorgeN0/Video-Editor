@@ -13,17 +13,13 @@ export interface CLIRunOptions {
 	command: string;
 	/** Unique correlation ID for this command execution. */
 	commandId?: string;
-	model?: string;
 	text?: string;
 	imageUrl?: string;
-	videoUrl?: string;
-	audioUrl?: string;
-	sourceGenerationId?: string;
 	outputDir: string;
 	/** True when the user explicitly passed --output-dir / -o */
 	outputDirExplicit?: boolean;
 	config?: string;
-	/** Portable QCut compose project destination. */
+	/** Portable Offcut compose project destination. */
 	projectDir?: string;
 	input?: string;
 	/** Video before a local transition cut. */
@@ -32,11 +28,7 @@ export interface CLIRunOptions {
 	inputB?: string;
 	/** Still image used behind a transparent person cutout. */
 	background?: string;
-	/** Transparent VP9 WebM output path for person-cutout. */
-	cutoutOutput?: string;
-	/** Background image fit mode: cover, contain, or stretch. */
-	backgroundFit?: string;
-	/** QCut portrait filter preset ID. */
+	/** Offcut portrait filter preset ID. */
 	portraitFilter?: string;
 	/** Portrait filter intensity from 0 to 100. */
 	filterIntensity?: number;
@@ -52,88 +44,25 @@ export interface CLIRunOptions {
 	aspectRatio?: string;
 	resolution?: string;
 	loop?: boolean;
-	hdr?: boolean;
-	exrExport?: boolean;
-	editStrength?: string;
 	saveIntermediates: boolean;
-	parallel?: boolean;
-	maxWorkers?: number;
 	policy?: string;
 	json: boolean;
 	verbose: boolean;
 	quiet: boolean;
 	category?: string;
-	configured?: boolean;
-	missing?: boolean;
-	prompt?: string;
 	layout?: string;
-	upscale?: string;
-	keyName?: string;
-	keyValue?: string;
-	email?: string;
-	password?: string;
-	frontalImage?: string;
-	referImages?: string[];
-	referVideo?: string;
 	elementIds?: string[];
-	/** Kling-create-element tag IDs, e.g. ["o_102", "o_105"] */
-	tagList?: string[];
-	/** Kling V3 Omni sound toggle ("on" | "off") */
-	sound?: string;
-	/** Kling V3 Omni watermark toggle */
-	watermark?: boolean;
-	/** `flow lint-scripts`: when true, rewrite chunks in place with a backup */
-	autoFix?: boolean;
-	/**
-	 * `flow novel2video --style-anchor <name>`: catalogued character name
-	 * whose portrait is injected as a single reference for shots that have
-	 * NO catalogued characters, keeping the visual style consistent across
-	 * the scene. Side effect: the anchor character may appear in the frame
-	 * because Seedance/Vidu/Kling treat refs as identity cues, not pure
-	 * style cues.
-	 */
-	styleAnchor?: string;
-	/**
-	 * `flow novel2video --style-prompt <text>`: style keywords prepended
-	 * to every shot's prompt before submission. Overrides `project.style`
-	 * for this run. Helps keep visual style consistent when the video
-	 * model would otherwise drift toward its training bias (e.g. Seedance
-	 * pulls toward photorealism even with an anime reference portrait).
-	 */
-	stylePrompt?: string;
-	elementDescription?: string;
-	idea?: string;
-	genre?: string;
 	targetDuration?: string;
 	script?: string;
 	scenes?: string;
 	novel?: string;
 	title?: string;
-	maxScenes?: number;
-	maxClips?: number;
-	/** Novel chunk size in characters (novel2script / novel2movie) */
-	chunkSize?: number;
-	/** Novel chunk overlap in characters (novel2script / novel2movie) */
-	overlap?: number;
-	scriptsOnly?: boolean;
-	storyboardOnly?: boolean;
-	maxImages?: number;
-	noPortraits?: boolean;
-	llmModel?: string;
-	imageModel?: string;
-	videoModel?: string;
-	videoReferenceMode?: string;
-	videoReferenceImages?: string[];
-	videoConcurrency?: number;
 	image?: string;
 	stream?: boolean;
 	configDir?: string;
-	cacheDir?: string;
 	stateDir?: string;
 	resume?: string;
 	sessionName?: string;
-	negativePrompt?: string;
-	voiceId?: string;
 	directory?: string;
 	dryRun?: boolean;
 	/** Shot split: cuts that would leave a shorter shot are set aside. */
@@ -144,14 +73,9 @@ export interface CLIRunOptions {
 	includeOutput?: boolean;
 	source?: string;
 	reveal?: boolean;
-	/** Read the auth token from a hidden prompt (TTY) or stdin (pipe) instead of an argument. */
-	fromStdin?: boolean;
-	noConfirm?: boolean;
-	promptFile?: string;
 	portraits?: string;
 	views?: string;
 	maxCharacters?: number;
-	saveRegistry?: boolean;
 	style?: string;
 	fontSize?: number;
 	entranceAnimation?: string;
@@ -164,45 +88,12 @@ export interface CLIRunOptions {
 	effectCatalogOnly?: boolean;
 	effectAdjustments?: string[];
 	effectInputs?: string[];
-	referenceModel?: string;
-	referenceStrength?: number;
-	// autoclip options
 	srtFile?: string;
-	minScore?: number;
-	autoclipStep?: number;
-	chunkMinutes?: number;
-	// transcribe options
 	language?: string;
-	noDiarize?: boolean;
-	noTagEvents?: boolean;
-	keyterms?: string[];
 	srt?: boolean;
-	srtMaxWords?: number;
-	srtMaxDuration?: number;
-	rawJson?: boolean;
-	// transfer-motion options
-	orientation?: string;
-	noSound?: boolean;
-	// generate-avatar options (also reused by happy_horse_ref2v / happy_horse_video_edit)
-	referenceImages?: string[];
-	/** Luma Ray 3.2: repeatable guide frames for video.keyframes */
-	keyframeImages?: string[];
-	/** Luma Ray 3.2: repeatable output-frame indexes for video.keyframes */
-	keyframeIndexes?: string[];
-	/** happy_horse_video_edit: 'auto' (model decides) | 'origin' (preserve input audio) */
-	audioSetting?: string;
-	// analyze-video options
-	analysisType?: string;
 	outputFormat?: string;
-	reviewLanguage?: string;
-	reviewPromptDir?: string;
-	refs?: string[];
-	sceneDetect?: boolean;
-	batchSize?: number;
-	minSeverity?: string;
 	before?: string;
 	after?: string;
-	// analyze-image-consistency options
 	/** Candidate images to check (repeatable --candidate) */
 	candidates?: string[];
 	/** Directory of candidate images (--dir) */
@@ -215,13 +106,11 @@ export interface CLIRunOptions {
 	transcript?: string;
 	/** Candidate range length used while indexing source media. */
 	candidateDuration?: number;
-	/** Disable Gemini semantic enrichment while retaining local media metrics. */
-	noAi?: boolean;
 	/** Do not recurse into nested source directories while indexing. */
 	noRecursive?: boolean;
 	/** Disable per-clip timeline view rendering for `edit plan`. */
 	noTimelineViews?: boolean;
-	/** Dissolve duration written to the generated QCut timeline manifest. */
+	/** Dissolve duration written to the generated Offcut timeline manifest. */
 	transitionDuration?: number;
 	/** Local Jianying cache root used by read-only transition reference commands. */
 	cacheRoot?: string;
@@ -240,7 +129,7 @@ export interface CLIRunOptions {
 	resourceIds?: string[];
 	/** filter-lab pipeline: ordered "resource-id[:intensity]" steps. */
 	filterSteps?: string[];
-	/** filter-lab: Jianying resource ID to score QCut presets against. */
+	/** filter-lab: Jianying resource ID to score Offcut presets against. */
 	resourceId?: string;
 	/** filter-lab coverage: evidence source and optional per-card checklist. */
 	referenceKind?: string;
@@ -270,19 +159,9 @@ export interface CLIRunOptions {
 	edl?: string;
 	/** Seconds rendered around each cut during verification. */
 	cutWindow?: number;
-	/** Inline rule text used as the verdict basis (--rule) */
-	rule?: string;
-	/** Path to a rule file whose contents become the verdict basis (--rules-file) */
-	rulesFile?: string;
-	// upscale-image options
 	target?: string;
-	// upscale-video options
 	video?: string;
-	targetFps?: number;
-	// vimax options
-	noReferences?: boolean;
 	projectId?: string;
-	cloudProjectId?: string;
 	assetId?: string;
 	node?: string;
 	kind?: string;
@@ -292,23 +171,8 @@ export interface CLIRunOptions {
 	requestId?: string;
 	/** Cast-wide region (e.g. `east-asian`). Fills empty character ethnicity fields. */
 	region?: string;
-	/** Cast-quality preset (`natural` | `photogenic` | `model-grade`). */
-	castQuality?: string;
-	// novel2video options
-	/** Cap shots generated this run (default: all shots) */
-	maxShots?: number;
-	/** Parallel shots in flight (default 1) */
-	concurrency?: number;
-	/** Fallback model for shots with no catalogued character */
-	fallbackModel?: string;
-	/** Projected-cost ceiling in USD; --force bypasses */
-	costGate?: number;
-	// grid options
-	grid?: string;
-	gridUpscale?: number;
 	// search options
 	query?: string;
-	collection?: string;
 	/** Private local Sticker Lab reference root. */
 	root?: string;
 	/** Private local Sticker Lab batch selector. */
@@ -324,8 +188,6 @@ export interface CLIRunOptions {
 	jobId?: string;
 	/** `editor transaction rollback|status --transaction-id`. */
 	transactionId?: string;
-	/** `editor transcribe start --to-captions`: put the result on captions tracks. */
-	toCaptions?: boolean;
 	/** `editor track move --above|--below <trackId>`: place relative to a track. */
 	above?: string;
 	below?: string;
@@ -515,7 +377,7 @@ export interface CLIRunOptions {
 	filename?: string;
 	mode?: string;
 	gap?: number;
-	// generate-remotion options
+	temperature?: number;
 	exportAfterGenerate?: boolean;
 	exportFormat?: string;
 	fps?: number;
@@ -523,23 +385,18 @@ export interface CLIRunOptions {
 	height?: number;
 	timeout?: number;
 	provider?: string;
-	loadSpeech?: boolean;
 	// screen-recording options
 	sourceId?: string;
 	captureMode?: string;
 	recordingQuality?: string;
 	discard?: boolean;
 	force?: boolean;
-	/** Confirm download and installation for `qcut update`. */
+	/** Confirm download and installation for `offcut update`. */
 	yes?: boolean;
-	/** Check the latest QCut version without installing it. */
+	/** Check the latest Offcut version without installing it. */
 	checkOnly?: boolean;
-	/** Install without relaunching QCut. */
-	noLaunch?: boolean;
-	// key-sync options (system sync-keys)
 	push?: boolean;
-	pull?: boolean;
-	// `qcut record` standalone options (Phase 1 of dual-mode CLI recording)
+	// `offcut record` standalone options (Phase 1 of dual-mode CLI recording)
 	/** Auto-stop recording after N seconds (omit to wait for Ctrl-C) */
 	recordDuration?: number;
 	/** Cursor wobble intensity 0–2 (export compositor) */
@@ -554,7 +411,7 @@ export interface CLIRunOptions {
 	systemAudio?: boolean;
 	/** Fail with ECONNREFUSED instead of auto-launching a headless recorder */
 	noAutoLaunch?: boolean;
-	// `qcut record-daemon` action flags — mutually-exclusive verbs
+	// `offcut record-daemon` action flags — mutually-exclusive verbs
 	/** Trigger record-daemon stop action */
 	stop?: boolean;
 	/** Trigger record-daemon start action */
@@ -588,9 +445,7 @@ export interface CLIRunOptions {
 	patch?: string;
 	/** ComposeIntent for compose plan: a kind name, inline JSON, or @file. */
 	intent?: string;
-	manifestUrl?: string;
 	focus?: boolean;
-	downloadDir?: string;
 	/** Group timeline apply mutations into a rollback-capable transaction. */
 	atomic?: boolean;
 	/** Read the result back and verify requested state. */
@@ -660,34 +515,15 @@ export interface CLIRunOptions {
 	y?: number;
 	rotation?: number;
 	opacity?: number;
-	// translate-video options
-	noDynamicDuration?: boolean;
-	audioOnly?: boolean;
-	outputAudio?: boolean;
-	speakers?: number;
-	// phota options
 	profile?: string | string[];
 	// snapshot action options
 	selectValue?: string;
 	checked?: boolean;
-	// music generation options
-	lyrics?: string;
-	instrumental?: boolean;
 	sampleRate?: number;
 	bitrate?: number;
-	audioFormat?: string;
-	// speech generation options
-	exaggeration?: number;
-	temperature?: number;
-	maxTokens?: number;
-	cfg?: number;
 	seed?: number;
-	voice?: string;
 	stability?: number;
-	languageCode?: string;
 	volume?: number;
-	pitch?: number;
-	multilingual?: boolean;
 }
 
 /** Standard result returned by a CLI command handler. */

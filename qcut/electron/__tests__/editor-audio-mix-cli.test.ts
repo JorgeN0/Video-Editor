@@ -400,7 +400,7 @@ describe("bus and master commands", () => {
 		expect(await run(client, "editor:mix:loudness", { timeout: 10 })).toEqual({
 			success: false,
 			error:
-				"Waited 10 s; the render is still running in QCut (jobId=job-1). Follow it with: qcut editor mix job-status --project-id p1 --job-id job-1",
+				"Waited 10 s; the render is still running in Offcut (jobId=job-1). Follow it with: offcut editor mix job-status --project-id p1 --job-id job-1",
 		});
 	});
 

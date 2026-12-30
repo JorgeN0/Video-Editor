@@ -186,7 +186,7 @@ const FORBIDDEN_PATTERNS: Array<{
 		severity: "error",
 	},
 
-	// Storage (should be controlled by QCut)
+	// Storage (should be controlled by Offcut)
 	{
 		pattern: /\blocalStorage\b/,
 		message: "localStorage access is not allowed in components",

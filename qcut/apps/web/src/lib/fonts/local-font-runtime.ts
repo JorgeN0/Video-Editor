@@ -73,7 +73,7 @@ async function readLocalFontBytes({
 	asset: TextFontAssetReference;
 }) {
 	const api = privateFontAPI();
-	if (!api) throw new Error("字体实验室仅在 QCut 桌面版中可用");
+	if (!api) throw new Error("字体实验室仅在 Offcut 桌面版中可用");
 	const loaded = await api
 		.load({ fontId: asset.assetId })
 		.catch((cause: unknown) => {

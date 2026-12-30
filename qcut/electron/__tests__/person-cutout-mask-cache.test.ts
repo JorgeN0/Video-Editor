@@ -306,7 +306,7 @@ describe("person cutout mask cache", () => {
 		expect(new Set(cacheKeys).size).toBe(3);
 	});
 
-	it("labels vendor V2 Bach as exact and advanced Bach as QCut-refined", () => {
+	it("labels vendor V2 Bach as exact and advanced Bach as Offcut-refined", () => {
 		const exact = selectVideoObjectPersonCutoutPipeline({
 			executionBackend: "jianying-bach-v2-exact-d634-v1",
 			settings: {

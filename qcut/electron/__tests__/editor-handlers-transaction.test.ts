@@ -43,7 +43,7 @@ describe("editor transaction commands", () => {
 		);
 		expect(result.success).toBe(true);
 		expect((result.data as { hint: string }).hint).toContain(
-			"qcut editor transaction rollback --transaction-id txn_orphan"
+			"offcut editor transaction rollback --transaction-id txn_orphan"
 		);
 	});
 

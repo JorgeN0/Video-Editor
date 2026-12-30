@@ -40,7 +40,7 @@ type Action = "status" | "stop" | "start";
 
 function resolveAction(options: CLIRunOptions): Action {
 	// Flags are booleans; whichever is true wins. `--status` is the default
-	// so `qcut record-daemon` prints status without needing a flag.
+	// so `offcut record-daemon` prints status without needing a flag.
 	const rawFlags = options as unknown as Record<string, unknown>;
 	if (rawFlags.stop === true) return "stop";
 	if (rawFlags.start === true) return "start";

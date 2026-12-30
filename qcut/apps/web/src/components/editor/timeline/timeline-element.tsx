@@ -13,7 +13,6 @@ import {
 	Music,
 	ChevronRight,
 	ChevronLeft,
-	Type,
 	Copy,
 	FileJson,
 	RefreshCw,
@@ -21,7 +20,6 @@ import {
 	Eye,
 	Volume2,
 	VolumeX,
-	Sparkles,
 	FolderOpen,
 	Download,
 	Palette,
@@ -125,7 +123,6 @@ import {
 } from "@/lib/timeline/clip-attribute-presets";
 import { alignMediaElementsByAudio } from "@/lib/audio/audio-alignment";
 import { registerCloudTaskRuntimeActions } from "@/lib/cloud-tasks/task-runtime-actions";
-import { useVideoEditRequestStore } from "@/stores/video-edit-request-store";
 import { useTranslation } from "@/lib/i18n";
 import { localizeTimelineElementName } from "@/lib/i18n/timeline-names";
 import { getVideoClipLaneHeights } from "./video-timeline-clip-layout";
@@ -137,10 +134,6 @@ import {
 	type TimelineColorLabel,
 } from "@/lib/timeline/timeline-color-labels";
 import { TimelineColorLabelMenu } from "./timeline-color-label-menu";
-
-function shellQuote({ value }: { value: string }): string {
-	return `'${value.replace(/'/g, "'\\''")}'`;
-}
 
 function secondsForCli({ value }: { value: number }): string {
 	return value.toFixed(3).replace(/\.?0+$/, "");
@@ -491,7 +484,6 @@ function TimelineElementComponent({
 		mediaItem?.type === "audio" || (element.type === "media" && isOnAudioLane);
 	const isVideoClip =
 		element.type === "media" && mediaItem?.type === "video" && !isOnAudioLane;
-	const isMediaClip = element.type === "media";
 	const colorLabel = resolveTimelineColorLabel({ value: element.colorLabel });
 	// What the clip shows: its own label, else its track's default. Every clip
 	// type paints it the same way, so audio and overlay lanes match video.
@@ -800,81 +792,6 @@ function TimelineElementComponent({
 			console.error("Failed to open file location:", error);
 			toast.error("Failed to open file location");
 		}
-	};
-
-	const startTranscriptionTask = () => {
-		if (!mediaItem?.localPath) {
-			toast.error("语音识别需要本地媒体文件");
-			return;
-		}
-		const taskId = useCloudTaskStore.getState().createTask({
-			kind: "transcription",
-			label: `识别字幕：${element.name}`,
-			payload: {
-				elementId: element.id,
-				trackId: track.id,
-				mediaId: mediaItem.id,
-			},
-			message: "准备识别语音",
-		});
-		useCloudTaskStore.getState().startTask({
-			id: taskId,
-			message: "正在读取媒体",
-		});
-		useMediaPanelStore.getState().setActiveTab("word-timeline");
-		setTimeout(() => {
-			window.dispatchEvent(
-				new CustomEvent("qcut:transcribe-media", {
-					detail: {
-						filePath: mediaItem.localPath,
-						elementId: element.id,
-						taskId,
-					},
-				})
-			);
-		}, 0);
-	};
-
-	const handleOpenSpeechTools = (e: React.MouseEvent) => {
-		e.stopPropagation();
-		startTranscriptionTask();
-	};
-
-	const handleRecognizeSpeech = (e: React.MouseEvent) => {
-		e.stopPropagation();
-		startTranscriptionTask();
-	};
-
-	const handleOpenAiPanel = ({
-		e,
-		mode,
-	}: {
-		e: React.MouseEvent;
-		mode: "text" | "image";
-	}) => {
-		e.stopPropagation();
-		const mediaPanel = useMediaPanelStore.getState();
-		mediaPanel.setActiveTab("ai");
-		mediaPanel.setAiActiveTab(mode);
-	};
-
-	const handleOpenAiAudio = (e: React.MouseEvent) => {
-		e.stopPropagation();
-		if (!mediaItem || mediaItem.type !== "video") {
-			toast.error(t("timeline.toast.aiAudioRequiresVideo"));
-			return;
-		}
-		useVideoEditRequestStore.getState().requestAudioGeneration({
-			id: `audio-generation-${element.id}-${Date.now()}`,
-			sourceVideo: mediaItem.file,
-			previewUrl: mediaItem.url,
-			targetElementId: element.id,
-			sourceStart: sourceRangeForElement({ element }).start,
-			sourceEnd: sourceRangeForElement({ element }).end,
-			soundEffectPrompt: "根据画面内容生成同步的环境音和动作音效",
-			autoStart: true,
-		});
-		useMediaPanelStore.getState().setActiveTab("video-edit");
 	};
 
 	const handleOpenEffectsPanel = (e: React.MouseEvent) => {
@@ -1299,119 +1216,6 @@ function TimelineElementComponent({
 				void platform().ffmpeg.cleanupExportSession(sessionId);
 			}
 		}
-	};
-
-	const startReviewTask = async ({
-		requestedTaskId,
-	}: {
-		requestedTaskId?: string;
-	}) => {
-		if (!isVideoClip) {
-			toast.error("AI 审片只支持视频片段");
-			return;
-		}
-		if (!mediaItem?.localPath) {
-			toast.error("AI 审片需要本地视频文件");
-			return;
-		}
-
-		const range = sourceRangeForElement({ element });
-		if (range.duration <= 0) {
-			toast.error("所选片段没有可审查的时长");
-			return;
-		}
-		const cloudTasks = useCloudTaskStore.getState();
-		const taskId =
-			requestedTaskId ??
-			cloudTasks.createTask({
-				kind: "review",
-				label: `AI 审片：${element.name}`,
-				payload: {
-					elementId: element.id,
-					trackId: track.id,
-					mediaId: mediaItem.id,
-					startTime: range.start,
-					endTime: range.end,
-				},
-				message: "准备启动在线审片",
-			});
-
-		const command = [
-			"qcut analyze video",
-			`-i ${shellQuote({ value: mediaItem.localPath })}`,
-			"--model openrouter_gemini_3_5_flash_video",
-			"--analysis-type review",
-			"--review-language zh",
-			`--start-time ${secondsForCli({ value: range.start })}`,
-			`--end-time ${secondsForCli({ value: range.end })}`,
-			"--json",
-		].join(" ");
-
-		try {
-			const terminal = usePtyTerminalStore.getState();
-			const tabId = terminal.createSession("shell");
-			if (!tabId) throw new Error("无法创建审片终端会话");
-			cloudTasks.startTask({
-				id: taskId,
-				sessionId: tabId,
-				message: "正在运行在线审片",
-			});
-			const callbackId = `task-${tabId}`;
-			terminal.registerExitCallback(callbackId, (exitCode) => {
-				terminal.unregisterExitCallback(callbackId);
-				const status = useCloudTaskStore
-					.getState()
-					.tasks.find((task) => task.id === taskId)?.status;
-				if (status === "canceled") return;
-				if (exitCode === 0) {
-					useCloudTaskStore.getState().completeTask({
-						id: taskId,
-						message: "审片完成，结果已保存在终端输出",
-						output: { terminalTabId: tabId },
-					});
-					return;
-				}
-				useCloudTaskStore.getState().failTask({
-					id: taskId,
-					error: `审片命令退出，状态码 ${exitCode}`,
-				});
-			});
-			registerCloudTaskRuntimeActions({
-				taskId,
-				actions: {
-					cancel: () => terminal.closeSession(tabId),
-					retry: () => startReviewTask({ requestedTaskId: taskId }),
-					open: () => {
-						usePtyTerminalStore.getState().switchSession(tabId);
-						useMediaPanelStore.getState().setActiveTab("pty");
-					},
-				},
-			});
-			usePtyTerminalStore.getState().switchSession(tabId);
-			usePtyTerminalStore.getState().setCliProvider("shell");
-			useMediaPanelStore.getState().setActiveTab("pty");
-			await usePtyTerminalStore.getState().connect({
-				manual: true,
-				command,
-			});
-			useCloudTaskStore.getState().updateProgress({
-				id: taskId,
-				progress: 15,
-				message: "审片已启动，可在任务中心查看",
-			});
-			toast.success("AI 审片已启动");
-		} catch (error) {
-			console.error("Failed to start AI review:", error);
-			const message =
-				error instanceof Error ? error.message : "启动 AI 审片失败";
-			useCloudTaskStore.getState().failTask({ id: taskId, error: message });
-			toast.error(message);
-		}
-	};
-
-	const handleReviewSelectedClip = async (e: React.MouseEvent) => {
-		e.stopPropagation();
-		await startReviewTask({});
 	};
 
 	const renderElementContent = () => {
@@ -1931,12 +1735,6 @@ function TimelineElementComponent({
 						keepLeft: handleSplitAndKeepLeftContext,
 						keepRight: handleSplitAndKeepRightContext,
 						smartShotSplit: handleSmartShotSplit,
-						openAiTextVideo: (e) => handleOpenAiPanel({ e, mode: "text" }),
-						openAiImageVideo: (e) => handleOpenAiPanel({ e, mode: "image" }),
-						openAiAudio: handleOpenAiAudio,
-						review: handleReviewSelectedClip,
-						openSmartSpeech: handleOpenSpeechTools,
-						recognizeSpeech: handleRecognizeSpeech,
 						openVoiceSeparation: (e) =>
 							openMediaPropertiesSection({
 								e,
@@ -2008,23 +1806,6 @@ function TimelineElementComponent({
 							Replace clip
 						</ContextMenuItem>
 					)}
-					{isMediaClip && (
-						<>
-							<ContextMenuSeparator />
-							{canShowVideoClipActions && (
-								<ContextMenuItem onClick={handleReviewSelectedClip}>
-									<Sparkles className="h-4 w-4 mr-2" />
-									AI Review Selected Clip
-								</ContextMenuItem>
-							)}
-							{(canShowVideoClipActions || isAudio) && (
-								<ContextMenuItem onClick={handleOpenSpeechTools}>
-									<Type className="h-4 w-4 mr-2" />
-									Recognize Speech / Captions
-								</ContextMenuItem>
-							)}
-						</>
-					)}
 					<ContextMenuSeparator />
 					<ContextMenuItem onClick={handleSplitAndKeepLeftContext}>
 						<SplitSquareHorizontal className="h-4 w-4 mr-2" />
@@ -2058,83 +1839,54 @@ function TimelineElementComponent({
 							Open File Location
 						</ContextMenuItem>
 					)}
-					{/* AI Tools — shown for AI-generated clips */}
+					{/* Alternate takes stored with the clip's media */}
 					{element.type === "media" &&
 						(() => {
 							const media = mediaItems.find((m) => m.id === element.mediaId);
-							const genParams = media?.metadata?.generationParams;
 							const takes = media?.metadata?.takes as
 								| Array<{ url: string; createdAt: number }>
 								| undefined;
 							const activeTakeIdx =
 								(media?.metadata?.activeTakeIndex as number) ?? 0;
-							const hasTakes = takes && takes.length > 1;
 
-							if (!genParams) return null;
+							if (!takes || takes.length < 2) return null;
 
 							return (
 								<>
 									<ContextMenuSeparator />
-									<ContextMenuItem
-										onClick={() => {
-											window.dispatchEvent(
-												new CustomEvent("gap:generate", {
-													detail: {
-														gap: {
-															trackId: track.id,
-															startTime: element.startTime,
-															endTime: getTimelineElementEndTime({
-																element,
-																fps: projectFps,
-															}),
-														},
-														mode: genParams.mode || "text-to-video",
-														prompt: genParams.prompt || "",
-														model: genParams.model || "fal-ai/ltx-video/v0.2.3",
-														cameraMotion: genParams.cameraMotion,
-													},
-												})
-											);
-										}}
-									>
-										<Sparkles className="h-4 w-4 mr-2" />
-										Regenerate Shot
-									</ContextMenuItem>
-									{hasTakes && (
-										<div className="flex items-center gap-1 px-2 py-1.5">
-											<button
-												type="button"
-												aria-label="Previous take"
-												className="p-0.5 rounded hover:bg-accent"
-												onClick={(e) => {
-													e.stopPropagation();
-													const { setActiveTake } = useMediaStore.getState();
-													if (setActiveTake && media) {
-														setActiveTake(media.id, activeTakeIdx - 1);
-													}
-												}}
-											>
-												<ChevronLeft className="h-3 w-3" />
-											</button>
-											<span className="text-xs text-muted-foreground">
-												Take: {activeTakeIdx + 1}/{takes.length}
-											</span>
-											<button
-												type="button"
-												aria-label="Next take"
-												className="p-0.5 rounded hover:bg-accent"
-												onClick={(e) => {
-													e.stopPropagation();
-													const { setActiveTake } = useMediaStore.getState();
-													if (setActiveTake && media) {
-														setActiveTake(media.id, activeTakeIdx + 1);
-													}
-												}}
-											>
-												<ChevronRight className="h-3 w-3" />
-											</button>
-										</div>
-									)}
+									<div className="flex items-center gap-1 px-2 py-1.5">
+										<button
+											type="button"
+											aria-label="Previous take"
+											className="p-0.5 rounded hover:bg-accent"
+											onClick={(e) => {
+												e.stopPropagation();
+												const { setActiveTake } = useMediaStore.getState();
+												if (setActiveTake && media) {
+													setActiveTake(media.id, activeTakeIdx - 1);
+												}
+											}}
+										>
+											<ChevronLeft className="h-3 w-3" />
+										</button>
+										<span className="text-xs text-muted-foreground">
+											Take: {activeTakeIdx + 1}/{takes.length}
+										</span>
+										<button
+											type="button"
+											aria-label="Next take"
+											className="p-0.5 rounded hover:bg-accent"
+											onClick={(e) => {
+												e.stopPropagation();
+												const { setActiveTake } = useMediaStore.getState();
+												if (setActiveTake && media) {
+													setActiveTake(media.id, activeTakeIdx + 1);
+												}
+											}}
+										>
+											<ChevronRight className="h-3 w-3" />
+										</button>
+									</div>
 								</>
 							);
 						})()}

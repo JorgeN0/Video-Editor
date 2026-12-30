@@ -37,7 +37,7 @@ export interface AppCacheStats {
 	entries: AppCacheEntry[];
 }
 
-/** Temp dirs QCut creates under the OS temp root; safe to clear at rest. */
+/** Temp dirs Offcut creates under the OS temp root; safe to clear at rest. */
 const TEMP_CACHE_DIR_NAMES = [
 	"qcut-videos",
 	"qcut-audio",
@@ -87,9 +87,9 @@ async function clearDirectoryContents(dir: string): Promise<void> {
 export function getAppStorageInfo(): AppStorageInfo {
 	return {
 		drafts: path.join(app.getPath("userData"), "projects"),
-		projects: path.join(app.getPath("documents"), "QCut", "Projects"),
+		projects: path.join(app.getPath("documents"), "Offcut", "Projects"),
 		recordings: getRecordingsDir(),
-		exports: path.join(app.getPath("documents"), "QCut", "Exports"),
+		exports: path.join(app.getPath("documents"), "Offcut", "Exports"),
 	};
 }
 

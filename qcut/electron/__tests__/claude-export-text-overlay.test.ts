@@ -183,7 +183,7 @@ describe("native export text overlays", () => {
 							endTime: 3.5,
 							duration: 3,
 							type: "text",
-							content: "QCut\nCLI",
+							content: "Offcut\nCLI",
 							fontSize: 72,
 							fontFamily: "Helvetica Neue",
 							color: "#ffcc00",
@@ -217,7 +217,7 @@ describe("native export text overlays", () => {
 		expect(overlays).toHaveLength(1);
 		expect(overlays[0]).toEqual(
 			expect.objectContaining({
-				content: "QCut\nCLI",
+				content: "Offcut\nCLI",
 				fontSize: 72,
 				color: "#ffcc00",
 				backgroundOpacity: 0.8,
@@ -246,9 +246,18 @@ describe("native export text overlays", () => {
 				italic: true,
 				verticalAlign: "middle",
 			});
-		expect(ass).toContain(`\\pos(1080.00,${y.toFixed(2)})\\q1`);
+		// Two lines, an event each, 72 × 1.2 apart around the block's middle.
+		for (const [line, dy] of [
+			["Offcut", -43.2],
+			["CLI", 43.2],
+		] as const) {
+			expect(ass).toMatch(
+				new RegExp(
+					`\\\\pos\\(1080.00,${(y + dy).toFixed(2)}\\)\\\\q2[^}]*\\}${line}\n`
+				)
+			);
+		}
 		expect(ass).toContain("\\frz-6.00\\fad(400,0)");
-		expect(ass).toMatch(/QCut\\N(?:\{[^}]*\}\\h\\N\{[^}]*\})?CLI/);
 		expect(ass).not.toContain("Do not export");
 	});
 
@@ -310,7 +319,7 @@ describe("native export text overlays", () => {
 				lineHeight: 1.2,
 			});
 		expect(event).toContain(
-			`,,250,250,0,,{\\pos(250.00,${top.toFixed(2)})\\q1`
+			`,,250,250,0,,{\\pos(250.00,${top.toFixed(2)})\\q2`
 		);
 	});
 
@@ -1061,7 +1070,7 @@ describe("native export text overlays", () => {
 								endTime: 2,
 								duration: 2,
 								type: "text",
-								content: "QCut",
+								content: "Offcut",
 								...element,
 							},
 						],
@@ -1154,7 +1163,7 @@ describe("native export text overlays", () => {
 			expect(box).toContain("\\pos(770.00,460.00)");
 			expect(box).toContain("\\1c&H332211&\\1a&H80&");
 			expect(box).toContain("m 10 0");
-			expect(ass).toMatch(/Dialogue: 1,.*QCut/);
+			expect(ass).toMatch(/Dialogue: 1,.*Offcut/);
 		});
 
 		it("turns a text element and its box about the box's centre", () => {
@@ -1194,7 +1203,7 @@ describe("native export text overlays", () => {
 									endTime: 2,
 									duration: 2,
 									type: "captions",
-									content: "QCut",
+									content: "Offcut",
 									secondaryContent: "Second",
 									style: {
 										fontColor: primaryColor,
@@ -1256,7 +1265,7 @@ describe("native export text overlays", () => {
 								endTime: 2,
 								duration: 2,
 								type: "captions",
-								text: "QCut",
+								text: "Offcut",
 								style: {
 									backgroundColor: "red",
 									bgOpacity: 1,

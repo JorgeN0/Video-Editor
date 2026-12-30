@@ -46,7 +46,6 @@ describe("getMissingCapabilities", () => {
 		const missing = getMissingCapabilities("web");
 		expect(missing).toContain(PlatformCapability.Pty);
 		expect(missing).toContain(PlatformCapability.Updates);
-		expect(missing).toContain(PlatformCapability.YouTube);
 		expect(missing.length).toBeGreaterThan(0);
 	});
 

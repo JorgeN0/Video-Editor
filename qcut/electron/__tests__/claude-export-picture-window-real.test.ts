@@ -513,7 +513,7 @@ describe.skipIf(!existsSync(ffmpeg))(
 								id: "title",
 								type: "text",
 								name: "Title",
-								content: "QCut",
+								content: "Offcut",
 								fontSize: 48,
 								fontFamily: "Arial",
 								color: "#ffffff",

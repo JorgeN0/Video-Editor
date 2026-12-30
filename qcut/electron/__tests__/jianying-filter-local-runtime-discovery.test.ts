@@ -44,7 +44,7 @@ describe("Jianying filter local runtime discovery", () => {
 		).toBe(true);
 	});
 
-	it("accepts the verified QCut private runtime slice", () => {
+	it("accepts the verified Offcut private runtime slice", () => {
 		const stdout = uuidLine({
 			uuid: PRIVATE_RUNTIME_UUID,
 			architecture: "arm64",

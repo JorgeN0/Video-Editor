@@ -248,7 +248,7 @@ export function buildTimelineAssLayers({
 				layers.push({
 					content: generateASS([element], {
 						resolution: { width: canvasWidth, height: canvasHeight },
-						title: `QCut Caption ${element.id}`,
+						title: `Offcut Caption ${element.id}`,
 						cjkFontFamily,
 						fps,
 						fontMetrics,

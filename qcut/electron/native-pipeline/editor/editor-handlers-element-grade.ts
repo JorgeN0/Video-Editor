@@ -442,7 +442,7 @@ export type ResolveFilterStack = (input: {
 }) => Promise<ResolvedComposeFilterStack>;
 
 /**
- * Resolves resource ids with the Jianying catalogue first and QCut's own
+ * Resolves resource ids with the Jianying catalogue first and Offcut's own
  * (Metal) catalogue for ids the first does not know.
  */
 async function resolveFilters({

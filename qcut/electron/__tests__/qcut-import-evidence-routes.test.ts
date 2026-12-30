@@ -80,7 +80,7 @@ afterEach(async () => {
 	await Promise.all(closing);
 });
 
-describe("QCut persisted import evidence validation", () => {
+describe("Offcut persisted import evidence validation", () => {
 	it("parses a strict request and trusted snapshot", () => {
 		expect(
 			parseQCutPersistedImportEvidenceRequest({
@@ -119,7 +119,7 @@ describe("QCut persisted import evidence validation", () => {
 	});
 });
 
-describe("QCut persisted import evidence HTTP route", () => {
+describe("Offcut persisted import evidence HTTP route", () => {
 	it("forwards a validated request to the renderer accessor", async () => {
 		const requestSnapshot = vi.fn(async () => createSnapshot());
 		const baseUrl = await startRouteServer({ requestSnapshot });

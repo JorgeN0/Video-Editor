@@ -39,7 +39,7 @@ export function independentSoftGlowSettings(): JianyingFilterLabLoadRendererResu
 	return {
 		resourceId: SOFT_GLOW_RESOURCE,
 		version: SOFT_GLOW_VERSION,
-		name: "电影柔光 · QCut CPU",
+		name: "电影柔光 · Offcut CPU",
 		enabled: true,
 		presetId: "qcut-independent-soft-glow-ui-snapshot-v1",
 		intensity: 100,

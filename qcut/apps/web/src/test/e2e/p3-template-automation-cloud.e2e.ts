@@ -118,8 +118,8 @@ async function waitForTemplateElements({
 		.toBe(count);
 }
 
-test.describe("P3 templates, automation, and cloud recovery", () => {
-	test("applies templates, Smart Pack, and an aligned digital-human pair", async ({
+test.describe("P3 templates and automation", () => {
+	test("applies templates and Smart Pack", async ({
 		page,
 		electronApp,
 	}) => {
@@ -149,11 +149,9 @@ test.describe("P3 templates, automation, and cloud recovery", () => {
 			}
 			return {
 				videoId: video.id,
-				videoUrl: video.localPath ?? video.url,
 				imageId: image.id,
 				imageName: image.name,
 				audioId: audio.id,
-				audioUrl: audio.localPath ?? audio.url,
 			};
 		});
 
@@ -224,7 +222,7 @@ test.describe("P3 templates, automation, and cloud recovery", () => {
 			animations: "disabled",
 		});
 
-		const captions = await page.evaluate(() => {
+		await page.evaluate(() => {
 			const timeline = (
 				window as unknown as HarnessWindow
 			).__timelineStore.getState();
@@ -252,7 +250,6 @@ test.describe("P3 templates, automation, and cloud recovery", () => {
 				trimEnd: 0,
 			});
 			if (!firstId || !secondId) throw new Error("Could not create captions");
-			return { trackId, firstId, secondId };
 		});
 
 		await templatesPanel.getByRole("tab", { name: "Smart Pack" }).click();
@@ -341,135 +338,5 @@ test.describe("P3 templates, automation, and cloud recovery", () => {
 			animations: "allow",
 		});
 
-		await electronApp.evaluate(
-			async ({ ipcMain, BrowserWindow }, outputIds) => {
-				type GenerateOptions = {
-					command: string;
-					args: Record<string, string | number | boolean>;
-					sessionId?: string;
-				};
-				const state = globalThis as typeof globalThis & {
-					__qcutP3PipelineCalls?: GenerateOptions[];
-				};
-				state.__qcutP3PipelineCalls = [];
-				for (const channel of [
-					"ai-pipeline:check",
-					"ai-pipeline:status",
-					"ai-pipeline:generate",
-					"ai-pipeline:cancel",
-				]) {
-					ipcMain.removeHandler(channel);
-				}
-				ipcMain.handle("ai-pipeline:check", async () => ({ available: true }));
-				ipcMain.handle("ai-pipeline:status", async () => ({
-					available: true,
-					version: "e2e",
-					source: "native",
-					compatible: true,
-					features: { speechGeneration: true, avatarGeneration: true },
-				}));
-				ipcMain.handle(
-					"ai-pipeline:generate",
-					async (_event, options: GenerateOptions) => {
-						state.__qcutP3PipelineCalls?.push(options);
-						BrowserWindow.getAllWindows()[0]?.webContents.send(
-							"ai-pipeline:progress",
-							{
-								sessionId: options.sessionId,
-								stage: "generating",
-								percent: 72,
-								message:
-									options.command === "generate-speech"
-										? "Synthesizing speech"
-										: "Rendering digital human",
-							}
-						);
-						return options.command === "generate-speech"
-							? {
-									success: true,
-									mediaId: outputIds.audioId,
-									outputPath: outputIds.audioUrl,
-									cost: 0.01,
-								}
-							: {
-									success: true,
-									mediaId: outputIds.videoId,
-									outputPath: outputIds.videoUrl,
-									cost: 0.21,
-								};
-					}
-				);
-				ipcMain.handle("ai-pipeline:cancel", async () => ({ success: true }));
-			},
-			{
-				audioId: sourceMedia.audioId,
-				audioUrl: sourceMedia.audioUrl,
-				videoId: sourceMedia.videoId,
-				videoUrl: sourceMedia.videoUrl,
-			}
-		);
-
-		await page.evaluate(({ trackId, firstId }) => {
-			(window as unknown as HarnessWindow).__timelineStore
-				.getState()
-				.setSelectedElements([{ trackId, elementId: firstId }]);
-		}, captions);
-		const captionProperties = page.getByTestId("caption-properties");
-		await expect(captionProperties).toBeVisible();
-		await captionProperties.getByTestId("caption-avatar-tab").click();
-		await captionProperties.getByTestId("caption-avatar-portrait").click();
-		await page.getByRole("option", { name: sourceMedia.imageName }).click();
-		await captionProperties.getByTestId("generate-aligned-avatar").click();
-		const cloudStatus = captionProperties.getByTestId("cloud-task-status");
-		await expect
-			.poll(() => cloudStatus.getAttribute("data-task-status"))
-			.toMatch(/completed|failed/);
-		await expect(cloudStatus).toHaveAttribute("data-task-status", "completed");
-
-		const alignedState = await page.evaluate(() => {
-			const tracks = (
-				window as unknown as HarnessWindow
-			).__timelineStore.getState().tracks;
-			const speech = tracks.find((track) => track.name === "Aligned Speech");
-			const avatar = tracks.find(
-				(track) => track.name === "Aligned Digital Human"
-			);
-			return {
-				speech: speech?.elements[0],
-				avatar: avatar?.elements[0],
-			};
-		});
-		expect(alignedState.speech).toMatchObject({
-			startTime: 0.4,
-			duration: 2.6,
-		});
-		expect(alignedState.avatar).toMatchObject({
-			startTime: 0.4,
-			duration: 2.6,
-			groupId: alignedState.speech?.groupId,
-		});
-		const pipelineCalls = await electronApp.evaluate(() => {
-			const state = globalThis as typeof globalThis & {
-				__qcutP3PipelineCalls?: Array<{
-					command: string;
-					args: Record<string, string | number | boolean>;
-				}>;
-			};
-			return state.__qcutP3PipelineCalls ?? [];
-		});
-		expect(pipelineCalls.map((call) => call.command)).toEqual([
-			"generate-speech",
-			"generate-avatar",
-		]);
-		expect(pipelineCalls[1]?.args["audio-url"]).toBe(sourceMedia.audioUrl);
-		await expectNoHorizontalOverflow({ locator: captionProperties });
-		await page.evaluate(() => {
-			(window as unknown as HarnessWindow).__playbackStore.getState().seek(1);
-		});
-		await page.waitForTimeout(250);
-		await page.screenshot({
-			path: path.join(artifactDirectory, "04-cloud-task-and-avatar.png"),
-			animations: "disabled",
-		});
 	});
 });

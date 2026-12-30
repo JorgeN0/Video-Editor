@@ -1,3 +1,4 @@
+import { REAL_FFMPEG, REAL_FFPROBE } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -17,14 +18,8 @@ import {
 import type { ExportSegment } from "../claude/handlers/claude-export-handler/types.js";
 import { probeHasAudioStream } from "../ffmpeg/probe.js";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
-const ffprobePath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffprobe"
-);
+const ffmpegPath = REAL_FFMPEG;
+const ffprobePath = REAL_FFPROBE;
 const tempDir = path.resolve(__dirname, "../../.tmp/export-audio-drift-test");
 const MEASURE_RATE = 48_000;
 const FPS = 24;

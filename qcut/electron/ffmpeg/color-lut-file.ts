@@ -315,5 +315,7 @@ export function materializeVideoCubeLut({
 }
 
 export function escapeFfmpegFilterPath(filePath: string): string {
-	return filePath.replace(/\\/g, "/").replace(/:/g, "\\:").replace(/'/g, "\\'");
+	// For use inside '...'. An apostrophe leaves the quotes: the graph parser
+	// and then the option parser each take one level of escaping.
+	return filePath.replace(/\\/g, "/").replace(/:/g, "\\:").replace(/'/g, "\\'\\''");
 }

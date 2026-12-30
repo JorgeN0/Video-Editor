@@ -121,7 +121,7 @@ describe("editor timeline shot-split", () => {
 		expect(getCommand("editor:analyze:engines")).toBeDefined();
 		expect(
 			getCommand("editor:analyze:scenes")?.flags.map((f) => f.name)
-		).toEqual(expect.arrayContaining(["--engine", "--ai-analysis"]));
+		).toEqual(expect.arrayContaining(["--engine", "--threshold"]));
 	});
 
 	it("needs exactly one target and valid flags", async () => {
@@ -204,7 +204,7 @@ describe("editor timeline shot-split", () => {
 		).toEqual({
 			success: false,
 			error:
-				"Waited 5 s; the shot split is still running in QCut (jobId=job-1). Follow it with: qcut editor timeline job-status --project-id p1 --job-id job-1",
+				"Waited 5 s; the shot split is still running in Offcut (jobId=job-1). Follow it with: offcut editor timeline job-status --project-id p1 --job-id job-1",
 		});
 	});
 

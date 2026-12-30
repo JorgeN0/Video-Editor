@@ -76,7 +76,7 @@ function createPureLutColor(): MediaColorSettings {
 			cube: createIdentityCube(),
 			enabled: true,
 			intensity: 80,
-			name: "QCut Vivid",
+			name: "Offcut Vivid",
 			presetId: "qcut-vivid",
 			skinProtection: 0,
 		},
@@ -295,7 +295,7 @@ describe("CapCut 8.1 exact feature build", () => {
 			elementId: element.id,
 			mediaId: element.mediaId,
 			message:
-				"CapCut 8.1 uses the built-in Rectangle or Circle material name, so the custom QCut mask name is not preserved.",
+				"CapCut 8.1 uses the built-in Rectangle or Circle material name, so the custom Offcut mask name is not preserved.",
 			severity: "warning",
 			trackId: "track-1",
 		});

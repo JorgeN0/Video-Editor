@@ -66,7 +66,7 @@ function createStorage({
 	};
 }
 
-describe("persisted QCut same-profile writeback", () => {
+describe("persisted Offcut same-profile writeback", () => {
 	it("returns a typed block when the persisted project is missing", async () => {
 		const runWriteback = vi.fn();
 		const result = await executePersistedQCutSameProfileWriteback({

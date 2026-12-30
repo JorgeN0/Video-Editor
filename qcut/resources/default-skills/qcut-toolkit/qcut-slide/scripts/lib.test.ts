@@ -15,7 +15,7 @@ describe("qcut-slide helpers", () => {
 	test("buildSlides creates cover and closing slides", () => {
 		const slides = buildSlides({
 			analysis: {
-				title: "Intro to QCut Slides",
+				title: "Intro to Offcut Slides",
 				topicSlug: "intro-qcut-slides",
 				sourcePath: "/tmp/source.md",
 				sourceExtension: ".md",
@@ -26,7 +26,7 @@ describe("qcut-slide helpers", () => {
 				styleReason: "default fallback",
 				recommendedSlides: 12,
 				targetSlides: 6,
-				coreMessage: "Intro to QCut Slides: fast deck generation",
+				coreMessage: "Intro to Offcut Slides: fast deck generation",
 				supportingPoints: ["fast deck generation", "prompt-driven visuals"],
 				sections: [
 					{

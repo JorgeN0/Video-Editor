@@ -9,7 +9,7 @@ import { claudeLog } from "./utils/logger.js";
 const HANDLER_NAME = "NotificationBridge";
 const MAX_NOTIFICATION_HISTORY = 50;
 
-const NOTIFICATION_LOG_DIR = join(homedir(), ".qcut");
+const NOTIFICATION_LOG_DIR = join(homedir(), ".offcut");
 const NOTIFICATION_LOG_PATH = join(NOTIFICATION_LOG_DIR, "notifications.log");
 
 function ensureLogDirectory(): void {

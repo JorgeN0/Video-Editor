@@ -1,5 +1,5 @@
 /**
- * Unified JSON output helpers for the QCut CLI.
+ * Unified JSON output helpers for the Offcut CLI.
  *
  * All CLI commands should use these helpers when --json is passed
  * to ensure a consistent envelope shape across every command.

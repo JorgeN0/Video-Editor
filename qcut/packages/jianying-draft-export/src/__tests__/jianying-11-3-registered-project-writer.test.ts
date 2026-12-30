@@ -408,7 +408,7 @@ describe("Jianying 11.3 registered-project writer", () => {
 		).toEqual([]);
 	});
 
-	it("clears a stale QCut lock only when no journal exists", async () => {
+	it("clears a stale Offcut lock only when no journal exists", async () => {
 		const fixture = await createProject();
 		await writeFile(
 			join(

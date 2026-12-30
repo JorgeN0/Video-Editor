@@ -79,8 +79,8 @@ async function waitForMixJob({
 			error.message.startsWith("Polling timed out")
 		) {
 			throw new FlagError(
-				`Waited ${Math.round(budgetMs / 1000)} s; the render is still running in QCut (jobId=${jobId}). ` +
-					`Follow it with: qcut editor mix job-status --project-id ${projectId} --job-id ${jobId}`
+				`Waited ${Math.round(budgetMs / 1000)} s; the render is still running in Offcut (jobId=${jobId}). ` +
+					`Follow it with: offcut editor mix job-status --project-id ${projectId} --job-id ${jobId}`
 			);
 		}
 		throw error;

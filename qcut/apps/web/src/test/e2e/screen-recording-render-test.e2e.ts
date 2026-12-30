@@ -329,7 +329,7 @@ test.describe("Screen Recording Compositor Visual Test", () => {
 					// Labels
 					ctx.fillStyle = "#8b949e";
 					ctx.font = "14px sans-serif";
-					ctx.fillText("QCut Editor (simulated)", vx + 220, vy + 25);
+					ctx.fillText("Offcut Editor (simulated)", vx + 220, vy + 25);
 					ctx.fillText("Timeline", vx + 220, vy + vh - 50);
 					ctx.font = "11px sans-serif";
 					ctx.fillText(`Frame: ${label}`, vx + 220, vy + 60);

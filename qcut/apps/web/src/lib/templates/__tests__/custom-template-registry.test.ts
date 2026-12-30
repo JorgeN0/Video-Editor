@@ -89,7 +89,7 @@ describe("custom timeline template registry", () => {
 				text: JSON.stringify(customTemplate({ id: TIMELINE_TEMPLATES[0].id })),
 				builtInIds: new Set([TIMELINE_TEMPLATES[0].id]),
 			})
-		).toThrow("reserved by QCut");
+		).toThrow("reserved by Offcut");
 	});
 
 	it("removes a custom template without touching other entries", () => {

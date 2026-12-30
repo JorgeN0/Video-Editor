@@ -1,7 +1,7 @@
 /**
  * Built-in Remotion Components
  *
- * This module exports all built-in Remotion components for QCut,
+ * This module exports all built-in Remotion components for Offcut,
  * including text animations, transitions, and templates.
  *
  * @module lib/remotion/built-in

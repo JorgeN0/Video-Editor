@@ -3,8 +3,7 @@
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
-			"outputs": [".next/**", "!.next/cache/**", "dist/**", "!dist/cache/**"],
-			"env": ["DATABASE_URL", "BETTER_AUTH_SECRET"]
+			"outputs": [".next/**", "!.next/cache/**", "dist/**", "!dist/cache/**"]
 		},
 		"check-types": {
 			"dependsOn": ["^check-types"]
@@ -26,10 +25,6 @@
 		},
 		"test": {
 			"dependsOn": ["^build"],
-			"cache": false
-		},
-		"aicp:test": {
-			"inputs": ["packages/video-agent-skill/**"],
 			"cache": false
 		}
 	}

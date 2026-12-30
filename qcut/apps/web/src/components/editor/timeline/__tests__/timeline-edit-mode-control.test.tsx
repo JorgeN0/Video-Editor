@@ -1,8 +1,9 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { TimelineEditModeControl } from "../timeline-edit-mode-control";
 import { useTimelineEditModeStore } from "@/stores/timeline/timeline-edit-mode-store";
+import { useLocaleStore } from "@/stores/locale-store";
 
 function renderControl() {
 	return render(
@@ -11,6 +12,10 @@ function renderControl() {
 		</TooltipProvider>
 	);
 }
+
+const startingLocale = useLocaleStore.getState().locale;
+beforeEach(() => useLocaleStore.setState({ locale: "zh" }));
+afterEach(() => useLocaleStore.setState({ locale: startingLocale }));
 
 describe("TimelineEditModeControl", () => {
 	beforeEach(() => {

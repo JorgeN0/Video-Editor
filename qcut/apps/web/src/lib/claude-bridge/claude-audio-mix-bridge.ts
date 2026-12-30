@@ -148,7 +148,7 @@ async function applyAudioMixOperation(
 		}
 		refuse(
 			"not-open",
-			`Project ${request.projectId} is not open in the editor; open it first (qcut editor navigator open --project-id ${request.projectId})`
+			`Project ${request.projectId} is not open in the editor; open it first (offcut editor navigator open --project-id ${request.projectId})`
 		);
 	}
 	const answer = (fields: Partial<ClaudeAudioMixResponse> = {}) => ({

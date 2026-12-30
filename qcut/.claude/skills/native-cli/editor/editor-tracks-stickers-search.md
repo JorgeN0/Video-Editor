@@ -1,16 +1,16 @@
-# QCut Editor CLI — Tracks, Elements, Stickers, Search, and Input Helpers
+# Offcut Editor CLI — Tracks, Elements, Stickers, Search, and Input Helpers
 
 Editor commands that were added after the original editor reference files.
-The `editor` commands need a running QCut editor and accept `--project-id`
+The `editor` commands need a running Offcut editor and accept `--project-id`
 (defaulting to the active project where noted); the standalone commands called
 out below (sticker search and reference tooling) run without one. Use either spelling:
 
 ```bash
-qcut editor track list --project-id <id> --json      # group syntax
-qcut editor:track:list --project-id <id> --json      # legacy colon form
+offcut editor track list --project-id <id> --json      # group syntax
+offcut editor:track:list --project-id <id> --json      # legacy colon form
 ```
 
-Confirm flags with `qcut editor <area> <action> --help --json`.
+Confirm flags with `offcut editor <area> <action> --help --json`.
 
 ## Tracks
 
@@ -26,12 +26,12 @@ A track's level, pan, bus, mute, solo, ducking and effects are set with
 `editor track audio-set`, `mute` and `solo`; see [editor-mix.md](editor-mix.md).
 
 ```bash
-qcut editor track list --project-id <id> --json
-qcut editor track create --type text --name "Captions" --project-id <id> --json
-qcut editor track create --type audio --name "SFX · Guns" --color red --project-id <id> --json
-qcut editor track update --track-id <track-id> --color none --project-id <id> --json
-qcut editor track update --track-id <track-id> --lock --project-id <id> --json
-qcut editor track delete --track-id <track-id> --force --project-id <id> --json
+offcut editor track list --project-id <id> --json
+offcut editor track create --type text --name "Captions" --project-id <id> --json
+offcut editor track create --type audio --name "SFX · Guns" --color red --project-id <id> --json
+offcut editor track update --track-id <track-id> --color none --project-id <id> --json
+offcut editor track update --track-id <track-id> --lock --project-id <id> --json
+offcut editor track delete --track-id <track-id> --force --project-id <id> --json
 ```
 
 `track move --above <trackId>` puts the track directly over another one (for
@@ -40,7 +40,7 @@ example a new media track over the main track) without working out an index;
 `index` and the whole order (`tracks`), read back from the editor.
 
 ```bash
-qcut editor track move --track-id <new-track> --above <main-track> --project-id <id> --json
+offcut editor track move --track-id <new-track> --above <main-track> --project-id <id> --json
 ```
 
 `--lock` makes a track refuse every edit (`--unlock` reverses it); `--hide`
@@ -67,12 +67,12 @@ strip, and the track's right-click menu sets it too. `timeline export` and
 | `editor timeline apply` | `--manifest` | `--project-id`, `--replace`, `--atomic`, `--verify` | Apply a complete timeline manifest atomically |
 
 ```bash
-qcut editor element patch --element-id <id> --set '{"color":{"basic":{"contrast":20,"saturation":-35}}}' --project-id <id> --json
-qcut editor element color --track-id <id> --contrast 15 --saturation -30 --temperature -20 --project-id <id> --json
-qcut editor element color --track-id <id> --lut-file ./grade.cube --lut-intensity 80 --project-id <id> --json
-qcut editor element patch --element-id <id> --set '{"blendMode":"overlay","blendEnabled":true,"opacity":0.8}' --project-id <id> --json
-qcut editor element filter --element-id <id> --resource-id 7596691154008132915 --intensity 70 --project-id <id> --json
-qcut editor timeline apply --manifest @timeline.json --replace --atomic --verify --project-id <id> --json
+offcut editor element patch --element-id <id> --set '{"color":{"basic":{"contrast":20,"saturation":-35}}}' --project-id <id> --json
+offcut editor element color --track-id <id> --contrast 15 --saturation -30 --temperature -20 --project-id <id> --json
+offcut editor element color --track-id <id> --lut-file ./grade.cube --lut-intensity 80 --project-id <id> --json
+offcut editor element patch --element-id <id> --set '{"blendMode":"overlay","blendEnabled":true,"opacity":0.8}' --project-id <id> --json
+offcut editor element filter --element-id <id> --resource-id 7596691154008132915 --intensity 70 --project-id <id> --json
+offcut editor timeline apply --manifest @timeline.json --replace --atomic --verify --project-id <id> --json
 ```
 
 `element patch` on a clip takes `name`, timing (`startTime`, `duration`, `endTime`,
@@ -99,7 +99,7 @@ cut on its left and flipped shows the cut on its right. Both engines draw
 them. A value outside those limits is refused rather than clamped.
 
 ```bash
-qcut editor element patch --element-id <clip-id> --set '{"crop":{"top":0.1,"bottom":0.1},"flipHorizontal":true}' --project-id <id> --json
+offcut editor element patch --element-id <clip-id> --set '{"crop":{"top":0.1,"bottom":0.1},"flipHorizontal":true}' --project-id <id> --json
 ```
 
 #### A custom 3D LUT on clips
@@ -140,7 +140,7 @@ By hand (`--set`, `element patch`, a manifest) the LUT is `color.lut`:
   number type, so a `1.0` written by Python reads back as `1`.
 
 `element filter` resolves ids from `filter-lab catalog` (Jianying filters)
-first and `filter-lab catalog-independent` (QCut's own) second; the result
+first and `filter-lab catalog-independent` (Offcut's own) second; the result
 lists each effect's `resourceId`, `version`, `implementation`, `fidelity` and
 any `warnings` (a safe-passthrough resolution is reported, not applied).
 `--append` keeps the clip's current effects; `--clear` removes them all.
@@ -177,12 +177,12 @@ How an apply fails:
 - **Part-way, with `--atomic` (the default).** The timeline is rolled back.
   `data.rolledBack` says whether the timeline is now what it was before the
   apply, and `data.rollback` says how that is known: `by: "requested"` (this
-  command rolled it back), `by: "timeout"` (QCut had already ended the
+  command rolled it back), `by: "timeout"` (Offcut had already ended the
   transaction and restored the timeline; the timeline was read back and
   matches), or `by: "none"` with a `detail` when it could not be confirmed.
   Check `rolledBack` before running an export after a failed apply.
 - The transaction's time limit grows with the manifest (clips, tracks and
-  size, up to QCut's 5-minute cap). An apply that still runs past it fails
+  size, up to Offcut's 5-minute cap). An apply that still runs past it fails
   with "The apply ran past its … timeline transaction" in front of the
   request that failed after it.
 
@@ -269,11 +269,11 @@ way the preview stacks tracks: a transparent clip shows the picture under it
 through its clear pixels, and an opaque one covers it like picture-in-picture.
 
 ```bash
-qcut editor media batch-import --sources card.webm --project-id <id> --json
-qcut editor media info --media-id <media-id> --project-id <id> --json   # hasAlpha, codec, pixelFormat, alphaMode
-qcut editor track create --type media --name "Overlay" --index 0 --project-id <id> --json
-qcut editor:timeline:add-element --data '{"type":"media","sourceName":"card.webm","trackId":"<overlay-track-id>","startTime":1,"duration":2.667}' --project-id <id> --json
-qcut editor element patch --element-id <clip-id> --set '{"opacity":0.8,"x":-200,"y":120,"scaleX":0.5,"scaleY":0.5,"blendMode":"screen"}' --project-id <id> --json
+offcut editor media batch-import --sources card.webm --project-id <id> --json
+offcut editor media info --media-id <media-id> --project-id <id> --json   # hasAlpha, codec, pixelFormat, alphaMode
+offcut editor track create --type media --name "Overlay" --index 0 --project-id <id> --json
+offcut editor:timeline:add-element --data '{"type":"media","sourceName":"card.webm","trackId":"<overlay-track-id>","startTime":1,"duration":2.667}' --project-id <id> --json
+offcut editor element patch --element-id <clip-id> --set '{"opacity":0.8,"x":-200,"y":120,"scaleX":0.5,"scaleY":0.5,"blendMode":"screen"}' --project-id <id> --json
 ```
 
 **Formats.** VP9 (or VP8) WebM with `alpha_mode=1`, ProRes 4444, QuickTime
@@ -315,7 +315,7 @@ time.
 
 **Muxer engine and preview.** VP9 alpha decodes with its alpha. Browsers
 cannot decode ProRes, QuickTime Animation or PNG MOV, so on import (or at the
-first export) QCut writes a VP9 alpha proxy into the project's
+first export) Offcut writes a VP9 alpha proxy into the project's
 `cache/alpha-proxies/` folder; the preview and the muxer play that file, and
 the native engine keeps reading the original. A clip the muxer still cannot
 decode fails the export with the clip's name, file and reason; it is never
@@ -332,9 +332,9 @@ left out silently. The editor's own export button keeps VP9 alpha as well.
 | `editor sticker list` | `--project-id` | — | List all stickers on the timeline |
 
 ```bash
-qcut editor sticker search --query detective --limit 12 --json
-qcut editor sticker add --project-id <id> --sticker-id fluent-emoji:fire --x 860 --y 440 --start-time 2 --end-time 5 --width 200 --json
-qcut editor sticker list --project-id <id> --json
+offcut editor sticker search --query detective --limit 12 --json
+offcut editor sticker add --project-id <id> --sticker-id fluent-emoji:fire --x 860 --y 440 --start-time 2 --end-time 5 --width 200 --json
+offcut editor sticker list --project-id <id> --json
 ```
 
 `--sticker-id` takes an Iconify id such as `fluent-emoji:fire`. `--source`
@@ -353,9 +353,9 @@ file without an editor.
 | `editor search index` | `--project-id` | `--media-id` | Trigger transcription for untranscribed media |
 
 ```bash
-qcut editor search status --project-id <id> --json
-qcut editor search index --project-id <id> --json
-qcut editor search query --project-id <id> --query "hello world" --json
+offcut editor search status --project-id <id> --json
+offcut editor search index --project-id <id> --json
+offcut editor search query --project-id <id> --query "hello world" --json
 ```
 
 ## Audio and caption export
@@ -373,7 +373,7 @@ Video export is `editor export start`; see
 | Command | Required | Key options | What it does |
 | --- | --- | --- | --- |
 | `editor project reveal` | — | `--project-id` | Reveal the project folder in the OS file manager |
-| `editor transition-lab list` | — | — | List distributable QCut shader transition recipes |
+| `editor transition-lab list` | — | — | List distributable Offcut shader transition recipes |
 | `editor transition-lab apply` | `--preset --track-id --from-element-id --to-element-id` | `--project-id`, `--duration` | Apply a recipe between adjacent clips |
 | `editor analyze beats` | `--project-id --media-id` | — | Detect beats and BPM; the tempo comes from the onset periodicity (`--threshold` is accepted but changes nothing) |
 | `editor beats mark` | `--project-id --element-id` | `--media-id`, `--bookmarks none\|downbeats\|all` | Detect a clip's beats and mark them in the editor: the beat panel and the ruler's beat lines read the same store; bookmarks persist |
@@ -405,9 +405,9 @@ editor.
 | `editor screen-recording diagnose` | — | — | Diagnose recording permission and capture sources |
 
 ```bash
-qcut editor demo run --plan promo.json --record demo.mp4 --speed 1.5 --skip-idle --force --json
-qcut editor keyboard press --keys "cmd+s" --force --json
-qcut editor ui wait --text "Auto-saved" --timeout-ms 5000 --json
+offcut editor demo run --plan promo.json --record demo.mp4 --speed 1.5 --skip-idle --force --json
+offcut editor keyboard press --keys "cmd+s" --force --json
+offcut editor ui wait --text "Auto-saved" --timeout-ms 5000 --json
 ```
 
 ## Pointer automation
@@ -430,7 +430,7 @@ confirmation.
 
 | Command | Required | Key options | What it does |
 | --- | --- | --- | --- |
-| `editor pointer move` | — | `--target`, `--ref`, `--x`, `--y`, `--wait-for`, `--speed`, `--foreground` | Move the pointer without activating QCut |
+| `editor pointer move` | — | `--target`, `--ref`, `--x`, `--y`, `--wait-for`, `--speed`, `--foreground` | Move the pointer without activating Offcut |
 | `editor pointer hover` | — | same as `move` | Move and settle long enough to trigger hover UI |
 | `editor pointer click` | — | same as `move`, plus `--button left\|middle\|right`, `--click-count 1..3` | Click with real mouseDown and mouseUp events; 3 press cycles select a paragraph |
 | `editor pointer double-click` | — | same as `move` | Double-click |
@@ -442,21 +442,21 @@ confirmation.
 | `editor pointer state` | — | — | Read the overlay state: position, action, pressed button, input mode |
 | `editor pointer hit-test` | — | `--target`, `--ref`, `--x/--y`, `--normalized-x/--normalized-y` | Report the element under a point without input: tag, role, name, test id, ref, bounds, ancestor test ids |
 | `editor pointer drop-files` | `--files a.mp4,b.png` | targeting flags, `--modifiers`, `--wait-for` | Drop local files on a target as an external HTML5 file drop (media library import, file drop zones); background input only |
-| `editor windows` | — | — | List open QCut windows (id, title, focused, visible, bounds, `main`) for `--window-id` |
-| `editor windows focus` | — | `--window-id` | Bring a QCut window (the first by default) in front of the other apps; restores it when minimized or hidden. The answer's `window.focused` is read once the focus has landed (it waits up to a second) |
+| `editor windows` | — | — | List open Offcut windows (id, title, focused, visible, bounds, `main`) for `--window-id` |
+| `editor windows focus` | — | `--window-id` | Bring an Offcut window (the first by default) in front of the other apps; restores it when minimized or hidden. The answer's `window.focused` is read once the focus has landed (it waits up to a second) |
 | `editor pointer sequence` | `--actions` | `--record`, `--recording-quality`, `--event-track`, `--speed`, `--skip-idle`, `--foreground` | Run pointer, keyboard, wait, and snapshot actions from one JSON file |
 
 ```bash
-qcut editor snapshot --interactive --json
-qcut editor pointer click --ref @e12 --force --json
-qcut editor pointer drag --from-ref @e12 --to-ref @e27 --force --json
-qcut editor pointer drag --from testid:media-item --to testid:timeline-track --dnd html5 --force --json
-qcut editor pointer click --ref @e12 --modifiers shift --force --json          # add to the selection
-qcut editor pointer scroll --target timeline.toolbar --delta-y -120 --modifiers ctrl --json   # zoom the timeline
-qcut editor pointer hit-test --x 388 --y 879 --json                            # what is under that point?
-qcut editor pointer drop-files --files ./clip.mp4 --target panel.media --force --json   # import by dropping
-qcut editor keyboard type --text "Intro" --key-events --force --json           # real key events
-qcut editor pointer sequence --actions @demo-actions.json --record demo.mp4 --force --json
+offcut editor snapshot --interactive --json
+offcut editor pointer click --ref @e12 --force --json
+offcut editor pointer drag --from-ref @e12 --to-ref @e27 --force --json
+offcut editor pointer drag --from testid:media-item --to testid:timeline-track --dnd html5 --force --json
+offcut editor pointer click --ref @e12 --modifiers shift --force --json          # add to the selection
+offcut editor pointer scroll --target timeline.toolbar --delta-y -120 --modifiers ctrl --json   # zoom the timeline
+offcut editor pointer hit-test --x 388 --y 879 --json                            # what is under that point?
+offcut editor pointer drop-files --files ./clip.mp4 --target panel.media --force --json   # import by dropping
+offcut editor keyboard type --text "Intro" --key-events --force --json           # real key events
+offcut editor pointer sequence --actions @demo-actions.json --record demo.mp4 --force --json
 ```
 
 ### HTML5 drag-and-drop
@@ -486,7 +486,7 @@ the CDP path is unaffected, foreground Electron input is scaled by the zoom,
 and the viewport bound check uses the CSS viewport, so snapshot bounds and
 hit-test results stay valid targets.
 
-Session mode (`qcut --session`) accepts the same pointer flags as one-shot
+Session mode (`offcut --session`) accepts the same pointer flags as one-shot
 commands (`--foreground`, `--dnd`, `--modifiers`, `--button`, `--click-count`,
 `--via`, `--steps`, `--hold-ms`, `--no-verify`, `--key-events`, `--files`,
 `--seek-mode`).
@@ -500,17 +500,17 @@ cannot be read, or with `--seek-mode api`, it seeks through the playback API
 and only animates the pointer (`method: "api-seek"`, `reason` says why,
 `animation.type: "display-only"`).
 
-`qcut editor --help` lists the editor areas (`track`, `timeline`, `pointer`, …)
-with their action counts; `qcut editor <area> --help` lists all of one area's
-actions, and `qcut editor <area> <action> --help --json` gives the flags.
+`offcut editor --help` lists the editor areas (`track`, `timeline`, `pointer`, …)
+with their action counts; `offcut editor <area> --help` lists all of one area's
+actions, and `offcut editor <area> <action> --help --json` gives the flags.
 
 Every pointer, keyboard, hit-test, drop-files, and ruler request targets the
 first window by default. `editor windows --json` lists the open windows;
 `--window-id <id>` scopes a command to another one (an unknown id fails with
-"No QCut window with id …" instead of driving the wrong window).
+"No Offcut window with id …" instead of driving the wrong window).
 
 While the Agent pointer overlay is visible, screen recordings started from
-QCut (`--record`, `demo run`) store its position in the cursor telemetry track
+Offcut (`--record`, `demo run`) store its position in the cursor telemetry track
 (`c: "agent"`) instead of the idle physical mouse, so recorded demos follow the
 pointer viewers actually saw.
 

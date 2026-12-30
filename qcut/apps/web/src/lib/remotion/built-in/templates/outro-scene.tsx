@@ -649,7 +649,7 @@ export const OutroScene: React.FC<Partial<OutroSceneProps>> = ({
 // ============================================================================
 
 /**
- * Outro Scene template component definition for QCut
+ * Outro Scene template component definition for Offcut
  */
 export const OutroSceneDefinition: RemotionComponentDefinition = {
 	id: "built-in-outro-scene",

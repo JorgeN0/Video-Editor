@@ -2,15 +2,7 @@ import {
 	CHARACTER_STICKER_PACKS,
 	type CharacterStickerPose,
 } from "./sticker-character-packs";
-import {
-	STICKER_CATEGORIES,
-	type FluentStickerCategoryId,
-	type StickerCategoryId,
-} from "./sticker-categories";
-import {
-	FLUENT_STICKER_SETS,
-	type FluentStickerDefinition,
-} from "./sticker-fluent-definitions";
+import type { StickerCategoryId } from "./sticker-categories";
 import {
 	THEMED_STICKER_PACKS,
 	type ThemedStickerDefinition,
@@ -21,13 +13,11 @@ export type { StickerCategoryId } from "./sticker-categories";
 
 export const STICKER_CATEGORY_MINIMUM_SIZE = 48;
 
-export type StickerAssetSource =
-	| {
-			kind: "bundled";
-			mimeType: "image/png" | "image/svg+xml";
-			url: string;
-	  }
-	| { kind: "iconify" };
+export type StickerAssetSource = {
+	kind: "bundled";
+	mimeType: "image/png" | "image/svg+xml";
+	url: string;
+};
 
 export interface StickerCatalogItem {
 	id: string;
@@ -40,31 +30,6 @@ export interface StickerCatalogItem {
 	packId?: string;
 	source: StickerAssetSource;
 	animated: boolean;
-}
-
-function createFluentSticker({
-	category,
-	definition,
-}: {
-	category: FluentStickerCategoryId;
-	definition: FluentStickerDefinition;
-}): StickerCatalogItem {
-	const categoryDefinition = STICKER_CATEGORIES.find(
-		(candidate) => candidate.id === category
-	);
-	return {
-		...definition,
-		id: `fluent-emoji:${definition.icon}`,
-		category,
-		collection: "fluent-emoji",
-		tags: [
-			categoryDefinition?.label ?? category,
-			categoryDefinition?.localizedLabel ?? category,
-			...definition.icon.split("-"),
-		],
-		source: { kind: "iconify" },
-		animated: false,
-	};
 }
 
 function characterStickerUrl({
@@ -145,16 +110,6 @@ function createThemedSticker({
 	};
 }
 
-const FLUENT_STICKERS = Object.entries(FLUENT_STICKER_SETS).flatMap(
-	([category, definitions]) =>
-		definitions.map((definition) =>
-			createFluentSticker({
-				category: category as FluentStickerCategoryId,
-				definition,
-			})
-		)
-);
-
 const CHARACTER_STICKERS = CHARACTER_STICKER_PACKS.flatMap((pack) =>
 	pack.poses.map((pose) => createCharacterSticker({ pack, pose }))
 );
@@ -164,7 +119,6 @@ const THEMED_STICKERS = THEMED_STICKER_PACKS.flatMap((pack) =>
 );
 
 export const CURATED_STICKERS: StickerCatalogItem[] = [
-	...FLUENT_STICKERS,
 	...CHARACTER_STICKERS,
 	...THEMED_STICKERS,
 ];

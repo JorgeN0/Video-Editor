@@ -16,14 +16,14 @@ const usage = [
 	"bun scripts/model-manager/cli.ts list",
 	"bun scripts/model-manager/cli.ts check|prepare <all|" +
 		modelFeatures.join("|") +
-		"|beauty-runtime> [--offline]",
-	"bun scripts/model-manager/cli.ts get <model-id> [--offline]",
+		"|beauty-runtime>",
+	"bun scripts/model-manager/cli.ts get <model-id>",
 ].join("\n");
 
 async function run({ args }: { args: string[] }) {
 	const { values, positionals } = parseArgs({
 		args,
-		options: { offline: { type: "boolean" }, help: { type: "boolean" } },
+		options: { help: { type: "boolean" } },
 		allowPositionals: true,
 		strict: true,
 	});
@@ -32,9 +32,8 @@ async function run({ args }: { args: string[] }) {
 	if (command === "list" && positionals.length === 1)
 		return console.log(JSON.stringify(listModels()));
 	if (positionals.length !== 2) throw new Error(usage);
-	const offline = Boolean(values.offline);
 	if (command === "get") {
-		const result = await ensureModel({ id: key, offline });
+		const result = await ensureModel({ id: key });
 		return console.log(JSON.stringify({ id: key, ...result }));
 	}
 	const features = [...modelFeatures, "beauty-runtime"] as const;
@@ -54,7 +53,7 @@ async function run({ args }: { args: string[] }) {
 	const checkOnly = command === "check";
 	const results = await Promise.allSettled(
 		selected.map(async (feature) => {
-			const options = { checkOnly, offline: checkOnly || offline };
+			const options = { checkOnly };
 			if (feature === "beauty-runtime")
 				return ensureBeautyRuntime({
 					...options,

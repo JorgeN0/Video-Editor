@@ -295,7 +295,7 @@ export const BounceText: React.FC<Partial<BounceTextProps>> = ({
 // ============================================================================
 
 /**
- * Bounce Text component definition for QCut
+ * Bounce Text component definition for Offcut
  */
 export const BounceTextDefinition: RemotionComponentDefinition = {
 	id: "built-in-bounce-text",

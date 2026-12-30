@@ -107,7 +107,7 @@ export async function shareExportedVideo(
 		const shareModule = "@capacitor/" + "share";
 		const { Share } = await import(/* @vite-ignore */ shareModule);
 		await Share.share({
-			title: "QCut Export",
+			title: "Offcut Export",
 			url: filePath,
 		});
 		return { success: true, filePath };
@@ -142,7 +142,7 @@ async function saveViaCapacitor(
 		const base64 = await blobToBase64(blob);
 
 		const result = await Filesystem.writeFile({
-			path: `QCut/${filename.split("/").pop()?.split("\\").pop() || "export.mp4"}`,
+			path: `Offcut/${filename.split("/").pop()?.split("\\").pop() || "export.mp4"}`,
 			data: base64,
 			directory: Directory.Documents,
 			recursive: true,

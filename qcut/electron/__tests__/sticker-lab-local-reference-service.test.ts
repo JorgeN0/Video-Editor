@@ -259,7 +259,7 @@ async function writeRuntimePackageFixture({
 		categories: [
 			{
 				id: "99001",
-				label: "QCut E2E runtime",
+				label: "Offcut E2E runtime",
 				sourcePanel: "fixture",
 				items: [
 					{
@@ -308,7 +308,7 @@ async function writeRuntimePackageFixture({
 		success: [
 			{
 				categoryId: "99001",
-				category: "QCut E2E runtime",
+				category: "Offcut E2E runtime",
 				endpointRow: null,
 				position: 0,
 				id,
@@ -381,13 +381,13 @@ describe("local Sticker Lab reference service", () => {
 				homeDirectory: "/Users/tester",
 				platform: "darwin",
 			})
-		).toBe("/Users/tester/Movies/QCut Sticker Lab");
+		).toBe("/Users/tester/Movies/Offcut Sticker Lab");
 		expect(
 			resolveDefaultLocalReferenceRoot({
 				homeDirectory: "/home/tester",
 				platform: "linux",
 			})
-		).toBe("/home/tester/Videos/QCut Sticker Lab");
+		).toBe("/home/tester/Videos/Offcut Sticker Lab");
 	});
 
 	it("publishes bounded discovery limits", () => {
@@ -444,7 +444,7 @@ describe("local Sticker Lab reference service", () => {
 			categories: [
 				{
 					id: "99001",
-					label: "QCut timing fixture",
+					label: "Offcut timing fixture",
 					sourcePanel: "fixture",
 					items: [
 						{
@@ -492,7 +492,7 @@ describe("local Sticker Lab reference service", () => {
 			categories: [
 				{
 					id: "99001",
-					label: "QCut direct GIF fixture",
+					label: "Offcut direct GIF fixture",
 					sourcePanel: "fixture",
 					items: [
 						{

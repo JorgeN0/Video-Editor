@@ -69,7 +69,7 @@ describe("Jianying local portrait preview", () => {
 		expect(canRenderJianyingLocalPortrait({ settings })).toBe(false);
 	});
 
-	it("blends native pixels through intensity and the QCut grade mask", () => {
+	it("blends native pixels through intensity and the Offcut grade mask", () => {
 		const source = imageData({ data: [10, 20, 30, 255, 50, 60, 70, 128] });
 		const output = blendJianyingLocalPortrait({
 			source,

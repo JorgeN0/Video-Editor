@@ -188,7 +188,7 @@ function clearStaleArtifacts({
  * then write `analysis.json` beside the sheets.
  *
  * Transcription is deliberately out of scope: run the CLI the SKILL.md
- * documents (`qcut analyze transcribe -m scribe_v2 --srt`) against the returned
+ * documents (`offcut analyze transcribe -m scribe_v2 --srt`) against the returned
  * `audioPath`.
  */
 export async function runAnalyze(

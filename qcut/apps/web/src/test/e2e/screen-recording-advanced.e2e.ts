@@ -151,12 +151,7 @@ test.describe("Advanced Screen Recording with User Interactions", () => {
 		}
 		await generateMouseMovement(page, 500);
 
-		// 3e. Switch to AI panel
-		await ensurePanelTabActive(page, "ai-create", "ai");
-		await page.waitForTimeout(500);
-		await generateMouseMovement(page, 500);
-
-		// Switch back to Media panel
+		// 3e. Back to the Media panel
 		await ensureMediaTabActive(page);
 		await page.waitForTimeout(500);
 

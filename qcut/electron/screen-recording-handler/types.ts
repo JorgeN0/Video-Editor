@@ -20,7 +20,7 @@ export const FILE_EXTENSION = {
 	MP4: ".mp4",
 } as const;
 
-export const DEFAULT_RECORDINGS_DIR_NAME = "QCut Recordings";
+export const DEFAULT_RECORDINGS_DIR_NAME = "Offcut Recordings";
 export const DEFAULT_FILE_PREFIX = "qcut-screen-recording";
 
 export type ScreenSourceType =

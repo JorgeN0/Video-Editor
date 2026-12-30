@@ -340,7 +340,7 @@ test.describe("Remotion Export Pipeline", () => {
 			// Test the Claude HTTP API endpoint for timeline
 			const apiResult = await page.evaluate(async (projId) => {
 				try {
-					const baseUrl = "http://127.0.0.1:8765";
+					const baseUrl = "http://127.0.0.1:8795";
 					const response = await fetch(
 						`${baseUrl}/api/claude/timeline/${encodeURIComponent(projId)}`
 					);

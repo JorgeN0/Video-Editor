@@ -3,28 +3,28 @@ import { describeRequestFailure } from "../native-pipeline/editor/editor-api-fai
 
 /** The message for a request that never got an answer, by what went wrong. */
 describe("describeRequestFailure", () => {
-	const baseUrl = "http://127.0.0.1:8765";
+	const baseUrl = "http://127.0.0.1:8795";
 	const url = `${baseUrl}/api/claude/mix/p/loudness`;
 	const fetchFailed = (code: string) =>
 		Object.assign(new Error("fetch failed"), {
 			cause: Object.assign(new Error(code), { code }),
 		});
 
-	it("says QCut is not listening only when the connection is refused", () => {
+	it("says Offcut is not listening only when the connection is refused", () => {
 		expect(
 			describeRequestFailure({
 				error: fetchFailed("ECONNREFUSED"),
 				url,
 				baseUrl,
 			})
-		).toBe(`Cannot connect to QCut at ${baseUrl}`);
+		).toBe(`Cannot connect to Offcut at ${baseUrl}`);
 	});
 
-	it("says the connection dropped when QCut closed it mid-request", () => {
+	it("says the connection dropped when Offcut closed it mid-request", () => {
 		expect(
 			describeRequestFailure({ error: fetchFailed("ECONNRESET"), url, baseUrl })
 		).toBe(
-			`QCut closed the connection to ${url} before answering (ECONNRESET); the work may still be running in the app`
+			`Offcut closed the connection to ${url} before answering (ECONNRESET); the work may still be running in the app`
 		);
 		expect(
 			describeRequestFailure({
@@ -42,7 +42,7 @@ describe("describeRequestFailure", () => {
 				url,
 				baseUrl,
 			})
-		).toBe(`Cannot connect to QCut at ${baseUrl} (UND_ERR_CONNECT_TIMEOUT)`);
+		).toBe(`Cannot connect to Offcut at ${baseUrl} (UND_ERR_CONNECT_TIMEOUT)`);
 		expect(
 			describeRequestFailure({
 				error: fetchFailed("UND_ERR_HEADERS_TIMEOUT"),
@@ -57,7 +57,7 @@ describe("describeRequestFailure", () => {
 			name: "TimeoutError",
 		});
 		expect(describeRequestFailure({ error: timeout, url, baseUrl })).toBe(
-			`QCut did not answer ${url} within the client timeout; the work may still be running in the app`
+			`Offcut did not answer ${url} within the client timeout; the work may still be running in the app`
 		);
 	});
 

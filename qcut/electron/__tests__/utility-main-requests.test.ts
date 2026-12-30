@@ -200,7 +200,7 @@ describe("input errors across the utility bridge", () => {
 			"keyboard:press",
 			new AgentPointerError({
 				statusCode: 404,
-				message: "No QCut window with id 9",
+				message: "No Offcut window with id 9",
 			}),
 		],
 		[

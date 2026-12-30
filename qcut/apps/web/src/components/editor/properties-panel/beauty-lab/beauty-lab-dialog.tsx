@@ -45,7 +45,7 @@ interface BeautyLabProps {
 
 const RESEARCH_CASE_NAMES: Record<string, string> = {
 	temporal: "人脸时序对照",
-	"qcut-export": "QCut 导出对照",
+	"qcut-export": "Offcut 导出对照",
 	"owned-preprocess": "自有采样对照",
 };
 
@@ -83,8 +83,8 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 			: "Candidate: previous audit still running"
 		: restartRequired
 			? isZh
-				? "新链路：上次核验未能确认清理，需重启 QCut"
-				: "Candidate: last audit cleanup unverified, restart QCut"
+				? "新链路：上次核验未能确认清理，需重启 Offcut"
+				: "Candidate: last audit cleanup unverified, restart Offcut"
 			: lab.candidateStatus?.available
 				? candidateReadyLabel
 				: isZh

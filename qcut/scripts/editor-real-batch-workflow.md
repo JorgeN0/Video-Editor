@@ -33,7 +33,7 @@ paths, copied runtime profile data, screenshots and exports.
 
 Each phase launches and closes its own Electron instance with a dedicated
 profile, XDG state directory, API port and bearer token. It creates a fresh UUID
-project in QCut's normal project storage; existing projects and original media
+project in Offcut's normal project storage; existing projects and original media
 are untouched. The profile/project are retained for inspection and reopening.
 The test window uses `showInactive()` and disables background throttling so the
 real preview clock runs without requiring foreground focus.

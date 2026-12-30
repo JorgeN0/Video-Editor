@@ -28,7 +28,7 @@ export function useIndependentPortraitStatus({
 			setState({ status: null, error: null, loading: true });
 			try {
 				const inspect = window.electronAPI?.beautyLab?.inspectIndependent;
-				if (!inspect) throw new Error("Requires QCut Desktop");
+				if (!inspect) throw new Error("Requires Offcut Desktop");
 				const result = await inspect();
 				const status =
 					locale === "zh" && result.runtimeSetup

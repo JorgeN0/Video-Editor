@@ -341,7 +341,7 @@ function resolveProjectRoot({
 	}
 
 	const resolvedDocumentsPath = documentsPath || app.getPath("documents");
-	return path.join(resolvedDocumentsPath, "QCut", "Projects", projectId);
+	return path.join(resolvedDocumentsPath, "Offcut", "Projects", projectId);
 }
 
 export async function syncSkillsForClaudeProject({

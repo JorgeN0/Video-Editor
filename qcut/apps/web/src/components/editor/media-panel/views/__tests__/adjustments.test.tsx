@@ -156,7 +156,7 @@ const localFilterSummary: JianyingFilterLabFilterSummary = {
 
 const localRuntimeStatus: JianyingFilterLocalRuntimeStatus = {
 	state: "ready",
-	message: "QCut private runtime ready",
+	message: "Offcut private runtime ready",
 	provider: "jianying-local-effect-v1",
 	platform: "darwin",
 	bridgeReady: true,
@@ -378,7 +378,7 @@ describe("AdjustmentsView", () => {
 		render(<JianyingFilterLabShelf />);
 
 		expect(
-			await screen.findByText("滤镜实验室仅在 QCut 桌面版中可用")
+			await screen.findByText("滤镜实验室仅在 Offcut 桌面版中可用")
 		).toBeInTheDocument();
 	});
 });

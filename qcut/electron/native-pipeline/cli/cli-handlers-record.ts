@@ -1,9 +1,9 @@
 /**
- * CLI Record Handler — one-shot `qcut record` command.
+ * CLI Record Handler — one-shot `offcut record` command.
  *
- * Spawns a headless QCut recorder process, triggers a recording via HTTP,
+ * Spawns a headless Offcut recorder process, triggers a recording via HTTP,
  * waits for the requested duration (or an external abort), then stops the
- * recording and tears down the child process. Works whether QCut is open
+ * recording and tears down the child process. Works whether Offcut is open
  * or not — the launcher always spawns its own ephemeral instance.
  *
  * Phase 1 of the dual-mode CLI recording plan

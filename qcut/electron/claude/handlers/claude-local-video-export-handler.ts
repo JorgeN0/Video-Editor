@@ -73,7 +73,7 @@ export async function requestClaudeLocalVideoExportFromRenderer({
 }): Promise<void> {
 	const validatedRequest = validateLocalVideoExportRequest({ request });
 	if (win.isDestroyed() || win.webContents.isDestroyed()) {
-		throw new Error("QCut main window is unavailable.");
+		throw new Error("Offcut main window is unavailable.");
 	}
 	await new Promise<void>((resolve, reject) => {
 		const requestId = generateId("local_video_export");

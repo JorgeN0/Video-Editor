@@ -1,8 +1,8 @@
 /**
  * Shared types for offline shot-boundary detection with the Jianying
  * 智能镜头分割 model. The native
- * bridge runs the original ByteNN models from QCut's private runtime snapshot
- * (`~/Library/Application Support/QCut/PrivateRuntimes/JianyingShotSplit`);
+ * bridge runs the original ByteNN models from Offcut's private runtime snapshot
+ * (`~/Library/Application Support/Offcut/PrivateRuntimes/JianyingShotSplit`);
  * torch engine uses the recovered PyTorch graph; the opt-in ONNX engine uses
  * a hash-pinned portable graph and a separately named preprocessing profile.
  * None launches the Jianying app or touches the network.

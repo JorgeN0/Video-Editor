@@ -22,12 +22,12 @@ const resourceMocks = vi.hoisted(() => ({
 vi.mock("@/lib/stickers/sticker-pack-resources", () => resourceMocks);
 
 describe("useStickerPackManager", () => {
-	const remotePack = STICKER_STORE_PACKS.find(
-		(pack) => pack.id === "fluent-creator-essentials"
+	const stickerPack = STICKER_STORE_PACKS.find(
+		(pack) => pack.id === "qcut-motion-emphasis"
 	);
 
 	beforeEach(() => {
-		if (!remotePack) throw new Error("Remote sticker pack fixture is missing");
+		if (!stickerPack) throw new Error("Sticker pack fixture is missing");
 		resourceMocks.installStickerPackResources.mockReset();
 		resourceMocks.removeStickerPackResources.mockReset();
 		useAssetLibraryStore.getState().resetLibrary();
@@ -35,9 +35,9 @@ describe("useStickerPackManager", () => {
 	});
 
 	it("synchronizes pack progress with per-asset runtime state", async () => {
-		if (!remotePack) throw new Error("Remote sticker pack fixture is missing");
-		const firstItem = remotePack.items[0];
-		if (!firstItem) throw new Error("Remote sticker fixture is empty");
+		if (!stickerPack) throw new Error("Sticker pack fixture is missing");
+		const firstItem = stickerPack.items[0];
+		if (!firstItem) throw new Error("Sticker fixture is empty");
 		const asset = resolveStickerPackItemAsset({ item: firstItem });
 		resourceMocks.installStickerPackResources.mockImplementation(
 			async ({ onAssetProgress, onProgress, pack }) => {
@@ -48,7 +48,7 @@ describe("useStickerPackManager", () => {
 				});
 				onAssetProgress?.({
 					asset,
-					cacheKey: "remote-cache-key",
+					cacheKey: "pack-cache-key",
 					progress: 1,
 					status: "downloaded",
 				});
@@ -68,32 +68,32 @@ describe("useStickerPackManager", () => {
 
 		const { result } = renderHook(() => useStickerPackManager());
 		await act(async () => {
-			expect(await result.current.installPack({ pack: remotePack })).toBe(true);
+			expect(await result.current.installPack({ pack: stickerPack })).toBe(true);
 		});
 		expect(
-			useStickerPackStore.getState().installedPacks[remotePack.id]
-		).toMatchObject({ cachedBytes: 2048, version: remotePack.version });
+			useStickerPackStore.getState().installedPacks[stickerPack.id]
+		).toMatchObject({ cachedBytes: 2048, version: stickerPack.version });
 		expect(
 			useAssetLibraryStore.getState().getRuntimeState({ asset })
 		).toMatchObject({
-			cacheKey: "remote-cache-key",
+			cacheKey: "pack-cache-key",
 			cacheStatus: "cached",
-			downloadStatus: "downloaded",
+			downloadStatus: "not-required",
 			progress: 1,
 		});
 
 		await act(async () => {
-			expect(await result.current.removePack({ pack: remotePack })).toBe(true);
+			expect(await result.current.removePack({ pack: stickerPack })).toBe(true);
 		});
 		expect(
-			useStickerPackStore.getState().isInstalled({ packId: remotePack.id })
+			useStickerPackStore.getState().isInstalled({ packId: stickerPack.id })
 		).toBe(false);
 		expect(
 			useAssetLibraryStore.getState().getRuntimeState({ asset })
 		).toMatchObject({
-			cacheStatus: "uncached",
-			downloadStatus: "not-downloaded",
-			progress: 0,
+			cacheStatus: "cached",
+			downloadStatus: "not-required",
+			progress: 1,
 		});
 	});
 });

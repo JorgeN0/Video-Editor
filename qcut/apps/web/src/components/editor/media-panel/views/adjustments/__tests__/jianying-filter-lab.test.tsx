@@ -196,7 +196,7 @@ const catalogResult: JianyingFilterLabListResult = {
 
 const runtimeStatus: JianyingFilterLocalRuntimeStatus = {
 	state: "ready",
-	message: "QCut private runtime ready",
+	message: "Offcut private runtime ready",
 	provider: "jianying-local-effect-v1",
 	platform: "darwin",
 	bridgeReady: true,
@@ -277,10 +277,6 @@ function installFilterLabApi({
 			],
 		};
 	});
-	const download = vi.fn(async ({ resourceId }: { resourceId: string }) => ({
-		resourceId,
-		version: "remote-version",
-	}));
 	const inspectLocalRuntime = vi.fn(async () => runtimeStatus);
 	const backupLocalRuntime = vi.fn(async () => ({
 		created: false,
@@ -304,14 +300,13 @@ function installFilterLabApi({
 				load,
 				loadRenderer,
 				thumbnail,
-				download,
 				inspectLocalRuntime,
 				backupLocalRuntime,
 				onCatalogChanged,
 			},
 		},
 	});
-	return { list, load, loadRenderer, thumbnail, download, onCatalogChanged };
+	return { list, load, loadRenderer, thumbnail, onCatalogChanged };
 }
 
 describe("JianyingFilterLab catalog", () => {
@@ -338,11 +333,11 @@ describe("JianyingFilterLab catalog", () => {
 		render(<JianyingFilterLab onApply={vi.fn()} />);
 
 		expect(
-			await screen.findByRole("tab", { name: "全部 2/3" })
+			await screen.findByRole("tab", { name: "全部 2/2" })
 		).toBeInTheDocument();
-		expect(screen.getByRole("tab", { name: "夏日 1/2" })).toBeInTheDocument();
+		expect(screen.getByRole("tab", { name: "夏日 1/1" })).toBeInTheDocument();
 		expect(screen.getByRole("tab", { name: "人像 1/1" })).toBeInTheDocument();
-		expect(screen.getByText("显示 2 · 可用 2/3 · 缓存 2")).toBeInTheDocument();
+		expect(screen.getByText("显示 2 · 可用 2/2 · 缓存 2")).toBeInTheDocument();
 	});
 
 	it("exposes measured verification details without claiming load parity", async () => {
@@ -379,8 +374,7 @@ describe("JianyingFilterLab catalog", () => {
 		const onApply = vi.fn();
 		render(<JianyingFilterLab onApply={onApply} />);
 
-		fireEvent.click(await screen.findByRole("tab", { name: "已缓存" }));
-		const dualRow = screen.getByRole("button", { name: "应用 亮肤" });
+		const dualRow = await screen.findByRole("button", { name: "应用 亮肤" });
 		expect(screen.getAllByText("亮肤")).toHaveLength(1);
 		expect(within(dualRow).getByText("双 LUT")).toBeInTheDocument();
 		fireEvent.click(dualRow);
@@ -402,63 +396,12 @@ describe("JianyingFilterLab catalog", () => {
 		);
 	});
 
-	it("explains uncached rows without trying to load them", async () => {
-		const api = installFilterLabApi({ result: catalogResult });
+	it("does not list filters that are not on this computer", async () => {
+		installFilterLabApi({ result: catalogResult });
 		render(<JianyingFilterLab onApply={vi.fn()} />);
 
 		fireEvent.click(await screen.findByRole("tab", { name: "全部目录" }));
-		const uncachedRow = screen.getByRole("button", {
-			name: "未缓存滤镜 汽水冰摇",
-		});
-		// Unavailable tiles stay visually distinguishable; the dashed edge lives
-		// on the thumbnail, so query the subtree rather than a fixed ancestor.
-		expect(uncachedRow.querySelector(".border-dashed")).not.toBeNull();
-		fireEvent.click(uncachedRow);
-		expect(toast.info).toHaveBeenCalledWith(
-			"「汽水冰摇」尚未下载，点击卡片右侧的下载按钮获取"
-		);
-		expect(api.load).not.toHaveBeenCalled();
-	});
-
-	it("tells the user to open Jianying when a filter cannot be downloaded", async () => {
-		installFilterLabApi({
-			result: {
-				...catalogResult,
-				filters: catalogResult.filters.map((filter) =>
-					filter.cacheStatus === "uncached"
-						? { ...filter, downloadable: false }
-						: filter
-				),
-			},
-		});
-		render(<JianyingFilterLab onApply={vi.fn()} />);
-
-		fireEvent.click(await screen.findByRole("tab", { name: "全部目录" }));
-		fireEvent.click(
-			screen.getByRole("button", { name: "未缓存滤镜 汽水冰摇" })
-		);
-		expect(toast.info).toHaveBeenCalledWith(
-			"在剪映中使用一次「汽水冰摇」后，返回这里重新扫描"
-		);
-		expect(
-			screen.queryByRole("button", { name: "下载 汽水冰摇" })
-		).not.toBeInTheDocument();
-	});
-
-	it("downloads an uncached filter and refreshes the catalog", async () => {
-		const api = installFilterLabApi({ result: catalogResult });
-		render(<JianyingFilterLab onApply={vi.fn()} />);
-
-		fireEvent.click(await screen.findByRole("tab", { name: "全部目录" }));
-		fireEvent.click(screen.getByRole("button", { name: "下载 汽水冰摇" }));
-
-		await waitFor(() =>
-			expect(api.download).toHaveBeenCalledWith({ resourceId: "uncached-1" })
-		);
-		// A rescan is what turns the card from uncached into usable.
-		await waitFor(() =>
-			expect(api.list).toHaveBeenCalledWith({ refresh: true })
-		);
+		expect(screen.queryByText("汽水冰摇")).not.toBeInTheDocument();
 	});
 
 	it("loads the selected single LUT only when the grouped filter is available", async () => {

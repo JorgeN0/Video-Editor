@@ -73,6 +73,7 @@ function soundOperation({ id }: { id: string }) {
 			provider: "qcut" as const,
 			assetType: "sound-effect" as const,
 			assetId: "sound-effects-lab:impact-1",
+			localPath: "/scratch/impact.wav",
 		},
 	};
 }
@@ -98,7 +99,7 @@ function baseDependencies(): Partial<ComposeEditorAssetPreparerDependencies> {
 }
 
 describe("prepareComposeEditorAssets", () => {
-	it("deduplicates Sticker Lab imports, sound downloads, and transition probes", async () => {
+	it("deduplicates Sticker Lab imports, and transition probes", async () => {
 		const importSticker = vi.fn(async () => ({
 			importedMediaIds: ["runtime-media", "primary-media"],
 			mediaId: "primary-media",
@@ -111,21 +112,6 @@ describe("prepareComposeEditorAssets", () => {
 				checksumSha256: "a".repeat(64),
 			},
 			stickerRuntime,
-		}));
-		const materializeSound = vi.fn(async () => ({
-			localPath: "/scratch/impact.wav",
-			sha256: "b".repeat(64),
-			bytes: 128,
-			asset: {
-				id: "impact-1",
-				name: "Impact",
-				durationSeconds: 1,
-				tags: [],
-				categoryIds: [],
-				provider: "freesound" as const,
-				redistribution: "allowed" as const,
-				reusable: true,
-			},
 		}));
 		const recipe = TRANSITION_LAB_RECIPES[1];
 		if (!recipe) throw new Error("expected transition recipe");
@@ -156,17 +142,14 @@ describe("prepareComposeEditorAssets", () => {
 			}),
 			client,
 			projectId: "project-1",
-			scratchDirectory: "/scratch",
 			dependencies: {
 				...baseDependencies(),
 				importSticker,
-				materializeSound,
 				resolveTransition,
 			},
 		});
 
 		expect(importSticker).toHaveBeenCalledOnce();
-		expect(materializeSound).toHaveBeenCalledOnce();
 		expect(resolveTransition).toHaveBeenCalledOnce();
 		expect(prepared.importedMediaIds).toEqual([
 			"runtime-media",
@@ -195,7 +178,6 @@ describe("prepareComposeEditorAssets", () => {
 				expect.objectContaining({
 					asset: expect.objectContaining({
 						localPath: "/scratch/impact.wav",
-						cacheKey: "b".repeat(64),
 					}),
 				}),
 			])
@@ -209,12 +191,17 @@ describe("prepareComposeEditorAssets", () => {
 				patch: makePatch({
 					operations: [
 						stickerOperation({ id: "sticker-1" }),
-						soundOperation({ id: "sound-1" }),
+						{
+							...soundOperation({ id: "sound-1" }),
+							asset: {
+								...soundOperation({ id: "sound-1" }).asset,
+								localPath: undefined,
+							},
+						},
 					],
 				}),
 				client,
 				projectId: "project-1",
-				scratchDirectory: "/scratch",
 				dependencies: {
 					...baseDependencies(),
 					importSticker: async () => ({
@@ -229,13 +216,10 @@ describe("prepareComposeEditorAssets", () => {
 							checksumSha256: "a".repeat(64),
 						},
 					}),
-					materializeSound: async () => {
-						throw new Error("checksum mismatch");
-					},
 					rollbackStickerMedia,
 				},
 			})
-		).rejects.toThrow("checksum mismatch");
+		).rejects.toThrow("needs a local file");
 		expect(rollbackStickerMedia).toHaveBeenCalledWith(
 			expect.objectContaining({
 				context: "Compose editor asset preparation failed",
@@ -291,7 +275,6 @@ describe("media clip bindings", () => {
 			}),
 			client,
 			projectId: "project-1",
-			scratchDirectory: directory,
 			dependencies: baseDependencies(),
 		});
 		expect(prepared.bindings["clip:a"]?.mediaClip).toEqual({
@@ -317,7 +300,6 @@ describe("media clip bindings", () => {
 				}),
 				client,
 				projectId: "project-1",
-				scratchDirectory: directory,
 				dependencies: baseDependencies(),
 			})
 		).rejects.toThrow(/failed its checksum/);
@@ -333,7 +315,6 @@ describe("media clip bindings", () => {
 				}),
 				client,
 				projectId: "project-1",
-				scratchDirectory: directory,
 				dependencies: baseDependencies(),
 			})
 		).rejects.toThrow(/missing or empty/);
@@ -342,7 +323,6 @@ describe("media clip bindings", () => {
 				patch: makePatch({ operations: [clipOperation({ id: "clip:none" })] }),
 				client,
 				projectId: "project-1",
-				scratchDirectory: directory,
 				dependencies: baseDependencies(),
 			})
 		).rejects.toThrow(/absolute localPath/);

@@ -40,7 +40,7 @@ describe("Jianying text package resolver", () => {
 		vi.unstubAllEnvs();
 	});
 
-	it("prefers QCut's private archive without a Jianying package root", async () => {
+	it("prefers Offcut's private archive without a Jianying package root", async () => {
 		const temporary = await mkdtemp(
 			path.join(os.tmpdir(), "qcut-private-text-package-resolver-")
 		);

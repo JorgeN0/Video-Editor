@@ -1,3 +1,4 @@
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -6,10 +7,7 @@ import { buildFFmpegArgs } from "../ffmpeg-args-builder";
 import { DEFAULT_VIDEO_COLOR_SETTINGS } from "../ffmpeg/color-settings";
 import type { VideoVisual } from "../ffmpeg/types";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 const fixturePath = path.resolve(
 	__dirname,
 	"../../apps/web/src/test/e2e/fixtures/media/sample-video.mp4"

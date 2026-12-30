@@ -13,7 +13,7 @@ import type {
 } from "./graph-reader.js";
 
 /**
- * JianYing native transition resource ids → the transition lab's QCut
+ * JianYing native transition resource ids → the transition lab's Offcut
  * reimplementations (L5). Ids come from the local ressdk_db catalog
  * (Cache/ressdk_db/<hash>/rp.db http_cache, 2026-08-19) with the native
  * dissolve id cross-anchored against JIANYING_NATIVE_DISSOLVE_METADATA
@@ -248,7 +248,7 @@ export function mapBeta4SeamTransition({
 				},
 			},
 			issueCode: "FEATURE_DOWNGRADED",
-			reason: `transition ${catalogued.name} maps to the QCut preset ${catalogued.preset.presetId}`,
+			reason: `transition ${catalogued.name} maps to the Offcut preset ${catalogued.preset.presetId}`,
 		};
 	}
 

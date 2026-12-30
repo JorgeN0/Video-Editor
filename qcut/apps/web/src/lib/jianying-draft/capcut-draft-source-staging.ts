@@ -205,7 +205,7 @@ export async function stageCapCutDraftSources({
 	} catch (error) {
 		throw new CapCutDraftSourceStagingError({
 			issues: [],
-			message: `QCut could not locate the trusted project media directory: ${
+			message: `Offcut could not locate the trusted project media directory: ${
 				error instanceof Error ? error.message : String(error)
 			}`,
 		});
@@ -243,7 +243,7 @@ export async function stageCapCutDraftSources({
 				issue: {
 					code: "SOURCE_STAGING_FAILED",
 					mediaId: media.id,
-					message: `QCut could not stage ${media.name}. Tried: ${describeSourceImportFailures(
+					message: `Offcut could not stage ${media.name}. Tried: ${describeSourceImportFailures(
 						{ failures: result.failures }
 					)}.`,
 					severity: "error" as const,
@@ -261,7 +261,7 @@ export async function stageCapCutDraftSources({
 		throw new CapCutDraftSourceStagingError({
 			grants,
 			issues,
-			message: "QCut could not prepare every media source for CapCut export.",
+			message: "Offcut could not prepare every media source for CapCut export.",
 		});
 	}
 

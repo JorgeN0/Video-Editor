@@ -223,7 +223,7 @@ describe("Jianying script text package editing", () => {
 	it("rejects templates without editable text slots", () => {
 		expect(() =>
 			editJianyingScriptContent({
-				content: "QCut",
+				content: "Offcut",
 				value: {
 					children: [{ type: "text", text_params: { richText: "plain" } }],
 				},

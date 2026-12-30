@@ -1,6 +1,6 @@
 /**
- * The 2026-10-28 trailer report (QCut 2701, N6–N12), replayed through the
- * real CLI against an isolated QCut:
+ * The 2026-10-28 trailer report (Offcut 2701, N6–N12), replayed through the
+ * real CLI against an isolated Offcut:
  *
  * - N6: a delete that empties a track says the track went; an add naming it
  *   then fails ("Track not found") instead of making a new track; an empty
@@ -11,8 +11,6 @@
  *   stored under the caption's names; what cannot be used is a warning;
  *   `timeline export` shows the stored style.
  * - N9: `bold` Avenir Next exports upright (it came out Bold Italic).
- * - N10: an ElevenLabs transcription with only the E2E placeholder FAL key
- *   fails before any request, naming the credentials it needs.
  * - N12.1: `export start --poll --json` prints one JSON document on stdout.
  * - N13: a delete made while the editor is (or was just) busy is confirmed
  *   in the timeline before it answers, and the export right after it agrees.
@@ -23,7 +21,7 @@
  *   them (it used to answer after copying; the editor loaded them on the
  *   first add, and the second add timed out), and they place at once.
  *
- * The app runs with no credentials of the user's (`appCredentials: "empty"`),
+ * The app runs with no credentials of the user's,
  * so nothing here can reach a provider with their account.
  */
 
@@ -181,10 +179,10 @@ function srtTime(seconds: number): string {
 	return `00:00:${pad(Math.floor(millis / 1000))},${pad(millis % 1000, 3)}`;
 }
 
-test.use({ captureScreenshotVideo: false, appCredentials: "empty" });
+test.use({ captureScreenshotVideo: false });
 test.setTimeout(900_000);
 
-test("QCut 2701 report: tracks, transactions, caption style, bold font, keys", async ({
+test("Offcut 2701 report: tracks, transactions, caption style, bold font", async ({
 	apiPort,
 	page,
 }) => {
@@ -637,62 +635,6 @@ test("QCut 2701 report: tracks, transactions, caption style, bold font, keys", a
 				0.05
 			);
 		}
-
-		// --- N10: the E2E placeholder FAL key is never used ------------------------
-		const credentialHome = process.env.QCUT_CREDENTIALS_HOME as string;
-		mkdirSync(path.join(credentialHome, ".qcut"), { recursive: true });
-		writeFileSync(
-			path.join(credentialHome, ".qcut", ".env"),
-			"FAL_KEY=test-fal-api-key-e2e\n"
-		);
-		const audio = path.join(workDir, "dialogue.wav");
-		execFileSync(FFMPEG, [
-			"-y",
-			"-v",
-			"error",
-			"-f",
-			"lavfi",
-			"-i",
-			"sine=frequency=440:duration=1",
-			audio,
-		]);
-		const transcribe = await cliRaw({
-			apiPort,
-			args: [
-				"editor:transcribe:start",
-				...pid,
-				"--source",
-				`path:${audio}`,
-				"--provider",
-				"elevenlabs",
-				"--poll",
-				"--json",
-			],
-		});
-		const output = `${transcribe.stdout}\n${transcribe.stderr}`;
-		expect(output).toContain(
-			"ElevenLabs transcription has no usable credentials"
-		);
-		expect(output).toContain("FAL_KEY looks like a test placeholder");
-		expect(output).not.toContain("FAL storage initiate failed");
-		evidence(
-			"N10 transcription error",
-			/ElevenLabs transcription has no usable credentials[^"\n]*/.exec(
-				output
-			)?.[0]
-		);
-		const keys = spawnSync(
-			"bun",
-			["--silent", "run", "qcut", "--", "check-keys", "--json", "--flat"],
-			{ cwd: path.resolve("."), env: process.env, encoding: "utf8" }
-		);
-		const fal = (
-			JSON.parse(keys.stdout) as {
-				keys: Array<{ name: string; warning?: string }>;
-			}
-		).keys.find((key) => key.name === "FAL_KEY");
-		expect(fal?.warning).toContain("test placeholder");
-		evidence("N10 check-keys FAL_KEY", fal);
 	} finally {
 		// Leave the editor first: deleting the open project makes it open a
 		// fresh "Untitled Project", whose folder would be left behind.
@@ -707,7 +649,7 @@ test("QCut 2701 report: tracks, transactions, caption style, bold font, keys", a
 		const folder = path.join(
 			homedir(),
 			"Documents",
-			"QCut",
+			"Offcut",
 			"Projects",
 			projectId
 		);

@@ -1,7 +1,7 @@
 /**
  * Remotion Integration Store
  *
- * Zustand store for managing Remotion component state in QCut.
+ * Zustand store for managing Remotion component state in Offcut.
  * Handles component registration, instance lifecycle, playback sync,
  * render queue management, and error tracking.
  *

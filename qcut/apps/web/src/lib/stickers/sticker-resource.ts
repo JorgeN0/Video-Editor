@@ -1,7 +1,6 @@
 import type { AssetManifestEntry } from "@qcut/editor-core";
 import {
 	ensureAssetResources,
-	type AssetResourceCacheStorage,
 	type ResolvedAssetResource,
 } from "@/lib/assets/asset-resource-cache";
 import { resolveStickerAssetEntry } from "@/lib/assets/qcut-asset-manifest";
@@ -18,11 +17,6 @@ export interface DownloadedStickerResource {
 	file: File;
 	resource: ResolvedAssetResource;
 	runtimePackage?: PreparedStickerRuntimePackage;
-}
-
-export interface StickerPreviewResource {
-	revoke: boolean;
-	url: string;
 }
 
 const GENERIC_BINARY_MIME_TYPES = new Set([
@@ -296,36 +290,5 @@ export async function createStickerMediaUrl({
 			url: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,
 		};
 	}
-	return { revoke: true, url: URL.createObjectURL(blob) };
-}
-
-export async function createCachedStickerPreviewUrl({
-	collection,
-	icon,
-	storage,
-}: {
-	collection: string;
-	icon: string;
-	storage?: AssetResourceCacheStorage;
-}): Promise<StickerPreviewResource | undefined> {
-	const asset = resolveStickerAssetEntry({
-		collectionPrefix: collection,
-		icon,
-	});
-	if (asset.delivery !== "remote") return;
-	const resources = await ensureAssetResources({
-		asset,
-		roles: ["source"],
-		storage,
-	});
-	const resource = resources[0];
-	if (!resource?.blob) return;
-	const mimeType = resolveStickerMimeType({
-		blobType: resource.blob.type,
-		resourceMimeType: resource.mimeType,
-		sourceMimeType: asset.files.find((file) => file.role === "source")
-			?.mimeType,
-	});
-	const blob = normalizeStickerBlob({ blob: resource.blob, mimeType });
 	return { revoke: true, url: URL.createObjectURL(blob) };
 }

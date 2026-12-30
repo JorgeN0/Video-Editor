@@ -1,18 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Hero } from "@/components/landing/hero";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
-	component: HomePage,
+	beforeLoad: () => {
+		throw redirect({ to: "/projects" });
+	},
 });
-
-function HomePage() {
-	return (
-		<div className="bg-background min-h-screen relative">
-			<Header variant="landing" />
-			<Hero />
-			<Footer />
-		</div>
-	);
-}

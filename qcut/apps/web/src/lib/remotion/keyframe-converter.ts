@@ -1,7 +1,7 @@
 /**
  * Keyframe Converter
  *
- * Converts QCut keyframes to Remotion interpolate() calls for animation.
+ * Converts Offcut keyframes to Remotion interpolate() calls for animation.
  * Supports multiple easing functions and value types.
  *
  * @module lib/remotion/keyframe-converter

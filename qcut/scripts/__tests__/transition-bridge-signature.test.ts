@@ -55,7 +55,7 @@ async function createFixture({
 	const distRoot = path.join(root, "dist-electron");
 	const packagedPath = path.join(
 		distRoot,
-		"mac-arm64/QCut.app/Contents/Resources/bin",
+		"mac-arm64/Offcut.app/Contents/Resources/bin",
 		fixtureBridgeFileName
 	);
 	await mkdir(path.dirname(stagedPath), { recursive: true });

@@ -1,11 +1,11 @@
 /**
  * Batch parity scoring for the Filter Lab (FLP-004):
  *
- * - `qcut filter-lab verify-batch --manifest runs.json` verifies every
+ * - `offcut filter-lab verify-batch --manifest runs.json` verifies every
  *   entry of a researcher-authored manifest through the same pipeline as
  *   `filter-lab verify`, accumulating history in the v2 store. One bad
  *   entry never aborts the batch.
- * - `qcut filter-lab coverage` joins the verification store against the
+ * - `offcut filter-lab coverage` joins the verification store against the
  *   full card catalog into a stratified coverage report.
  *
  * Manifests reference frames in EXTERNAL evidence directories; only ids,

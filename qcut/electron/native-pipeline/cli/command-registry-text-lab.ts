@@ -35,27 +35,20 @@ const BROWSE_FLAGS = [
 export const TEXT_LAB_COMMANDS: Record<string, CommandDef> = {
 	"text-lab-fonts": command({
 		name: "text-lab-fonts",
-		description: "List QCut private fonts and timeline asset IDs offline",
+		description: "List Offcut private fonts and timeline asset IDs offline",
 		flags: BROWSE_FLAGS,
 		examples: [
-			"qcut text-lab fonts --json",
-			'qcut text-lab fonts --query "黑体" --limit 10 --json',
+			"offcut text-lab fonts --json",
+			'offcut text-lab fonts --query "黑体" --limit 10 --json',
 		],
-	}),
-	"text-lab-install-fonts": command({
-		name: "text-lab-install-fonts",
-		description:
-			"Verify the local font pack or install it with authorized GitHub CLI access",
-		flags: [],
-		examples: ["qcut text-lab install-fonts --json"],
 	}),
 	"text-lab-list": command({
 		name: "text-lab-list",
-		description: "List renderable flower-text styles in QCut's private cache",
+		description: "List renderable flower-text styles in Offcut's private cache",
 		flags: BROWSE_FLAGS,
 		examples: [
-			"qcut text-lab list --limit 20 --json",
-			'qcut text-lab list --query "发光" --json',
+			"offcut text-lab list --limit 20 --json",
+			'offcut text-lab list --query "发光" --json',
 		],
 	}),
 	"text-lab-animations": command({
@@ -67,7 +60,7 @@ export const TEXT_LAB_COMMANDS: Record<string, CommandDef> = {
 				enum: ["entrance", "exit", "loop"],
 			}),
 		],
-		examples: ["qcut text-lab animations --slot loop --limit 20 --json"],
+		examples: ["offcut text-lab animations --slot loop --limit 20 --json"],
 	}),
 	"text-lab-render": command({
 		name: "text-lab-render",
@@ -103,8 +96,8 @@ export const TEXT_LAB_COMMANDS: Record<string, CommandDef> = {
 			flag("--font-size", "number", "Editable text font size", { default: 96 }),
 		],
 		examples: [
-			'qcut text-lab render --style "<resource-id>/<package-hash>" --text "QCut 花字" --output flower.webm',
-			'qcut text-lab render --style "金色标题" --text "QCut" --loop-animation "波浪" --output animated.webm',
+			'offcut text-lab render --style "<resource-id>/<package-hash>" --text "Offcut 花字" --output flower.webm',
+			'offcut text-lab render --style "金色标题" --text "Offcut" --loop-animation "波浪" --output animated.webm',
 		],
 	}),
 };

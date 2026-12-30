@@ -1,4 +1,4 @@
-import { LoaderCircle, Sparkles } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { useEffect } from "react";
 import type { MediaEnhancements } from "@/types/timeline";
 import { useTranslation } from "@/lib/i18n";
@@ -208,70 +208,54 @@ export function QuickEnhanceSection({
 export function SuperResolutionSection({
 	enhancements,
 	onChange,
-	onOpenAIUpscale,
-}: Pick<EnhancementSectionProps, "enhancements" | "onChange"> & {
-	onOpenAIUpscale: () => void;
-}) {
+}: Pick<EnhancementSectionProps, "enhancements" | "onChange">) {
 	const { t } = useTranslation();
 	const title = t("mediaProperties.superResolution");
 	const enabled = enhancements.upscale > 1;
 	const setUpscale = (upscale: MediaEnhancements["upscale"]) =>
 		onChange({ ...enhancements, upscale });
 	return (
-		<>
-			<PropertyGroup
-				title={title}
-				defaultExpanded={false}
-				testId="media-super-resolution-section"
-				enabled={enabled}
-				enableLabel={t("mediaProperties.enableSection", { label: title })}
-				onEnabledChange={(checked) => setUpscale(checked ? 2 : 1)}
-				info={t("mediaProperties.superResolutionInfo")}
-				resetLabel={t("mediaProperties.resetSection", { label: title })}
-				onReset={() => setUpscale(1)}
-			>
-				<div className="space-y-3">
-					<PropertyItem>
-						<PropertyItemLabel>
-							{t("mediaProperties.superResolutionLevel")}
-						</PropertyItemLabel>
-						<Select
-							value={String(enabled ? enhancements.upscale : 2)}
-							onValueChange={(value) =>
-								setUpscale(Number(value) as MediaEnhancements["upscale"])
-							}
+		<PropertyGroup
+			title={title}
+			defaultExpanded={false}
+			testId="media-super-resolution-section"
+			enabled={enabled}
+			enableLabel={t("mediaProperties.enableSection", { label: title })}
+			onEnabledChange={(checked) => setUpscale(checked ? 2 : 1)}
+			info={t("mediaProperties.superResolutionInfo")}
+			resetLabel={t("mediaProperties.resetSection", { label: title })}
+			onReset={() => setUpscale(1)}
+		>
+			<div className="space-y-3">
+				<PropertyItem>
+					<PropertyItemLabel>
+						{t("mediaProperties.superResolutionLevel")}
+					</PropertyItemLabel>
+					<Select
+						value={String(enabled ? enhancements.upscale : 2)}
+						onValueChange={(value) =>
+							setUpscale(Number(value) as MediaEnhancements["upscale"])
+						}
+					>
+						<SelectTrigger
+							className="h-8 w-40 text-xs"
+							aria-label={t("mediaProperties.superResolutionLevel")}
+							data-testid="media-super-resolution-level"
 						>
-							<SelectTrigger
-								className="h-8 w-40 text-xs"
-								aria-label={t("mediaProperties.superResolutionLevel")}
-								data-testid="media-super-resolution-level"
-							>
-								<SelectValue />
-							</SelectTrigger>
-							<SelectContent>
-								<SelectItem value="2">
-									{t("mediaProperties.superResolution.local2x")}
-								</SelectItem>
-								<SelectItem value="4">
-									{t("mediaProperties.superResolution.local4x")}
-								</SelectItem>
-							</SelectContent>
-						</Select>
-					</PropertyItem>
-				</div>
-			</PropertyGroup>
-			{/* Cloud upscale stays reachable while the local resample is off. */}
-			<Button
-				type="button"
-				variant="outline"
-				size="sm"
-				className="w-full"
-				onClick={onOpenAIUpscale}
-			>
-				<Sparkles className="mr-2 size-3.5" />
-				{t("mediaProperties.superResolutionCloud")}
-			</Button>
-		</>
+							<SelectValue />
+						</SelectTrigger>
+						<SelectContent>
+							<SelectItem value="2">
+								{t("mediaProperties.superResolution.local2x")}
+							</SelectItem>
+							<SelectItem value="4">
+								{t("mediaProperties.superResolution.local4x")}
+							</SelectItem>
+						</SelectContent>
+					</Select>
+				</PropertyItem>
+			</div>
+		</PropertyGroup>
 	);
 }
 

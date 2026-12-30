@@ -1,3 +1,4 @@
+import type { AssistantTarget } from "./assistant-connect/service.js";
 import { QCUT_FILTER_COMPARE } from "./qcut-independent-filter/comparison-contract.js";
 import {
 	BODY_PHOTO_INSPECT,
@@ -28,24 +29,6 @@ import {
 } from "electron";
 import type { AudioSettings } from "./ffmpeg/audio-settings";
 import {
-	STUDIO_ASSETS,
-	STUDIO_ASSETS_CHANGED,
-	STUDIO_CANVASES,
-	STUDIO_COMMAND,
-	STUDIO_LIBRARY,
-	STUDIO_LIBRARY_RESPONSE,
-	STUDIO_OPEN,
-	STUDIO_STATE,
-	STUDIO_SYNC,
-	STUDIO_SYNC_FOLDER,
-	STUDIO_SYNC_PROJECT,
-	STUDIO_SYNC_STATE,
-	STUDIO_TOOLBAR_HEIGHT,
-	type StudioAssetsScope,
-	type StudioState,
-	type StudioSyncState,
-} from "./ai-studio/contract";
-import {
 	JIANYING_COVER_LIST_CHANNEL,
 	JIANYING_COVER_LAYOUT_CHANNEL,
 } from "./jianying-cover/jianying-cover-contract";
@@ -72,16 +55,9 @@ import type {
 	ElectronAPI,
 	FileDialogFilter,
 	FileInfo,
-	SoundSearchParams,
-	SoundDownloadParams,
-	CancelResult,
 	ExportSession,
 	FrameData,
 	ExportOptions,
-	ApiKeyConfig,
-	ApiKeysStatus,
-	GitHubStarsResponse,
-	FalUploadResult,
 	ThemeSource,
 	SaveAIVideoOptions,
 	SaveAIVideoResult,
@@ -96,7 +72,6 @@ import {
 	createPtyAPI,
 	createMcpAPI,
 	createSkillsAPI,
-	createAIPipelineAPI,
 	createMediaImportAPI,
 	createStickerLabAPI,
 	createProjectFolderAPI,
@@ -104,7 +79,6 @@ import {
 	createRemotionFolderAPI,
 	createHyperframesAPI,
 	createUpdatesAPI,
-	createMoyinAPI,
 } from "./preload-integrations.js";
 import {
 	CAPCUT_8_1_MIGRATION_COMMIT_CHANNEL,
@@ -137,7 +111,6 @@ import {
 	JIANYING_FILTER_LAB_RENDER_LOCAL_EFFECT_CHANNEL,
 	JIANYING_FILTER_LAB_RENDER_LOCAL_PORTRAIT_CHANNEL,
 	JIANYING_FILTER_LAB_THUMBNAIL_CHANNEL,
-	JIANYING_FILTER_LAB_DOWNLOAD_CHANNEL,
 } from "./jianying-filter/jianying-filter-lab-contract.js";
 import {
 	JIANYING_PORTRAIT_ADJUSTMENT_DETECT_CHANNEL,
@@ -175,7 +148,6 @@ import {
 } from "./jianying-basic-video-runtime/jianying-basic-video-contract.js";
 import {
 	JIANYING_FONT_LAB_INSPECT_CHANNEL,
-	JIANYING_FONT_LAB_INSTALL_CHANNEL,
 	JIANYING_FONT_LAB_LIST_CHANNEL,
 	JIANYING_FONT_LAB_LOAD_CHANNEL,
 } from "./jianying-font/jianying-font-lab-contract.js";
@@ -246,56 +218,6 @@ function resolveNativeFilePath({ file }: { file: File }): string {
 const electronAPI: ElectronAPI & Record<string, unknown> = {
 	// System info
 	platform: process.platform,
-	aiStudio: {
-		setSyncProject: (id) => ipcRenderer.send(STUDIO_SYNC_PROJECT, id),
-		listCanvases: () => ipcRenderer.invoke(STUDIO_CANVASES),
-		openSyncFolder: (id) => ipcRenderer.invoke(STUDIO_SYNC_FOLDER, id),
-		sync: (request) => ipcRenderer.invoke(STUDIO_SYNC, request),
-		assets: (request) => ipcRenderer.invoke(STUDIO_ASSETS, request),
-		onAssetsChanged: (callback) => {
-			const listener = (_event: IpcRendererEvent, scope: StudioAssetsScope) =>
-				callback(scope);
-			ipcRenderer.on(STUDIO_ASSETS_CHANGED, listener);
-			return () => ipcRenderer.removeListener(STUDIO_ASSETS_CHANGED, listener);
-		},
-		onLibraryRequest: (callback) => {
-			const listener = (
-				_event: IpcRendererEvent,
-				{ requestId, projectId }: { requestId: string; projectId: string }
-			) => {
-				try {
-					const result = callback({ projectId });
-					ipcRenderer.send(STUDIO_LIBRARY_RESPONSE, { requestId, result });
-				} catch {
-					ipcRenderer.send(STUDIO_LIBRARY_RESPONSE, {
-						requestId,
-						error: "The media library is not ready",
-					});
-				}
-			};
-			ipcRenderer.on(STUDIO_LIBRARY, listener);
-			return () => ipcRenderer.removeListener(STUDIO_LIBRARY, listener);
-		},
-		onSyncState: (callback) => {
-			const listener = (_event: IpcRendererEvent, state: StudioSyncState) =>
-				callback(state);
-			ipcRenderer.on(STUDIO_SYNC_STATE, listener);
-			return () => ipcRenderer.removeListener(STUDIO_SYNC_STATE, listener);
-		},
-		toolbarHeight: STUDIO_TOOLBAR_HEIGHT,
-		onOpen: (callback) => {
-			const listener = () => callback();
-			ipcRenderer.on(STUDIO_OPEN, listener);
-			return () => ipcRenderer.removeListener(STUDIO_OPEN, listener);
-		},
-		command: (action) => ipcRenderer.send(STUDIO_COMMAND, action),
-		onState: (callback) => {
-			const listener = (_event: IpcRendererEvent, state: StudioState) =>
-				callback(state);
-			ipcRenderer.on(STUDIO_STATE, listener);
-			return () => ipcRenderer.removeListener(STUDIO_STATE, listener);
-		},
-	},
 	planarTrackingStorage: {
 		write: (request) =>
 			ipcRenderer.invoke(PLANAR_TRACKING_STORAGE_WRITE_CHANNEL, request),
@@ -362,8 +284,6 @@ const electronAPI: ElectronAPI & Record<string, unknown> = {
 			ipcRenderer.invoke(JIANYING_FILTER_LAB_LOAD_RENDERER_CHANNEL, request),
 		thumbnail: (request) =>
 			ipcRenderer.invoke(JIANYING_FILTER_LAB_THUMBNAIL_CHANNEL, request),
-		download: (request) =>
-			ipcRenderer.invoke(JIANYING_FILTER_LAB_DOWNLOAD_CHANNEL, request),
 		inspectLocalRuntime: (request) =>
 			ipcRenderer.invoke(JIANYING_FILTER_LAB_LOCAL_RUNTIME_CHANNEL, request),
 		backupLocalRuntime: () =>
@@ -494,8 +414,6 @@ const electronAPI: ElectronAPI & Record<string, unknown> = {
 			ipcRenderer.invoke(JIANYING_COVER_LAYOUT_CHANNEL, request),
 	},
 	jianyingFontLab: {
-		installPrivatePack: () =>
-			ipcRenderer.invoke(JIANYING_FONT_LAB_INSTALL_CHANNEL),
 		list: (request) =>
 			ipcRenderer.invoke(JIANYING_FONT_LAB_LIST_CHANNEL, request),
 		load: (request) =>
@@ -627,16 +545,6 @@ const electronAPI: ElectronAPI & Record<string, unknown> = {
 		isDark: (): Promise<boolean> => ipcRenderer.invoke("theme:isDark"),
 	},
 
-	// Sound operations
-	sounds: {
-		search: (params: SoundSearchParams): Promise<any> =>
-			ipcRenderer.invoke("sounds:search", params),
-		downloadPreview: (
-			params: SoundDownloadParams
-		): Promise<{ success: boolean; path?: string; error?: string }> =>
-			ipcRenderer.invoke("sounds:download-preview", params),
-	},
-
 	// Wallpaper operations
 	wallpapers: {
 		list: (): Promise<Array<{ id: string; name: string; path: string }>> =>
@@ -742,51 +650,6 @@ const electronAPI: ElectronAPI & Record<string, unknown> = {
 			ipcRenderer.invoke("screen:getCursorTelemetry", videoPath),
 	},
 
-	// Transcription operations (Gemini API + ElevenLabs)
-	transcribe: {
-		transcribe: (request: {
-			audioPath: string;
-			language?: string;
-		}): Promise<{
-			text: string;
-			segments: Array<{
-				id: number;
-				seek: number;
-				start: number;
-				end: number;
-				text: string;
-				tokens: number[];
-				temperature: number;
-				avg_logprob: number;
-				compression_ratio: number;
-				no_speech_prob: number;
-			}>;
-			language: string;
-		}> => ipcRenderer.invoke("transcribe:audio", request),
-		cancel: (id: string): Promise<CancelResult> =>
-			ipcRenderer.invoke("transcribe:cancel", id),
-		elevenlabs: (options: {
-			audioPath: string;
-			language?: string;
-			diarize?: boolean;
-			tagAudioEvents?: boolean;
-			keyterms?: string[];
-		}): Promise<{
-			text: string;
-			language_code: string;
-			language_probability: number;
-			words: Array<{
-				text: string;
-				start: number;
-				end: number;
-				type: "word" | "spacing" | "audio_event" | "punctuation";
-				speaker_id: string | null;
-			}>;
-		}> => ipcRenderer.invoke("transcribe:elevenlabs", options),
-		uploadToFal: (filePath: string): Promise<{ url: string }> =>
-			ipcRenderer.invoke("transcribe:upload-to-fal", filePath),
-	},
-
 	analyzeFillers: (options: {
 		words: Array<{
 			id: string;
@@ -803,7 +666,7 @@ const electronAPI: ElectronAPI & Record<string, unknown> = {
 			reason: string;
 			scope?: "word" | "sentence";
 		}>;
-		provider?: "openrouter" | "gemini" | "anthropic" | "pattern";
+		provider?: "pattern";
 	}> => ipcRenderer.invoke("ai:analyze-fillers", options),
 
 	// FFmpeg export operations
@@ -955,21 +818,20 @@ const electronAPI: ElectronAPI & Record<string, unknown> = {
 		}> => ipcRenderer.invoke("ffmpeg-health"),
 	},
 
-	// API key operations
-	apiKeys: {
-		get: (): Promise<ApiKeyConfig> => ipcRenderer.invoke("api-keys:get"),
-		set: (keys: ApiKeyConfig): Promise<boolean> =>
-			ipcRenderer.invoke("api-keys:set", keys),
-		clear: (): Promise<boolean> => ipcRenderer.invoke("api-keys:clear"),
-		status: (): Promise<ApiKeysStatus> => ipcRenderer.invoke("api-keys:status"),
-	},
-
 	// Shell operations
 	shell: {
 		showItemInFolder: (filePath: string): Promise<void> =>
 			ipcRenderer.invoke("shell:showItemInFolder", filePath),
 		openExternal: (url: string): Promise<void> =>
 			ipcRenderer.invoke("shell:openExternal", url),
+	},
+
+	// Connecting Claude or ChatGPT to the editor
+	assistantConnect: {
+		status: () => ipcRenderer.invoke("assistant-connect:status"),
+		connect: (request: { target: AssistantTarget }) =>
+			ipcRenderer.invoke("assistant-connect:connect", request),
+		showFile: () => ipcRenderer.invoke("assistant-connect:show-file"),
 	},
 
 	// Global-settings storage / cache maintenance
@@ -980,174 +842,10 @@ const electronAPI: ElectronAPI & Record<string, unknown> = {
 		clearCaches: () => ipcRenderer.invoke("app-maintenance:clear-caches"),
 	},
 
-	// GitHub operations
-	github: {
-		fetchStars: (): Promise<GitHubStarsResponse> =>
-			ipcRenderer.invoke("fetch-github-stars"),
-	},
-
-	// FAL AI operations (bypasses CORS in Electron)
-	fal: {
-		uploadVideo: (
-			videoData: Uint8Array,
-			filename: string,
-			apiKey: string
-		): Promise<FalUploadResult> =>
-			ipcRenderer.invoke("fal:upload-video", videoData, filename, apiKey),
-		uploadImage: (
-			imageData: Uint8Array,
-			filename: string,
-			apiKey: string
-		): Promise<FalUploadResult> =>
-			ipcRenderer.invoke("fal:upload-image", imageData, filename, apiKey),
-		uploadAudio: (
-			audioData: Uint8Array,
-			filename: string,
-			apiKey: string
-		): Promise<FalUploadResult> =>
-			ipcRenderer.invoke("fal:upload-audio", audioData, filename, apiKey),
-		queueFetch: (
-			url: string,
-			apiKey: string
-		): Promise<{ ok: boolean; status: number; data: unknown }> =>
-			ipcRenderer.invoke("fal:queue-fetch", url, apiKey),
-	},
-
-	// Gemini Chat operations
-	geminiChat: {
-		send: (request: {
-			messages: Array<{ role: "user" | "assistant"; content: string }>;
-			attachments?: Array<{ path: string; mimeType: string; name: string }>;
-			model?: string;
-		}): Promise<{ success: boolean; error?: string }> =>
-			ipcRenderer.invoke("gemini:chat", request),
-		suggestGapPrompt: (request: {
-			gapDuration: number;
-			mode: string;
-			beforeFrameUrl?: string | null;
-			afterFrameUrl?: string | null;
-		}): Promise<{ suggestedPrompt: string | null; error?: string }> =>
-			ipcRenderer.invoke("gemini:suggest-gap-prompt", request),
-		describeFrame: (request: {
-			imageDataUrl: string;
-		}): Promise<{ prompt: string | null; error?: string }> =>
-			ipcRenderer.invoke("gemini:describe-frame", request),
-		onStreamChunk: (callback: (data: { text: string }) => void): void => {
-			ipcRenderer.removeAllListeners("gemini:stream-chunk");
-			ipcRenderer.on("gemini:stream-chunk", (_, data) => callback(data));
-		},
-		onStreamComplete: (callback: () => void): void => {
-			ipcRenderer.removeAllListeners("gemini:stream-complete");
-			ipcRenderer.on("gemini:stream-complete", () => callback());
-		},
-		onStreamError: (callback: (data: { message: string }) => void): void => {
-			ipcRenderer.removeAllListeners("gemini:stream-error");
-			ipcRenderer.on("gemini:stream-error", (_, data) => callback(data));
-		},
-		removeListeners: (): void => {
-			ipcRenderer.removeAllListeners("gemini:stream-chunk");
-			ipcRenderer.removeAllListeners("gemini:stream-complete");
-			ipcRenderer.removeAllListeners("gemini:stream-error");
-		},
-	},
-
-	// Pi Agent operations
-	piAgent: {
-		send: (request: {
-			message: string;
-			settings?: { provider: string; model: string; apiKey?: string };
-			apiKey?: string;
-		}): Promise<{ success: boolean; error?: string }> =>
-			ipcRenderer.invoke("pi-agent:chat", request),
-		onStreamChunk: (callback: (data: { text: string }) => void): void => {
-			ipcRenderer.removeAllListeners("pi-agent:stream-chunk");
-			ipcRenderer.on("pi-agent:stream-chunk", (_, data) => callback(data));
-		},
-		onToolCall: (
-			callback: (data: {
-				toolCallId: string;
-				toolName: string;
-				params: Record<string, unknown>;
-			}) => void
-		): void => {
-			ipcRenderer.removeAllListeners("pi-agent:tool-call");
-			ipcRenderer.on("pi-agent:tool-call", (_, data) => callback(data));
-		},
-		onToolResult: (
-			callback: (data: {
-				toolCallId: string;
-				toolName: string;
-				result: unknown;
-				isError: boolean;
-			}) => void
-		): void => {
-			ipcRenderer.removeAllListeners("pi-agent:tool-result");
-			ipcRenderer.on("pi-agent:tool-result", (_, data) => callback(data));
-		},
-		onStreamComplete: (callback: () => void): void => {
-			ipcRenderer.removeAllListeners("pi-agent:stream-complete");
-			ipcRenderer.on("pi-agent:stream-complete", () => callback());
-		},
-		onStreamError: (callback: (data: { message: string }) => void): void => {
-			ipcRenderer.removeAllListeners("pi-agent:stream-error");
-			ipcRenderer.on("pi-agent:stream-error", (_, data) => callback(data));
-		},
-		removeListeners: (): void => {
-			ipcRenderer.removeAllListeners("pi-agent:stream-chunk");
-			ipcRenderer.removeAllListeners("pi-agent:tool-call");
-			ipcRenderer.removeAllListeners("pi-agent:tool-result");
-			ipcRenderer.removeAllListeners("pi-agent:stream-complete");
-			ipcRenderer.removeAllListeners("pi-agent:stream-error");
-		},
-		reset: (): Promise<{ success: boolean }> =>
-			ipcRenderer.invoke("pi-agent:reset"),
-		setModel: (settings: {
-			provider: string;
-			model: string;
-			apiKey?: string;
-		}): Promise<{ success: boolean }> =>
-			ipcRenderer.invoke("pi-agent:set-model", settings),
-		getModels: (): Promise<{ provider: string; models: string[] }[]> =>
-			ipcRenderer.invoke("pi-agent:get-models"),
-	},
-
-	// License operations
-	license: {
-		check: () => ipcRenderer.invoke("license:check"),
-		activate: (token: string) => ipcRenderer.invoke("license:activate", token),
-		trackUsage: (type: "ai_generation" | "export" | "render") =>
-			ipcRenderer.invoke("license:track-usage", type),
-		deductCredits: (amount: number, modelKey: string, description: string) =>
-			ipcRenderer.invoke(
-				"license:deduct-credits",
-				amount,
-				modelKey,
-				description
-			),
-		setAuthToken: (token: string) =>
-			ipcRenderer.invoke("license:set-auth-token", token),
-		clearAuthToken: () => ipcRenderer.invoke("license:clear-auth-token"),
-		getAuthToken: () => ipcRenderer.invoke("license:get-auth-token"),
-		onActivationToken: (callback: (token: string) => void) => {
-			const listener = (_event: unknown, token: string) => callback(token);
-			ipcRenderer.on("license:activation-token", listener);
-			return () => {
-				ipcRenderer.removeListener("license:activation-token", listener);
-			};
-		},
-		deactivate: () => ipcRenderer.invoke("license:deactivate"),
-		emailLogin: (email: string, password: string) =>
-			ipcRenderer.invoke("license:email-login", { email, password }),
-		emailSignup: (name: string, email: string, password: string) =>
-			ipcRenderer.invoke("license:email-signup", { name, email, password }),
-		getGoogleLoginUrl: () => ipcRenderer.invoke("license:get-google-login-url"),
-	},
-
 	// Integration API groups (from preload-integrations.ts)
 	pty: createPtyAPI(),
 	mcp: createMcpAPI(),
 	skills: createSkillsAPI(),
-	aiPipeline: createAIPipelineAPI(),
 	mediaImport: createMediaImportAPI(),
 	stickerLab: createStickerLabAPI(),
 	projectFolder: createProjectFolderAPI(),
@@ -1158,113 +856,9 @@ const electronAPI: ElectronAPI & Record<string, unknown> = {
 	claude: createClaudeAPI(),
 	remotionFolder: createRemotionFolderAPI(),
 	hyperframes: createHyperframesAPI(),
-	moyin: createMoyinAPI(),
 	updates: createUpdatesAPI(),
-
-	// YouTube upload
-	youtube: {
-		upload: (options: {
-			filePath: string;
-			title: string;
-			description?: string;
-			tags?: string[];
-			privacy?: "public" | "unlisted" | "private";
-			categoryId?: string;
-			thumbnailPath?: string;
-		}) => ipcRenderer.invoke("youtube:upload", options),
-		checkAuth: () => ipcRenderer.invoke("youtube:check-auth"),
-		onUploadProgress: (
-			callback: (progress: { percent: number; message: string }) => void
-		) => {
-			const listener = (
-				_event: Electron.IpcRendererEvent,
-				progress: { percent: number; message: string }
-			) => callback(progress);
-			ipcRenderer.on("youtube:upload-progress", listener);
-			return () => {
-				ipcRenderer.removeListener("youtube:upload-progress", listener);
-			};
-		},
-	},
-
 	// File path utility (Electron 37+ removed File.path)
 	getPathForFile: (file: File): string => resolveNativeFilePath({ file }),
-
-	// Video semantic search
-	videoSearch: {
-		search: (
-			projectId: string,
-			query: string,
-			options?: { topK?: number; minScore?: number; mediaFilter?: string[] }
-		): Promise<{
-			results: Array<{
-				mediaId: string;
-				mediaName: string;
-				chunkIndex: number;
-				startTime: number;
-				endTime: number;
-				score: number;
-				thumbnailPath?: string;
-			}>;
-			error?: string;
-			message?: string;
-		}> => ipcRenderer.invoke("video-search:search", projectId, query, options),
-
-		indexMedia: (
-			projectId: string,
-			mediaId: string,
-			mediaPath: string,
-			mediaName: string,
-			totalDuration: number
-		): Promise<{
-			status: string;
-			mediaId: string;
-			chunks?: number;
-			error?: string;
-		}> =>
-			ipcRenderer.invoke(
-				"video-search:index-media",
-				projectId,
-				mediaId,
-				mediaPath,
-				mediaName,
-				totalDuration
-			),
-
-		cancelIndexing: (projectId: string): Promise<void> =>
-			ipcRenderer.invoke("video-search:cancel-indexing", projectId),
-
-		indexStatus: (projectId: string): Promise<{ indexedMediaIds: string[] }> =>
-			ipcRenderer.invoke("video-search:index-status", projectId),
-
-		deleteIndex: (
-			projectId: string,
-			mediaId: string
-		): Promise<{ ok: boolean }> =>
-			ipcRenderer.invoke("video-search:delete-index", projectId, mediaId),
-
-		providerStatus: (): Promise<{ name: string; available: boolean }> =>
-			ipcRenderer.invoke("video-search:provider-status"),
-
-		onIndexProgress: (
-			callback: (progress: {
-				phase: string;
-				current: number;
-				total: number;
-				mediaId?: string;
-				mediaName?: string;
-			}) => void
-		): void => {
-			ipcRenderer.removeAllListeners("video-search:index-progress");
-			ipcRenderer.on("video-search:index-progress", (_, data) =>
-				callback(data)
-			);
-		},
-
-		removeListeners: (): void => {
-			ipcRenderer.removeAllListeners("video-search:index-progress");
-		},
-	},
 
 	// Utility
 	isElectron: true,
@@ -1277,16 +871,9 @@ export type {
 	ElectronAPI,
 	FileDialogFilter,
 	FileInfo,
-	SoundSearchParams,
-	SoundDownloadParams,
-	CancelResult,
 	ExportSession,
 	FrameData,
 	ExportOptions,
-	ApiKeyConfig,
-	ApiKeysStatus,
-	GitHubStarsResponse,
-	FalUploadResult,
 	ThemeSource,
 	SaveAIVideoOptions,
 	SaveAIVideoResult,
@@ -1299,9 +886,6 @@ export type {
 } from "./preload-types.js";
 
 export type {
-	TranscriptionRequestData,
-	TranscriptionResult,
-	TranscriptionSegment,
 	VideoSource,
 	AudioFile,
 	Skill,

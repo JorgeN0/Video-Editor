@@ -1,5 +1,5 @@
 /**
- * Loads QCut's own filter cubes for the filter lab.
+ * Loads Offcut's own filter cubes for the filter lab.
  *
  * The recipes live in the web app and are baked to JSON by
  * scripts/generate-filter-lab-cubes.ts, because Electron cannot import the web
@@ -29,7 +29,7 @@ interface GeneratedEntry {
 
 let cached: QcutFilterCube[] | null = null;
 
-/** Baked cubes for every registered QCut filter preset. */
+/** Baked cubes for every registered Offcut filter preset. */
 export async function loadQcutFilterCubes(): Promise<QcutFilterCube[]> {
 	if (cached) return cached;
 	const path = join(__dirname, "filter-lab-cubes.generated.json");

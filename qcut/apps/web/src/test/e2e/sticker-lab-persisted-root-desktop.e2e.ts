@@ -142,7 +142,7 @@ test.describe("Sticker Lab persisted root desktop lifecycle", () => {
 				`${caseName}-empty-videos`
 			);
 			const stateHome = path.join(fixture.cleanupRoot, `${caseName}-state`);
-			const rootPath = path.join(fixture.videosDirectory, "QCut Sticker Lab");
+			const rootPath = path.join(fixture.videosDirectory, "Offcut Sticker Lab");
 			const configPath = path.join(profileDirectory, "sticker-lab-root.json");
 			const apiPort = await findAvailablePort();
 			await Promise.all(
@@ -184,7 +184,7 @@ test.describe("Sticker Lab persisted root desktop lifecycle", () => {
 				});
 				const before = await discover({ page: firstRun.page });
 				expect(before.rootPath).toBe(
-					path.join(videosDirectory, "QCut Sticker Lab")
+					path.join(videosDirectory, "Offcut Sticker Lab")
 				);
 				expect(before.summary.itemCount).toBe(0);
 

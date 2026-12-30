@@ -1,5 +1,5 @@
 /**
- * @qcut/platform-core — Platform-agnostic API contract for QCut.
+ * @qcut/platform-core — Platform-agnostic API contract for Offcut.
  *
  * @module @qcut/platform-core
  */
@@ -14,27 +14,15 @@ export {
 } from "./types/base.js";
 
 // Core API namespaces
-export { KEY_SOURCE_PRECEDENCE } from "./types/core-api.js";
-
 export type {
 	PlatformFilesAPI,
 	PlatformStorageAPI,
 	PlatformThemeAPI,
 	PlatformShellAPI,
-	PlatformApiKeysAPI,
-	KeySource,
-	ApiKeyStatusSource,
-	PlatformApiKeyStatus,
-	PlatformApiKeysStatus,
-	PlatformLicenseAPI,
-	LicenseInfo,
-	LicenseCreditBalance,
-	LicenseUserProfile,
 } from "./types/core-api.js";
 
 // Media API namespaces
 export type {
-	PlatformSoundsAPI,
 	PlatformAudioAPI,
 	PlatformVideoAPI,
 	PlatformScreenshotAPI,
@@ -51,19 +39,13 @@ export type {
 	PlatformAlphaPlaybackProxyResult,
 	PlatformAudioWaveformOptions,
 	PlatformAudioWaveformResult,
-	PlatformTranscriptionAPI,
 } from "./types/media-api.js";
 
 // Integration API namespaces
 export type {
-	PlatformFalAPI,
-	PlatformGeminiChatAPI,
-	PlatformGitHubAPI,
-	PlatformYouTubeAPI,
 	PlatformPtyAPI,
 	PlatformMcpAPI,
 	PlatformSkillsAPI,
-	PlatformAIPipelineAPI,
 	PlatformMediaImportAPI,
 	PlatformProjectFolderAPI,
 	PlatformProjectJsonAPI,
@@ -71,22 +53,12 @@ export type {
 	PlatformHyperframesAPI,
 	PlatformHyperframesRenderProgress,
 	PlatformHyperframesVariableValue,
-	PlatformMoyinAPI,
 	PlatformUpdatesAPI,
-	PlatformUpdatePhase,
-	PlatformAutomaticUpdateDecision,
-	PlatformStagedUpdateInfo,
-	PlatformUpdatePreferences,
-	PlatformUpdateState,
-	PlatformCodexPluginUpdatePhase,
-	PlatformCodexPluginUpdateState,
-	PlatformCodexPluginUpdatesAPI,
 	PlatformCliLauncherAPI,
 	PlatformCliLauncherInstallOutcome,
 	PlatformCliLauncherState,
 	PlatformCliLauncherTarget,
 	PlatformFillerAnalysisAPI,
-	PlatformPiAgentAPI,
 } from "./types/integration-api.js";
 
 export type {

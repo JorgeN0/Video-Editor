@@ -136,7 +136,7 @@ const idOf = (name: string) =>
 function mediaDirectory(): string {
 	return path.join(
 		testState.documentsRoot,
-		"QCut",
+		"Offcut",
 		"Projects",
 		PROJECT_ID,
 		"media"

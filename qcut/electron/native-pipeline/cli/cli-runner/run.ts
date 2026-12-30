@@ -13,7 +13,6 @@ import { createProgressReporter } from "./progress.js";
 import type { CLIResult, CLIRunOptions, ProgressFn } from "./types.js";
 import { generateCommandId } from "./types.js";
 import { getExitCode, ExitCode } from "../../output/errors.js";
-import { initRegistry } from "../../init.js";
 
 export interface RunResult extends CLIResult {
 	exit_code: number;
@@ -24,7 +23,7 @@ export interface RunResult extends CLIResult {
 /**
  * Run a single CLI command string and return a structured result.
  *
- * @param command - Full command string (e.g. "generate-image -t 'A cat' --model flux")
+ * @param command - Full command string (e.g. "stamp-image -i cat.png --text Cat")
  * @param baseOptions - Optional base options (host, port, json, etc.)
  * @param onProgress - Optional progress callback
  */
@@ -33,8 +32,6 @@ export async function run(
 	baseOptions: Partial<CLIRunOptions> = {},
 	onProgress?: ProgressFn
 ): Promise<RunResult> {
-	initRegistry();
-
 	const commandId = generateCommandId();
 	const start = performance.now();
 

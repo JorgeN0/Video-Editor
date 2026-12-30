@@ -7,7 +7,7 @@ import {
 } from "./agent-pointer-harness.js";
 
 describe("AgentPointerController", () => {
-	it("uses background CDP input without focusing QCut by default", async () => {
+	it("uses background CDP input without focusing Offcut by default", async () => {
 		const harness = createPointerHarness();
 
 		const result = await harness.controller.click({ ref: "@e12" });

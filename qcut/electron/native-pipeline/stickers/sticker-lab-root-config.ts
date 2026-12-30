@@ -152,7 +152,7 @@ export function resolveStickerLabRoot(
 		return { rootPath: savedRoot, source: "persisted", configPath };
 	return {
 		rootPath: options.videosDirectory
-			? path.resolve(options.videosDirectory, "QCut Sticker Lab")
+			? path.resolve(options.videosDirectory, "Offcut Sticker Lab")
 			: resolveDefaultLocalReferenceRoot(options),
 		source: "default",
 		configPath,

@@ -11,11 +11,12 @@
  * - Message queue for offline utility process
  */
 
+import { noteAssistantSeen } from "../assistant-connect/seen.js";
+import {
+	connectorLocation,
+	writeTerminalConnectorConfig,
+} from "../assistant-connect/terminal.js";
 import type { PointerBatchRequest } from "../types/claude-pointer-batch.js";
-import { getLastUpdate } from "../update-history.js";
-import { parseAssetsRequest } from "../ai-studio/asset-request.js";
-import { findStudio, parseSyncRequest } from "../ai-studio/control.js";
-import { handleUpdateControlRequest } from "../update-control.js";
 import {
 	utilityProcess,
 	BrowserWindow,
@@ -53,12 +54,6 @@ import {
 } from "../claude/handlers/claude-timeline-handler.js";
 import { executeBatchCuts } from "../claude/handlers/claude-cuts-handler.js";
 import { executeDeleteRange } from "../claude/handlers/claude-range-handler.js";
-import {
-	startAutoEditJob,
-	getAutoEditJobStatus,
-	listAutoEditJobs,
-	cancelAutoEditJob,
-} from "../claude/handlers/claude-auto-edit-handler.js";
 import { runMainProcessDeepHealthChecks } from "../claude/handlers/claude-health-handler.js";
 import {
 	beginTransaction,
@@ -134,7 +129,6 @@ import type {
 	EditorSnapshotSelectRequest,
 	BatchCutRequest,
 	ClaudeRangeDeleteRequest,
-	AutoEditRequest,
 	ClaudeElement,
 	ClaudeTrackOperationRequest,
 } from "../types/claude-api.js";
@@ -155,13 +149,6 @@ import {
 	resolveTabId,
 	getAvailableTabs,
 } from "../claude/handlers/claude-ui-handler.js";
-import {
-	requestSetScript,
-	requestTriggerParse,
-	requestGenerateScript,
-	requestMoyinStatus,
-	requestMoyinExport,
-} from "../claude/handlers/claude-moyin-handler.js";
 import { captureScreenshot } from "../claude/handlers/claude-screenshot-handler.js";
 import {
 	requestCreateProject,
@@ -245,10 +232,7 @@ interface PtySessionMetadata {
 	env?: Record<string, string>;
 	cols?: number;
 	rows?: number;
-	mcpServerPath?: string | null;
-	projectId?: string;
-	projectRoot?: string;
-	apiBaseUrl?: string;
+	mcpConfigFile?: string | null;
 }
 
 /** Registry of active PTY sessions for crash recovery */
@@ -417,27 +401,28 @@ function getWindow(): BrowserWindow | null {
 	return BrowserWindow.getAllWindows()[0] ?? null;
 }
 
-/** Resolve the QCut MCP server entry point. */
-function resolveQcutMcpServerEntry(): string | null {
-	const candidates = [
-		path.resolve(__dirname, "mcp", "qcut-mcp-server.js"),
-		path.resolve(
-			app.getAppPath(),
-			"dist",
-			"electron",
-			"mcp",
-			"qcut-mcp-server.js"
-		),
-		path.resolve(app.getAppPath(), "electron", "mcp", "qcut-mcp-server.js"),
-	];
-	for (const c of candidates) {
-		try {
-			if (fs.existsSync(c)) return c;
-		} catch {
-			/* ignore */
-		}
+/** Write the file that hands the terminal's assistant the editor's tools. */
+function writeConnectorConfigForTerminal(): string | null {
+	try {
+		const { program, connectorFolder } = connectorLocation({
+			isPackaged: app.isPackaged,
+			resourcesPath: process.resourcesPath,
+			appPath: app.getAppPath(),
+			execPath: process.execPath,
+			appImage: process.env.APPIMAGE,
+		});
+		return writeTerminalConnectorConfig({
+			folder: app.getPath("userData"),
+			program,
+			serverFile: path.join(connectorFolder, "server.cjs"),
+		});
+	} catch (error) {
+		logger.warn(
+			"[UtilityBridge] Could not write the assistant connector config:",
+			error
+		);
+		return null;
 	}
-	return null;
 }
 
 /**
@@ -532,8 +517,6 @@ async function handleMainRequest(
 	if (channel === "windows:list") {
 		return describeEditorWindows();
 	}
-	const updateStatus = handleUpdateControlRequest({ channel, data });
-	if (updateStatus) return updateStatus;
 
 	// What follows is done here for the utility process and needs no window:
 	// a rename is noted, and a restricted file's metadata changed, also when
@@ -551,7 +534,7 @@ async function handleMainRequest(
 	);
 	if (deadline !== undefined && Date.now() >= deadline) {
 		throw new Error(
-			`QCut's window was not ready in time for ${channel}; it was not run`
+			`Offcut's window was not ready in time for ${channel}; it was not run`
 		);
 	}
 	// From here on the request waits on the editor's renderer. If that
@@ -600,6 +583,11 @@ async function handleWindowRequest({
 			const req = data as unknown as WebContentsSendRequest;
 			win.webContents.send(req.channel, ...req.args);
 			return { sent: true };
+		}
+
+		case "assistant:seen": {
+			noteAssistantSeen({ name: String(data.name ?? "") });
+			return { noted: true };
 		}
 
 		case "get-timeline": {
@@ -869,42 +857,6 @@ async function handleWindowRequest({
 			return executeDeleteRange(win, req.request);
 		}
 
-		case "timeline:auto-edit:start": {
-			const req = data as {
-				projectId?: string;
-				request?: AutoEditRequest;
-			};
-			if (typeof req.projectId !== "string" || !req.projectId.trim()) {
-				throw new Error("Missing 'projectId' for timeline:auto-edit:start");
-			}
-			if (!req.request) {
-				throw new Error(
-					"Missing 'request' payload for timeline:auto-edit:start"
-				);
-			}
-			return startAutoEditJob(req.projectId.trim(), req.request, win);
-		}
-
-		case "timeline:auto-edit:status": {
-			const req = data as { jobId?: string };
-			if (typeof req.jobId !== "string" || !req.jobId.trim()) {
-				throw new Error("Missing 'jobId' for timeline:auto-edit:status");
-			}
-			return getAutoEditJobStatus(req.jobId.trim());
-		}
-
-		case "timeline:auto-edit:list": {
-			return listAutoEditJobs();
-		}
-
-		case "timeline:auto-edit:cancel": {
-			const req = data as { jobId?: string };
-			if (typeof req.jobId !== "string" || !req.jobId.trim()) {
-				throw new Error("Missing 'jobId' for timeline:auto-edit:cancel");
-			}
-			return cancelAutoEditJob(req.jobId.trim());
-		}
-
 		case "batch-add-elements": {
 			const req = data as unknown as BatchAddElementsRequest;
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any -- IPC boundary cast
@@ -980,20 +932,6 @@ async function handleWindowRequest({
 			return getHistorySummary({ win });
 		}
 
-		case "studio:sync":
-			return findStudio({ windows: BrowserWindow.getAllWindows() }).sync(
-				parseSyncRequest(data)
-			);
-		case "studio:assets":
-			return findStudio({ windows: BrowserWindow.getAllWindows() }).assets(
-				parseAssetsRequest(data)
-			);
-		case "studio:current":
-			return findStudio({ windows: BrowserWindow.getAllWindows() }).current();
-		case "studio:open":
-			return findStudio({ windows: BrowserWindow.getAllWindows() }).open(
-				data as { cloudProjectId?: string }
-			);
 		case "get-projects": {
 			return requestProjectsFromRenderer(win);
 		}
@@ -1096,39 +1034,6 @@ async function handleWindowRequest({
 			return result;
 		}
 
-		case "moyin:set-script": {
-			const req = data as { text: string };
-			requestSetScript(win, req.text);
-			return { updated: true };
-		}
-
-		case "moyin:trigger-parse": {
-			const req = data as { model?: string };
-			requestTriggerParse(win, { model: req?.model });
-			return { triggered: true };
-		}
-
-		case "moyin:generate-script": {
-			const req = data as {
-				idea: string;
-				genre?: string;
-				targetDuration?: string;
-			};
-			requestGenerateScript(win, req.idea, {
-				genre: req.genre,
-				targetDuration: req.targetDuration,
-			});
-			return { triggered: true };
-		}
-
-		case "moyin:status": {
-			return requestMoyinStatus(win);
-		}
-
-		case "moyin:export": {
-			return requestMoyinExport(win);
-		}
-
 		case "project:create": {
 			const req = data as { name: string };
 			return requestCreateProject(win, req.name);
@@ -1147,56 +1052,6 @@ async function handleWindowRequest({
 		case "project:duplicate": {
 			const req = data as { projectId: string };
 			return requestDuplicateProject(win, req.projectId);
-		}
-
-		case "auth:get-token": {
-			const { getAuthToken } = await import("../license-handler.js");
-			const token = await getAuthToken();
-			return { token, authenticated: token.length > 0 };
-		}
-
-		case "auth:set-token": {
-			const { setAuthToken } = await import("../license-handler.js");
-			const req = data as { token: string };
-			setAuthToken({ token: req.token });
-			return { success: true };
-		}
-
-		case "auth:activate": {
-			const { getAuthToken, setAuthToken } = await import(
-				"../license-handler.js"
-			);
-			const req = data as { token: string };
-			setAuthToken({ token: req.token.trim() });
-			const LICENSE_SERVER_URL =
-				process.env.QCUT_LICENSE_SERVER_URL ||
-				"https://qcut-license-server.zdhpeter.workers.dev";
-			const os = await import("node:os");
-			const response = await fetch(
-				`${LICENSE_SERVER_URL}/api/license/activate`,
-				{
-					method: "POST",
-					headers: {
-						"Content-Type": "application/json",
-						Authorization: `Bearer ${req.token.trim()}`,
-					},
-					body: JSON.stringify({
-						deviceFingerprint: `cli-${Date.now()}`,
-						deviceName: os.hostname(),
-					}),
-				}
-			);
-			if (!response.ok) {
-				const text = await response.text().catch(() => "");
-				throw new Error(
-					`Activation failed (${response.status}): ${text || response.statusText}`
-				);
-			}
-			const result = (await response.json().catch(() => ({}))) as Record<
-				string,
-				unknown
-			>;
-			return { activated: true, ...result };
 		}
 
 		default:
@@ -1278,10 +1133,7 @@ function respawnSessions(): void {
 			rows: meta.rows,
 			cwd: meta.cwd,
 			env: meta.env,
-			mcpServerPath: meta.mcpServerPath,
-			projectId: meta.projectId,
-			projectRoot: meta.projectRoot,
-			apiBaseUrl: meta.apiBaseUrl,
+			mcpConfigFile: meta.mcpConfigFile,
 		});
 	}
 }
@@ -1443,7 +1295,6 @@ export function startUtilityProcess(): void {
 		config: {
 			httpPort: runtimeEndpoint.port,
 			appVersion: app.getVersion(),
-			lastUpdate: getLastUpdate(),
 		},
 	});
 }
@@ -1501,8 +1352,8 @@ export function setupUtilityPtyIPC(): void {
 
 			sessionToWebContentsId.set(sessionId, event.sender.id);
 
-			// Resolve MCP server path in main process (needs app.getAppPath())
-			const mcpServerPath = resolveQcutMcpServerEntry();
+			// Written in the main process: it needs the Electron app paths
+			const mcpConfigFile = writeConnectorConfigForTerminal();
 
 			// Store session metadata for crash recovery
 			const metadata: PtySessionMetadata = {
@@ -1513,10 +1364,7 @@ export function setupUtilityPtyIPC(): void {
 				env: sessionEnv,
 				cols: options.cols,
 				rows: options.rows,
-				mcpServerPath,
-				projectId: sessionEnv.QCUT_PROJECT_ID,
-				projectRoot: sessionEnv.QCUT_PROJECT_ROOT || options.cwd,
-				apiBaseUrl,
+				mcpConfigFile,
 			};
 			sessionRegistry.set(sessionId, metadata);
 
@@ -1559,10 +1407,7 @@ export function setupUtilityPtyIPC(): void {
 					rows: options.rows,
 					cwd: options.cwd,
 					env: sessionEnv,
-					mcpServerPath,
-					projectId: sessionEnv.QCUT_PROJECT_ID,
-					projectRoot: sessionEnv.QCUT_PROJECT_ROOT || options.cwd,
-					apiBaseUrl,
+					mcpConfigFile,
 				});
 			});
 		}

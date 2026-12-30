@@ -172,7 +172,7 @@ const navigation = `<nav>${reportPages
 fs.writeFileSync(
 	path.join(reportDir, "index.html"),
 	pageHtml({
-		title: "QCut text visual audit",
+		title: "Offcut text visual audit",
 		content: `${navigation}<p>${TEXT_VISUAL_AUDIT_CASES.length} editor/export comparisons, plus Yellow Pop editor state and screen blend regression evidence.</p>`,
 	}),
 	"utf8"

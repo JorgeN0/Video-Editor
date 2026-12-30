@@ -70,7 +70,7 @@ afterEach(async () => {
 	);
 });
 
-describe("QCut effect catalog cache", () => {
+describe("Offcut effect catalog cache", () => {
 	it("persists a private structured snapshot and reads it back", async () => {
 		const root = await temporaryRoot();
 		const cachePath = path.join(root, "catalog", "catalog-v1.json");

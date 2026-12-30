@@ -1,3 +1,4 @@
+import { REAL_FFMPEG, REAL_FFPROBE } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -10,14 +11,8 @@ import { segmentAudioFields } from "../claude/handlers/claude-export-handler/tim
 import type { ExportSegment } from "../claude/handlers/claude-export-handler/types";
 import type { ClaudeElement } from "../types/claude-api";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
-const ffprobePath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffprobe"
-);
+const ffmpegPath = REAL_FFMPEG;
+const ffprobePath = REAL_FFPROBE;
 const tempDir = path.resolve(
 	__dirname,
 	"../../.tmp/export-segment-encode-test"

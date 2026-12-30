@@ -75,7 +75,7 @@ describe("the plan a rename gives before it moves the file", () => {
 		);
 		mediaFolder = path.join(
 			testState.documentsRoot,
-			"QCut",
+			"Offcut",
 			"Projects",
 			PROJECT_ID,
 			"media"

@@ -22,7 +22,6 @@ import {
 	Brain,
 	X,
 	Bot,
-	Network,
 	MessageSquare,
 	Plus,
 } from "lucide-react";
@@ -30,7 +29,6 @@ import { cn } from "@/lib/utils";
 import type { CliProvider } from "@/types/cli-provider";
 import {
 	CLI_PROVIDERS,
-	DEFAULT_OPENROUTER_MODELS,
 	CLAUDE_MODELS,
 } from "@/types/cli-provider";
 import { useMediaPanelStore } from "../../store";
@@ -45,7 +43,6 @@ export function PtyTerminalView() {
 		exitCode,
 		error,
 		cliProvider,
-		selectedModel,
 		selectedClaudeModel,
 		activeSkill,
 		workingDirectory,
@@ -57,7 +54,6 @@ export function PtyTerminalView() {
 		switchSession,
 		renameSession,
 		setCliProvider,
-		setSelectedModel,
 		setSelectedClaudeModel,
 		clearSkillContext,
 		handleError,
@@ -156,9 +152,6 @@ export function PtyTerminalView() {
 											{provider.id === "codex" && (
 												<Bot className="h-3 w-3" aria-hidden="true" />
 											)}
-											{provider.id === "openrouter" && (
-												<Network className="h-3 w-3" aria-hidden="true" />
-											)}
 											{provider.id === "claude" && (
 												<MessageSquare className="h-3 w-3" aria-hidden="true" />
 											)}
@@ -171,34 +164,6 @@ export function PtyTerminalView() {
 								))}
 							</SelectContent>
 						</Select>
-
-						{/* Model Selector (only for OpenRouter Agent) */}
-						{cliProvider === "openrouter" && (
-							<Select
-								value={selectedModel || ""}
-								onValueChange={setSelectedModel}
-								disabled={isConnected || isConnecting}
-							>
-								<SelectTrigger
-									className="w-[180px] h-8"
-									aria-label="Select AI model"
-								>
-									<SelectValue placeholder="Select model" />
-								</SelectTrigger>
-								<SelectContent>
-									{DEFAULT_OPENROUTER_MODELS.map((model) => (
-										<SelectItem key={model.id} value={model.id}>
-											<div className="flex flex-col">
-												<span className="text-sm">{model.name}</span>
-												<span className="text-xs text-muted-foreground">
-													{model.provider}
-												</span>
-											</div>
-										</SelectItem>
-									))}
-								</SelectContent>
-							</Select>
-						)}
 
 						{/* Model Selector (only for Claude) */}
 						{cliProvider === "claude" && (
@@ -408,7 +373,6 @@ export function PtyTerminalView() {
 									<SessionPlaceholder
 										session={session}
 										cliProvider={session.cliProvider}
-										selectedModel={session.selectedModel}
 										selectedClaudeModel={session.selectedClaudeModel}
 									/>
 								)}
@@ -435,12 +399,10 @@ export function PtyTerminalView() {
 function SessionPlaceholder({
 	session,
 	cliProvider,
-	selectedModel,
 	selectedClaudeModel,
 }: {
 	session: import("@/stores/pty-session-types").SessionState;
 	cliProvider: CliProvider;
-	selectedModel: string | null;
 	selectedClaudeModel: string | null;
 }) {
 	return (
@@ -454,11 +416,6 @@ function SessionPlaceholder({
 					<p className="text-xs mt-1 opacity-70">
 						Click Start to run with {CLI_PROVIDERS[cliProvider].name}
 					</p>
-					{cliProvider === "openrouter" && (
-						<p className="text-xs mt-2 text-muted-foreground">
-							Using model: {selectedModel || "default"}
-						</p>
-					)}
 					{cliProvider === "claude" && (
 						<p className="text-xs mt-2 text-muted-foreground">
 							Using model: {selectedClaudeModel || "sonnet"}
@@ -478,9 +435,6 @@ function SessionPlaceholder({
 					{cliProvider === "codex" && (
 						<Bot className="h-12 w-12 mb-4 opacity-50" />
 					)}
-					{cliProvider === "openrouter" && (
-						<Network className="h-12 w-12 mb-4 opacity-50" />
-					)}
 					{cliProvider === "claude" && (
 						<MessageSquare className="h-12 w-12 mb-4 opacity-50" />
 					)}
@@ -495,11 +449,6 @@ function SessionPlaceholder({
 							Requires Google account authentication on first use
 						</p>
 					)}
-					{cliProvider === "openrouter" && (
-						<p className="text-xs mt-1 opacity-70">
-							Requires OpenRouter API key in Settings
-						</p>
-					)}
 					{cliProvider === "codex" && (
 						<p className="text-xs mt-1 opacity-70">
 							Uses your Codex login (run `codex login` if needed)
@@ -507,7 +456,7 @@ function SessionPlaceholder({
 					)}
 					{cliProvider === "claude" && (
 						<p className="text-xs mt-1 opacity-70">
-							Uses Claude Pro/Max login (API key optional)
+							Uses your Claude login (run `claude` once to sign in)
 						</p>
 					)}
 				</>

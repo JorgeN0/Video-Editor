@@ -50,7 +50,7 @@ export interface ManifestTrack extends JsonRecord {
 	name?: string;
 	type?: string;
 	/**
-	 * The track QCut cannot do without, as `timeline export` marks it. A
+	 * The track Offcut cannot do without, as `timeline export` marks it. A
 	 * replace gives it the project's own main track; without the mark the
 	 * first media track takes that place.
 	 */

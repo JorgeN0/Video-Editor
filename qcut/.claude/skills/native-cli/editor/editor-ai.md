@@ -1,8 +1,8 @@
-# QCut Editor CLI — AI & Analysis Commands
+# Offcut Editor CLI — AI & Analysis Commands
 
 AI-powered `editor:*` commands: video analysis, transcription, content generation, Remotion generation, and editor navigation.
 
-Requires QCut running (e.g., `bun run electron:dev` for dev or `bun run electron` for packaged mode). See [editor-core.md](editor-core.md) for connection options and JSON input modes.
+Requires Offcut running (e.g., `bun run electron:dev` for dev or `bun run electron` for packaged mode). See [editor-core.md](editor-core.md) for connection options and JSON input modes.
 
 ---
 
@@ -12,24 +12,24 @@ Requires QCut running (e.g., `bun run electron:dev` for dev or `bun run electron
 
 ```bash
 # By media ID
-qcut editor:analyze:video \
+offcut editor:analyze:video \
   --project-id <id> \
   --source "media:<media-id>" \
   --analysis-type describe \
   --model gemini
 
 # By file path
-qcut editor:analyze:video \
+offcut editor:analyze:video \
   --project-id <id> \
   --source "path:/path/to/video.mp4"
 
 # By timeline element
-qcut editor:analyze:video \
+offcut editor:analyze:video \
   --project-id <id> \
   --source "timeline:<element-id>"
 
 # Custom prompt with JSON output
-qcut editor:analyze:video \
+offcut editor:analyze:video \
   --project-id <id> \
   --source "media:<id>" \
   --prompt "Count people in each scene" \
@@ -41,20 +41,20 @@ Source format: `media:<id>`, `path:/file/path`, `timeline:<elementId>`, or bare 
 ### List analysis models
 
 ```bash
-qcut editor:analyze:models
+offcut editor:analyze:models
 ```
 
 ### Detect scenes
 
 ```bash
 # The best engine available (auto = jianying model, then onnx, then ffmpeg)
-qcut editor:analyze:scenes --project-id <id> --media-id <id> --json
+offcut editor:analyze:scenes --project-id <id> --media-id <id> --json
 # FFmpeg's picture-difference filter with its threshold
-qcut editor:analyze:scenes --project-id <id> --media-id <id> --engine ffmpeg --threshold 0.3 --json
+offcut editor:analyze:scenes --project-id <id> --media-id <id> --engine ffmpeg --threshold 0.3 --json
 # Also describe each scene with an AI model
-qcut editor:analyze:scenes --project-id <id> --media-id <id> --ai-analysis --model gemini --json
+offcut editor:analyze:scenes --project-id <id> --media-id <id> --ai-analysis --model gemini --json
 # Which engines this machine can run, and the one auto would pick
-qcut editor:analyze:engines --json
+offcut editor:analyze:engines --json
 ```
 
 `--engine` is `auto` (default), `jianying`, `onnx` or `ffmpeg`; the result's
@@ -63,7 +63,7 @@ qcut editor:analyze:engines --json
 `auto` it is accepted, and the result carries a `warnings` entry when auto
 picked a model engine that ignored it.
 `--model` only does something with `--ai-analysis`. The jianying engine needs
-this machine's private runtime and native bridge (see `qcut analyze shots
+this machine's private runtime and native bridge (see `offcut analyze shots
 --check`); on AI-generated footage FFmpeg misses most cuts, so prefer `auto`.
 To cut a timeline clip at the boundaries, use `editor timeline shot-split`.
 
@@ -71,13 +71,13 @@ To cut a timeline clip at the boundaries, use `editor timeline shot-split`.
 
 ```bash
 # At specific timestamps
-qcut editor:analyze:frames \
+offcut editor:analyze:frames \
   --project-id <id> \
   --media-id <id> \
   --timestamps "0,5,10,15,20"
 
 # At regular intervals
-qcut editor:analyze:frames \
+offcut editor:analyze:frames \
   --project-id <id> \
   --media-id <id> \
   --gap 5 \
@@ -88,12 +88,12 @@ qcut editor:analyze:frames \
 
 ```bash
 # Auto-transcribe and detect fillers
-qcut editor:analyze:fillers \
+offcut editor:analyze:fillers \
   --project-id <id> \
   --media-id <id>
 
 # With pre-existing word data
-qcut editor:analyze:fillers \
+offcut editor:analyze:fillers \
   --project-id <id> \
   --data @words.json
 ```
@@ -119,14 +119,14 @@ qcut editor:analyze:fillers \
 ### Transcribe (synchronous)
 
 ```bash
-qcut editor:transcribe:run \
+offcut editor:transcribe:run \
   --project-id <id> \
   --media-id <id> \
   --language en \
   --provider deepgram
 
 # Transcribe and load into Smart Speech panel
-qcut editor:transcribe:run \
+offcut editor:transcribe:run \
   --project-id <id> \
   --media-id <id> \
   --load-speech
@@ -136,7 +136,7 @@ qcut editor:transcribe:run \
 
 ```bash
 # Start and poll until complete
-qcut editor:transcribe:start \
+offcut editor:transcribe:start \
   --project-id <id> \
   --media-id <id> \
   --poll \
@@ -144,7 +144,7 @@ qcut editor:transcribe:start \
   --timeout 120
 
 # Transcribe, poll, and load into Smart Speech panel
-qcut editor:transcribe:start \
+offcut editor:transcribe:start \
   --project-id <id> \
   --media-id <id> \
   --poll \
@@ -156,7 +156,7 @@ The `--load-speech` flag sends the result to the Smart Speech panel. Words appea
 ### Transcribe straight to captions
 
 ```bash
-qcut editor:transcribe:start --project-id <id> \
+offcut editor:transcribe:start --project-id <id> \
   --source path:/abs/对白.wav --provider elevenlabs --language zh \
   --to-captions --preset film --style '{"fontFamily":"Hiragino Sans GB","fontSize":34}' --json
 ```
@@ -173,23 +173,23 @@ ends at a sentence end (。！？.!?), a pause over 0.5 s, 42 half-width columns
 Scribe v2 runs on the first of these that is set up:
 
 1. `ELEVENLABS_API_KEY` — ElevenLabs is called directly (no FAL).
-2. A signed-in QCut account (`qcut login`) — QCut cloud, as the 字幕 panel's
+2. A signed-in Offcut account (`offcut login`) — Offcut cloud, as the 字幕 panel's
    智能识别 does; no key needed.
 3. A FAL key (`FAL_KEY`, in FAL's `key_id:key_secret` form).
 
 A key that cannot be real is skipped instead of sent: a test placeholder
 (`test-…`, `…-e2e`) or a FAL key without `:`. With none left the job fails
 with `ElevenLabs transcription has no usable credentials. It needs one of: …
-Skipped: FAL_KEY looks like a test placeholder …`. `qcut system keys` marks
-such keys with `!!` and a `warning`. (An ElevenLabs balance in WZRD/QCut Web
+Skipped: FAL_KEY looks like a test placeholder …`. `offcut system keys` marks
+such keys with `!!` and a `warning`. (An ElevenLabs balance in WZRD/Offcut Web
 is a different account and is not used here.)
 
 ### Job management
 
 ```bash
-qcut editor:transcribe:status --project-id <id> --job-id <id>
-qcut editor:transcribe:list-jobs --project-id <id>
-qcut editor:transcribe:cancel --project-id <id> --job-id <id>
+offcut editor:transcribe:status --project-id <id> --job-id <id>
+offcut editor:transcribe:list-jobs --project-id <id>
+offcut editor:transcribe:cancel --project-id <id> --job-id <id>
 ```
 
 ### Transcription options
@@ -215,14 +215,14 @@ AI content generation within the editor.
 
 ```bash
 # Text-to-image/video
-qcut editor:generate:start \
+offcut editor:generate:start \
   --project-id <id> \
   --model flux_dev \
   --text "A beautiful sunset" \
   --aspect-ratio "16:9"
 
 # Image-to-video
-qcut editor:generate:start \
+offcut editor:generate:start \
   --project-id <id> \
   --model kling_2_6_pro \
   --text "The scene comes alive" \
@@ -230,14 +230,14 @@ qcut editor:generate:start \
   --duration 5
 
 # With polling
-qcut editor:generate:start \
+offcut editor:generate:start \
   --project-id <id> \
   --model flux_dev \
   --text "Ocean waves" \
   --poll --poll-interval 5
 
 # Auto-add to timeline
-qcut editor:generate:start \
+offcut editor:generate:start \
   --project-id <id> \
   --model flux_dev \
   --text "Title card" \
@@ -247,21 +247,21 @@ qcut editor:generate:start \
 ### Job management
 
 ```bash
-qcut editor:generate:status --project-id <id> --job-id <id>
-qcut editor:generate:list-jobs --project-id <id>
-qcut editor:generate:cancel --project-id <id> --job-id <id>
+offcut editor:generate:status --project-id <id> --job-id <id>
+offcut editor:generate:list-jobs --project-id <id>
+offcut editor:generate:cancel --project-id <id> --job-id <id>
 ```
 
 ### List generation models
 
 ```bash
-qcut editor:generate:models
+offcut editor:generate:models
 ```
 
 ### Estimate cost
 
 ```bash
-qcut editor:generate:estimate-cost \
+offcut editor:generate:estimate-cost \
   --model kling_2_6_pro --duration 10 --resolution 1080p
 ```
 
@@ -295,11 +295,11 @@ Generate Remotion animation projects from text prompts using Claude Code with be
 ### Basic generation
 
 ```bash
-qcut generate-remotion \
+offcut generate-remotion \
   --prompt "a bouncing ball with trail effect"
 
 # Custom duration and component name
-qcut generate-remotion \
+offcut generate-remotion \
   --prompt "a cinematic title card with particle effects" \
   --duration 8 \
   --filename "TitleCard"
@@ -308,8 +308,8 @@ qcut generate-remotion \
 ### Generate and add to timeline
 
 ```bash
-qcut generate-remotion \
-  --prompt "A sleek QCut promotional demo" \
+offcut generate-remotion \
+  --prompt "A sleek Offcut promotional demo" \
   --duration 8 \
   --add-to-timeline \
   --project-id <id>
@@ -353,19 +353,19 @@ Manage Remotion animation elements on the timeline.
 ### List Remotion elements
 
 ```bash
-qcut editor:remotion:list --project-id <id>
+offcut editor:remotion:list --project-id <id>
 ```
 
 ### Inspect element
 
 ```bash
-qcut editor:remotion:inspect --project-id <id> --element-id <id>
+offcut editor:remotion:inspect --project-id <id> --element-id <id>
 ```
 
 ### Update element props
 
 ```bash
-qcut editor:remotion:update-props \
+offcut editor:remotion:update-props \
   --project-id <id> \
   --element-id <id> \
   --data '{"color":"#ff0000","speed":2}'
@@ -374,19 +374,19 @@ qcut editor:remotion:update-props \
 ### Export with Remotion engine
 
 ```bash
-qcut editor:remotion:export --project-id <id> --preset default
+offcut editor:remotion:export --project-id <id> --preset default
 ```
 
 ---
 
 ## Editor Navigator Commands
 
-List projects and navigate the running QCut editor.
+List projects and navigate the running Offcut editor.
 
 ### List all projects
 
 ```bash
-qcut editor:navigator:projects
+offcut editor:navigator:projects
 ```
 
 Returns project list with `id`, `name`, `createdAt`, `updatedAt`, and `activeProjectId`.
@@ -394,7 +394,7 @@ Returns project list with `id`, `name`, `createdAt`, `updatedAt`, and `activePro
 ### Open project in editor
 
 ```bash
-qcut editor:navigator:open --project-id <id>
+offcut editor:navigator:open --project-id <id>
 ```
 
 Navigates the editor to the project, loads timeline, media, and skills,
@@ -411,12 +411,12 @@ then carries `readiness: { ready: true, opened: true, elapsedMs }`, where
 ### End-to-end: Generate Remotion and preview
 
 ```bash
-qcut editor:navigator:projects
-qcut editor:navigator:open --project-id <id>
-qcut generate-remotion \
+offcut editor:navigator:projects
+offcut editor:navigator:open --project-id <id>
+offcut generate-remotion \
   --prompt "a bouncing ball" --duration 5 \
   --add-to-timeline --project-id <id>
-qcut editor:timeline:export --project-id <id>
+offcut editor:timeline:export --project-id <id>
 ```
 
 ### Analyze video, then auto-edit
@@ -424,10 +424,10 @@ qcut editor:timeline:export --project-id <id>
 ```bash
 PROJECT=<id>  MEDIA=<media-id>  ELEMENT=<element-id>
 
-qcut editor:analyze:scenes --project-id $PROJECT --media-id $MEDIA --threshold 0.3
-qcut editor:analyze:frames --project-id $PROJECT --media-id $MEDIA --gap 10
-qcut editor:transcribe:start --project-id $PROJECT --media-id $MEDIA --poll --load-speech
-qcut editor:editing:auto-edit \
+offcut editor:analyze:scenes --project-id $PROJECT --media-id $MEDIA --threshold 0.3
+offcut editor:analyze:frames --project-id $PROJECT --media-id $MEDIA --gap 10
+offcut editor:transcribe:start --project-id $PROJECT --media-id $MEDIA --poll --load-speech
+offcut editor:editing:auto-edit \
   --project-id $PROJECT --element-id $ELEMENT --media-id $MEDIA \
   --remove-fillers --remove-silences --poll
 ```
@@ -435,9 +435,9 @@ qcut editor:editing:auto-edit \
 ### Generate AI content and add to timeline
 
 ```bash
-qcut editor:generate:start \
+offcut editor:generate:start \
   --project-id <id> --model flux_dev \
-  --text "Professional title card: QCut Tutorial" \
+  --text "Professional title card: Offcut Tutorial" \
   --add-to-timeline --poll
 ```
 

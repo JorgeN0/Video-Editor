@@ -347,7 +347,7 @@ export function parsePortraitPresetExport({
 	}
 	const candidate = value as Partial<PortraitPresetExport>;
 	if (candidate.kind !== "qcut-portrait-presets") {
-		throw new Error("这不是 QCut 美颜预设文件");
+		throw new Error("这不是 Offcut 美颜预设文件");
 	}
 	if (candidate.version !== PORTRAIT_PRESET_EXPORT_VERSION) {
 		throw new Error("预设文件版本不受支持");

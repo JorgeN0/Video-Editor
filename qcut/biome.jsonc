@@ -14,7 +14,6 @@
 			"!.agent/skills",
 			"!skills",
 			"!!.reference-repos",
-			"!!packages/nexusai-website",
 			"!!research/independent-beauty/runtime",
 			"!!research/independent-beauty/research/.venv",
 			"!!research/independent-beauty/output"
@@ -67,8 +66,6 @@
 				"**/*-core.js",
 				"**/*.min.js",
 				"**/node_modules/**",
-				"apps/transcription/venv/**",
-				"apps/transcription/__pycache__/**",
 				"**/venv/**",
 				"**/__pycache__/**",
 				"**/*.pyc",

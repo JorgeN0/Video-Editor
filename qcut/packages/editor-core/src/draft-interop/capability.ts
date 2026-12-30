@@ -5,10 +5,10 @@
  * a whole project never gets one fuzzy score. The four states and their
  * commit gates come from the bidirectional plan:
  *
- * - `exact`: QCut can edit it and write it back losslessly for the profile.
+ * - `exact`: Offcut can edit it and write it back losslessly for the profile.
  * - `downgrade`: converts to an explicit static/approximate result; the user
  *   must accept the warning first.
- * - `opaque`: QCut does not edit it but preserves the original node and its
+ * - `opaque`: Offcut does not edit it but preserves the original node and its
  *   references; only same-profile writeback with the node unchanged.
  * - `blocked`: cannot be represented or verified safely.
  *

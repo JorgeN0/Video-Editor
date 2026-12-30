@@ -100,14 +100,14 @@ export async function processQcutLocalDenoise({
 		throw new DOMException("Audio processing cancelled", "AbortError");
 	const api = window.electronAPI?.audio;
 	if (!api?.processLocal || !api.inspectLocalRuntime) {
-		throw new Error("QCut local audio processing requires QCut Desktop");
+		throw new Error("Offcut local audio processing requires Offcut Desktop");
 	}
 	const runtime = await api.inspectLocalRuntime();
 	const denoise = runtime.features.find(
 		(feature) => feature.id === "spectral-denoise"
 	);
 	if (!runtime.independentFromJianying || denoise?.status !== "ready") {
-		throw new Error(denoise?.reason ?? "QCut local denoise is not available");
+		throw new Error(denoise?.reason ?? "Offcut local denoise is not available");
 	}
 	const sourcePath = await resolveQcutAudioSourcePath({ mediaItem });
 	if (signal?.aborted)

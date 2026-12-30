@@ -13,7 +13,7 @@ vi.mock("@/lib/assets/asset-resource-cache", () => ({
 }));
 
 const LICENSE = {
-	name: "QCut",
+	name: "Offcut",
 	commercialUse: "allowed",
 	attributionRequired: false,
 } as const;

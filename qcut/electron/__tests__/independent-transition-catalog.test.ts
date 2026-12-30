@@ -181,7 +181,7 @@ for (let start = 0; start < automatic.length; start += limit) {
 				expect(result.transitionCount).toBe(transitions.length);
 				expect(result.frameCount).toBe(frames);
 				expect(rendered).toEqual(
-					batch.map(({ localizedName }) => `QCut C++ · ${localizedName}`)
+					batch.map(({ localizedName }) => `Offcut C++ · ${localizedName}`)
 				);
 				expect(inspectJianyingTransitionRuntime).not.toHaveBeenCalled();
 				const decoded = execFileSync(

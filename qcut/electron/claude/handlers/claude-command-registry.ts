@@ -30,7 +30,6 @@ const PARAM_PROPERTIES: Record<string, ParamProperty> = {
 		type: "string",
 		description: "Local file path or analysis source (--source).",
 	},
-	url: { type: "string", description: "Remote URL to import (--url)." },
 	filename: {
 		type: "string",
 		description: "Optional output/import filename (--filename).",
@@ -70,10 +69,6 @@ const PARAM_PROPERTIES: Record<string, ParamProperty> = {
 	timestamp: {
 		type: ["number", "string"],
 		description: "Timestamp in seconds (--timestamp).",
-	},
-	timestamps: {
-		type: "string",
-		description: "Comma-separated frame timestamps (--timestamps).",
 	},
 	outputFormat: {
 		type: "string",
@@ -118,34 +113,10 @@ const PARAM_PROPERTIES: Record<string, ParamProperty> = {
 		description: "Polling interval seconds (--poll-interval).",
 	},
 	timeout: { type: "number", description: "Timeout in seconds (--timeout)." },
-	model: { type: "string", description: "Model key (--model)." },
-	prompt: { type: "string", description: "Prompt text (--prompt)." },
 	text: { type: "string", description: "Text prompt or content (--text)." },
-	analysisType: {
-		type: "string",
-		description: "Analysis type (--analysis-type).",
-	},
-	imageUrl: { type: "string", description: "Input image URL (--image-url)." },
-	videoUrl: { type: "string", description: "Input video URL (--video-url)." },
 	duration: {
 		type: ["number", "string"],
 		description: "Duration in seconds (--duration).",
-	},
-	aspectRatio: {
-		type: "string",
-		description: "Aspect ratio (--aspect-ratio).",
-	},
-	resolution: {
-		type: "string",
-		description: "Output resolution (--resolution).",
-	},
-	negativePrompt: {
-		type: "string",
-		description: "Negative prompt (--negative-prompt).",
-	},
-	addToTimeline: {
-		type: "boolean",
-		description: "Add generated result to timeline (--add-to-timeline).",
 	},
 	preset: {
 		type: "string",
@@ -193,7 +164,8 @@ const PARAM_PROPERTIES: Record<string, ParamProperty> = {
 	deltaY: { type: "number", description: "Vertical scroll delta (--delta-y)." },
 	foreground: {
 		type: "boolean",
-		description: "Activate QCut and use native Electron input (--foreground).",
+		description:
+			"Activate Offcut and use native Electron input (--foreground).",
 	},
 	interactive: {
 		type: "boolean",
@@ -212,43 +184,17 @@ const PARAM_PROPERTIES: Record<string, ParamProperty> = {
 	checked: { type: "boolean", description: "Checkbox state (--checked)." },
 	script: { type: "string", description: "Script file path (--script)." },
 	language: { type: "string", description: "Language code (--language)." },
-	provider: { type: "string", description: "Provider key (--provider)." },
 	threshold: { type: "number", description: "Threshold value (--threshold)." },
-	includeFillers: {
-		type: "boolean",
-		description: "Include filler suggestions (--include-fillers).",
-	},
-	includeSilences: {
-		type: "boolean",
-		description: "Include silence suggestions (--include-silences).",
-	},
-	includeScenes: {
-		type: "boolean",
-		description: "Include scene suggestions (--include-scenes).",
-	},
-	removeFillers: {
-		type: "boolean",
-		description: "Remove filler words (--remove-fillers).",
-	},
-	removeSilences: {
-		type: "boolean",
-		description: "Remove silence intervals (--remove-silences).",
-	},
-	dryRun: {
-		type: "boolean",
-		description: "Compute edits without applying (--dry-run).",
-	},
-	loadSpeech: {
-		type: "boolean",
-		description: "Load transcription into speech panel (--load-speech).",
-	},
 	outputDir: {
 		type: "string",
 		description: "Output path/directory (--output-dir).",
 	},
-	host: { type: "string", description: "QCut API host (--host)." },
-	port: { type: ["string", "number"], description: "QCut API port (--port)." },
-	token: { type: "string", description: "QCut API bearer token (--token)." },
+	host: { type: "string", description: "Offcut API host (--host)." },
+	port: {
+		type: ["string", "number"],
+		description: "Offcut API port (--port).",
+	},
+	token: { type: "string", description: "Offcut API bearer token (--token)." },
 	json: { type: "boolean", description: "Return JSON output (--json)." },
 	timeoutMs: {
 		type: "number",
@@ -256,11 +202,11 @@ const PARAM_PROPERTIES: Record<string, ParamProperty> = {
 	},
 	durationMs: {
 		type: "number",
-		description: "Movement duration in milliseconds, 0–5000 (--duration-ms).",
+		description: "Movement duration in milliseconds, 0â€“5000 (--duration-ms).",
 	},
 	holdMs: {
 		type: "number",
-		description: "Hold each click for 0–10000 ms before release (--hold-ms).",
+		description: "Hold each click for 0â€“10000 ms before release (--hold-ms).",
 	},
 	pointerId: {
 		type: "string",
@@ -305,7 +251,6 @@ const EDITOR_COMMANDS = [
 	"editor:media:list",
 	"editor:media:info",
 	"editor:media:import",
-	"editor:media:import-url",
 	"editor:media:batch-import",
 	"editor:media:extract-frame",
 	"editor:media:rename",
@@ -331,30 +276,10 @@ const EDITOR_COMMANDS = [
 	"editor:timeline:clear-selection",
 	"editor:editing:batch-cuts",
 	"editor:editing:delete-range",
-	"editor:editing:auto-edit",
-	"editor:editing:auto-edit-status",
-	"editor:editing:auto-edit-list",
-	"editor:editing:suggest-cuts",
-	"editor:editing:suggest-status",
-	"editor:analyze:video",
-	"editor:analyze:models",
 	"editor:analyze:scenes",
-	"editor:analyze:frames",
 	"editor:analyze:fillers",
-	"editor:transcribe:run",
-	"editor:transcribe:start",
-	"editor:transcribe:status",
-	"editor:transcribe:list-jobs",
-	"editor:transcribe:cancel",
 	"editor:search:query",
 	"editor:search:status",
-	"editor:search:index",
-	"editor:generate:start",
-	"editor:generate:status",
-	"editor:generate:list-jobs",
-	"editor:generate:cancel",
-	"editor:generate:models",
-	"editor:generate:estimate-cost",
 	"editor:export:presets",
 	"editor:export:recommend",
 	"editor:export:start",
@@ -391,9 +316,6 @@ const EDITOR_COMMANDS = [
 	"editor:pointer:sequence",
 	"editor:pointer:hide",
 	"editor:demo:run",
-	"editor:moyin:set-script",
-	"editor:moyin:parse",
-	"editor:moyin:status",
 	"editor:screenshot:capture",
 	"editor:project:create",
 	"editor:project:delete",
@@ -408,8 +330,6 @@ const MODULE_LABELS: Record<string, string> = {
 	timeline: "Timeline",
 	editing: "Editing",
 	analyze: "Analyze",
-	transcribe: "Transcribe",
-	generate: "Generate",
 	export: "Export",
 	diagnostics: "Diagnostics",
 	mcp: "MCP",
@@ -419,7 +339,6 @@ const MODULE_LABELS: Record<string, string> = {
 	ui: "UI",
 	snapshot: "Snapshot",
 	pointer: "Agent pointer",
-	moyin: "Moyin",
 	screenshot: "Screenshot",
 	search: "Search",
 };
@@ -429,7 +348,6 @@ const ACTION_LABELS: Record<string, string> = {
 	list: "List resources",
 	info: "Inspect a resource",
 	import: "Import data",
-	"import-url": "Import from URL",
 	"batch-import": "Batch import items",
 	"extract-frame": "Extract frame",
 	rename: "Rename",
@@ -456,22 +374,12 @@ const ACTION_LABELS: Record<string, string> = {
 	"clear-selection": "Clear timeline selection",
 	"batch-cuts": "Apply batch cuts",
 	"delete-range": "Delete timeline range",
-	"auto-edit": "Run auto-edit",
-	"auto-edit-status": "Get auto-edit job status",
-	"auto-edit-list": "List auto-edit jobs",
-	"suggest-cuts": "Suggest cuts",
-	"suggest-status": "Get suggest-cuts job status",
-	video: "Analyze video",
-	models: "List models",
 	scenes: "Analyze scenes",
-	frames: "Analyze frames",
 	fillers: "Detect fillers",
-	run: "Run transcription",
 	start: "Start async job",
 	status: "Get job status",
 	"list-jobs": "List jobs",
 	cancel: "Cancel job",
-	"estimate-cost": "Estimate cost",
 	presets: "List export presets",
 	recommend: "Recommend export preset",
 	analyze: "Analyze diagnostics",
@@ -482,9 +390,7 @@ const ACTION_LABELS: Record<string, string> = {
 	"force-stop": "Force-stop active recording",
 	"update-props": "Update Remotion props",
 	"switch-panel": "Switch editor panel",
-	"set-script": "Set Moyin script text",
-	parse: "Trigger Moyin parse",
-	capture: "Capture QCut screenshot",
+	capture: "Capture Offcut screenshot",
 };
 
 const SNAPSHOT_ACTION_LABELS: Record<string, string> = {
@@ -600,9 +506,7 @@ function getCommandCategory({
 		}
 		if (
 			module === "analyze" ||
-			module === "transcribe" ||
 			module === "search" ||
-			module === "generate" ||
 			module === "diagnostics"
 		) {
 			return CLAUDE_CAPABILITY_CATEGORIES.ANALYSIS;
@@ -610,7 +514,7 @@ function getCommandCategory({
 		if (module === "mcp") {
 			return CLAUDE_CAPABILITY_CATEGORIES.EVENTS;
 		}
-		if (module === "health" || module === "ui" || module === "moyin") {
+		if (module === "health" || module === "ui") {
 			return CLAUDE_CAPABILITY_CATEGORIES.STATE;
 		}
 		return CLAUDE_CAPABILITY_CATEGORIES.STATE;
@@ -626,7 +530,6 @@ function getRequiredCapability({ command }: { command: string }): string {
 		if (command.startsWith("editor:snapshot")) return "state.snapshot";
 		if (command.startsWith("editor:pointer:")) return "state.pointer";
 		if (command === "editor:demo:run") return "state.pointer";
-		if (command.startsWith("editor:moyin:")) return "state.moyin.pipeline";
 		if (command === "editor:mcp:forward-html") return "events.mcpPreview";
 		if (command.startsWith("editor:navigator:")) return "project.navigator";
 		if (command.startsWith("editor:screen-recording:"))
@@ -640,7 +543,6 @@ function getRequiredCapability({ command }: { command: string }): string {
 		}
 		if (command.startsWith("editor:media:")) {
 			if (command === "editor:media:import") return "media.import.local";
-			if (command === "editor:media:import-url") return "media.import.url";
 			if (command === "editor:media:batch-import") return "media.import.batch";
 			if (command === "editor:media:extract-frame") return "media.extractFrame";
 			return "media.library";
@@ -682,34 +584,12 @@ function getRequiredCapability({ command }: { command: string }): string {
 			return "timeline.elements";
 		}
 		if (command.startsWith("editor:editing:")) {
-			if (
-				command === "editor:editing:suggest-cuts" ||
-				command === "editor:editing:suggest-status"
-			) {
-				return "analysis.suggestCuts";
-			}
-			if (
-				command === "editor:editing:auto-edit" ||
-				command === "editor:editing:auto-edit-status" ||
-				command === "editor:editing:auto-edit-list"
-			) {
-				return "timeline.autoEdit";
-			}
 			return "timeline.cuts";
 		}
 		if (command.startsWith("editor:analyze:")) {
-			return command === "editor:analyze:models"
-				? "analysis.models"
-				: "analysis.video";
+			return "analysis.video";
 		}
-		if (command.startsWith("editor:transcribe:"))
-			return "analysis.transcription";
 		if (command.startsWith("editor:search:")) return "analysis.search";
-		if (command.startsWith("editor:generate:")) {
-			return command === "editor:generate:models"
-				? "analysis.models"
-				: "analysis.generate";
-		}
 		if (command.startsWith("editor:export:")) {
 			if (
 				command === "editor:export:presets" ||
@@ -788,11 +668,6 @@ function getCommandParamsSchema({
 					required: ["projectId", "source"],
 					optional: withCommonConnectionOptions({}),
 				});
-			case "editor:media:import-url":
-				return createParamsSchema({
-					required: ["projectId", "url"],
-					optional: withCommonConnectionOptions({ optional: ["filename"] }),
-				});
 			case "editor:pointer:swarm": {
 				const schema = createParamsSchema({
 					required: ["data"],
@@ -803,7 +678,7 @@ function getCommandParamsSchema({
 				schema.properties.data = {
 					type: "string",
 					description:
-						"JSON array of 1–12 {pointerId, x, y} or {pointerId, ref} targets with unique IDs, or @file input (--data).",
+						"JSON array of 1â€“12 {pointerId, x, y} or {pointerId, ref} targets with unique IDs, or @file input (--data).",
 				};
 				return schema;
 			}
@@ -863,7 +738,6 @@ function getCommandParamsSchema({
 		};
 		const requireProjectByDefault =
 			command !== "editor:health" &&
-			module !== "generate" &&
 			module !== "diagnostics" &&
 			module !== "mcp" &&
 			module !== "navigator" &&
@@ -871,7 +745,6 @@ function getCommandParamsSchema({
 			module !== "ui" &&
 			module !== "snapshot" &&
 			module !== "pointer" &&
-			module !== "moyin" &&
 			module !== "screenshot";
 
 		if (requireProjectByDefault) {
@@ -925,66 +798,16 @@ function getCommandParamsSchema({
 			if (action === "delete-range") required.push("startTime", "endTime");
 			if (action === "delete-range")
 				add("trackId", "ripple", "crossTrackRipple");
-			if (action === "auto-edit") {
-				required.push("elementId", "mediaId");
-				add(
-					"provider",
-					"language",
-					"threshold",
-					"removeFillers",
-					"removeSilences",
-					"dryRun",
-					"poll",
-					"pollInterval"
-				);
-			}
-			if (action === "auto-edit-status") required.push("jobId");
-			if (action === "suggest-cuts") {
-				required.push("mediaId");
-				add(
-					"provider",
-					"language",
-					"threshold",
-					"includeFillers",
-					"includeSilences",
-					"includeScenes",
-					"poll",
-					"pollInterval"
-				);
-			}
-			if (action === "suggest-status") required.push("jobId");
 		}
 
 		if (module === "analyze") {
-			if (action === "models") {
-				removeKey({ values: required, key: "projectId" });
-			}
-			if (action === "video") {
-				required.push("source");
-				add("analysisType", "model", "outputFormat");
-			}
 			if (action === "scenes") {
 				required.push("mediaId");
-				add("threshold", "model");
-			}
-			if (action === "frames") {
-				required.push("mediaId");
-				add("timestamps", "gap", "prompt");
+				add("threshold");
 			}
 			if (action === "fillers") {
-				add("mediaId", "data");
+				add("data");
 			}
-		}
-
-		if (module === "transcribe") {
-			if (action === "run" || action === "start") {
-				add("mediaId", "source", "provider", "language", "loadSpeech");
-			}
-			if (action === "status" || action === "cancel") required.push("jobId");
-			if (action === "list-jobs") {
-				/* project only */
-			}
-			if (action === "start") add("poll", "pollInterval");
 		}
 
 		if (module === "search") {
@@ -993,37 +816,6 @@ function getCommandParamsSchema({
 				// query is passed as a string param
 				optional.push("data");
 			}
-			if (action === "index") add("mediaId");
-		}
-
-		if (module === "generate") {
-			if (action === "models") {
-				removeKey({ values: required, key: "projectId" });
-			}
-			if (action === "estimate-cost") {
-				removeKey({ values: required, key: "projectId" });
-				required.push("model");
-				add("duration", "resolution");
-			}
-			if (action === "start") {
-				required.push("model");
-				add(
-					"text",
-					"prompt",
-					"imageUrl",
-					"videoUrl",
-					"duration",
-					"aspectRatio",
-					"resolution",
-					"negativePrompt",
-					"addToTimeline",
-					"trackId",
-					"startTime",
-					"poll",
-					"pollInterval"
-				);
-			}
-			if (action === "status" || action === "cancel") required.push("jobId");
 		}
 
 		if (module === "export") {
@@ -1097,11 +889,6 @@ function getCommandParamsSchema({
 			} else if (action !== "hide") {
 				add("ref", "x", "y");
 			}
-		}
-
-		if (module === "moyin") {
-			removeKey({ values: required, key: "projectId" });
-			if (action === "set-script") add("text", "script");
 		}
 
 		if (module === "screenshot") {

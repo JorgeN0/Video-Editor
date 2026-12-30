@@ -190,7 +190,7 @@ test("face shape and existing skin tone render isolated values, reset, reopen an
 						value,
 						name,
 					});
-					if (!control.key) throw new Error("Missing mapped QCut control");
+					if (!control.key) throw new Error("Missing mapped Offcut control");
 					expect(sample.values).toEqual({ [control.key]: value });
 					expect([sample.width, sample.height]).toEqual([
 						canvasSize.width,

@@ -407,7 +407,7 @@ export async function startRendererExportJob({
 		path.extname(outputPath).toLowerCase() === ".mp4";
 	assertLocalFinalVideoExportAllowed({
 		mediaItems: mediaFiles,
-		operation: "qcut editor:export:start renderer export",
+		operation: "offcut editor:export:start renderer export",
 		output: {
 			container: settings.format === "mp4" ? "mp4" : "webm",
 			destination: isLocalMp4 ? "local-file" : "external",
@@ -555,7 +555,7 @@ export async function startExportJob({
 		};
 		assertLocalFinalVideoExportAllowed({
 			mediaItems: mediaFiles,
-			operation: "qcut editor:export:start native export",
+			operation: "offcut editor:export:start native export",
 			output: localVideoOutput,
 			tracks: timeline.tracks,
 		});
@@ -662,7 +662,7 @@ export async function startExportJob({
 		assertLocalFinalVideoExportAllowed({
 			additionalNonStickerMediaIds,
 			mediaItems: combinedMediaFiles,
-			operation: "qcut editor:export:start hydrated native export",
+			operation: "offcut editor:export:start hydrated native export",
 			output: localVideoOutput,
 			stickerOverlayMediaIds,
 			tracks: timeline.tracks,

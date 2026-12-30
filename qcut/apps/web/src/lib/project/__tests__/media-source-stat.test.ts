@@ -12,7 +12,7 @@ import {
 	sameSourceFile,
 } from "../media-source-stat";
 
-const PATH = "/Users/me/Documents/QCut/Projects/p1/media/shake.mp4";
+const PATH = "/Users/me/Documents/Offcut/Projects/p1/media/shake.mp4";
 const BYTES = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
 /** The desktop app shows a file's time as a date. */
 const shown = (size: number, time: number) => ({

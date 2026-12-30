@@ -11,11 +11,9 @@ describe("StandardEditorNavigation", () => {
 			activeEditSubgroup: "ai-edit",
 			lastTabPerGroup: {
 				media: "media",
-				"ai-create": "ai",
 				agents: "nano-edit",
 				edit: "word-timeline",
 			},
-			aiActiveTab: "text",
 		});
 	});
 

@@ -52,7 +52,7 @@ export async function ensureEditorProjectReady({
 		}>("/api/claude/navigator/open", { projectId });
 		if (navigation.navigated === false) {
 			throw new Error(
-				navigation.error ?? `QCut could not open project '${projectId}'`
+				navigation.error ?? `Offcut could not open project '${projectId}'`
 			);
 		}
 		opened = true;

@@ -4,7 +4,7 @@
  * `app://local-media/<base64url(absolute path)>` streams a media file from
  * disk with Range support, so the renderer can play project media without
  * routing the whole file through IPC into a blob. Paths are only served when
- * their realpath lives under an explicit QCut media root, which keeps the
+ * their realpath lives under an explicit Offcut media root, which keeps the
  * route from becoming an arbitrary-file read.
  *
  * @module electron/local-media-protocol
@@ -47,13 +47,13 @@ function allowedRoots(): string[] {
 	// cookies, auth caches and API-key stores the renderer must not read.
 	return [
 		path.join(app.getPath("temp"), "qcut-videos"),
-		path.join(app.getPath("documents"), "QCut", "Projects"),
+		path.join(app.getPath("documents"), "Offcut", "Projects"),
 		path.join(app.getPath("userData"), "projects"),
 		path.join(
 			app.getPath("home"),
 			"Library",
 			"Caches",
-			"QCut",
+			"Offcut",
 			"JianyingBasicVideo",
 			"deflicker"
 		),

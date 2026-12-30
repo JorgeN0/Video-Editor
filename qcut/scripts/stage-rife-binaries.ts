@@ -1,5 +1,5 @@
 /**
- * Stages the pinned rife-ncnn-vulkan executable and the single RIFE model QCut
+ * Stages the pinned rife-ncnn-vulkan executable and the single RIFE model Offcut
  * ships, mirroring scripts/stage-ffmpeg-binaries.ts.
  *
  *   bun scripts/stage-rife-binaries.ts                 # current platform

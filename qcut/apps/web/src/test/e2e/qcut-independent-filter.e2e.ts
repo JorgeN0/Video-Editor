@@ -66,7 +66,7 @@ async function expectRenderedPreview({ page }: { page: Page }) {
 		.toBe(true);
 }
 
-test.describe("QCut independent Metal filter", () => {
+test.describe("Offcut independent Metal filter", () => {
 	test.skip(
 		!enabled,
 		"Opt in with a local 1s 720p/30fps video and verified local Fog LUT"
@@ -126,12 +126,16 @@ test.describe("QCut independent Metal filter", () => {
 			await page
 				.getByRole("button", { name: "滤镜实验室", exact: true })
 				.click();
-			await page.getByRole("tab", { name: "QCut Metal", exact: true }).click();
+			await page
+				.getByRole("tab", { name: "Offcut Metal", exact: true })
+				.click();
 			const shelf = page.getByTestId("independent-filter-shelf");
 			await expect(
-				shelf.getByRole("button", { name: "应用 迷雾 QCut Metal" })
+				shelf.getByRole("button", { name: "应用 迷雾 Offcut Metal" })
 			).toBeEnabled({ timeout: 30_000 });
-			await shelf.getByRole("button", { name: "应用 迷雾 QCut Metal" }).click();
+			await shelf
+				.getByRole("button", { name: "应用 迷雾 Offcut Metal" })
+				.click();
 			await expect
 				.poll(() => readEffect({ page }))
 				.toMatchObject({
@@ -176,7 +180,9 @@ test.describe("QCut independent Metal filter", () => {
 			await expect(
 				page.getByRole("searchbox", { name: "搜索剪映滤镜目录" })
 			).toBeVisible();
-			await page.getByRole("tab", { name: "QCut Metal", exact: true }).click();
+			await page
+				.getByRole("tab", { name: "Offcut Metal", exact: true })
+				.click();
 			await expect
 				.poll(() => readEffect({ page }))
 				.toMatchObject({ nativeEffect: { provider: "qcut-metal-fog-v1" } });
@@ -275,7 +281,7 @@ test.describe("QCut independent Metal filter", () => {
 						.selectOption(card.categories[0] ?? "");
 					await library
 						.getByRole("button", {
-							name: `应用 ${card.title} QCut Metal`,
+							name: `应用 ${card.title} Offcut Metal`,
 							exact: true,
 						})
 						.click();
@@ -327,10 +333,10 @@ test.describe("QCut independent Metal filter", () => {
 					.getByRole("button", { name: "滤镜实验室", exact: true })
 					.click();
 				await page
-					.getByRole("tab", { name: "QCut Metal", exact: true })
+					.getByRole("tab", { name: "Offcut Metal", exact: true })
 					.click();
 				await shelf
-					.getByRole("button", { name: "应用 迷雾 QCut Metal" })
+					.getByRole("button", { name: "应用 迷雾 Offcut Metal" })
 					.click();
 				await expect
 					.poll(() => readEffect({ page }))
@@ -365,7 +371,7 @@ test.describe("QCut independent Metal filter", () => {
 			});
 			await page.reload();
 			await expect(
-				page.getByText("QCut Metal 渲染失败，预览未更新", { exact: true })
+				page.getByText("Offcut Metal 渲染失败，预览未更新", { exact: true })
 			).toBeVisible({ timeout: 30_000 });
 			await page.screenshot({
 				path: join(evidence, "04-preview-failure-visible.png"),

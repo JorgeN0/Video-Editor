@@ -17,7 +17,7 @@ async function writeJson({
 }
 
 describe("Jianying recovered text dependencies", () => {
-	it("uses a QCut recovery root without modifying the Jianying cache", async () => {
+	it("uses an Offcut recovery root without modifying the Jianying cache", async () => {
 		const temporary = await mkdtemp(
 			path.join(os.tmpdir(), "qcut-jianying-recovered-dependency-")
 		);

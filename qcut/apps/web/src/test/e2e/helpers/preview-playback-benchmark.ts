@@ -33,7 +33,7 @@ const execFileAsync = promisify(execFile);
  * benchmarks but would make playback numbers describe a software rasteriser
  * rather than what a user sees. Everything else matches that fixture: a
  * throwaway user-data directory and a dedicated API port so the run coexists
- * with a running QCut.
+ * with a running Offcut.
  */
 export const gpuElectronTest = qcutTest.extend<{ apiPort: number }>({
 	// biome-ignore lint/correctness/noEmptyPattern: Playwright fixtures require empty destructuring
@@ -428,7 +428,7 @@ export async function buildPreviewTimeline({
 					const textId = timeline.addElementToTrack(textTrack, {
 						type: "text",
 						name: "preview-text",
-						content: "QCut preview benchmark",
+						content: "Offcut preview benchmark",
 						startTime: 0,
 						duration: seconds,
 						trimStart: 0,

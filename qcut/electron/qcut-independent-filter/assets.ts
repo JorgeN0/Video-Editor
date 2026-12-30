@@ -18,7 +18,7 @@ export function validateIndependentFilterIdentity({
 }) {
 	if (resourceId !== QCUT_FOG_RESOURCE || version !== QCUT_FOG_VERSION) {
 		throw new Error(
-			"QCut Metal currently supports only the verified Fog package version."
+			"Offcut Metal currently supports only the verified Fog package version."
 		);
 	}
 }
@@ -76,7 +76,7 @@ export async function resolveIndependentFogLut() {
 	const filePath = found.find((candidate) => candidate !== undefined);
 	if (!filePath)
 		throw new Error(
-			"QCut Metal requires the local Fog LUT. No assets are bundled or downloaded automatically."
+			"Offcut Metal requires the local Fog LUT. No assets are bundled or downloaded automatically."
 		);
 	await loadIndependentFogLut({ filePath });
 	return filePath;

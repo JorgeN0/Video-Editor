@@ -18,7 +18,7 @@ describe("Transition Lab catalog", () => {
 	it("contains only distributable shader source", () => {
 		expect(TRANSITION_LAB_VERTEX_SHADER).toContain("void main()");
 		for (const recipe of TRANSITION_LAB_RECIPES) {
-			// Clean-room recipes are QCut's own; gl-transitions are vendored MIT
+			// Clean-room recipes are Offcut's own; gl-transitions are vendored MIT
 			// GLSL with per-file authors. Both ship as source, never as assets.
 			expect(["qcut-clean-room", "gl-transitions"]).toContain(
 				recipe.shader.origin

@@ -178,7 +178,7 @@ function installReadyJianyingRuntime() {
 				available: transition.runtimeKind === "transition-segment",
 				runtimeKind: transition.runtimeKind,
 				...(transition.runtimeKind === "ai-generation"
-					? { reason: "需要 QCut AI 首尾帧生成。" }
+					? { reason: "需要 Offcut AI 首尾帧生成。" }
 					: {}),
 			})),
 			message:
@@ -365,7 +365,7 @@ describe("TransitionsView", () => {
 			);
 			expect(sources.getByRole("tab", { name: /全部\s+649/ })).toBeVisible();
 			expect(
-				sources.getByRole("tab", { name: /QCut Shader\s+6/ })
+				sources.getByRole("tab", { name: /Offcut Shader\s+6/ })
 			).toBeVisible();
 			expect(
 				sources.getByRole("tab", { name: /开源 Shader\s+123/ })

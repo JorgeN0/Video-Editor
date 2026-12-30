@@ -65,6 +65,6 @@ export async function decodeColorRamp({
 	signal: AbortSignal;
 }) {
 	const bytes = await colorPng({ profile, signal });
-	if (!bytes) throw new Error("Missing or invalid local QCut color ramp.");
+	if (!bytes) throw new Error("Missing or invalid local Offcut color ramp.");
 	return decodeEffectPng({ bytes, pixels: 1024, signal });
 }

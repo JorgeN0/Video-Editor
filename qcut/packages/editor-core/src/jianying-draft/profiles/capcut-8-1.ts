@@ -2,7 +2,7 @@
  * CapCut desktop 8.1 plaintext profile (JYI-003).
  *
  * Core video/audio import is production-backed by a CapCut 8.1.1
- * open/save/reopen and QCut import/reload receipt. Writeback and richer
+ * open/save/reopen and Offcut import/reload receipt. Writeback and richer
  * feature subsets remain closed until they earn independent receipts.
  *
  * @module @qcut/editor-core/jianying-draft/profiles/capcut-8-1

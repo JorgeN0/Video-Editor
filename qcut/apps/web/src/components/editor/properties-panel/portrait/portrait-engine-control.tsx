@@ -80,8 +80,8 @@ export function PortraitEngineControl({
 	const independent = adjustments.engine === "independent";
 	const status = independentStatus;
 	const statusError =
-		independentError === "Requires QCut Desktop" && isZh
-			? "需要 QCut 桌面版"
+		independentError === "Requires Offcut Desktop" && isZh
+			? "需要 Offcut 桌面版"
 			: independentError;
 	const converted =
 		independent && status?.available

@@ -312,7 +312,8 @@ export async function handleComposeProject(
 		onProgress({
 			stage: "packaging",
 			percent: 60,
-			message: "Copying locked assets into a portable QCut compose project...",
+			message:
+				"Copying locked assets into a portable Offcut compose project...",
 		});
 		const result = await dependencies.createProject({
 			resolved,

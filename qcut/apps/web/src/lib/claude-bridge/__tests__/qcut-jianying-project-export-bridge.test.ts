@@ -66,7 +66,7 @@ function createStorage({
 	};
 }
 
-describe("persisted QCut Jianying project export", () => {
+describe("persisted Offcut Jianying project export", () => {
 	it("returns a typed block when the persisted project is missing", async () => {
 		const runExport = vi.fn();
 		const result = await executePersistedQCutJianyingProjectExport({

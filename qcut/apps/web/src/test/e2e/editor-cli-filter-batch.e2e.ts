@@ -137,7 +137,7 @@ function passCube(element: Json): unknown {
 	return stack?.effects?.[0]?.color?.multiPass?.passes?.[1]?.cube;
 }
 
-test.use({ captureScreenshotVideo: false, appCredentials: "empty" });
+test.use({ captureScreenshotVideo: false });
 test.setTimeout(600_000);
 
 test("a filter on a 47-clip track is one cube, and a lost renderer comes back", async ({

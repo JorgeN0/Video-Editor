@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { TIMELINE_CONSTANTS } from "@/constants/timeline-constants";
-import { createObjectURL } from "@/lib/media/blob-manager";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 import { usePlaybackStore } from "@/stores/editor/playback-store";
 import { toast } from "sonner";
@@ -136,78 +135,6 @@ export function useDragHandlers({
 
 					if (dragData.type === "markdown") {
 						useTimelineStore.getState().addMarkdownToNewTrack(dragData);
-						return;
-					}
-
-					if (dragData.type === "sticker") {
-						try {
-							const { useStickersStore } = await import(
-								"@/stores/stickers-store"
-							);
-							const { downloadSticker } = useStickersStore.getState();
-
-							const parts = dragData.iconName.split(":");
-							if (parts.length !== 2) {
-								toast.error("Invalid sticker identifier format");
-								return;
-							}
-							const [collection, icon] = parts;
-							const blob = await downloadSticker(collection, icon);
-
-							if (blob && activeProject) {
-								const fileName = `${dragData.iconName.replace(":", "-")}.svg`;
-								const file = new File([blob], fileName, {
-									type: "image/svg+xml",
-								});
-
-								const mediaItem: Omit<MediaItem, "id"> = {
-									name: dragData.iconName.replace(":", "-"),
-									type: "image",
-									file,
-									url: createObjectURL(file, "timeline-sticker-drop"),
-									width: 200,
-									height: 200,
-									duration: 5,
-									ephemeral: false,
-								};
-
-								if (addMediaItem) {
-									const newItemId = await addMediaItem(
-										activeProject.id,
-										mediaItem
-									);
-
-									// Create overlay sticker at center position
-									const { useStickersOverlayStore } = await import(
-										"@/stores/stickers-overlay-store"
-									);
-									const stickerId = useStickersOverlayStore
-										.getState()
-										.addOverlaySticker(newItemId, {
-											position: { x: 50, y: 50 },
-										});
-
-									// Add as StickerElement to timeline (not MediaElement)
-									const { timelineStickerIntegration } = await import(
-										"@/lib/stickers/timeline-sticker-integration"
-									);
-									const sticker = useStickersOverlayStore
-										.getState()
-										.overlayStickers.get(stickerId);
-									if (sticker) {
-										const currentTime = usePlaybackStore.getState().currentTime;
-										await timelineStickerIntegration.addStickerToTimeline(
-											sticker,
-											currentTime,
-											5 // 5 second default duration
-										);
-									}
-								}
-							}
-						} catch (error) {
-							console.error("Error handling sticker drop:", error);
-							toast.error("Failed to add sticker to timeline");
-						}
 						return;
 					}
 

@@ -1,3 +1,4 @@
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { spawnSync } from "child_process";
 import fs from "fs";
@@ -5,10 +6,7 @@ import path from "path";
 import { buildStandaloneAudioExportArgs } from "../ffmpeg/audio-export-args";
 import type { AudioSettings } from "../ffmpeg/audio-settings";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 const tempDir = path.resolve(__dirname, "../../.tmp/audio-export-test");
 
 function runFFmpeg({ args }: { args: string[] }) {

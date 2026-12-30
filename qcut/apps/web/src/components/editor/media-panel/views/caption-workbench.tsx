@@ -1,20 +1,11 @@
 "use client";
 
-import {
-	useCallback,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-	type RefObject,
-} from "react";
-import { platform } from "@qcut/platform-core";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
 	AlertTriangle,
 	Clock,
 	Copy,
 	Download,
-	FileStack,
 	ListChecks,
 	RefreshCcw,
 	Save,
@@ -49,7 +40,6 @@ import type { SubtitleStyle } from "@/types/timeline";
 import { useCaptionsStore } from "@/stores/captions-store";
 import {
 	applyCaptionPostProcess,
-	applyCaptionRewrites,
 	applyBatchReplace,
 	CAPTION_STYLE_PRESETS,
 	formatClockTime,
@@ -57,7 +47,6 @@ import {
 	getQualityFlags,
 	getSegmentConfidence,
 	mergeAdjacentSegments,
-	parseCaptionRewriteResponse,
 	splitSegment,
 	transformSegments,
 	type CaptionPostProcessAction,
@@ -71,26 +60,10 @@ import { cn } from "@/lib/utils";
 
 interface CaptionWorkbenchProps {
 	result: TranscriptionResult | null;
-	mediaFile: File | null;
 	onAddToTimeline: (args: {
 		result: TranscriptionResult;
 		style: SubtitleStyle;
 	}) => void;
-	onTranscribeFile: (args: {
-		file: File;
-	}) => Promise<TranscriptionResult | null>;
-}
-
-interface BatchQueueItem {
-	id: string;
-	file: File;
-	name: string;
-	size: number;
-	status: "queued" | "processing" | "ready" | "failed";
-	retries: number;
-	trackId?: string;
-	segmentCount?: number;
-	error?: string;
 }
 
 const DEFAULT_TEXT_OPTIONS: CaptionTextTransformOptions = {
@@ -112,13 +85,8 @@ const HOT_WORDS_STORAGE_KEY = "qcut-caption-hot-words";
 
 export function CaptionWorkbench({
 	result,
-	mediaFile,
 	onAddToTimeline,
-	onTranscribeFile,
 }: CaptionWorkbenchProps) {
-	const videoRef = useRef<HTMLVideoElement>(null);
-	const audioRef = useRef<HTMLAudioElement>(null);
-	const batchInputRef = useRef<HTMLInputElement>(null);
 	const {
 		captionTracks,
 		activeCaptionTrack,
@@ -149,11 +117,6 @@ export function CaptionWorkbench({
 	);
 	const [exportFormat, setExportFormat] = useState<CaptionFormat>("srt");
 	const [localizationLanguage, setLocalizationLanguage] = useState("English");
-	const [batchQueue, setBatchQueue] = useState<BatchQueueItem[]>([]);
-	const [isBatchRunning, setIsBatchRunning] = useState(false);
-	const [isAiProcessing, setIsAiProcessing] = useState(false);
-	const [mediaUrl, setMediaUrl] = useState<string | null>(null);
-
 	const selectedTrack = useMemo(
 		() => captionTracks.find((track) => track.id === selectedTrackId),
 		[captionTracks, selectedTrackId]
@@ -203,17 +166,6 @@ export function CaptionWorkbench({
 	);
 
 	useEffect(() => {
-		if (!mediaFile) {
-			setMediaUrl(null);
-			return;
-		}
-
-		const nextUrl = URL.createObjectURL(mediaFile);
-		setMediaUrl(nextUrl);
-		return () => URL.revokeObjectURL(nextUrl);
-	}, [mediaFile]);
-
-	useEffect(() => {
 		const storedHotWords = localStorage.getItem(HOT_WORDS_STORAGE_KEY);
 		if (storedHotWords) setHotWordsText(storedHotWords);
 	}, []);
@@ -261,8 +213,6 @@ export function CaptionWorkbench({
 		({ segment }: { segment: TranscriptionSegment }) => {
 			setActiveSegmentId(segment.id);
 			setCurrentTime(segment.start);
-			if (videoRef.current) videoRef.current.currentTime = segment.start;
-			if (audioRef.current) audioRef.current.currentTime = segment.start;
 		},
 		[]
 	);
@@ -376,76 +326,15 @@ export function CaptionWorkbench({
 		}
 	}, [currentResult.language, draftSegments, exportFormat]);
 
-	const runRemoteRewrite = useCallback(
-		async ({
-			action,
-		}: {
-			action: Extract<CaptionPostProcessAction, "polish" | "localize">;
-		}) => {
-			const prompt = buildCaptionRewritePrompt({
+	const runPostProcess = useCallback(
+		({ action }: { action: CaptionPostProcessAction }) => {
+			if (draftSegments.length === 0) return;
+
+			const postProcessResult = applyCaptionPostProcess({
 				action,
-				hotWords,
 				segments: draftSegments,
 				targetLanguage: localizationLanguage,
 			});
-			let streamedText = "";
-
-			await new Promise<void>((resolve, reject) => {
-				platform().geminiChat.removeListeners();
-				platform().geminiChat.onStreamChunk((data) => {
-					streamedText += data.text;
-				});
-				platform().geminiChat.onStreamComplete(() => resolve());
-				platform().geminiChat.onStreamError((data) =>
-					reject(new Error(data.message))
-				);
-				void platform()
-					.geminiChat.send({
-						messages: [{ role: "user", content: prompt }],
-					})
-					.then((response) => {
-						if (!response.success) {
-							reject(new Error(response.error || "Gemini rewrite failed"));
-						}
-					})
-					.catch((error) => reject(error));
-			});
-
-			return applyCaptionRewrites({
-				segments: draftSegments,
-				rewrites: parseCaptionRewriteResponse({ content: streamedText }),
-			});
-		},
-		[draftSegments, hotWords, localizationLanguage]
-	);
-
-	const runPostProcess = useCallback(
-		async ({ action }: { action: CaptionPostProcessAction }) => {
-			if (draftSegments.length === 0) return;
-
-			setIsAiProcessing(true);
-			let postProcessResult;
-			try {
-				postProcessResult =
-					action === "polish" || action === "localize"
-						? await runRemoteRewrite({ action })
-						: applyCaptionPostProcess({
-								action,
-								segments: draftSegments,
-								targetLanguage: localizationLanguage,
-							});
-			} catch (error) {
-				postProcessResult = applyCaptionPostProcess({
-					action,
-					segments: draftSegments,
-					targetLanguage: localizationLanguage,
-				});
-				const message =
-					error instanceof Error ? error.message : "Gemini rewrite failed";
-				toast.warning(`Using local fallback: ${message}`);
-			} finally {
-				setIsAiProcessing(false);
-			}
 
 			setDraftSegments(postProcessResult.segments);
 			if (action === "highlight-quotes") {
@@ -456,165 +345,8 @@ export function CaptionWorkbench({
 				`Updated ${postProcessResult.changedCount} caption segments`
 			);
 		},
-		[draftSegments, localizationLanguage, runRemoteRewrite]
+		[draftSegments, localizationLanguage]
 	);
-
-	const handleBatchFiles = useCallback(({ files }: { files: FileList }) => {
-		const queuedItems: BatchQueueItem[] = [];
-		for (const file of Array.from(files)) {
-			queuedItems.push({
-				id: `${file.name}-${file.size}-${file.lastModified}`,
-				file,
-				name: file.name,
-				size: file.size,
-				status: "queued",
-				retries: 0,
-			});
-		}
-		setBatchQueue((queue) => [...queue, ...queuedItems]);
-	}, []);
-
-	const processBatchItem = useCallback(
-		async ({ item }: { item: BatchQueueItem }) => {
-			setBatchQueue((queue) =>
-				queue.map((queuedItem) =>
-					queuedItem.id === item.id
-						? { ...queuedItem, status: "processing", error: undefined }
-						: queuedItem
-				)
-			);
-
-			try {
-				const transcriptionResult = await onTranscribeFile({ file: item.file });
-				if (!transcriptionResult) {
-					throw new Error("No transcription result returned");
-				}
-
-				const trackId = addCaptionTrack({
-					name: `${item.name} captions`,
-					language: transcriptionResult.language,
-					segments: transcriptionResult.segments,
-					isActive: false,
-					source: "transcription",
-				});
-
-				setBatchQueue((queue) =>
-					queue.map((queuedItem) =>
-						queuedItem.id === item.id
-							? {
-									...queuedItem,
-									status: "ready",
-									trackId,
-									segmentCount: transcriptionResult.segments.length,
-									error: undefined,
-								}
-							: queuedItem
-					)
-				);
-			} catch (error) {
-				const message =
-					error instanceof Error ? error.message : "Batch transcription failed";
-				setBatchQueue((queue) =>
-					queue.map((queuedItem) =>
-						queuedItem.id === item.id
-							? {
-									...queuedItem,
-									status: "failed",
-									retries: queuedItem.retries + 1,
-									error: message,
-								}
-							: queuedItem
-					)
-				);
-			}
-		},
-		[addCaptionTrack, onTranscribeFile]
-	);
-
-	const runBatchQueue = useCallback(() => {
-		const runnableItems = batchQueue.filter(
-			(item) => item.status === "queued" || item.status === "failed"
-		);
-		if (runnableItems.length === 0) return;
-
-		setIsBatchRunning(true);
-		void runnableItems
-			.reduce(
-				(chain, item) => chain.then(() => processBatchItem({ item })),
-				Promise.resolve()
-			)
-			.finally(() => {
-				setIsBatchRunning(false);
-				toast.success("Batch transcription queue finished");
-			});
-	}, [batchQueue, processBatchItem]);
-
-	const retryFailedBatchItems = useCallback(() => {
-		setBatchQueue((queue) =>
-			queue.map((item) =>
-				item.status === "failed"
-					? { ...item, status: "queued", error: undefined }
-					: item
-			)
-		);
-	}, []);
-
-	const clearCompletedBatchItems = useCallback(() => {
-		setBatchQueue((queue) => queue.filter((item) => item.status !== "ready"));
-	}, []);
-
-	const localizeReadyBatchTracks = useCallback(() => {
-		let localizedCount = 0;
-		for (const item of batchQueue) {
-			if (item.status !== "ready" || !item.trackId) continue;
-			const track = captionTracks.find(
-				(candidate) => candidate.id === item.trackId
-			);
-			if (!track) continue;
-
-			const result = applyCaptionPostProcess({
-				action: "localize",
-				segments: track.segments,
-				targetLanguage: localizationLanguage,
-			});
-
-			addCaptionTrack({
-				name: `${track.name} (${localizationLanguage})`,
-				language: localizationLanguage,
-				segments: result.segments,
-				isActive: false,
-				source: "manual",
-			});
-			localizedCount += 1;
-		}
-
-		toast.success(`Created ${localizedCount} localized batch tracks`);
-	}, [addCaptionTrack, batchQueue, captionTracks, localizationLanguage]);
-
-	const addReadyBatchTracksToTimeline = useCallback(() => {
-		if (!selectedPreset) return;
-
-		let addedCount = 0;
-		for (const item of batchQueue) {
-			if (item.status !== "ready" || !item.trackId) continue;
-			const track = captionTracks.find(
-				(candidate) => candidate.id === item.trackId
-			);
-			if (!track) continue;
-
-			onAddToTimeline({
-				result: {
-					text: track.segments.map((segment) => segment.text).join(" "),
-					segments: track.segments,
-					language: track.language,
-				},
-				style: selectedPreset.style,
-			});
-			addedCount += 1;
-		}
-
-		toast.success(`Added ${addedCount} styled batch tracks to timeline`);
-	}, [batchQueue, captionTracks, onAddToTimeline, selectedPreset]);
 
 	const activeSegment = draftSegments.find(
 		(segment) => segment.id === activeSegmentId
@@ -662,11 +394,6 @@ export function CaptionWorkbench({
 						activeSegment={activeSegment}
 						currentTime={currentTime}
 						duration={duration}
-						mediaFile={mediaFile}
-						mediaUrl={mediaUrl}
-						onTimeChange={setCurrentTime}
-						videoRef={videoRef}
-						audioRef={audioRef}
 					/>
 					<SegmentWaveform
 						activeSegmentId={activeSegmentId}
@@ -690,7 +417,7 @@ export function CaptionWorkbench({
 							<SelectValue placeholder="Select track" />
 						</SelectTrigger>
 						<SelectContent>
-							<SelectItem value="latest">Latest transcription</SelectItem>
+							<SelectItem value="latest">Latest captions</SelectItem>
 							{captionTracks.map((track) => (
 								<SelectItem key={track.id} value={track.id}>
 									{track.name}
@@ -712,14 +439,13 @@ export function CaptionWorkbench({
 			</div>
 
 			<Tabs defaultValue="edit" className="min-h-0">
-				<TabsList className="grid h-auto w-full grid-cols-4 xl:grid-cols-7">
+				<TabsList className="grid h-auto w-full grid-cols-3 xl:grid-cols-6">
 					<TabsTrigger value="edit">Edit</TabsTrigger>
 					<TabsTrigger value="quality">Quality</TabsTrigger>
 					<TabsTrigger value="tools">Tools</TabsTrigger>
 					<TabsTrigger value="style">Style</TabsTrigger>
 					<TabsTrigger value="export">Export</TabsTrigger>
 					<TabsTrigger value="ai">AI</TabsTrigger>
-					<TabsTrigger value="batch">Batch</TabsTrigger>
 				</TabsList>
 
 				<TabsContent value="edit">
@@ -762,7 +488,7 @@ export function CaptionWorkbench({
 								id="caption-hotwords"
 								value={hotWordsText}
 								onChange={(event) => setHotWordsText(event.target.value)}
-								placeholder="QCut, Peter, product names..."
+								placeholder="Offcut, Peter, product names..."
 								className="min-h-20"
 							/>
 						</div>
@@ -945,22 +671,18 @@ export function CaptionWorkbench({
 						<div className="grid gap-2 xl:grid-cols-2">
 							<AiAction
 								label="Polish spoken subtitles"
-								disabled={isAiProcessing}
 								onClick={() => runPostProcess({ action: "polish" })}
 							/>
 							<AiAction
 								label="Re-segment for rhythm"
-								disabled={isAiProcessing}
 								onClick={() => runPostProcess({ action: "resegment" })}
 							/>
 							<AiAction
 								label="Highlight quotable moments"
-								disabled={isAiProcessing}
 								onClick={() => runPostProcess({ action: "highlight-quotes" })}
 							/>
 							<AiAction
 								label="Remove filler words"
-								disabled={isAiProcessing}
 								onClick={() => runPostProcess({ action: "remove-fillers" })}
 							/>
 						</div>
@@ -975,124 +697,12 @@ export function CaptionWorkbench({
 							<Button
 								type="button"
 								variant="outline"
-								disabled={isAiProcessing}
 								onClick={() => runPostProcess({ action: "localize" })}
 							>
 								<Sparkles className="mr-2 size-4" />
 								Create Localization Draft
 							</Button>
 						</div>
-					</div>
-				</TabsContent>
-
-				<TabsContent value="batch">
-					<div className="space-y-3 rounded-md border p-3">
-						<input
-							ref={batchInputRef}
-							type="file"
-							multiple
-							className="hidden"
-							accept="video/*,audio/*"
-							onChange={(event) =>
-								event.target.files &&
-								handleBatchFiles({ files: event.target.files })
-							}
-						/>
-						<Button
-							type="button"
-							variant="outline"
-							onClick={() => batchInputRef.current?.click()}
-							className="w-full"
-						>
-							<FileStack className="mr-2 size-4" />
-							Add Batch Files
-						</Button>
-						<div className="grid grid-cols-3 gap-2">
-							<Button
-								type="button"
-								onClick={runBatchQueue}
-								disabled={isBatchRunning || batchQueue.length === 0}
-							>
-								<Sparkles className="mr-2 size-4" />
-								Run Queue
-							</Button>
-							<Button
-								type="button"
-								variant="outline"
-								onClick={retryFailedBatchItems}
-								disabled={isBatchRunning}
-							>
-								<RefreshCcw className="mr-2 size-4" />
-								Retry Failed
-							</Button>
-							<Button
-								type="button"
-								variant="outline"
-								onClick={clearCompletedBatchItems}
-								disabled={isBatchRunning}
-							>
-								Clear Ready
-							</Button>
-						</div>
-						<div className="grid grid-cols-2 gap-2">
-							<Button
-								type="button"
-								variant="outline"
-								onClick={localizeReadyBatchTracks}
-								disabled={isBatchRunning || batchQueue.length === 0}
-							>
-								<Sparkles className="mr-2 size-4" />
-								Localize Ready
-							</Button>
-							<Button
-								type="button"
-								variant="outline"
-								onClick={addReadyBatchTracksToTimeline}
-								disabled={isBatchRunning || batchQueue.length === 0}
-							>
-								<SplitSquareHorizontal className="mr-2 size-4" />
-								Add Styled Ready
-							</Button>
-						</div>
-						<div className="grid grid-cols-3 gap-2 text-xs">
-							<MetricTile label="Queued" value={batchQueue.length} />
-							<MetricTile
-								label="Retries"
-								value={batchQueue.reduce((sum, item) => sum + item.retries, 0)}
-							/>
-							<MetricTile label="Est. credits" value={batchQueue.length * 10} />
-						</div>
-						<ScrollArea className="h-36 rounded-md border">
-							<div className="divide-y">
-								{batchQueue.map((item) => (
-									<div
-										key={item.id}
-										className="flex items-center justify-between gap-3 p-2 text-sm"
-									>
-										<span className="truncate">{item.name}</span>
-										<div className="flex shrink-0 items-center gap-2">
-											{item.segmentCount !== undefined && (
-												<span className="text-xs text-muted-foreground">
-													{item.segmentCount} segments
-												</span>
-											)}
-											<Badge
-												variant={
-													item.status === "failed" ? "destructive" : "secondary"
-												}
-											>
-												{item.status}
-											</Badge>
-										</div>
-									</div>
-								))}
-								{batchQueue.length === 0 && (
-									<p className="p-3 text-sm text-muted-foreground">
-										No batch files queued
-									</p>
-								)}
-							</div>
-						</ScrollArea>
 					</div>
 				</TabsContent>
 			</Tabs>
@@ -1104,66 +714,18 @@ function PreviewLinkage({
 	activeSegment,
 	currentTime,
 	duration,
-	mediaFile,
-	mediaUrl,
-	onTimeChange,
-	videoRef,
-	audioRef,
 }: {
 	activeSegment?: TranscriptionSegment;
 	currentTime: number;
 	duration: number;
-	mediaFile: File | null;
-	mediaUrl: string | null;
-	onTimeChange: (time: number) => void;
-	videoRef: RefObject<HTMLVideoElement | null>;
-	audioRef: RefObject<HTMLAudioElement | null>;
 }) {
-	const isVideo = mediaFile?.type.startsWith("video/");
-	const isAudio = mediaFile?.type.startsWith("audio/");
-
 	return (
-		<div className="relative overflow-hidden rounded-md border bg-black">
-			<div className="aspect-video">
-				{isVideo && mediaUrl && (
-					<video
-						ref={videoRef}
-						src={mediaUrl}
-						controls
-						className="h-full w-full"
-						onTimeUpdate={(event) =>
-							onTimeChange(event.currentTarget.currentTime)
-						}
-					/>
-				)}
-				{isAudio && mediaUrl && (
-					<div className="flex h-full items-center justify-center p-4">
-						<audio
-							ref={audioRef}
-							src={mediaUrl}
-							controls
-							className="w-full"
-							onTimeUpdate={(event) =>
-								onTimeChange(event.currentTarget.currentTime)
-							}
-						/>
-					</div>
-				)}
-				{!mediaUrl && (
-					<div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-						Video preview links after a media file is transcribed
-					</div>
-				)}
-			</div>
-			<div className="pointer-events-none absolute inset-x-4 bottom-4 text-center">
-				<div className="inline-block max-w-full rounded bg-black/70 px-3 py-2 text-xl font-bold text-white [text-shadow:0_2px_4px_rgba(0,0,0,0.85)]">
-					{activeSegment?.text ?? " "}
-				</div>
-			</div>
-			<div className="absolute left-3 top-3 rounded bg-black/70 px-2 py-1 text-xs text-white">
+		<div className="space-y-2 rounded-md border bg-black p-3 text-center text-white">
+			<div className="text-xs">
 				{formatClockTime({ seconds: currentTime })} /{" "}
 				{formatClockTime({ seconds: duration })}
 			</div>
+			<div className="text-xl font-bold">{activeSegment?.text ?? " "}</div>
 		</div>
 	);
 }
@@ -1425,53 +987,16 @@ function MetricTile({ label, value }: { label: string; value: number }) {
 	);
 }
 
-function AiAction({
-	disabled = false,
-	label,
-	onClick,
-}: {
-	disabled?: boolean;
-	label: string;
-	onClick: () => void;
-}) {
+function AiAction({ label, onClick }: { label: string; onClick: () => void }) {
 	return (
 		<Button
 			type="button"
 			variant="outline"
 			className="justify-start"
-			disabled={disabled}
 			onClick={onClick}
 		>
 			<AlertTriangle className="mr-2 size-4" />
 			{label}
 		</Button>
 	);
-}
-
-function buildCaptionRewritePrompt({
-	action,
-	hotWords,
-	segments,
-	targetLanguage,
-}: {
-	action: Extract<CaptionPostProcessAction, "polish" | "localize">;
-	hotWords: string[];
-	segments: TranscriptionSegment[];
-	targetLanguage: string;
-}): string {
-	const instruction =
-		action === "localize"
-			? `Translate and localize each subtitle into ${targetLanguage}. Preserve names, brands, timing ids, and concise subtitle rhythm.`
-			: "Polish each subtitle for spoken-video readability. Fix obvious recognition errors, remove disfluency, preserve meaning, and keep each line concise.";
-	const payload = segments.map((segment) => ({
-		id: segment.id,
-		text: segment.text,
-	}));
-
-	return [
-		instruction,
-		`Protected terms: ${hotWords.length > 0 ? hotWords.join(", ") : "none"}.`,
-		'Return only a JSON array. Each item must be {"id": number, "text": string}. Do not include markdown.',
-		JSON.stringify(payload),
-	].join("\n\n");
 }

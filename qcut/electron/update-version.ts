@@ -36,7 +36,7 @@ export function parseReleaseVersion({
 }): ReleaseVersionParts {
 	const match = RELEASE_VERSION_PATTERN.exec(version);
 	if (!match) {
-		throw new Error(`Invalid QCut release version: ${version}`);
+		throw new Error(`Invalid Offcut release version: ${version}`);
 	}
 
 	const parsed: ReleaseVersionParts = {
@@ -115,9 +115,9 @@ const PRERELEASE_CHANNEL_ORDER: Record<string, number> = {
 };
 
 /**
- * Compares two QCut versions (package or release form). Returns a negative
+ * Compares two Offcut versions (package or release form). Returns a negative
  * number when `left` is older, positive when newer, and 0 when equal.
- * Throws when either version cannot be parsed as a QCut release version.
+ * Throws when either version cannot be parsed as an Offcut release version.
  */
 export function compareReleaseVersions({
 	left,

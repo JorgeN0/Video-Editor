@@ -1,13 +1,11 @@
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { spawnSync } from "child_process";
 import fs from "fs";
 import path from "path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildFFmpegArgs } from "../ffmpeg-args-builder";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 const tempDir = path.resolve(__dirname, "../../.tmp/visual-layer-export-test");
 
 function runFFmpeg({ args }: { args: string[] }) {

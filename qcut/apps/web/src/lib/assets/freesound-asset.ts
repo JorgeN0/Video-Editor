@@ -6,7 +6,6 @@ import {
 	type AssetManifestFile,
 } from "@qcut/editor-core";
 import type { SoundEffect } from "@/types/sounds";
-import { soundEffectsLabAssetUrl } from "@/lib/audio/local-sound-effect-reference";
 import { QCUT_BUILT_IN_LICENSE } from "./qcut-built-in-license";
 
 function uniqueSoundTags({ tags }: { tags: readonly string[] }): string[] {
@@ -135,28 +134,12 @@ export function createAudioLibraryAssetEntry({
 	kind: Extract<AssetKind, "sound-effect" | "music">;
 	category?: string;
 }): AssetManifestEntry {
-	const isSoundEffectsLabReference = sound.source === "sound-effects-lab";
-	const soundEffectsLabAsset = sound.soundEffectsLab?.asset;
 	const files: AssetManifestFile[] = [];
-	if (soundEffectsLabAsset) {
-		files.push({
-			role: "source",
-			url: soundEffectsLabAssetUrl({
-				objectKey: soundEffectsLabAsset.objectKey,
-			}),
-			mimeType: soundEffectsLabAsset.mimeType,
-			byteSize: soundEffectsLabAsset.byteSize,
-			checksumSha256: soundEffectsLabAsset.checksumSha256,
-		});
-	} else if (sound.previewUrl) {
+	if (sound.previewUrl) {
 		files.push({
 			role: "preview",
 			url: sound.previewUrl,
 			mimeType: sound.previewUrl.endsWith(".ogg") ? "audio/ogg" : "audio/mpeg",
-			byteSize: isSoundEffectsLabReference ? sound.filesize : undefined,
-			checksumSha256: isSoundEffectsLabReference
-				? sound.checksumSha256
-				: undefined,
 		});
 	}
 	if (sound.downloadUrl) {
@@ -168,19 +151,17 @@ export function createAudioLibraryAssetEntry({
 	}
 
 	const isBuiltIn = sound.source === "qcut";
-	// QCut CDN catalog tracks share source "qcut" but live on absolute URLs,
+	// Offcut CDN catalog tracks share source "qcut" but live on absolute URLs,
 	// so delivery must stay remote for them.
 	const isBundled =
 		isBuiltIn && !/^https?:/i.test(sound.previewUrl ?? sound.url ?? "");
 	// Catalog tracks also share source "qcut" while carrying a real Creative
 	// Commons license URL; that license wins, or the card would tell the user
-	// a CC BY song is QCut-licensed and needs no credit.
+	// a CC BY song is Offcut-licensed and needs no credit.
 	const carriesOwnLicense = hasLicenseUrl({ license: sound.license ?? "" });
 	return {
 		schemaVersion: ASSET_MANIFEST_SCHEMA_VERSION,
-		id: soundEffectsLabAsset
-			? `sound-effects-lab:${soundEffectsLabAsset.objectKey}`
-			: String(sound.id),
+		id: String(sound.id),
 		kind,
 		version: 1,
 		name: sound.name,
@@ -189,18 +170,12 @@ export function createAudioLibraryAssetEntry({
 		delivery: isBundled ? "bundled" : "remote",
 		files,
 		license:
-			isSoundEffectsLabReference && !carriesOwnLicense
-				? {
-						name: "Third-party reference - internal use only",
-						commercialUse: "restricted",
-						attributionRequired: false,
-					}
-				: isBuiltIn && !carriesOwnLicense
-					? QCUT_BUILT_IN_LICENSE
-					: resolveFreesoundLicense({
-							licenseUrl: sound.license,
-							creator: sound.username,
-						}),
+			isBuiltIn && !carriesOwnLicense
+				? QCUT_BUILT_IN_LICENSE
+				: resolveFreesoundLicense({
+						licenseUrl: sound.license,
+						creator: sound.username,
+					}),
 		metadata: {
 			source: sound.source,
 			creator: sound.username,
@@ -212,9 +187,6 @@ export function createAudioLibraryAssetEntry({
 			moods: sound.moods,
 			scenes: sound.scenes,
 			loopable: sound.loopable,
-			soundEffectsLabProvider: sound.soundEffectsLab?.provider,
-			soundEffectsLabResourceId: sound.soundEffectsLab?.resourceId,
-			soundEffectsLabVip: sound.soundEffectsLab?.isVip,
 		},
 	};
 }

@@ -1,8 +1,9 @@
 // @vitest-environment node
-import { mkdtemp, readdir, rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import { readJianyingCachedImage } from "../jianying-shared/jianying-image-cache.js";
 import { readJianyingTextStyleCoverImage } from "../jianying-text/jianying-text-style-cover-cache.js";
 
 const PNG_BYTES = Buffer.from(
@@ -26,69 +27,29 @@ afterEach(async () => {
 });
 
 describe("Jianying text style cover cache", () => {
-	it("keeps a cover across signed URL changes", async () => {
+	it("reads a previously cached cover", async () => {
 		const cacheRoot = await createCacheRoot();
-		const fetcher = vi.fn(
-			async () =>
-				new Response(PNG_BYTES, {
-					status: 200,
-					headers: { "content-type": "image/png" },
-				})
-		) as unknown as typeof fetch;
 		const styleId = `7212166583127379258/${"a".repeat(32)}`;
-
-		const first = await readJianyingTextStyleCoverImage({
+		await readJianyingCachedImage({
 			cacheRoot,
-			fetcher,
-			sourceUrl: "https://p3-heycan-jy-sign.byteimg.com/cover.png?token=old",
-			styleId,
-		});
-		const second = await readJianyingTextStyleCoverImage({
-			cacheRoot,
-			fetcher,
-			sourceUrl: "https://p3-heycan-jy-sign.byteimg.com/cover.png?token=new",
-			styleId,
+			label: "cover",
+			source: {
+				cacheKey: `v3:${styleId}`,
+				produce: async () => PNG_BYTES,
+			},
 		});
 
-		expect(first).toMatchObject({ mimeType: "image/png", fromCache: false });
-		expect(second).toMatchObject({ mimeType: "image/png", fromCache: true });
-		expect(fetcher).toHaveBeenCalledOnce();
-		expect(await readdir(cacheRoot)).toHaveLength(1);
+		expect(
+			await readJianyingTextStyleCoverImage({ cacheRoot, styleId })
+		).toMatchObject({ mimeType: "image/png", fromCache: true });
 	});
 
-	it("rejects an untrusted cover host", async () => {
-		const fetcher = vi.fn() as unknown as typeof fetch;
+	it("reports a cover that is not cached", async () => {
 		await expect(
 			readJianyingTextStyleCoverImage({
 				cacheRoot: await createCacheRoot(),
-				fetcher,
-				sourceUrl: "https://example.com/cover.png",
-				styleId: `7212166583127379258/${"a".repeat(32)}`,
+				styleId: `7212166583127379258/${"b".repeat(32)}`,
 			})
-		).rejects.toThrow("不受信任");
-		expect(fetcher).not.toHaveBeenCalled();
-	});
-
-	it("caches a local fallback when the remote cover fails", async () => {
-		const cacheRoot = await createCacheRoot();
-		const fetcher = vi.fn(async () => {
-			throw new Error("network unavailable");
-		}) as unknown as typeof fetch;
-		const produceFallback = vi.fn(async () => PNG_BYTES);
-		const request = {
-			cacheRoot,
-			fetcher,
-			produceFallback,
-			sourceUrl: "https://p3-heycan-jy-sign.byteimg.com/cover.png",
-			styleId: `7212166583127379258/${"b".repeat(32)}`,
-		};
-
-		const first = await readJianyingTextStyleCoverImage(request);
-		const second = await readJianyingTextStyleCoverImage(request);
-
-		expect(first).toMatchObject({ mimeType: "image/png", fromCache: false });
-		expect(second).toMatchObject({ mimeType: "image/png", fromCache: true });
-		expect(fetcher).toHaveBeenCalledOnce();
-		expect(produceFallback).toHaveBeenCalledOnce();
+		).rejects.toThrow("没有可用来源");
 	});
 });

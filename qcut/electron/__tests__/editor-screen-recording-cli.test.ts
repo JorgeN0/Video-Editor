@@ -195,7 +195,7 @@ describe("editor screen-recording CLI handlers", () => {
 				data: {
 					ready: false,
 					permission: "denied",
-					remediation: ["Enable QCut in System Settings"],
+					remediation: ["Enable Offcut in System Settings"],
 				},
 			}),
 		});

@@ -15,12 +15,20 @@ export function sanitizeProjectId(projectId: string): string {
 	return projectId.replace(/[/\\]/g, "").replace(/\.\./g, "");
 }
 
-function getDocumentsPath(): string {
+/** Set by the main process for the processes it starts. */
+export const DOCUMENTS_FOLDER_ENV = "QCUT_DOCUMENTS_DIR";
+
+/**
+ * The user's Documents folder. Only the main process can ask the system for it;
+ * guessing "home/Documents" misses folders moved by Windows or OneDrive.
+ */
+export function getDocumentsPath(): string {
 	try {
 		return app.getPath("documents");
 	} catch {
-		// Utility process does not expose Electron app path helpers.
-		return path.join(os.homedir(), "Documents");
+		return (
+			process.env[DOCUMENTS_FOLDER_ENV] || path.join(os.homedir(), "Documents")
+		);
 	}
 }
 
@@ -31,7 +39,7 @@ export function getProjectPath(projectId: string): string {
 	const documentsPath = getDocumentsPath();
 	return path.join(
 		documentsPath,
-		"QCut",
+		"Offcut",
 		"Projects",
 		sanitizeProjectId(projectId)
 	);
@@ -41,7 +49,7 @@ export function getProjectPath(projectId: string): string {
  * Get the parent Projects folder path (contains all project subfolders).
  */
 export function getProjectsRootPath(): string {
-	return path.join(getDocumentsPath(), "QCut", "Projects");
+	return path.join(getDocumentsPath(), "Offcut", "Projects");
 }
 
 /**
@@ -164,21 +172,3 @@ export function sanitizeFilename(filename: string): string {
 	// Remove path separators and null bytes
 	return filename.replace(/[/\\]/g, "").replace(/\0/g, "").replace(/\.\./g, "");
 }
-
-// CommonJS export for compatibility
-module.exports = {
-	sanitizeProjectId,
-	getProjectPath,
-	getProjectsRootPath,
-	getMediaPath,
-	getTimelinePath,
-	getProjectSettingsPath,
-	formatTime,
-	formatTimeFromSeconds,
-	parseTime,
-	isPathSafe,
-	isValidSourcePath,
-	generateId,
-	getMediaType,
-	sanitizeFilename,
-};

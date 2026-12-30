@@ -60,15 +60,15 @@ describe("ensureHeadlessDaemon", () => {
 					child: {
 						kill: () => true,
 					} as unknown as import("node:child_process").ChildProcess,
-					port: 8765,
+					port: 8795,
 				};
 			},
 			onDaemonReady: (info) => ready.push(info),
 		});
 
-		expect(result).toEqual({ port: 8765, reused: false });
+		expect(result).toEqual({ port: 8795, reused: false });
 		expect(launchCalls).toBe(1);
-		expect(ready).toEqual([{ port: 8765, reused: false }]);
+		expect(ready).toEqual([{ port: 8795, reused: false }]);
 	});
 
 	it("propagates launcher errors unchanged", async () => {
@@ -76,7 +76,7 @@ describe("ensureHeadlessDaemon", () => {
 			ensureHeadlessDaemon({
 				findExistingImpl: () => null,
 				launchImpl: async () => {
-					throw new Error("QCut binary not found");
+					throw new Error("Offcut binary not found");
 				},
 			})
 		).rejects.toThrow(/binary not found/);
@@ -87,7 +87,7 @@ describe("isEditorReachable", () => {
 	it("returns true for 200 OK", async () => {
 		const fetchImpl = (async () =>
 			new Response("ok", { status: 200 })) as unknown as typeof fetch;
-		await expect(isEditorReachable({ port: 8765, fetchImpl })).resolves.toBe(
+		await expect(isEditorReachable({ port: 8795, fetchImpl })).resolves.toBe(
 			true
 		);
 	});
@@ -96,7 +96,7 @@ describe("isEditorReachable", () => {
 		const fetchImpl = (async () => {
 			throw new Error("ECONNREFUSED");
 		}) as unknown as typeof fetch;
-		await expect(isEditorReachable({ port: 8765, fetchImpl })).resolves.toBe(
+		await expect(isEditorReachable({ port: 8795, fetchImpl })).resolves.toBe(
 			false
 		);
 	});
@@ -104,7 +104,7 @@ describe("isEditorReachable", () => {
 	it("returns false on non-2xx responses", async () => {
 		const fetchImpl = (async () =>
 			new Response("down", { status: 503 })) as unknown as typeof fetch;
-		await expect(isEditorReachable({ port: 8765, fetchImpl })).resolves.toBe(
+		await expect(isEditorReachable({ port: 8795, fetchImpl })).resolves.toBe(
 			false
 		);
 	});
@@ -119,7 +119,7 @@ describe("isEditorReachable", () => {
 		}) as unknown as typeof fetch;
 
 		const result = await isEditorReachable({
-			port: 8765,
+			port: 8795,
 			fetchImpl,
 			timeoutMs: 50,
 		});

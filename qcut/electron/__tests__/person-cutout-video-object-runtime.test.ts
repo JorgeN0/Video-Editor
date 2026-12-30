@@ -23,7 +23,7 @@ afterEach(() => {
 });
 
 describe("video-object runtime asset roots", () => {
-	it("keeps the private runtime under the platform QCut user-data directory", () => {
+	it("keeps the private runtime under the platform Offcut user-data directory", () => {
 		const userData = path.join(os.tmpdir(), "qcut-video-object-user-data");
 		vi.stubEnv("QCUT_USER_DATA_DIR", userData);
 		vi.stubEnv("QCUT_JIANYING_VIDEO_OBJECT_RUNTIME", "/tmp/explicit-runtime");

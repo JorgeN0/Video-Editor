@@ -19,7 +19,7 @@ function fakePackage({ version, depth }: { version: string; depth: string[] }) {
 	dirs.push(root);
 	writeFileSync(
 		join(root, "package.json"),
-		JSON.stringify({ name: "qcut", version })
+		JSON.stringify({ name: "offcut", version })
 	);
 	const moduleDir = join(root, ...depth);
 	mkdirSync(moduleDir, { recursive: true });
@@ -27,7 +27,7 @@ function fakePackage({ version, depth }: { version: string; depth: string[] }) {
 }
 
 describe("cli version", () => {
-	it("finds the qcut package above the compiled CLI in a checkout and in an app", () => {
+	it("finds the offcut package above the compiled CLI in a checkout and in an app", () => {
 		const checkout = fakePackage({
 			version: "2026.10.1601",
 			depth: ["dist", "electron", "native-pipeline", "cli"],
@@ -63,9 +63,9 @@ describe("cli version", () => {
 		expect(
 			describeCliInstall({
 				moduleDir:
-					"/Applications/QCut.app/Contents/Resources/app.asar/electron/native-pipeline/cli",
+					"/Applications/Offcut.app/Contents/Resources/app.asar/electron/native-pipeline/cli",
 				scriptPath:
-					"/Applications/QCut.app/Contents/Resources/app.asar/electron/native-pipeline/cli/cli.js",
+					"/Applications/Offcut.app/Contents/Resources/app.asar/electron/native-pipeline/cli/cli.js",
 			})
 		).toMatchObject({ version: "unknown", bundledInApp: true });
 	});
@@ -84,7 +84,7 @@ describe("cli version", () => {
 				appVersion: "2026.10.16.1",
 				cliPath: "/Users/me/.bun/bin/qcut",
 			})
-		).toContain("does not match QCut 2026.10.16.1");
+		).toContain("does not match Offcut 2026.10.16.1");
 		expect(
 			describeVersionMismatch({
 				cliVersion: "unknown",

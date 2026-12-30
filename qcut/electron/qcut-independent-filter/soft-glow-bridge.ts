@@ -80,7 +80,7 @@ async function executable({ filePath }: { filePath: string }) {
 async function resolveHost() {
 	if (process.platform !== "darwin")
 		throw new Error(
-			"Independent cinematic soft glow is currently available in QCut for macOS."
+			"Independent cinematic soft glow is currently available in Offcut for macOS."
 		);
 	const resources = (process as NodeJS.Process & { resourcesPath?: string })
 		.resourcesPath;
@@ -95,7 +95,7 @@ async function resolveHost() {
 	].find((directory) => existsSync(join(directory, SOURCE, "stream_main.cpp")));
 	if (!root)
 		throw new Error(
-			"Independent cinematic soft glow host is not installed. Rebuild QCut with its staged CPU helper."
+			"Independent cinematic soft glow host is not installed. Rebuild Offcut with its staged CPU helper."
 		);
 	const names = [
 		...UNITS.map((name) => `${name}.cpp`),
@@ -112,7 +112,7 @@ async function resolveHost() {
 	for (const source of sources) hash.update(source);
 	const outputPath = join(
 		homedir(),
-		"Library/Caches/QCut/independent-soft-glow",
+		"Library/Caches/Offcut/independent-soft-glow",
 		hash.digest("hex"),
 		SOFT_GLOW_HOST
 	);

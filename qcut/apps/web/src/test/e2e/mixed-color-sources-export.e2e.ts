@@ -325,7 +325,7 @@ test("sources tagged differently, or not at all, export in one colour descriptio
 		add({ sourceName: TITLES_SOURCE, trackId: mainId, startTime: TITLES_AT });
 		add({
 			type: "text",
-			content: "QCut",
+			content: "Offcut",
 			startTime: TITLES_AT,
 			fontSize: 64,
 			color: "#ffffff",

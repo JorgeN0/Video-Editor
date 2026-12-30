@@ -1,3 +1,4 @@
+import { REAL_FFMPEG, REAL_FFPROBE } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -88,25 +89,25 @@ describe("alphaPlaybackProxyCacheDir", () => {
 	it("keeps a project's proxies in that project's cache", () => {
 		expect(
 			alphaPlaybackProxyCacheDir({
-				sourcePath: "/Docs/QCut/Projects/abc/media/card.mov",
-				projectsRoot: "/Docs/QCut/Projects",
+				sourcePath: "/Docs/Offcut/Projects/abc/media/card.mov",
+				projectsRoot: "/Docs/Offcut/Projects",
 				tempRoot: "/tmp",
 			})
-		).toBe(path.join("/Docs/QCut/Projects/abc/cache/alpha-proxies"));
+		).toBe(path.join("/Docs/Offcut/Projects/abc/cache/alpha-proxies"));
 	});
 
 	it("puts any other file's proxy in the temporary media folder", () => {
 		for (const sourcePath of [
 			"/Users/me/card.mov",
-			"/Docs/QCut/Projects/x.mov",
+			"/Docs/Offcut/Projects/x.mov",
 		]) {
 			expect(
 				alphaPlaybackProxyCacheDir({
 					sourcePath,
-					projectsRoot: "/Docs/QCut/Projects",
+					projectsRoot: "/Docs/Offcut/Projects",
 					tempRoot: "/tmp",
 				})
-			).toBe(path.join("/tmp/qcut-videos/alpha-proxies"));
+			).toBe(path.join("/tmp/offcut-videos/alpha-proxies"));
 		}
 	});
 });
@@ -205,14 +206,8 @@ describe("ensureAlphaPlaybackProxy", () => {
 	});
 });
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
-const ffprobePath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffprobe"
-);
+const ffmpegPath = REAL_FFMPEG;
+const ffprobePath = REAL_FFPROBE;
 
 describe.skipIf(!fs.existsSync(ffmpegPath))(
 	"alpha playback proxy with FFmpeg",

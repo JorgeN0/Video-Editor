@@ -11,7 +11,7 @@ async function main() {
 			"Usage: ELECTRON_RUN_AS_NODE=1 <packaged Electron> <compiled audit> <app>"
 		);
 	const app = await realpath(appPath);
-	const executable = path.join(app, "Contents/MacOS/QCut AI Video Editor");
+	const executable = path.join(app, "Contents/MacOS/Offcut");
 	if ((await realpath(process.execPath)) !== (await realpath(executable)))
 		throw new Error("Audit requires the selected packaged Electron executable");
 	const asar = path.join(app, "Contents/Resources/app.asar");

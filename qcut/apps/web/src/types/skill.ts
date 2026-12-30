@@ -1,5 +1,5 @@
 /**
- * Skill Types for QCut AI Skills System
+ * Skill Types for Offcut AI Skills System
  *
  * Skills are AI agent capabilities stored as markdown files with YAML frontmatter.
  * They are stored per-project in the project/skills/ folder.

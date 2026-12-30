@@ -9,12 +9,6 @@ import {
 	findJianyingTextResourceCatalogCandidates,
 	type JianyingTextResourceCatalogCandidate,
 } from "../jianying-text-runtime/resource-catalog.js";
-import {
-	extractValidatedJianyingResourceArchive,
-	installJianyingTextCatalogCandidate,
-	isTrustedJianyingResourceUrl,
-} from "../jianying-text-runtime/resource-recovery-installer.js";
-import { downloadJianyingFilterPackage } from "../jianying-filter/jianying-filter-download.js";
 import { identifyCoverDependency } from "./jianying-cover-dependencies.js";
 import {
 	asJianyingRecord,
@@ -70,14 +64,12 @@ export function createCoverDependencyResolver({
 	recoveryRoot,
 	filterRoot,
 	applicationResources,
-	allowDownload = false,
 }: {
 	cacheRoots: string[];
 	databaseRoots: string[];
 	recoveryRoot: string;
 	filterRoot: string;
 	applicationResources?: string;
-	allowDownload?: boolean;
 }): CoverDependencyResolver {
 	const catalog = new Map<
 		string,
@@ -211,9 +203,7 @@ export function createCoverDependencyResolver({
 			if (!candidate)
 				return {
 					reason: candidates.length
-						? allowDownload
-							? "package-recovery-failed"
-							: "package-not-downloaded"
+						? "package-not-downloaded"
 						: "catalog-missing",
 				};
 			const source = await localSource({
@@ -221,44 +211,7 @@ export function createCoverDependencyResolver({
 				candidate,
 			});
 			if (source) return { source };
-			if (!allowDownload) return attempt({ index: index + 1 });
-			let packagePath: string | undefined;
-			if (identity.kind === "filter") {
-				const packageUrls = candidate.downloadUrls.filter((value) =>
-					isTrustedJianyingResourceUrl({ value })
-				);
-				if (!packageUrls.length) return attempt({ index: index + 1 });
-				try {
-					packagePath = (
-						await downloadJianyingFilterPackage({
-							managedRoot: path.join(filterRoot, "artistEffect"),
-							filter: {
-								resourceId: candidate.catalogResourceId ?? candidate.resourceId,
-								title: candidate.title ?? identity.name,
-								categories: [],
-								version: candidate.packageHash,
-								packageUrls,
-							},
-						})
-					).packagePath;
-				} catch {
-					/* A stale catalog URL can be followed by a usable mirror. */
-				}
-			} else {
-				const result = await installJianyingTextCatalogCandidate({
-					candidate,
-					role: identity.kind,
-					recoveryRoot,
-					fetchResource: fetch,
-					extractArchive: extractValidatedJianyingResourceArchive,
-				});
-				packagePath =
-					result.state === "unavailable" ? undefined : result.packagePath;
-			}
-			const recovered = packagePath
-				? await sourceFromPackage({ packagePath, candidate })
-				: undefined;
-			return recovered ? { source: recovered } : attempt({ index: index + 1 });
+			return attempt({ index: index + 1 });
 		};
 		return attempt({ index: 0 });
 	};

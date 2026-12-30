@@ -82,7 +82,7 @@ function fakeWindow({
 	return { win, calls };
 }
 
-describe("bringing a QCut window to the front", () => {
+describe("bringing an Offcut window to the front", () => {
 	beforeEach(() => {
 		electronMocks.appFocus.mockClear();
 		electronMocks.windows = [];

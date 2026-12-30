@@ -133,7 +133,6 @@ export interface EditorUiStateSnapshot {
 		group: string | null;
 		tab: string | null;
 		editSubgroup: string | null;
-		aiTab: string | null;
 	};
 	activeTool?: {
 		id: string | null;

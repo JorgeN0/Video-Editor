@@ -201,7 +201,7 @@ describe("transaction recovery when the editor answers late", () => {
 
 		const blocked = beginTransaction({ win: win() });
 		const rejected = expect(blocked).rejects.toThrow(
-			"qcut editor transaction rollback --transaction-id txn_orphan"
+			"offcut editor transaction rollback --transaction-id txn_orphan"
 		);
 		await vi.advanceTimersByTimeAsync(1);
 		await rejected;

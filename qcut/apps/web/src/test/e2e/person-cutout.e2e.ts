@@ -66,7 +66,7 @@ test.describe("Local person cutout", () => {
 			const timelineClip = page.getByTestId("timeline-element").last();
 			await expect(timelineClip).toBeVisible();
 			await timelineClip.click();
-			await ensurePanelTabActive(page, "edit", "segmentation", "AI Assist");
+			await ensurePanelTabActive(page, "edit", "segmentation", "Smart tools");
 
 			const panel = page.getByTestId("media-panel");
 			await panel.getByRole("tab", { name: /^(Video|视频)$/ }).click();

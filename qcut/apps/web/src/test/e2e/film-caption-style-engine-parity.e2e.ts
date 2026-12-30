@@ -219,7 +219,7 @@ const isText = (r: number, g: number, b: number) =>
 const isGold = (r: number, g: number, b: number) =>
 	r > 200 && g > 160 && b < 110;
 
-test.use({ captureScreenshotVideo: false, appCredentials: "empty" });
+test.use({ captureScreenshotVideo: false });
 test.setTimeout(900_000);
 
 test("a film subtitle's weight, shadows and fade frames match in both export engines", async ({
@@ -498,7 +498,7 @@ test("a film subtitle's weight, shadows and fade frames match in both export eng
 		const folder = path.join(
 			homedir(),
 			"Documents",
-			"QCut",
+			"Offcut",
 			"Projects",
 			projectId
 		);

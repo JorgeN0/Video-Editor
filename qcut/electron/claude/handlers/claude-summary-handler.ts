@@ -355,7 +355,7 @@ export async function generatePipelineReport({
 
 		const resolvedOutputDir = outputDir?.trim()
 			? resolve(outputDir)
-			: join(app.getPath("documents"), "QCut", "Reports");
+			: join(app.getPath("documents"), "Offcut", "Reports");
 
 		await mkdir(resolvedOutputDir, { recursive: true });
 

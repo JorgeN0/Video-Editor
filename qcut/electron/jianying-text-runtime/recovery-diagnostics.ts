@@ -34,10 +34,7 @@ export function jianyingTextRecoveryFailureMessage({
 	if (reason === "hash-mismatch") {
 		return `${resource} 只有其他版本，项目要求的精确版本无法恢复。`;
 	}
-	if (reason === "package-invalid") {
-		return `${resource} 的恢复包损坏或类型不匹配。`;
-	}
-	return `${resource} 下载失败或剪映签名链接已经过期。`;
+	return `${resource} 不在本机剪映缓存中。`;
 }
 
 export function jianyingTextRecoveryFailureDiagnostic({

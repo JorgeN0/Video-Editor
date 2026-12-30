@@ -100,18 +100,11 @@ export async function resolveJianyingPortraitMakeupCards({
 	);
 	if (!includeThumbnails) return cards;
 	const cache = path.join(jianyingFilterPrivateRuntimeCurrent(), "Cache");
-	const databaseRoots = [
-		path.join(cache, "ressdk_db"),
-		...(process.env.QCUT_JIANYING_DISABLE_USER_CACHE === "1"
-			? []
-			: [path.join(path.dirname(installedEffectRoot()), "ressdk_db")]),
-	];
 	const covers = await resolveJianyingPortraitMakeupCovers({
 		cards: cards
 			.filter(({ packagePath }) => packagePath !== null)
 			.map(({ card }) => card),
 		cacheRoot: path.join(cache, "portrait-makeup-covers"),
-		databaseRoots,
 	});
 	return cards.map((card) => ({
 		...card,

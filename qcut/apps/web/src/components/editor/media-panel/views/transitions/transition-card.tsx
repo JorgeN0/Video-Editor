@@ -200,7 +200,7 @@ export function TransitionCard({
 					{preset.category === "lab" && preset.backend !== "jianying-local" ? (
 						<Badge className="gap-0.5 border-cyan-400/40 bg-cyan-400/15 px-1 py-0 text-[9px] text-cyan-100">
 							<FlaskConicalIcon className="size-2.5">
-								<title>QCut Shader 实验转场</title>
+								<title>Offcut Shader 实验转场</title>
 							</FlaskConicalIcon>
 							Shader
 						</Badge>
@@ -213,7 +213,7 @@ export function TransitionCard({
 					)}
 					{preset.backend === "jianying-local" ? (
 						<Badge className="border-cyan-500/40 bg-cyan-500/15 px-1 py-0 text-[9px] text-cyan-200">
-							{preset.tags?.includes("QCut C++") ? "QCut C++" : "本机"}
+							{preset.tags?.includes("Offcut C++") ? "Offcut C++" : "本机"}
 						</Badge>
 					) : null}
 				</div>

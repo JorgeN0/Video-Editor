@@ -106,7 +106,7 @@ describe("useBeautyLab live candidate protocol with test-only stubs", () => {
 			await result.current.renderCandidate();
 		});
 		expect(renderCandidate).not.toHaveBeenCalled();
-		expect(result.current.error).toContain("requires QCut Desktop");
+		expect(result.current.error).toContain("requires Offcut Desktop");
 		expect(result.current.candidateReport).toBeNull();
 		expect(result.current.busy).toBeNull();
 	});

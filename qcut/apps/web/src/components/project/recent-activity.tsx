@@ -1,7 +1,6 @@
 import { useMemo } from "react";
-import { Film, Pencil, Sparkles } from "lucide-react";
+import { Film, Pencil } from "lucide-react";
 import { useExportStore } from "@/stores/export-store";
-import { useText2ImageStore } from "@/stores/ai/text2image-store";
 import type { TProject } from "@/types/project";
 
 function formatRelativeTime(date: Date): string {
@@ -19,21 +18,12 @@ function formatRelativeTime(date: Date): string {
 	return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
-function isSameDay(a: Date, b: Date): boolean {
-	return (
-		a.getFullYear() === b.getFullYear() &&
-		a.getMonth() === b.getMonth() &&
-		a.getDate() === b.getDate()
-	);
-}
-
 interface RecentActivityProps {
 	projects: TProject[];
 }
 
 export function RecentActivity({ projects }: RecentActivityProps) {
 	const exportHistory = useExportStore((s) => s.exportHistory);
-	const generationHistory = useText2ImageStore((s) => s.generationHistory);
 
 	const items = useMemo(() => {
 		const result: Array<{
@@ -52,25 +42,6 @@ export function RecentActivity({ projects }: RecentActivityProps) {
 			});
 		}
 
-		// AI generations today
-		const today = new Date();
-		const todayCount = generationHistory.filter((g) =>
-			isSameDay(g.createdAt, today)
-		).length;
-		if (todayCount > 0) {
-			result.push({
-				icon: Sparkles,
-				text: `${todayCount} AI generation${todayCount === 1 ? "" : "s"} today`,
-				key: "ai",
-			});
-		} else if (generationHistory.length > 0) {
-			result.push({
-				icon: Sparkles,
-				text: `Last generation: ${formatRelativeTime(generationHistory[0].createdAt)}`,
-				key: "ai",
-			});
-		}
-
 		// Last edited project
 		if (projects.length > 0) {
 			const sorted = [...projects].sort(
@@ -84,7 +55,7 @@ export function RecentActivity({ projects }: RecentActivityProps) {
 		}
 
 		return result;
-	}, [exportHistory, generationHistory, projects]);
+	}, [exportHistory, projects]);
 
 	if (items.length === 0) {
 		return (

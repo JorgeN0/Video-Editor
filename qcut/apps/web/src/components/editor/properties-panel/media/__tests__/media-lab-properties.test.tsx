@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_MEDIA_ENHANCEMENTS } from "@/lib/video/video-properties";
 import { MediaLabProperties } from "../media-lab-properties";
+import { useLocaleStore } from "@/stores/locale-store";
 
 function renderLab({
 	hasLocalTracking = false,
@@ -28,6 +29,10 @@ function renderLab({
 	);
 	return { onApplyPrivateDeflicker, onApplySmartAction, onChange };
 }
+
+const startingLocale = useLocaleStore.getState().locale;
+beforeEach(() => useLocaleStore.setState({ locale: "zh" }));
+afterEach(() => useLocaleStore.setState({ locale: startingLocale }));
 
 describe("MediaLabProperties", () => {
 	it("renders every experimental local entry with an explicit lab prefix", () => {

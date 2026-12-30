@@ -43,14 +43,14 @@ describe("handleEditorCommand dispatcher", () => {
 		expect((result.data as { status: string }).status).toBe("ok");
 	});
 
-	it("returns error when QCut is not running (health check fails)", async () => {
+	it("returns error when Offcut is not running (health check fails)", async () => {
 		// No health route mocked — will return 404 with success:false
 		const result = await handleEditorCommand(
 			makeOpts({ command: "editor:media:list", projectId: "p1" }),
 			noopProgress
 		);
 		expect(result.success).toBe(false);
-		expect(result.error).toContain("QCut editor not running");
+		expect(result.error).toContain("Offcut editor not running");
 		expect(result.error).toContain("bun run electron:dev");
 	});
 
@@ -107,28 +107,12 @@ describe("handleEditorCommand dispatcher", () => {
 			success: true,
 			data: { status: "ok" },
 		});
-		mockRoute("GET", "/api/claude/analyze/models", {
+		mockRoute("GET", "/api/claude/analyze/engines", {
 			success: true,
-			data: { models: ["gpt-4v"] },
+			data: { engines: ["ffmpeg"] },
 		});
 		const result = await handleEditorCommand(
-			makeOpts({ command: "editor:analyze:models" }),
-			noopProgress
-		);
-		expect(result.success).toBe(true);
-	});
-
-	it("routes editor:generate:* to generate handler", async () => {
-		mockRoute("GET", "/api/claude/health", {
-			success: true,
-			data: { status: "ok" },
-		});
-		mockRoute("GET", "/api/claude/generate/models", {
-			success: true,
-			data: { models: [] },
-		});
-		const result = await handleEditorCommand(
-			makeOpts({ command: "editor:generate:models" }),
+			makeOpts({ command: "editor:analyze:engines" }),
 			noopProgress
 		);
 		expect(result.success).toBe(true);

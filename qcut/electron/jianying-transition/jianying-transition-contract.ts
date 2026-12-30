@@ -42,7 +42,7 @@ export type JianyingTransitionRuntimeState =
 	| "error";
 
 export interface JianyingTransitionRuntimeStatus {
-	/** QCut hosts verified separately from the private runtime. */
+	/** Offcut hosts verified separately from the private runtime. */
 	independentIds?: string[];
 	state: JianyingTransitionRuntimeState;
 	platform: string;

@@ -20,10 +20,8 @@ import {
 } from "../stickers/local-reference-catalog/index.js";
 import { parseStickerLabAssetId } from "./compose-asset-resolver.js";
 import {
-	materializeComposeSoundLabReference,
 	resolveComposeTransitionReference,
 	type ComposeTransitionResolution,
-	type MaterializedComposeSound,
 } from "./compose-lab-resource-resolver.js";
 import {
 	resolveComposeFilterStack,
@@ -93,7 +91,6 @@ export interface ComposeEditorAssetPreparerDependencies {
 	readSticker: typeof readLocalReference;
 	importSticker: typeof importStickerLabReference;
 	rollbackStickerMedia: typeof rollbackStickerLabMedia;
-	materializeSound: typeof materializeComposeSoundLabReference;
 	resolveTransition: typeof resolveComposeTransitionReference;
 	resolveFilterStack: typeof resolveComposeFilterStack;
 	resolveText: typeof resolveComposeText;
@@ -104,7 +101,6 @@ const DEFAULT_DEPENDENCIES: ComposeEditorAssetPreparerDependencies = {
 	readSticker: readLocalReference,
 	importSticker: importStickerLabReference,
 	rollbackStickerMedia: rollbackStickerLabMedia,
-	materializeSound: materializeComposeSoundLabReference,
 	resolveTransition: resolveComposeTransitionReference,
 	resolveFilterStack: resolveComposeFilterStack,
 	resolveText: resolveComposeText,
@@ -199,28 +195,6 @@ function stickerImportPromise({
 	return pending;
 }
 
-function soundMaterializationPromise({
-	operation,
-	scratchDirectory,
-	cache,
-	dependencies,
-}: {
-	operation: Extract<ComposePatchOperation, { kind: "add-sound-effect" }>;
-	scratchDirectory: string;
-	cache: Map<string, Promise<MaterializedComposeSound | null>>;
-	dependencies: ComposeEditorAssetPreparerDependencies;
-}): Promise<MaterializedComposeSound | null> {
-	const key = `${operation.asset.provider}:${operation.asset.assetId}`;
-	const cached = cache.get(key);
-	if (cached) return cached;
-	const pending = dependencies.materializeSound({
-		reference: operation.asset,
-		scratchDirectory,
-	});
-	cache.set(key, pending);
-	return pending;
-}
-
 function transitionResolutionPromise({
 	operation,
 	cache,
@@ -273,20 +247,16 @@ async function prepareOperation({
 	operation,
 	client,
 	projectId,
-	scratchDirectory,
 	discovery,
 	stickerImports,
-	sounds,
 	transitions,
 	dependencies,
 }: {
 	operation: ComposePatchOperation;
 	client: EditorApiClient;
 	projectId: string;
-	scratchDirectory: string;
 	discovery: Promise<LocalStickerLabDiscovery>;
 	stickerImports: Map<string, Promise<StickerImportResult>>;
-	sounds: Map<string, Promise<MaterializedComposeSound | null>>;
 	transitions: Map<string, Promise<ComposeTransitionResolution>>;
 	dependencies: ComposeEditorAssetPreparerDependencies;
 }): Promise<PreparedOperation> {
@@ -326,28 +296,9 @@ async function prepareOperation({
 		};
 	}
 	if (operation.kind === "add-sound-effect" && !operation.asset.localPath) {
-		const materialized = await soundMaterializationPromise({
-			operation,
-			scratchDirectory,
-			cache: sounds,
-			dependencies,
-		});
-		if (!materialized) {
-			throw new Error(
-				`Sound effect ${operation.asset.assetId} could not be materialized.`
-			);
-		}
-		return {
-			operation: {
-				...operation,
-				asset: {
-					...operation.asset,
-					localPath: materialized.localPath,
-					cacheKey: materialized.sha256,
-				},
-			},
-			importedMediaIds: [],
-		};
+		throw new Error(
+			`Sound effect ${operation.asset.assetId} needs a local file.`
+		);
 	}
 	if (operation.kind === "insert-media-clip") {
 		const resolvedOperation =
@@ -416,13 +367,11 @@ export async function prepareComposeEditorAssets({
 	patch,
 	client,
 	projectId,
-	scratchDirectory,
 	dependencies,
 }: {
 	patch: ComposePatch;
 	client: EditorApiClient;
 	projectId: string;
-	scratchDirectory: string;
 	dependencies?: Partial<ComposeEditorAssetPreparerDependencies>;
 }): Promise<PreparedComposeEditorAssets> {
 	const resolvedDependencies = { ...DEFAULT_DEPENDENCIES, ...dependencies };
@@ -447,7 +396,6 @@ export async function prepareComposeEditorAssets({
 				},
 			});
 	const stickerImports = new Map<string, Promise<StickerImportResult>>();
-	const sounds = new Map<string, Promise<MaterializedComposeSound | null>>();
 	const transitions = new Map<string, Promise<ComposeTransitionResolution>>();
 	const results = await Promise.allSettled(
 		patch.operations.map((operation) =>
@@ -455,10 +403,8 @@ export async function prepareComposeEditorAssets({
 				operation,
 				client,
 				projectId,
-				scratchDirectory,
 				discovery,
 				stickerImports,
-				sounds,
 				transitions,
 				dependencies: resolvedDependencies,
 			})

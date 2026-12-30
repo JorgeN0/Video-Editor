@@ -262,7 +262,7 @@ export function generateASS(
 				return height;
 			}
 		: undefined;
-	const { resolution, title = "QCut Export" } = options;
+	const { resolution, title = "Offcut Export" } = options;
 
 	// Collect unique styles
 	const styleMap = new Map<string, SubtitleStyle>();

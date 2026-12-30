@@ -15,7 +15,6 @@ import {
 import {
 	ExitCode,
 	AIPlatformError,
-	APIKeyError,
 	FileOperationError,
 	formatErrorForCli,
 	getRecoveryHint,
@@ -52,19 +51,9 @@ describe("generateCommandId", () => {
 });
 
 describe("error recovery hints", () => {
-	it("returns hint for API_KEY_MISSING", () => {
-		const hint = getRecoveryHint(ExitCode.API_KEY_MISSING);
-		expect(hint).toContain("set-key");
-	});
-
 	it("returns hint for FILE_NOT_FOUND", () => {
 		const hint = getRecoveryHint(ExitCode.FILE_NOT_FOUND);
 		expect(hint).toContain("path exists");
-	});
-
-	it("returns hint for MODEL_NOT_FOUND", () => {
-		const hint = getRecoveryHint(ExitCode.MODEL_NOT_FOUND);
-		expect(hint).toContain("list-models");
 	});
 
 	it("returns hint for TIMEOUT", () => {
@@ -78,8 +67,8 @@ describe("error recovery hints", () => {
 	});
 
 	it("AIPlatformError carries hint from exit code", () => {
-		const err = new APIKeyError("Missing key", "openai");
-		expect(err.hint).toContain("set-key");
+		const err = new AIPlatformError("Missing file", ExitCode.FILE_NOT_FOUND);
+		expect(err.hint).toContain("path exists");
 	});
 
 	it("AIPlatformError accepts custom hint", () => {

@@ -12,7 +12,7 @@ import type { TextKeyframeDocument } from "./keyframe-documents-entrance-a";
  * (`vti` negative, `vto` positive), so each key maps 1:1 onto a
  * TextKeyframePoint after dividing times by the renderGroup duration.
  *
- * The source composes several passes at once; QCut runs one raster pass per
+ * The source composes several passes at once; Offcut runs one raster pass per
  * frame, so each document below keeps the dominant pass and notes the drops.
  */
 

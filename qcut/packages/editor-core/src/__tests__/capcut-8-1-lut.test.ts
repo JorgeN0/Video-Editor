@@ -151,17 +151,17 @@ describe("ColorCubeLut serializer", () => {
 
 		const first = serializeColorCubeLut({
 			cube,
-			title: 'QCut "Vivid"\\Travel',
+			title: 'Offcut "Vivid"\\Travel',
 		});
 		const second = serializeColorCubeLut({
 			cube: structuredClone(cube),
-			title: 'QCut "Vivid"\\Travel',
+			title: 'Offcut "Vivid"\\Travel',
 		});
 
 		expect(first).toBe(second);
 		expect(first).toBe(
 			[
-				'TITLE "QCut \\"Vivid\\"\\\\Travel"',
+				'TITLE "Offcut \\"Vivid\\"\\\\Travel"',
 				"LUT_3D_SIZE 2",
 				"DOMAIN_MIN 0 0 0",
 				"DOMAIN_MAX 1 1 1",
@@ -181,10 +181,10 @@ describe("ColorCubeLut serializer", () => {
 	it("keeps title control characters on one directive line", () => {
 		const serialized = serializeColorCubeLut({
 			cube: createIdentityCube(),
-			title: "  QCut\nInjected\tTitle  ",
+			title: "  Offcut\nInjected\tTitle  ",
 		});
 
-		expect(serialized.split("\n")[0]).toBe('TITLE "QCut Injected Title"');
+		expect(serialized.split("\n")[0]).toBe('TITLE "Offcut Injected Title"');
 		expect(serialized.match(/LUT_3D_SIZE/g)).toHaveLength(1);
 	});
 
@@ -359,12 +359,12 @@ describe("verified CapCut 8.1 custom LUT mapping", () => {
 		expect(JSON.stringify(first)).not.toMatch(
 			/(?:\/Users\/|\/Applications\/|[A-Za-z]:\\)/
 		);
-		expect(first.asset.content).toContain('TITLE "QCut Vivid / 旅行?.cube"');
+		expect(first.asset.content).toContain('TITLE "Offcut Vivid / 旅行?.cube"');
 	});
 
 	it.each([
 		0, 25, 100,
-	])("converts QCut intensity %s to CapCut's normalized value", (intensity) => {
+	])("converts Offcut intensity %s to CapCut's normalized value", (intensity) => {
 		const mapping = mapMediaElementLutToCapCut81({
 			adjustIndex: 1,
 			element: createMediaElement({ color: createColor({ intensity }) }),

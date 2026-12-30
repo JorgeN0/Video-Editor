@@ -272,7 +272,7 @@ export async function createOriginalStickerLabFixture(): Promise<OriginalSticker
 		await mkdtemp(path.join(tmpdir(), "qcut-sticker-lab-desktop-e2e-"))
 	);
 	const videosDirectory = path.join(cleanupRoot, "Videos");
-	const batchRoot = path.join(videosDirectory, "QCut Sticker Lab", BATCH_ID);
+	const batchRoot = path.join(videosDirectory, "Offcut Sticker Lab", BATCH_ID);
 	const assetDirectory = path.join(batchRoot, "assets");
 	const runtimeDirectory = path.join(batchRoot, "runtime");
 	await Promise.all([
@@ -503,8 +503,8 @@ export async function createOriginalStickerLabFixture(): Promise<OriginalSticker
 	const definitions: FixtureDefinition[] = [
 		{
 			categoryId: "99001",
-			categoryLabel: "QCut E2E Direct GIF",
-			displayName: "QCut E2E Direct GIF Pulse",
+			categoryLabel: "Offcut E2E Direct GIF",
+			displayName: "Offcut E2E Direct GIF Pulse",
 			kind: "direct-gif",
 			playbackFrameCount: 2,
 			playbackFrameRate: 2,
@@ -524,8 +524,8 @@ export async function createOriginalStickerLabFixture(): Promise<OriginalSticker
 		},
 		{
 			categoryId: "99002",
-			categoryLabel: "QCut E2E Atlas",
-			displayName: "QCut E2E Atlas Pulse",
+			categoryLabel: "Offcut E2E Atlas",
+			displayName: "Offcut E2E Atlas Pulse",
 			kind: "atlas-animation",
 			playbackFrameCount: 2,
 			playbackFrameRate: 2,
@@ -557,8 +557,8 @@ export async function createOriginalStickerLabFixture(): Promise<OriginalSticker
 		},
 		{
 			categoryId: "99003",
-			categoryLabel: "QCut E2E PNG Sequence",
-			displayName: "QCut E2E PNG Sequence Pulse",
+			categoryLabel: "Offcut E2E PNG Sequence",
+			displayName: "Offcut E2E PNG Sequence Pulse",
 			kind: "png-sequence",
 			playbackFrameCount: 2,
 			playbackFrameRate: 2,
@@ -601,8 +601,8 @@ export async function createOriginalStickerLabFixture(): Promise<OriginalSticker
 		},
 		{
 			categoryId: "99004",
-			categoryLabel: "QCut E2E Alpha Video",
-			displayName: "QCut E2E Alpha Video Pulse",
+			categoryLabel: "Offcut E2E Alpha Video",
+			displayName: "Offcut E2E Alpha Video Pulse",
 			kind: "alpha-video",
 			playbackFrameCount: 10,
 			playbackFrameRate: 10,
@@ -640,7 +640,7 @@ export async function createOriginalStickerLabFixture(): Promise<OriginalSticker
 		categories: definitions.map((definition) => ({
 			id: definition.categoryId,
 			label: definition.categoryLabel,
-			sourcePanel: "QCut deterministic authorized E2E fixture",
+			sourcePanel: "Offcut deterministic authorized E2E fixture",
 			items: [animatedItem({ definition })],
 		})),
 	};

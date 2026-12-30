@@ -27,7 +27,7 @@ import { JianyingFilterLabControls } from "./jianying-filter-lab-controls";
 import { JianyingFilterRuntimeStatus } from "./jianying-filter-runtime-status";
 import { useJianyingFilterLab } from "./use-jianying-filter-lab";
 
-type CatalogView = "available" | "cached" | "favorites" | "recent" | "all";
+type CatalogView = "available" | "favorites" | "recent" | "all";
 type ImplementationFilter = "all" | JianyingFilterImplementation;
 
 const ALL_CATEGORIES = "all";
@@ -36,7 +36,6 @@ const INITIAL_VISIBLE_FILTERS = 120;
 
 const CATALOG_VIEWS: Array<{ id: CatalogView; label: string }> = [
 	{ id: "available", label: "可用" },
-	{ id: "cached", label: "已缓存" },
 	{ id: "favorites", label: "收藏" },
 	{ id: "recent", label: "最近" },
 	{ id: "all", label: "全部目录" },
@@ -60,11 +59,6 @@ function unavailableMessage({
 }: {
 	filter: JianyingFilterLabFilterSummary;
 }) {
-	if (filter.cacheStatus === "uncached") {
-		return filter.downloadable
-			? `「${filter.title}」尚未下载，点击卡片右侧的下载按钮获取`
-			: `在剪映中使用一次「${filter.title}」后，返回这里重新扫描`;
-	}
 	if (filter.cacheStatus === "partial") {
 		return `「${filter.title}」的本地缓存版本不完整或已经过期`;
 	}
@@ -110,7 +104,6 @@ function filterMatchesCatalogView({
 	view: CatalogView;
 }) {
 	if (view === "available") return filter.available;
-	if (view === "cached") return filter.cacheStatus !== "uncached";
 	return true;
 }
 
@@ -165,8 +158,6 @@ export function JianyingFilterLab({
 		categories,
 		error,
 		refresh,
-		download,
-		downloading,
 	} = useJianyingFilterLab();
 	const [query, setQuery] = useState("");
 	const [catalogView, setCatalogView] = useState<CatalogView>("available");
@@ -359,7 +350,7 @@ export function JianyingFilterLab({
 		}
 		const api = window.electronAPI?.jianyingFilterLab;
 		if (!api) {
-			toast.error("滤镜实验室仅在 QCut 桌面版中可用");
+			toast.error("滤镜实验室仅在 Offcut 桌面版中可用");
 			return;
 		}
 		setLoadingResourceId(filter.resourceId);
@@ -515,12 +506,8 @@ export function JianyingFilterLab({
 								filter={filter}
 								loading={loadingResourceId === filter.resourceId}
 								favorite={favoriteIds.has(filter.resourceId)}
-								downloading={downloading.has(filter.resourceId)}
 								onApply={({ filter: selectedFilter }) =>
 									void applyFilter({ filter: selectedFilter })
-								}
-								onDownload={({ filter: selectedFilter }) =>
-									void download({ resourceId: selectedFilter.resourceId })
 								}
 								onToggleFavorite={({ filter: selectedFilter }) =>
 									toggleFavorite({

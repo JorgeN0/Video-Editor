@@ -46,6 +46,7 @@ import { appendStickerInputArgs } from "./ffmpeg-sticker-input";
 import { buildStickerFilterGraph } from "./ffmpeg/sticker-filter-graph";
 import { alphaDecoderInputArgs } from "./ffmpeg/video-alpha";
 import { buildAssAlphaLayer } from "./ffmpeg/ass-alpha-layer";
+import { escapeFfmpegFilterPath } from "./ffmpeg/color-lut-file";
 
 /**
  * Object options for FFmpeg arg generation.
@@ -111,14 +112,6 @@ function normalizeConcatPath(filePath: string): string {
 	return filePath.replace(/\\/g, "/").replace(/'/g, "'\\''");
 }
 
-function escapeFilterPath(filePath: string): string {
-	return filePath
-		.replace(/\\/g, "/")
-		.replace(/'/g, "\\'")
-		.replace(/:/g, "\\:")
-		.replace(/([,;[\]])/g, "\\$1");
-}
-
 /** The platform fonts folder libass falls back to; see ass-fonts-dir.ts. */
 export function assFontsDirectory(): string | undefined {
 	return platformAssFontsDirectory();
@@ -130,7 +123,7 @@ export function assFontsDirectory(): string | undefined {
  */
 function assFontsDirSuffix(directory?: string): string {
 	const resolved = directory ?? assFontsDirectory();
-	return resolved ? `:fontsdir='${escapeFilterPath(resolved)}'` : "";
+	return resolved ? `:fontsdir='${escapeFfmpegFilterPath(resolved)}'` : "";
 }
 
 interface ResolvedTextAssLayer {
@@ -497,14 +490,14 @@ function buildCanonicalVisualFilters({
 			throw new Error(`ASS text overlay file not found: ${layer.path}`);
 		}
 		const overlayLabel = `visual_text_ass_${index}`;
-		const assFilter = `ass=filename='${escapeFilterPath(layer.path)}'${fontsDirSuffix}`;
+		const assFilter = `ass=filename='${escapeFfmpegFilterPath(layer.path)}'${fontsDirSuffix}`;
 		if (layer.blendMode !== "normal") {
 			const rgbAssPath = path.join(inputDir, `${overlayLabel}.rgb.ass`);
 			filterSteps.push(
 				...buildAssAlphaLayer({
 					sourcePath: layer.path,
 					rgbAssPath,
-					assFilter: `ass=filename='${escapeFilterPath(rgbAssPath)}'${fontsDirSuffix}`,
+					assFilter: `ass=filename='${escapeFfmpegFilterPath(rgbAssPath)}'${fontsDirSuffix}`,
 					outputLabel: overlayLabel,
 					blendMode: layer.blendMode,
 					width,
@@ -887,7 +880,7 @@ function buildCompositeEncodeArgs(
 			}
 			const overlayLabel = `text_ass_overlay_${index}`;
 			const outputLabel = `v_text_ass_${filterLabelIndex++}`;
-			const assFilter = `ass=filename='${escapeFilterPath(layer.path)}'${fontsDirSuffix}`;
+			const assFilter = `ass=filename='${escapeFfmpegFilterPath(layer.path)}'${fontsDirSuffix}`;
 			if (layer.blendMode === "normal") {
 				filterSteps.push(
 					`[${currentVideoLabel}]format=yuva444p,${assFilter}[${outputLabel}]`
@@ -898,7 +891,7 @@ function buildCompositeEncodeArgs(
 					...buildAssAlphaLayer({
 						sourcePath: layer.path,
 						rgbAssPath,
-						assFilter: `ass=filename='${escapeFilterPath(rgbAssPath)}'${fontsDirSuffix}`,
+						assFilter: `ass=filename='${escapeFfmpegFilterPath(rgbAssPath)}'${fontsDirSuffix}`,
 						outputLabel: overlayLabel,
 						blendMode: layer.blendMode,
 						width,

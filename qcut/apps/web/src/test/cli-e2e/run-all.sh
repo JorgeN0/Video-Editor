@@ -3,7 +3,7 @@
 #
 # Usage:
 #   bash apps/web/src/test/cli-e2e/run-all.sh
-#   QCUT_API_PORT=8765 bash apps/web/src/test/cli-e2e/run-all.sh
+#   QCUT_API_PORT=8795 bash apps/web/src/test/cli-e2e/run-all.sh
 #   bash apps/web/src/test/cli-e2e/run-all.sh 01 03    # run a subset
 
 set -euo pipefail

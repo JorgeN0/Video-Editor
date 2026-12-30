@@ -105,7 +105,7 @@ describe("Jianying timeline export", () => {
 		]);
 	});
 
-	it("keeps explicit QCut transitions in the QCut renderer", () => {
+	it("keeps explicit Offcut transitions in the Offcut renderer", () => {
 		const transitionValue = transition({
 			presetId: "jianying-local-traverse-3",
 			engine: "qcut",

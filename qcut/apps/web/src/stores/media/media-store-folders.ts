@@ -9,6 +9,7 @@
 
 import { debugLog, debugError } from "@/lib/debug/debug-config";
 import { storageService } from "@/lib/storage/storage-service";
+import { useFolderStore } from "@/stores/folder-store";
 import { saveTrackedMediaItem } from "./media-persistence-queue";
 import type { MediaItem } from "./media-store-types";
 import { DEFAULT_FOLDER_IDS } from "./media-store-types";
@@ -240,6 +241,11 @@ export function createFolderActions(
 				image: DEFAULT_FOLDER_IDS.IMAGES,
 			};
 
+			// Only older projects have the AI Generated folder
+			const hasAiFolder = useFolderStore
+				.getState()
+				.folders.some((f) => f.id === DEFAULT_FOLDER_IDS.AI_GENERATED);
+
 			let organizedCount = 0;
 			const updatedItems = mediaItems.map((item) => {
 				// Skip if already organized or ephemeral
@@ -256,7 +262,7 @@ export function createFolderActions(
 						source === "text2image" ||
 						source === "fal-ai" ||
 						source.startsWith("fal-"));
-				if (isAiGenerated) {
+				if (isAiGenerated && hasAiFolder) {
 					organizedCount++;
 					return { ...item, folderIds: [DEFAULT_FOLDER_IDS.AI_GENERATED] };
 				}

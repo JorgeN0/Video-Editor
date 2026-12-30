@@ -7,7 +7,7 @@ describe("sticker overlay plan", () => {
 			value: {
 				stickers: [
 					{
-						stickerId: "fluent-emoji:warning",
+						source: "warning.svg",
 						startTime: 2,
 						duration: 1.5,
 						x: 40,
@@ -32,7 +32,7 @@ describe("sticker overlay plan", () => {
 		});
 	});
 
-	test("requires one source and keeps fades inside the cue", () => {
+	test("requires a source and keeps fades inside the cue", () => {
 		expect(() =>
 			parseStickerOverlayPlan({
 				value: {
@@ -46,29 +46,13 @@ describe("sticker overlay plan", () => {
 					],
 				},
 			})
-		).toThrow("exactly one");
+		).toThrow("source");
 		expect(() =>
 			parseStickerOverlayPlan({
 				value: {
 					stickers: [
 						{
-							stickerId: "fluent-emoji:warning",
 							source: "warning.png",
-							startTime: 0,
-							duration: 1,
-							x: 0,
-							y: 0,
-						},
-					],
-				},
-			})
-		).toThrow("exactly one");
-		expect(() =>
-			parseStickerOverlayPlan({
-				value: {
-					stickers: [
-						{
-							stickerId: "fluent-emoji:warning",
 							startTime: 0,
 							duration: 0.5,
 							x: 0,

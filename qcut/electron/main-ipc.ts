@@ -9,8 +9,5 @@ export {
 	registerMainIpcHandlers,
 	refreshInstalledCliLauncher,
 	type MainIpcDeps,
-	type ReleaseNote,
 	type Logger,
-	FAL_CONTENT_TYPES,
-	FAL_DEFAULTS,
 } from "./main-ipc/index.js";

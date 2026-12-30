@@ -282,7 +282,7 @@ export async function createComposeProject({
 						assetDirectory: "assets",
 						requiresLocalFilterCache: resolved.lock.filters.length > 0,
 						renderCommand:
-							"qcut compose render --config compose.json --output final.mp4 --json",
+							"offcut compose render --config compose.json --output final.mp4 --json",
 						editorTimelineImportSupported: false,
 					},
 					null,

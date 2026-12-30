@@ -50,14 +50,12 @@ export async function withBeautyRuntimeSource<T>({
 	parent,
 	profile,
 	environment,
-	offline,
 	signal,
 	install,
 }: {
 	parent: string;
 	profile: Awaited<ReturnType<typeof beautyRuntimeProfile>>;
 	environment: NodeJS.ProcessEnv;
-	offline: boolean;
 	signal: AbortSignal;
 	install: (input: { sourceRoot: string }) => Promise<T>;
 }) {
@@ -69,7 +67,7 @@ export async function withBeautyRuntimeSource<T>({
 	}
 	const file = await sourceFile({
 		asset: beautyRuntimeAsset,
-		source: modelSource({ environment, offline, signal }),
+		source: modelSource({ environment, signal }),
 	});
 	signal.throwIfAborted();
 	const sourceRoot = await mkdtemp(path.join(parent, ".payload-"));

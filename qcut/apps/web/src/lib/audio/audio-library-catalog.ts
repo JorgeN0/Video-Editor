@@ -1,6 +1,5 @@
 import type { TranslationKey } from "@/lib/i18n";
 import type { SavedSound, SoundEffect } from "@/types/sounds";
-import { soundEffectsLabAssetUrl } from "./local-sound-effect-reference";
 
 export type AudioLibraryKind = "sound-effect" | "music";
 export type AudioLibrarySort = "downloads" | "rating" | "created" | "score";
@@ -131,7 +130,6 @@ export interface AudioLibraryCategory {
 	id: AudioLibraryCategoryId;
 	kind: AudioLibraryKind;
 	labelKey: TranslationKey;
-	query: string;
 	sort: AudioLibrarySort;
 	matchTags: readonly string[];
 }
@@ -141,7 +139,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-recommended",
 		kind: "music",
 		labelKey: "audioLibrary.category.recommended",
-		query: "instrumental background music",
 		sort: "rating",
 		matchTags: ["music"],
 	},
@@ -149,7 +146,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-popular",
 		kind: "music",
 		labelKey: "audioLibrary.category.popular",
-		query: "instrumental music",
 		sort: "downloads",
 		matchTags: ["music"],
 	},
@@ -157,7 +153,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-latest",
 		kind: "music",
 		labelKey: "audioLibrary.category.latest",
-		query: "instrumental music",
 		sort: "created",
 		matchTags: ["music"],
 	},
@@ -165,7 +160,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-instrumental",
 		kind: "music",
 		labelKey: "audioLibrary.category.instrumental",
-		query: "pure instrumental music no vocals",
 		sort: "score",
 		matchTags: ["instrumental", "纯音乐"],
 	},
@@ -173,7 +167,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-graduation",
 		kind: "music",
 		labelKey: "audioLibrary.category.graduation",
-		query: "uplifting graduation memories instrumental",
 		sort: "score",
 		matchTags: ["graduation", "毕业"],
 	},
@@ -181,7 +174,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-light",
 		kind: "music",
 		labelKey: "audioLibrary.category.light",
-		query: "light upbeat acoustic background music",
 		sort: "score",
 		matchTags: ["light", "轻快"],
 	},
@@ -189,7 +181,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-kpop",
 		kind: "music",
 		labelKey: "audioLibrary.category.kpop",
-		query: "kpop inspired instrumental dance",
 		sort: "downloads",
 		matchTags: ["kpop"],
 	},
@@ -197,7 +188,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-mandopop",
 		kind: "music",
 		labelKey: "audioLibrary.category.mandopop",
-		query: "mandopop chinese pop piano rnb instrumental",
 		sort: "downloads",
 		matchTags: ["mandopop", "chinese-pop", "华语"],
 	},
@@ -205,7 +195,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-travel",
 		kind: "music",
 		labelKey: "audioLibrary.category.travel",
-		query: "travel vlog uplifting instrumental",
 		sort: "score",
 		matchTags: ["travel", "旅行"],
 	},
@@ -213,7 +202,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-social",
 		kind: "music",
 		labelKey: "audioLibrary.category.social",
-		query: "short video trending upbeat music",
 		sort: "downloads",
 		matchTags: ["social", "短视频"],
 	},
@@ -221,7 +209,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-beat",
 		kind: "music",
 		labelKey: "audioLibrary.category.beat",
-		query: "rhythmic beat edit instrumental",
 		sort: "score",
 		matchTags: ["beat", "卡点"],
 	},
@@ -229,7 +216,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-winter",
 		kind: "music",
 		labelKey: "audioLibrary.category.winter",
-		query: "winter calm cozy instrumental",
 		sort: "score",
 		matchTags: ["winter", "冬天"],
 	},
@@ -237,7 +223,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-healing",
 		kind: "music",
 		labelKey: "audioLibrary.category.healing",
-		query: "healing relaxing ambient music",
 		sort: "rating",
 		matchTags: ["healing", "治愈"],
 	},
@@ -245,7 +230,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-dynamic",
 		kind: "music",
 		labelKey: "audioLibrary.category.dynamic",
-		query: "dynamic energetic instrumental",
 		sort: "score",
 		matchTags: ["dynamic", "动感"],
 	},
@@ -253,7 +237,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-vlog",
 		kind: "music",
 		labelKey: "audioLibrary.category.vlog",
-		query: "vlog background instrumental",
 		sort: "downloads",
 		matchTags: ["vlog"],
 	},
@@ -261,7 +244,6 @@ export const MUSIC_CATEGORIES = [
 		id: "music-emotional",
 		kind: "music",
 		labelKey: "audioLibrary.category.emotional",
-		query: "emotional cinematic instrumental",
 		sort: "rating",
 		matchTags: ["emotional", "情绪"],
 	},
@@ -272,7 +254,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-recommended",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.recommended",
-		query: "video editing sound effect",
 		sort: "rating",
 		matchTags: ["sound-effect"],
 	},
@@ -280,7 +261,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-popular",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.popular",
-		query: "sound effect",
 		sort: "downloads",
 		matchTags: ["sound-effect"],
 	},
@@ -288,7 +268,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-latest",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.latest",
-		query: "sound effect",
 		sort: "created",
 		matchTags: ["sound-effect"],
 	},
@@ -296,7 +275,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-whoosh",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.whoosh",
-		query: "whoosh transition",
 		sort: "score",
 		matchTags: ["whoosh", "转场"],
 	},
@@ -304,7 +282,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-impact",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.impact",
-		query: "impact hit cinematic",
 		sort: "score",
 		matchTags: ["impact", "冲击"],
 	},
@@ -312,7 +289,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-ui",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.ui",
-		query: "interface click notification",
 		sort: "score",
 		matchTags: ["ui", "click", "notification", "提示"],
 	},
@@ -320,7 +296,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-comedy",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.comedy",
-		query: "cartoon comedy funny boing",
 		sort: "score",
 		matchTags: ["comedy", "cartoon", "综艺", "搞笑"],
 	},
@@ -328,7 +303,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-laugh",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.laugh",
-		query: "laugh laughter audience",
 		sort: "score",
 		matchTags: ["laugh", "笑声"],
 	},
@@ -336,7 +310,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-magic",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.magic",
-		query: "magic sparkle chime game",
 		sort: "score",
 		matchTags: ["magic", "game", "sparkle", "魔法", "游戏"],
 	},
@@ -344,7 +317,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-tech",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.tech",
-		query: "mechanical keyboard typing machine",
 		sort: "score",
 		matchTags: ["tech", "mechanical", "机械"],
 	},
@@ -352,7 +324,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-foley",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.foley",
-		query: "foley movement object",
 		sort: "score",
 		matchTags: ["foley", "拟音"],
 	},
@@ -360,7 +331,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-nature",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.nature",
-		query: "nature ambience birds water wind",
 		sort: "rating",
 		matchTags: ["nature", "自然"],
 	},
@@ -368,7 +338,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-ambient",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.ambient",
-		query: "ambient atmosphere room tone",
 		sort: "rating",
 		matchTags: ["ambient", "环境"],
 	},
@@ -376,7 +345,6 @@ export const SOUND_EFFECT_CATEGORIES = [
 		id: "sfx-cinematic",
 		kind: "sound-effect",
 		labelKey: "audioLibrary.category.cinematic",
-		query: "cinematic trailer sound design",
 		sort: "downloads",
 		matchTags: ["cinematic", "电影"],
 	},
@@ -394,10 +362,7 @@ export type AudioLibrarySectionId =
 	| "recent"
 	| "downloads"
 	| "project-audio"
-	| "project-recommended"
-	| "sound-effects-lab"
-	| "ai-music"
-	| "ai-voice";
+	| "project-recommended";
 
 export const DEFAULT_AUDIO_LIBRARY_CATEGORY_ID = "music-latest";
 
@@ -930,55 +895,6 @@ export const BUILT_IN_AUDIO: readonly SoundEffect[] = [
 	}),
 ] as const;
 
-const CHINESE_SEARCH_ALIASES: Readonly<Record<string, string>> = {
-	旅行: "travel vlog",
-	治愈: "healing relaxing",
-	冬天: "winter cozy",
-	毕业: "graduation memories",
-	轻快: "light upbeat",
-	卡点: "rhythmic beat",
-	动感: "dynamic energetic",
-	情绪: "emotional",
-	纯音乐: "instrumental",
-	转场: "whoosh transition",
-	冲击: "impact hit",
-	提示: "notification ui",
-	拟音: "foley",
-	自然: "nature ambience",
-	环境: "ambient atmosphere",
-	韩流: "kpop dance",
-	流行: "pop social",
-	华语: "mandopop chinese pop",
-	周杰伦: "mandopop piano rnb chinese pop",
-	国风流行: "mandopop chinese pop instrumental",
-	雨声: "rain ambient",
-	森林: "forest nature",
-	脚步: "footstep foley",
-	翻页: "page paper foley",
-	快门: "camera shutter",
-	综艺: "comedy",
-	搞笑: "comedy",
-	笑声: "laugh",
-	爆笑: "laugh",
-	魔法: "magic",
-	游戏: "game",
-	机械: "mechanical",
-	响指: "snap",
-	热梗: "meme",
-};
-
-export function translateAudioSearchQuery({
-	query,
-}: {
-	query: string;
-}): string {
-	let translated = query.trim();
-	for (const [chinese, english] of Object.entries(CHINESE_SEARCH_ALIASES)) {
-		translated = translated.replaceAll(chinese, ` ${english} `);
-	}
-	return translated.trim().replaceAll(/\s+/g, " ");
-}
-
 export function findAudioLibraryCategory({
 	categoryId,
 }: {
@@ -1063,11 +979,7 @@ export function restoreSavedAudio({
 }): SoundEffect {
 	// Download-only saved sounds must stay playable, so fall back to the
 	// download URL when no preview URL was persisted.
-	const audioUrl = savedSound.soundEffectsLab?.asset
-		? soundEffectsLabAssetUrl({
-				objectKey: savedSound.soundEffectsLab.asset.objectKey,
-			})
-		: (savedSound.previewUrl ?? savedSound.downloadUrl ?? "");
+	const audioUrl = savedSound.previewUrl ?? savedSound.downloadUrl ?? "";
 	return {
 		id: savedSound.id,
 		name: savedSound.name,
@@ -1076,7 +988,7 @@ export function restoreSavedAudio({
 		previewUrl: audioUrl || undefined,
 		downloadUrl: savedSound.downloadUrl,
 		duration: savedSound.duration,
-		filesize: savedSound.soundEffectsLab?.asset?.byteSize ?? 0,
+		filesize: 0,
 		type: audioUrl.endsWith(".ogg") ? "audio/ogg" : "audio/mpeg",
 		channels: 0,
 		bitrate: 0,
@@ -1101,7 +1013,5 @@ export function restoreSavedAudio({
 		moods: savedSound.moods,
 		scenes: savedSound.scenes,
 		loopable: savedSound.loopable,
-		checksumSha256: savedSound.soundEffectsLab?.asset?.checksumSha256,
-		soundEffectsLab: savedSound.soundEffectsLab,
 	};
 }

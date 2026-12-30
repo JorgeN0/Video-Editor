@@ -257,7 +257,7 @@ describe("JianYing draft metadata fidelity", () => {
 			{
 				code: "UNSUPPORTED_MEDIA_FEATURE",
 				message:
-					"QCut template binding metadata is not represented in the draft.",
+					"Offcut template binding metadata is not represented in the draft.",
 			},
 			{
 				code: "UNSUPPORTED_MEDIA_FEATURE",
@@ -323,7 +323,7 @@ describe("JianYing draft metadata fidelity", () => {
 		expect(result.issues).toContainEqual({
 			code: "UNSUPPORTED_TRACK_METADATA",
 			message:
-				"Track main-top-track cannot retain its QCut main-track designation without changing render order.",
+				"Track main-top-track cannot retain its Offcut main-track designation without changing render order.",
 			severity: "warning",
 			trackId: topTrack.id,
 		});
@@ -358,7 +358,7 @@ describe("JianYing draft metadata fidelity", () => {
 		expect(result.issues).toContainEqual({
 			code: "UNSUPPORTED_TRACK_METADATA",
 			message:
-				"Track explicit-non-main-track is explicitly non-main in QCut but becomes the target draft's implicit main video track.",
+				"Track explicit-non-main-track is explicitly non-main in Offcut but becomes the target draft's implicit main video track.",
 			severity: "warning",
 			trackId: track.id,
 		});
@@ -475,7 +475,7 @@ describe("JianYing draft metadata fidelity", () => {
 			expect.objectContaining({
 				code: "UNSUPPORTED_MEDIA_FEATURE",
 				elementId: element.id,
-				message: "Advanced QCut audio processing is not mapped yet.",
+				message: "Advanced Offcut audio processing is not mapped yet.",
 				severity: "error",
 			})
 		);

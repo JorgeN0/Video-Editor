@@ -54,7 +54,7 @@ export function createExtraEditorCommands({
 		f(
 			"--foreground",
 			"boolean",
-			"Focus QCut and use native Electron input instead of background input",
+			"Focus Offcut and use native Electron input instead of background input",
 			{ default: false }
 		),
 	];
@@ -85,54 +85,8 @@ export function createExtraEditorCommands({
 				}),
 			],
 			[
-				"qcut editor demo run --plan promo.json --record demo.mp4 --speed 1.5 --skip-idle --json",
+				"offcut editor demo run --plan promo.json --record demo.mp4 --speed 1.5 --skip-idle --json",
 			]
-		),
-		// ── Auth ──
-		"editor:auth:token": ed(
-			"editor:auth:token",
-			"Auth: Get or set the current auth token",
-			[
-				f(
-					"--from-stdin",
-					"boolean",
-					"Set the token from a hidden prompt (TTY) or stdin (pipe) so it never appears in argv",
-					{ default: false }
-				),
-				f("--set", "string", "Set token to this value (prefer --from-stdin)"),
-				f("--reveal", "boolean", "Show full token (default: masked)", {
-					default: false,
-				}),
-			],
-			[
-				"qcut-pipeline editor:auth:token --json",
-				"qcut-pipeline editor:auth:token --from-stdin --json",
-				"qcut-pipeline editor:auth:token --reveal --json",
-				"qcut-pipeline editor:auth:token --set <token> --json",
-			]
-		),
-		"editor:auth:activate": ed(
-			"editor:auth:activate",
-			"Auth: Set token and activate license on this device",
-			[
-				f(
-					"--from-stdin",
-					"boolean",
-					"Read the token from a hidden prompt (TTY) or stdin (pipe)",
-					{ default: false }
-				),
-				f("--token", "string", "Auth token (prefer --from-stdin)"),
-			],
-			[
-				"qcut-pipeline editor:auth:activate --from-stdin --json",
-				"qcut-pipeline editor:auth:activate --token <token> --json",
-			]
-		),
-		"editor:auth:logout": ed(
-			"editor:auth:logout",
-			"Auth: Clear the current auth token",
-			[],
-			["qcut-pipeline editor:auth:logout --json"]
 		),
 		"editor:health": ed("editor:health", "Check editor connectivity", [
 			f("--status-only", "boolean", "Return compact status output", {
@@ -142,26 +96,6 @@ export function createExtraEditorCommands({
 				default: false,
 			}),
 		]),
-
-		// ── QCut's own updates ──
-		"editor:updates:status": ed(
-			"editor:updates:status",
-			"QCut's own updates: paused or not, and any version on offer or downloaded",
-			[],
-			["qcut editor updates status --json"]
-		),
-		"editor:updates:pause": ed(
-			"editor:updates:pause",
-			"Hold QCut's updates back: nothing downloads, and nothing installs when QCut quits",
-			[],
-			["qcut editor updates pause --json"]
-		),
-		"editor:updates:resume": ed(
-			"editor:updates:resume",
-			"Let QCut's updates download and install on quit again",
-			[],
-			["qcut editor updates resume --json"]
-		),
 
 		// ── UI ──
 		"editor:ui:switch-panel": ed(
@@ -179,31 +113,20 @@ export function createExtraEditorCommands({
 						"effects",
 						"transitions",
 						"filters",
-						"text2image",
 						"nano-edit",
-						"ai",
-						"sounds",
 						"segmentation",
 						"remotion",
 						"pty",
 						"word-timeline",
 						"project-folder",
-						"upscale",
-						"moyin",
 						"properties",
 						"export",
-						"api-keys",
 						"captions",
 						"adjustments",
 						"templates",
-						"ai-chat",
 						"hyperframes",
 						"search",
-						"digital-human",
 					],
-				}),
-				f("--tab", "string", "Inner tab (for moyin panel)", {
-					enum: ["overview", "characters", "scenes", "shots", "generate"],
 				}),
 			]
 		),
@@ -218,7 +141,7 @@ export function createExtraEditorCommands({
 					"Capture all pointer/mouse events for debugging"
 				),
 			],
-			["qcut-pipeline editor:ui:context-menu --element-id <id> --verbose"]
+			["offcut-pipeline editor:ui:context-menu --element-id <id> --verbose"]
 		),
 		"editor:ui:wait": ed(
 			"editor:ui:wait",
@@ -235,7 +158,7 @@ export function createExtraEditorCommands({
 				}),
 			],
 			[
-				'qcut-pipeline editor ui wait --text "Auto-saved" --timeout-ms 5000 --json',
+				'offcut-pipeline editor ui wait --text "Auto-saved" --timeout-ms 5000 --json',
 			]
 		),
 		"editor:snapshot": ed(
@@ -248,8 +171,8 @@ export function createExtraEditorCommands({
 				f("--depth", "number", "Maximum DOM traversal depth"),
 			],
 			[
-				"qcut-pipeline editor:snapshot --json",
-				"qcut-pipeline editor:snapshot --interactive --depth 2 --json",
+				"offcut-pipeline editor:snapshot --json",
+				"offcut-pipeline editor:snapshot --interactive --depth 2 --json",
 			]
 		),
 		"editor:snapshot:click": ed(
@@ -260,7 +183,7 @@ export function createExtraEditorCommands({
 					required: true,
 				}),
 			],
-			["qcut-pipeline editor:snapshot:click --ref @e12 --json"]
+			["offcut-pipeline editor:snapshot:click --ref @e12 --json"]
 		),
 		"editor:snapshot:fill": ed(
 			"editor:snapshot:fill",
@@ -271,7 +194,7 @@ export function createExtraEditorCommands({
 				}),
 				f("--text", "string", "Text value to enter", { required: true }),
 			],
-			['qcut-pipeline editor:snapshot:fill --ref @e12 --text "hello" --json']
+			['offcut-pipeline editor:snapshot:fill --ref @e12 --text "hello" --json']
 		),
 		"editor:snapshot:select": ed(
 			"editor:snapshot:select",
@@ -284,7 +207,9 @@ export function createExtraEditorCommands({
 					required: true,
 				}),
 			],
-			['qcut-pipeline editor:snapshot:select --ref @e12 --value "720p" --json']
+			[
+				'offcut-pipeline editor:snapshot:select --ref @e12 --value "720p" --json',
+			]
 		),
 		"editor:snapshot:check": ed(
 			"editor:snapshot:check",
@@ -298,8 +223,8 @@ export function createExtraEditorCommands({
 				}),
 			],
 			[
-				"qcut-pipeline editor:snapshot:check --ref @e12 --checked --json",
-				"qcut-pipeline editor:snapshot:check --ref @e12 --no-checked --json",
+				"offcut-pipeline editor:snapshot:check --ref @e12 --checked --json",
+				"offcut-pipeline editor:snapshot:check --ref @e12 --no-checked --json",
 			]
 		),
 		"editor:pointer:swarm": ed(
@@ -316,23 +241,23 @@ export function createExtraEditorCommands({
 				windowIdFlag,
 			],
 			[
-				`qcut editor pointer swarm --data '[{"pointerId":"Cut","x":100,"y":200},{"pointerId":"Mix","x":420,"y":320}]' --json`,
+				`offcut editor pointer swarm --data '[{"pointerId":"Cut","x":100,"y":200},{"pointerId":"Mix","x":420,"y":320}]' --json`,
 			]
 		),
 		"editor:pointer:move": ed(
 			"editor:pointer:move",
-			"Move the visible Agent pointer without activating QCut by default",
+			"Move the visible Agent pointer without activating Offcut by default",
 			pointerTargetFlags(),
 			[
-				"qcut-pipeline editor:pointer:move --ref @e12 --json",
-				"qcut-pipeline editor:pointer:move --x 640 --y 360 --json",
+				"offcut-pipeline editor:pointer:move --ref @e12 --json",
+				"offcut-pipeline editor:pointer:move --x 640 --y 360 --json",
 			]
 		),
 		"editor:pointer:hover": ed(
 			"editor:pointer:hover",
 			"Move the Agent pointer and settle long enough to trigger hover UI",
 			pointerTargetFlags(),
-			["qcut-pipeline editor:pointer:hover --ref @e12 --json"]
+			["offcut-pipeline editor:pointer:hover --ref @e12 --json"]
 		),
 		"editor:pointer:click": ed(
 			"editor:pointer:click",
@@ -358,23 +283,23 @@ export function createExtraEditorCommands({
 				),
 			],
 			[
-				"qcut-pipeline editor:pointer:click --ref @e12 --force --json",
-				"qcut editor pointer click --ref @e12 --modifiers shift --force --json",
-				"qcut editor pointer click --ref @e12 --click-count 3 --force --json",
-				"qcut editor pointer click --ref @e12 --duration-ms 0 --hold-ms 0 --force --json",
+				"offcut-pipeline editor:pointer:click --ref @e12 --force --json",
+				"offcut editor pointer click --ref @e12 --modifiers shift --force --json",
+				"offcut editor pointer click --ref @e12 --click-count 3 --force --json",
+				"offcut editor pointer click --ref @e12 --duration-ms 0 --hold-ms 0 --force --json",
 			]
 		),
 		"editor:pointer:double-click": ed(
 			"editor:pointer:double-click",
 			"Double-click with real Electron input events",
 			pointerTargetFlags(),
-			["qcut-pipeline editor:pointer:double-click --ref @e12 --force --json"]
+			["offcut-pipeline editor:pointer:double-click --ref @e12 --force --json"]
 		),
 		"editor:pointer:right-click": ed(
 			"editor:pointer:right-click",
 			"Open a context menu with a real right-click sequence",
 			pointerTargetFlags(),
-			["qcut-pipeline editor:pointer:right-click --ref @e12 --force --json"]
+			["offcut-pipeline editor:pointer:right-click --ref @e12 --force --json"]
 		),
 		"editor:pointer:drag": ed(
 			"editor:pointer:drag",
@@ -447,14 +372,14 @@ export function createExtraEditorCommands({
 				f(
 					"--foreground",
 					"boolean",
-					"Focus QCut and use native Electron input instead of background input",
+					"Focus Offcut and use native Electron input instead of background input",
 					{ default: false }
 				),
 			],
 			[
-				"qcut-pipeline editor:pointer:drag --from-ref @e12 --to-ref @e27 --force --json",
-				"qcut-pipeline editor:pointer:drag --from-x 400 --from-y 700 --to-x 700 --to-y 700 --force --json",
-				"qcut editor pointer drag --from testid:media-item --to testid:timeline-track --dnd html5 --force --json",
+				"offcut-pipeline editor:pointer:drag --from-ref @e12 --to-ref @e27 --force --json",
+				"offcut-pipeline editor:pointer:drag --from-x 400 --from-y 700 --to-x 700 --to-y 700 --force --json",
+				"offcut editor pointer drag --from testid:media-item --to testid:timeline-track --dnd html5 --force --json",
 			]
 		),
 		"editor:pointer:wait-for": ed(
@@ -470,7 +395,7 @@ export function createExtraEditorCommands({
 					default: 100,
 				}),
 			],
-			["qcut editor pointer wait-for --target panel.text --json"]
+			["offcut editor pointer wait-for --target panel.text --json"]
 		),
 		"editor:pointer:scroll": ed(
 			"editor:pointer:scroll",
@@ -480,23 +405,23 @@ export function createExtraEditorCommands({
 				f("--delta-x", "number", "Horizontal wheel delta"),
 				f("--delta-y", "number", "Vertical wheel delta"),
 			],
-			["qcut-pipeline editor:pointer:scroll --delta-y 400 --json"]
+			["offcut-pipeline editor:pointer:scroll --delta-y 400 --json"]
 		),
 		"editor:pointer:hide": ed(
 			"editor:pointer:hide",
 			"Hide one named cursor or clear all cursors if no name is given",
 			[pointerIdFlag, windowIdFlag],
-			["qcut-pipeline editor:pointer:hide --json"]
+			["offcut-pipeline editor:pointer:hide --json"]
 		),
 		"editor:windows": ed(
 			"editor:windows",
-			"List open QCut windows with ids, titles, focus, visibility, and bounds for --window-id",
+			"List open Offcut windows with ids, titles, focus, visibility, and bounds for --window-id",
 			[],
-			["qcut editor windows --json"]
+			["offcut editor windows --json"]
 		),
 		"editor:windows:focus": ed(
 			"editor:windows:focus",
-			"Bring a QCut window to the front (restores it when minimized or hidden)",
+			"Bring an Offcut window to the front (restores it when minimized or hidden)",
 			[
 				f(
 					"--window-id",
@@ -505,15 +430,15 @@ export function createExtraEditorCommands({
 				),
 			],
 			[
-				"qcut editor windows focus --json",
-				"qcut editor windows focus --window-id 2 --json",
+				"offcut editor windows focus --json",
+				"offcut editor windows focus --window-id 2 --json",
 			]
 		),
 		"editor:pointer:state": ed(
 			"editor:pointer:state",
 			"Read the Agent pointer overlay state: position, action, pressed button, input mode",
 			[pointerIdFlag, windowIdFlag],
-			["qcut editor pointer state --json"]
+			["offcut editor pointer state --json"]
 		),
 		"editor:pointer:drop-files": ed(
 			"editor:pointer:drop-files",
@@ -541,7 +466,7 @@ export function createExtraEditorCommands({
 				}),
 			],
 			[
-				"qcut editor pointer drop-files --files ./clip.mp4,./cover.png --target panel.media --force --json",
+				"offcut editor pointer drop-files --files ./clip.mp4,./cover.png --target panel.media --force --json",
 			]
 		),
 		"editor:pointer:hit-test": ed(
@@ -559,8 +484,8 @@ export function createExtraEditorCommands({
 				}),
 			],
 			[
-				"qcut editor pointer hit-test --x 388 --y 879 --json",
-				"qcut editor pointer hit-test --target timeline.playhead --json",
+				"offcut editor pointer hit-test --x 388 --y 879 --json",
+				"offcut editor pointer hit-test --target timeline.playhead --json",
 			]
 		),
 		"editor:pointer:sequence": ed(
@@ -595,8 +520,8 @@ export function createExtraEditorCommands({
 				}),
 			],
 			[
-				`qcut editor pointer sequence --actions '[{"action":"batch","steps":[{"action":"click","pointerId":"Music","x":80,"y":240},{"action":"fill","pointerId":"Cue","x":400,"y":300,"text":"Take 2"}]}]' --force --json`,
-				"qcut-pipeline editor pointer sequence --actions @demo-actions.json --record demo.mp4 --json",
+				`offcut editor pointer sequence --actions '[{"action":"batch","steps":[{"action":"click","pointerId":"Music","x":80,"y":240},{"action":"fill","pointerId":"Cue","x":400,"y":300,"text":"Take 2"}]}]' --force --json`,
+				"offcut-pipeline editor pointer sequence --actions @demo-actions.json --record demo.mp4 --json",
 			]
 		),
 		"editor:keyboard:press": ed(
@@ -646,7 +571,7 @@ export function createExtraEditorCommands({
 				}),
 			],
 			[
-				"qcut-pipeline editor:diff:snapshot --before before.json --after after.json --json",
+				"offcut-pipeline editor:diff:snapshot --before before.json --after after.json --json",
 			]
 		),
 		"editor:diff:screenshot": ed(
@@ -667,8 +592,8 @@ export function createExtraEditorCommands({
 				),
 			],
 			[
-				"qcut-pipeline editor:diff:screenshot --before before.png --after after.png --json",
-				"qcut-pipeline editor:diff:screenshot --before a.png --after b.png --threshold 20 --json",
+				"offcut-pipeline editor:diff:screenshot --before before.png --after after.png --json",
+				"offcut-pipeline editor:diff:screenshot --before a.png --after b.png --threshold 20 --json",
 			]
 		),
 		"editor:session:save": ed(
@@ -689,8 +614,8 @@ export function createExtraEditorCommands({
 				f("--tab", "string", "Tab override for the saved session"),
 			],
 			[
-				"qcut-pipeline editor:session:save --session-name my-edit-session --project-id <id> --json",
-				"qcut-pipeline editor:session:save --resume my-edit-session --json",
+				"offcut-pipeline editor:session:save --session-name my-edit-session --project-id <id> --json",
+				"offcut-pipeline editor:session:save --resume my-edit-session --json",
 			]
 		),
 		"editor:session:load": ed(
@@ -698,7 +623,7 @@ export function createExtraEditorCommands({
 			"Load a saved CLI session state",
 			[f("--session-name", "string", "Saved session name", { required: true })],
 			[
-				"qcut-pipeline editor:session:load --session-name my-edit-session --json",
+				"offcut-pipeline editor:session:load --session-name my-edit-session --json",
 			]
 		),
 
@@ -706,7 +631,7 @@ export function createExtraEditorCommands({
 			"editor:session:list",
 			"List all saved CLI sessions",
 			[],
-			["qcut-pipeline editor:session:list --json"]
+			["offcut-pipeline editor:session:list --json"]
 		),
 		"editor:session:delete": ed(
 			"editor:session:delete",
@@ -717,19 +642,19 @@ export function createExtraEditorCommands({
 				}),
 			],
 			[
-				"qcut-pipeline editor:session:delete --session-name my-edit-session --json",
+				"offcut-pipeline editor:session:delete --session-name my-edit-session --json",
 			]
 		),
 
 		// ── Screenshot ──
 		"editor:screenshot:capture": ed(
 			"editor:screenshot:capture",
-			"Take a screenshot of QCut window",
+			"Take a screenshot of Offcut window",
 			[
 				f(
 					"--filename",
 					"string",
-					"File name inside QCut's recordings folder (~/Movies/QCut Recordings)"
+					"File name inside Offcut's recordings folder (~/Movies/Offcut Recordings)"
 				),
 				f(
 					"--output",

@@ -32,7 +32,7 @@ vi.mock("electron", () => ({
 vi.mock("../jianying-text/jianying-text-private-archive.js", () => ({
 	ensureQCutJianyingTextPrivateArchive: vi.fn(async () => {
 		throw new Error(
-			"QCut 尚未建立花字私有备份，且没有找到可导入的剪映花字缓存。"
+			"Offcut 尚未建立花字私有备份，且没有找到可导入的剪映花字缓存。"
 		);
 	}),
 }));
@@ -321,10 +321,9 @@ describe("Jianying text style lab IPC", () => {
 		);
 	});
 
-	it("serves a database cover through the QCut private cache", async () => {
+	it("serves a previously cached cover through the Offcut private cache", async () => {
 		const context = createWindowContext();
 		const entry = createRuntimeEntry();
-		const sourceUrl = "https://p3-heycan-jy-sign.byteimg.com/cover.png";
 		const readCachedCover = vi.fn(async () => ({
 			bytes: Buffer.from("cached-cover"),
 			mimeType: "image/png" as const,
@@ -339,7 +338,6 @@ describe("Jianying text style lab IPC", () => {
 			}),
 			resolveMetadata: async () => new Map(),
 			resolveOwnership: async () => new Map(),
-			resolveCoverUrls: async () => new Map([[entry.styleId, sourceUrl]]),
 			readCachedCover,
 		});
 
@@ -350,20 +348,19 @@ describe("Jianying text style lab IPC", () => {
 			styleId: entry.styleId,
 			hasCover: true,
 		});
-		expect(JSON.stringify(listed)).not.toContain(sourceUrl);
 
 		const cover = (await getHandler({
 			channel: JIANYING_TEXT_STYLE_LAB_COVER_CHANNEL,
 		})(context.event, {
 			styleId: entry.styleId,
 		})) as JianyingTextStyleLabCoverResult;
-		expect(readCachedCover).toHaveBeenCalledWith({ entry, sourceUrl });
+		expect(readCachedCover).toHaveBeenCalledWith({ entry });
 		expect(Array.from(cover.bytes)).toEqual(
 			Array.from(Buffer.from("cached-cover"))
 		);
 	});
 
-	it("generates a cover when the catalog has no image", async () => {
+	it("generates a cover when the package has no image", async () => {
 		const context = createWindowContext();
 		const entry = createRuntimeEntry();
 		const readGeneratedCover = vi.fn(async () => ({
@@ -380,7 +377,6 @@ describe("Jianying text style lab IPC", () => {
 			}),
 			resolveMetadata: async () => new Map(),
 			resolveOwnership: async () => new Map(),
-			resolveCoverUrls: async () => new Map(),
 			readGeneratedCover,
 		});
 
@@ -395,12 +391,11 @@ describe("Jianying text style lab IPC", () => {
 		expect(readGeneratedCover).toHaveBeenCalledWith({ entry });
 	});
 
-	it("generates a cover when the database cover cannot be cached", async () => {
+	it("generates a cover when no cover is cached", async () => {
 		const context = createWindowContext();
 		const entry = createRuntimeEntry();
-		const sourceUrl = "https://p3-heycan-jy-sign.byteimg.com/cover.png";
 		const readCachedCover = vi.fn(async () => {
-			throw new Error("remote cover timed out");
+			throw new Error("not cached");
 		});
 		const readGeneratedCover = vi.fn(async () => ({
 			bytes: Buffer.from("generated-cover"),
@@ -416,7 +411,6 @@ describe("Jianying text style lab IPC", () => {
 			}),
 			resolveMetadata: async () => new Map(),
 			resolveOwnership: async () => new Map(),
-			resolveCoverUrls: async () => new Map([[entry.styleId, sourceUrl]]),
 			readCachedCover,
 			readGeneratedCover,
 		});
@@ -427,7 +421,7 @@ describe("Jianying text style lab IPC", () => {
 			styleId: entry.styleId,
 		})) as JianyingTextStyleLabCoverResult;
 
-		expect(readCachedCover).toHaveBeenCalledWith({ entry, sourceUrl });
+		expect(readCachedCover).toHaveBeenCalledWith({ entry });
 		expect(readGeneratedCover).toHaveBeenCalledWith({ entry });
 		expect(Array.from(cover.bytes)).toEqual(
 			Array.from(Buffer.from("generated-cover"))
@@ -526,7 +520,6 @@ describe("Jianying text style lab IPC", () => {
 					],
 				]),
 			resolveOwnership: async () => new Map(),
-			resolveCoverUrls: async () => new Map(),
 		});
 
 		const listed = (await getHandler({
@@ -696,7 +689,6 @@ describe("Jianying text style lab IPC", () => {
 					],
 				]),
 			resolveOwnership,
-			resolveCoverUrls: async () => new Map(),
 		});
 
 		const listed = (await getHandler({

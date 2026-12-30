@@ -94,7 +94,7 @@ function privateRuntimeRoot(): string {
 		os.homedir(),
 		"Library",
 		"Application Support",
-		"QCut",
+		"Offcut",
 		"PrivateRuntimes",
 		"JianyingTransition",
 		"current"
@@ -251,7 +251,7 @@ async function selectRuntimeRoot({
 		.join("；");
 	return {
 		runtimeRootPath: null,
-		error: details || "本机剪映运行时与当前 QCut bridge ABI 不兼容。",
+		error: details || "本机剪映运行时与当前 Offcut bridge ABI 不兼容。",
 	};
 }
 
@@ -455,7 +455,9 @@ export function buildJianyingRuntimeStatus({
 				!isAiGeneration && runtimeReady && packagePaths.has(transition.id),
 			runtimeKind: transition.runtimeKind,
 			...(isAiGeneration
-				? { reason: "此效果需要 QCut AI 首尾帧生成，不使用本机双输入转场桥。" }
+				? {
+						reason: "此效果需要 Offcut AI 首尾帧生成，不使用本机双输入转场桥。",
+					}
 				: {}),
 		};
 	});
@@ -489,14 +491,15 @@ export function buildJianyingRuntimeStatus({
 		return {
 			...base,
 			state: "bridge-missing",
-			message: "QCut 本机转场桥未构建。",
+			message: "Offcut 本机转场桥未构建。",
 		};
 	}
 	if (!runtimeRootPath) {
 		return {
 			...base,
 			state: "runtime-incompatible",
-			message: runtimeError || "本机剪映运行时与当前 QCut bridge ABI 不兼容。",
+			message:
+				runtimeError || "本机剪映运行时与当前 Offcut bridge ABI 不兼容。",
 		};
 	}
 	if (availableCount < LOCAL_RENDER_TRANSITIONS.length) {

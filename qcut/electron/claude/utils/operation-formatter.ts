@@ -371,7 +371,7 @@ export function formatOperationForTerminal({
 		if (!notification) {
 			return null;
 		}
-		return `[QCut] ${formatTimeOfDay({ timestamp: notification.timestamp })} - ${notification.summary}`;
+		return `[Offcut] ${formatTimeOfDay({ timestamp: notification.timestamp })} - ${notification.summary}`;
 	} catch {
 		return null;
 	}

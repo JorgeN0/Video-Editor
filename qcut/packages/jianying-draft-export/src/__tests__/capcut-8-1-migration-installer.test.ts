@@ -28,7 +28,7 @@ const DRAFT_ID = "11111111-2222-4333-8444-555555555555";
 const PLACEHOLDER_ID = "66666666-7777-4888-8999-AAAAAAAAAAAA";
 const PROJECT_ID = "AAAAAAAA-BBBB-4CCC-8DDD-EEEEEEEEEEEE";
 const TIMELINE_ID = "99999999-8888-4777-8666-555555555555";
-const DRAFT_FOLDER_NAME = "QCut-install-11111111";
+const DRAFT_FOLDER_NAME = "Offcut-install-11111111";
 const STORE_DIRECTORY_NAME = "com.lveditor.draft";
 const MANIFEST_FILE_NAME = "qcut-capcut-migration-manifest.json";
 const LOCK_FILE_NAME = ".qcut-capcut-migration-install.lock";
@@ -123,7 +123,7 @@ async function createBundleFixture({
 	};
 	const contentBytes = Buffer.from(JSON.stringify(content), "utf8");
 	const videoBytes = Buffer.from("verified-video-asset");
-	const lutBytes = Buffer.from("TITLE QCut Vivid\nLUT_3D_SIZE 2\n", "utf8");
+	const lutBytes = Buffer.from("TITLE Offcut Vivid\nLUT_3D_SIZE 2\n", "utf8");
 	const videoRelativePath = `${STORE_DIRECTORY_NAME}/${DRAFT_FOLDER_NAME}/assets/video/source.mov`;
 	const lutRelativePath = `${STORE_DIRECTORY_NAME}/${DRAFT_FOLDER_NAME}/assets/lut/qcut-vivid.cube`;
 	const timelineMaterialsSize =
@@ -133,7 +133,7 @@ async function createBundleFixture({
 		createdAtMicroseconds: 1_700_000_000_000_000,
 		draftFolderName: DRAFT_FOLDER_NAME,
 		draftId: DRAFT_ID,
-		draftName: "QCut migration install",
+		draftName: "Offcut migration install",
 		durationMicroseconds: 3_000_000,
 		finalBundleRootPath: sourceDraftStoreDirectory,
 		projectId: PROJECT_ID,

@@ -38,7 +38,7 @@ const privateRuntimeRoot = join(
 	homedir(),
 	"Library",
 	"Application Support",
-	"QCut",
+	"Offcut",
 	"PrivateRuntimes",
 	"JianyingFilter",
 	"current"
@@ -60,7 +60,7 @@ const evidenceDirectory =
 		homedir(),
 		"Library",
 		"Application Support",
-		"QCut",
+		"Offcut",
 		"Research",
 		"JianyingFilter",
 		"private-runtime-offline",
@@ -246,7 +246,7 @@ async function previewPixelCount({ page }: { page: Page }) {
 test.describe("Jianying Filter Lab private runtime", () => {
 	test.skip(
 		!enabled,
-		"Requires the QCut private runtime snapshot and portrait source"
+		"Requires the Offcut private runtime snapshot and portrait source"
 	);
 
 	// biome-ignore lint/correctness/noEmptyPattern: the test launches its own isolated Electron process.
@@ -293,7 +293,7 @@ test.describe("Jianying Filter Lab private runtime", () => {
 			await expect(lab).toBeVisible();
 			await expect(
 				lab.getByTestId("jianying-filter-runtime-status")
-			).toContainText("QCut 离线运行已就绪", { timeout: 120_000 });
+			).toContainText("Offcut 离线运行已就绪", { timeout: 120_000 });
 
 			const runtime = await page.evaluate(() =>
 				window.electronAPI?.jianyingFilterLab?.inspectLocalRuntime({

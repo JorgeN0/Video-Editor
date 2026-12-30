@@ -10,7 +10,7 @@ import {
 	encodeJianyingCompoundContent,
 } from "./support/jianying-11-3-compound-fixture.js";
 
-const TEXT_CONTENT = "QCut Plain 123 ";
+const TEXT_CONTENT = "Offcut Plain 123 ";
 const TEXT_DURATION_US = 3_000_000;
 
 interface CompoundFixture {

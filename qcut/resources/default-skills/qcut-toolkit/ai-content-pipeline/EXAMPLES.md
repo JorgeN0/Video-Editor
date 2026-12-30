@@ -4,7 +4,7 @@ This file contains YAML pipeline configuration examples for common workflows.
 
 ## Before Running Examples
 
-- In QCut app mode, configure keys in `Editor -> Settings -> API Keys`.
+- In Offcut app mode, configure keys in `Editor -> Settings -> API Keys`.
 - In standalone CLI mode, export required keys (for example `FAL_KEY`) first.
 - Run `aicp list-models` and choose models that are available in your current runtime.
 - Do not assume every documented model is enabled in every packaged/runtime build.
@@ -157,11 +157,11 @@ result = cmd_detailed_timeline_with_params(
 )
 ```
 
-### Video Analysis via HTTP API (QCut running)
+### Video Analysis via HTTP API (Offcut running)
 
 ```bash
 # Analyze video from file path — returns markdown timeline
-curl -X POST http://localhost:8765/api/claude/analyze/my-project \
+curl -X POST http://localhost:8795/api/claude/analyze/my-project \
   -H "Content-Type: application/json" \
   -d '{
     "source": { "type": "path", "filePath": "/Users/me/Downloads/video.mp4" },
@@ -170,7 +170,7 @@ curl -X POST http://localhost:8765/api/claude/analyze/my-project \
   }'
 
 # Analyze video from media panel by ID
-curl -X POST http://localhost:8765/api/claude/analyze/my-project \
+curl -X POST http://localhost:8795/api/claude/analyze/my-project \
   -H "Content-Type: application/json" \
   -d '{
     "source": { "type": "media", "mediaId": "media_dmlkZW8ubXA0" },
@@ -178,7 +178,7 @@ curl -X POST http://localhost:8765/api/claude/analyze/my-project \
   }'
 
 # Analyze video from timeline element
-curl -X POST http://localhost:8765/api/claude/analyze/my-project \
+curl -X POST http://localhost:8795/api/claude/analyze/my-project \
   -H "Content-Type: application/json" \
   -d '{
     "source": { "type": "timeline", "elementId": "element_abc123" },
@@ -186,7 +186,7 @@ curl -X POST http://localhost:8765/api/claude/analyze/my-project \
   }'
 
 # List available analysis models
-curl http://localhost:8765/api/claude/analyze/models
+curl http://localhost:8795/api/claude/analyze/models
 ```
 
 ### Video Analysis via Electron IPC (Frontend)
@@ -264,7 +264,7 @@ aicp run-chain --config pipeline.yaml --input "custom prompt text"
 
 ## Output Structure
 
-Generated files follow QCut's standard project structure:
+Generated files follow Offcut's standard project structure:
 ```
 media/
 ├── generated/
@@ -289,4 +289,4 @@ Results JSON contains:
 - Output file paths
 - Cost breakdown
 
-**Note:** This structure aligns with QCut's native-cli project-organization commands (`init-project`, `organize-project`, `structure-info`).
+**Note:** This structure aligns with Offcut's native-cli project-organization commands (`init-project`, `organize-project`, `structure-info`).

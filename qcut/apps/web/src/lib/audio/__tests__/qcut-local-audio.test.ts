@@ -25,7 +25,7 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
-describe("QCut local audio preparation", () => {
+describe("Offcut local audio preparation", () => {
 	it("bakes only denoise so timeline effects are not applied twice", () => {
 		const settings = createDefaultMediaAudioSettings();
 		settings.volumeDb = 6;
@@ -65,7 +65,7 @@ describe("QCut local audio preparation", () => {
 		expect(local.voiceEnhance.enabled).toBe(false);
 	});
 
-	it("uses the QCut desktop runtime without a Jianying or cloud dependency", async () => {
+	it("uses the Offcut desktop runtime without a Jianying or cloud dependency", async () => {
 		platformMocks.getFileInfo.mockResolvedValue({
 			name: "voice.wav",
 			path: "/media/voice.wav",

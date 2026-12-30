@@ -1,5 +1,5 @@
 /**
- * Unit tests for `qcut record` handler.
+ * Unit tests for `offcut record` handler.
  *
  * Covers the orchestration layer (launch → start → wait → stop → cleanup)
  * with spawn and fetch injected so no real Electron/HTTP is needed.
@@ -180,13 +180,13 @@ describe("handleRecord", () => {
 			{
 				fetchImpl: fetch, // not used — launcher fails first
 				launchImpl: async () => {
-					throw new Error("QCut binary not found");
+					throw new Error("Offcut binary not found");
 				},
 			}
 		);
 
 		expect(result.success).toBe(false);
-		expect(result.error).toMatch(/QCut binary not found/);
+		expect(result.error).toMatch(/Offcut binary not found/);
 	});
 
 	it("falls back to `--duration Ns` when --record-duration is absent", async () => {

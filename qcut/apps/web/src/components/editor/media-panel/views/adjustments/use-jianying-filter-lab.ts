@@ -34,20 +34,29 @@ export function useJianyingFilterLab() {
 			setState({
 				checking: false,
 				...EMPTY_CATALOG,
-				error: "滤镜实验室仅在 QCut 桌面版中可用",
+				error: "滤镜实验室仅在 Offcut 桌面版中可用",
 			});
 			return null;
 		}
 		setState((current) => ({ ...current, checking: true, error: "" }));
 		try {
 			const result = await api.list({ refresh });
+			// Only filters with a package on this computer are listed.
+			const filters = result.filters.filter(
+				({ cacheStatus }) => cacheStatus !== "uncached"
+			);
 			setState({
 				checking: false,
-				count: result.count,
+				count: filters.length,
 				cachedCount: result.cachedCount,
 				availableCount: result.availableCount,
-				filters: result.filters,
-				categories: result.categories,
+				filters,
+				categories: result.categories.flatMap((category) => {
+					const total = filters.filter(({ categories }) =>
+						categories.includes(category.name)
+					).length;
+					return total > 0 ? [{ ...category, total }] : [];
+				}),
 				error: "",
 			});
 			return result;
@@ -61,38 +70,6 @@ export function useJianyingFilterLab() {
 		}
 	}, []);
 	const refresh = useCallback(() => load({ refresh: true }), [load]);
-	const [downloading, setDownloading] = useState<ReadonlySet<string>>(
-		() => new Set()
-	);
-	const download = useCallback(
-		async ({ resourceId }: { resourceId: string }) => {
-			const api = window.electronAPI?.jianyingFilterLab;
-			if (!api?.download) return false;
-			setDownloading((current) => new Set(current).add(resourceId));
-			try {
-				await api.download({ resourceId });
-				// The main process invalidates its catalog and emits `changed`,
-				// but that listener is not guaranteed to have fired yet — reload
-				// here so the card reflects the new package immediately.
-				await load({ refresh: true });
-				return true;
-			} catch (cause) {
-				setState((current) => ({
-					...current,
-					error: cause instanceof Error ? cause.message : String(cause),
-				}));
-				return false;
-			} finally {
-				setDownloading((current) => {
-					const next = new Set(current);
-					next.delete(resourceId);
-					return next;
-				});
-			}
-		},
-		[load]
-	);
-
 	useEffect(() => {
 		void load({ refresh: false });
 		const api = window.electronAPI?.jianyingFilterLab;
@@ -101,5 +78,5 @@ export function useJianyingFilterLab() {
 		});
 	}, [load]);
 
-	return { ...state, refresh, download, downloading };
+	return { ...state, refresh };
 }

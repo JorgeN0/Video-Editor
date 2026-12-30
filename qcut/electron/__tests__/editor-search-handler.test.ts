@@ -144,31 +144,4 @@ describe("handleSearchCommand", () => {
 		});
 	});
 
-	describe("editor:search:index", () => {
-		it("requires --project-id", async () => {
-			const result = await handleSearchCommand(
-				mockClient as any,
-				makeOptions({ command: "editor:search:index" }),
-				noopProgress
-			);
-			expect(result.success).toBe(false);
-			expect(result.error).toContain("Missing --project-id");
-		});
-
-		it("calls correct API endpoint", async () => {
-			mockPost.mockResolvedValue({ alreadyTranscribed: 0 });
-
-			const result = await handleSearchCommand(
-				mockClient as any,
-				makeOptions({
-					command: "editor:search:index",
-					projectId: "p1",
-				}),
-				noopProgress
-			);
-
-			expect(result.success).toBe(true);
-			expect(mockPost).toHaveBeenCalledWith("/api/claude/search/p1/index", {});
-		});
-	});
 });

@@ -1,8 +1,8 @@
 /**
  * Pure filter-graph construction for the qcut-cityfilm final mix.
  *
- * QCut's exporter currently drops CLI-imported audio from the render, so the
- * picture is exported from QCut (it still carries the source clips' ambience)
+ * Offcut's exporter currently drops CLI-imported audio from the render, so the
+ * picture is exported from Offcut (it still carries the source clips' ambience)
  * and the music + narration are mixed on top in a single ffmpeg pass that
  * copies the video stream untouched. Nothing here spawns a process.
  */

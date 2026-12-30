@@ -635,7 +635,7 @@ export const SkillsDemo: React.FC<Partial<SkillsDemoProps>> = ({
 // ============================================================================
 
 /**
- * Skills Demo template component definition for QCut
+ * Skills Demo template component definition for Offcut
  */
 export const SkillsDemoDefinition: RemotionComponentDefinition = {
 	id: "built-in-skills-demo",

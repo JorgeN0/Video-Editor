@@ -70,7 +70,7 @@ export async function confirm(
 export async function readStdin(): Promise<string> {
 	if (process.stdin.isTTY) {
 		throw new Error(
-			"No piped input detected. Use --input - with piped data, e.g.: echo 'data' | qcut-pipeline command --input -"
+			"No piped input detected. Use --input - with piped data, e.g.: echo 'data' | offcut-pipeline command --input -"
 		);
 	}
 

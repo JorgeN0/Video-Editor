@@ -2,7 +2,7 @@ import type { MediaItem } from "@/stores/media/media-store-types";
 import type { ProjectFolderFileInfo } from "@/types/electron";
 
 /** What the tests of `media-source-refresh` build their folders and items from. */
-export const FOLDER = "/Users/me/Documents/QCut/Projects/p1/media";
+export const FOLDER = "/Users/me/Documents/Offcut/Projects/p1/media";
 
 export function diskFile(
 	overrides: Partial<ProjectFolderFileInfo> = {}

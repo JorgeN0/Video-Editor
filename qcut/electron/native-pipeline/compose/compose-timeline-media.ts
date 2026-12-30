@@ -1,7 +1,7 @@
 /**
  * Plans `insert-media-clip` compose operations into the timeline-apply
  * manifest vocabulary: one `media[]` import entry per clip plus media track
- * elements. Main-video clips share a single track (adjacency is what QCut
+ * elements. Main-video clips share a single track (adjacency is what Offcut
  * transitions bridge); overlay clips lane-partition like other overlays.
  *
  * A clip only becomes an element when its file path is known — either the
@@ -63,7 +63,7 @@ function mediaClipElement({
 		type: "media",
 		media: mediaAlias,
 		startTime: operation.startTime,
-		// QCut media elements carry the SOURCE duration; the visible timeline
+		// Offcut media elements carry the SOURCE duration; the visible timeline
 		// length is duration − trims (÷ playbackRate), matching the audio lane.
 		duration: operation.sourceDuration,
 		trimStart: operation.trimStart,

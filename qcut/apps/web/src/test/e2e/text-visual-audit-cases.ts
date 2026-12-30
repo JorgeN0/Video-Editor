@@ -27,7 +27,7 @@ const baseText: TextElement = {
 	id: "visual-audit-text",
 	type: "text",
 	name: "Visual audit text",
-	content: "QCut Text",
+	content: "Offcut Text",
 	fontSize: 88,
 	fontFamily: "Arial",
 	color: "#ffffff",

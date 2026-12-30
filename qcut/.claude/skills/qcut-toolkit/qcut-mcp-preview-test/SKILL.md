@@ -1,14 +1,14 @@
 ---
 name: qcut-mcp-preview-test
-description: Switch QCut's center Preview Panel between normal video preview and MCP app mode, validate iframe rendering, and debug MCP HTML delivery through IPC and HTTP endpoints. Use when asked to test, demo, or troubleshoot MCP app preview behavior, the "MCP Media App" toggle, `mcp:app-html` events, `/api/claude/mcp/app`, or to craft prompts for Claude that modify the MCP media app UI safely.
+description: Switch Offcut's center Preview Panel between normal video preview and MCP app mode, validate iframe rendering, and debug MCP HTML delivery through IPC and HTTP endpoints. Use when asked to test, demo, or troubleshoot MCP app preview behavior, the "MCP Media App" toggle, `mcp:app-html` events, `/api/claude/mcp/app`, or to craft prompts for Claude that modify the MCP media app UI safely.
 allowed-tools: Bash(curl *), Read, Grep
 ---
 
-# QCut MCP Preview Test
+# Offcut MCP Preview Test
 
 ## Architecture
 
-QCut's preview panel supports two rendering modes: **Video Preview** (default) and **MCP App** (interactive iframe). The MCP system has two independent input paths:
+Offcut's preview panel supports two rendering modes: **Video Preview** (default) and **MCP App** (interactive iframe). The MCP system has two independent input paths:
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -22,7 +22,7 @@ QCut's preview panel supports two rendering modes: **Video Preview** (default) a
 │    │   toggled by "MCP Media App" button         │
 │    │   state: localMcpActive = true              │
 │    │                                              │
-│    └─ External: HTML from Claude MCP tools        │
+│    └─ External: HTML sent over HTTP or the CLI    │
 │       received via IPC mcp:app-html event        │
 │       state: activeHtml + toolName set           │
 └─────────────────────────────────────────────────┘
@@ -49,15 +49,13 @@ Data Flow (Local Template):
 | `apps/web/src/components/editor/preview-panel/mcp-media-app.ts` | PersonaPlex template (`MCP_MEDIA_APP_TEMPLATE`) and HTML builder |
 | `apps/web/src/stores/mcp-app-store.ts` | Zustand store: `activeHtml`, `toolName`, `localMcpActive` |
 | `electron/claude/http/claude-http-shared-routes.ts` | HTTP endpoint `POST /api/claude/mcp/app` → IPC forward |
-| `electron/mcp/qcut-mcp-server.ts` | MCP tools: `configure-media`, `show-export-settings`, `preview-project-stats` |
-| `electron/mcp/apps/*.html` | HTML templates for each MCP tool |
 | `apps/web/src/types/electron.d.ts` | Type: `window.electronAPI.mcp.onAppHtml()` |
 
 ## Store State (mcp-app-store.ts)
 
 ```typescript
 interface McpAppState {
-  activeHtml: string | null     // External MCP app HTML (from Claude tools)
+  activeHtml: string | null     // External MCP app HTML (sent over HTTP)
   toolName: string | null       // External tool name (shown in toolbar)
   localMcpActive: boolean       // Built-in PersonaPlex template toggle
 }
@@ -75,13 +73,13 @@ Use when the user asks to:
 - Switch between video preview and MCP app mode
 - Modify the built-in PersonaPlex template UI
 - Send custom HTML to the preview panel via HTTP
-- Troubleshoot why external MCP tools aren't rendering
+- Troubleshoot why external HTML isn't rendering
 - Add new controls or change behavior of the MCP media app
 
 ## Quick Workflow
 
 ### 1. Toggle via UI
-- Open a project in QCut editor
+- Open a project in Offcut editor
 - Click `MCP Media App` in the preview toolbar → shows PersonaPlex template
 - Click `Video Preview` or `Return to Preview` to switch back
 
@@ -89,19 +87,12 @@ Use when the user asks to:
 Send HTML directly to the preview panel:
 
 ```bash
-curl -X POST http://127.0.0.1:8765/api/claude/mcp/app \
+curl -X POST http://127.0.0.1:8795/api/claude/mcp/app \
   -H "Content-Type: application/json" \
   -d '{"toolName":"manual-test","html":"<html><body><h1>MCP Manual Test</h1></body></html>"}'
 ```
 
 Expected: preview switches to iframe, toolbar shows `MCP App: manual-test`.
-
-### 3. Test MCP Server Tools
-If Claude has the QCut MCP server registered:
-```bash
-claude mcp list  # Verify 'qcut' is listed
-```
-Then ask Claude to call: `configure-media`, `show-export-settings`, or `preview-project-stats`.
 
 ## How To Modify The MCP App Template
 
@@ -150,10 +141,9 @@ Run: cd apps/web && bunx tsc --noEmit
 3. Check console for IPC errors
 
 ### External MCP app doesn't render
-1. Verify QCut MCP server registered: `claude mcp list`
-2. Test HTTP endpoint directly with curl (see above)
-3. Check `electron/claude/http/claude-http-shared-routes.ts` route at `POST /api/claude/mcp/app`
-4. Check that `win.webContents.send("mcp:app-html", ...)` is called
+1. Test HTTP endpoint directly with curl (see above)
+2. Check `electron/claude/http/claude-http-shared-routes.ts` route at `POST /api/claude/mcp/app`
+3. Check that `win.webContents.send("mcp:app-html", ...)` is called
 
 ### Local template renders but iframe is blank
 1. Check `MCP_MEDIA_APP_TEMPLATE` is valid HTML

@@ -38,7 +38,7 @@ export function alphaPlaybackProxyCacheDir({
 	) {
 		return path.join(projectsRoot, projectFolder, "cache", "alpha-proxies");
 	}
-	return path.join(tempRoot, "qcut-videos", "alpha-proxies");
+	return path.join(tempRoot, "offcut-videos", "alpha-proxies");
 }
 
 export function setupAlphaPlaybackProxyHandlers(): void {

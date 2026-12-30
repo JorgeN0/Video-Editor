@@ -1,6 +1,6 @@
 /**
- * `qcut analyze shots` — offline shot-boundary detection with the Jianying
- * 智能镜头分割 model, run from QCut's private runtime snapshot. No cloud call,
+ * `offcut analyze shots` — offline shot-boundary detection with the Jianying
+ * 智能镜头分割 model, run from Offcut's private runtime snapshot. No cloud call,
  * no Jianying app. Native/torch use the private snapshot; ONNX uses a separately
  * configured, hash-pinned model and only NumPy + ONNX Runtime.
  *

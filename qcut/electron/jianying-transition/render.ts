@@ -410,7 +410,7 @@ async function applyTimelineTransition({
 		onProgress({
 			stage: "render",
 			percent,
-			message: `QCut C++ · ${preset.localizedName}`,
+			message: `Offcut C++ · ${preset.localizedName}`,
 		});
 		await renderIndependentWindow({
 			preset,
@@ -747,7 +747,11 @@ export async function renderJianyingTimelineTransitions({
 	const rawInput = path.join(temporaryDirectory, "timeline-input.rgba");
 
 	try {
-		onProgress({ stage: "decode", percent: 15, message: "解码 QCut 合成视频" });
+		onProgress({
+			stage: "decode",
+			percent: 15,
+			message: "解码 Offcut 合成视频",
+		});
 		await decodeInput({
 			signal,
 			strict: true,
@@ -777,7 +781,11 @@ export async function renderJianyingTimelineTransitions({
 			fps,
 			onProgress,
 		});
-		onProgress({ stage: "encode", percent: 85, message: "编码 QCut 转场成片" });
+		onProgress({
+			stage: "encode",
+			percent: 85,
+			message: "编码 Offcut 转场成片",
+		});
 		await encodeOutput({
 			signal,
 			ffmpegPath,

@@ -113,7 +113,6 @@ vi.stubGlobal("fetch", mockFetch);
 // ---------------------------------------------------------------------------
 
 import {
-	importMediaFromUrl,
 	batchImportMedia,
 	extractFrame,
 	listMediaFiles,
@@ -148,178 +147,6 @@ function createMockResponse(options: {
 // ---------------------------------------------------------------------------
 // URL Import Tests
 // ---------------------------------------------------------------------------
-
-describe("importMediaFromUrl", () => {
-	beforeEach(() => {
-		vi.clearAllMocks();
-		mockReadRestrictedMetadata.mockResolvedValue(undefined);
-		// Default: file doesn't exist (for getUniqueFilePath)
-		mockAccess.mockRejectedValue(new Error("ENOENT"));
-		// Default: valid stat after download
-		mockStat.mockResolvedValue({
-			size: 1024,
-			birthtimeMs: Date.now(),
-			mtimeMs: Date.now(),
-		});
-	});
-
-	it("downloads and imports a valid MP4 from HTTPS URL", async () => {
-		mockFetch.mockResolvedValueOnce(
-			createMockResponse({
-				headers: { "content-type": "video/mp4" },
-			})
-		);
-
-		const result = await importMediaFromUrl(
-			"proj_1",
-			"https://example.com/video.mp4"
-		);
-
-		expect(result).toBeDefined();
-		expect(result.name).toBe("video.mp4");
-		expect(result.type).toBe("video");
-		expect(result.id).toContain("media_");
-		expect(mockFetch).toHaveBeenCalledOnce();
-	});
-
-	it("rejects non-http/https schemes", async () => {
-		await expect(
-			importMediaFromUrl("proj_1", "file:///etc/passwd")
-		).rejects.toThrow("Unsupported URL scheme");
-
-		await expect(
-			importMediaFromUrl("proj_1", "ftp://example.com/file.mp4")
-		).rejects.toThrow("Unsupported URL scheme");
-	});
-
-	it("rejects localhost/private IPs (SSRF prevention)", async () => {
-		await expect(
-			importMediaFromUrl("proj_1", "http://localhost:8080/video.mp4")
-		).rejects.toThrow("private/loopback");
-
-		await expect(
-			importMediaFromUrl("proj_1", "http://127.0.0.1/video.mp4")
-		).rejects.toThrow("private/loopback");
-	});
-
-	it("rejects invalid URL format", async () => {
-		await expect(
-			importMediaFromUrl("proj_1", "not a url at all")
-		).rejects.toThrow("Invalid URL format");
-	});
-
-	it("handles Content-Disposition filename parsing", async () => {
-		mockFetch.mockResolvedValueOnce(
-			createMockResponse({
-				headers: {
-					"content-disposition": 'attachment; filename="my-video.mp4"',
-					"content-type": "video/mp4",
-				},
-			})
-		);
-
-		const result = await importMediaFromUrl(
-			"proj_1",
-			"https://cdn.example.com/blob/abc123"
-		);
-
-		expect(result.name).toBe("my-video.mp4");
-	});
-
-	it("uses fallback filename when provided", async () => {
-		mockFetch.mockResolvedValueOnce(
-			createMockResponse({
-				headers: { "content-type": "video/mp4" },
-			})
-		);
-
-		const result = await importMediaFromUrl(
-			"proj_1",
-			"https://example.com/blob/abc",
-			"custom-name.mp4"
-		);
-
-		expect(result.name).toBe("custom-name.mp4");
-	});
-
-	it("rejects files exceeding size limit from content-length", async () => {
-		mockFetch.mockResolvedValueOnce(
-			createMockResponse({
-				headers: {
-					"content-length": String(6 * 1024 * 1024 * 1024), // 6GB
-					"content-type": "video/mp4",
-				},
-			})
-		);
-
-		await expect(
-			importMediaFromUrl("proj_1", "https://example.com/huge.mp4")
-		).rejects.toThrow("File too large");
-	});
-
-	it("rejects HTTP error responses", async () => {
-		mockFetch.mockResolvedValueOnce(
-			createMockResponse({
-				ok: false,
-				status: 404,
-				statusText: "Not Found",
-			})
-		);
-
-		await expect(
-			importMediaFromUrl("proj_1", "https://example.com/missing.mp4")
-		).rejects.toThrow("HTTP 404");
-	});
-
-	it("rejects unsupported file types", async () => {
-		mockFetch.mockResolvedValueOnce(
-			createMockResponse({
-				headers: { "content-type": "text/html" },
-			})
-		);
-
-		await expect(
-			importMediaFromUrl("proj_1", "https://example.com/page.html")
-		).rejects.toThrow("Unsupported media type");
-	});
-
-	it("cleans up partial file on download failure", async () => {
-		mockPipeline.mockRejectedValueOnce(new Error("Connection reset"));
-
-		mockFetch.mockResolvedValueOnce(
-			createMockResponse({
-				headers: { "content-type": "video/mp4" },
-			})
-		);
-
-		await expect(
-			importMediaFromUrl("proj_1", "https://example.com/video.mp4")
-		).rejects.toThrow("Failed to save file");
-
-		expect(mockUnlink).toHaveBeenCalled();
-	});
-
-	it("cleans up empty files after download", async () => {
-		mockFetch.mockResolvedValueOnce(
-			createMockResponse({
-				headers: { "content-type": "video/mp4" },
-			})
-		);
-
-		// First stat call returns 0 size
-		mockStat.mockResolvedValueOnce({
-			size: 0,
-			birthtimeMs: Date.now(),
-			mtimeMs: Date.now(),
-		});
-
-		await expect(
-			importMediaFromUrl("proj_1", "https://example.com/empty.mp4")
-		).rejects.toThrow("Downloaded file is empty");
-
-		expect(mockUnlink).toHaveBeenCalled();
-	});
-});
 
 // ---------------------------------------------------------------------------
 // Batch Import Tests
@@ -360,7 +187,7 @@ describe("batchImportMedia", () => {
 
 		expect(results).toHaveLength(1);
 		expect(results[0].success).toBe(false);
-		expect(results[0].error).toContain("must have either");
+		expect(results[0].error).toContain("must have a 'path'");
 	});
 
 	it("imports local files via path", async () => {
@@ -374,50 +201,7 @@ describe("batchImportMedia", () => {
 		expect(results[0].index).toBe(0);
 	});
 
-	it("imports URLs via url field", async () => {
-		mockFetch.mockResolvedValueOnce(
-			createMockResponse({
-				headers: { "content-type": "video/mp4" },
-			})
-		);
 
-		const results = await batchImportMedia("proj_1", [
-			{ url: "https://example.com/video.mp4" },
-		]);
-
-		expect(results).toHaveLength(1);
-		expect(results[0].index).toBe(0);
-		expect(results[0].success).toBe(true);
-		expect(results[0].mediaFile).toBeDefined();
-	});
-
-	it("returns per-item success/failure for mixed batch", async () => {
-		// First item: URL that succeeds
-		mockFetch.mockResolvedValueOnce(
-			createMockResponse({
-				headers: { "content-type": "video/mp4" },
-			})
-		);
-
-		// Second item: bad URL that fails
-		mockFetch.mockResolvedValueOnce(
-			createMockResponse({
-				ok: false,
-				status: 500,
-				statusText: "Server Error",
-			})
-		);
-
-		const results = await batchImportMedia("proj_1", [
-			{ url: "https://example.com/good.mp4" },
-			{ url: "https://example.com/bad.mp4" },
-		]);
-
-		expect(results).toHaveLength(2);
-		expect(results[0].success).toBe(true);
-		expect(results[1].success).toBe(false);
-		expect(results[1].error).toContain("HTTP 500");
-	});
 });
 
 // ---------------------------------------------------------------------------

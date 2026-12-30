@@ -205,7 +205,7 @@ export const Wipe: React.FC<Partial<WipeProps>> = ({
 // ============================================================================
 
 /**
- * Wipe transition component definition for QCut
+ * Wipe transition component definition for Offcut
  */
 export const WipeDefinition: RemotionComponentDefinition = {
 	id: "built-in-wipe",

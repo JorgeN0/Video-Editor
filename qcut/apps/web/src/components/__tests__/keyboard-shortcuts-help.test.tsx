@@ -5,12 +5,17 @@ import {
 	KeyboardShortcutsDialog,
 	OPEN_KEYBOARD_SHORTCUTS_EVENT,
 } from "../keyboard-shortcuts-help";
+import { useLocaleStore } from "@/stores/locale-store";
 
 function openKeyboardShortcutsDialog() {
 	act(() => {
 		window.dispatchEvent(new CustomEvent(OPEN_KEYBOARD_SHORTCUTS_EVENT));
 	});
 }
+
+const startingLocale = useLocaleStore.getState().locale;
+beforeEach(() => useLocaleStore.setState({ locale: "zh" }));
+afterEach(() => useLocaleStore.setState({ locale: startingLocale }));
 
 describe("KeyboardShortcutsDialog", () => {
 	beforeEach(() => {

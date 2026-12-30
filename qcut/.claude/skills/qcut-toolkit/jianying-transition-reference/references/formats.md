@@ -183,7 +183,7 @@ ID depending on package generation and Jianying version.
 
 ### Renderer families
 
-| Family | Typical evidence | Representative effects | QCut approach |
+| Family | Typical evidence | Representative effects | Offcut approach |
 | --- | --- | --- | --- |
 | simple GLSL | `xshader/generalEffect.json`, fragment shaders | 叠化, 左移, 翻页 | implement shader/math directly |
 | Lua pipeline | `lua/TransitionScript.lua`, multiple passes | 横移模糊 | model each pass and curve explicitly |
@@ -207,7 +207,7 @@ C(p) = (1 - p) A + p B
 ```
 
 Other shaders receive linear `p` but apply `easeInOutQuint`, Bezier, or tween
-curves internally. A global QCut `easeInOut` would double-ease those effects.
+curves internally. A global Offcut `easeInOut` would double-ease those effects.
 Store the progress formula per preset or expose an explicit progress policy.
 
 For the locally observed `左移` package, the internal displacement is:
@@ -226,9 +226,9 @@ frames remain visibly wrong. Always inspect how `mix` is weighted.
 
 ## Evidence and legal boundary
 
-Cache metadata and local packages are reverse-engineering evidence, not QCut
+Cache metadata and local packages are reverse-engineering evidence, not Offcut
 shipping assets. Never commit Jianying databases, signed URLs, cached media,
 textures, shaders, scripts, decrypted drafts, or proprietary package archives.
-Ship only original implementation code and QCut-owned, generated, CC0, or
+Ship only original implementation code and Offcut-owned, generated, CC0, or
 separately licensed media. Product access labels such as `free` and `VIP` do
 not grant redistribution rights.

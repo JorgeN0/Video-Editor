@@ -92,7 +92,7 @@ describe("registerAppProtocol", () => {
 		// Regression: the headless recorder loads `app://./index.html?headlessRecord=1`.
 		// If the query isn't stripped, the handler tries to resolve a file
 		// literally named `index.html?headlessRecord=1` and 404s — which is
-		// what broke the standalone `qcut record` command.
+		// what broke the standalone `offcut record` command.
 		registerAppProtocol({ logger: quietLogger });
 		const handler = getHandler();
 
@@ -217,7 +217,7 @@ describe("registerAppProtocol", () => {
 			os.homedir(),
 			"Library",
 			"Caches",
-			"QCut",
+			"Offcut",
 			"jianying-text-runtime",
 			"renders",
 			cacheKey,

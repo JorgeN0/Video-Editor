@@ -9,6 +9,7 @@ import { platform } from "node:os";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import type { MessagePort } from "node:worker_threads";
+import { addConnectorToClaudeCommand } from "../assistant-connect/terminal.js";
 import { createSpawnDiagnostics } from "../pty-spawn-diagnostics.js";
 
 // Use electron-log when available, fall back to console
@@ -72,10 +73,7 @@ interface SpawnMessage {
 	rows?: number;
 	cwd?: string;
 	env?: Record<string, string>;
-	mcpServerPath?: string | null;
-	projectId?: string;
-	projectRoot?: string;
-	apiBaseUrl?: string;
+	mcpConfigFile?: string | null;
 }
 
 /** Return a recovery hint for common PTY spawn errors. */
@@ -103,39 +101,19 @@ function getShellArgs(): string[] {
 	return ["-l"];
 }
 
-/** Parse existing CLAUDE_MCP_SERVERS JSON config. */
-function parseMcpServerConfig(rawConfig?: string): Record<string, unknown> {
-	if (!rawConfig) return {};
-	try {
-		const parsed = JSON.parse(rawConfig);
-		if (parsed && typeof parsed === "object" && !Array.isArray(parsed))
-			return parsed as Record<string, unknown>;
-	} catch {
-		/* ignore */
-	}
-	return {};
-}
-
-/** Build the CLAUDE_MCP_SERVERS env variable with QCut server injected. */
-function buildClaudeMcpServersEnv(opts: {
-	existingRawConfig?: string;
-	mcpServerPath: string;
-	projectId?: string;
-	projectRoot?: string;
-	apiBaseUrl?: string;
-}): string {
-	const existing = parseMcpServerConfig(opts.existingRawConfig);
-	const qcutEnv: Record<string, string> = {};
-	if (opts.projectId) qcutEnv.QCUT_PROJECT_ID = opts.projectId;
-	if (opts.projectRoot) qcutEnv.QCUT_PROJECT_ROOT = opts.projectRoot;
-	if (opts.apiBaseUrl) qcutEnv.QCUT_API_BASE_URL = opts.apiBaseUrl;
-	if (process.env.QCUT_API_TOKEN) {
-		qcutEnv.QCUT_API_TOKEN = process.env.QCUT_API_TOKEN;
-	}
-	return JSON.stringify({
-		...existing,
-		qcut: { command: "node", args: [opts.mcpServerPath], env: qcutEnv },
-	});
+/**
+ * Arguments that make the shell run one command. cmd.exe gets a single string,
+ * passed on verbatim: from a list node-pty would turn inner quotes into `\"`,
+ * which breaks quoted paths. `/s` makes cmd strip only the outer pair.
+ */
+export function commandShellArgs({
+	command,
+	platformName,
+}: {
+	command: string;
+	platformName: NodeJS.Platform;
+}): string[] | string {
+	return platformName === "win32" ? `/s /c "${command}"` : ["-c", command];
 }
 
 export class UtilityPtyManager {
@@ -159,16 +137,17 @@ export class UtilityPtyManager {
 
 		try {
 			let shell: string;
-			let args: string[];
+			let args: string[] | string;
 
 			if (msg.command) {
-				if (platform() === "win32") {
-					shell = process.env.COMSPEC || "cmd.exe";
-					args = ["/c", msg.command];
-				} else {
-					shell = getShell();
-					args = ["-c", msg.command];
-				}
+				shell = getShell();
+				const command = msg.mcpConfigFile
+					? addConnectorToClaudeCommand({
+							command: msg.command,
+							configFile: msg.mcpConfigFile,
+						})
+					: msg.command;
+				args = commandShellArgs({ command, platformName: platform() });
 			} else {
 				shell = getShell();
 				args = getShellArgs();
@@ -177,7 +156,6 @@ export class UtilityPtyManager {
 			const spawnCwd = msg.cwd || process.cwd();
 			const spawnEnv: NodeJS.ProcessEnv = { ...process.env, ...msg.env };
 
-			// Wire up MCP server for Claude commands
 			const isClaudeCommand =
 				typeof msg.command === "string" &&
 				msg.command.trim().startsWith("claude");
@@ -200,16 +178,6 @@ export class UtilityPtyManager {
 					}
 				}
 			}
-			if (isClaudeCommand && msg.mcpServerPath) {
-				spawnEnv.CLAUDE_MCP_SERVERS = buildClaudeMcpServersEnv({
-					existingRawConfig: spawnEnv.CLAUDE_MCP_SERVERS,
-					mcpServerPath: msg.mcpServerPath,
-					projectId: msg.projectId,
-					projectRoot: msg.projectRoot || spawnCwd,
-					apiBaseUrl: msg.apiBaseUrl,
-				});
-			}
-
 			// Windows env keys are case-insensitive at the OS level, but
 			// `spawnEnv` is a plain spread of `process.env` — bare
 			// `spawnEnv.PATH` returns `undefined` when the variable was set as
@@ -217,7 +185,7 @@ export class UtilityPtyManager {
 			// resolution diagnostics work regardless of source.
 			const diagnostics = createSpawnDiagnostics({
 				shell,
-				args,
+				args: typeof args === "string" ? [args] : args,
 				cwd: spawnCwd,
 				command: msg.command,
 				envPath: spawnEnv.PATH ?? spawnEnv.Path ?? spawnEnv.path,

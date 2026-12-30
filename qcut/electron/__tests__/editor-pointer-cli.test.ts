@@ -19,7 +19,7 @@ const BACKGROUND_POINTER_REQUIREMENT = {
 	minVersion: "1.1.0",
 	feature: "Background pointer input",
 	remediation:
-		"Update QCut. Editors advertising state.pointer 1.0.0 can retry with --foreground.",
+		"Update Offcut. Editors advertising state.pointer 1.0.0 can retry with --foreground.",
 } as const;
 
 const HTML5_DRAG_REQUIREMENT = {
@@ -27,7 +27,7 @@ const HTML5_DRAG_REQUIREMENT = {
 	minVersion: "1.2.0",
 	feature: "HTML5 drag-and-drop",
 	remediation:
-		"Update QCut, or retry with --dnd auto so older editors fall back to a mouse drag.",
+		"Update Offcut, or retry with --dnd auto so older editors fall back to a mouse drag.",
 } as const;
 
 describe("editor pointer CLI handlers", () => {
@@ -906,7 +906,7 @@ describe("editor pointer CLI handlers", () => {
 			client,
 			options: makeOptions({
 				command: "editor:keyboard:type",
-				values: { text: "QCut automation", intervalMs: 10 },
+				values: { text: "Offcut automation", intervalMs: 10 },
 			}),
 		});
 
@@ -918,7 +918,7 @@ describe("editor pointer CLI handlers", () => {
 			inputMode: "background",
 		});
 		expect(post).toHaveBeenCalledWith("/api/claude/keyboard/type", {
-			text: "QCut automation",
+			text: "Offcut automation",
 			intervalMs: 10,
 			inputMode: "background",
 		});
@@ -1051,7 +1051,7 @@ describe("editor pointer CLI handlers", () => {
 				{
 					ref: "@input",
 					name: "Search",
-					value: "QCut",
+					value: "Offcut",
 					bounds: { x: 10, y: 10, width: 100, height: 30 },
 				},
 			],
@@ -1068,8 +1068,8 @@ describe("editor pointer CLI handlers", () => {
 				values: {
 					actions: JSON.stringify([
 						{ action: "click", ref: "@input" },
-						{ action: "type", text: "QCut" },
-						{ action: "wait", value: "QCut" },
+						{ action: "type", text: "Offcut" },
+						{ action: "wait", value: "Offcut" },
 					]),
 				},
 			}),
@@ -1694,7 +1694,7 @@ describe("editor pointer CLI handlers", () => {
 		const { client, post, requireCapability } = createClient();
 		requireCapability.mockRejectedValue(
 			new Error(
-				"Background pointer input requires QCut capability 'state.pointer' 1.1.0+"
+				"Background pointer input requires Offcut capability 'state.pointer' 1.1.0+"
 			)
 		);
 

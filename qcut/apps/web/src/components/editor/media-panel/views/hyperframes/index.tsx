@@ -254,7 +254,7 @@ export function HyperframesView() {
 						</Button>
 						{isAvailable ? null : (
 							<p className="mt-3 text-[10px] text-amber-400">
-								Desktop QCut is required.
+								Desktop Offcut is required.
 							</p>
 						)}
 					</div>

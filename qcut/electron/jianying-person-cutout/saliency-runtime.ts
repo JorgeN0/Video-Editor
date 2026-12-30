@@ -49,7 +49,7 @@ export async function resolveJianyingSaliencyRuntime(): Promise<JianyingSaliency
 		os.homedir(),
 		"Library",
 		"Application Support",
-		"QCut",
+		"Offcut",
 		"PrivateRuntimes"
 	);
 	const jianyingCacheRoot = path.join(

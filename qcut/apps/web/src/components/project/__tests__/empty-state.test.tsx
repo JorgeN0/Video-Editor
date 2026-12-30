@@ -36,13 +36,13 @@ afterEach(() => {
 describe("NoProjects", () => {
 	it("renders branded heading", () => {
 		render(<NoProjects onCreateProject={() => {}} />);
-		expect(screen.getByText("Start your first AI-powered video")).toBeTruthy();
+		expect(screen.getByText("Start your first video")).toBeTruthy();
 	});
 
 	it("renders subtext", () => {
 		render(<NoProjects onCreateProject={() => {}} />);
 		expect(
-			screen.getByText("Create a project to begin editing with AI assistance")
+			screen.getByText("Create a project, import media, edit and export")
 		).toBeTruthy();
 	});
 

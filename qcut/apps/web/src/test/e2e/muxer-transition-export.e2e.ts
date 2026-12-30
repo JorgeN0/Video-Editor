@@ -3,7 +3,7 @@
  * compared against the utility-process native FFmpeg export.
  *
  * Seam A→B carries a jianying-local 叠化 (rendered by the native Jianying
- * timeline pass after muxing); seam B→C carries a QCut wipe (rendered on
+ * timeline pass after muxing); seam B→C carries an Offcut wipe (rendered on
  * canvas from the shared presentation). Midpoint frames, duration, frame
  * count, audio RMS, and wall-clock time are captured as evidence.
  */
@@ -603,7 +603,7 @@ test("muxer exports real transitions on both seams and matches the native export
 			`frames of the 叠化 window out of place: ${JSON.stringify(wrongFrames)}`
 		).toEqual([]);
 
-		// QCut wipe (direction left) reveals the incoming clip from the left
+		// Offcut wipe (direction left) reveals the incoming clip from the left
 		// edge: at 50% the left half is green and the right half is still blue.
 		expect(colorDistance({ a: muxerBC.left, b: greenMean })).toBeLessThan(40);
 		expect(colorDistance({ a: muxerBC.right, b: blueMean })).toBeLessThan(40);

@@ -2,13 +2,13 @@ name: Local model ONNX portability
 
 on:
   pull_request:
-    branches: [master]
+    branches: [main]
     paths:
       - qcut/research/local-model-pytorch/onnx_*.py
       - qcut/research/local-model-pytorch/requirements-onnx-*.txt
       - .github/workflows/local-model-onnx.yml
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - qcut/research/local-model-pytorch/onnx_*.py
       - qcut/research/local-model-pytorch/requirements-onnx-*.txt

@@ -100,7 +100,7 @@ export function resolveJianyingTransitionScript({
 	const scriptPath = candidates.find((candidate) => existsSync(candidate));
 	if (scriptPath) return path.resolve(scriptPath);
 	throw new Error(
-		"Bundled jianying-transition-reference skill was not found. Rebuild QCut with `bun run sync-skills`."
+		"Bundled jianying-transition-reference skill was not found. Rebuild Offcut with `bun run sync-skills`."
 	);
 }
 

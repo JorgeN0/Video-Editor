@@ -10,7 +10,6 @@ import type {
 	ThemeAPI,
 } from "./api-types/file-storage-api";
 import type {
-	SoundAPI,
 	AudioAPI,
 	VideoAPI,
 	ScreenshotAPI,
@@ -18,17 +17,10 @@ import type {
 } from "./api-types/media-api";
 import type { TranscriptionAPI } from "./api-types/transcription-api";
 import type { FFmpegExportAPI } from "./api-types/ffmpeg-export-api";
-import type {
-	ApiKeysAPI,
-	ShellAPI,
-	GitHubAPI,
-	FalAPI,
-	GeminiChatAPI,
-} from "./api-types/ai-services-api";
+import type { ShellAPI } from "./api-types/ai-services-api";
 import type { PtyAPI, McpAPI } from "./api-types/terminal-tools-api";
 import type {
 	SkillsAPI,
-	AIPipelineAPI,
 	MediaImportAPI,
 	ProjectJsonAPI,
 	ProjectFolderAPI,
@@ -58,10 +50,7 @@ import type {
 	ClaudeJianyingProjectImportAPI,
 	ClaudeJianyingProjectExportAPI,
 } from "./api-types/claude-ui-api";
-import type {
-	RemotionFolderAPI,
-	MoyinAPI,
-} from "./api-types/remotion-moyin-api";
+import type { RemotionFolderAPI } from "./api-types/remotion-moyin-api";
 import type { HyperframesAPI } from "./api-types/hyperframes-api";
 import type { JianyingDraftExportPreloadAPI } from "./api-types/jianying-draft-export-api";
 import type { JianyingEffectPreloadAPI } from "./api-types/jianying-effect-api";
@@ -80,12 +69,7 @@ import type { JianyingEnvelopePreloadAPI } from "./api-types/jianying-envelope-a
 import type { JianyingDraftImportPreloadAPI } from "./api-types/jianying-draft-import-api";
 import type { JianyingSameProfileWritebackPreloadAPI } from "./api-types/jianying-same-profile-writeback-api";
 import type { JianyingProjectExportPreloadAPI } from "./api-types/jianying-project-export-api";
-import type {
-	AppShellAPI,
-	UpdatesAPI,
-	LicenseAPI,
-} from "./api-types/system-api";
-import type { YouTubeApi } from "./api-types/youtube-api";
+import type { AppShellAPI, UpdatesAPI } from "./api-types/system-api";
 import type { StickerLabAPI } from "./api-types/sticker-lab-api";
 import type { PlanarTrackingStoragePreloadAPI } from "./api-types/planar-tracking-storage-api";
 
@@ -97,32 +81,23 @@ export interface ElectronAPI
 	extends FileOpsAPI,
 		StorageAPI,
 		ThemeAPI,
-		SoundAPI,
 		AudioAPI,
 		VideoAPI,
 		ScreenshotAPI,
 		ScreenRecordingAPI,
 		TranscriptionAPI,
 		FFmpegExportAPI,
-		ApiKeysAPI,
 		ShellAPI,
-		GitHubAPI,
-		FalAPI,
-		GeminiChatAPI,
 		PtyAPI,
 		McpAPI,
 		SkillsAPI,
-		AIPipelineAPI,
 		MediaImportAPI,
 		ProjectJsonAPI,
 		ProjectFolderAPI,
 		RemotionFolderAPI,
 		HyperframesAPI,
-		MoyinAPI,
 		AppShellAPI,
 		UpdatesAPI,
-		LicenseAPI,
-		YouTubeApi,
 		StickerLabAPI,
 		PlanarTrackingStoragePreloadAPI,
 		JianyingDraftExportPreloadAPI,
@@ -143,7 +118,6 @@ export interface ElectronAPI
 		JianyingSameProfileWritebackPreloadAPI,
 		JianyingProjectExportPreloadAPI {
 	platform: NodeJS.Platform;
-	aiStudio: import("../ai-studio/contract").AiStudioAPI;
 	isElectron: boolean;
 	jianyingCover?: import("../jianying-cover/jianying-cover-contract").JianyingCoverAPI;
 

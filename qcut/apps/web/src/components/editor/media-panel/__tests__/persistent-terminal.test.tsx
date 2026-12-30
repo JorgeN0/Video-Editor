@@ -45,9 +45,6 @@ vi.mock("../views/sounds", () => ({
 	SoundsView: () => <div data-testid="sounds-view" />,
 }));
 
-vi.mock("../views/draw", () => ({
-	default: () => <div data-testid="draw-view" />,
-}));
 
 vi.mock("../views/video-edit", () => ({
 	default: () => <div data-testid="video-edit-view" />,
@@ -96,11 +93,9 @@ describe("persistent PTY terminal in MediaPanel", () => {
 			activeTab: "pty",
 			lastTabPerGroup: {
 				media: "media",
-				"ai-create": "ai",
 				agents: "pty",
 				edit: "word-timeline",
 			},
-			aiActiveTab: "text",
 		});
 		usePtyTerminalStore.setState({
 			sessions: new Map([
@@ -112,7 +107,6 @@ describe("persistent PTY terminal in MediaPanel", () => {
 						exitCode: null,
 						error: null,
 						cliProvider: "claude",
-						selectedModel: "anthropic/claude-sonnet-4",
 						selectedClaudeModel: "opus",
 						isGeminiMode: false,
 						activeSkill: null,
@@ -131,7 +125,6 @@ describe("persistent PTY terminal in MediaPanel", () => {
 			cols: 80,
 			rows: 24,
 			cliProvider: "claude",
-			selectedModel: "anthropic/claude-sonnet-4",
 			selectedClaudeModel: "opus",
 			isGeminiMode: false,
 			projectId: "test-project",
@@ -177,7 +170,7 @@ describe("persistent PTY terminal in MediaPanel", () => {
 
 		act(() => {
 			useMediaPanelStore.getState().setActiveTab("media");
-			useMediaPanelStore.getState().setActiveTab("sounds");
+			useMediaPanelStore.getState().setActiveTab("audio");
 			useMediaPanelStore.getState().setActiveTab("pty");
 			useMediaPanelStore.getState().setActiveTab("media");
 			useMediaPanelStore.getState().setActiveTab("pty");

@@ -28,12 +28,12 @@ describe("Sticker Lab command registry", () => {
 				"sticker-lab",
 				"set-root",
 				"--root",
-				"/Volumes/External/QCut Sticker Lab",
+				"/Volumes/External/Offcut Sticker Lab",
 				"--json",
 			])
 		).toMatchObject({
 			command: "sticker-lab-set-root",
-			root: "/Volumes/External/QCut Sticker Lab",
+			root: "/Volumes/External/Offcut Sticker Lab",
 			json: true,
 		});
 		expect(getCommandFlag("sticker-lab-set-root", "--root")).toMatchObject({

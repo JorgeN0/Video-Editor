@@ -1,7 +1,7 @@
 /**
  * Screenshot Capture Handler
  *
- * Captures a screenshot of the QCut BrowserWindow using
+ * Captures a screenshot of the Offcut BrowserWindow using
  * webContents.capturePage() and saves it as PNG.
  *
  * @module electron/claude/handlers/claude-screenshot-handler
@@ -88,7 +88,7 @@ export interface ScreenshotDisplayInfo {
 	width: number;
 	height: number;
 	isPrimary: boolean;
-	/** True for the display containing the QCut window. */
+	/** True for the display containing the Offcut window. */
 	isCurrent: boolean;
 }
 

@@ -12,17 +12,11 @@ import {
 import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import {
-	isTrustedJianyingResourceUrl,
 	recoverJianyingTextResource,
 	recoverJianyingTextResources,
-	validateJianyingRecoveryArchiveEntry,
 } from "../jianying-text-runtime/resource-recovery.js";
-import {
-	installJianyingTextCatalogCandidate,
-	JIANYING_PRIVATE_CATALOG_ARCHIVE_FILE_NAME,
-} from "../jianying-text-runtime/resource-recovery-installer.js";
 
 const temporaryDirectories: string[] = [];
 
@@ -51,8 +45,6 @@ async function createRecoveryFixture({
 		)
 	`);
 	const packageHash = createHash("md5").update(archive).digest("hex");
-	const downloadUrl =
-		"https://lf26-faceu-file-sign.bytecdn.com/signed-resource.zip";
 	database
 		.prepare(
 			"INSERT INTO http_cache (url, response_body, timestamp) VALUES (?, ?, ?)"
@@ -69,7 +61,6 @@ async function createRecoveryFixture({
 									? { third_resource_id_str: resourceId }
 									: {}),
 								md5: packageHash,
-								item_urls: [downloadUrl],
 							},
 						},
 					],
@@ -80,7 +71,6 @@ async function createRecoveryFixture({
 	database.close();
 	return {
 		databaseRoot,
-		downloadUrl,
 		packageHash,
 		recoveryRoot: path.join(root, "qcut-recovery"),
 		resourceId,
@@ -88,7 +78,6 @@ async function createRecoveryFixture({
 }
 
 afterEach(async () => {
-	vi.restoreAllMocks();
 	await Promise.all(
 		temporaryDirectories
 			.splice(0)
@@ -96,269 +85,51 @@ afterEach(async () => {
 	);
 });
 
+async function writeLocalPackage({
+	cacheRoot,
+	resourceId,
+	packageHash,
+}: {
+	cacheRoot: string;
+	resourceId: string;
+	packageHash: string;
+}) {
+	const packagePath = path.join(cacheRoot, "effect", resourceId, packageHash);
+	await mkdir(packagePath, { recursive: true });
+	await writeFile(
+		path.join(packagePath, "config.json"),
+		JSON.stringify({ effect: { Link: [{ type: "TextAnimation" }] } }),
+		"utf8"
+	);
+}
+
 describe("Jianying text resource recovery", () => {
-	it("accepts only HTTPS URLs from known Jianying CDN families", () => {
-		expect(
-			isTrustedJianyingResourceUrl({
-				value: "https://lf26-faceu-file-sign.bytecdn.com/package.zip",
-			})
-		).toBe(true);
-		expect(
-			isTrustedJianyingResourceUrl({
-				value: "https://p3-artist-file-sign.byteimg.com/package.zip",
-			})
-		).toBe(true);
-		expect(
-			isTrustedJianyingResourceUrl({
-				value: "http://lf26-faceu-file-sign.bytecdn.com/package.zip",
-			})
-		).toBe(false);
-		expect(
-			isTrustedJianyingResourceUrl({
-				value: "https://bytecdn.com.attacker.test/package.zip",
-			})
-		).toBe(false);
-	});
-
-	it("rejects traversal, links, and oversized archive entries", () => {
-		const state = { entryCount: 0, uncompressedBytes: 0 };
-		expect(() =>
-			validateJianyingRecoveryArchiveEntry({
-				entry: {
-					fileName: "../config.json",
-					compressedSize: 10,
-					uncompressedSize: 10,
-					externalFileAttributes: 0,
-					versionMadeBy: 0,
-				},
-				state,
-			})
-		).toThrow("unsafe path");
-		expect(() =>
-			validateJianyingRecoveryArchiveEntry({
-				entry: {
-					fileName: "config.json",
-					compressedSize: 10,
-					uncompressedSize: 10,
-					externalFileAttributes: 0o120777 * 65_536,
-					versionMadeBy: 3 << 8,
-				},
-				state,
-			})
-		).toThrow("link or device");
-		expect(() =>
-			validateJianyingRecoveryArchiveEntry({
-				entry: {
-					fileName: "huge.bin",
-					compressedSize: 10,
-					uncompressedSize: 129 * 1024 * 1024,
-					externalFileAttributes: 0,
-					versionMadeBy: 0,
-				},
-				state,
-			})
-		).toThrow("too large");
-	});
-
-	it("downloads, verifies, and atomically installs into QCut private cache", async () => {
-		const archive = Buffer.from("synthetic-jianying-package");
-		const fixture = await createRecoveryFixture({ archive });
-		const fetchResource = vi.fn(async () => new Response(archive));
-		const extractArchive = vi.fn(
-			async ({ destination }: { archivePath: string; destination: string }) => {
-				await mkdir(destination, { recursive: true });
-				await writeFile(
-					path.join(destination, "config.json"),
-					JSON.stringify({
-						effect: { Link: [{ type: "TextAnimation" }] },
-					}),
-					"utf8"
-				);
-			}
-		);
-
-		const result = await recoverJianyingTextResource({
-			resourceId: fixture.resourceId,
-			role: "animation",
-			databaseRoot: fixture.databaseRoot,
-			recoveryRoot: fixture.recoveryRoot,
-			fetchResource,
-			extractArchive,
-		});
-
-		expect(result).toMatchObject({
-			resourceId: fixture.resourceId,
-			state: "recovered",
-			packageHash: fixture.packageHash,
-		});
-		expect(fetchResource).toHaveBeenCalledWith(
-			fixture.downloadUrl,
-			expect.objectContaining({ redirect: "follow" })
-		);
-		expect(extractArchive).toHaveBeenCalledOnce();
-		const packagePath = result.packagePath;
-		expect(packagePath).toBeTruthy();
-		if (!packagePath) throw new Error("Recovered package path is missing");
-		expect(
-			JSON.parse(await readFile(path.join(packagePath, "config.json"), "utf8"))
-		).toMatchObject({
-			effect: { Link: [{ type: "TextAnimation" }] },
-		});
-		expect((await stat(packagePath)).isDirectory()).toBe(true);
-
-		const cached = await recoverJianyingTextResource({
-			resourceId: fixture.resourceId,
-			role: "animation",
-			databaseRoot: fixture.databaseRoot,
-			recoveryRoot: fixture.recoveryRoot,
-			fetchResource,
-			extractArchive,
-		});
-		expect(cached.state).toBe("already-ready");
-		expect(fetchResource).toHaveBeenCalledOnce();
-	});
-
-	it.each([
-		"TextStyle",
-		"InfoSticker",
-		"ScriptInfoSticker",
-		"AmazingFeature",
-		"UnknownWordArtPackage",
-	])("accepts %s packages in the private word-art mirror", async (type) => {
-		const archive = Buffer.from(`synthetic-${type}-package`);
-		const fixture = await createRecoveryFixture({ archive });
-		const result = await installJianyingTextCatalogCandidate({
-			candidate: {
-				resourceId: fixture.resourceId,
-				packageHash: fixture.packageHash,
-				downloadUrls: [fixture.downloadUrl],
-				timestamp: "2026-08-22 00:00:00",
-			},
-			fetchResource: async () => new Response(archive),
-			extractArchive: async ({ destination }) => {
-				await mkdir(destination, { recursive: true });
-				await writeFile(
-					path.join(destination, "config.json"),
-					JSON.stringify({ effect: { Link: [{ type }] } }),
-					"utf8"
-				);
-			},
-			recoveryRoot: fixture.recoveryRoot,
-			role: "word-art",
-		});
-
-		expect(result.state).toBe("recovered");
-		expect(result.packagePath).toContain(`${path.sep}artistEffect${path.sep}`);
-	});
-
-	it("accepts a legacy word-art package containing only effectStyle.json", async () => {
-		const archive = Buffer.from("synthetic-configless-text-style-package");
-		const fixture = await createRecoveryFixture({ archive });
-		const result = await installJianyingTextCatalogCandidate({
-			candidate: {
-				resourceId: fixture.resourceId,
-				packageHash: fixture.packageHash,
-				downloadUrls: [fixture.downloadUrl],
-				timestamp: "2026-08-22 00:00:00",
-			},
-			fetchResource: async () => new Response(archive),
-			extractArchive: async ({ destination }) => {
-				await mkdir(destination, { recursive: true });
-				await writeFile(
-					path.join(destination, "effectStyle.json"),
-					JSON.stringify({ version: "3.0", fill: {} }),
-					"utf8"
-				);
-			},
-			recoveryRoot: fixture.recoveryRoot,
-			role: "word-art",
-		});
-
-		expect(result).toMatchObject({ state: "recovered" });
-		expect(result.packagePath).toContain(`${path.sep}artistEffect${path.sep}`);
-	});
-
-	it("keeps an unsupported animation catalog package for offline inspection", async () => {
-		const archive = Buffer.from("synthetic-unsupported-animation-package");
-		const fixture = await createRecoveryFixture({ archive });
-		const result = await installJianyingTextCatalogCandidate({
-			candidate: {
-				resourceId: fixture.resourceId,
-				packageHash: fixture.packageHash,
-				downloadUrls: [fixture.downloadUrl],
-				timestamp: "2026-08-22 00:00:00",
-			},
-			fetchResource: async () => new Response(archive),
-			extractArchive: async ({ destination }) => {
-				await mkdir(destination, { recursive: true });
-				await writeFile(
-					path.join(destination, "config.json"),
-					JSON.stringify({ effect: { Link: [{ type: "UnknownAnimation" }] } }),
-					"utf8"
-				);
-			},
-			recoveryRoot: fixture.recoveryRoot,
-			role: "animation-catalog",
-		});
-
-		expect(result.state).toBe("recovered");
-		expect(result.packagePath).toContain(`${path.sep}effect${path.sep}`);
-	});
-
-	it("preserves a verified raw catalog archive when no package root is usable", async () => {
-		const archive = Buffer.from("synthetic-raw-animation-package");
-		const fixture = await createRecoveryFixture({ archive });
-		const result = await installJianyingTextCatalogCandidate({
-			candidate: {
-				resourceId: fixture.resourceId,
-				packageHash: fixture.packageHash,
-				downloadUrls: [fixture.downloadUrl],
-				timestamp: "2026-08-22 00:00:00",
-			},
-			fetchResource: async () => new Response(archive),
-			extractArchive: async () => {
-				throw new Error("unsupported catalog archive layout");
-			},
-			recoveryRoot: fixture.recoveryRoot,
-			role: "animation-catalog",
-		});
-
-		expect(result.state).toBe("recovered");
-		if (!result.packagePath) throw new Error("Raw mirror path is missing");
-		expect(
-			await readFile(
-				path.join(
-					result.packagePath,
-					JIANYING_PRIVATE_CATALOG_ARCHIVE_FILE_NAME
-				)
-			)
-		).toEqual(archive);
-	});
-
-	it("does not extract an archive whose bytes fail the catalog MD5", async () => {
+	it("reports a package that is not on this computer as unavailable", async () => {
 		const fixture = await createRecoveryFixture({
-			archive: Buffer.from("expected-package"),
+			archive: Buffer.from("missing-package"),
 		});
-		const extractArchive = vi.fn();
 		const result = await recoverJianyingTextResource({
 			resourceId: fixture.resourceId,
 			role: "animation",
 			databaseRoot: fixture.databaseRoot,
 			recoveryRoot: fixture.recoveryRoot,
-			fetchResource: async () => new Response("tampered-package"),
-			extractArchive,
 		});
 
 		expect(result).toMatchObject({
 			state: "unavailable",
-			reason: "hash-mismatch",
+			reason: "not-local",
 		});
-		expect(extractArchive).not.toHaveBeenCalled();
 	});
 
 	it("repairs an invalid package already occupying the recovery destination", async () => {
-		const archive = Buffer.from("replacement-jianying-package");
-		const fixture = await createRecoveryFixture({ archive });
+		const fixture = await createRecoveryFixture({
+			archive: Buffer.from("replacement-jianying-package"),
+		});
+		const sourceCacheRoot = path.join(
+			path.dirname(fixture.databaseRoot),
+			"Cache"
+		);
+		await writeLocalPackage({ ...fixture, cacheRoot: sourceCacheRoot });
 		const destination = path.join(
 			fixture.recoveryRoot,
 			"effect",
@@ -371,124 +142,19 @@ describe("Jianying text resource recovery", () => {
 			JSON.stringify({ effect: { Link: [{ type: "UnrelatedEffect" }] } }),
 			"utf8"
 		);
-		const fetchResource = vi.fn(async () => new Response(archive));
-		const extractArchive = vi.fn(
-			async ({ destination: extractionRoot }: { destination: string }) => {
-				await mkdir(extractionRoot, { recursive: true });
-				await writeFile(
-					path.join(extractionRoot, "config.json"),
-					JSON.stringify({
-						effect: { Link: [{ type: "TextAnimation" }] },
-					}),
-					"utf8"
-				);
-			}
-		);
 
 		const result = await recoverJianyingTextResource({
 			resourceId: fixture.resourceId,
 			role: "animation",
 			databaseRoot: fixture.databaseRoot,
 			recoveryRoot: fixture.recoveryRoot,
-			fetchResource,
-			extractArchive,
+			sourceCacheRoots: [sourceCacheRoot],
 		});
 
 		expect(result.state).toBe("recovered");
-		expect(fetchResource).toHaveBeenCalledOnce();
 		expect(
 			JSON.parse(await readFile(path.join(destination, "config.json"), "utf8"))
 		).toMatchObject({ effect: { Link: [{ type: "TextAnimation" }] } });
-	});
-
-	it("serializes distinct requests installing the same package", async () => {
-		const archive = Buffer.from("concurrent-jianying-package");
-		const fixture = await createRecoveryFixture({ archive });
-		const fetchResource = vi.fn(async () => new Response(archive));
-		const extractArchive = vi.fn(
-			async ({ destination }: { destination: string }) => {
-				await new Promise((resolve) => setTimeout(resolve, 75));
-				await mkdir(destination, { recursive: true });
-				await writeFile(
-					path.join(destination, "config.json"),
-					JSON.stringify({
-						effect: { Link: [{ type: "TextAnimation" }] },
-					}),
-					"utf8"
-				);
-			}
-		);
-
-		const results = await Promise.all([
-			recoverJianyingTextResource({
-				resourceId: fixture.resourceId,
-				role: "animation",
-				databaseRoot: fixture.databaseRoot,
-				recoveryRoot: fixture.recoveryRoot,
-				fetchResource,
-				extractArchive,
-			}),
-			recoverJianyingTextResource({
-				resourceId: fixture.resourceId,
-				role: "animation",
-				expectedPackageHash: fixture.packageHash,
-				databaseRoot: fixture.databaseRoot,
-				recoveryRoot: fixture.recoveryRoot,
-				fetchResource,
-				extractArchive,
-			}),
-		]);
-
-		expect(results.map(({ state }) => state).sort()).toEqual([
-			"already-ready",
-			"recovered",
-		]);
-		expect(fetchResource).toHaveBeenCalledOnce();
-		expect(extractArchive).toHaveBeenCalledOnce();
-	});
-
-	it("installs a current catalog card under its legacy dependency ID", async () => {
-		const archive = Buffer.from("aliased-jianying-package");
-		const legacyResourceId = "7021831463867781662";
-		const fixture = await createRecoveryFixture({
-			archive,
-			catalogResourceId: "7426685437122497827",
-			resourceId: legacyResourceId,
-		});
-		const extractArchive = vi.fn(
-			async ({ destination }: { archivePath: string; destination: string }) => {
-				await mkdir(destination, { recursive: true });
-				await writeFile(
-					path.join(destination, "config.json"),
-					JSON.stringify({ effect: { Link: [{ type: "InfoSticker" }] } }),
-					"utf8"
-				);
-			}
-		);
-
-		const result = await recoverJianyingTextResource({
-			resourceId: legacyResourceId,
-			role: "animation",
-			databaseRoot: fixture.databaseRoot,
-			recoveryRoot: fixture.recoveryRoot,
-			fetchResource: async () => new Response(archive),
-			extractArchive,
-		});
-
-		const expectedPackagePath = await realpath(
-			path.join(
-				fixture.recoveryRoot,
-				"effect",
-				legacyResourceId,
-				fixture.packageHash
-			)
-		);
-		expect(result).toMatchObject({
-			resourceId: legacyResourceId,
-			state: "recovered",
-			packageHash: fixture.packageHash,
-			packagePath: expectedPackagePath,
-		});
 	});
 
 	it("relocates an aliased local package so reopened projects survive cache cleanup", async () => {
@@ -516,9 +182,6 @@ describe("Jianying text resource recovery", () => {
 			JSON.stringify({ effect: { Link: [{ type: "InfoSticker" }] } }),
 			"utf8"
 		);
-		const fetchResource = vi.fn(async () => {
-			throw new Error("network recovery must not run");
-		});
 
 		const recovered = await recoverJianyingTextResource({
 			resourceId: legacyResourceId,
@@ -526,7 +189,6 @@ describe("Jianying text resource recovery", () => {
 			databaseRoot: fixture.databaseRoot,
 			recoveryRoot: fixture.recoveryRoot,
 			sourceCacheRoots: [sourceCacheRoot],
-			fetchResource,
 		});
 
 		expect(recovered).toMatchObject({
@@ -534,7 +196,6 @@ describe("Jianying text resource recovery", () => {
 			state: "recovered",
 			packageHash: fixture.packageHash,
 		});
-		expect(fetchResource).not.toHaveBeenCalled();
 		await rm(sourceCacheRoot, { recursive: true, force: true });
 
 		const reopened = await recoverJianyingTextResource({
@@ -543,12 +204,10 @@ describe("Jianying text resource recovery", () => {
 			databaseRoot: fixture.databaseRoot,
 			recoveryRoot: fixture.recoveryRoot,
 			sourceCacheRoots: [sourceCacheRoot],
-			fetchResource,
 		});
 
 		expect(reopened.state).toBe("already-ready");
 		expect(reopened.packagePath).toBe(recovered.packagePath);
-		expect(fetchResource).not.toHaveBeenCalled();
 	});
 
 	it("relocates a configless cached font by matching its package hash", async () => {
@@ -573,9 +232,6 @@ describe("Jianying text resource recovery", () => {
 			path.join(sourcePackagePath, "GalleryModern.otf"),
 			Buffer.from("OTTOsynthetic-font")
 		);
-		const fetchResource = vi.fn(async () => {
-			throw new Error("network recovery must not run");
-		});
 
 		const recovered = await recoverJianyingTextResource({
 			resourceId: currentResourceId,
@@ -583,7 +239,6 @@ describe("Jianying text resource recovery", () => {
 			databaseRoot: fixture.databaseRoot,
 			recoveryRoot: fixture.recoveryRoot,
 			sourceCacheRoots: [sourceCacheRoot],
-			fetchResource,
 		});
 
 		expect(recovered).toMatchObject({
@@ -591,7 +246,6 @@ describe("Jianying text resource recovery", () => {
 			state: "recovered",
 			packageHash: fixture.packageHash,
 		});
-		expect(fetchResource).not.toHaveBeenCalled();
 		if (!recovered.packagePath) {
 			throw new Error("Recovered font package path is missing");
 		}
@@ -660,9 +314,6 @@ describe("Jianying text resource recovery", () => {
 				"utf8"
 			),
 		]);
-		const fetchResource = vi.fn(async () => {
-			throw new Error("network recovery must not run");
-		});
 
 		const recovered = await recoverJianyingTextResource({
 			resourceId: currentFontId,
@@ -670,7 +321,6 @@ describe("Jianying text resource recovery", () => {
 			databaseRoot: fixture.databaseRoot,
 			recoveryRoot: fixture.recoveryRoot,
 			sourceCacheRoots: [sourceCacheRoot],
-			fetchResource,
 		});
 
 		expect(recovered).toMatchObject({
@@ -678,74 +328,24 @@ describe("Jianying text resource recovery", () => {
 			state: "recovered",
 			packageHash: fontPackageHash,
 		});
-		expect(fetchResource).not.toHaveBeenCalled();
 	});
 
 	it("recovers a dependency batch and deduplicates repeated requests", async () => {
-		const firstArchive = Buffer.from("first-jianying-package");
-		const fixture = await createRecoveryFixture({ archive: firstArchive });
-		const secondResourceId = "6774626192990409224";
-		const secondArchive = Buffer.from("second-jianying-package");
-		const secondPackageHash = createHash("md5")
-			.update(secondArchive)
-			.digest("hex");
-		const secondDownloadUrl =
-			"https://lf26-faceu-file-sign.bytecdn.com/second-resource.zip";
-		const database = new DatabaseSync(
-			path.join(fixture.databaseRoot, "account", "rp.db")
-		);
-		database
-			.prepare(
-				"INSERT INTO http_cache (url, response_body, timestamp) VALUES (?, ?, ?)"
-			)
-			.run(
-				"/artist/panel/second",
-				JSON.stringify({
-					data: {
-						effect_item_list: [
-							{
-								common_attr: {
-									id: secondResourceId,
-									md5: secondPackageHash,
-									item_urls: [secondDownloadUrl],
-								},
-							},
-						],
-					},
-				}),
-				"2026-08-12 13:00:00"
-			);
-		database.close();
-		const archivesByUrl = new Map([
-			[fixture.downloadUrl, firstArchive],
-			[secondDownloadUrl, secondArchive],
-		]);
-		const fetchResource = vi.fn(async (input: string) => {
-			const archive = archivesByUrl.get(input);
-			if (!archive) return new Response(null, { status: 404 });
-			return new Response(archive);
+		const fixture = await createRecoveryFixture({
+			archive: Buffer.from("batched-jianying-package"),
 		});
-		const extractArchive = vi.fn(
-			async ({ destination }: { archivePath: string; destination: string }) => {
-				await mkdir(destination, { recursive: true });
-				await writeFile(
-					path.join(destination, "config.json"),
-					JSON.stringify({
-						effect: { Link: [{ type: "TextAnimation" }] },
-					}),
-					"utf8"
-				);
-			}
+		const sourceCacheRoot = path.join(
+			path.dirname(fixture.databaseRoot),
+			"Cache"
 		);
+		await writeLocalPackage({ ...fixture, cacheRoot: sourceCacheRoot });
 
 		const results = await recoverJianyingTextResources({
 			databaseRoot: fixture.databaseRoot,
 			recoveryRoot: fixture.recoveryRoot,
-			fetchResource,
-			extractArchive,
+			sourceCacheRoots: [sourceCacheRoot],
 			requests: [
 				{ resourceId: fixture.resourceId, role: "animation" },
-				{ resourceId: secondResourceId, role: "animation" },
 				{ resourceId: fixture.resourceId, role: "animation" },
 			],
 		});
@@ -753,9 +353,7 @@ describe("Jianying text resource recovery", () => {
 		expect(results.map(({ state }) => state)).toEqual([
 			"recovered",
 			"recovered",
-			"recovered",
 		]);
-		expect(results[0]?.packagePath).toBe(results[2]?.packagePath);
-		expect(fetchResource).toHaveBeenCalledTimes(2);
+		expect(results[0]?.packagePath).toBe(results[1]?.packagePath);
 	});
 });

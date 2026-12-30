@@ -168,12 +168,10 @@ async function prepareClip({
 async function materializeOverlays({
 	resolved,
 	directory,
-	signal,
 	dependencies,
 }: {
 	resolved: ResolvedComposeProject;
 	directory: string;
-	signal: AbortSignal;
 	dependencies: ComposeRenderDependencies;
 }): Promise<MaterializedComposeOverlay[]> {
 	const outputDirectory = join(directory, "sticker-assets");
@@ -201,7 +199,6 @@ async function materializeOverlays({
 				outputDirectory,
 				index,
 				planDirectory: resolved.loaded.configDirectory,
-				signal,
 			});
 			return { overlay, path: materialized.path };
 		})
@@ -327,8 +324,7 @@ export async function renderResolvedComposeProject({
 			const overlays = await materializeOverlays({
 				resolved,
 				directory: temporaryDirectory,
-				signal,
-				dependencies,
+					dependencies,
 			});
 			await dependencies.runFfmpeg({
 				args: buildComposeFinishingArgs({

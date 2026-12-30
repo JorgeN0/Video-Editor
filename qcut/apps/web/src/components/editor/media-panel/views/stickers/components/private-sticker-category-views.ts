@@ -2,7 +2,6 @@ import type {
 	StickerLabReference,
 	StickerReferenceCatalog,
 } from "@/lib/stickers/local-sticker-manifest";
-import { isLocalBridgeStickerReference } from "@/lib/stickers/local-sticker-manifest";
 
 export interface PrivateStickerCategoryView {
 	id: string;
@@ -19,9 +18,8 @@ export function buildPrivateStickerCategoryViews({
 	const categoriesById = new Map<
 		string,
 		{
-			batchCount: number;
 			category: PrivateStickerCategoryView;
-			itemIndexesById: Map<string, number>;
+			itemIds: Set<string>;
 			localBatchCount: number;
 		}
 	>();
@@ -30,37 +28,17 @@ export function buildPrivateStickerCategoryViews({
 		for (const category of catalog.categories) {
 			const existing = categoriesById.get(category.id);
 			if (existing) {
-				existing.batchCount += 1;
 				for (const item of category.items) {
-					const existingIndex = existing.itemIndexesById.get(item.id);
-					if (existingIndex === undefined) {
-						existing.itemIndexesById.set(
-							item.id,
-							existing.category.items.length
-						);
-						existing.category.items.push(item);
-						continue;
-					}
-					const currentItem = existing.category.items[existingIndex];
-					if (
-						currentItem &&
-						!isLocalBridgeStickerReference(currentItem) &&
-						isLocalBridgeStickerReference(item)
-					) {
-						existing.category.items[existingIndex] = item;
-					}
+					if (existing.itemIds.has(item.id)) continue;
+					existing.itemIds.add(item.id);
+					existing.category.items.push(item);
 				}
-				if ("batchId" in catalog) {
-					existing.localBatchCount += 1;
-				}
+				existing.localBatchCount += 1;
 				continue;
 			}
 			categoriesById.set(category.id, {
-				batchCount: 1,
-				itemIndexesById: new Map(
-					category.items.map((item, index) => [item.id, index])
-				),
-				localBatchCount: "batchId" in catalog ? 1 : 0,
+				itemIds: new Set(category.items.map((item) => item.id)),
+				localBatchCount: 1,
 				category: {
 					id: category.id,
 					items: [...category.items],
@@ -72,14 +50,9 @@ export function buildPrivateStickerCategoryViews({
 	}
 
 	return [...categoriesById.values()].map(
-		({ batchCount, category, localBatchCount }) => {
-			let sourcePanel = category.sourcePanel;
-			if (localBatchCount > 0) {
-				sourcePanel = `剪映贴纸面板 · ${localBatchCount} 批本地参照`;
-			} else if (batchCount > 1) {
-				sourcePanel = `剪映贴纸面板 · ${batchCount} 批参照`;
-			}
-			return { ...category, sourcePanel };
-		}
+		({ category, localBatchCount }) => ({
+			...category,
+			sourcePanel: `剪映贴纸面板 · ${localBatchCount} 批本地参照`,
+		})
 	);
 }

@@ -3,7 +3,6 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
 	handleError,
 	handleNetworkError,
-	handleAIServiceError,
 	ErrorCategory,
 	ErrorSeverity,
 } from "../../lib/debug/error-handler";
@@ -128,21 +127,6 @@ describe("Error Handler", () => {
 		expect(result.message).toBe(
 			"Network connection failed. Please check your internet connection."
 		);
-	});
-
-	it("should handle AI service errors with metadata", () => {
-		const apiError = new Error("API key missing");
-
-		const result = handleAIServiceError(apiError, "Video Generation", {
-			model: "test-model",
-			requestId: "req-123",
-		});
-
-		expect(result.context.category).toBe(ErrorCategory.AI_SERVICE);
-		expect(result.context.metadata).toEqual({
-			model: "test-model",
-			requestId: "req-123",
-		});
 	});
 
 	it("should suppress toast when showToast is false", () => {

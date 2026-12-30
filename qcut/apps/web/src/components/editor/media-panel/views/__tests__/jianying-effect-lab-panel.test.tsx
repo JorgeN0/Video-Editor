@@ -209,7 +209,7 @@ describe("JianyingEffectLabPanel", () => {
 		const onApply = vi.fn();
 		render(<LabHarness onApply={onApply} />);
 
-		expect(await screen.findByText(/已装 1 · 可下载 1/)).toBeInTheDocument();
+		expect(await screen.findByText(/已装 1/)).toBeInTheDocument();
 		fireEvent.click(screen.getByTestId("effect-lab-card-jy-effect-2"));
 
 		await waitFor(() => {

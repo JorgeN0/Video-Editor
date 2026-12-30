@@ -13,12 +13,12 @@ plan for five representative Jianying transitions:
 
 The observations below are behavioral facts derived from locally cached
 packages. Do not copy Jianying shaders, scripts, textures, databases, or
-package files into QCut. Implement the behavior in original QCut code and use
-QCut-owned assets.
+package files into Offcut. Implement the behavior in original Offcut code and use
+Offcut-owned assets.
 
 ## Current state
 
-| Transition | Package family | Default duration | Package progress | QCut status |
+| Transition | Package family | Default duration | Package progress | Offcut status |
 | --- | --- | ---: | --- | --- |
 | `叠化` | simple dual-input GLSL | 0.5 s | linear | timing and formula represented |
 | `左移` / `右移` | simple dual-input GLSL | 1.0 s | quintic ease-in-out | easing and push direction represented |
@@ -34,11 +34,11 @@ The next work is renderer fidelity, not another transition browser.
 
 The calibration run used original asymmetric BT.709 clips and sampled five
 fixed progress stops. Values below are RGB RMSE in the 0-255 domain. Cross
-export is the strongest renderer-parity signal. The QCut preview/export column
+export is the strongest renderer-parity signal. The Offcut preview/export column
 combines renderer differences with display capture, scaling, and color
 transforms; it does not isolate preview-renderer drift.
 
-| Transition | Jianying vs QCut export mean / worst | QCut preview vs export mean / worst | Finding |
+| Transition | Jianying vs Offcut export mean / worst | Offcut preview vs export mean / worst | Finding |
 | --- | ---: | ---: | --- |
 | `叠化` | 6.462 / 7.810 | not recaptured after BT.709 normalization | export formula meets the <= 8 gate |
 | `左移` | 4.052 / 5.846 | 16.457 / 19.795 | export is close after endpoint pixel snapping; the combined preview/capture path differs |
@@ -169,7 +169,7 @@ The right-move offsets are mirrored. A cubic ease would be visibly wrong at
 - Use full-frame translation with the incoming source filling the exposed
   area. Do not stretch either source or introduce an empty border.
 - Verify the naming convention: Jianying `左移` means A exits left and B enters
-  from the right. In the existing QCut push model this maps to the direction
+  from the right. In the existing Offcut push model this maps to the direction
   currently named `right`.
 
 ### Tests
@@ -233,7 +233,7 @@ have the wrong curl radius or axis after aspect conversion.
 
 ### Risks
 
-- The package works in normalized UV space, while QCut source fitting may
+- The package works in normalized UV space, while Offcut source fitting may
   already have applied crop and rotation.
 - Premultiplied alpha and texture-edge clamping can create a bright fringe.
 - FFmpeg expressions cannot cleanly invert the cylindrical geometry. Treat a
@@ -335,8 +335,8 @@ CSS `ease-in-out`. The camera distance also dollies inward and back. Separate
 contrast and exposure curves darken the receding face and reveal the incoming
 face.
 
-The cached gradient background is not a redistributable QCut asset. Recreate
-an original neutral background procedurally or with a QCut-owned texture.
+The cached gradient background is not a redistributable Offcut asset. Recreate
+an original neutral background procedurally or with an Offcut-owned texture.
 
 ### Current gap
 
@@ -355,7 +355,7 @@ Use a shared WebGL/Three.js scene for parity:
 - depth test, depth write, and backface culling;
 - the measured custom rotation and z curves;
 - per-input exposure/contrast curves;
-- QCut-owned neutral background and explicit texture edge behavior.
+- Offcut-owned neutral background and explicit texture edge behavior.
 
 Three.js is suitable for scene and resource management. Keep progress and
 curve evaluation in editor-core so the scene is a deterministic executor, not
@@ -445,9 +445,9 @@ Each representative effect requires 20 images:
 | Stream | 0% | 25% | 50% | 75% | 100% |
 | --- | --- | --- | --- | --- | --- |
 | Jianying preview | required | required | required | required | required |
-| QCut preview | required | required | required | required | required |
+| Offcut preview | required | required | required | required | required |
 | Jianying export | required | required | required | required | required |
-| QCut export | required | required | required | required | required |
+| Offcut export | required | required | required | required | required |
 
 For five effects this is 100 baseline images, plus diagnostic samples around
 the motion-blur source switch and cube rotation boundaries. Save viewport
@@ -469,4 +469,4 @@ A representative transition is complete only when:
 - all five preview and export pairs have been captured and inspected;
 - worst RGB RMSE is at or below `8/255`, or the remaining difference is
   explicitly documented and the effect is not called exact parity;
-- no Jianying-owned implementation or media asset has been copied into QCut.
+- no Jianying-owned implementation or media asset has been copied into Offcut.

@@ -86,7 +86,7 @@ export async function handleTransitionLabCommand({
 	if (!recipe) {
 		return {
 			success: false,
-			error: `Unknown Transition Lab preset: ${options.preset}. Run "qcut editor transition-lab list --json" to list recipes.`,
+			error: `Unknown Transition Lab preset: ${options.preset}. Run "offcut editor transition-lab list --json" to list recipes.`,
 		};
 	}
 	if (!options.trackId) {

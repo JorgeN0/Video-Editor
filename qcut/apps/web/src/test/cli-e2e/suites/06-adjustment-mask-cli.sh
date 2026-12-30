@@ -19,7 +19,7 @@ wait_for_media_clip() {
 	local project_id=$1
 	local timeline_json=""
 	for _attempt in {1..30}; do
-		timeline_json=$(unwrap "$(qcut editor:timeline:export \
+		timeline_json=$(unwrap "$(offcut editor:timeline:export \
 			--project-id "$project_id" \
 			--json)")
 		if jq -e '
@@ -47,7 +47,7 @@ PID=""
 with_project "cli-e2e-suite-06-adjustment-mask" PID
 trap cleanup_adjustment_mask_suite EXIT
 
-qcut editor:media:import \
+offcut editor:media:import \
 	--project-id "$PID" \
 	--source "$SAMPLE_IMAGE" \
 	--add-to-timeline \
@@ -55,7 +55,7 @@ qcut editor:media:import \
 log_step "imported sample-image.png and queued add-to-timeline"
 wait_for_media_clip "$PID"
 
-track_create=$(unwrap "$(qcut editor:track:create \
+track_create=$(unwrap "$(offcut editor:track:create \
 	--project-id "$PID" \
 	--type adjustment \
 	--name "CLI 调节轨道" \
@@ -136,7 +136,7 @@ jq -n \
 		]
 	}' >"$add_payload"
 
-add_result=$(unwrap "$(qcut editor:timeline:add-element \
+add_result=$(unwrap "$(offcut editor:timeline:add-element \
 	--project-id "$PID" \
 	--data "@$add_payload" \
 	--json)")
@@ -145,7 +145,7 @@ created_element_id=$(jq -r '.elementId // .id // .element.id // empty' <<<"$add_
 	|| die "timeline:add-element should preserve requested id '$ADJUSTMENT_ID' (got '$created_element_id')"
 log_ok "CLI added adjustment element and preserved requested id"
 
-timeline=$(unwrap "$(qcut editor:timeline:export --project-id "$PID" --json)")
+timeline=$(unwrap "$(offcut editor:timeline:export --project-id "$PID" --json)")
 
 adjustment_track_index=$(jq -r --arg tid "$adjustment_track_id" '
 	.tracks
@@ -200,12 +200,12 @@ jq --arg rectId "$RECT_MASK_ID" '
 	}
 ' <<<"$adjustment_element" >"$patch_payload"
 
-qcut editor:element:patch \
+offcut editor:element:patch \
 	--project-id "$PID" \
 	--element-id "$ADJUSTMENT_ID" \
 	--set "@$patch_payload" \
 	--json >/dev/null
-timeline_after_patch=$(unwrap "$(qcut editor:timeline:export --project-id "$PID" --json)")
+timeline_after_patch=$(unwrap "$(offcut editor:timeline:export --project-id "$PID" --json)")
 patched_element=$(jq -c --arg id "$ADJUSTMENT_ID" '
 	[.tracks[]?.elements[]? | select(.id == $id)] | first // {}
 ' <<<"$timeline_after_patch")
@@ -214,7 +214,7 @@ assert_json_eq "$patched_element" \
 	'42' \
 	'element:patch updates rectangle mask roundness by id'
 
-qcut editor:navigator:open \
+offcut editor:navigator:open \
 	--project-id "$PID" \
 	--wait-ready \
 	--timeout-ms 15000 \
@@ -223,7 +223,7 @@ log_step "opened project in editor for virtual pointer verification"
 
 pointer_raw=""
 set +e
-pointer_raw=$(qcut editor:pointer:click \
+pointer_raw=$(offcut editor:pointer:click \
 	--target panel.adjustments \
 	--timeout-ms 10000 \
 	--force \
@@ -235,7 +235,7 @@ if [ "$pointer_status" -eq 0 ] && jq -e '.status == "ok"' <<<"$pointer_raw" >/de
 else
 	log_step "background pointer click unavailable; retrying with foreground Electron input"
 	set +e
-	pointer_raw=$(qcut editor:pointer:click \
+	pointer_raw=$(offcut editor:pointer:click \
 		--target panel.adjustments \
 		--timeout-ms 10000 \
 		--foreground \
@@ -254,7 +254,7 @@ assert_json_truthy "$pointer_result" '.input' \
 assert_json_truthy "$pointer_result" '.inputMode' \
 	'virtual pointer click reported an input mode'
 
-screenshot=$(unwrap "$(qcut editor:screenshot:capture \
+screenshot=$(unwrap "$(offcut editor:screenshot:capture \
 	--filename cli-e2e-adjustment-mask.png \
 	--json)")
 screenshot_path=$(jq -r '.path // .filePath // .outputPath // empty' <<<"$screenshot")

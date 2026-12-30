@@ -1,3 +1,4 @@
+import { REAL_FFMPEG, REAL_FFPROBE } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -13,15 +14,10 @@ import {
 	buildExportSegmentInputArgs,
 } from "../claude/handlers/claude-export-handler/export-segment-encode.js";
 import type { ExportSegment } from "../claude/handlers/claude-export-handler/types.js";
+import { escapeFfmpegFilterPath } from "../ffmpeg/color-lut-file.js";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
-const ffprobePath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffprobe"
-);
+const ffmpegPath = REAL_FFMPEG;
+const ffprobePath = REAL_FFPROBE;
 const tempDir = path.resolve(__dirname, "../../.tmp/export-concat-timing-test");
 
 function run(args: string[]) {
@@ -41,7 +37,7 @@ function flashTimes({ file }: { file: string }): number[] {
 			"-f",
 			"lavfi",
 			"-i",
-			`movie=${file},signalstats`,
+			`movie='${escapeFfmpegFilterPath(file)}',signalstats`,
 			"-show_entries",
 			"frame=pts_time:frame_tags=lavfi.signalstats.YAVG",
 			"-of",
@@ -108,7 +104,7 @@ function frameLumas({ file }: { file: string }): number[] {
 			"-f",
 			"lavfi",
 			"-i",
-			`movie=${file},signalstats`,
+			`movie='${escapeFfmpegFilterPath(file)}',signalstats`,
 			"-show_entries",
 			"frame_tags=lavfi.signalstats.YAVG",
 			"-of",

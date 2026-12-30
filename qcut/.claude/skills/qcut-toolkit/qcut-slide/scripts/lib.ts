@@ -330,7 +330,7 @@ export function parseArgs({ argv }: { argv: Array<string> }): CLIOptions {
 				"  --provider <name>    Image provider (fal)\n" +
 				"  --model <id>         Override image model\n" +
 				"  --output-dir <path>  Output directory\n" +
-				"  --project-id <id>    Save into QCut project folder\n" +
+				"  --project-id <id>    Save into Offcut project folder\n" +
 				"  --dry-run            Skip rendering",
 		);
 	}
@@ -860,7 +860,7 @@ export function buildSlides({ analysis }: { analysis: AnalysisResult }): Array<S
 }
 
 function qcutBasePath(): string {
-	return join(homedir(), "Documents", "QCut");
+	return join(homedir(), "Documents", "Offcut");
 }
 
 /** Resolves the output directory for slide deck artifacts. */

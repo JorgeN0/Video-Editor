@@ -178,6 +178,7 @@ import { renderJianyingTextRasterLayers } from "./jianying-text-raster.js";
 import { buildTextRasterOverlayPassArgs } from "./text-raster-overlay-pass.js";
 import { readMediaRestrictedMetadata } from "../claude-media-restricted-metadata.js";
 import { isLinearKeyframeTrack } from "../../../types/clip-settings-export-policy.js";
+import { escapeFfmpegFilterPath } from "../../../ffmpeg/color-lut-file.js";
 import {
 	isRestrictedMediaExportError,
 	isRestrictedStickerLabMetadata,
@@ -185,10 +186,6 @@ import {
 } from "../../../types/restricted-media-export-policy.js";
 
 export { resolveExportSettings } from "./export-settings.js";
-
-function escapeAssFilterPath(filePath: string): string {
-	return filePath.replace(/\\/g, "/").replace(/:/g, "\\:").replace(/'/g, "\\'");
-}
 
 /** Look up the media file for a timeline element by ID or filename. */
 function findMediaForElement({
@@ -2197,7 +2194,7 @@ export async function executeExportJob({
 							"-i",
 							sourcePath,
 							"-vf",
-							`ass='${escapeAssFilterPath(assPath)}'${fontsDirectory ? `:fontsdir='${escapeAssFilterPath(fontsDirectory)}'` : ""}`,
+							`ass='${escapeFfmpegFilterPath(assPath)}'${fontsDirectory ? `:fontsdir='${escapeFfmpegFilterPath(fontsDirectory)}'` : ""}`,
 							"-map",
 							"0:v:0",
 							"-map",

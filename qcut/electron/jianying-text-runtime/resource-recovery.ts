@@ -8,20 +8,10 @@ import {
 	type JianyingTextResourceCatalogCandidate,
 } from "./resource-catalog.js";
 import {
-	extractValidatedJianyingResourceArchive,
 	installJianyingTextCatalogCandidate,
-	isTrustedJianyingResourceUrl,
 	type JianyingTextResourceRecoveryResult,
-	type ResourceArchiveExtractor,
-	type ResourceFetcher,
-	validateJianyingRecoveryArchiveEntry,
 } from "./resource-recovery-installer.js";
 
-export {
-	extractValidatedJianyingResourceArchive,
-	isTrustedJianyingResourceUrl,
-	validateJianyingRecoveryArchiveEntry,
-};
 export type { JianyingTextResourceRecoveryResult };
 
 export interface JianyingTextResourceRecoveryRequest {
@@ -48,15 +38,11 @@ export function getJianyingTextRecoveryCacheRoot() {
 
 async function recoverResourceFromCatalog({
 	candidates,
-	fetchResource,
-	extractArchive,
 	recoveryRoot,
 	request,
 	sourceCacheRoots,
 }: {
 	candidates: JianyingTextResourceCatalogCandidate[];
-	fetchResource: ResourceFetcher;
-	extractArchive: ResourceArchiveExtractor;
 	recoveryRoot: string;
 	request: JianyingTextResourceRecoveryRequest;
 	sourceCacheRoots: string[];
@@ -85,7 +71,6 @@ async function recoverResourceFromCatalog({
 					{
 						resourceId: request.resourceId,
 						packageHash,
-						downloadUrls: [],
 						timestamp: "local-cache-metadata",
 					} satisfies JianyingTextResourceCatalogCandidate,
 				]
@@ -101,8 +86,6 @@ async function recoverResourceFromCatalog({
 					: "catalog-missing",
 		} satisfies JianyingTextResourceRecoveryResult;
 	}
-	let reason: NonNullable<JianyingTextResourceRecoveryResult["reason"]> =
-		"download-failed";
 	for (const candidate of recoveryCandidates) {
 		const sourcePackagePaths = await localCatalogPackagePaths({
 			candidate,
@@ -111,22 +94,16 @@ async function recoverResourceFromCatalog({
 		});
 		const result = await installJianyingTextCatalogCandidate({
 			candidate,
-			fetchResource,
-			extractArchive,
 			recoveryRoot,
 			role: request.role,
 			sourcePackagePaths,
 		});
 		if (result.state !== "unavailable") return result;
-		if (result.reason === "package-invalid") reason = "package-invalid";
-		if (result.reason === "hash-mismatch" && reason === "download-failed") {
-			reason = "hash-mismatch";
-		}
 	}
 	return {
 		resourceId: request.resourceId,
 		state: "unavailable",
-		reason,
+		reason: "not-local",
 	} satisfies JianyingTextResourceRecoveryResult;
 }
 
@@ -185,15 +162,11 @@ function recoveryKey({
 
 export async function recoverJianyingTextResources({
 	databaseRoot,
-	extractArchive = extractValidatedJianyingResourceArchive,
-	fetchResource = fetch,
 	recoveryRoot = getJianyingTextRecoveryCacheRoot(),
 	requests,
 	sourceCacheRoots = [],
 }: {
 	databaseRoot: string;
-	extractArchive?: ResourceArchiveExtractor;
-	fetchResource?: ResourceFetcher;
 	recoveryRoot?: string;
 	requests: JianyingTextResourceRecoveryRequest[];
 	sourceCacheRoots?: string[];
@@ -216,8 +189,6 @@ export async function recoverJianyingTextResources({
 			if (pending) return pending;
 			const recovery = recoverResourceFromCatalog({
 				candidates: catalog.get(request.resourceId) ?? [],
-				fetchResource,
-				extractArchive,
 				recoveryRoot,
 				request,
 				sourceCacheRoots,
@@ -231,8 +202,6 @@ export async function recoverJianyingTextResources({
 export function recoverJianyingTextResource({
 	databaseRoot,
 	expectedPackageHash,
-	fetchResource = fetch,
-	extractArchive = extractValidatedJianyingResourceArchive,
 	recoveryRoot = getJianyingTextRecoveryCacheRoot(),
 	resourceId,
 	role,
@@ -240,8 +209,6 @@ export function recoverJianyingTextResource({
 }: {
 	databaseRoot: string;
 	expectedPackageHash?: string;
-	fetchResource?: ResourceFetcher;
-	extractArchive?: ResourceArchiveExtractor;
 	recoveryRoot?: string;
 	resourceId: string;
 	role: JianyingTextRuntimeDependencyRole;
@@ -249,8 +216,6 @@ export function recoverJianyingTextResource({
 }) {
 	return recoverJianyingTextResources({
 		databaseRoot,
-		fetchResource,
-		extractArchive,
 		recoveryRoot,
 		requests: [{ resourceId, role, expectedPackageHash }],
 		sourceCacheRoots,

@@ -24,7 +24,7 @@ function summarize({
 	skippedReason: string | null;
 }): void {
 	console.log("");
-	console.log("QCut Shot Complete");
+	console.log("Offcut Shot Complete");
 	console.log(`- Project: ${title}`);
 	console.log(`- Style: ${style}`);
 	console.log(`- Location: ${shotDir}`);

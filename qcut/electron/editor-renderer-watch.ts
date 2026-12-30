@@ -74,8 +74,8 @@ export interface EditorRendererCrash {
 	reason: string;
 	exitCode: number;
 	/**
-	 * What QCut did about it: `reloading` until the window's page is back,
-	 * `reloaded` once it is (by QCut or by a reload from the menu),
+	 * What Offcut did about it: `reloading` until the window's page is back,
+	 * `reloaded` once it is (by Offcut or by a reload from the menu),
 	 * `gave-up` after repeated crashes, `failed` when the page could not be
 	 * loaded again.
 	 */
@@ -84,7 +84,7 @@ export interface EditorRendererCrash {
 
 export interface EditorRendererState {
 	status: "ok" | "crashed" | "unresponsive";
-	/** Times the renderer went away since QCut started. */
+	/** Times the renderer went away since Offcut started. */
 	crashCount: number;
 	lastCrash?: EditorRendererCrash;
 	/** Since when the window has not answered the system, ISO 8601. */
@@ -191,7 +191,7 @@ function holdBackLostRequests({
 				const what =
 					method === "send" && typeof args[0] === "string" ? args[0] : method;
 				logger.warn(
-					`[EditorWindow] ${describeCrash(request.lost)} while QCut was handling ${request.doing}; what is left of that request (${what}) is not sent to the window that came back.`
+					`[EditorWindow] ${describeCrash(request.lost)} while Offcut was handling ${request.doing}; what is left of that request (${what}) is not sent to the window that came back.`
 				);
 			}
 			return heldBack();
@@ -218,7 +218,7 @@ export function watchEditorRenderer({
 	const recoveryFailed = (crash: EditorRendererCrash, why: unknown) => {
 		crash.recovery = "failed";
 		logger.error(
-			"[EditorWindow] The window could not be loaded again after the renderer was lost; reload it from the View menu or restart QCut:",
+			"[EditorWindow] The window could not be loaded again after the renderer was lost; reload it from the View menu or restart Offcut:",
 			why
 		);
 	};
@@ -247,7 +247,7 @@ export function watchEditorRenderer({
 		watch.unresponsiveSince = undefined;
 		if (crash.recovery === "gave-up") {
 			logger.error(
-				`[EditorWindow] The editor's renderer process is gone again (reason: ${details.reason}, exit code ${details.exitCode}): ${loops} times within ${CRASH_LOOP_WINDOW_MS / 1000} s. Not reloading the window any more; restart QCut.`
+				`[EditorWindow] The editor's renderer process is gone again (reason: ${details.reason}, exit code ${details.exitCode}): ${loops} times within ${CRASH_LOOP_WINDOW_MS / 1000} s. Not reloading the window any more; restart Offcut.`
 			);
 		} else {
 			logger.error(
@@ -276,8 +276,8 @@ export function watchEditorRenderer({
 	});
 
 	win.webContents.on("did-finish-load", () => {
-		// A page finished loading, so a renderer is there again: by QCut's
-		// reload, or by one from the menu after QCut gave up or failed.
+		// A page finished loading, so a renderer is there again: by Offcut's
+		// reload, or by one from the menu after Offcut gave up or failed.
 		const crash = watch.lastCrash;
 		if (!crash || crash.recovery === "reloaded") return;
 		crash.recovery = "reloaded";
@@ -353,16 +353,16 @@ export function describeUnusableEditorWindow({
 	const crash = win ? watches.get(win)?.lastCrash : undefined;
 	if (!crash || isUsable(crash)) return;
 	if (crash.recovery === "gave-up") {
-		return `${describeCrash(crash)} at ${crash.at}, repeatedly, and QCut stopped reloading it. Restart QCut.`;
+		return `${describeCrash(crash)} at ${crash.at}, repeatedly, and Offcut stopped reloading it. Restart Offcut.`;
 	}
 	if (crash.recovery === "failed") {
-		return `${describeCrash(crash)} at ${crash.at} and QCut could not load it again. Reload the window from the View menu, or restart QCut.`;
+		return `${describeCrash(crash)} at ${crash.at} and Offcut could not load it again. Reload the window from the View menu, or restart Offcut.`;
 	}
 	const seconds = Math.max(
 		0,
 		Math.round((now() - Date.parse(crash.at)) / 1000)
 	);
-	return `${describeCrash(crash)} ${seconds} s ago and QCut is reloading it. Retry in a few seconds (restart QCut if this goes on); what the editor had not saved is lost.`;
+	return `${describeCrash(crash)} ${seconds} s ago and Offcut is reloading it. Retry in a few seconds (restart Offcut if this goes on); what the editor had not saved is lost.`;
 }
 
 /**
@@ -388,7 +388,7 @@ export function failWhenEditorRendererGoes<T>({
 			request.lost = crash;
 			reject(
 				new Error(
-					`${describeCrash(crash)} while QCut was handling ${doing}. It may be half done: ${crash.recovery === "gave-up" ? "restart QCut" : "QCut is reloading the window"}, then read the timeline before retrying.`
+					`${describeCrash(crash)} while Offcut was handling ${doing}. It may be half done: ${crash.recovery === "gave-up" ? "restart Offcut" : "Offcut is reloading the window"}, then read the timeline before retrying.`
 				)
 			);
 		};

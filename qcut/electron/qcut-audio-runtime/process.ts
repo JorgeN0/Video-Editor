@@ -183,7 +183,7 @@ function assertFiniteNumbers({
 
 function assertAudioSettings({ audio }: { audio: AudioSettings }): void {
 	if (!audio || typeof audio !== "object") {
-		throw new Error("QCut audio settings are required");
+		throw new Error("Offcut audio settings are required");
 	}
 	for (const section of [
 		"loudness",
@@ -199,7 +199,7 @@ function assertAudioSettings({ audio }: { audio: AudioSettings }): void {
 	] as const) {
 		const value = Reflect.get(audio, section);
 		if (typeof value !== "object" || value === null || Array.isArray(value)) {
-			throw new Error(`QCut audio ${section} settings are required`);
+			throw new Error(`Offcut audio ${section} settings are required`);
 		}
 	}
 	for (const [label, value] of [
@@ -211,13 +211,13 @@ function assertAudioSettings({ audio }: { audio: AudioSettings }): void {
 		["denoise.noiseFloorDb", audio.denoise?.noiseFloorDb],
 		["pitch.semitones", audio.pitch?.semitones],
 	] as const) {
-		assertFiniteNumber({ value, label: `QCut audio ${label}` });
+		assertFiniteNumber({ value, label: `Offcut audio ${label}` });
 	}
 	const channelMode = audio.channelMode ?? "stereo";
 	if (!["stereo", "mono", "left", "right", "swap"].includes(channelMode)) {
-		throw new Error(`Unsupported QCut audio channel mode: ${channelMode}`);
+		throw new Error(`Unsupported Offcut audio channel mode: ${channelMode}`);
 	}
-	assertFiniteNumbers({ value: audio, label: "QCut audio" });
+	assertFiniteNumbers({ value: audio, label: "Offcut audio" });
 }
 
 function assertProcessRequest({
@@ -226,20 +226,20 @@ function assertProcessRequest({
 	request: QcutAudioProcessRequest;
 }): void {
 	if (!request.requestId.trim() || request.requestId.length > 128) {
-		throw new Error("QCut audio request ID must contain 1 to 128 characters");
+		throw new Error("Offcut audio request ID must contain 1 to 128 characters");
 	}
 	if (!path.isAbsolute(request.sourcePath)) {
-		throw new Error("QCut audio source path must be absolute");
+		throw new Error("Offcut audio source path must be absolute");
 	}
 	let stat: fs.Stats;
 	try {
 		stat = fs.statSync(request.sourcePath);
 	} catch {
-		throw new Error(`QCut audio source not found: ${request.sourcePath}`);
+		throw new Error(`Offcut audio source not found: ${request.sourcePath}`);
 	}
-	if (!stat.isFile()) throw new Error("QCut audio source must be a file");
+	if (!stat.isFile()) throw new Error("Offcut audio source must be a file");
 	if (stat.size <= 0 || stat.size > MAX_SOURCE_BYTES) {
-		throw new Error("QCut audio source has an unsupported size");
+		throw new Error("Offcut audio source has an unsupported size");
 	}
 	assertAudioSettings({ audio: request.audio });
 }
@@ -354,7 +354,7 @@ async function runFfmpeg({
 		const onAbort = () => {
 			child.kill();
 			finish({
-				error: new Error("QCut local audio processing was cancelled"),
+				error: new Error("Offcut local audio processing was cancelled"),
 			});
 		};
 		const finish = ({ error }: { error?: Error }) => {
@@ -367,7 +367,7 @@ async function runFfmpeg({
 		};
 		const timer = setTimeout(() => {
 			child.kill();
-			finish({ error: new Error("QCut local audio processing timed out") });
+			finish({ error: new Error("Offcut local audio processing timed out") });
 		}, PROCESS_TIMEOUT_MS);
 		if (signal?.aborted) {
 			onAbort();
@@ -386,8 +386,8 @@ async function runFfmpeg({
 			finish({
 				error: new Error(
 					signal
-						? `QCut local audio processing stopped (${signal})`
-						: `QCut local audio processing failed (${code}): ${stderr}`
+						? `Offcut local audio processing stopped (${signal})`
+						: `Offcut local audio processing failed (${code}): ${stderr}`
 				),
 			});
 		});
@@ -442,7 +442,7 @@ async function renderPreparedRequest({
 		await runFfmpeg({ ffmpegPath, args: command.args, signal });
 		const stat = await fs.promises.stat(partialPath);
 		if (!stat.isFile() || stat.size <= 0) {
-			throw new Error("QCut local audio processing returned an empty file");
+			throw new Error("Offcut local audio processing returned an empty file");
 		}
 		const outputSha256 = await sha256File({ filePath: partialPath });
 		const manifest: QcutAudioArtifactManifest = {

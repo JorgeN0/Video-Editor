@@ -30,7 +30,7 @@ async function saveAudioToTemp(
 ): Promise<string> {
 	try {
 		// Create temp directory for audio files
-		const tempDir: string = path.join(app.getPath("temp"), "qcut-audio");
+		const tempDir: string = path.join(app.getPath("temp"), "offcut-audio");
 		await fs.promises.mkdir(tempDir, { recursive: true });
 
 		// Generate unique filename if needed
@@ -60,7 +60,7 @@ async function saveAudioToTemp(
  */
 function cleanupAudioFiles(sessionId: string): void {
 	try {
-		const tempDir: string = path.join(app.getPath("temp"), "qcut-audio");
+		const tempDir: string = path.join(app.getPath("temp"), "offcut-audio");
 
 		if (!fs.existsSync(tempDir)) {
 			return;
@@ -100,7 +100,7 @@ function cleanupAudioFiles(sessionId: string): void {
  */
 function cleanupAllAudioFiles(): void {
 	try {
-		const tempDir: string = path.join(app.getPath("temp"), "qcut-audio");
+		const tempDir: string = path.join(app.getPath("temp"), "offcut-audio");
 
 		if (!fs.existsSync(tempDir)) {
 			return;

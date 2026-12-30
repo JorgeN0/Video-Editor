@@ -141,7 +141,7 @@ describe("Jianying 11.3 beta4 adjacent video import", () => {
 		]);
 	});
 
-	it("maps the verified linear X-position keyframe shape into QCut frames", () => {
+	it("maps the verified linear X-position keyframe shape into Offcut frames", () => {
 		const content = createJianying113Beta4AdjacentVideoFixture();
 		addBeta4LinearPositionXKeyframes({ content });
 

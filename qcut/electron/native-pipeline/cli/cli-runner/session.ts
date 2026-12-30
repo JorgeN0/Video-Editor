@@ -6,16 +6,16 @@
  * startup, env loading, and health check overhead.
  *
  * Usage:
- *   qcut-pipeline --session <<'EOF'
+ *   offcut-pipeline --session <<'EOF'
  *   editor:navigator:projects
  *   editor:navigator:open --project-id abc123
- *   generate-image -t "sci-fi city" --count 2
+ *   editor:health
  *   EOF
  *
  * Or interactively:
- *   qcut-pipeline --session
+ *   offcut-pipeline --session
  *   > editor:health
- *   > generate-image -t "A cat"
+ *   > editor:timeline:info
  *   > exit
  *
  * @module electron/native-pipeline/cli/cli-runner/session
@@ -297,14 +297,8 @@ function parseSessionArgs({
 	const strict = command.startsWith("transition-") || lab;
 	try {
 		const options = {
-			model: { type: "string", short: "m" },
 			text: { type: "string", short: "t" },
 			"image-url": { type: "string" },
-			"video-url": { type: "string" },
-			"audio-url": { type: "string" },
-			"reference-images": { type: "string", multiple: true },
-			"keyframe-images": { type: "string", multiple: true },
-			"keyframe-indexes": { type: "string", multiple: true },
 			"output-dir": { type: "string", short: "o" },
 			engine: { type: "string" },
 			preset: { type: "string" },
@@ -415,8 +409,6 @@ function parseSessionArgs({
 			poll: { type: "boolean", default: false },
 			json: { type: "boolean", default: false },
 			flat: { type: "boolean", default: false },
-			"negative-prompt": { type: "string" },
-			"voice-id": { type: "string" },
 			// sticker options
 			x: { type: "string" },
 			y: { type: "string" },
@@ -439,17 +431,8 @@ function parseSessionArgs({
 			.map(([name]) => `--${name}`);
 
 		const result: Partial<CLIRunOptions> = {};
-		if (values.model) result.model = values.model as string;
 		if (values.text) result.text = values.text as string;
 		if (values["image-url"]) result.imageUrl = values["image-url"] as string;
-		if (values["video-url"]) result.videoUrl = values["video-url"] as string;
-		if (values["audio-url"]) result.audioUrl = values["audio-url"] as string;
-		if (values["reference-images"])
-			result.referenceImages = values["reference-images"] as string[];
-		if (values["keyframe-images"])
-			result.keyframeImages = values["keyframe-images"] as string[];
-		if (values["keyframe-indexes"])
-			result.keyframeIndexes = values["keyframe-indexes"] as string[];
 		if (typeof values.engine === "string") result.engine = values.engine;
 		if (typeof values.preset === "string") result.preset = values.preset;
 		if (typeof values["input-a"] === "string")
@@ -520,9 +503,6 @@ function parseSessionArgs({
 		if (values.panel) result.panel = values.panel as string;
 		if (values.tab) result.tab = values.tab as string;
 		if (values.url) result.url = values.url as string;
-		if (values["negative-prompt"])
-			result.negativePrompt = values["negative-prompt"] as string;
-		if (values["voice-id"]) result.voiceId = values["voice-id"] as string;
 		if (values.value) result.selectValue = values.value as string;
 		if (values["no-checked"]) result.checked = false;
 		else if (typeof values.checked === "boolean")
@@ -692,7 +672,9 @@ export async function runSession(
 	}
 
 	if (isInteractive) {
-		process.stderr.write("qcut-pipeline session mode. Type 'exit' to quit.\n");
+		process.stderr.write(
+			"offcut-pipeline session mode. Type 'exit' to quit.\n"
+		);
 	}
 
 	const rl = createInterface({

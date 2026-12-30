@@ -45,15 +45,15 @@ export const JIANYING_LOCAL_TRANSITION_PRESETS: TransitionPreset[] =
 			jianyingGroupLabel: groupLabel,
 			packageHash: transition.metadataMd5,
 			description: optional
-				? `导入本地转场素材后，${transition.localizedName.trim()}由 QCut 自研 C++ 引擎渲染。未导入时使用本机剪映运行时。`
+				? `导入本地转场素材后，${transition.localizedName.trim()}由 Offcut 自研 C++ 引擎渲染。未导入时使用本机剪映运行时。`
 				: independent
-					? `${transition.localizedName}由 QCut 自研 C++ 引擎渲染，无需安装剪映。`
-					: `${transition.localizedName}由本机剪映运行时渲染，QCut 不内置或上传剪映效果文件。`,
+					? `${transition.localizedName}由 Offcut 自研 C++ 引擎渲染，无需安装剪映。`
+					: `${transition.localizedName}由本机剪映运行时渲染，Offcut 不内置或上传剪映效果文件。`,
 			tags: [
 				...(optional
-					? [optional.id, "QCut C++", "本地转场素材"]
+					? [optional.id, "Offcut C++", "本地转场素材"]
 					: independent
-						? [independent.id, "QCut C++"]
+						? [independent.id, "Offcut C++"]
 						: []),
 				transition.resourceId,
 				transition.metadataMd5,

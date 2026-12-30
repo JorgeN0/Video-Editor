@@ -138,7 +138,7 @@ afterEach(async () => {
 	);
 });
 
-describe("QCut private text catalog verification", () => {
+describe("Offcut private text catalog verification", () => {
 	it("verifies extracted styles and MD5-matched raw animation archives", async () => {
 		const { animationPath, archive } = await createFixture();
 		const verified = await verifyQCutJianyingTextCatalogCache({ archive });

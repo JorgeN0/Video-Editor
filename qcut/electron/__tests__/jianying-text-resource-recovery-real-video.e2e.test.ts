@@ -44,7 +44,7 @@ function isWithinDirectory({
 }
 
 describeRealRecovery("Jianying text dependency recovery real video E2E", () => {
-	it("recovers missing dependencies into QCut cache and renders their motion", async () => {
+	it("recovers missing dependencies into Offcut cache and renders their motion", async () => {
 		if (!(RESOURCE_ID && PACKAGE_HASH)) {
 			throw new Error("Jianying recovery E2E resource identity is missing");
 		}

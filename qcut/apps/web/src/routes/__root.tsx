@@ -1,21 +1,17 @@
 import React, { useEffect } from "react";
-import { createRootRoute, Outlet, useNavigate } from "@tanstack/react-router";
+import { createRootRoute, Outlet } from "@tanstack/react-router";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { StorageProvider } from "@/components/storage-provider";
 import { FileOpenHandler } from "@/components/file-open-handler";
-import { UpdateNotification } from "@/components/update-notification";
-import { CodexPluginUpdateNotification } from "@/components/codex-plugin-update-notification";
 import { FFmpegHealthNotification } from "@/components/ffmpeg-health-notification";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { BlobUrlCleanup } from "@/components/providers/migrators/blob-url-cleanup";
 import { initializeRemotionStore } from "@/stores/ai/remotion-store";
-import { useLicenseStore } from "@/stores/license-store";
 import { setupClaudeBridgeLifecycle } from "@/lib/claude-bridge/claude-bridge-lifecycle";
 import { debugLog } from "@/lib/debug/debug-config";
 import { useIsDesktop } from "@/hooks/use-platform-capability";
-import { UserLibrarySyncInitializer } from "@/components/user-library-sync-initializer";
 import { KeyboardShortcutsDialog } from "@/components/keyboard-shortcuts-help";
 import "@/lib/media/blob-url-debug"; // Enable blob URL debugging in development
 
@@ -44,34 +40,12 @@ function ClaudeInitializer() {
 	return null;
 }
 
-/**
- * License Initializer
- * Fetches license + user profile at app startup so auth state
- * is available on all pages (header avatar, projects page, etc.)
- */
-function LicenseInitializer() {
-	const checkLicense = useLicenseStore((s) => s.checkLicense);
-	useEffect(() => {
-		checkLicense();
-	}, [checkLicense]);
-	return null;
-}
-
 function RootComponent() {
 	const isDesktop = useIsDesktop();
-	const navigate = useNavigate();
-	useEffect(() => {
-		return window.electronAPI?.aiStudio?.onOpen?.(() => {
-			void navigate({ to: "/ai-studio" });
-		});
-	}, [navigate]);
-
 	return (
 		<ThemeProvider attribute="class" defaultTheme="dark">
 			<RemotionInitializer />
 			{isDesktop && <ClaudeInitializer />}
-			<LicenseInitializer />
-			<UserLibrarySyncInitializer />
 			<TooltipProvider>
 				<ErrorBoundary>
 					<StorageProvider>
@@ -82,8 +56,6 @@ function RootComponent() {
 							<KeyboardShortcutsDialog />
 							<Toaster />
 							{isDesktop && <FileOpenHandler />}
-							{isDesktop && <UpdateNotification />}
-							{isDesktop && <CodexPluginUpdateNotification />}
 							<FFmpegHealthNotification />
 						</BlobUrlCleanup>
 					</StorageProvider>

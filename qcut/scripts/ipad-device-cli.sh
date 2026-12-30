@@ -1,5 +1,5 @@
 #!/bin/bash
-# iPad Physical Device CLI for QCut
+# iPad Physical Device CLI for Offcut
 # Usage: ./scripts/ipad-device-cli.sh <command> [args]
 #
 # Uses xcrun devicectl for physical iPad (not simulator).
@@ -85,11 +85,11 @@ send_url() {
 	wait "$pid" 2>/dev/null || true
 }
 
-# Send deep link and filter for QCut CLI output
+# Send deep link and filter for Offcut CLI output
 send_cmd() {
 	local url="$1"
 	local wait="${2:-$CONSOLE_WAIT}"
-	send_url "$url" "$wait" 2>&1 | grep -E "\[QCut CLI\]" || echo "(no CLI output captured)"
+	send_url "$url" "$wait" 2>&1 | grep -E "\[Offcut CLI\]" || echo "(no CLI output captured)"
 }
 
 # Launch app without deep link
@@ -166,7 +166,7 @@ case "$CMD" in
 		xcrun xctrace list devices 2>&1 | grep -i ipad
 		;;
 	help|"")
-		echo "iPad Physical Device CLI for QCut"
+		echo "iPad Physical Device CLI for Offcut"
 		echo ""
 		echo "Usage: $0 <command> [args]"
 		echo ""

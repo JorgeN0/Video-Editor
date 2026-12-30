@@ -175,7 +175,7 @@ describe("Claude track bridge transitions", () => {
 		];
 	});
 
-	it("persists engine qcut for every QCut transition type", () => {
+	it("persists engine qcut for every Offcut transition type", () => {
 		for (const type of QCUT_TRANSITION_TYPES) {
 			const { state, store } = makeTransitionStore();
 			storeMocks.getState.mockReturnValue(store);

@@ -92,39 +92,3 @@ export function transitionComposeJob({
 		...(error ? { error } : {}),
 	};
 }
-
-/**
- * Base for providers whose backend does not exist yet: every job fails
- * immediately with a structured `unsupported` error instead of pretending.
- */
-export function unsupportedComposeProvider({
-	provider,
-	detail,
-}: {
-	provider: ComposeProvider;
-	detail: string;
-}): ComposeProviderAdapter {
-	const fail = (job: ComposeJob): ComposeJob =>
-		transitionComposeJob({
-			job,
-			status: "failed",
-			error: {
-				code: "provider-unavailable",
-				message: detail,
-				category: "unsupported",
-				retryable: false,
-			},
-		});
-	return {
-		provider,
-		createJob: async ({ snapshot, intent }) =>
-			fail(createComposeJobRecord({ provider, snapshot, intent })),
-		uploadAssets: async ({ job }) => fail(job),
-		pollJob: async ({ job }) => fail(job),
-		downloadPatch: async () => {
-			throw new Error(detail);
-		},
-		cancelJob: async ({ job }) =>
-			transitionComposeJob({ job, status: "canceled" }),
-	};
-}

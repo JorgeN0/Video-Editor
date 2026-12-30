@@ -375,7 +375,7 @@ export interface ClaudeElement
 	mediaId?: string;
 	stickerAssetId?: string;
 	stickerId?: string;
-	/** Input geometry is already in QCut's canonical canvas percentages. */
+	/** Input geometry is already in Offcut's canonical canvas percentages. */
 	stickerGeometrySpace?: "canvas-percent";
 	/** Untrusted deterministic sticker source descriptor from the renderer. */
 	stickerRuntime?: unknown;
@@ -1335,7 +1335,6 @@ export interface UrlImportRequest {
 
 export interface BatchImportItem {
 	path?: string;
-	url?: string;
 	filename?: string;
 }
 
@@ -1662,12 +1661,12 @@ export interface ClaudeUndoRedoChanges {
 }
 /**
  * `GET /api/claude/updates` (`editor:updates:status`), and the answer of
- * pause and resume: QCut's own updates, as the running app holds them.
+ * pause and resume: Offcut's own updates, as the running app holds them.
  */
 export interface ClaudeUpdateStatus {
 	/** False in a development build, which never updates itself. */
 	available: boolean;
-	/** Held back: nothing downloads by itself or installs when QCut quits. */
+	/** Held back: nothing downloads by itself or installs when Offcut quits. */
 	paused: boolean;
 	automaticUpdates: boolean;
 	phase:
@@ -1682,18 +1681,18 @@ export interface ClaudeUpdateStatus {
 	currentVersion: string;
 	/** The newer version on offer or downloading. */
 	version?: string;
-	/** A downloaded version, waiting for QCut to quit (or for a resume). */
+	/** A downloaded version, waiting for Offcut to quit (or for a resume). */
 	staged?: string;
 	message?: string;
 }
 /** `GET /api/claude/transaction`: what is open, in this process and in the editor. */
 export interface TransactionList {
-	/** The transaction QCut holds open, if any. */
+	/** The transaction Offcut holds open, if any. */
 	active: Transaction | null;
 	/** Finished transactions, newest first. */
 	recent: Transaction[];
 	/**
-	 * What the editor window holds; `orphaned` when QCut does not track it
+	 * What the editor window holds; `orphaned` when Offcut does not track it
 	 * (such a transaction blocks every new one until it is rolled back).
 	 */
 	editor?:

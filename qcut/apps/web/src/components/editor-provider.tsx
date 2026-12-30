@@ -1,6 +1,5 @@
 "use client";
 
-import { platform } from "@qcut/platform-core";
 import { useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import { useEditorStore } from "@/stores/editor/editor-store";
@@ -13,16 +12,15 @@ import { useProfessionalEditorActions } from "@/hooks/keyboard/use-professional-
 import { useClipEditorActions } from "@/hooks/keyboard/use-clip-editor-actions";
 import { useEffectKeyboardShortcuts } from "@/hooks/keyboard/use-effect-keyboard-shortcuts";
 import { ScenesMigrator } from "@/components/providers/migrators/scenes-migrator";
-import { useLicenseStore } from "@/stores/license-store";
 
 interface EditorProviderProps {
 	children: React.ReactNode;
 }
 
 /**
- * Manage editor startup lifecycle, license activation tokens, keybindings, and render the editor UI.
+ * Manage editor startup lifecycle, keybindings, and render the editor UI.
  *
- * Initializes the application, performs a license check, subscribes to deep-link activation tokens (activating and re-checking the license when provided),
+ * Initializes the application,
  * disables keybindings while the editor is initializing or panels are not ready, and sets up editor actions and keybinding listeners.
  *
  * @param children - Rendered editor content shown after initialization and scene migration
@@ -53,35 +51,6 @@ export function EditorProvider({ children }: EditorProviderProps) {
 	useEffect(() => {
 		initializeApp();
 	}, [initializeApp]);
-
-	// Check license on editor load
-	const checkLicense = useLicenseStore((s) => s.checkLicense);
-	useEffect(() => {
-		checkLicense();
-	}, [checkLicense]);
-
-	// Handle deep-link activation tokens delivered by the main process.
-	useEffect(() => {
-		const licenseApi = platform().license;
-		if (!licenseApi?.onActivationToken) {
-			return;
-		}
-
-		const unsubscribe = licenseApi.onActivationToken(async (token) => {
-			try {
-				const activated = await licenseApi.activate(token);
-				if (activated) {
-					await checkLicense();
-				}
-			} catch {
-				// Activation failures should not crash editor boot.
-			}
-		});
-
-		return () => {
-			unsubscribe?.();
-		};
-	}, [checkLicense]);
 
 	// Show loading screen while initializing
 	if (isInitializing || !isPanelsReady) {

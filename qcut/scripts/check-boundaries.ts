@@ -1,5 +1,5 @@
 /**
- * Boundary Check Script for QCut Renderer Code
+ * Boundary Check Script for Offcut Renderer Code
  *
  * Scans apps/web/src/ for violations of Electron/renderer boundaries:
  * 1. process.env usage (should use import.meta.env)

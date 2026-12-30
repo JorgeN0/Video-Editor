@@ -16,7 +16,6 @@ export enum ExitCode {
 	GENERAL_ERROR = 1,
 	INVALID_ARGS = 2,
 	MODEL_NOT_FOUND = 3,
-	API_KEY_MISSING = 4,
 	API_CALL_FAILED = 5,
 	PIPELINE_FAILED = 6,
 	FILE_NOT_FOUND = 7,
@@ -29,14 +28,8 @@ export enum ExitCode {
 
 /** Map exit codes to actionable recovery hints. */
 const RECOVERY_HINTS: Partial<Record<ExitCode, string>> = {
-	[ExitCode.API_KEY_MISSING]:
-		"Set the key with: qcut-pipeline set-key --name <provider> --value <key>",
 	[ExitCode.FILE_NOT_FOUND]: "Check the path exists and is accessible",
-	[ExitCode.MODEL_NOT_FOUND]:
-		"List available models: qcut-pipeline list-models --category <type>",
 	[ExitCode.TIMEOUT]: "Retry with a longer timeout: --timeout <ms>",
-	[ExitCode.API_CALL_FAILED]:
-		"Check API status or retry with a different model: --model <alt>",
 	[ExitCode.INVALID_ARGS]: "Run with --help for usage information",
 };
 
@@ -92,28 +85,6 @@ export class ServiceNotAvailableError extends AIPlatformError {
 	}
 }
 
-export class APIKeyError extends AIPlatformError {
-	readonly provider: string;
-
-	constructor(message: string, provider: string) {
-		super(message, ExitCode.API_KEY_MISSING);
-		this.name = "APIKeyError";
-		this.provider = provider;
-	}
-}
-
-export class CostLimitExceededError extends AIPlatformError {
-	readonly limit: number;
-	readonly actual: number;
-
-	constructor(message: string, limit: number, actual: number) {
-		super(message, ExitCode.PIPELINE_FAILED);
-		this.name = "CostLimitExceededError";
-		this.limit = limit;
-		this.actual = actual;
-	}
-}
-
 export class ParallelExecutionError extends AIPlatformError {
 	readonly failedSteps: number;
 	readonly totalSteps: number;
@@ -154,13 +125,6 @@ export class FileOperationError extends AIPlatformError {
 		super(message, ExitCode.FILE_NOT_FOUND);
 		this.name = "FileOperationError";
 		this.filePath = filePath;
-	}
-}
-
-export class CostCalculationError extends AIPlatformError {
-	constructor(message: string) {
-		super(message, ExitCode.GENERAL_ERROR);
-		this.name = "CostCalculationError";
 	}
 }
 

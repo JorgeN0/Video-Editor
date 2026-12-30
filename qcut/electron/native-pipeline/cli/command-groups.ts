@@ -1,15 +1,15 @@
 /**
  * Command Group Router — hierarchical `<group> <action>` dispatch.
  *
- * Maps resource-first groups (e.g. `gen image`) to internal
- * command names (e.g. `generate-image`). The resolver runs before
+ * Maps resource-first groups (e.g. `edit stamp`) to internal
+ * command names (e.g. `stamp-image`). The resolver runs before
  * flat command lookup, falling through if no group matches.
  *
  * @module electron/native-pipeline/cli/command-groups
  */
 
 export interface CommandGroup {
-	/** Short group name used on CLI (e.g. "gen") */
+	/** Short group name used on CLI (e.g. "edit") */
 	name: string;
 	/** Human-readable label for help output */
 	label: string;
@@ -21,33 +21,8 @@ export interface CommandGroup {
 
 export const COMMAND_GROUPS: CommandGroup[] = [
 	{
-		name: "studio",
-		label: "AI Studio",
-		description:
-			"Control AI Studio and sync cloud media into the open QCut project",
-		actions: {
-			open: "editor:studio:open",
-			current: "editor:studio:current",
-			"node list": "editor:studio:node-list",
-			"node get": "editor:studio:node-get",
-			"node create": "editor:studio:node-create",
-			"node update": "editor:studio:node-update",
-			"node connect": "editor:studio:node-connect",
-			run: "editor:studio:run",
-			import: "editor:studio:import",
-			"sync bind": "editor:studio:sync-bind",
-			"sync status": "editor:studio:sync-status",
-			"sync now": "editor:studio:sync-now",
-			"sync pause": "editor:studio:sync-pause",
-			"sync resume": "editor:studio:sync-resume",
-			"sync unbind": "editor:studio:sync-unbind",
-			"assets list": "editor:studio:assets-list",
-			"assets select": "editor:studio:assets-select",
-		},
-	},
-	{
 		name: "editor",
-		label: "QCut Editor",
+		label: "Offcut Editor",
 		description:
 			"Control the open editor, timeline, tracks, pointer, and export",
 		actions: {},
@@ -70,7 +45,7 @@ export const COMMAND_GROUPS: CommandGroup[] = [
 		name: "cli",
 		label: "Command Line Tool",
 		description:
-			"Install the app's bundled qcut command and check which one runs",
+			"Install the app's bundled offcut command and check which one runs",
 		actions: {
 			install: "cli-install",
 			status: "cli-status",
@@ -78,66 +53,37 @@ export const COMMAND_GROUPS: CommandGroup[] = [
 	},
 	{
 		name: "instances",
-		label: "QCut Instances",
-		description: "Discover running QCut apps and select the CLI target",
+		label: "Offcut Instances",
+		description: "Discover running Offcut apps and select the CLI target",
 		actions: {
 			list: "instances-list",
 			use: "instances-use",
 		},
 	},
 	{
-		name: "gen",
-		label: "Generation",
-		description: "Generate images, videos, avatars, speech, and grids",
-		actions: {
-			image: "generate-image",
-			video: "create-video",
-			avatar: "generate-avatar",
-			remotion: "generate-remotion",
-			music: "generate-music",
-			tts: "generate-speech",
-			"voice-convert": "convert-speech",
-			"voice-clone": "clone-voice",
-		},
-	},
-	{
 		name: "analyze",
 		label: "Analysis",
-		description: "Analyze, transcribe, translate, and query media content",
+		description: "Index, inspect, and split media into shots",
 		actions: {
-			video: "analyze-video",
 			index: "analyze-index",
 			inspect: "analyze-inspect",
-			consistency: "analyze-consistency",
-			"image-consistency": "analyze-image-consistency",
 			shots: "analyze-shots",
-			query: "query-video",
-			transcribe: "transcribe",
-			translate: "translate-video",
 		},
 	},
 	{
 		name: "edit",
 		label: "Editing & Production",
-		description: "Autoclip, upscale, motion transfer, and compositing",
+		description: "Edit planning, subtitles, audio cleanup, and compositing",
 		actions: {
 			plan: "edit-plan",
 			verify: "edit-verify",
-			autoclip: "autoclip",
-			upscale: "upscale-image",
-			"upscale-video": "upscale-video",
-			motion: "transfer-motion",
 			stamp: "stamp-image",
-			"sound-search": "sound-search",
 			subtitle: "subtitle-style",
 			"subtitle-export": "subtitle-export",
 			"clean-audio": "clean-audio",
-			"person-cutout": "person-cutout",
-			"background-replace": "person-cutout",
 			"portrait-filter": "portrait-filter",
 			beautify: "portrait-filter",
 			deflicker: "video-lab-deflicker",
-			"sticker-search": "sticker-search",
 			"sticker-overlay": "sticker-overlay",
 		},
 	},
@@ -192,7 +138,6 @@ export const COMMAND_GROUPS: CommandGroup[] = [
 			"Manage private fonts and browse or render cached flower text and animations",
 		actions: {
 			fonts: "text-lab-fonts",
-			"install-fonts": "text-lab-install-fonts",
 			list: "text-lab-list",
 			animations: "text-lab-animations",
 			render: "text-lab-render",
@@ -215,7 +160,7 @@ export const COMMAND_GROUPS: CommandGroup[] = [
 	{
 		name: "effect-lab",
 		label: "Effect Lab",
-		description: "Search and render QCut's locally cached video effects",
+		description: "Search and render Offcut's locally cached video effects",
 		actions: {
 			list: "effect-lab-list",
 			"list-independent": "effect-lab-list-independent",
@@ -226,73 +171,20 @@ export const COMMAND_GROUPS: CommandGroup[] = [
 		},
 	},
 	{
-		name: "flow",
-		label: "Workflows & Orchestration",
-		description: "ViMax pipelines, YAML workflows, script/character generation",
-		actions: {
-			run: "run-pipeline",
-			status: "pipeline:status",
-			idea2video: "vimax:idea2video",
-			script2video: "vimax:script2video",
-			novel2movie: "vimax:novel2movie",
-			novel2script: "vimax:novel2script",
-			novel2video: "vimax:novel2video",
-			"lint-scripts": "vimax:lint-scripts",
-			script: "vimax:generate-script",
-			characters: "vimax:extract-characters",
-			scene: "vimax:extract-scenes",
-			scenes: "vimax:extract-scenes",
-			portraits: "vimax:generate-portraits",
-			storyboard: "vimax:generate-storyboard",
-			"registry-create": "vimax:create-registry",
-			"registry-show": "vimax:show-registry",
-		},
-	},
-	{
 		name: "system",
 		label: "System & Configuration",
-		description: "Auth, keys, models, project setup, and diagnostics",
+		description: "Project setup and diagnostics",
 		actions: {
-			update: "update",
-			login: "login",
-			signup: "signup",
-			logout: "logout",
-			setup: "setup",
-			"set-key": "set-key",
-			"get-key": "get-key",
-			"delete-key": "delete-key",
-			keys: "keys",
-			"check-keys": "check-keys",
-			"sync-keys": "sync-keys",
 			doctor: "system-doctor",
-			models: "list-models",
-			"models-video": "list-video-models",
-			"models-avatar": "list-avatar-models",
-			"models-motion": "list-motion-models",
-			"models-speech": "list-speech-models",
-			cost: "estimate-cost",
 			"project-init": "init-project",
 			"project-organize": "organize-project",
 			"project-info": "structure-info",
-			examples: "create-examples",
 		},
 	},
 ];
 
 /** Set of group names for fast lookup. */
 const GROUP_NAMES = new Set(COMMAND_GROUPS.map((g) => g.name));
-
-/** True for the first word of a two-word action, e.g. `studio sync <action>`. */
-export function hasNestedActions({
-	groupName,
-	actionName,
-}: {
-	groupName: string;
-	actionName: string | undefined;
-}): boolean {
-	const actions = getCommandGroup(groupName)?.actions ?? {};
-	return Object.keys(actions).some((key) => key.startsWith(`${actionName} `));
-}
 
 /**
  * Resolve a group+action pair to an internal command name.
@@ -301,8 +193,8 @@ export function hasNestedActions({
  *          if argv doesn't match any group pattern.
  *
  * @example
- *   resolveCommandGroup(["gen", "image", "--prompt", "cat"])
- *   // → { command: "generate-image", remainingArgs: ["--prompt", "cat"] }
+ *   resolveCommandGroup(["edit", "stamp", "--input", "a.png"])
+ *   // → { command: "stamp-image", remainingArgs: ["--input", "a.png"] }
  */
 export function resolveCommandGroup(argv: string[]): {
 	command: string;
@@ -318,7 +210,7 @@ export function resolveCommandGroup(argv: string[]): {
 	const group = COMMAND_GROUPS.find((g) => g.name === groupName);
 	if (!group) return null;
 
-	// "qcut gen --help" — no action, show group help (handled by caller)
+	// "offcut edit --help" — no action, show group help (handled by caller)
 	if (!actionName || actionName.startsWith("-")) return null;
 
 	// Editor commands are naturally three-level (`editor track create`) while
@@ -334,10 +226,6 @@ export function resolveCommandGroup(argv: string[]): {
 		return { command: `editor:${actionName}`, remainingArgs: rest };
 	}
 
-	if (hasNestedActions({ groupName, actionName })) {
-		const command = group.actions[`${actionName} ${rest[0]}`];
-		return command ? { command, remainingArgs: rest.slice(1) } : null;
-	}
 	const command = group.actions[actionName];
 	if (!command) return null;
 

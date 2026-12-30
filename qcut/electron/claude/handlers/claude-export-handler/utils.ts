@@ -3,10 +3,9 @@
  * @module electron/claude/handlers/claude-export-handler/utils
  */
 
-import { app } from "electron";
 import * as fs from "node:fs";
-import * as os from "node:os";
 import * as path from "node:path";
+import { getDocumentsPath } from "../../utils/helpers.js";
 import { claudeLog } from "../../utils/logger.js";
 import { defaultExportFileStem, freeExportPath } from "./export-file-name.js";
 import { HANDLER_NAME, MAX_JOBS } from "./types.js";
@@ -95,7 +94,7 @@ export function pruneOldJobs(exportJobs: Map<string, ExportJobInternal>): void {
 
 /**
  * Where an export goes when the request names no file:
- * `Documents/QCut/Exports/<project name>-<YYYY-MM-DD-HHMMSS>.<format>`, the
+ * `Documents/Offcut/Exports/<project name>-<YYYY-MM-DD-HHMMSS>.<format>`, the
  * project id standing in for a name that leaves nothing usable, and `-2`,
  * `-3`… added when that file is already there.
  */
@@ -108,15 +107,10 @@ export function getDefaultOutputPath({
 	projectName?: string;
 	format: string;
 }): string {
-	let documentsPath: string;
-	try {
-		documentsPath = app.getPath("documents");
-	} catch {
-		documentsPath = path.join(os.homedir(), "Documents");
-	}
+	const documentsPath = getDocumentsPath();
 	try {
 		return freeExportPath({
-			directory: path.join(documentsPath, "QCut", "Exports"),
+			directory: path.join(documentsPath, "Offcut", "Exports"),
 			stem: defaultExportFileStem({ projectName, projectId }),
 			extension: format || "mp4",
 			exists: fs.existsSync,
@@ -124,7 +118,7 @@ export function getDefaultOutputPath({
 	} catch {
 		return path.join(
 			documentsPath,
-			"QCut",
+			"Offcut",
 			"Exports",
 			`export-${Date.now()}.mp4`
 		);

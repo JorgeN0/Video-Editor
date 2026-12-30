@@ -144,7 +144,7 @@ describe("restricted metadata rename rollback", () => {
 			// Where the file of that id would be, to tell left-over metadata.
 			mediaFilePath: path.join(
 				"/mock/Documents",
-				"QCut",
+				"Offcut",
 				"Projects",
 				"project-1",
 				"media",
@@ -166,7 +166,7 @@ describe("restricted metadata rename rollback", () => {
 		expect(mockUnlink).toHaveBeenCalledWith(
 			path.join(
 				"/mock/Documents",
-				"QCut",
+				"Offcut",
 				"Projects",
 				"project-1",
 				"media",

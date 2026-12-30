@@ -13,7 +13,7 @@ vi.mock("sonner", () => ({
 
 const mocks = vi.hoisted(() => {
 	const notInstalled: PlatformCliLauncherState = {
-		path: "/Users/me/.local/bin/qcut",
+		path: "/Users/me/.local/bin/offcut",
 		installed: false,
 		managed: false,
 		onPath: true,
@@ -24,9 +24,9 @@ const mocks = vi.hoisted(() => {
 		installed: true,
 		managed: true,
 		target: {
-			executablePath: "/Applications/QCut.app/Contents/MacOS/QCut",
+			executablePath: "/Applications/Offcut.app/Contents/MacOS/Offcut",
 			cliScriptPath:
-				"/Applications/QCut.app/Contents/Resources/app.asar/cli.js",
+				"/Applications/Offcut.app/Contents/Resources/app.asar/cli.js",
 		},
 	};
 	return {
@@ -76,7 +76,7 @@ describe("CliLauncherSection", () => {
 
 		expect(
 			await screen.findByText(
-				"Not installed · will be written to /Users/me/.local/bin/qcut"
+				"Not installed · will be written to /Users/me/.local/bin/offcut"
 			)
 		).toBeInTheDocument();
 		const button = screen.getByTestId("cli-launcher-install");
@@ -90,37 +90,37 @@ describe("CliLauncherSection", () => {
 			});
 		});
 		expect(
-			await screen.findByText("Installed · /Users/me/.local/bin/qcut")
+			await screen.findByText("Installed · /Users/me/.local/bin/offcut")
 		).toBeInTheDocument();
 		expect(button).toHaveTextContent("Reinstall");
 		expect(toast.success).toHaveBeenCalledWith(
-			"qcut installed at /Users/me/.local/bin/qcut"
+			"offcut installed at /Users/me/.local/bin/offcut"
 		);
 	});
 
-	it("warns about a foreign file, a folder off PATH and a qcut that shadows it", async () => {
+	it("warns about a foreign file, a folder off PATH and an offcut that shadows it", async () => {
 		mocks.state = {
 			...mocks.notInstalled,
 			installed: true,
 			managed: false,
 			onPath: false,
-			shadowedBy: ["/Users/me/.bun/bin/qcut"],
+			shadowedBy: ["/Users/me/.bun/bin/offcut"],
 		};
 		render(<CliLauncherSection />);
 
 		expect(
 			await screen.findByText(
-				"/Users/me/.local/bin/qcut is a qcut command QCut did not write; installing replaces it"
+				"/Users/me/.local/bin/offcut is an offcut command Offcut did not write; installing replaces it"
 			)
 		).toBeInTheDocument();
 		expect(
 			screen.getByText(
-				"/Users/me/.local/bin is not on PATH; add it so terminals find qcut"
+				"/Users/me/.local/bin is not on PATH; add it so terminals find offcut"
 			)
 		).toBeInTheDocument();
 		expect(
 			screen.getByText(
-				"PATH runs /Users/me/.bun/bin/qcut first; remove it or move QCut's folder earlier in PATH"
+				"PATH runs /Users/me/.bun/bin/offcut first; remove it or move Offcut's folder earlier in PATH"
 			)
 		).toBeInTheDocument();
 	});
@@ -133,19 +133,19 @@ describe("CliLauncherSection", () => {
 		});
 		render(<CliLauncherSection />);
 		await screen.findByText(
-			"Not installed · will be written to /Users/me/.local/bin/qcut"
+			"Not installed · will be written to /Users/me/.local/bin/offcut"
 		);
 
 		fireEvent.click(screen.getByTestId("cli-launcher-install"));
 
 		await waitFor(() => {
 			expect(toast.error).toHaveBeenCalledWith(
-				"Could not install the qcut command: EACCES: permission denied"
+				"Could not install the offcut command: EACCES: permission denied"
 			);
 		});
 		expect(
 			screen.getByText(
-				"Not installed · will be written to /Users/me/.local/bin/qcut"
+				"Not installed · will be written to /Users/me/.local/bin/offcut"
 			)
 		).toBeInTheDocument();
 	});

@@ -85,7 +85,7 @@ const RENAME = "PATCH /api/claude/media/:projectId/:mediaId/rename";
 const OLD_ID = "media_b2xkLm1wNA";
 const NEW_ID = "media_bmV3Lm1wNA";
 const TIMED_OUT = new Error("Renderer media rename timed out.");
-const WINDOW_GONE = new Error("QCut main window is unavailable.");
+const WINDOW_GONE = new Error("Offcut main window is unavailable.");
 
 describe("a long rename whose notes cannot be written again", () => {
 	let mediaFolder = "";

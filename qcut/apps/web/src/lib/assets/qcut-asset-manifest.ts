@@ -7,8 +7,6 @@ import {
 } from "@qcut/editor-core";
 import { CAPTION_STYLE_PRESETS } from "@/lib/captions/workbench";
 import { FILTER_PRESETS } from "@/lib/filters/filter-registry";
-import type { IconSet } from "@/lib/stickers/iconify-api";
-import { POPULAR_COLLECTIONS } from "@/lib/stickers/iconify-api";
 import {
 	CURATED_STICKERS,
 	findStickerCatalogItem,
@@ -184,35 +182,6 @@ function effectAssets(): AssetManifestEntry<EffectAssetMetadata>[] {
 	return EFFECT_CATALOG.map((entry) => createEffectAssetEntry({ entry }));
 }
 
-function iconifyAssetUrl({
-	collection,
-	icon,
-	size,
-}: {
-	collection: string;
-	icon: string;
-	size?: number;
-}): string {
-	const baseUrl = `https://api.iconify.design/${collection}:${icon}.svg`;
-	return size ? `${baseUrl}?width=${size}&height=${size}` : baseUrl;
-}
-
-function iconifyLicense({ collection }: { collection: IconSet }): AssetLicense {
-	const licenseName = collection.license?.title ?? "Unknown license";
-	const author = collection.author?.name ?? collection.name;
-	const isPublicDomain = collection.license?.spdx === "CC0-1.0";
-	return {
-		name: licenseName,
-		spdxId: collection.license?.spdx,
-		commercialUse: collection.license ? "allowed" : "unknown",
-		attributionRequired: !isPublicDomain,
-		attributionText: isPublicDomain
-			? undefined
-			: `${collection.name} by ${author} (${licenseName})`,
-		sourceUrl: collection.author?.url ?? collection.license?.url,
-	};
-}
-
 function filterAssets(): AssetManifestEntry[] {
 	return FILTER_PRESETS.map((preset) => ({
 		schemaVersion: ASSET_MANIFEST_SCHEMA_VERSION,
@@ -255,7 +224,7 @@ export function createTextTemplateAssetEntry({
 				...definition.keywords,
 			],
 		}),
-		delivery: files.bundled ? "bundled" : "remote",
+		delivery: "bundled",
 		files: [
 			{
 				role: "thumbnail",
@@ -369,77 +338,11 @@ function transitionAssets(): AssetManifestEntry[] {
 	);
 }
 
-export function createIconifyStickerAssetEntry({
-	catalogItem,
-	collection,
-	icon,
-}: {
-	catalogItem?: StickerCatalogItem;
-	collection: IconSet;
-	icon: string;
-}): AssetManifestEntry {
-	const animated = collection.category === "Motion";
-	const generatedName = icon
-		.split("-")
-		.map((part) => part.charAt(0).toLocaleUpperCase() + part.slice(1))
-		.join(" ");
-	return {
-		schemaVersion: ASSET_MANIFEST_SCHEMA_VERSION,
-		id: `${collection.prefix}:${icon}`,
-		kind: "sticker",
-		version: 1,
-		name: catalogItem?.name ?? generatedName,
-		localizedNames: catalogItem
-			? { "zh-CN": catalogItem.localizedName }
-			: undefined,
-		category:
-			catalogItem?.category ??
-			(animated
-				? "motion"
-				: collection.category === "Brands"
-					? "brands"
-					: "essentials"),
-		tags: uniqueTags({
-			tags: [
-				collection.name,
-				collection.category ?? "icons",
-				...(catalogItem?.tags ?? []),
-				...(catalogItem ? [catalogItem.localizedName] : []),
-				...(animated ? ["animated", "motion"] : []),
-				...icon.split("-"),
-			],
-		}),
-		delivery: "remote",
-		files: [
-			{
-				role: "thumbnail",
-				url: iconifyAssetUrl({ collection: collection.prefix, icon, size: 64 }),
-				mimeType: "image/svg+xml",
-			},
-			{
-				role: "source",
-				url: iconifyAssetUrl({ collection: collection.prefix, icon }),
-				mimeType: "image/svg+xml",
-			},
-		],
-		license: iconifyLicense({ collection }),
-		metadata: {
-			collection: collection.prefix,
-			icon,
-			animated,
-			author: collection.author,
-		},
-	};
-}
-
 export function createBundledStickerAssetEntry({
 	catalogItem,
 }: {
 	catalogItem: StickerCatalogItem;
 }): AssetManifestEntry {
-	if (catalogItem.source.kind !== "bundled") {
-		throw new Error(`Sticker is not bundled: ${catalogItem.id}`);
-	}
 	return {
 		schemaVersion: ASSET_MANIFEST_SCHEMA_VERSION,
 		id: catalogItem.id,
@@ -505,16 +408,16 @@ export function createMotionStickerAssetEntry({
 	};
 }
 
-function stickerCollection({ collectionPrefix }: { collectionPrefix: string }) {
-	return (
-		POPULAR_COLLECTIONS.find(
-			(candidate) => candidate.prefix === collectionPrefix
-		) ?? {
-			prefix: collectionPrefix,
-			name: collectionPrefix,
-			total: 0,
-			category: "Community",
-		}
+export function hasStickerAsset({
+	collectionPrefix,
+	icon,
+}: {
+	collectionPrefix: string;
+	icon: string;
+}): boolean {
+	const identity = { collection: collectionPrefix, icon };
+	return Boolean(
+		findMotionSticker(identity) ?? findStickerCatalogItem(identity)
 	);
 }
 
@@ -535,45 +438,16 @@ export function resolveStickerAssetEntry({
 		collection: collectionPrefix,
 		icon,
 	});
-	if (catalogItem?.source.kind === "bundled") {
-		return createBundledStickerAssetEntry({ catalogItem });
+	if (!catalogItem) {
+		throw new Error(`Unknown sticker: ${collectionPrefix}:${icon}`);
 	}
-	return createIconifyStickerAssetEntry({
-		catalogItem,
-		collection: stickerCollection({ collectionPrefix }),
-		icon,
-	});
-}
-
-export function resolveIconifyStickerAssetEntry({
-	collectionPrefix,
-	icon,
-}: {
-	collectionPrefix: string;
-	icon: string;
-}): AssetManifestEntry {
-	return resolveStickerAssetEntry({ collectionPrefix, icon });
+	return createBundledStickerAssetEntry({ catalogItem });
 }
 
 function stickerAssets(): AssetManifestEntry[] {
 	const assetsById = new Map<string, AssetManifestEntry>();
-	for (const collection of POPULAR_COLLECTIONS) {
-		for (const icon of collection.samples ?? []) {
-			const asset = createIconifyStickerAssetEntry({ collection, icon });
-			assetsById.set(asset.id, asset);
-		}
-	}
 	for (const catalogItem of CURATED_STICKERS) {
-		const asset =
-			catalogItem.source.kind === "bundled"
-				? createBundledStickerAssetEntry({ catalogItem })
-				: createIconifyStickerAssetEntry({
-						catalogItem,
-						collection: stickerCollection({
-							collectionPrefix: catalogItem.collection,
-						}),
-						icon: catalogItem.icon,
-					});
+		const asset = createBundledStickerAssetEntry({ catalogItem });
 		assetsById.set(asset.id, asset);
 	}
 	for (const sticker of MOTION_STICKERS) {

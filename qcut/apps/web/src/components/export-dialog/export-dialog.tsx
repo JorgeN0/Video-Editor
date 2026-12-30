@@ -162,10 +162,12 @@ export function ExportDialog() {
 				projectId &&
 				useProjectStore.getState().activeProject?.id !== projectId
 			) {
-				throw new Error(`Project ${projectId} is not open in the QCut editor.`);
+				throw new Error(
+					`Project ${projectId} is not open in the Offcut editor.`
+				);
 			}
 			if (useExportStore.getState().progress.isExporting) {
-				throw new Error("Another QCut export is already in progress.");
+				throw new Error("Another Offcut export is already in progress.");
 			}
 			const canvas = canvasRef.current?.getCanvas();
 			if (!canvas) throw new Error("No canvas available for export");

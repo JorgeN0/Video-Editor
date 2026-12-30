@@ -23,7 +23,6 @@ import { useMediaStore } from "@/stores/media/media-store";
 import { useSegmentationStore } from "@/stores/ai/segmentation-store";
 import { useMediaPanelStore } from "@/components/editor/media-panel/store";
 import { createObjectURL } from "@/lib/media/blob-manager";
-import { requestSelectedVideoUpscale } from "@/lib/ai-video/selected-upscale-source";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import type { JianyingMotionTrackingStatus } from "@/types/electron/api-jianying-motion-tracking";
@@ -78,7 +77,6 @@ import {
 	defaultColorUpdates,
 } from "../color/color-properties-panel";
 import { MediaTrackingProperties } from "./media-tracking-properties";
-import { MediaAIProperties } from "./media-ai-properties";
 import { MediaLabProperties } from "./media-lab-properties";
 import { MediaPortraitProperties } from "./media-portrait-properties";
 import {
@@ -142,8 +140,7 @@ type MediaPropertiesTab =
 	| "speed"
 	| "animation"
 	| "tracking"
-	| "adjustments"
-	| "ai";
+	| "adjustments";
 
 function requestedPropertiesTab({ tab }: { tab: string }): MediaPropertiesTab {
 	if (tab === "crop" || tab === "perspective") return "basic";
@@ -157,7 +154,6 @@ function requestedPropertiesTab({ tab }: { tab: string }): MediaPropertiesTab {
 			"animation",
 			"tracking",
 			"adjustments",
-			"ai",
 		].includes(tab as MediaPropertiesTab)
 	) {
 		return tab as MediaPropertiesTab;
@@ -188,15 +184,8 @@ export function MediaProperties({
 		state.mediaItems.find((item) => item.id === element.mediaId)
 	);
 	const setActiveMediaTab = useMediaPanelStore((state) => state.setActiveTab);
-	const setSegmentationMode = useSegmentationStore((state) => state.setMode);
 	const setSegmentationSource = useSegmentationStore(
 		(state) => state.setSourceVideo
-	);
-	const setSegmentationPrompt = useSegmentationStore(
-		(state) => state.setTextPrompt
-	);
-	const setSegmentationBackend = useSegmentationStore(
-		(state) => state.setVideoBackend
 	);
 	const setMaskTrackingRequest = useSegmentationStore(
 		(state) => state.setTrackingRequest
@@ -511,20 +500,11 @@ export function MediaProperties({
 			frameInterpolation: "none",
 			keyframes: {},
 		});
-	const openSegmentation = ({
-		backend,
-		prompt,
-	}: {
-		backend: "local-person" | "sam3";
-		prompt: string;
-	}) => {
+	const openSegmentation = () => {
 		if (mediaItem?.file) {
 			const sourceUrl =
 				mediaItem.url || createObjectURL(mediaItem.file, "media-properties-ai");
 			setSegmentationSource(mediaItem.file, sourceUrl);
-			setSegmentationMode("video");
-			setSegmentationBackend(backend);
-			setSegmentationPrompt(prompt);
 		}
 		setActiveMediaTab("segmentation");
 	};
@@ -533,10 +513,6 @@ export function MediaProperties({
 		history = true
 	) => update({ enhancements }, history);
 	const seekToFrame = (frame: number) => seek(element.startTime + frame / fps);
-	const openAIUpscale = () => {
-		if (mediaItem?.file) requestSelectedVideoUpscale({ file: mediaItem.file });
-		setActiveMediaTab("upscale");
-	};
 
 	const propertyKeyframes = element.keyframes?.[keyframeProperty] ?? [];
 	const durationInFrames = Math.max(1, Math.round(timelineDuration * fps));
@@ -603,10 +579,7 @@ export function MediaProperties({
 			direction,
 			anchorFrame: currentFrame,
 		});
-		openSegmentation({
-			backend: mask.type === "person" ? "local-person" : "sam3",
-			prompt: mask.type === "person" ? "" : (mask.name ?? "object"),
-		});
+		openSegmentation();
 	};
 	const startJianyingMotionTracking = async ({
 		mask,
@@ -760,7 +733,7 @@ export function MediaProperties({
 					}
 				>
 					<TabsList
-						className="grid h-8 w-full grid-cols-7 gap-0.5 rounded-sm p-0.5"
+						className="grid h-8 w-full grid-cols-6 gap-0.5 rounded-sm p-0.5"
 						data-testid="media-properties-primary-tabs"
 					>
 						<TabsTrigger value="visual" className="min-w-0 px-1 text-[10px]">
@@ -792,14 +765,6 @@ export function MediaProperties({
 							className="min-w-0 px-1 text-[10px]"
 						>
 							{t("mediaProperties.tab.adjustments")}
-						</TabsTrigger>
-						<TabsTrigger
-							value="ai"
-							className="min-w-0 px-1 text-[10px]"
-							aria-label={t("mediaProperties.tab.ai")}
-							title={t("mediaProperties.tab.ai")}
-						>
-							{t("mediaProperties.tab.aiShort")}
 						</TabsTrigger>
 					</TabsList>
 				</Tabs>
@@ -1198,7 +1163,6 @@ export function MediaProperties({
 					<SuperResolutionSection
 						enhancements={visual.enhancements}
 						onChange={updateEnhancements}
-						onOpenAIUpscale={openAIUpscale}
 					/>
 
 					<DenoiseSection
@@ -1429,14 +1393,6 @@ export function MediaProperties({
 					/>
 				</TabsContent>
 
-				<TabsContent value="ai" className="mt-4">
-					<MediaAIProperties
-						element={element}
-						trackId={trackId}
-						onOpenUpscale={openAIUpscale}
-						onOpenVideoTools={() => setActiveMediaTab("ai")}
-					/>
-				</TabsContent>
 			</Tabs>
 
 			{activePropertiesTab === "basic" ? (

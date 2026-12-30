@@ -126,7 +126,7 @@ export function useCapCutDraftExport({
 				failure: {
 					code: "STAGING_CLEANUP_FAILED",
 					issues: previousCleanupIssues,
-					message: "QCut could not clean up a previous CapCut export review.",
+					message: "Offcut could not clean up a previous CapCut export review.",
 				},
 			});
 			return;
@@ -203,7 +203,7 @@ export function useCapCutDraftExport({
 						code: "SNAPSHOT_FAILED",
 						issues: snapshotResult.issues.map((issue) => ({ ...issue })),
 						message:
-							"QCut could not prepare this project for CapCut draft export.",
+							"Offcut could not prepare this project for CapCut draft export.",
 					},
 				});
 				return;
@@ -309,7 +309,8 @@ export function useCapCutDraftExport({
 						}
 					: createCaughtFailure({
 							error,
-							fallbackMessage: "QCut could not review the CapCut draft export.",
+							fallbackMessage:
+								"Offcut could not review the CapCut draft export.",
 						});
 			setState({
 				phase: "error",
@@ -404,7 +405,7 @@ export function useCapCutDraftExport({
 			if (operationIdRef.current !== operationId) return;
 			const failure = createCaughtFailure({
 				error,
-				fallbackMessage: "QCut could not create the CapCut draft bundle.",
+				fallbackMessage: "Offcut could not create the CapCut draft bundle.",
 			});
 			setState({
 				phase: "error",
@@ -472,7 +473,7 @@ export function useCapCutDraftExport({
 				install: {
 					failure: createCaughtFailure({
 						error,
-						fallbackMessage: "QCut could not install the draft into CapCut.",
+						fallbackMessage: "Offcut could not install the draft into CapCut.",
 					}),
 					phase: "error",
 				},

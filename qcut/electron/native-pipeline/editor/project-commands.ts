@@ -19,7 +19,7 @@ import {
 } from "node:fs";
 import { extname, join, resolve } from "node:path";
 
-/** Standard QCut project directory layout. */
+/** Standard Offcut project directory layout. */
 const PROJECT_DIRS = [
 	"input",
 	"input/images",

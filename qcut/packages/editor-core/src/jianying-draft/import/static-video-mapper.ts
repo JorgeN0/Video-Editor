@@ -46,8 +46,8 @@ function opaque({ reason }: { reason: string }): MappedStaticVideo {
 }
 
 /**
- * Converts the verified clip transform into QCut canvas conventions and
- * merges it with any mapped position keyframes. JianYing dialect → QCut:
+ * Converts the verified clip transform into Offcut canvas conventions and
+ * merges it with any mapped position keyframes. JianYing dialect → Offcut:
  * transform is in half-canvas units (real px = value × canvas/2, receipt:
  * KF01 lab e2e). Rotation carries over sign-unchanged — both dialects are
  * screen-clockwise-positive (receipt: jianying-parity transform-rotation
@@ -70,7 +70,7 @@ function buildStaticVisual({
 			? { ...positionKeyframes.visual }
 			: {
 					xPx: (clipTransform.transformX * canvasWidth) / 2,
-					// JianYing Y is up-positive; QCut is screen-down-positive.
+					// JianYing Y is up-positive; Offcut is screen-down-positive.
 					yPx: (clipTransform.transformY * -canvasHeight) / 2 + 0,
 				};
 	if (clipTransform.rotationDegrees !== 0) {

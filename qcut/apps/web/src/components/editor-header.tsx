@@ -5,10 +5,8 @@ import { PanelView } from "@/types/panel";
 import {
 	ChevronDown,
 	ArrowLeft,
-	BookOpen,
 	CircleHelp,
 	Download,
-	MessageSquarePlus,
 	Rocket,
 	SquarePen,
 	Trash,
@@ -30,21 +28,18 @@ import {
 import { Link, useNavigate } from "@tanstack/react-router";
 import { RenameProjectDialog } from "./rename-project-dialog";
 import { DeleteProjectDialog } from "./delete-project-dialog";
-import { FaDiscord } from "react-icons/fa6";
 import { useExportStore } from "@/stores/export-store";
 import { PanelPresetSelector } from "./panel-preset-selector";
 import { AutoSaveIndicator } from "./editor/auto-save-indicator";
 import { ScreenRecordingControl } from "./editor/screen-recording-control";
 import type { KeyboardEvent } from "react";
-import { CreditBalance } from "./license/credit-balance";
 import { KeyboardShortcutsMenuItem } from "./keyboard-shortcuts-help";
 import { ScreenshotControl } from "./editor/screenshot-control";
 import { LanguageSelector } from "./language-selector";
 import { useTranslation } from "@/lib/i18n";
 import { ReviewPanelControl } from "./editor/review/review-panel-control";
-import { UserLibrarySyncControl } from "./user-library-sync-control";
+import { AssistantConnectControl } from "./assistant-connect-dialog";
 import { AboutUpdatesDialog } from "./about-updates-dialog";
-import { AppUpdateButton } from "./app-update-button";
 import {
 	GlobalSettingsDialog,
 	GlobalSettingsMenuItem,
@@ -132,30 +127,6 @@ export function EditorHeader() {
 						{t("editor.header.deleteProject")}
 					</DropdownMenuItem>
 					<DropdownMenuSeparator />
-					<DropdownMenuItem asChild>
-						<a
-							href="https://github.com/Quriosity-agent/qcut/tree/master/docs"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center gap-1.5"
-							data-testid="help-center-menu-item"
-						>
-							<BookOpen className="h-4 w-4" />
-							{t("editor.header.helpCenter")}
-						</a>
-					</DropdownMenuItem>
-					<DropdownMenuItem asChild>
-						<a
-							href="https://github.com/Quriosity-agent/qcut/issues/new"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center gap-1.5"
-							data-testid="feedback-menu-item"
-						>
-							<MessageSquarePlus className="h-4 w-4" />
-							{t("editor.header.feedback")}
-						</a>
-					</DropdownMenuItem>
 					<DropdownMenuItem
 						className="flex items-center gap-1.5"
 						onSelect={() => openQuickStart()}
@@ -163,17 +134,6 @@ export function EditorHeader() {
 					>
 						<Rocket className="h-4 w-4" />
 						{t("editor.header.quickStart")}
-					</DropdownMenuItem>
-					<DropdownMenuItem asChild>
-						<a
-							href="https://discord.gg/zmR9N35cjK"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center gap-1.5"
-						>
-							<FaDiscord className="h-4 w-4" />
-							Discord
-						</a>
 					</DropdownMenuItem>
 					<DropdownMenuSeparator />
 					<ScreenshotControl variant="menu-item" />
@@ -233,14 +193,12 @@ export function EditorHeader() {
 				</span>
 			)}
 			<AutoSaveIndicator className="whitespace-nowrap" />
-			<CreditBalance />
 			<LanguageSelector />
 			<PanelPresetSelector />
 			<ScreenshotControl compactLabel />
 			<ScreenRecordingControl />
-			<UserLibrarySyncControl />
 			<ReviewPanelControl />
-			<AppUpdateButton compactLabel className="h-7" />
+			<AssistantConnectControl />
 			<Button
 				type="button"
 				size="sm"

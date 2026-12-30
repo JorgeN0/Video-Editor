@@ -24,9 +24,10 @@ import {
 	parseSrtContent,
 	parseVttContent,
 	type SrtEntry,
-} from "../autoclip/srt-parser.js";
+} from "../subtitle/srt-parser.js";
 import { resolveStyleFromCLI } from "../subtitle/style-presets.js";
 import { prepareAssFontsDirectory } from "../../claude/handlers/claude-export-handler/ass-fonts-dir.js";
+import { escapeFfmpegFilterPath } from "../../ffmpeg/color-lut-file.js";
 import { probeVideoInfo } from "../subtitle/probe-video.js";
 import { buildDrawtextFilters } from "../subtitle/subtitle-drawtext.js";
 import type {
@@ -39,11 +40,7 @@ import type {
 // ass-fonts-dir.ts), or the platform fonts folder.
 function assFontsDirSuffixForCli(directory: string | undefined): string {
 	if (!directory) return "";
-	const escaped = directory
-		.replace(/\\/g, "/")
-		.replace(/'/g, "\\'")
-		.replace(/:/g, "\\:");
-	return `:fontsdir='${escaped}'`;
+	return `:fontsdir='${escapeFfmpegFilterPath(directory)}'`;
 }
 
 const execFileAsync = promisify(execFile);
@@ -333,15 +330,13 @@ export async function handleSubtitleExport(
 			directory: tmpFontsDirectory,
 		});
 
-		// For execFile, the filter value must NOT have shell quotes
-		const escapedAssPath = tmpAssPath.replace(/\\/g, "/").replace(/:/g, "\\:");
 		await execFileAsync(
 			ffmpegPath,
 			[
 				"-i",
 				videoPath,
 				"-vf",
-				`ass=${escapedAssPath}${assFontsDirSuffixForCli(fontsDirectory)}`,
+				`ass='${escapeFfmpegFilterPath(tmpAssPath)}'${assFontsDirSuffixForCli(fontsDirectory)}`,
 				"-c:a",
 				"copy",
 				"-y",

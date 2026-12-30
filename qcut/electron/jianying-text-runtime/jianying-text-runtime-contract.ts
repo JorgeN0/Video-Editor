@@ -57,9 +57,8 @@ export type JianyingTextRuntimeDependencyRole =
 export type JianyingTextResourceRecoveryFailureReason =
 	| "recovery-disabled"
 	| "catalog-missing"
-	| "download-failed"
 	| "hash-mismatch"
-	| "package-invalid";
+	| "not-local";
 
 export interface JianyingTextRuntimeDependencyStatus {
 	resourceId: string;

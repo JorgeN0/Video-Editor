@@ -1,5 +1,5 @@
 /**
- * `qcut filter-lab catalog`: dump the full known-filter catalog (FLP-001).
+ * `offcut filter-lab catalog`: dump the full known-filter catalog (FLP-001).
  *
  * Unlike `filter-lab list` (locally cached LUT files only), this exports
  * every card the local metadata caches know about, including the

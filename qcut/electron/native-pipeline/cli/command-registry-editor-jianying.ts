@@ -46,15 +46,15 @@ export const JIANYING_TRANSITION_COMMANDS: Record<string, CommandDef> = {
 			"Read transition categories from local Jianying cache metadata",
 		flags: CACHE_FLAGS,
 		examples: [
-			"qcut editor jianying-transition categories --json",
-			"qcut editor jianying-transition categories --cache-root ~/Movies/JianyingPro/User\\ Data/Cache --json",
+			"offcut editor jianying-transition categories --json",
+			"offcut editor jianying-transition categories --cache-root ~/Movies/JianyingPro/User\\ Data/Cache --json",
 		],
 	}),
 	"editor:jianying-transition:inventory": command({
 		name: "editor:jianying-transition:inventory",
 		description: "Summarize transitions in local Jianying cache metadata",
 		flags: CACHE_FLAGS,
-		examples: ["qcut editor jianying-transition inventory --json"],
+		examples: ["offcut editor jianying-transition inventory --json"],
 	}),
 	"editor:jianying-transition:inspect": command({
 		name: "editor:jianying-transition:inspect",
@@ -66,14 +66,16 @@ export const JIANYING_TRANSITION_COMMANDS: Record<string, CommandDef> = {
 			}),
 			...INSPECTION_FLAGS,
 		],
-		examples: ['qcut editor jianying-transition inspect --title "叠化" --json'],
+		examples: [
+			'offcut editor jianying-transition inspect --title "叠化" --json',
+		],
 	}),
 	"editor:jianying-transition:scan-drafts": command({
 		name: "editor:jianying-transition:scan-drafts",
 		description:
 			"Scan local plaintext Jianying drafts for transition ownership",
 		flags: DRAFT_FLAGS,
-		examples: ["qcut editor jianying-transition scan-drafts --json"],
+		examples: ["offcut editor jianying-transition scan-drafts --json"],
 	}),
 	"editor:jianying-transition:classify-package": command({
 		name: "editor:jianying-transition:classify-package",
@@ -96,13 +98,13 @@ export const JIANYING_TRANSITION_COMMANDS: Record<string, CommandDef> = {
 			flag("--metadata-md5", "string", "Package metadata MD5"),
 		],
 		examples: [
-			"qcut editor jianying-transition classify-package --resource-id 6724845717472416269 --metadata-md5 33d3a1ad16e89a4e2c9b6d45e3ec7aa1 --json",
+			"offcut editor jianying-transition classify-package --resource-id 6724845717472416269 --metadata-md5 33d3a1ad16e89a4e2c9b6d45e3ec7aa1 --json",
 		],
 	}),
 	"editor:jianying-transition:parity-report": command({
 		name: "editor:jianying-transition:parity-report",
 		description:
-			"Compare five-stop local captures and report QCut transition parity metrics",
+			"Compare five-stop local captures and report Offcut transition parity metrics",
 		flags: [
 			flag("--title", "string", "Exact Jianying transition card title"),
 			flag("--manifest", "string", "Local five-stop parity manifest"),
@@ -111,7 +113,7 @@ export const JIANYING_TRANSITION_COMMANDS: Record<string, CommandDef> = {
 			...INSPECTION_FLAGS,
 		],
 		examples: [
-			'qcut editor jianying-transition parity-report --title "叠化" --manifest /tmp/parity.json --formula "C(p) = (1 - p) A + p B" --json',
+			'offcut editor jianying-transition parity-report --title "叠化" --manifest /tmp/parity.json --formula "C(p) = (1 - p) A + p B" --json',
 		],
 	}),
 };

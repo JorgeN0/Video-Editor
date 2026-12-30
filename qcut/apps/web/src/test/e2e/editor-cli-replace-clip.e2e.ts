@@ -136,14 +136,14 @@ async function deleteProject({
 	const folder = path.join(
 		homedir(),
 		"Documents",
-		"QCut",
+		"Offcut",
 		"Projects",
 		projectId
 	);
 	if (existsSync(folder)) rmSync(folder, { recursive: true, force: true });
 }
 
-test.use({ captureScreenshotVideo: false, appCredentials: "empty" });
+test.use({ captureScreenshotVideo: false });
 test.setTimeout(600_000);
 
 test("a main-track clip is replaced in place, and undo says what it took back", async ({

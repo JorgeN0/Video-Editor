@@ -229,9 +229,9 @@ export function setupScreenRecordingIPC(): void {
 								type: "warning",
 								title: "Screen Recording Permission Required",
 								message:
-									"QCut needs screen recording permission to capture your screen.",
+									"Offcut needs screen recording permission to capture your screen.",
 								detail:
-									'Click "Open Settings" to grant access, then toggle on QCut/Electron and retry.',
+									'Click "Open Settings" to grant access, then toggle on Offcut/Electron and retry.',
 								buttons: ["Open Settings", "Cancel"],
 								defaultId: 0,
 								cancelId: 1,

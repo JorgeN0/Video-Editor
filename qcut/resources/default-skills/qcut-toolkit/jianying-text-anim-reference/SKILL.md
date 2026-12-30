@@ -1,6 +1,6 @@
 ---
 name: jianying-text-anim-reference
-description: Trace Jianying (剪映专业版) text animations from catalog cards through Cache/effect packages to the AE-style text-animator runtime in libcccreator. Use for 文字动画对标, studioAnim.lsanim anatomy, Text_BaseSelector keyframe math, sticker/text SwingSegment animation calls, or planning exact QCut text-animation replicas.
+description: Trace Jianying (剪映专业版) text animations from catalog cards through Cache/effect packages to the AE-style text-animator runtime in libcccreator. Use for 文字动画对标, studioAnim.lsanim anatomy, Text_BaseSelector keyframe math, sticker/text SwingSegment animation calls, or planning exact Offcut text-animation replicas.
 ---
 
 # Jianying Text Animation Reference
@@ -90,7 +90,7 @@ animator model, executed by `AERender/data/AETextAnimator.cpp`:
   RadianceGlow, GaussianBlur, DirectionalBlurs, RadialBlur, LinearWipe, Dust.
 - Runtime error strings confirm selector fields: `based`, `rangeUnit`, `shape`
   bounds-checked; `unsupport expression selector` when jsdat class is unknown.
-- **QCut mapping**: selector ≈ our `phaseUnitProgress` + stagger; `base_attrs`
+- **Offcut mapping**: selector ≈ our `phaseUnitProgress` + stagger; `base_attrs`
   ≈ our effect kinds; `motionKeyFrameInfo` ≈ our easing curves. Two things we
   lack: a per-unit **color channel** and the **effectAnimators post-effect
   chain** (glow/blur applied to the animated text as a render group).
@@ -146,7 +146,7 @@ project folder.
    `EnableSwingSimplify`, segments spanning the whole clip, sweep timestamps —
    many anims are identity at a given t).
 
-## 7. Reproduce in QCut — suggested order
+## 7. Reproduce in Offcut — suggested order
 
 1. Read a plaintext package for an animation we already ported (波浪挤压,
    粒子碎落) and diff its `motionKeyFrameInfo` curves against our effect
@@ -159,6 +159,6 @@ project folder.
 4. Native render probe of a text segment (type 3) is the parity oracle when
    package math is ambiguous — extend `research/jianying-runtime-probe`.
 
-Do not copy Jianying scripts, packages, or assets into QCut; reimplement
+Do not copy Jianying scripts, packages, or assets into Offcut; reimplement
 observed behavior with original code. VIP/free flags are product access state,
 not a redistribution license.

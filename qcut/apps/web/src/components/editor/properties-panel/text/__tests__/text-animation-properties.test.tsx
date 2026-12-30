@@ -1,11 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
 	applyTextAnimationPreset,
 	TEXT_ANIMATION_PRESETS,
 } from "@/lib/text/text-animation-presets";
 import type { TextElement } from "@/types/timeline";
 import { TextAnimationProperties } from "../text-animation-properties";
+import { useLocaleStore } from "@/stores/locale-store";
 
 const storeMocks = vi.hoisted(() => ({
 	pause: vi.fn(),
@@ -70,6 +71,10 @@ function createElement(overrides: Partial<TextElement> = {}): TextElement {
 		...overrides,
 	};
 }
+
+const startingLocale = useLocaleStore.getState().locale;
+beforeEach(() => useLocaleStore.setState({ locale: "zh" }));
+afterEach(() => useLocaleStore.setState({ locale: startingLocale }));
 
 describe("TextAnimationProperties", () => {
 	beforeEach(() => {

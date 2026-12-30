@@ -88,7 +88,7 @@ export async function renderJianyingLocalEffectPreview({
 	const independent = isIndependentFilterProvider(nativeEffect.provider);
 	const independentApi = window.electronAPI?.qcutIndependentFilter;
 	if (independent && !independentApi)
-		throw new Error("QCut independent renderer is unavailable.");
+		throw new Error("Offcut independent renderer is unavailable.");
 	if (!independent && !api) return null;
 	try {
 		const request = {

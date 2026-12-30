@@ -193,7 +193,7 @@ describe("editor:project:info without --project-id", () => {
 		);
 		expect(result.success).toBe(false);
 		expect(result.error).toBe(
-			"No project is open in the editor; pass --project-id (see `qcut editor project list`)"
+			"No project is open in the editor; pass --project-id (see `offcut editor project list`)"
 		);
 	});
 });

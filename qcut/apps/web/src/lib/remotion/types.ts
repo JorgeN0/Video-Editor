@@ -1,9 +1,9 @@
 /**
  * Remotion Integration Type Definitions
  *
- * This file contains all TypeScript interfaces for the QCut-Remotion integration.
+ * This file contains all TypeScript interfaces for the Offcut-Remotion integration.
  * These types define the structure for Remotion components, instances, caching,
- * and render jobs within the QCut video editor.
+ * and render jobs within the Offcut video editor.
  *
  * @module lib/remotion/types
  */
@@ -77,7 +77,7 @@ export type RemotionComponentCategory =
 	| "custom";
 
 /**
- * Complete definition of a Remotion component that can be used in QCut.
+ * Complete definition of a Remotion component that can be used in Offcut.
  * This includes metadata, the React component itself, and validation schema.
  */
 export interface RemotionComponentDefinition {
@@ -91,7 +91,7 @@ export interface RemotionComponentDefinition {
 	category: RemotionComponentCategory;
 	/** Default duration in frames */
 	durationInFrames: number;
-	/** Frames per second (should match QCut project) */
+	/** Frames per second (should match Offcut project) */
 	fps: number;
 	/** Component width in pixels */
 	width: number;
@@ -328,7 +328,7 @@ export interface RemotionError {
 // ============================================================================
 
 /**
- * Configuration for frame synchronization between QCut timeline and Remotion
+ * Configuration for frame synchronization between Offcut timeline and Remotion
  */
 export interface SyncConfig {
 	/** Tolerance in frames for sync drift before correction */

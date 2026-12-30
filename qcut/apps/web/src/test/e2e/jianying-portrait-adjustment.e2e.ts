@@ -90,7 +90,7 @@ function runQCutCLI({ args }: { args: string[] }) {
 			(error, stdout, stderr) => {
 				if (error) {
 					reject(
-						new Error(`QCut CLI failed: ${stderr || stdout || error.message}`)
+						new Error(`Offcut CLI failed: ${stderr || stdout || error.message}`)
 					);
 					return;
 				}
@@ -1082,7 +1082,7 @@ test.describe("Jianying binary portrait adjustment", () => {
 		};
 		const beforeCliHash = await canvasHash({ page });
 		const editorApiPort = await electronApp.evaluate(
-			() => process.env.QCUT_API_PORT ?? "8765"
+			() => process.env.QCUT_API_PORT ?? "8795"
 		);
 		const projectId = new URL(page.url()).hash.match(
 			/^#\/editor\/([^/?]+)/

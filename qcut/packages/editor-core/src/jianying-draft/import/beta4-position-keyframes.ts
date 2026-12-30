@@ -183,7 +183,7 @@ export function mapBeta4PositionKeyframes({
 	// clip.transform convention; the app UI displays value * canvasWidth).
 	// X scales by width/2 (receipt: KF01 + transform-position parity). Y
 	// scales by height/2 with the SIGN FLIPPED: JianYing's Y is up-positive
-	// (math convention) while QCut's is screen-down-positive — measured via
+	// (math convention) while Offcut's is screen-down-positive — measured via
 	// shift-matching on the keyframe-position-xy capture (UI Y=-72 rendered
 	// 36px DOWN, best-fit (80,+36) rmse 2.8, 2026-08-19).
 	const toPx = ({

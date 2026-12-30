@@ -95,7 +95,7 @@ test("portrait controls remain reachable across six layouts and three window siz
 			"--data",
 			JSON.stringify({
 				type: "text",
-				content: "QCut Export",
+				content: "Offcut Export",
 				startTime: 0,
 				duration: 3,
 				fontSize: 52,

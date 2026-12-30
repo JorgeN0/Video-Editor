@@ -6,7 +6,6 @@ import {
 	Library,
 	Palette,
 	Shapes,
-	Sparkles,
 	type LucideIcon,
 } from "lucide-react";
 import { useState } from "react";
@@ -18,7 +17,6 @@ import { cn } from "@/lib/utils";
 import type { StickerLabSelection } from "./local-sticker-reference-panel";
 
 export type StickerPanelMode =
-	| "ai"
 	| "favorites"
 	| "library"
 	| "reference-lab"
@@ -52,8 +50,6 @@ const AUXILIARY_MODE_ITEMS = [
 	{ id: "favorites", label: "收藏", icon: Heart },
 	{ id: "recent", label: "最近", icon: Clock },
 ] as const;
-
-const AI_MODE_ITEM = { id: "ai", label: "AI生成", icon: Sparkles } as const;
 
 function navigationButtonClass({ active }: { active: boolean }): string {
 	return cn(
@@ -135,7 +131,7 @@ function CategoryButton({
 }
 
 /**
- * One collapsible sidebar section per lab catalog, Jianying-style: QCut
+ * One collapsible sidebar section per lab catalog, Jianying-style: Offcut
  * originals and the reference lab sit side by side with 贴纸库, each folding
  * independently. The header click enters the lab on the group's first
  * category; a second click only toggles the fold.
@@ -255,10 +251,10 @@ function LabSection({
 								}}
 							>
 								<span className="min-w-0 flex-1 truncate whitespace-nowrap">
-									{/* Narrow rail: the QCut prefix is implied by the section
+									{/* Narrow rail: the Offcut prefix is implied by the section
 									    header, so drop it from the visible label only. Not
 									    anchored — manifest labels lead with an emoji. */}
-									{category.label.replace(/QCut\s*/, "")}
+									{category.label.replace(/Offcut\s*/, "")}
 								</span>
 							</button>
 						);
@@ -342,13 +338,6 @@ export function StickerSidebar({
 				</button>
 				{libraryExpanded && (
 					<div className="mt-0.5 space-y-0.5">
-						<ModeButton
-							icon={AI_MODE_ITEM.icon}
-							id={AI_MODE_ITEM.id}
-							label={AI_MODE_ITEM.label}
-							mode={mode}
-							onSelectMode={onSelectMode}
-						/>
 						{[...featuredCategories, ...libraryCategories].map((category) => (
 							<CategoryButton
 								key={category.id}
@@ -378,7 +367,7 @@ export function StickerSidebar({
 						catalogKey="public"
 						categories={referenceLab.publicCategories}
 						icon={Palette}
-						label="QCut 原创"
+						label="原创"
 						mode={mode}
 						selection={referenceLab.selection}
 						testId="sticker-lab-original-entry"

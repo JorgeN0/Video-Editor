@@ -1,6 +1,6 @@
 /**
  * Canvas ratio catalog shared by the preview ratio menu, the first-media
- * auto-canvas snap and the `qcut editor project update-settings --ratio` CLI.
+ * auto-canvas snap and the `offcut editor project update-settings --ratio` CLI.
  *
  * Electron cannot import this package at runtime, so
  * electron/native-pipeline/editor/canvas-presets.ts mirrors the catalog and

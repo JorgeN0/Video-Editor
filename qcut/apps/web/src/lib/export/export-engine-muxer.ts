@@ -102,7 +102,7 @@ export class ExportEngineMuxer extends ExportEngine {
 				!isJianyingTimelineRendererAvailable()
 			) {
 				throw new Error(
-					"本机剪映转场需要 QCut 桌面版的剪映引擎；当前环境无法渲染这些转场，已中止导出以避免静默硬切。"
+					"本机剪映转场需要 Offcut 桌面版的剪映引擎；当前环境无法渲染这些转场，已中止导出以避免静默硬切。"
 				);
 			}
 

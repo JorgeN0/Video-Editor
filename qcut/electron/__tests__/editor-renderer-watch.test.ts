@@ -181,7 +181,7 @@ describe("the editor window's renderer", () => {
 				now: () => context.clock.now,
 			})
 		).toBe(
-			"The editor window crashed (reason: crashed, exit code 5) 2 s ago and QCut is reloading it. Retry in a few seconds (restart QCut if this goes on); what the editor had not saved is lost."
+			"The editor window crashed (reason: crashed, exit code 5) 2 s ago and Offcut is reloading it. Retry in a few seconds (restart Offcut if this goes on); what the editor had not saved is lost."
 		);
 		context.runScheduled();
 		context.finishLoad();
@@ -197,7 +197,7 @@ describe("the editor window's renderer", () => {
 		});
 		context.lose();
 		await expect(waiting).rejects.toThrow(
-			"The editor window crashed (reason: oom, exit code 5) while QCut was handling batch-update-elements. It may be half done: QCut is reloading the window, then read the timeline before retrying."
+			"The editor window crashed (reason: oom, exit code 5) while Offcut was handling batch-update-elements. It may be half done: Offcut is reloading the window, then read the timeline before retrying."
 		);
 		expect(
 			context.watch.isEditorWindowCrashMessage(
@@ -274,7 +274,7 @@ describe("the editor window's renderer", () => {
 		expect(context.sent).toHaveBeenCalledTimes(1);
 		expect(context.logger.warn).toHaveBeenCalledTimes(1);
 		expect(context.logger.warn).toHaveBeenCalledWith(
-			"[EditorWindow] The editor window crashed (reason: oom, exit code 5) while QCut was handling batch-add-elements; what is left of that request (claude:timeline:batchAddElements) is not sent to the window that came back."
+			"[EditorWindow] The editor window crashed (reason: oom, exit code 5) while Offcut was handling batch-add-elements; what is left of that request (claude:timeline:batchAddElements) is not sent to the window that came back."
 		);
 
 		// The retry, and anything sent outside a request, goes through.
@@ -332,10 +332,10 @@ describe("the editor window's renderer", () => {
 			lastCrash: { recovery: "gave-up" },
 		});
 		expect(context.watch.describeUnusableEditorWindow()).toContain(
-			"repeatedly, and QCut stopped reloading it. Restart QCut."
+			"repeatedly, and Offcut stopped reloading it. Restart Offcut."
 		);
 		expect(context.logger.error).toHaveBeenLastCalledWith(
-			"[EditorWindow] The editor's renderer process is gone again (reason: oom, exit code 5): 3 times within 60 s. Not reloading the window any more; restart QCut."
+			"[EditorWindow] The editor's renderer process is gone again (reason: oom, exit code 5): 3 times within 60 s. Not reloading the window any more; restart Offcut."
 		);
 	});
 
@@ -367,7 +367,7 @@ describe("the editor window's renderer", () => {
 
 		context.lose();
 		await expect(typing).rejects.toThrow(
-			"while QCut was handling pointer:type"
+			"while Offcut was handling pointer:type"
 		);
 		context.runScheduled();
 		context.finishLoad();
@@ -377,7 +377,7 @@ describe("the editor window's renderer", () => {
 		await vi.waitFor(() => expect(finished).toBe(true));
 		expect(context.typed).toHaveBeenCalledTimes(2);
 		expect(context.logger.warn).toHaveBeenCalledWith(
-			"[EditorWindow] The editor window crashed (reason: oom, exit code 5) while QCut was handling pointer:type; what is left of that request (insertText) is not sent to the window that came back."
+			"[EditorWindow] The editor window crashed (reason: oom, exit code 5) while Offcut was handling pointer:type; what is left of that request (insertText) is not sent to the window that came back."
 		);
 		// Typing by a request of its own time goes through.
 		await context.watch.failWhenEditorRendererGoes({
@@ -477,11 +477,11 @@ describe("the editor window's renderer", () => {
 			lastCrash: { recovery: "failed" },
 		});
 		expect(context.logger.error).toHaveBeenLastCalledWith(
-			"[EditorWindow] The window could not be loaded again after the renderer was lost; reload it from the View menu or restart QCut:",
+			"[EditorWindow] The window could not be loaded again after the renderer was lost; reload it from the View menu or restart Offcut:",
 			"ERR_NAME_NOT_RESOLVED (-105)"
 		);
 		expect(context.watch.describeUnusableEditorWindow()).toBe(
-			"The editor window crashed (reason: oom, exit code 5) at 2026-12-13T12:08:38.000Z and QCut could not load it again. Reload the window from the View menu, or restart QCut."
+			"The editor window crashed (reason: oom, exit code 5) at 2026-12-13T12:08:38.000Z and Offcut could not load it again. Reload the window from the View menu, or restart Offcut."
 		);
 		// A reload from the menu that loads brings it back.
 		context.finishLoad();
@@ -544,7 +544,7 @@ describe("editor commands and a crashed window", () => {
 
 		context.lose();
 		await expect(ensureMainWindow()).rejects.toThrow(
-			/^The editor window crashed \(reason: oom, exit code 5\) \d+ s ago and QCut is reloading it\./
+			/^The editor window crashed \(reason: oom, exit code 5\) \d+ s ago and Offcut is reloading it\./
 		);
 		expect(getMainWindowState()).toMatchObject({
 			hasWindow: true,
@@ -583,7 +583,7 @@ describe("editor commands and a crashed window", () => {
 		context.revive();
 		expect(() =>
 			assertRendererWindowReady({ win, action: "timeline request" })
-		).toThrow(/QCut is reloading it\. Retry in a few seconds/);
+		).toThrow(/Offcut is reloading it\. Retry in a few seconds/);
 		context.finishLoad();
 		expect(() =>
 			assertRendererWindowReady({ win, action: "timeline request" })
@@ -595,7 +595,7 @@ describe("editor commands and a crashed window", () => {
 			"../claude/http/claude-http-project-scope.js"
 		);
 		const crashed =
-			"The editor window crashed (reason: oom, exit code 5) 1 s ago and QCut is reloading it.";
+			"The editor window crashed (reason: oom, exit code 5) 1 s ago and Offcut is reloading it.";
 		await expect(
 			assertProjectIsOpen({
 				accessor: {
@@ -618,7 +618,7 @@ describe("editor commands and a crashed window", () => {
 		).rejects.toMatchObject({
 			status: 503,
 			message:
-				"No active editor project could be confirmed. Try again after QCut finishes loading.",
+				"No active editor project could be confirmed. Try again after Offcut finishes loading.",
 		});
 	});
 });
@@ -670,7 +670,7 @@ describe("editor health", () => {
 		expect(crashed.status).toBe("degraded");
 		expect(crashed.window).toMatchObject({
 			hasWindow: true,
-			note: "The editor window crashed (reason: oom, exit code 5) at 2026-12-13T12:08:38.000Z. QCut is reloading it; editor commands fail until it is back.",
+			note: "The editor window crashed (reason: oom, exit code 5) at 2026-12-13T12:08:38.000Z. Offcut is reloading it; editor commands fail until it is back.",
 			renderer: {
 				status: "crashed",
 				crashCount: 1,
@@ -699,7 +699,7 @@ describe("editor health", () => {
 		const failed = await health(getMainWindowState());
 		expect(failed.status).toBe("degraded");
 		expect(failed.window).toMatchObject({
-			note: "The editor window crashed (reason: oom, exit code 5) at 2026-12-13T12:08:38.000Z and QCut could not load it again. Reload the window from the View menu, or restart QCut.",
+			note: "The editor window crashed (reason: oom, exit code 5) at 2026-12-13T12:08:38.000Z and Offcut could not load it again. Reload the window from the View menu, or restart Offcut.",
 			renderer: { status: "crashed", lastCrash: { recovery: "failed" } },
 		});
 	});

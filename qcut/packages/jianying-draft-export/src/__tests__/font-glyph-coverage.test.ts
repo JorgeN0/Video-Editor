@@ -15,8 +15,8 @@ function createFont({
 }): FontGlyphLookup {
 	const supported = new Set(supportedCodePoints);
 	return {
-		familyName: "QCut Test Sans",
-		fullName: "QCut Test Sans Regular",
+		familyName: "Offcut Test Sans",
+		fullName: "Offcut Test Sans Regular",
 		hasGlyphForCodePoint: (codePoint) => supported.has(codePoint),
 		postscriptName: "QCutTestSans-Regular",
 	};
@@ -88,7 +88,7 @@ describe("font glyph coverage", () => {
 
 		expect(report.missing).toEqual([]);
 		expect(report).toMatchObject({
-			familyName: "QCut Test Sans",
+			familyName: "Offcut Test Sans",
 			postscriptName: "QCutTestSans-Regular",
 			text: "剪映🎬",
 		});

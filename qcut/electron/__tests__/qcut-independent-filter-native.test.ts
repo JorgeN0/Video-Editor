@@ -10,7 +10,7 @@ import {
 describe.skipIf(
 	process.platform !== "darwin" ||
 		process.env.QCUT_INDEPENDENT_METAL_TEST !== "1"
-)("real QCut Metal protocol", () => {
+)("real Offcut Metal protocol", () => {
 	let session: IndependentFilterSession;
 	beforeAll(async () => {
 		session = await createIndependentFilterSession({

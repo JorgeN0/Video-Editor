@@ -59,7 +59,7 @@ describe("Jianying local multi-pass preview", () => {
 		expect(canRenderJianyingLocalEffect({ settings })).toBe(false);
 	});
 
-	it("blends native pixels through the QCut grade mask", () => {
+	it("blends native pixels through the Offcut grade mask", () => {
 		const source = imageData({ data: [10, 20, 30, 255, 50, 60, 70, 128] });
 		const output = blendJianyingLocalEffect({
 			source,

@@ -31,6 +31,30 @@ describe("text template localization", () => {
 		}
 	});
 
+	it("shows the downloaded shelf as more styles", () => {
+		const category = { id: "downloaded", label: "已下载" } as const;
+		expect(
+			getLocalizedTextTemplateCategoryLabel({ category, locale: "en" })
+		).toBe("More styles");
+		expect(
+			getLocalizedTextTemplateCategoryLabel({ category, locale: "zh" })
+		).toBe("更多样式");
+	});
+
+	it("drops the downloaded prefix from template names", () => {
+		for (const definition of TEXT_TEMPLATE_LIBRARY_DEFINITIONS) {
+			if (definition.category !== "downloaded") continue;
+			for (const locale of ["en", "zh"] as const) {
+				const { name } = getLocalizedTextTemplateDefinition({
+					definition,
+					locale,
+				});
+				expect(name).not.toMatch(/Downloaded|已下载/);
+				expect(name).not.toMatch(/^\s*\d*\s*$/);
+			}
+		}
+	});
+
 	it("localizes built-in template names and default copy", () => {
 		for (const definition of TEXT_TEMPLATE_LIBRARY_DEFINITIONS) {
 			const localized = getLocalizedTextTemplateDefinition({

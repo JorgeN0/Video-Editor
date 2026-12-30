@@ -149,7 +149,7 @@ function expectedMedia() {
 	];
 }
 
-describe("QCut import materialization verification", () => {
+describe("Offcut import materialization verification", () => {
 	it("materializes imported media position keyframes", () => {
 		const bundle = createBundle();
 		const element = bundle.timelinePlan.tracks[0]?.elements[0];

@@ -1,4 +1,4 @@
-# QCut Editor CLI — Timeline & Editing Commands
+# Offcut Editor CLI — Timeline & Editing Commands
 
 See [editor-core.md](editor-core.md) for connection options, flags, and workflows.
 
@@ -9,10 +9,10 @@ See [editor-core.md](editor-core.md) for connection options, flags, and workflow
 ### Export timeline
 
 ```bash
-qcut editor:timeline:export --project-id <id>
-qcut editor:timeline:export --project-id <id> --json
-qcut editor:timeline:export --project-id <id> --output-format json
-qcut editor timeline export --json --flat     # the project the editor has open
+offcut editor:timeline:export --project-id <id>
+offcut editor:timeline:export --project-id <id> --json
+offcut editor:timeline:export --project-id <id> --output-format json
+offcut editor timeline export --json --flat     # the project the editor has open
 ```
 
 Without `--project-id`, `timeline export` and `timeline info` read the
@@ -53,12 +53,12 @@ as empty). Editing commands still need the project open
 ### Import timeline
 
 ```bash
-qcut editor:timeline:import \
+offcut editor:timeline:import \
   --project-id <id> \
   --data '{"name":"My Timeline","tracks":[{"id":"t1","type":"video","elements":[]}]}'
 
 # From file / replace existing
-qcut editor:timeline:import --project-id <id> --data @timeline.json --replace
+offcut editor:timeline:import --project-id <id> --data @timeline.json --replace
 ```
 
 **Notes**: Track `index` is optional (auto-assigned). Use `sourceName` (filename) in element data, not `mediaId`.
@@ -67,30 +67,30 @@ qcut editor:timeline:import --project-id <id> --data @timeline.json --replace
 
 ```bash
 # Media element (use sourceName to link to imported media)
-qcut editor:timeline:add-element \
+offcut editor:timeline:add-element \
   --project-id <id> \
   --data '{"type":"video","sourceName":"my-video.mp4","startTime":0,"duration":10,"trackId":"track-1"}'
 
 # Audio file: use "type":"audio"; it lands on an audio track
-qcut editor:timeline:add-element \
+offcut editor:timeline:add-element \
   --project-id <id> \
   --data '{"type":"audio","sourceName":"door-creak.wav","startTime":12}'
 
 # Text element
-qcut editor:timeline:add-element \
+offcut editor:timeline:add-element \
   --project-id <id> \
   --data '{"type":"text","content":"Hello World","startTime":0,"duration":5}'
 
 # Text element along the bottom edge (box inset 5 % of the canvas height)
-qcut editor timeline add-element --project-id <id> --json \
+offcut editor timeline add-element --project-id <id> --json \
   --data '{"type":"text","content":"字幕式标题","startTime":0,"duration":5,"fontSize":48,"anchor":"bottom-center"}'
 # Text element placed 300 px right of and 400 px below the canvas centre
-qcut editor:timeline:add-element \
+offcut editor:timeline:add-element \
   --project-id <id> \
   --data '{"type":"text","content":"门 的 计 划","startTime":0,"duration":5,"fontFamily":"Songti SC","fontSize":72,"x":300,"y":400,"strokeColor":"#000000","strokeWidth":3}'
 
 # Adjustment layer: grades everything on the tracks below it for its duration
-qcut editor:timeline:add-element \
+offcut editor:timeline:add-element \
   --project-id <id> \
   --data '{"type":"adjustment","startTime":0,"duration":60,"adjustments":{"contrast":15,"saturation":-30,"temperature":-20,"vignette":35}}'
 ```
@@ -99,7 +99,7 @@ A `trackId` names the lane: the element goes on that track or the add fails.
 A track that does not exist (deleted, or removed when a delete emptied it)
 is `Track not found: <id>`, and one that cannot hold the element (a caption
 on a text track, a clip on a captions track) is refused; neither is replaced
-by a new track. Without `trackId` QCut picks or makes a suitable track. The
+by a new track. Without `trackId` Offcut picks or makes a suitable track. The
 answer names the track used: `{"elementId":"…","trackId":"…","trackName":"…"}`.
 
 A busy editor (a big project, media still loading) can take a while to place
@@ -213,7 +213,7 @@ line drawn under `content`, in the look `style.secondary` gives it — any of
 box, line spacing and alignment are the caption's; the box wraps both lines.
 
 ```bash
-qcut editor:timeline:add-element --project-id <id> --data '{
+offcut editor:timeline:add-element --project-id <id> --data '{
   "type": "captions", "trackId": "<captions-track>", "startTime": 12, "duration": 2.5,
   "content": "三年前，你是这座城里最能打的人",
   "secondaryContent": "Three years ago, you were the best fighter in this city",
@@ -222,7 +222,7 @@ qcut editor:timeline:add-element --project-id <id> --data '{
 }'
 # or from two subtitle files: each English cue becomes the second line of the
 # Chinese cue it overlaps longest (cues that overlap none are reported)
-qcut editor:captions:import --project-id <id> --file zh.srt --secondary-file en.srt \
+offcut editor:captions:import --project-id <id> --file zh.srt --secondary-file en.srt \
   --style '{"fontSize":34,"bold":true,"secondary":{"fontFamily":"Futura","fontSize":24}}'
 ```
 
@@ -239,8 +239,8 @@ Two captions tracks with **the same timing** still work for separate tracks
 (the upper language on the upper track):
 
 ```bash
-qcut editor:track:create --project-id <id> --type captions --name "字幕 中文"
-qcut editor:track:create --project-id <id> --type captions --name "字幕 英文"
+offcut editor:track:create --project-id <id> --type captions --name "字幕 中文"
+offcut editor:track:create --project-id <id> --type captions --name "字幕 英文"
 # batch-add the Chinese cues (style: Hiragino Sans GB 34, bold) to 字幕 中文 and
 # the English ones (Futura 24) to 字幕 英文, both with the same startTime/duration
 ```
@@ -262,7 +262,7 @@ names are `text` elements, which `export captions` ignores.
 
 Video and audio given without `duration` take their file's own length: for
 video, the length of the video stream, not the container (which can be a
-little longer because of the audio track). If QCut cannot read the file's
+little longer because of the audio track). If Offcut cannot read the file's
 length yet, the add fails and asks for `duration` instead of guessing.
 
 ### Film subtitles: weights, soft shadows, frame fades
@@ -275,7 +275,7 @@ Export dialog's FFmpeg export draw these alike.
 ```bash
 # Style D of the trailer: 思源宋体 SemiBold 28 over Gill Sans 22, two soft
 # shadows, a 4-frame fade-in and a 3-frame fade-out.
-qcut editor:timeline:add-element --project-id <id> --data '{
+offcut editor:timeline:add-element --project-id <id> --data '{
   "type": "captions", "trackId": "<captions-track>", "startTime": 41.25, "duration": 2.5,
   "content": "三年前　你是这座城里最能打的人",
   "secondaryContent": "Three years ago, you were the best fighter in this city",
@@ -291,7 +291,7 @@ qcut editor:timeline:add-element --project-id <id> --data '{
 
 - `fontWeight` picks the family's face of that weight (`Source Han Serif CN`
   + 600 is its SemiBold). The font has to be installed (double-click the
-  file, Install): QCut draws with installed fonts only, and a family it
+  file, Install): Offcut draws with installed fonts only, and a family it
   cannot find is drawn in a substitute (for Chinese, the native export uses
   Hiragino Sans GB on macOS, Microsoft YaHei on Windows and Noto Sans CJK SC
   elsewhere).
@@ -313,9 +313,9 @@ qcut editor:timeline:add-element --project-id <id> --data '{
 ### Import captions from a subtitle file
 
 ```bash
-qcut editor:captions:import --project-id <id> --file subtitles.srt --language zh
+offcut editor:captions:import --project-id <id> --file subtitles.srt --language zh
 # Replace every captions track first; style every cue with a saved style
-qcut editor:captions:import --project-id <id> --file subtitles.vtt --replace --style @style.json
+offcut editor:captions:import --project-id <id> --file subtitles.vtt --replace --style @style.json
 ```
 
 SRT, VTT and ASS are read with the same parser the UI uses. Cues go onto
@@ -330,7 +330,7 @@ drop shadow, white, not bold; font and size are left to `--style`),
 `cinematic`, `bold`, `minimal`, `karaoke`, `news`:
 
 ```bash
-qcut editor:captions:import --project-id <id> --file 字幕_英文.srt --preset film \
+offcut editor:captions:import --project-id <id> --file 字幕_英文.srt --preset film \
   --style '{"fontFamily":"Futura","fontSize":24}'
 ```
 
@@ -352,7 +352,7 @@ retry may add duplicates. A completed response includes per-item results and
 `failedCount`, including any partial application.
 
 ```bash
-qcut editor:timeline:batch-add \
+offcut editor:timeline:batch-add \
   --project-id <id> \
   --elements '[{"type":"text","content":"Title","startTime":0,"duration":3,"trackId":"track-1"},{"type":"text","content":"End","startTime":10,"duration":3,"trackId":"track-1"}]'
 ```
@@ -375,7 +375,7 @@ trims, see [Trimmed clips](#trimmed-clips-which-length-is-which)). In a batch,
 end to end:
 
 ```bash
-qcut editor:timeline:batch-add \
+offcut editor:timeline:batch-add \
   --project-id <id> \
   --elements '[
     {"type":"media","sourceName":"01.mp4","trackId":"<main-track>","startTime":"end"},
@@ -397,7 +397,7 @@ timeline shows `duration − trimStart − trimEnd` of it, divided by its speed.
 the timeline) and `endTime` (where it ends). `add-element`, `batch-add` and
 `timeline apply` read both shapes:
 
-| A media element gives | QCut reads it as |
+| A media element gives | Offcut reads it as |
 |-----------------------|------------------|
 | `duration` and trims | The span before the trims. It must be the file's whole length (`duration` in `media list`, rounding to 0.05 s allowed); a shorter one is refused, since it is nearly always a length after trims |
 | `timelineDuration` and trims | The length on the timeline. A `duration` beside it is the span after the trims (`timelineDuration` × speed), as `timeline export` writes it, and may be left out |
@@ -406,7 +406,7 @@ the timeline) and `endTime` (where it ends). `add-element`, `batch-add` and
 To take the first 8.5 s of a 15.041667 s file (in 0, out 8.5):
 
 ```bash
-qcut editor:timeline:batch-add --project-id <id> --elements '[
+offcut editor:timeline:batch-add --project-id <id> --elements '[
   {"type":"media","sourceName":"G1.mp4","trackId":"<main-track>","startTime":0,
    "timelineDuration":8.5,"trimStart":0,"trimEnd":6.541667}
 ]'
@@ -439,7 +439,7 @@ A locked track says so instead. Pass `"collision":"insert"` or
 ### Update element
 
 ```bash
-qcut editor:timeline:update-element \
+offcut editor:timeline:update-element \
   --project-id <id> \
   --element-id <id> \
   --changes '{"startTime":5,"duration":15}'
@@ -466,7 +466,7 @@ the clip's whole level, so they take over from a fixed `volume`.
 ```bash
 # Duck music under a voice at 30 fps: down to -18 dB by 1 s, hold until 5 s,
 # back to 0 dB at 6 s.
-qcut editor:timeline:update-element \
+offcut editor:timeline:update-element \
   --project-id <id> \
   --element-id <music-element-id> \
   --changes '{"audio":{"keyframes":{"volumeDb":[{"frame":0,"value":0},{"frame":30,"value":-18},{"frame":150,"value":-18},{"frame":180,"value":0}]}}}'
@@ -485,7 +485,7 @@ native export that leaves them out lists those clips in its `warnings`.
 ### Batch update elements (max 50)
 
 ```bash
-qcut editor:timeline:batch-update \
+offcut editor:timeline:batch-update \
   --project-id <id> \
   --updates '[{"elementId":"e1","changes":{"startTime":0}},{"elementId":"e2","changes":{"startTime":10}}]'
 ```
@@ -502,22 +502,22 @@ timeline, in-point (`trimStart`) and every setting (volume, audio, colour,
 keyframes, effects); only its source and the out trim that follows from the
 new media's length change. A clip still named after its media takes the new
 media's name; a renamed clip keeps its own. One undo step restores the old
-media (`qcut editor:undo --force`: undo sits in the CLI's confirm tier), and
+media (`offcut editor:undo --force`: undo sits in the CLI's confirm tier), and
 its answer lists the clip under `changes` with the fields it put back. A
 refused swap adds no undo step and leaves redo as it was.
 
 ```bash
 # Import the new render and put it in place of the old one.
-qcut editor:timeline:replace-media --project-id <id> --element-id <clip> \
+offcut editor:timeline:replace-media --project-id <id> --element-id <clip> \
   --source ~/shots/05_v2.mp4 --json
 
 # Media already in the project, read from its start instead of the clip's
 # current in-point.
-qcut editor:timeline:replace-media --project-id <id> --element-id <clip> \
+offcut editor:timeline:replace-media --project-id <id> --element-id <clip> \
   --media-id <media-id> --trim-start 0 --json
 
 # A final render in place of a preview, played as loud as the preview was.
-qcut editor:timeline:replace-media --project-id <id> --element-id <clip> \
+offcut editor:timeline:replace-media --project-id <id> --element-id <clip> \
   --source ~/shots/05_final.mp4 --match-loudness --json
 ```
 
@@ -576,10 +576,10 @@ any clip with `update-element` or `batch-update`, or on media clips when adding
 them (`add-element`, `batch-add`):
 
 ```bash
-qcut editor:timeline:update-element --project-id <id> --element-id <id> \
+offcut editor:timeline:update-element --project-id <id> --element-id <id> \
   --changes '{"colorLabel":"red"}'
 
-qcut editor:timeline:batch-add --project-id <id> \
+offcut editor:timeline:batch-add --project-id <id> \
   --elements '[{"type":"audio","sourceName":"shot.wav","trackId":"<id>","startTime":"end","colorLabel":"red"}]'
 ```
 
@@ -588,9 +588,9 @@ listed clips, in one step and reports what it changed (`updatedCount`) and what
 it could not (`skipped`, with a reason such as a locked track):
 
 ```bash
-qcut editor:timeline:color-label --project-id <id> --track-id <id> --color red
-qcut editor:timeline:color-label --project-id <id> --element-ids '["a","b"]' --color green
-qcut editor:timeline:color-label --project-id <id> --track-id <id> --clear
+offcut editor:timeline:color-label --project-id <id> --track-id <id> --color red
+offcut editor:timeline:color-label --project-id <id> --element-ids '["a","b"]' --color green
+offcut editor:timeline:color-label --project-id <id> --track-id <id> --clear
 ```
 
 A track can also have a default colour (`editor track update --color`, see
@@ -600,14 +600,14 @@ without their own colour show it.
 ### Delete element
 
 ```bash
-qcut editor:timeline:delete-element \
+offcut editor:timeline:delete-element \
   --project-id <id> \
   --element-id <id> --force
 ```
 
 Deleting sits in the CLI's confirm tier (with undo/redo, range deletes and
 track deletes), so it needs `--force`; the edit is still one undo step
-(`qcut editor undo --force`).
+(`offcut editor undo --force`).
 
 The delete answers once the editor's timeline no longer has the element
 (`"confirmed":true`), so a `timeline export` right after agrees with it; a
@@ -629,13 +629,13 @@ refused (409) instead of answering `removed`.
 
 ```bash
 # Simple: plain element ID array
-qcut editor:timeline:batch-delete \
+offcut editor:timeline:batch-delete \
   --project-id <id> \
   --elements '["elem1","elem2","elem3"]' \
   --ripple --force
 
 # Explicit: with trackId per element
-qcut editor:timeline:batch-delete \
+offcut editor:timeline:batch-delete \
   --project-id <id> \
   --elements '[{"trackId":"t1","elementId":"elem1"}]' \
   --force
@@ -660,13 +660,13 @@ half a frame. So the clip put back into the gap a delete left moves nothing.
 ### Split element
 
 ```bash
-qcut editor:timeline:split \
+offcut editor:timeline:split \
   --project-id <id> \
   --element-id <id> \
   --split-time 10
 
 # On the nearest frame of the project's rate (52.425333 s at 24 fps → 52.416667 s)
-qcut editor:timeline:split \
+offcut editor:timeline:split \
   --project-id <id> --element-id <id> --split-time 52.425333 --snap-frames
 ```
 
@@ -674,7 +674,7 @@ qcut editor:timeline:split \
 
 The same action as the timeline's right-click "智能镜头分割": detect shot
 boundaries in the clip's source, snap them to frames, and cut the clip at each
-one as a single undo step (Cmd+Z in the editor, or `qcut editor undo --force`:
+one as a single undo step (Cmd+Z in the editor, or `offcut editor undo --force`:
 undo and redo sit in the CLI's confirm tier, so they need `--force`, reverts
 the whole split). It is a job: the command waits (`--timeout`, default 600 s)
 and prints the result; `--no-wait` returns the job id and
@@ -682,16 +682,16 @@ and prints the result; `--no-wait` returns the job id and
 
 ```bash
 # Plan only: which cuts the engine would make, nothing changes
-qcut editor timeline shot-split --project-id <id> --element-id <id> --dry-run --json
+offcut editor timeline shot-split --project-id <id> --element-id <id> --dry-run --json
 # Cut, with the best engine available (auto = jianying, then onnx, then ffmpeg)
-qcut editor timeline shot-split --project-id <id> --element-id <id> --json
+offcut editor timeline shot-split --project-id <id> --element-id <id> --json
 # A specific engine; ffmpeg takes --threshold
-qcut editor timeline shot-split --project-id <id> --element-id <id> --engine ffmpeg --threshold 0.3 --json
+offcut editor timeline shot-split --project-id <id> --element-id <id> --engine ffmpeg --threshold 0.3 --json
 # Given cut points (source seconds, snapped to frames), no detection: detect, review, then cut
-qcut editor timeline shot-split --project-id <id> --element-id <id> --cuts 3.333,15.167 --json
-qcut editor timeline shot-split --project-id <id> --element-id <id> --cuts @shots.json --json
+offcut editor timeline shot-split --project-id <id> --element-id <id> --cuts 3.333,15.167 --json
+offcut editor timeline shot-split --project-id <id> --element-id <id> --cuts @shots.json --json
 # Every video clip on a track, keeping shots of at least a second
-qcut editor timeline shot-split --project-id <id> --track-id <id> --min-shot 1 --json
+offcut editor timeline shot-split --project-id <id> --track-id <id> --min-shot 1 --json
 ```
 
 The result lists, per clip: `requestedEngine` and the `engine` that ran (with
@@ -708,7 +708,7 @@ to the project's frame grid. `--threshold` is only accepted with `ffmpeg` or
 `auto`, as in `analyze scenes`; when `auto` lands on a model engine the result
 carries a `warnings` entry saying the threshold was ignored. After a split,
 `timeline export` shows the new clips. Which engines this machine can run:
-`qcut editor analyze engines --json`.
+`offcut editor analyze engines --json`.
 
 ### Move element
 
@@ -717,13 +717,13 @@ on its track; without `--time` it keeps its start on the new track.
 
 ```bash
 # Along its own track
-qcut editor:timeline:move \
+offcut editor:timeline:move \
   --project-id <id> \
   --element-id <id> \
   --time 15.0
 
 # To another track, same start
-qcut editor:timeline:move \
+offcut editor:timeline:move \
   --project-id <id> \
   --element-id <id> \
   --to-track <track-id>
@@ -735,15 +735,15 @@ qcut editor:timeline:move \
 
 ```bash
 # Sequential (end-to-end, no gaps)
-qcut editor:timeline:arrange \
+offcut editor:timeline:arrange \
   --project-id <id> --track-id <id> --mode sequential
 
 # Spaced (with gap)
-qcut editor:timeline:arrange \
+offcut editor:timeline:arrange \
   --project-id <id> --track-id <id> --mode spaced --gap 2.0
 
 # Manual order
-qcut editor:timeline:arrange \
+offcut editor:timeline:arrange \
   --project-id <id> --track-id <id> --mode manual \
   --data '["elem3","elem1","elem2"]' --start-time 0
 ```
@@ -751,23 +751,23 @@ qcut editor:timeline:arrange \
 ### Selection
 
 ```bash
-qcut editor:timeline:select \
+offcut editor:timeline:select \
   --project-id <id> \
   --elements '[{"trackId":"t1","elementId":"e1"}]'
 
 # Every clip showing a colour (its own, or its track's), like "Select same
 # colour" in the clip menu; returns the selected clips
-qcut editor:timeline:select --project-id <id> --color green
+offcut editor:timeline:select --project-id <id> --color green
 
-qcut editor:timeline:get-selection --project-id <id>
-qcut editor:timeline:clear-selection --project-id <id>
+offcut editor:timeline:get-selection --project-id <id>
+offcut editor:timeline:clear-selection --project-id <id>
 ```
 
 ### Get timeline info
 
 ```bash
-qcut editor:timeline:info --project-id <id> --json
-qcut editor timeline info --json     # the project the editor has open
+offcut editor:timeline:info --project-id <id> --json
+offcut editor timeline info --json     # the project the editor has open
 ```
 
 Returns timeline state: tracks, elements, duration, playhead position.
@@ -776,8 +776,8 @@ Without `--project-id` it reads the open project, as `timeline export` does.
 ### Add media clip to timeline
 
 ```bash
-qcut editor:timeline:add-clip --project-id <id> --media-id <media-id>
-qcut editor:timeline:add-clip --project-id <id> --media-id <media-id> --track-id <track-id> --start-time 5.0
+offcut editor:timeline:add-clip --project-id <id> --media-id <media-id>
+offcut editor:timeline:add-clip --project-id <id> --media-id <media-id> --track-id <track-id> --start-time 5.0
 ```
 
 | Flag | Type | Description |
@@ -790,7 +790,7 @@ qcut editor:timeline:add-clip --project-id <id> --media-id <media-id> --track-id
 ### Trim element
 
 ```bash
-qcut editor:timeline:trim --project-id <id> --element-id <eid> --start-time 2.0 --end-time 8.0
+offcut editor:timeline:trim --project-id <id> --element-id <eid> --start-time 2.0 --end-time 8.0
 ```
 
 | Flag | Type | Description |
@@ -804,10 +804,10 @@ qcut editor:timeline:trim --project-id <id> --element-id <eid> --start-time 2.0 
 ### Playback controls
 
 ```bash
-qcut editor:timeline:play --project-id <id>
-qcut editor:timeline:pause --project-id <id>
-qcut editor:timeline:toggle-play --project-id <id>
-qcut editor:timeline:seek --project-id <id> --time 15.0
+offcut editor:timeline:play --project-id <id>
+offcut editor:timeline:pause --project-id <id>
+offcut editor:timeline:toggle-play --project-id <id>
+offcut editor:timeline:seek --project-id <id> --time 15.0
 ```
 
 A seek shows its frame in the paused preview. With the pointer resting on
@@ -821,7 +821,7 @@ a seek ends that hover preview until the pointer moves again.
 ### Batch cuts
 
 ```bash
-qcut editor:editing:batch-cuts \
+offcut editor:editing:batch-cuts \
   --project-id <id> \
   --element-id <id> \
   --cuts '[{"start":2,"end":4},{"start":8,"end":10}]' \
@@ -832,18 +832,18 @@ qcut editor:editing:batch-cuts \
 
 ```bash
 # Ripple is the default: later clips move left to close the gap
-qcut editor:editing:delete-range \
+offcut editor:editing:delete-range \
   --project-id <id> \
   --start-time 5.0 \
   --end-time 15.0 --force
 
 # Keep the gap instead
-qcut editor:editing:delete-range \
+offcut editor:editing:delete-range \
   --project-id <id> \
   --start-time 5.0 --end-time 15.0 --no-ripple --force
 
 # Limit to specific tracks; --cross-track-ripple shifts every unlocked track
-qcut editor:editing:delete-range \
+offcut editor:editing:delete-range \
   --project-id <id> \
   --start-time 5.0 --end-time 15.0 \
   --track-id "track-1,track-2" \
@@ -876,11 +876,11 @@ from there on moves later. One undo step.
 
 ```bash
 # Five seconds at the head, for a title sequence: every unlocked track moves
-qcut editor:editing:insert-gap \
+offcut editor:editing:insert-gap \
   --project-id <id> --at 0 --duration 5 --json
 
 # Two seconds at 52.4 s on the main track only, both rounded to frames
-qcut editor:editing:insert-gap \
+offcut editor:editing:insert-gap \
   --project-id <id> --at 52.4 --duration 2 --snap-frames \
   --track-id <main-track-id> --json
 ```
@@ -916,16 +916,16 @@ on its frames:
 
 ```bash
 # 1. See it: timeline export reports the clips between frames
-qcut editor timeline export --project-id <id> --json --flat | jq .frameAlignment
+offcut editor timeline export --project-id <id> --json --flat | jq .frameAlignment
 
 # 2. Fix it: every edge of every visible clip to a frame, as one undo step
-qcut editor timeline snap --to frames --dry-run --project-id <id> --json
-qcut editor timeline snap --to frames --project-id <id> --json
-qcut editor timeline snap --to frames --track-id <main-track-id> --project-id <id> --json
-qcut editor timeline snap --to frames --element-ids <a>,<b> --frame-align all --project-id <id> --json
+offcut editor timeline snap --to frames --dry-run --project-id <id> --json
+offcut editor timeline snap --to frames --project-id <id> --json
+offcut editor timeline snap --to frames --track-id <main-track-id> --project-id <id> --json
+offcut editor timeline snap --to frames --element-ids <a>,<b> --frame-align all --project-id <id> --json
 
 # 3. Avoid it: commands that take a time round it to the project's frames
-qcut editor editing delete-range --start-time 52.425333 --end-time 54.425333 --snap-frames --force --project-id <id>
+offcut editor editing delete-range --start-time 52.425333 --end-time 54.425333 --snap-frames --force --project-id <id>
 ```
 
 `timeline snap --to frames` moves each edge to a frame **without moving what
@@ -969,13 +969,13 @@ already between frames stays there until `timeline snap --to frames`.
 ```bash
 # BPM and beats of a clip's audio, marked in the editor (ruler beat lines,
 # beat panel) and, here, bookmarked at the downbeats
-qcut editor beats mark --project-id <id> --element-id <music-clip> --bookmarks downbeats --json
+offcut editor beats mark --project-id <id> --element-id <music-clip> --bookmarks downbeats --json
 
 # Pull cuts onto the nearest marked beat (within 0.5 s by default)
-qcut editor timeline snap --to beats --element-ids <a>,<b>,<c> --project-id <id> --json
-qcut editor timeline snap --to beats --element-ids <a> --edge end --max-distance 0.25 --dry-run --project-id <id> --json
+offcut editor timeline snap --to beats --element-ids <a>,<b>,<c> --project-id <id> --json
+offcut editor timeline snap --to beats --element-ids <a> --edge end --max-distance 0.25 --dry-run --project-id <id> --json
 # Put a sound effect's attack (not the file's start) on the beat
-qcut editor timeline snap --to beats --element-ids <sfx> --edge onset --project-id <id> --json
+offcut editor timeline snap --to beats --element-ids <sfx> --edge onset --project-id <id> --json
 ```
 
 The tempo is read from the periodicity of the onset curve (autocorrelation
@@ -1007,17 +1007,17 @@ or that has none is left where it is and says why.
 
 ```bash
 # Synchronous
-qcut editor:editing:auto-edit \
+offcut editor:editing:auto-edit \
   --project-id <id> --element-id <id> --media-id <id> \
   --remove-fillers --remove-silences --threshold 0.5
 
 # Async with polling
-qcut editor:editing:auto-edit \
+offcut editor:editing:auto-edit \
   --project-id <id> --element-id <id> --media-id <id> \
   --remove-fillers --poll --poll-interval 2
 
 # Dry run
-qcut editor:editing:auto-edit \
+offcut editor:editing:auto-edit \
   --project-id <id> --element-id <id> --media-id <id> \
   --remove-silences --dry-run
 ```
@@ -1025,20 +1025,20 @@ qcut editor:editing:auto-edit \
 ### Auto-edit job management
 
 ```bash
-qcut editor:editing:auto-edit-status --project-id <id> --job-id <id>
-qcut editor:editing:auto-edit-list --project-id <id>
+offcut editor:editing:auto-edit-status --project-id <id> --job-id <id>
+offcut editor:editing:auto-edit-list --project-id <id>
 ```
 
 ### AI-suggested cuts
 
 ```bash
-qcut editor:editing:suggest-cuts \
+offcut editor:editing:suggest-cuts \
   --project-id <id> --media-id <id> \
   --include-fillers --include-silences --include-scenes
 
 # Async with polling
-qcut editor:editing:suggest-cuts \
+offcut editor:editing:suggest-cuts \
   --project-id <id> --media-id <id> --poll --timeout 120
 
-qcut editor:editing:suggest-status --project-id <id> --job-id <id>
+offcut editor:editing:suggest-status --project-id <id> --job-id <id>
 ```

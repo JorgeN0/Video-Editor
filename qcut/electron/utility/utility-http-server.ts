@@ -9,11 +9,6 @@
  * a proxied WindowAccessor that forwards calls through the main process.
  */
 
-import {
-	formatLastUpdateHeader,
-	LAST_UPDATE_HEADER,
-	type UpdateRecord,
-} from "../update-notice.js";
 import { createServer } from "node:http";
 import { httpRequestTimeoutMs } from "../claude/http/claude-http-request-timeout.js";
 import type { ClaudeMediaRefreshResult } from "../types/claude-media-bridge-api.js";
@@ -25,7 +20,6 @@ import {
 import { makeRestrictedMetadataChangesThrough } from "../claude/handlers/claude-media-restricted-metadata.js";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { createRouter, HttpError } from "../claude/utils/http-router.js";
-import { registerStudioRoutes } from "../claude/http/claude-http-studio-routes.js";
 import { claudeLog } from "../claude/utils/logger.js";
 import {
 	registerSharedRoutes,
@@ -49,7 +43,6 @@ import {
 	registerAgentPointerRoutes,
 	parseAgentPointerWindowId,
 } from "../claude/http/claude-http-pointer-routes.js";
-import { registerUpdateRoutes } from "../claude/http/claude-http-update-routes.js";
 import {
 	handleClaudeEventsStreamRequest,
 	registerClaudeEventsRoutes,
@@ -59,7 +52,6 @@ import {
 	registerClaudeConsoleRoutes,
 } from "../claude/http/claude-http-console-routes.js";
 import type {
-	ClaudeUpdateStatus,
 	EditorEvent,
 	EditorStateSnapshot,
 	Transaction,
@@ -74,7 +66,6 @@ import type {
 	ClaudeTrackOperationResponse,
 	BatchCutResponse,
 	ClaudeRangeDeleteResponse,
-	AutoEditJob,
 	ClaudeShotSplitResponse,
 	ClaudeBeatsMarkResponse,
 	ClaudeSnapToBeatsResponse,
@@ -208,8 +199,6 @@ function captureWindowScope({ windowId }: { windowId: unknown }) {
 interface UtilityHttpConfig {
 	port: number;
 	appVersion: string;
-	/** The last update QCut found it had at launch (N26). */
-	lastUpdate?: UpdateRecord;
 	requestFromMain: UtilityRequestFromMain;
 }
 
@@ -272,7 +261,7 @@ function buildUnavailableMainChecks({
 
 /** Start the HTTP server in the utility process that proxies Claude API routes. */
 export function startUtilityHttpServer(config: UtilityHttpConfig): void {
-	const { port, appVersion, lastUpdate, requestFromMain } = config;
+	const { port, appVersion, requestFromMain } = config;
 
 	if (server) {
 		claudeLog.warn("HTTP", "Server already running in utility process");
@@ -349,8 +338,6 @@ export function startUtilityHttpServer(config: UtilityHttpConfig): void {
 			}) as Promise<ProjectStats>,
 		/** Returns the app version reported by the utility process. */
 		getAppVersion: () => appVersion,
-		/** The last update QCut found it had at launch. */
-		getLastUpdate: () => lastUpdate,
 		/** Enables notification forwarding for the given session. */
 		enableNotifications: (sessionId) =>
 			requestFromMain("notifications:enable", { sessionId }) as Promise<{
@@ -489,25 +476,6 @@ export function startUtilityHttpServer(config: UtilityHttpConfig): void {
 			(await requestFromMain("timeline:delete-range", {
 				request,
 			})) as ClaudeRangeDeleteResponse,
-		/** Starts an auto-edit job through the bridge. */
-		startAutoEditJob: async (projectId, request) =>
-			(await requestFromMain("timeline:auto-edit:start", {
-				projectId,
-				request,
-			})) as { jobId: string },
-		/** Returns the current status for an auto-edit job. */
-		getAutoEditJobStatus: async (jobId) =>
-			(await requestFromMain("timeline:auto-edit:status", {
-				jobId,
-			})) as AutoEditJob | null,
-		/** Lists active and recent auto-edit jobs. */
-		listAutoEditJobs: async () =>
-			(await requestFromMain("timeline:auto-edit:list", {})) as AutoEditJob[],
-		/** Cancels an auto-edit job. */
-		cancelAutoEditJob: async (jobId) =>
-			(await requestFromMain("timeline:auto-edit:cancel", {
-				jobId,
-			})) as boolean,
 	};
 
 	// Register all shared routes
@@ -634,14 +602,6 @@ export function startUtilityHttpServer(config: UtilityHttpConfig): void {
 		pullSnapshot: () => requestFromMain("playback-diagnostics:snapshot", {}),
 		resetCollector: () => requestFromMain("playback-diagnostics:reset", {}),
 	});
-	registerUpdateRoutes(router, {
-		getStatus: async () =>
-			(await requestFromMain("updates:status", {})) as ClaudeUpdateStatus,
-		setPaused: async (paused) =>
-			(await requestFromMain("updates:set-paused", {
-				paused,
-			})) as ClaudeUpdateStatus,
-	});
 	registerAgentPointerRoutes(router, {
 		batch: (request) => requestFromMain("pointer:batch", { request }),
 		getState: async (request) =>
@@ -730,21 +690,6 @@ export function startUtilityHttpServer(config: UtilityHttpConfig): void {
 	// ==========================================================================
 	// Navigator routes (project listing + editor navigation)
 	// ==========================================================================
-	registerStudioRoutes(router, {
-		sync: (request) => requestFromMain("studio:sync", { ...request }),
-		// A first listing hashes the local library. End before the socket's
-		// 408 so that the route's own error is the answer.
-		assets: (request) =>
-			requestFromMain(
-				"studio:assets",
-				{ ...request },
-				{ timeoutMs: REQUEST_TIMEOUT_MS - 5000 }
-			),
-		current: () => requestFromMain("studio:current", {}),
-		open: (options) =>
-			requestFromMain("studio:open", options, { timeoutMs: 25_000 }),
-	});
-
 	router.get("/api/claude/navigator/projects", async () => {
 		return await withTimeout(
 			requestFromMain("get-projects", {}),
@@ -979,101 +924,6 @@ export function startUtilityHttpServer(config: UtilityHttpConfig): void {
 		);
 	});
 
-	// ==========================================================================
-	// Moyin (Director) CLI routes
-	// ==========================================================================
-	router.post("/api/claude/moyin/set-script", async (req) => {
-		if (!req.body?.text || typeof req.body.text !== "string") {
-			throw new HttpError(400, "Missing 'text' in request body");
-		}
-		return await withTimeout(
-			requestFromMain("moyin:set-script", { text: req.body.text }),
-			10_000,
-			"Set script timed out"
-		);
-	});
-
-	router.post("/api/claude/moyin/parse", async (req) => {
-		const model =
-			typeof req.body?.model === "string" ? req.body.model : undefined;
-		return await withTimeout(
-			requestFromMain("moyin:trigger-parse", { model }),
-			10_000,
-			"Trigger parse timed out"
-		);
-	});
-
-	router.post("/api/claude/moyin/generate", async (req) => {
-		if (!req.body?.idea || typeof req.body.idea !== "string")
-			throw new HttpError(400, "Missing 'idea' in request body");
-		return await withTimeout(
-			requestFromMain("moyin:generate-script", {
-				idea: req.body.idea,
-				genre: req.body.genre,
-				targetDuration: req.body.targetDuration,
-			}),
-			10_000,
-			"Generate script timed out"
-		);
-	});
-
-	router.get("/api/claude/moyin/status", async () => {
-		return await withTimeout(
-			requestFromMain("moyin:status", {}),
-			10_000,
-			"Moyin status timed out"
-		);
-	});
-
-	router.get("/api/claude/moyin/export", async () => {
-		return await withTimeout(
-			requestFromMain("moyin:export", {}),
-			10_000,
-			"Moyin export timed out"
-		);
-	});
-
-	// ==========================================================================
-	// Auth routes (token management)
-	// ==========================================================================
-	router.get("/api/claude/auth/token", async () => {
-		return await withTimeout(
-			requestFromMain("auth:get-token", {}),
-			5_000,
-			"Get auth token timed out"
-		);
-	});
-
-	router.post("/api/claude/auth/token", async (req) => {
-		if (!req.body?.token || typeof req.body.token !== "string") {
-			throw new HttpError(400, "Missing 'token' in request body");
-		}
-		return await withTimeout(
-			requestFromMain("auth:set-token", { token: req.body.token }),
-			5_000,
-			"Set auth token timed out"
-		);
-	});
-
-	router.delete("/api/claude/auth/token", async () => {
-		return await withTimeout(
-			requestFromMain("auth:set-token", { token: "" }),
-			5_000,
-			"Clear auth token timed out"
-		);
-	});
-
-	router.post("/api/claude/auth/activate", async (req) => {
-		if (!req.body?.token || typeof req.body.token !== "string") {
-			throw new HttpError(400, "Missing 'token' in request body");
-		}
-		return await withTimeout(
-			requestFromMain("auth:activate", { token: req.body.token }),
-			15_000,
-			"License activation timed out"
-		);
-	});
-
 	// CORS
 	/** Set cors headers. */
 	function setCorsHeaders(res: ServerResponse): void {
@@ -1093,10 +943,6 @@ export function startUtilityHttpServer(config: UtilityHttpConfig): void {
 	// ==========================================================================
 	server = createServer((req, res) => {
 		setCorsHeaders(res);
-		// Every answer says what QCut last updated from, for the CLI to note.
-		if (lastUpdate) {
-			res.setHeader(LAST_UPDATE_HEADER, formatLastUpdateHeader(lastUpdate));
-		}
 		if (req.method === "OPTIONS") {
 			res.writeHead(204);
 			res.end();
@@ -1131,6 +977,12 @@ export function startUtilityHttpServer(config: UtilityHttpConfig): void {
 				})
 			);
 			return;
+		}
+		// The connector says which assistant it works for, so the editor can
+		// show that the connection really works.
+		const assistant = req.headers["x-assistant-client"];
+		if (typeof assistant === "string") {
+			requestFromMain("assistant:seen", { name: assistant }).catch(() => {});
 		}
 		if (
 			handleClaudeEventsStreamRequest({

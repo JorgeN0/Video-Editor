@@ -8,14 +8,6 @@ import {
 	discoverLocalReferences,
 	type LocalStickerLabDiscovery,
 } from "../stickers/local-reference-catalog/index.js";
-import {
-	listSoundEffectsLabAssets,
-	type ResolvedSoundEffectsLabAsset,
-} from "../sounds/sound-effects-lab-client.js";
-import {
-	defaultSoundEffectsLabManifestSource,
-	hasSoundEffectsLabCredentials,
-} from "../sounds/sound-effects-lab-config.js";
 import { TRANSITION_LAB_RECIPES } from "../transitions/transition-lab-catalog.js";
 import type {
 	ComposeAssetReference,
@@ -37,7 +29,6 @@ export interface ComposeResourceBrokerResult {
 export interface ComposeResourceBrokerDependencies {
 	discoverLabs?: typeof import("./compose-lab-candidates.js").discoverComposeLabCandidates;
 	discoverStickers: typeof discoverLocalReferences;
-	listSounds: typeof listSoundEffectsLabAssets;
 	inspectJianyingTransitions: typeof inspectJianyingTransitionRuntime;
 }
 
@@ -47,7 +38,6 @@ const DEFAULT_DEPENDENCIES: ComposeResourceBrokerDependencies = {
 			await import("./compose-lab-candidates.js")
 		).discoverComposeLabCandidates(),
 	discoverStickers: discoverLocalReferences,
-	listSounds: listSoundEffectsLabAssets,
 	inspectJianyingTransitions: inspectJianyingTransitionRuntime,
 };
 
@@ -158,35 +148,6 @@ function stickerResources({
 	);
 }
 
-function soundResource({
-	asset,
-}: {
-	asset: ResolvedSoundEffectsLabAsset;
-}): ComposeAssetReference {
-	return {
-		provider: "qcut",
-		assetType: "sound-effect",
-		assetId: `sound-effects-lab:${asset.id}`,
-		displayName: asset.name,
-		tags: asset.tags,
-		duration: asset.durationSeconds ?? undefined,
-		availability: asset.localPath ? "ready" : "downloadable",
-		license: "commercial-ok",
-		capabilities: {
-			preview: true,
-			editorApply: true,
-			editorExport: true,
-			headlessRender: true,
-			requiresAuth: !asset.localPath,
-		},
-		provenance: {
-			backend: "sound-effects-lab",
-			provider: asset.provider,
-			redistribution: asset.redistribution,
-		},
-	};
-}
-
 function qcutTransitionResources(): ComposeAssetReference[] {
 	// GLSL recipes are editor-only; the compose runtime cannot render them.
 	return TRANSITION_LAB_RECIPES.filter(
@@ -272,13 +233,11 @@ export function composeResourceQuery({
 export async function discoverComposeResources({
 	query = "",
 	perTypeLimit,
-	signal,
 	generatedMedia = [],
 	dependencies = DEFAULT_DEPENDENCIES,
 }: {
 	query?: string;
 	perTypeLimit?: number;
-	signal?: AbortSignal;
 	generatedMedia?: ComposeAssetReference[];
 	dependencies?: ComposeResourceBrokerDependencies;
 } = {}): Promise<ComposeResourceBrokerResult> {
@@ -294,15 +253,6 @@ export async function discoverComposeResources({
 			warnings.push(`Sticker Lab: ${errorMessage({ error })}`);
 			return null;
 		});
-	const soundSource = defaultSoundEffectsLabManifestSource();
-	const soundPromise = hasSoundEffectsLabCredentials({ source: soundSource })
-		? dependencies
-				.listSounds({ source: soundSource, signal })
-				.catch((error: unknown) => {
-					warnings.push(`Sound Effects Lab: ${errorMessage({ error })}`);
-					return [];
-				})
-		: Promise.resolve([]);
 	const transitionPromise = dependencies
 		.inspectJianyingTransitions()
 		.catch((error: unknown) => {
@@ -310,18 +260,10 @@ export async function discoverComposeResources({
 			return null;
 		});
 
-	const [stickerDiscovery, sounds, transitionInspection] = await Promise.all([
+	const [stickerDiscovery, transitionInspection] = await Promise.all([
 		stickerPromise,
-		soundPromise,
 		transitionPromise,
 	]);
-	const reusableSounds = sounds.filter((asset) => asset.reusable);
-	const restrictedSoundCount = sounds.length - reusableSounds.length;
-	if (restrictedSoundCount > 0) {
-		warnings.push(
-			`Sound Effects Lab omitted ${restrictedSoundCount} reference-only asset(s) from Compose candidates.`
-		);
-	}
 	const availableTransitionIds = new Set(
 		transitionInspection?.status.transitions
 			.filter((transition) => transition.available)
@@ -337,11 +279,6 @@ export async function discoverComposeResources({
 			resources: stickerDiscovery
 				? stickerResources({ discovery: stickerDiscovery })
 				: [],
-			limit,
-		}),
-		...selectCandidates({
-			query,
-			resources: reusableSounds.map((asset) => soundResource({ asset })),
 			limit,
 		}),
 		...selectCandidates({

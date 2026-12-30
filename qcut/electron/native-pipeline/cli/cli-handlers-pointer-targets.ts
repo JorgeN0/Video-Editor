@@ -122,7 +122,7 @@ const BACKGROUND_POINTER_CAPABILITY = {
 	minVersion: "1.1.0",
 	feature: "Background pointer input",
 	remediation:
-		"Update QCut. Editors advertising state.pointer 1.0.0 can retry with --foreground.",
+		"Update Offcut. Editors advertising state.pointer 1.0.0 can retry with --foreground.",
 } as const;
 
 export const HTML5_DRAG_CAPABILITY = {
@@ -130,7 +130,7 @@ export const HTML5_DRAG_CAPABILITY = {
 	minVersion: "1.2.0",
 	feature: "HTML5 drag-and-drop",
 	remediation:
-		"Update QCut, or retry with --dnd auto so older editors fall back to a mouse drag.",
+		"Update Offcut, or retry with --dnd auto so older editors fall back to a mouse drag.",
 } as const;
 
 const DRAG_MODES = ["auto", "html5", "mouse"] as const;
@@ -420,7 +420,7 @@ export async function resolvePointerTarget({
 			return {
 				ok: false,
 				error:
-					"The running QCut instance does not report viewport dimensions; update QCut or use --x/--y.",
+					"The running Offcut instance does not report viewport dimensions; update Offcut or use --x/--y.",
 			};
 		}
 		return {

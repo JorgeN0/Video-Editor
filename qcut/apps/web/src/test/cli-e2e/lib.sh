@@ -9,13 +9,13 @@
 set -euo pipefail
 
 : "${QCUT_API_HOST:=127.0.0.1}"
-: "${QCUT_API_PORT:=8765}"
+: "${QCUT_API_PORT:=8795}"
 export QCUT_API_HOST QCUT_API_PORT
 
 _qcut_cmd=$(command -v qcut 2>/dev/null || true)
 if [ -z "$_qcut_cmd" ] || [ ! -x "$_qcut_cmd" ]; then
 	qcut() {
-		bun --silent run qcut -- "$@"
+		bun --silent run offcut -- "$@"
 	}
 fi
 unset _qcut_cmd
@@ -44,7 +44,7 @@ die() {
 # Verify the editor HTTP server is reachable. Called from the driver so
 # suites can assume connectivity.
 assert_editor_reachable() {
-	if ! qcut editor:health --json >/dev/null 2>&1; then
+	if ! offcut editor:health --json >/dev/null 2>&1; then
 		die "editor not reachable at http://${QCUT_API_HOST}:${QCUT_API_PORT} — start it with: bun run electron:dev"
 	fi
 }
@@ -54,7 +54,7 @@ require_cmd() {
 	command -v "$1" >/dev/null 2>&1 || die "required command not on PATH: $1"
 }
 
-# Every `qcut editor:*` response is wrapped as:
+# Every `offcut editor:*` response is wrapped as:
 #   { "status": "ok", "data": { "schema_version": "1", "command": "...",
 #     "data": <actual payload> }, "command_id": "...", "duration_ms": N }
 # This helper extracts the inner payload; suites assert against its output.
@@ -110,14 +110,14 @@ assert_json_truthy() {
 # Wrap a block in a named project that is deleted on exit (even on failure).
 # Usage:
 #   with_project "suite-01-lifecycle" PID
-#   qcut editor:timeline:add-element --project-id "$PID" …
+#   offcut editor:timeline:add-element --project-id "$PID" …
 #   end_project
 _active_project_id=""
 with_project() {
 	local name=$1
 	local outvar=$2
 	local created inner pid
-	created=$(qcut editor:project:create --new-name "$name" --json)
+	created=$(offcut editor:project:create --new-name "$name" --json)
 	inner=$(unwrap "$created")
 	pid=$(jq -r '.projectId // .id // .project.id' <<<"$inner")
 	[ -n "$pid" ] && [ "$pid" != "null" ] || die "project:create returned no id (inner: $inner)"
@@ -138,7 +138,7 @@ _cleanup_active_project() {
 	_active_project_id=""
 	if [ -n "$pid" ]; then
 		# --force needed: editor:project:delete is policy-gated.
-		qcut editor:project:delete --project-id "$pid" --force --json >/dev/null 2>&1 || true
+		offcut editor:project:delete --project-id "$pid" --force --json >/dev/null 2>&1 || true
 		log_step "cleaned up project $pid"
 	fi
 }

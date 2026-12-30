@@ -1,19 +1,12 @@
 import {
-	assetManifestVersionKey,
 	normalizeTextAnimations,
 	type AssetFileRole,
 	type AssetManifestFile,
 	type TextAnimationsV1,
 } from "@qcut/editor-core";
 import { TIMELINE_CONSTANTS } from "@/constants/timeline-constants";
-import type {
-	AssetResourceCacheStorage,
-	ResolvedAssetResource,
-} from "@/lib/assets/asset-resource-cache";
-import { ensureAssetResources } from "@/lib/assets/asset-resource-cache";
 import { resolveTextTemplateAssetEntry } from "@/lib/assets/qcut-asset-manifest";
 import type { CreateTextElement, TextElement } from "@/types/timeline";
-import { DEFAULT_TEXT_ASSET_REMOTE_BASE_URL } from "./text-resource-catalog";
 import {
 	applyTextTemplateBackgroundPolicy,
 	buildTextTemplate,
@@ -24,28 +17,6 @@ import {
 	type TextTemplatePackCopySlot,
 	type TextTemplatePackPayload,
 } from "./text-template-packs";
-
-export interface DownloadedTextTemplateResource {
-	cacheKey: string;
-	cacheHitCount: number;
-	cachedBytes: number;
-	cachedFileCount: number;
-	files: DownloadedTextTemplateResourceFile[];
-	packageUrl?: string;
-	sourceUrl?: string;
-	thumbnailUrl?: string;
-}
-
-export interface DownloadedTextTemplateResourceFile {
-	byteSize?: number;
-	cacheKey: string;
-	checksumSha256?: string;
-	fromCache: boolean;
-	mimeType?: string;
-	role: AssetFileRole;
-	sourceUrl: string;
-	url: string;
-}
 
 export interface TextTemplatePackageSource {
 	assetId: string;
@@ -166,7 +137,7 @@ function parseTextAnimations({
 	if (normalization.source === "unsupported") {
 		const schemaVersion = asRecord({ value })?.schemaVersion;
 		throw new UnsupportedTextAnimationSchemaError(
-			`Unsupported QCut text animation schema version: ${String(schemaVersion)}`
+			`Unsupported Offcut text animation schema version: ${String(schemaVersion)}`
 		);
 	}
 	if (
@@ -174,7 +145,7 @@ function parseTextAnimations({
 		!normalization.animation ||
 		normalization.issues.length > 0
 	) {
-		throw new Error("Invalid QCut text animation");
+		throw new Error("Invalid Offcut text animation");
 	}
 	return normalization.animation;
 }
@@ -243,18 +214,18 @@ function parseTextTemplatePackSource({
 }): TextTemplatePackagePackSource | undefined {
 	if (value === undefined) return undefined;
 	const record = asRecord({ value });
-	if (!record) throw new Error("Invalid QCut text template pack");
+	if (!record) throw new Error("Invalid Offcut text template pack");
 	const id = stringValue({ record, key: "id" });
 	const name = stringValue({ record, key: "name" });
 	const category = stringValue({ record, key: "category" });
 	if (!id || !name || !category || !Array.isArray(record.elements)) {
-		throw new Error("Incomplete QCut text template pack");
+		throw new Error("Incomplete Offcut text template pack");
 	}
 	const elements = record.elements.map((element) =>
 		parseTextTemplate({ value: element })
 	);
 	if (elements.some((element) => !element)) {
-		throw new Error("Invalid QCut text template pack element");
+		throw new Error("Invalid Offcut text template pack element");
 	}
 	return {
 		category,
@@ -274,7 +245,7 @@ function parseTextTemplatePackCopySlots({
 }): TextTemplatePackCopySlot[] | undefined {
 	if (value === undefined) return undefined;
 	if (!Array.isArray(value)) {
-		throw new Error("Invalid QCut text template pack copy slots");
+		throw new Error("Invalid Offcut text template pack copy slots");
 	}
 	return value.map((slot, index) => {
 		const record = asRecord({ value: slot });
@@ -292,7 +263,7 @@ function parseTextTemplatePackCopySlots({
 			defaultContent === undefined ||
 			elementIndex === undefined
 		) {
-			throw new Error(`Invalid QCut text template pack copy slot ${index}`);
+			throw new Error(`Invalid Offcut text template pack copy slot ${index}`);
 		}
 		return {
 			defaultContent,
@@ -317,7 +288,7 @@ function parseTextTemplatePackageResources({
 	value: unknown;
 }): TextTemplatePackageResourceFile[] {
 	if (!Array.isArray(value)) {
-		throw new Error("Invalid QCut text template package resources");
+		throw new Error("Invalid Offcut text template package resources");
 	}
 	const resources = value.map((resource, index) => {
 		const record = asRecord({ value: resource });
@@ -336,7 +307,7 @@ function parseTextTemplatePackageResources({
 			? stringValue({ record, key: "checksumSha256" })
 			: undefined;
 		if (!role || !path || !url || !mimeType || !byteSize || !checksumSha256) {
-			throw new Error(`Invalid QCut text template package resource ${index}`);
+			throw new Error(`Invalid Offcut text template package resource ${index}`);
 		}
 		return { byteSize, checksumSha256, mimeType, path, role, url };
 	});
@@ -353,7 +324,7 @@ function assertTextTemplatePackageResourceRoles({
 	for (const resource of resources) {
 		if (roles.has(resource.role)) {
 			throw new Error(
-				`Duplicate QCut text template package resource role: ${resource.role}`
+				`Duplicate Offcut text template package resource role: ${resource.role}`
 			);
 		}
 		roles.add(resource.role);
@@ -363,21 +334,12 @@ function assertTextTemplatePackageResourceRoles({
 	);
 	if (missingRoles.length === 0) return;
 	throw new Error(
-		`Incomplete QCut text template package resources: missing ${missingRoles.join(", ")}`
+		`Incomplete Offcut text template package resources: missing ${missingRoles.join(", ")}`
 	);
 }
 
 function canonicalTextPackageResourceUrl({ url }: { url: string }): string {
-	try {
-		const parsed = new URL(url);
-		const remoteBase = new URL(DEFAULT_TEXT_ASSET_REMOTE_BASE_URL);
-		if (parsed.origin === remoteBase.origin) {
-			return `${parsed.pathname}${parsed.search}`;
-		}
-		return url;
-	} catch {
-		return url.startsWith("/") ? url : `/${url}`;
-	}
+	return url.startsWith("/") ? url : `/${url}`;
 }
 
 function assertTextTemplatePackageResourcesMatchFiles({
@@ -481,43 +443,6 @@ function numberMismatch({
 		: `${field} expected ${expected ?? "(missing)"}, received ${actual ?? "(missing)"}`;
 }
 
-function downloadedResourceFiles({
-	resources,
-}: {
-	resources: readonly ResolvedAssetResource[];
-}): DownloadedTextTemplateResourceFile[] {
-	return resources.map((resource) => ({
-		byteSize: resource.byteSize,
-		cacheKey: resource.cacheKey,
-		checksumSha256: resource.checksumSha256,
-		fromCache: resource.fromCache,
-		mimeType: resource.mimeType,
-		role: resource.role,
-		sourceUrl: resource.sourceUrl,
-		url: resource.url,
-	}));
-}
-
-function downloadedResourceSummary({
-	cacheKey,
-	resources,
-}: {
-	cacheKey: string;
-	resources: readonly ResolvedAssetResource[];
-}): DownloadedTextTemplateResource {
-	const files = downloadedResourceFiles({ resources });
-	return {
-		cacheKey,
-		cacheHitCount: files.filter((file) => file.fromCache).length,
-		cachedBytes: files.reduce((total, file) => total + (file.byteSize ?? 0), 0),
-		cachedFileCount: files.length,
-		files,
-		packageUrl: files.find((file) => file.role === "package")?.url,
-		sourceUrl: files.find((file) => file.role === "source")?.url,
-		thumbnailUrl: files.find((file) => file.role === "thumbnail")?.url,
-	};
-}
-
 export function parseTextTemplatePackage({
 	text,
 }: {
@@ -525,7 +450,7 @@ export function parseTextTemplatePackage({
 }): TextTemplatePackageSource {
 	const root = asRecord({ value: JSON.parse(text) });
 	if (!root || root.kind !== "qcut-text-template-package") {
-		throw new Error("Invalid QCut text template package");
+		throw new Error("Invalid Offcut text template package");
 	}
 	const source = asRecord({ value: root.source });
 	const template = parseTextTemplate({ value: source?.template });
@@ -540,7 +465,7 @@ export function parseTextTemplatePackage({
 	const cacheKey = stringValue({ record: root, key: "cacheKey" });
 	const version = numberValue({ record: root, key: "version" });
 	if (!assetId || !packageId || !cacheKey || !version || !template) {
-		throw new Error("Incomplete QCut text template package");
+		throw new Error("Incomplete Offcut text template package");
 	}
 	return {
 		assetId,
@@ -569,155 +494,19 @@ async function fetchText({
 	return response.text();
 }
 
-function bundledTextAssetUrlFromRemoteInput({
-	input,
-}: {
-	input: RequestInfo | URL;
-}): string | undefined {
-	const urlText =
-		typeof input === "string"
-			? input
-			: input instanceof URL
-				? input.toString()
-				: input.url;
-	try {
-		const url = new URL(urlText);
-		const remoteBase = new URL(DEFAULT_TEXT_ASSET_REMOTE_BASE_URL);
-		if (url.origin !== remoteBase.origin) return undefined;
-		if (!url.pathname.startsWith("/text-assets/")) return undefined;
-		return `${url.pathname}${url.search}`;
-	} catch {
-		return undefined;
-	}
-}
-
-async function fetchBundledTextAssetFallback({
-	fetchImpl,
-	init,
-	input,
-}: {
-	fetchImpl: typeof fetch;
-	init?: RequestInit;
-	input: RequestInfo | URL;
-}): Promise<Response | undefined> {
-	const bundledUrl = bundledTextAssetUrlFromRemoteInput({ input });
-	if (!bundledUrl) return undefined;
-	try {
-		const response = await fetchImpl(bundledUrl, init);
-		return response.ok ? response : undefined;
-	} catch {
-		return undefined;
-	}
-}
-
-export function textAssetFetchWithBundledFallback({
-	fetchImpl,
-}: {
-	fetchImpl: typeof fetch;
-}): typeof fetch {
-	return async (input, init) => {
-		try {
-			const response = await fetchImpl(input, init);
-			if (response.ok) return response;
-			return (
-				(await fetchBundledTextAssetFallback({ fetchImpl, init, input })) ??
-				response
-			);
-		} catch (error) {
-			const fallback = await fetchBundledTextAssetFallback({
-				fetchImpl,
-				init,
-				input,
-			});
-			if (fallback) return fallback;
-			throw error;
-		}
-	};
-}
-
-export async function downloadTextTemplateResource({
-	definition,
-	fetchImpl = fetch,
-	onProgress,
-	storage,
-}: {
-	definition: TextTemplateDefinition;
-	fetchImpl?: typeof fetch;
-	onProgress?: ({ progress }: { progress: number }) => void;
-	storage?: AssetResourceCacheStorage;
-}): Promise<DownloadedTextTemplateResource> {
-	const asset = resolveTextTemplateAssetEntry({ definition });
-	const cacheKey = assetManifestVersionKey({
-		kind: asset.kind,
-		id: asset.id,
-		version: asset.version,
-	});
-	if (asset.kind !== "text-template") {
-		throw new Error(`Expected text-template asset, received ${asset.kind}`);
-	}
-	if (asset.delivery !== "remote") {
-		const resources = await ensureAssetResources({
-			asset,
-			cacheBundledResources: asset.delivery === "bundled",
-			fetchImpl,
-			onProgress,
-			storage,
-		});
-		return downloadedResourceSummary({ cacheKey, resources });
-	}
-	if (asset.files.length === 0) {
-		throw new Error(`Text template ${asset.id} has no downloadable files`);
-	}
-
-	const resources = await ensureAssetResources({
-		asset,
-		fetchImpl: textAssetFetchWithBundledFallback({ fetchImpl }),
-		onProgress,
-		storage,
-	});
-	return downloadedResourceSummary({ cacheKey, resources });
-}
-
 export async function loadTextTemplatePackageSource({
 	definition,
 	fetchImpl = fetch,
-	storage,
 }: {
 	definition: TextTemplateDefinition;
 	fetchImpl?: typeof fetch;
-	storage?: AssetResourceCacheStorage;
 }): Promise<TextTemplatePackageSource> {
 	const asset = resolveTextTemplateAssetEntry({ definition });
 	const packageFile = asset.files.find((file) => file.role === "package");
 	if (!packageFile) {
 		throw new Error(`Text template ${asset.id} has no package file`);
 	}
-	if (asset.delivery !== "remote") {
-		const [resource] = await ensureAssetResources({
-			asset,
-			cacheBundledResources: asset.delivery === "bundled",
-			fetchImpl,
-			roles: ["package"],
-			storage,
-		});
-		const text = resource?.blob
-			? await resource.blob.text()
-			: await fetchText({ fetchImpl, url: packageFile.url });
-		return parseAndValidateTextTemplatePackageSource({
-			assetId: asset.id,
-			files: asset.files,
-			text,
-		});
-	}
-	const [resource] = await ensureAssetResources({
-		asset,
-		fetchImpl: textAssetFetchWithBundledFallback({ fetchImpl }),
-		roles: ["package"],
-		storage,
-	});
-	const text = resource?.blob
-		? await resource.blob.text()
-		: await fetchText({ fetchImpl, url: packageFile.url });
+	const text = await fetchText({ fetchImpl, url: packageFile.url });
 	return parseAndValidateTextTemplatePackageSource({
 		assetId: asset.id,
 		files: asset.files,
@@ -725,45 +514,19 @@ export async function loadTextTemplatePackageSource({
 	});
 }
 
-export async function loadTextTemplateThumbnailBlob({
-	definition,
-	fetchImpl = fetch,
-	storage,
-}: {
-	definition: TextTemplateDefinition;
-	fetchImpl?: typeof fetch;
-	storage?: AssetResourceCacheStorage;
-}): Promise<Blob | null> {
-	const asset = resolveTextTemplateAssetEntry({ definition });
-	const [resource] = await ensureAssetResources({
-		asset,
-		cacheBundledResources: asset.delivery === "bundled",
-		fetchImpl: textAssetFetchWithBundledFallback({ fetchImpl }),
-		roles: ["thumbnail"],
-		storage,
-	});
-	return resource?.blob ?? null;
-}
-
 export async function resolveTextTemplateForTimeline({
 	definition,
-	enabled = true,
 	fallbackTemplate,
 	fetchImpl = fetch,
-	storage,
 }: {
 	definition: TextTemplateDefinition;
-	enabled?: boolean;
 	fallbackTemplate: TextElement;
 	fetchImpl?: typeof fetch;
-	storage?: AssetResourceCacheStorage;
 }): Promise<TextElement> {
-	if (!enabled) return fallbackTemplate;
 	try {
 		const packageSource = await loadTextTemplatePackageSource({
 			definition,
 			fetchImpl,
-			storage,
 		});
 		return applyTextTemplateBackgroundPolicy({
 			definition,
@@ -880,26 +643,20 @@ function buildResolvedTextTemplatePack({
 export async function resolveTextTemplatePackForTimeline({
 	currentTime = 0,
 	definition,
-	enabled = true,
 	fallbackPack,
 	fallbackTemplate,
 	fetchImpl = fetch,
-	storage,
 }: {
 	currentTime?: number;
 	definition: TextTemplateDefinition;
-	enabled?: boolean;
 	fallbackPack: ResolvedTextTemplatePack | null;
 	fallbackTemplate?: TextElement;
 	fetchImpl?: typeof fetch;
-	storage?: AssetResourceCacheStorage;
 }): Promise<ResolvedTextTemplatePack | null> {
-	if (!enabled) return fallbackPack;
 	try {
 		const packageSource = await loadTextTemplatePackageSource({
 			definition,
 			fetchImpl,
-			storage,
 		});
 		return buildResolvedTextTemplatePack({
 			currentTime,

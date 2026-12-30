@@ -57,7 +57,6 @@ function renderCard({
 			addToFolder={undefined}
 			removeFromFolder={undefined}
 			onToggleSelect={vi.fn()}
-			onEdit={vi.fn()}
 			onRemove={vi.fn()}
 			viewMode={viewMode}
 			usageCount={usageCount}

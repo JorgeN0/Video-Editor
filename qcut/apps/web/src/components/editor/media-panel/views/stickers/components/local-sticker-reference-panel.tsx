@@ -1,19 +1,12 @@
 "use client";
 
 import { AlertCircle, Loader2 } from "lucide-react";
-import {
-	PRIVATE_REFERENCE_PROVENANCE,
-	type StickerReferenceUsageMetadata,
-} from "@/lib/stickers/local-sticker-reference";
-import {
-	isRemoteStickerCatalog,
-	type StickerLabCatalog,
-} from "@/lib/stickers/local-sticker-manifest";
+import type { StickerReferenceUsageMetadata } from "@/lib/stickers/local-sticker-reference";
+import type { StickerLabCatalog } from "@/lib/stickers/local-sticker-manifest";
 import { LocalStickerReferenceItem } from "./local-sticker-reference-item";
 import type { PrivateStickerCategoryView } from "./private-sticker-category-views";
 import type { PreparedStickerRuntimePackage } from "@/lib/stickers/sticker-runtime-package";
 
-const EMPTY_UNAVAILABLE_CATALOG_IDS: readonly string[] = [];
 const EMPTY_PRIVATE_CATEGORIES: readonly PrivateStickerCategoryView[] = [];
 
 export interface StickerLabSelection {
@@ -69,7 +62,6 @@ export function LocalStickerReferencePanel({
 	onSelect,
 	privateCategories = EMPTY_PRIVATE_CATEGORIES,
 	selection = null,
-	unavailablePrivateCatalogIds = EMPTY_UNAVAILABLE_CATALOG_IDS,
 }: {
 	catalog: StickerLabCatalog | null;
 	error: string | null;
@@ -86,7 +78,6 @@ export function LocalStickerReferencePanel({
 	}) => Promise<void>;
 	privateCategories?: readonly PrivateStickerCategoryView[];
 	selection?: StickerLabSelection | null;
-	unavailablePrivateCatalogIds?: readonly string[];
 }) {
 	const publicCategories = catalog?.categories ?? [];
 	const resolvedSelection = resolveStickerLabSelection({
@@ -102,22 +93,6 @@ export function LocalStickerReferencePanel({
 		: publicCategories.find(
 				(category) => category.id === resolvedSelection?.categoryId
 			);
-	// A reference catalogue that failed to load takes its slice of the stickers
-	// with it. Without this the panel is indistinguishable from a small one.
-	const missingCatalogCount = unavailablePrivateCatalogIds.length;
-	const hasPrivateCatalog = privateCategories.length > 0;
-	// Check the public catalogue first: its shape is a superset of the private
-	// one, so the negated private guard would (structurally) swallow it.
-	const provenance = isPrivateSelection
-		? PRIVATE_REFERENCE_PROVENANCE
-		: catalog
-			? isRemoteStickerCatalog(catalog)
-				? catalog.provenance
-				: catalog.version === 2
-					? PRIVATE_REFERENCE_PROVENANCE
-					: undefined
-			: undefined;
-
 	return (
 		<div
 			className="flex h-full min-h-0 flex-col"
@@ -145,18 +120,6 @@ export function LocalStickerReferencePanel({
 					data-testid="sticker-lab-local-reference-warning"
 				>
 					{localReferenceWarningCount} 个本地参照批次或条目未能载入
-				</div>
-			) : null}
-			{missingCatalogCount > 0 ? (
-				<div
-					className="m-2 shrink-0 rounded border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[10px] leading-snug text-amber-200/90"
-					data-testid="sticker-lab-private-catalog-warning"
-				>
-					{missingCatalogCount} 个参照素材包未能载入
-					{hasPrivateCatalog
-						? "，当前只显示部分贴纸（"
-						: "，剪映参照贴纸暂时无法显示（"}
-					{unavailablePrivateCatalogIds.join("、")}）
 				</div>
 			) : null}
 			{/* Public-catalog loading and errors must not mask the private
@@ -200,7 +163,6 @@ export function LocalStickerReferencePanel({
 							{selectedCategory.items.map((reference) => (
 								<LocalStickerReferenceItem
 									key={reference.id}
-									provenance={provenance}
 									reference={reference}
 									onSelect={onSelect}
 								/>

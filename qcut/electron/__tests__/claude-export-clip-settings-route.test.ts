@@ -147,13 +147,13 @@ describe("export start and clip settings the native export does not draw", () =>
 		fullName: "Test Regular",
 		postscriptName: "Test-Regular",
 	};
-	const label = clip({ type: "text", content: "QCut", fontAsset });
+	const label = clip({ type: "text", content: "Offcut", fontAsset });
 
 	it.each([
 		{ fontAsset },
 		{ style: { fontAsset } },
 	])("renders visible private text from either timeline representation", async (settings) => {
-		const text = clip({ type: "text", content: "QCut", ...settings });
+		const text = clip({ type: "text", content: "Offcut", ...settings });
 		await expect(
 			startExport([{ ...mainTrack(text), type: "text" }])
 		).resolves.toMatchObject({ jobId: "renderer-job" });

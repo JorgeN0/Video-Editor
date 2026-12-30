@@ -38,7 +38,7 @@ function mockDiskFile(
 ): ProjectFolderFileInfo {
 	return {
 		name: "clip.mp4",
-		path: "C:/Users/test/Documents/QCut/Projects/p1/media/imported/clip.mp4",
+		path: "C:/Users/test/Documents/Offcut/Projects/p1/media/imported/clip.mp4",
 		relativePath: "media/imported/clip.mp4",
 		type: "video",
 		size: 1_024_000,
@@ -56,7 +56,7 @@ function mockMediaItem(overrides: Partial<MediaItem> = {}): MediaItem {
 		type: "video",
 		file: new File(["test"], "clip.mp4", { type: "video/mp4" }),
 		localPath:
-			"C:/Users/test/Documents/QCut/Projects/p1/media/imported/clip.mp4",
+			"C:/Users/test/Documents/Offcut/Projects/p1/media/imported/clip.mp4",
 		...overrides,
 	} as MediaItem;
 }

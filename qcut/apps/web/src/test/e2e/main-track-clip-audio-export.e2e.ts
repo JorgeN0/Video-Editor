@@ -109,7 +109,7 @@ function rms({ file, from, to }: { file: string; from: number; to: number }) {
 	return Math.sqrt(sum / count);
 }
 
-test.use({ captureScreenshotVideo: false, appCredentials: "empty" });
+test.use({ captureScreenshotVideo: false });
 test.setTimeout(600_000);
 
 test("a main-track clip's own volume keyframes and mute reach both exports", async ({
@@ -255,7 +255,7 @@ test("a main-track clip's own volume keyframes and mute reach both exports", asy
 		const folder = path.join(
 			homedir(),
 			"Documents",
-			"QCut",
+			"Offcut",
 			"Projects",
 			projectId
 		);

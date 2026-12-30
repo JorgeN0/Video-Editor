@@ -1,6 +1,6 @@
 /**
  * @qcut/editor-core draft-interop exports — the bidirectional semantic
- * layer between JianYing/CapCut drafts and QCut (JYI-001+).
+ * layer between JianYing/CapCut drafts and Offcut (JYI-001+).
  * @module @qcut/editor-core/draft-interop
  */
 

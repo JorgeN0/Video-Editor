@@ -21,7 +21,7 @@ const output = path.resolve(
 	process.argv[2] ??
 		path.join(
 			homedir(),
-			"Library/Application Support/QCut/PrivateAssets/JianyingCoverReference"
+			"Library/Application Support/Offcut/PrivateAssets/JianyingCoverReference"
 		)
 );
 const relativeToRepository = path.relative(repository, output);

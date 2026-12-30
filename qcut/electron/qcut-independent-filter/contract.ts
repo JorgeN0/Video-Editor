@@ -74,8 +74,8 @@ export function independentLutSettings({
 		resourceId,
 		version,
 		name: maskProvider
-			? `${title} · ${maskLabels[maskProvider]} · QCut Metal`
-			: `${title} · QCut Metal`,
+			? `${title} · ${maskLabels[maskProvider]} · Offcut Metal`
+			: `${title} · Offcut Metal`,
 		enabled: true,
 		presetId: `qcut-independent-${graph ? "graph" : "lut"}-${resourceId}`,
 		intensity: 100,
@@ -94,7 +94,7 @@ export function independentFogSettings(): JianyingFilterLabLoadRendererResult {
 	return {
 		resourceId: QCUT_FOG_RESOURCE,
 		version: QCUT_FOG_VERSION,
-		name: "迷雾 · QCut Metal",
+		name: "迷雾 · Offcut Metal",
 		enabled: true,
 		presetId: "qcut-independent-fog-v1",
 		intensity: 100,

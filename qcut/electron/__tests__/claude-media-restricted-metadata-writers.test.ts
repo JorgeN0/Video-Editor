@@ -109,7 +109,7 @@ async function importArrives(): Promise<{ written: Promise<void> }> {
 const sidecarFolder = () =>
 	path.join(
 		testState.documentsRoot,
-		"QCut",
+		"Offcut",
 		"Projects",
 		PROJECT_ID,
 		"media",

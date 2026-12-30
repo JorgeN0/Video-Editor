@@ -11,7 +11,7 @@
  * intermediate is deleted when an export ends and there was nothing left to
  * compare.
  *
- * With `QCUT_EXPORT_KEEP_TEMP=1` in QCut's environment, or `keepTemp` on the
+ * With `QCUT_EXPORT_KEEP_TEMP=1` in Offcut's environment, or `keepTemp` on the
  * export's own request (`export start --keep-temp`), the export's temp
  * directory and the limiter's audio work directory survive, and their paths
  * are logged (the request also gets the first back as `intermediates`, with

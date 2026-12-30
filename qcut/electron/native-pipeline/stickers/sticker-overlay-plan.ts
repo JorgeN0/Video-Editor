@@ -10,8 +10,7 @@ const soundEffectSchema = z.object({
 const stickerOverlayItemSchema = z
 	.object({
 		id: z.string().trim().min(1).optional(),
-		stickerId: z.string().trim().min(1).optional(),
-		source: z.string().trim().min(1).optional(),
+		source: z.string().trim().min(1),
 		startTime: z.number().min(0),
 		duration: z.number().positive().max(30),
 		x: z.number(),
@@ -25,12 +24,6 @@ const stickerOverlayItemSchema = z
 		soundEffect: soundEffectSchema.optional(),
 	})
 	.superRefine((item, context) => {
-		if (Boolean(item.stickerId) === Boolean(item.source)) {
-			context.addIssue({
-				code: z.ZodIssueCode.custom,
-				message: "Provide exactly one of stickerId or source",
-			});
-		}
 		if (item.fadeIn + item.fadeOut > item.duration) {
 			context.addIssue({
 				code: z.ZodIssueCode.custom,

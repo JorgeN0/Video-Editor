@@ -58,6 +58,12 @@ describe("TextLibraryNav", () => {
 		expect(screen.queryByRole("button", { name: /热门/ })).toBeNull();
 	});
 
+	it("lists the extra styles shelf at the end of the rail", () => {
+		renderNav({ styleLabOpen: false });
+		const buttons = screen.getAllByRole("button");
+		expect(buttons.at(-1)).toHaveAccessibleName(/More styles|更多样式/);
+	});
+
 	it("shows every lab category directly under the lab entry", () => {
 		const { onSelectStyleLabView } = renderNav({
 			styleLabOpen: true,

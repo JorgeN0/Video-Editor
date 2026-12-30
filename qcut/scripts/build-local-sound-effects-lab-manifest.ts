@@ -98,33 +98,11 @@ const sourceMapSchema = z
 	})
 	.strict();
 
-const reusablePrivateManifestSchema = z.object({
-	items: z.array(
-		z.object({
-			resourceId: z.string().regex(/^\d{16,20}$/),
-			byteSize: z.number().int().positive(),
-			contentSha256: z.string().regex(/^[a-f0-9]{64}$/),
-			asset: z.object({
-				kind: z.literal("supabase-storage"),
-				objectKey: z
-					.string()
-					.regex(
-						/^(?:jianying|qcut)\/\d{4}-\d{2}-\d{2}\/assets\/[a-f0-9]{32}\.mp3$/
-					),
-				byteSize: z.number().int().positive(),
-				checksumSha256: z.string().regex(/^[a-f0-9]{64}$/),
-			}),
-		})
-	),
-});
-
 interface CliOptions {
 	catalogDate: string;
 	ffprobePath: string;
 	inputPath: string;
 	outputPath: string;
-	previousPrivateManifestPath?: string;
-	remoteOutputPath?: string;
 }
 
 interface FfprobeOutput {
@@ -150,14 +128,9 @@ export function parseCliOptions({
 }): CliOptions {
 	const inputPath = argumentValue({ args, name: "--input" });
 	const outputPath = argumentValue({ args, name: "--output" });
-	const remoteOutputPath = argumentValue({ args, name: "--remote-output" });
-	const previousPrivateManifestPath = argumentValue({
-		args,
-		name: "--previous-private-manifest",
-	});
 	if (!inputPath || !outputPath) {
 		throw new Error(
-			"Usage: bun scripts/build-local-sound-effects-lab-manifest.ts --input <combined-map.json> --output <local-manifest.json> [--remote-output <private-manifest.json>] [--previous-private-manifest <private-manifest.json>] [--catalog-date YYYY-MM-DD] [--ffprobe /path/to/ffprobe]"
+			"Usage: bun scripts/build-local-sound-effects-lab-manifest.ts --input <combined-map.json> --output <local-manifest.json> [--catalog-date YYYY-MM-DD] [--ffprobe /path/to/ffprobe]"
 		);
 	}
 	const catalogDate =
@@ -174,10 +147,6 @@ export function parseCliOptions({
 			"ffprobe",
 		inputPath: resolve(inputPath),
 		outputPath: resolve(outputPath),
-		previousPrivateManifestPath: previousPrivateManifestPath
-			? resolve(previousPrivateManifestPath)
-			: undefined,
-		remoteOutputPath: remoteOutputPath ? resolve(remoteOutputPath) : undefined,
 	};
 }
 
@@ -321,86 +290,6 @@ export function buildManifest({
 	};
 }
 
-export function buildPrivateManifest({
-	catalogDate,
-	localManifest,
-	previousPrivateManifest,
-}: {
-	catalogDate: string;
-	localManifest: ReturnType<typeof buildManifest>;
-	previousPrivateManifest?: z.infer<typeof reusablePrivateManifestSchema>;
-}) {
-	const previousItemsByResourceId = new Map(
-		(previousPrivateManifest?.items ?? []).map((item) => [
-			item.resourceId,
-			item,
-		])
-	);
-	if (
-		previousItemsByResourceId.size !==
-		(previousPrivateManifest?.items.length ?? 0)
-	) {
-		throw new Error(
-			"Previous private manifest contains duplicate resource IDs"
-		);
-	}
-	const previousItemsByContent = new Map(
-		(previousPrivateManifest?.items ?? []).map((item) => [
-			`${item.asset.objectKey.split("/")[0]}:${item.contentSha256}`,
-			item,
-		])
-	);
-	return {
-		schemaVersion: 2 as const,
-		catalogId: localManifest.catalogId,
-		generatedAt: localManifest.generatedAt,
-		provenance: localManifest.provenance,
-		categories: localManifest.categories,
-		items: localManifest.items.map((item) => {
-			const namespace =
-				item.source.provider === "freesound" ? "qcut" : "jianying";
-			const previousItem =
-				previousItemsByResourceId.get(item.resourceId) ??
-				previousItemsByContent.get(`${namespace}:${item.contentSha256}`);
-			if (
-				previousItem &&
-				(previousItem.byteSize !== item.byteSize ||
-					previousItem.contentSha256 !== item.contentSha256 ||
-					previousItem.asset.byteSize !== item.byteSize ||
-					previousItem.asset.checksumSha256 !== item.contentSha256)
-			) {
-				throw new Error(
-					`Existing private asset integrity changed for ${item.resourceId}`
-				);
-			}
-			return {
-				id: item.id,
-				numericId: item.numericId,
-				title: item.title,
-				fileName: item.fileName,
-				mimeType: item.mimeType,
-				byteSize: item.byteSize,
-				duration: item.duration,
-				contentMd5: item.contentMd5,
-				contentSha256: item.contentSha256,
-				resourceId: item.resourceId,
-				batch: item.batch,
-				mappingStrategy: item.mappingStrategy,
-				source: item.source,
-				categoryIds: item.categoryIds,
-				asset: {
-					kind: "supabase-storage" as const,
-					objectKey:
-						previousItem?.asset.objectKey ??
-						`${namespace}/${catalogDate}/assets/${item.fileName}`,
-					byteSize: item.byteSize,
-					checksumSha256: item.contentSha256,
-				},
-			};
-		}),
-	};
-}
-
 export function run({ options }: { options: CliOptions }): void {
 	const candidate: unknown = JSON.parse(
 		readFileSync(options.inputPath, "utf8")
@@ -413,33 +302,12 @@ export function run({ options }: { options: CliOptions }): void {
 	});
 	mkdirSync(dirname(options.outputPath), { recursive: true });
 	writeFileSync(options.outputPath, `${JSON.stringify(manifest, null, 2)}\n`);
-	const privateManifest = options.remoteOutputPath
-		? buildPrivateManifest({
-				catalogDate: options.catalogDate,
-				localManifest: manifest,
-				previousPrivateManifest: options.previousPrivateManifestPath
-					? reusablePrivateManifestSchema.parse(
-							JSON.parse(
-								readFileSync(options.previousPrivateManifestPath, "utf8")
-							)
-						)
-					: undefined,
-			})
-		: undefined;
-	if (options.remoteOutputPath && privateManifest) {
-		mkdirSync(dirname(options.remoteOutputPath), { recursive: true });
-		writeFileSync(
-			options.remoteOutputPath,
-			`${JSON.stringify(privateManifest, null, 2)}\n`
-		);
-	}
 	process.stdout.write(
 		`${JSON.stringify(
 			{
 				status: "ok",
 				inputPath: options.inputPath,
 				outputPath: options.outputPath,
-				remoteOutputPath: options.remoteOutputPath,
 				categories: manifest.categories.length,
 				items: manifest.items.length,
 			},

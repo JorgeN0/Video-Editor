@@ -90,10 +90,10 @@ interface HeldUp {
 	letGoAt: number;
 }
 
-test.use({ captureScreenshotVideo: false, appCredentials: "empty" });
+test.use({ captureScreenshotVideo: false });
 test.setTimeout(300_000);
 
-test("QCut 1117: a restricted import the main process cannot finish in time leaves nothing behind", async ({
+test("Offcut 1117: a restricted import the main process cannot finish in time leaves nothing behind", async ({
 	apiPort,
 	apiToken,
 	electronApp,
@@ -129,7 +129,7 @@ test("QCut 1117: a restricted import the main process cannot finish in time leav
 	);
 	const mediaFolder = path.join(
 		documents,
-		"QCut",
+		"Offcut",
 		"Projects",
 		projectId,
 		"media"

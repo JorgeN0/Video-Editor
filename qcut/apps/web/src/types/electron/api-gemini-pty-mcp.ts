@@ -1,36 +1,6 @@
 /**
- * Gemini Chat, PTY Terminal, and MCP sub-interfaces for ElectronAPI.
+ * PTY terminal and MCP sub-interfaces for ElectronAPI.
  */
-
-export interface ElectronGeminiChatOps {
-	geminiChat?: {
-		send: (request: {
-			messages: Array<{
-				role: "user" | "assistant";
-				content: string;
-			}>;
-			attachments?: Array<{
-				path: string;
-				mimeType: string;
-				name: string;
-			}>;
-			model?: string;
-		}) => Promise<{ success: boolean; error?: string }>;
-		suggestGapPrompt: (request: {
-			gapDuration: number;
-			mode: string;
-			beforeFrameUrl?: string | null;
-			afterFrameUrl?: string | null;
-		}) => Promise<{ suggestedPrompt: string | null; error?: string }>;
-		describeFrame: (request: {
-			imageDataUrl: string;
-		}) => Promise<{ prompt: string | null; error?: string }>;
-		onStreamChunk: (callback: (data: { text: string }) => void) => void;
-		onStreamComplete: (callback: () => void) => void;
-		onStreamError: (callback: (data: { message: string }) => void) => void;
-		removeListeners: () => void;
-	};
-}
 
 export interface ElectronPtyOps {
 	pty?: {

@@ -42,17 +42,6 @@ function matchesQuery({ query, values }: { query: string; values: string[] }) {
 	return values.join(" ").toLocaleLowerCase().includes(query);
 }
 
-export async function handleTextLabInstallFonts(
-	_options: CLIRunOptions,
-	_onProgress: ProgressFn,
-	signal: AbortSignal
-): Promise<CLIResult> {
-	const { installPrivateFonts } = await import(
-		"../../jianying-font/private-font-pack.js"
-	);
-	return { success: true, data: await installPrivateFonts({ signal }) };
-}
-
 export async function handleTextLabFonts(
 	options: CLIRunOptions
 ): Promise<CLIResult> {
@@ -62,9 +51,6 @@ export async function handleTextLabFonts(
 		await import("../../jianying-font/jianying-font-lab-catalog.js");
 	const { jianyingPrivateFontRoot } = await import(
 		"../../jianying-font/jianying-font-private-cache.js"
-	);
-	const { privateFontPackSummary } = await import(
-		"../../jianying-font/private-font-pack.js"
 	);
 	const catalog = await buildJianyingFontCatalog({
 		roots: [{ path: jianyingPrivateFontRoot(), sourceKind: "qcut-cache" }],
@@ -87,7 +73,6 @@ export async function handleTextLabFonts(
 		data: {
 			total: count,
 			matching: matching.length,
-			privatePack: await privateFontPackSummary({ entries: catalog.entries }),
 			fonts: limit === undefined ? matching : matching.slice(0, limit),
 		},
 	};

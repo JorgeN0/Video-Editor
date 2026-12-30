@@ -2,7 +2,7 @@ name: Face owned CPU contracts
 
 on:
   pull_request:
-    branches: [master]
+    branches: [main]
     paths:
       - qcut/research/local-model-pytorch/**
       - qcut/scripts/check_face_cpu_platform.py
@@ -10,7 +10,7 @@ on:
       - qcut/scripts/requirements-face-cpu-platform.txt
       - .github/workflows/face-cpu-platform.yml
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - qcut/research/local-model-pytorch/**
       - qcut/scripts/check_face_cpu_platform.py

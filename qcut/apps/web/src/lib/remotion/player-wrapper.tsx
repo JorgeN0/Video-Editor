@@ -1,9 +1,9 @@
 /**
  * Remotion Player Wrapper Component
  *
- * Wraps @remotion/player to integrate with QCut's timeline and playback system.
+ * Wraps @remotion/player to integrate with Offcut's timeline and playback system.
  * Provides imperative controls, frame synchronization, and canvas extraction
- * for compositing with native QCut elements.
+ * for compositing with native Offcut elements.
  *
  * @module lib/remotion/player-wrapper
  */
@@ -100,11 +100,11 @@ export interface RemotionPlayerHandle {
 // ============================================================================
 
 /**
- * RemotionPlayerWrapper - Integrates Remotion Player with QCut
+ * RemotionPlayerWrapper - Integrates Remotion Player with Offcut
  *
  * This component wraps the Remotion Player and provides:
  * - Imperative control API via ref
- * - Frame synchronization with QCut timeline
+ * - Frame synchronization with Offcut timeline
  * - Instance registration with Remotion store
  * - Frame extraction for compositing
  */
@@ -376,7 +376,7 @@ export const RemotionPlayerWrapper = forwardRef<
 
 			extractFrame: async () => {
 				// Extract the current frame as an ImageBitmap
-				// This is used for compositing Remotion content with QCut canvas
+				// This is used for compositing Remotion content with Offcut canvas
 				const container = containerRef.current;
 				if (!container) return null;
 

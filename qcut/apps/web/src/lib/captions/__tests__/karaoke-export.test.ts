@@ -45,7 +45,7 @@ describe("exportAssKaraoke", () => {
 		expect(result).toContain("[Script Info]");
 		expect(result).toContain("[V4+ Styles]");
 		expect(result).toContain("[Events]");
-		expect(result).toContain("QCut Karaoke Subtitles");
+		expect(result).toContain("Offcut Karaoke Subtitles");
 	});
 
 	it("generates \\k tags with correct centisecond durations", () => {

@@ -1,6 +1,4 @@
 import type {
-	SoundSearchParams,
-	SoundDownloadParams,
 	SaveAIVideoOptions,
 	SaveAIVideoResult,
 	ScreenCaptureSource,
@@ -17,16 +15,6 @@ import type {
 	QcutAudioProcessResult,
 	QcutAudioRuntimeStatus,
 } from "../../qcut-audio-runtime-contract";
-
-/** Sound library search and download. */
-export interface SoundAPI {
-	sounds: {
-		search: (params: SoundSearchParams) => Promise<unknown>;
-		downloadPreview: (
-			params: SoundDownloadParams
-		) => Promise<{ success: boolean; path?: string; error?: string }>;
-	};
-}
 
 /** Temporary audio file operations. */
 export interface AudioAPI {

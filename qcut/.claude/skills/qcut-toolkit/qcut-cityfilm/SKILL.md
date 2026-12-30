@@ -1,9 +1,9 @@
 ---
 name: qcut-cityfilm
-description: Reproduce the look and structure of a reference city/travel promo film with your own or licensed footage — analyze the reference, gather clips, pick segments, write per-act copy, narrate it with emotional TTS, assemble the timeline in QCut, and mix the final audio bed. Use for 复刻宣传片, 城市宣传片, 旅行 vlog 剪辑, city film, travel promo, reference-driven edit, 参考片拆解, 素材复刻, 多语言配音成片, or turning a reference video into a repeatable edit plan.
+description: Reproduce the look and structure of a reference city/travel promo film with your own or licensed footage — analyze the reference, gather clips, pick segments, write per-act copy, narrate it with emotional TTS, assemble the timeline in Offcut, and mix the final audio bed. Use for 复刻宣传片, 城市宣传片, 旅行 vlog 剪辑, city film, travel promo, reference-driven edit, 参考片拆解, 素材复刻, 多语言配音成片, or turning a reference video into a repeatable edit plan.
 ---
 
-# QCut City Film
+# Offcut City Film
 
 Turn a reference film into a plan, then build your own cut from that plan. The
 workflow is reference → plan → assets → assembly → mix → proof. Every stage
@@ -20,7 +20,7 @@ reference film
   -> per-clip segment picks with in/out points         (choose)
   -> SHOTPLAN.md: act timing, copy, music placement    (plan the cut)
   -> emotional VO per cue, per language                (narrate)
-  -> QCut project: import, timeline, subtitles, export (assemble)
+  -> Offcut project: import, timeline, subtitles, export (assemble)
   -> ffmpeg audio bed: ambience + music + VO + duck    (mix)
   -> measured levels + extracted frames                (prove)
 ```
@@ -47,8 +47,8 @@ bun "$CITYFILM_ROOT/scripts/main.ts" mix --plan /path/to/work/plan-zh.json \
 ```
 
 Use `npx -y bun@1.3.10` when Bun is not installed globally. The runner resolves
-this repository's `bun run pipeline` first, then `qcut` from `PATH`, and
-prefers QCut's staged FFmpeg binaries.
+this repository's `bun run pipeline` first, then `offcut` from `PATH`, and
+prefers Offcut's staged FFmpeg binaries.
 
 ## Stage 1 — Understand The Reference
 
@@ -56,7 +56,7 @@ Watch the whole film cheaply, then measure it.
 
 ```bash
 bun "$CITYFILM_ROOT/scripts/main.ts" analyze reference.mp4 -o analysis
-qcut analyze transcribe -i analysis/audio.mp3 -m scribe_v2 --srt -o analysis
+offcut analyze transcribe -i analysis/audio.mp3 -m scribe_v2 --srt -o analysis
 ```
 
 `analyze` writes 5×5 contact sheets, `scene-cuts.txt`, `analysis.json`, and the
@@ -68,7 +68,7 @@ Rules that matter here:
 
 - FAL's speech-to-text rejects video containers; always transcribe the
   extracted MP3, never the source video.
-- QCut's staged FFmpeg has no `drawtext` filter — do not try to burn timestamps
+- Offcut's staged FFmpeg has no `drawtext` filter — do not try to burn timestamps
   into the sheets; compute them.
 - Scene detection at `gt(scene,0.30)` is a good default for cut-heavy promos.
 
@@ -136,14 +136,14 @@ Copy rules:
 - Give every act an `emotion` directive in the copy's own language — it is fed
   verbatim to the TTS model.
 
-## Stage 5 — Assemble In QCut
+## Stage 5 — Assemble In Offcut
 
 ```bash
-qcut editor:project:create --new-name "<name>" --json
-qcut editor:project:update-settings --project-id <p> --data '{"fps":25,"width":1920,"height":1080}'
-qcut editor:media:batch-import --project-id <p> --items @imports.json --json
-qcut editor:timeline:import --project-id <p> --data @timeline.json --replace --json
-qcut editor:export:start --project-id <p> --data '{"width":1920,"height":1080,"fps":25,"format":"mp4"}' \
+offcut editor:project:create --new-name "<name>" --json
+offcut editor:project:update-settings --project-id <p> --data '{"fps":25,"width":1920,"height":1080}'
+offcut editor:media:batch-import --project-id <p> --items @imports.json --json
+offcut editor:timeline:import --project-id <p> --data @timeline.json --replace --json
+offcut editor:export:start --project-id <p> --data '{"width":1920,"height":1080,"fps":25,"format":"mp4"}' \
   --output-dir <dir> --poll --timeout 900 --json
 ```
 
@@ -165,8 +165,8 @@ Editor facts that cost time when unknown:
 Verify the timeline before exporting:
 
 ```bash
-qcut editor:timeline:export --project-id <p> --json   # element count, track types
-qcut editor:state:snapshot --project-id <p> --json     # what the renderer actually holds
+offcut editor:timeline:export --project-id <p> --json   # element count, track types
+offcut editor:state:snapshot --project-id <p> --json     # what the renderer actually holds
 ```
 
 ## Stage 6 — Narrate With Emotion
@@ -177,7 +177,7 @@ difference between a flat read and a directed one is large — always direct it.
 ```bash
 bun "$CITYFILM_ROOT/scripts/main.ts" vo --plan plan-zh.json
 # equivalent single call:
-qcut gen tts -m seed_audio -o <dir> \
+offcut gen tts -m seed_audio -o <dir> \
   -t "(用温柔、怀旧、带一点感慨的语气)好久不见,墨尔本。"
 ```
 
@@ -203,7 +203,7 @@ the anchor as `voiceAnchorUrl`; persist it into the plan so later re-renders
 and other languages reuse the same speaker.
 
 ```bash
-qcut gen tts -m seed_audio --audio-url "<anchor-url>" -o <dir> \
+offcut gen tts -m seed_audio --audio-url "<anchor-url>" -o <dir> \
   -t "@Audio1 (用温柔怀旧的语气)有些街道,一别就是三年。"
 ```
 
@@ -221,7 +221,7 @@ Reference clips are capped at 30s / 10MB, and up to three can be supplied
 
 ## Stage 7 — Mix The Audio Bed
 
-QCut's export currently drops CLI-imported audio from its mix, so the exported
+Offcut's export currently drops CLI-imported audio from its mix, so the exported
 picture supplies ambience only and the bed is assembled afterwards:
 
 ```bash
@@ -272,7 +272,7 @@ contains music can still export silence.
 ├── plan-<lang>.json
 ├── timeline-<lang>.json
 └── out/
-    ├── export-<lang>.mp4        # picture from QCut, ambience only
+    ├── export-<lang>.mp4        # picture from Offcut, ambience only
     ├── final-<lang>.mp4         # after the mix — the deliverable
     └── frames/*.jpg
 ```

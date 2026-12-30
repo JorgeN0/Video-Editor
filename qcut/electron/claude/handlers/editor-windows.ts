@@ -33,7 +33,7 @@ function openEditorWindows(): BrowserWindow[] {
 	return BrowserWindow.getAllWindows().filter((win) => !win.isDestroyed());
 }
 
-/** Describe every open QCut window so a caller can pick one by id. */
+/** Describe every open Offcut window so a caller can pick one by id. */
 export function describeEditorWindows(): EditorWindowsResult {
 	const windows = openEditorWindows().map((win, index) =>
 		describeEditorWindow({ win, main: index === 0 })
@@ -69,7 +69,7 @@ function waitForFocus({
 }
 
 /**
- * Brings a QCut window in front of the other apps. A minimized or hidden
+ * Brings an Offcut window in front of the other apps. A minimized or hidden
  * window is shown first. On macOS a window can only take focus once its app
  * is the active one, so the app is activated as well. The window is described
  * once the focus has landed (or after `FOCUS_SETTLE_TIMEOUT_MS`), so
@@ -91,7 +91,7 @@ export async function focusEditorWindow({
 	await waitForFocus({ win, timeoutMs });
 	if (win.isDestroyed()) {
 		throw new Error(
-			`QCut window ${windowId} closed while it was being focused`
+			`Offcut window ${windowId} closed while it was being focused`
 		);
 	}
 	return {
@@ -118,7 +118,7 @@ export function resolveEditorWindow({
 	if (windowId === undefined) return fallback();
 	const win = BrowserWindow.fromId(windowId);
 	if (!win || win.isDestroyed()) {
-		throw new Error(`No QCut window with id ${windowId}`);
+		throw new Error(`No Offcut window with id ${windowId}`);
 	}
 	return win;
 }

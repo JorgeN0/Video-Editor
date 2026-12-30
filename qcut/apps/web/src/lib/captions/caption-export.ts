@@ -152,7 +152,7 @@ export function exportAss(
 	const fontColor = options.fontColor || "&Hffffff";
 
 	let content = `[Script Info]
-Title: QCut Generated Subtitles
+Title: Offcut Generated Subtitles
 ScriptType: v4.00+
 
 [V4+ Styles]
@@ -194,7 +194,7 @@ export function exportAssKaraoke(
 	const fontColor = options.fontColor || "&Hffffff";
 
 	let content = `[Script Info]
-Title: QCut Karaoke Subtitles
+Title: Offcut Karaoke Subtitles
 ScriptType: v4.00+
 
 [V4+ Styles]

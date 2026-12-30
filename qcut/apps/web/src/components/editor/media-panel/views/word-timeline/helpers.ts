@@ -4,27 +4,6 @@ import {
 	type WordItem,
 } from "@/types/word-timeline";
 
-/** Supported media extensions for transcription */
-export const MEDIA_EXTENSIONS = [
-	".mp4",
-	".mov",
-	".avi",
-	".mkv",
-	".webm",
-	".wav",
-	".mp3",
-	".m4a",
-	".aac",
-];
-
-/** Check if a file is a supported media file */
-export function isMediaFile(fileName: string): boolean {
-	const dotIndex = fileName.lastIndexOf(".");
-	if (dotIndex === -1) return false;
-	const ext = fileName.toLowerCase().slice(dotIndex);
-	return MEDIA_EXTENSIONS.includes(ext);
-}
-
 /** Check if a file is a JSON file */
 export function isJsonFile(fileName: string): boolean {
 	return fileName.toLowerCase().endsWith(".json");

@@ -167,7 +167,7 @@ export async function capturePersistedQCutImportEvidence({
 	storage?: QCutImportEvidenceStorage;
 }): Promise<QCutPersistedImportEvidenceSnapshot> {
 	if (appVersion.length === 0 || appVersion.includes("\0")) {
-		throw new Error("QCut app version is invalid.");
+		throw new Error("Offcut app version is invalid.");
 	}
 	const first = await captureEvidencePass({
 		expectedBundleDigest: request.expectedBundleDigest,

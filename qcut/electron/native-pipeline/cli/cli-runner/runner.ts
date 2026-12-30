@@ -5,13 +5,6 @@
  * @module electron/native-pipeline/cli/cli-runner/runner
  */
 
-import { PipelineExecutor } from "../../execution/executor.js";
-import {
-	setApiKeyProvider,
-	envApiKeyProvider,
-} from "../../infra/api-caller.js";
-import { loadEnvFile, getKey } from "../../infra/key-manager.js";
-import { setSessionTokenProvider } from "../../infra/proxy-client.js";
 import { readStdin } from "../interactive.js";
 import { handleEditorCommand } from "../cli-handlers-editor.js";
 import type { CLIRunOptions, CLIResult, ProgressFn } from "./types.js";
@@ -26,7 +19,6 @@ import {
 	type SessionState,
 } from "../session-state.js";
 import { HANDLER_MAP } from "./handler-map.js";
-import { ModelRegistry } from "../../infra/registry.js";
 
 function isLowRiskSemanticPointerAction(options: CLIRunOptions): boolean {
 	if (
@@ -42,10 +34,6 @@ function isLowRiskSemanticPointerAction(options: CLIRunOptions): boolean {
 		Number.isFinite(options.toTime) &&
 		options.toTime >= 0
 	);
-}
-
-function usesCommandScopedProvider({ command }: { command: string }): boolean {
-	return command === "compose-plan";
 }
 
 async function enforceActionPolicy({
@@ -139,15 +127,7 @@ function refusedTimeFlag({
 }
 
 export class CLIPipelineRunner {
-	private executor = new PipelineExecutor();
 	private abortController = new AbortController();
-
-	constructor() {
-		setApiKeyProvider(envApiKeyProvider);
-		setSessionTokenProvider(async () => {
-			return getKey("QCUT_AUTH_TOKEN") ?? "";
-		});
-	}
 
 	get signal(): AbortSignal {
 		return this.abortController.signal;
@@ -161,8 +141,6 @@ export class CLIPipelineRunner {
 		options: CLIRunOptions,
 		onProgress: ProgressFn
 	): Promise<CLIResult> {
-		loadEnvFile(options.configDir);
-
 		let activeSessionState: SessionState | null = null;
 		let resolvedOptions = options;
 
@@ -213,34 +191,10 @@ export class CLIPipelineRunner {
 			return { success: false, error: badTimeFlag };
 		}
 
-		// Resolve --provider to --model if model not explicitly set
-		if (
-			resolvedOptions.provider &&
-			!resolvedOptions.model &&
-			resolvedOptions.command !== "transcribe" &&
-			resolvedOptions.command !== "editor:sticker:add" &&
-			!usesCommandScopedProvider({ command: resolvedOptions.command })
-		) {
-			const match = ModelRegistry.findByProvider(resolvedOptions.provider);
-			if (match) {
-				resolvedOptions = { ...resolvedOptions, model: match.key };
-			} else {
-				return {
-					success: false,
-					error: `Unknown provider '${resolvedOptions.provider}'. Use 'qcut system models --json' to list available providers.`,
-				};
-			}
-		}
-
 		let result: CLIResult;
 		const handler = HANDLER_MAP[resolvedOptions.command];
 		if (handler) {
-			result = await handler(
-				resolvedOptions,
-				onProgress,
-				this.executor,
-				this.signal
-			);
+			result = await handler(resolvedOptions, onProgress, this.signal);
 		} else if (resolvedOptions.command.startsWith("editor:")) {
 			result = await handleEditorCommand(
 				resolvedOptions,
@@ -268,7 +222,7 @@ export class CLIPipelineRunner {
 			} catch (error) {
 				if (!resolvedOptions.quiet) {
 					console.error(
-						`[QCut CLI] Failed to save session state '${resolvedOptions.resume}': ${
+						`[Offcut CLI] Failed to save session state '${resolvedOptions.resume}': ${
 							error instanceof Error ? error.message : String(error)
 						}`
 					);

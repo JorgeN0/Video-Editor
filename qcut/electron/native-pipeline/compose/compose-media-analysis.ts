@@ -1,8 +1,5 @@
 import type { EditorApiClient } from "../editor/editor-api-client.js";
-import type {
-	FrameAnalysisResult,
-	SceneDetectionResult,
-} from "../../types/claude-api.js";
+import type { SceneDetectionResult } from "../../types/claude-api.js";
 import type {
 	ComposeSnapshot,
 	ComposeSnapshotMedia,
@@ -25,7 +22,6 @@ export interface ComposeMediaAnalysis {
 interface SourceAnalysis {
 	beats: Array<{ timestamp: number; strength?: number }>;
 	scenes: SceneDetectionResult["scenes"];
-	frames: FrameAnalysisResult["frames"];
 }
 
 function validAnalysis({
@@ -39,19 +35,12 @@ function validAnalysis({
 	const items: unknown = (value as Record<string, unknown>)[kind];
 	return (
 		Array.isArray(items) &&
-		items.every((item: unknown) => {
-			if (!item || typeof item !== "object") return false;
-			const record = item as Record<string, unknown>;
-			return (
-				typeof record.timestamp === "number" &&
-				(kind !== "frames" ||
-					(typeof record.description === "string" &&
-						Array.isArray(record.objects) &&
-						record.objects.every(
-							(object: unknown) => typeof object === "string"
-						)))
-			);
-		})
+		items.every(
+			(item: unknown) =>
+				!!item &&
+				typeof item === "object" &&
+				typeof (item as Record<string, unknown>).timestamp === "number"
+		)
 	);
 }
 
@@ -59,13 +48,11 @@ export async function analyzeComposeMedia({
 	client,
 	projectId,
 	clips,
-	visual = false,
 	signal,
 }: {
 	client: Pick<EditorApiClient, "post">;
 	projectId: string;
 	clips: ComposeAnalysisClip[];
-	visual?: boolean;
 	signal?: AbortSignal;
 }): Promise<ComposeMediaAnalysis> {
 	const warnings: string[] = [];
@@ -100,7 +87,7 @@ export async function analyzeComposeMedia({
 			return result;
 		} catch {
 			signal?.throwIfAborted();
-			// Server errors can contain private source paths or provider response bodies.
+			// Server errors can contain private source paths.
 			warnings.push(
 				`Compose ${kind} analysis unavailable for media ${mediaId}.`
 			);
@@ -135,36 +122,9 @@ export async function analyzeComposeMedia({
 						},
 					})
 				: { scenes: [] };
-		const timestamps = [
-			...new Set(
-				instances.flatMap((clip) => {
-					const start = clip.media.trimStart;
-					const end = start + clip.visibleDuration * clip.playbackRate;
-					return [
-						start,
-						...scenes.scenes
-							.map((scene) => scene.timestamp)
-							.filter((time) => time > start && time < end),
-					];
-				})
-			),
-		]
-			.filter(Number.isFinite)
-			.sort((left, right) => left - right)
-			.slice(0, 20);
-		const frames =
-			visual && media.kind !== "audio"
-				? await request<FrameAnalysisResult>({
-						kind: "frames",
-						mediaId: id,
-						body: { timestamps },
-						fallback: { frames: [], totalFramesAnalyzed: 0 },
-					})
-				: { frames: [] };
 		sources.set(id, {
 			beats: beats.beats,
 			scenes: scenes.scenes,
-			frames: frames.frames,
 		});
 	}, Promise.resolve());
 	const result: ComposeMediaAnalysis = { beats: [], shots: [], warnings };
@@ -211,16 +171,9 @@ export async function analyzeComposeMedia({
 		for (let index = 0; index < boundaries.length - 1; index += 1) {
 			const start = boundaries[index];
 			const end = boundaries[index + 1];
-			const frame = source.frames.find(
-				({ timestamp }) => timestamp >= start && timestamp < end
-			);
-			const scene = source.scenes.find(({ timestamp }) => timestamp === start);
-			const label = frame
-				? [frame.description, ...frame.objects, frame.mood, frame.composition]
-						.filter(Boolean)
-						.join("; ")
-						.slice(0, 1000)
-				: scene?.description;
+			const label = source.scenes.find(
+				({ timestamp }) => timestamp === start
+			)?.description;
 			result.shots.push({
 				id: `${media.elementId}:shot:${index}`,
 				startTime: toTimeline({ time: start }),

@@ -7,7 +7,7 @@ import type { TProject } from "@/types/project";
  * A project's timeline and media are stored apart from its record, so
  * saving them left `updatedAt` where the last settings change had put it: a
  * project re-cut all day still showed yesterday's time in the project list,
- * from the editor and from `qcut editor timeline apply` alike. Whatever
+ * from the editor and from `offcut editor timeline apply` alike. Whatever
  * saves the project's contents calls this once the save is in.
  *
  * Only the open project changes this way; it is saved as the editor holds

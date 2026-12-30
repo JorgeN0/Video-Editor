@@ -54,32 +54,32 @@ describe("instance files", () => {
 	it("publishes, reads, lists, and retracts the file for a port", () => {
 		const stateDir = tempStateDir();
 		const info = writeClaudeInstanceInfo({
-			port: 8765,
+			port: 8795,
 			token: "published",
 			stateDir,
 		});
-		const filePath = claudeInstanceInfoPath({ port: 8765, stateDir });
+		const filePath = claudeInstanceInfoPath({ port: 8795, stateDir });
 
 		expect(info.pid).toBe(process.pid);
 		expect(existsSync(filePath)).toBe(true);
 		if (process.platform !== "win32") {
 			expect(statSync(filePath).mode & 0o777).toBe(0o600);
 		}
-		expect(readClaudeInstanceInfo({ port: 8765, stateDir })).toEqual(
+		expect(readClaudeInstanceInfo({ port: 8795, stateDir })).toEqual(
 			expect.objectContaining({
 				host: "127.0.0.1",
-				port: 8765,
+				port: 8795,
 				pid: process.pid,
 				token: "published",
 			})
 		);
-		expect(listClaudeInstancePorts({ stateDir })).toEqual([8765]);
+		expect(listClaudeInstancePorts({ stateDir })).toEqual([8795]);
 
-		removeClaudeInstanceInfo({ port: 8765, pid: DEAD_PID, stateDir });
+		removeClaudeInstanceInfo({ port: 8795, pid: DEAD_PID, stateDir });
 		expect(existsSync(filePath)).toBe(true);
-		removeClaudeInstanceInfo({ port: 8765, stateDir });
+		removeClaudeInstanceInfo({ port: 8795, stateDir });
 		expect(existsSync(filePath)).toBe(false);
-		expect(readClaudeInstanceInfo({ port: 8765, stateDir })).toBeNull();
+		expect(readClaudeInstanceInfo({ port: 8795, stateDir })).toBeNull();
 	});
 
 	it("hides dead publishers from discovery and prunes them on the next publish", () => {
@@ -106,6 +106,8 @@ describe("instance files", () => {
 	it("resolves the instance directory under XDG_STATE_HOME", () => {
 		const home = tempStateDir();
 		vi.stubEnv("XDG_STATE_HOME", home);
-		expect(claudeInstancesDir()).toBe(join(home, "qcut-pipeline", "instances"));
+		expect(claudeInstancesDir()).toBe(
+			join(home, "offcut-pipeline", "instances")
+		);
 	});
 });

@@ -2,7 +2,7 @@ import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { qcutStandaloneUserDataRoot } from "../jianying-effect/user-data-paths";
 
-describe("QCut standalone user-data paths", () => {
+describe("Offcut standalone user-data paths", () => {
 	test("matches the macOS Electron user-data location", () => {
 		expect(
 			qcutStandaloneUserDataRoot({
@@ -11,7 +11,7 @@ describe("QCut standalone user-data paths", () => {
 				environment: {},
 			})
 		).toBe(
-			path.join("/Users/tester", "Library", "Application Support", "QCut")
+			path.join("/Users/tester", "Library", "Application Support", "Offcut")
 		);
 	});
 
@@ -22,7 +22,7 @@ describe("QCut standalone user-data paths", () => {
 				platform: "linux",
 				environment: { XDG_CONFIG_HOME: "/config" },
 			})
-		).toBe(path.join("/config", "QCut"));
+		).toBe(path.join("/config", "Offcut"));
 		expect(
 			qcutStandaloneUserDataRoot({
 				homeDirectory: "/home/tester",

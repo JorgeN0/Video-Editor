@@ -34,7 +34,7 @@ function cubeFromText({
 }): CubeLut {
 	if (/^\s*LUT_1D_SIZE\b/im.test(text)) {
 		throw new Error(
-			`${label} is a 1D LUT; QCut takes a 3D .cube (LUT_3D_SIZE)`
+			`${label} is a 1D LUT; Offcut takes a 3D .cube (LUT_3D_SIZE)`
 		);
 	}
 	const size = findTextCubeSize({ text });

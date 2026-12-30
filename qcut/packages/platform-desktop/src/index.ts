@@ -13,10 +13,7 @@ import {
 	type PlatformAPI,
 	type PlatformAudioWaveformOptions,
 	type PlatformClaudeAPI,
-	type PlatformCodexPluginUpdateState,
 	type PlatformVideoCompositionFramePreviewOptions,
-	type PlatformUpdatePreferences,
-	type PlatformUpdateState,
 	type PlatformStickerLabAPI,
 } from "@qcut/platform-core";
 
@@ -61,34 +58,6 @@ const themeAdapter = {
 const shellAdapter = {
 	showItemInFolder: (p: any) => api().shell.showItemInFolder(p),
 	openExternal: (u: any) => api().shell.openExternal(u),
-};
-
-const apiKeysAdapter = {
-	get: () => api().apiKeys.get(),
-	set: (k: any) => api().apiKeys.set(k),
-	clear: () => api().apiKeys.clear(),
-	status: () => api().apiKeys.status(),
-};
-
-const licenseAdapter = {
-	check: () => api().license.check(),
-	activate: (t: any) => api().license.activate(t),
-	deactivate: () => api().license.deactivate(),
-	trackUsage: (t: any) => api().license.trackUsage(t),
-	deductCredits: (a: any, m: any, d: any) =>
-		api().license.deductCredits(a, m, d),
-	setAuthToken: (t: any) => api().license.setAuthToken(t),
-	clearAuthToken: () => api().license.clearAuthToken(),
-	getAuthToken: () => api().license.getAuthToken(),
-	emailLogin: (e: any, p: any) => api().license.emailLogin(e, p),
-	emailSignup: (n: any, e: any, p: any) => api().license.emailSignup(n, e, p),
-	getGoogleLoginUrl: () => api().license.getGoogleLoginUrl(),
-	onActivationToken: (cb: any) => api().license.onActivationToken?.(cb),
-};
-
-const soundsAdapter = {
-	search: (p: any) => api().sounds.search(p),
-	downloadPreview: (p: any) => api().sounds.downloadPreview(p),
 };
 
 const audioAdapter = {
@@ -175,51 +144,6 @@ const ffmpegAdapter = {
 	checkHealth: () => api().ffmpeg.checkHealth(),
 };
 
-const transcriptionAdapter = {
-	transcribe: (r: any) => api().transcribe.transcribe(r),
-	cancel: (id: any) => api().transcribe.cancel(id),
-	elevenlabs: (o: any) => api().transcribe.elevenlabs(o),
-	uploadToFal: (p: any) => api().transcribe.uploadToFal(p),
-};
-
-const falAdapter = {
-	uploadVideo: (d: any, f: any, k: any) => api().fal.uploadVideo(d, f, k),
-	uploadImage: (d: any, f: any, k: any) => api().fal.uploadImage(d, f, k),
-	uploadAudio: (d: any, f: any, k: any) => api().fal.uploadAudio(d, f, k),
-	queueFetch: (u: any, k: any) => api().fal.queueFetch(u, k),
-};
-
-const geminiChatAdapter = {
-	send: (r: any) => api().geminiChat.send(r),
-	onStreamChunk: (cb: any) => api().geminiChat.onStreamChunk(cb),
-	onStreamComplete: (cb: any) => api().geminiChat.onStreamComplete(cb),
-	onStreamError: (cb: any) => api().geminiChat.onStreamError(cb),
-	removeListeners: () => api().geminiChat.removeListeners(),
-};
-
-const piAgentAdapter = {
-	send: (r: any) => api().piAgent?.send(r),
-	onStreamChunk: (cb: any) => api().piAgent?.onStreamChunk(cb),
-	onToolCall: (cb: any) => api().piAgent?.onToolCall(cb),
-	onToolResult: (cb: any) => api().piAgent?.onToolResult(cb),
-	onStreamComplete: (cb: any) => api().piAgent?.onStreamComplete(cb),
-	onStreamError: (cb: any) => api().piAgent?.onStreamError(cb),
-	removeListeners: () => api().piAgent?.removeListeners(),
-	reset: () => api().piAgent?.reset(),
-	setModel: (s: any) => api().piAgent?.setModel(s),
-	getModels: () => api().piAgent?.getModels(),
-};
-
-const githubAdapter = {
-	fetchStars: () => api().github.fetchStars(),
-};
-
-const youtubeAdapter = {
-	upload: (o: any) => api().youtube.upload(o),
-	checkAuth: () => api().youtube.checkAuth(),
-	onUploadProgress: (cb: any) => api().youtube.onUploadProgress(cb),
-};
-
 const ptyAdapter = {
 	spawn: (o?: any) => api().pty.spawn(o),
 	write: (id: any, d: any) => api().pty.write(id, d),
@@ -245,18 +169,6 @@ const skillsAdapter = {
 	getPath: (id: any) => api().skills.getPath(id),
 	scanGlobal: () => api().skills.scanGlobal(),
 	syncForClaude: (id: any) => api().skills.syncForClaude(id),
-};
-
-const aiPipelineAdapter = {
-	check: () => api().aiPipeline.check(),
-	status: () => api().aiPipeline.status(),
-	generate: (o: Record<string, unknown>) => api().aiPipeline.generate(o),
-	listModels: () => api().aiPipeline.listModels(),
-	estimateCost: (o: Record<string, unknown>) =>
-		api().aiPipeline.estimateCost(o),
-	cancel: (id: string) => api().aiPipeline.cancel(id),
-	refresh: () => api().aiPipeline.refresh(),
-	onProgress: (cb: (data: unknown) => void) => api().aiPipeline.onProgress(cb),
 };
 
 const mediaImportAdapter = {
@@ -340,90 +252,9 @@ const hyperframesAdapter = {
 	) => api().hyperframes.onRenderProgress(callback),
 };
 
-const moyinAdapter = {
-	parseScript: (o: Record<string, unknown>) => api().moyin.parseScript(o),
-	generateStoryboard: (o: Record<string, unknown>) =>
-		api().moyin.generateStoryboard(o),
-	callLLM: (o: Record<string, unknown>) => api().moyin.callLLM(o),
-	generateImage: (o: {
-		provider: "fal" | "gmi";
-		prompt: string;
-		size?: { width: number; height: number };
-		model?: string;
-	}) => api().moyin.generateImage(o),
-	generateVideo: (o: {
-		provider: "fal" | "gmi";
-		imageUrl: string;
-		prompt: string;
-		model?: string;
-	}) => api().moyin.generateVideo(o),
-	isClaudeAvailable: () => api().moyin.isClaudeAvailable(),
-	saveTempScript: (o: { rawScript: string }) => api().moyin.saveTempScript(o),
-	cleanupTempScript: (p: string) => api().moyin.cleanupTempScript(p),
-	onParsed: (cb: (data: unknown) => void) => api().moyin.onParsed(cb),
-	removeParseListener: () => api().moyin.removeParseListener(),
-	onSetScript: (cb: (data: { text: string }) => void) =>
-		api().moyin.onSetScript(cb),
-	onTriggerParse: (cb: (data?: { model?: string }) => void) =>
-		api().moyin.onTriggerParse(cb),
-	onGenerateScript: (
-		cb: (data: {
-			idea: string;
-			genre?: string;
-			targetDuration?: string;
-		}) => void
-	) => api().moyin.onGenerateScript(cb),
-	onStatusRequest: (cb: (data: { requestId: string }) => void) =>
-		api().moyin.onStatusRequest(cb),
-	sendStatusResponse: (id: string, r?: Record<string, unknown>, e?: string) =>
-		api().moyin.sendStatusResponse(id, r, e),
-	onExportRequest: (cb: (data: { requestId: string }) => void) =>
-		api().moyin.onExportRequest(cb),
-	sendExportResponse: (id: string, r?: Record<string, unknown>, e?: string) =>
-		api().moyin.sendExportResponse(id, r, e),
-	removeMoyinBridgeListeners: () => api().moyin.removeMoyinBridgeListeners(),
-};
-
-const pluginUpdatesAdapter = {
-	checkForUpdates: () =>
-		api().updates?.plugin?.checkForUpdates() ??
-		Promise.reject(new Error("QCut Plugin updates unavailable")),
-	installUpdate: () =>
-		api().updates?.plugin?.installUpdate() ??
-		Promise.reject(new Error("QCut Plugin updates unavailable")),
-	getState: () =>
-		api().updates?.plugin?.getState() ??
-		Promise.reject(new Error("QCut Plugin updates unavailable")),
-	onStateChanged: (cb: (state: PlatformCodexPluginUpdateState) => void) =>
-		api().updates?.plugin?.onStateChanged(cb) ?? (() => undefined),
-};
-
 const updatesAdapter = {
-	checkForUpdates: () => api().updates.checkForUpdates(),
-	downloadUpdate: () => api().updates.downloadUpdate(),
-	getState: () => api().updates.getState(),
-	getPreferences: () => api().updates.getPreferences(),
-	setPreferences: (preferences: Partial<PlatformUpdatePreferences>) =>
-		api().updates.setPreferences(preferences),
-	installUpdate: () => api().updates.installUpdate(),
-	getReleaseNotes: (v?: string) => api().updates.getReleaseNotes(v),
-	getChangelog: () => api().updates.getChangelog(),
-	onUpdateAvailable: (
-		cb: (data: {
-			version: string;
-			releaseNotes?: string;
-			releaseDate?: string;
-		}) => void
-	) => api().updates.onUpdateAvailable(cb),
-	onDownloadProgress: (
-		cb: (data: { percent: number; transferred: number; total: number }) => void
-	) => api().updates.onDownloadProgress(cb),
-	onUpdateDownloaded: (cb: (data: { version: string }) => void) =>
-		api().updates.onUpdateDownloaded(cb),
-	onStateChanged: (cb: (state: PlatformUpdateState) => void) =>
-		api().updates.onStateChanged(cb),
-	get plugin() {
-		return api().updates?.plugin ? pluginUpdatesAdapter : undefined;
+	get cliLauncher() {
+		return api().updates?.cliLauncher;
 	},
 };
 
@@ -454,32 +285,21 @@ export function createDesktopAdapter(): PlatformAPI {
 		storage: storageAdapter,
 		theme: themeAdapter,
 		shell: shellAdapter,
-		apiKeys: apiKeysAdapter,
-		license: licenseAdapter,
-		sounds: soundsAdapter,
 		audio: audioAdapter,
 		video: videoAdapter,
 		screenshot: screenshotAdapter,
 		screenRecording: screenRecordingAdapter,
 		ffmpeg: ffmpegAdapter,
-		transcription: transcriptionAdapter,
-		fal: falAdapter,
-		geminiChat: geminiChatAdapter,
-		github: githubAdapter,
-		youtube: youtubeAdapter,
 		pty: ptyAdapter,
 		mcp: mcpAdapter,
 		skills: skillsAdapter,
-		aiPipeline: aiPipelineAdapter,
 		mediaImport: mediaImportAdapter,
 		stickerLab: stickerLabAdapter,
 		projectFolder: projectFolderAdapter,
 		projectJson: projectJsonAdapter,
 		remotionFolder: remotionFolderAdapter,
 		hyperframes: hyperframesAdapter,
-		moyin: moyinAdapter,
 		updates: updatesAdapter,
-		piAgent: piAgentAdapter,
 		claude: createClaudeAdapter(),
 	} as unknown as PlatformAPI;
 }

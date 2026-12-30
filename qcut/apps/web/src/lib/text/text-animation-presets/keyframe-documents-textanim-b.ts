@@ -564,7 +564,7 @@ export const LOOP_TEXTANIM_DOCUMENTS_B: Record<string, Doc> = {
 	// 剪映 超强晃动 (7065208406633615909). Every glyph shakes on its own seeded
 	// frequency and amplitude — the driver rolls a per-character frequency
 	// (around 6) and rotation range (±30° on Z, ±10/±15 on X/Y) plus a 0.2–0.5
-	// character-width wobble. QCut's jitter is that same per-unit stepped
+	// character-width wobble. Offcut's jitter is that same per-unit stepped
 	// shake, so the parametric kind is the mechanism rather than an
 	// approximation; the source's X/Y tilts are dropped (Z dominates).
 	"wild-shake": {
@@ -578,7 +578,7 @@ export const LOOP_TEXTANIM_DOCUMENTS_B: Record<string, Doc> = {
 	},
 	// 剪映 颤抖 II (6986920909927879199). A whole-block tremble: the source
 	// jitters the text transform (not the individual glyphs) to a seeded random
-	// offset each step, scaled by its radius. QCut's jitter effect is that same
+	// offset each step, scaled by its radius. Offcut's jitter effect is that same
 	// stepped shake, so the parametric kind is the exact mechanism.
 	tremble: {
 		sequence: { unit: "all", order: "forward", staggerRatio: 0 },

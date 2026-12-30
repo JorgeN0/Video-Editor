@@ -13,7 +13,6 @@ import { createAudioMixEditorCommands } from "./command-registry-editor-mix.js";
 import { JIANYING_TRANSITION_COMMANDS } from "./command-registry-editor-jianying.js";
 import { JIANYING_IMPORT_COMMANDS } from "./command-registry-editor-jianying-import.js";
 import { INTEROP_COMMANDS } from "./command-registry-editor-interop.js";
-import { STUDIO_COMMANDS } from "./command-registry-studio.js";
 import { CANVAS_PRESET_NAMES } from "../editor/canvas-presets.js";
 
 /** Shorthand flag builder. */
@@ -55,8 +54,8 @@ function ed(
 ): CommandDef {
 	const hasProjectId = flags.some((fl) => fl.name === "--project-id");
 	const defaultExample = hasProjectId
-		? `qcut-pipeline ${name} --project-id <id> --json`
-		: `qcut-pipeline ${name} --json`;
+		? `offcut-pipeline ${name} --project-id <id> --json`
+		: `offcut-pipeline ${name} --json`;
 	return {
 		name,
 		description,
@@ -69,7 +68,6 @@ function ed(
 // ─── Editor Commands ─────────────────────────────────────────────────
 
 export const EDITOR_COMMANDS: Record<string, CommandDef> = {
-	...STUDIO_COMMANDS,
 	...INTEROP_COMMANDS,
 	...JIANYING_TRANSITION_COMMANDS,
 	...JIANYING_IMPORT_COMMANDS,
@@ -97,10 +95,10 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			}),
 		],
 		[
-			"qcut-pipeline editor:console --json",
-			"qcut-pipeline editor:console --level error --since 30s --json",
-			"qcut-pipeline editor:console --clear --json",
-			"qcut-pipeline editor:console --stream",
+			"offcut-pipeline editor:console --json",
+			"offcut-pipeline editor:console --level error --since 30s --json",
+			"offcut-pipeline editor:console --clear --json",
+			"offcut-pipeline editor:console --stream",
 		]
 	),
 	"editor:errors": ed(
@@ -126,10 +124,10 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			),
 		],
 		[
-			"qcut-pipeline editor:errors --json",
-			"qcut-pipeline editor:errors --since 10s --json",
-			"qcut-pipeline editor:errors --clear --json",
-			"qcut-pipeline editor:errors --stream",
+			"offcut-pipeline editor:errors --json",
+			"offcut-pipeline editor:errors --since 10s --json",
+			"offcut-pipeline editor:errors --clear --json",
+			"offcut-pipeline editor:errors --stream",
 		]
 	),
 
@@ -190,14 +188,14 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			),
 		],
 		[
-			"qcut editor media rename --media-id <id> --new-name shake_v2 --project-id <id> --json",
+			"offcut editor media rename --media-id <id> --new-name shake_v2 --project-id <id> --json",
 		]
 	),
 	"editor:media:refresh": ed(
 		"editor:media:refresh",
 		"Have the editor read again the media files that were written over in the project folder. The editor plays its own copy of each file; the native export reads the folder. The editor checks on its own when its window is looked at again, before a timeline apply and before an export; this asks for it outright and says which files it read (refreshed) and which it could not (failed)",
 		[PID],
-		["qcut editor media refresh --project-id <id> --json"]
+		["offcut editor media refresh --project-id <id> --json"]
 	),
 	"editor:media:delete": ed("editor:media:delete", "Delete media", [PID, MID]),
 	"editor:media:replace": ed(
@@ -211,7 +209,7 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			}),
 		],
 		[
-			"qcut editor media replace --media-id <id> --source ./shake_03.mov --project-id <id> --force --json",
+			"offcut editor media replace --media-id <id> --source ./shake_03.mov --project-id <id> --force --json",
 		]
 	),
 
@@ -234,8 +232,8 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			),
 		],
 		[
-			"qcut-pipeline editor:project:update-settings --project-id <id> --ratio 9:16 --json",
-			"qcut-pipeline editor:project:update-settings --project-id <id> --data '{\"fps\":30}' --json",
+			"offcut-pipeline editor:project:update-settings --project-id <id> --ratio 9:16 --json",
+			"offcut-pipeline editor:project:update-settings --project-id <id> --data '{\"fps\":30}' --json",
 		]
 	),
 	"editor:project:stats": ed("editor:project:stats", "Get project statistics", [
@@ -299,8 +297,8 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			),
 		],
 		[
-			"qcut editor project info --json",
-			"qcut editor project info --project-id <id> --full --json",
+			"offcut editor project info --json",
+			"offcut editor project info --project-id <id> --full --json",
 		]
 	),
 	"editor:project:export-state": ed(
@@ -329,11 +327,11 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 	// ── Transition Lab ──
 	"editor:transition-lab:list": ed(
 		"editor:transition-lab:list",
-		"List distributable QCut shader transition recipes",
+		"List distributable Offcut shader transition recipes",
 		[],
 		[
-			"qcut editor transition-lab list --json",
-			"qcut-pipeline editor:transition-lab:list --json",
+			"offcut editor transition-lab list --json",
+			"offcut-pipeline editor:transition-lab:list --json",
 		]
 	),
 	"editor:transition-lab:apply": ed(
@@ -354,8 +352,8 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f("--duration", "number", "Transition duration in seconds"),
 		],
 		[
-			"qcut editor transition-lab apply --preset lab-page-curl --track-id track-1 --from-element-id clip-a --to-element-id clip-b --json",
-			"qcut-pipeline editor:transition-lab:apply --preset lab-cube-rotate --track-id track-1 --from-element-id clip-a --to-element-id clip-b --duration 0.8 --json",
+			"offcut editor transition-lab apply --preset lab-page-curl --track-id track-1 --from-element-id clip-a --to-element-id clip-b --json",
+			"offcut-pipeline editor:transition-lab:apply --preset lab-cube-rotate --track-id track-1 --from-element-id clip-a --to-element-id clip-b --duration 0.8 --json",
 		]
 	),
 
@@ -406,7 +404,7 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f("--below", "string", "Put the track directly below this track ID"),
 		],
 		[
-			"qcut editor track move --project-id <id> --track-id <new> --above <main-track-id> --json",
+			"offcut editor track move --project-id <id> --track-id <new> --above <main-track-id> --json",
 		]
 	),
 	"editor:track:delete": ed("editor:track:delete", "Delete a timeline track", [
@@ -424,7 +422,7 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f("--set", "string", "JSON object or @file", { required: true }),
 		],
 		[
-			`qcut editor element patch --element-id <id> --set '{"blendMode":"overlay","blendEnabled":true,"opacity":0.8}' --json`,
+			`offcut editor element patch --element-id <id> --set '{"blendMode":"overlay","blendEnabled":true,"opacity":0.8}' --json`,
 		]
 	),
 	"editor:element:color": ed(
@@ -474,9 +472,9 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f("--reset", "boolean", "Return every basic control to its default"),
 		],
 		[
-			"qcut editor element color --track-id <track> --lut-file ./grade.cube --json",
-			'qcut editor element color --element-ids \'["a","b"]\' --lut-file ./grade.cube --lut-intensity 80 --contrast 10 --json',
-			"qcut editor element color --track-id <track> --lut-clear --json",
+			"offcut editor element color --track-id <track> --lut-file ./grade.cube --json",
+			'offcut editor element color --element-ids \'["a","b"]\' --lut-file ./grade.cube --lut-intensity 80 --contrast 10 --json',
+			"offcut editor element color --track-id <track> --lut-clear --json",
 		]
 	),
 	"editor:element:filter": ed(
@@ -519,8 +517,8 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f("--mode", "string", "Export mode (alias of --output-format)"),
 		],
 		[
-			"qcut editor timeline export --json | jq '.data.data.tracks | length'",
-			"qcut editor timeline export --json --flat > timeline.json",
+			"offcut editor timeline export --json | jq '.data.data.tracks | length'",
+			"offcut editor timeline export --json --flat > timeline.json",
 		]
 	),
 	"editor:timeline:import": ed(
@@ -552,8 +550,8 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			}),
 		],
 		[
-			"qcut-pipeline editor:timeline:apply --manifest @timeline.json --replace --atomic --verify --json",
-			"qcut-pipeline editor timeline apply --manifest @timeline.json --replace --json",
+			"offcut-pipeline editor:timeline:apply --manifest @timeline.json --replace --atomic --verify --json",
+			"offcut-pipeline editor timeline apply --manifest @timeline.json --replace --json",
 		]
 	),
 	"editor:timeline:add-element": ed(
@@ -583,9 +581,9 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			),
 		],
 		[
-			`qcut-pipeline editor:timeline:update-element --project-id <id> --element-id <id> --data '{"startTime":2}' --json`,
+			`offcut-pipeline editor:timeline:update-element --project-id <id> --element-id <id> --data '{"startTime":2}' --json`,
 			// At 30 fps: down to -18 dB by 1 s, hold until 5 s, back to 0 dB at 6 s.
-			`qcut-pipeline editor:timeline:update-element --project-id <id> --element-id <music-id> --data '{"audio":{"keyframes":{"volumeDb":[{"frame":0,"value":0},{"frame":30,"value":-18},{"frame":150,"value":-18},{"frame":180,"value":0}]}}}' --json`,
+			`offcut-pipeline editor:timeline:update-element --project-id <id> --element-id <music-id> --data '{"audio":{"keyframes":{"volumeDb":[{"frame":0,"value":0},{"frame":30,"value":-18},{"frame":150,"value":-18},{"frame":180,"value":0}]}}}' --json`,
 		]
 	),
 	"editor:timeline:replace-media": ed(
@@ -612,9 +610,9 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			),
 		],
 		[
-			"qcut-pipeline editor:timeline:replace-media --project-id <id> --element-id <clip> --source ~/shots/05_v2.mp4 --json",
-			"qcut editor timeline replace-media --project-id <id> --element-id <clip> --source ~/shots/05_final.mp4 --match-loudness --json",
-			"qcut-pipeline editor:timeline:replace-media --project-id <id> --element-id <clip> --media-id <media> --trim-start 0 --json",
+			"offcut-pipeline editor:timeline:replace-media --project-id <id> --element-id <clip> --source ~/shots/05_v2.mp4 --json",
+			"offcut editor timeline replace-media --project-id <id> --element-id <clip> --source ~/shots/05_final.mp4 --match-loudness --json",
+			"offcut-pipeline editor:timeline:replace-media --project-id <id> --element-id <clip> --media-id <media> --trim-start 0 --json",
 		]
 	),
 	"editor:timeline:batch-update": ed(
@@ -645,7 +643,7 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			),
 		],
 		[
-			'qcut editor timeline batch-delete --project-id <id> --elements \'[{"trackId":"<main>","elementId":"<clip>"}]\' --force --json',
+			'offcut editor timeline batch-delete --project-id <id> --elements \'[{"trackId":"<main>","elementId":"<clip>"}]\' --force --json',
 		]
 	),
 	"editor:timeline:split": ed(
@@ -700,10 +698,10 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f("--no-wait", "boolean", "Return the job id without waiting"),
 		],
 		[
-			"qcut editor timeline shot-split --project-id <id> --element-id <id> --dry-run --json",
-			"qcut editor timeline shot-split --project-id <id> --element-id <id> --engine jianying --json",
-			"qcut editor timeline shot-split --project-id <id> --element-id <id> --cuts 3.333,15.167 --json",
-			"qcut editor timeline shot-split --project-id <id> --track-id <id> --min-shot 1 --json",
+			"offcut editor timeline shot-split --project-id <id> --element-id <id> --dry-run --json",
+			"offcut editor timeline shot-split --project-id <id> --element-id <id> --engine jianying --json",
+			"offcut editor timeline shot-split --project-id <id> --element-id <id> --cuts 3.333,15.167 --json",
+			"offcut editor timeline shot-split --project-id <id> --track-id <id> --min-shot 1 --json",
 		]
 	),
 	"editor:timeline:snap": ed(
@@ -762,18 +760,18 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f("--dry-run", "boolean", "Report the moves, leave the timeline alone"),
 		],
 		[
-			"qcut editor timeline snap --to beats --element-ids <a>,<b> --project-id <id> --json",
-			"qcut editor timeline snap --to beats --element-ids <a> --edge end --max-distance 0.25 --dry-run --project-id <id> --json",
-			"qcut editor timeline snap --to beats --element-ids <sfx> --edge onset --project-id <id> --json",
-			"qcut editor timeline snap --to frames --dry-run --project-id <id> --json",
-			"qcut editor timeline snap --to frames --track-id <main-track> --project-id <id> --json",
+			"offcut editor timeline snap --to beats --element-ids <a>,<b> --project-id <id> --json",
+			"offcut editor timeline snap --to beats --element-ids <a> --edge end --max-distance 0.25 --dry-run --project-id <id> --json",
+			"offcut editor timeline snap --to beats --element-ids <sfx> --edge onset --project-id <id> --json",
+			"offcut editor timeline snap --to frames --dry-run --project-id <id> --json",
+			"offcut editor timeline snap --to frames --track-id <main-track> --project-id <id> --json",
 		]
 	),
 	"editor:timeline:job-status": ed(
 		"editor:timeline:job-status",
 		"Progress and result of a timeline job (shot-split)",
 		[PID, JID],
-		["qcut editor timeline job-status --project-id <id> --job-id <id> --json"]
+		["offcut editor timeline job-status --project-id <id> --job-id <id> --json"]
 	),
 	"editor:timeline:move": ed("editor:timeline:move", "Move element", [
 		PID,
@@ -810,7 +808,7 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f("--data", "string", "Element id order for --mode manual"),
 		],
 		[
-			"qcut-pipeline editor:timeline:arrange --project-id <id> --track-id <id> --mode sequential --json",
+			"offcut-pipeline editor:timeline:arrange --project-id <id> --track-id <id> --mode sequential --json",
 		]
 	),
 	"editor:timeline:select": ed("editor:timeline:select", "Select elements", [
@@ -947,69 +945,12 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			),
 		],
 		[
-			"qcut editor editing insert-gap --at 0 --duration 5 --project-id <id> --json",
-			"qcut editor editing insert-gap --at 52.4 --duration 2 --snap-frames --track-id <main-track> --project-id <id> --json",
+			"offcut editor editing insert-gap --at 0 --duration 5 --project-id <id> --json",
+			"offcut editor editing insert-gap --at 52.4 --duration 2 --snap-frames --track-id <main-track> --project-id <id> --json",
 		]
-	),
-	"editor:editing:auto-edit": ed(
-		"editor:editing:auto-edit",
-		"Auto-edit (fillers/silences)",
-		[
-			PID,
-			f("--remove-fillers", "boolean", "Remove filler words", {
-				default: false,
-			}),
-			f("--remove-silences", "boolean", "Remove silences", { default: false }),
-			f("--threshold", "number", "Detection threshold"),
-			f("--debug-trace", "boolean", "Show detailed failure trace context", {
-				default: false,
-			}),
-			POLL,
-		]
-	),
-	"editor:editing:auto-edit-status": ed(
-		"editor:editing:auto-edit-status",
-		"Check auto-edit job status",
-		[PID, JID]
-	),
-	"editor:editing:auto-edit-list": ed(
-		"editor:editing:auto-edit-list",
-		"List auto-edit jobs",
-		[PID]
-	),
-	"editor:editing:suggest-cuts": ed(
-		"editor:editing:suggest-cuts",
-		"AI-suggest cuts",
-		[
-			PID,
-			f("--threshold", "number", "Confidence threshold"),
-			f("--prompt", "string", "Custom prompt"),
-			POLL,
-		]
-	),
-	"editor:editing:suggest-status": ed(
-		"editor:editing:suggest-status",
-		"Check suggest-cuts status",
-		[PID, JID]
 	),
 
 	// ── Analysis ──
-	"editor:analyze:video": ed(
-		"editor:analyze:video",
-		"Analyze video with AI vision",
-		[
-			PID,
-			f("--source", "string", "Video source", { required: true }),
-			f("--analysis-type", "string", "Analysis type"),
-			f("--model", "string", "Model key", { short: "-m" }),
-			f("--output-format", "string", "Output format"),
-		]
-	),
-	"editor:analyze:models": ed(
-		"editor:analyze:models",
-		"List analysis models",
-		[]
-	),
 	"editor:analyze:scenes": ed(
 		"editor:analyze:scenes",
 		"Detect shot boundaries in a media item",
@@ -1023,31 +964,18 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 				{ enum: ["auto", "jianying", "onnx", "ffmpeg"] }
 			),
 			f("--threshold", "number", "FFmpeg scene threshold (ffmpeg engine only)"),
-			f(
-				"--ai-analysis",
-				"boolean",
-				"Also describe each scene with the AI model (--model)"
-			),
-			f("--model", "string", "AI model key for --ai-analysis", { short: "-m" }),
 		],
 		[
-			"qcut editor analyze scenes --project-id <id> --media-id <id> --json",
-			"qcut editor analyze scenes --project-id <id> --media-id <id> --engine ffmpeg --threshold 0.3 --json",
+			"offcut editor analyze scenes --project-id <id> --media-id <id> --json",
+			"offcut editor analyze scenes --project-id <id> --media-id <id> --engine ffmpeg --threshold 0.3 --json",
 		]
 	),
 	"editor:analyze:engines": ed(
 		"editor:analyze:engines",
 		"Which shot-detection engines this machine can run, and the one auto picks",
 		[],
-		["qcut editor analyze engines --json"]
+		["offcut editor analyze engines --json"]
 	),
-	"editor:analyze:frames": ed("editor:analyze:frames", "Analyze video frames", [
-		PID,
-		MID,
-		f("--timestamps", "string", "Comma-separated timestamps"),
-		f("--gap", "number", "Gap between frames (seconds)"),
-		f("--prompt", "string", "Analysis prompt"),
-	]),
 	"editor:analyze:fillers": ed(
 		"editor:analyze:fillers",
 		"Detect filler words/silences",
@@ -1083,104 +1011,8 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			),
 		],
 		[
-			"qcut editor beats mark --element-id <clip> --project-id <id> --json",
-			"qcut editor beats mark --element-id <clip> --bookmarks downbeats --project-id <id> --json",
-		]
-	),
-
-	// ── Transcription ──
-	"editor:transcribe:run": ed(
-		"editor:transcribe:run",
-		"Transcribe media (sync)",
-		[
-			PID,
-			f("--media-id", "string", "Media ID"),
-			f("--source", "string", "Source (path:/file.mp4 or media:id)"),
-			f("--model", "string", "Model key", { short: "-m" }),
-			f("--language", "string", "Language code"),
-		]
-	),
-	"editor:transcribe:start": ed(
-		"editor:transcribe:start",
-		"Transcribe media (async)",
-		[
-			PID,
-			f("--media-id", "string", "Media ID"),
-			f("--source", "string", "Source (path:/file.mp4 or media:id)"),
-			f("--model", "string", "Model key", { short: "-m" }),
-			f(
-				"--provider",
-				"string",
-				"elevenlabs (Scribe v2: ELEVENLABS_API_KEY, else your QCut account, else a FAL key) or gemini"
-			),
-			f("--language", "string", "Language code (e.g. zh, en)"),
-			POLL,
-			f(
-				"--to-captions",
-				"boolean",
-				"Wait for the transcript and put it on captions tracks (takes --style, --preset, --replace)"
-			),
-			f("--style", "string", "Caption style JSON or @file for --to-captions"),
-			f("--preset", "string", "Caption look for --to-captions (e.g. film)"),
-			f(
-				"--replace",
-				"boolean",
-				"With --to-captions: delete the existing captions tracks first"
-			),
-		],
-		[
-			"qcut editor transcribe start --project-id <id> --source path:/abs/dialogue.wav --provider elevenlabs --language zh --to-captions --preset film --json",
-		]
-	),
-	"editor:transcribe:status": ed(
-		"editor:transcribe:status",
-		"Get transcription job status",
-		[PID, JID]
-	),
-	"editor:transcribe:list-jobs": ed(
-		"editor:transcribe:list-jobs",
-		"List transcription jobs",
-		[PID]
-	),
-	"editor:transcribe:cancel": ed(
-		"editor:transcribe:cancel",
-		"Cancel transcription job",
-		[PID, JID]
-	),
-
-	// ── Generation ──
-	"editor:generate:start": ed("editor:generate:start", "Start AI generation", [
-		PID,
-		DATA,
-		POLL,
-		f("--poll-interval", "number", "Poll interval in seconds"),
-	]),
-	"editor:generate:status": ed(
-		"editor:generate:status",
-		"Get generation job status",
-		[PID, JID]
-	),
-	"editor:generate:list-jobs": ed(
-		"editor:generate:list-jobs",
-		"List generation jobs",
-		[PID]
-	),
-	"editor:generate:cancel": ed(
-		"editor:generate:cancel",
-		"Cancel generation job",
-		[PID, JID]
-	),
-	"editor:generate:models": ed(
-		"editor:generate:models",
-		"List generation models",
-		[]
-	),
-	"editor:generate:estimate-cost": ed(
-		"editor:generate:estimate-cost",
-		"Estimate generation cost",
-		[
-			f("--model", "string", "Model key", { short: "-m" }),
-			f("--text", "string", "Text prompt", { short: "-t" }),
+			"offcut editor beats mark --element-id <clip> --project-id <id> --json",
+			"offcut editor beats mark --element-id <clip> --bookmarks downbeats --project-id <id> --json",
 		]
 	),
 
@@ -1311,9 +1143,9 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f("--replace", "boolean", "Delete the existing captions tracks first"),
 		],
 		[
-			"qcut editor captions import --project-id <id> --file subtitles.srt --language zh --json",
-			'qcut editor captions import --project-id <id> --file subtitles.srt --preset film --style \'{"fontFamily":"Futura","fontSize":24}\' --json',
-			'qcut editor captions import --project-id <id> --file zh.srt --secondary-file en.srt --style \'{"fontSize":34,"bold":true,"secondary":{"fontFamily":"Futura","fontSize":24}}\' --json',
+			"offcut editor captions import --project-id <id> --file subtitles.srt --language zh --json",
+			'offcut editor captions import --project-id <id> --file subtitles.srt --preset film --style \'{"fontFamily":"Futura","fontSize":24}\' --json',
+			'offcut editor captions import --project-id <id> --file zh.srt --secondary-file en.srt --style \'{"fontSize":34,"bold":true,"secondary":{"fontFamily":"Futura","fontSize":24}}\' --json',
 		]
 	),
 	// ── Transactions ──
@@ -1321,19 +1153,19 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 		"editor:transaction:list",
 		"List open and recent timeline transactions, including one only the editor still holds",
 		[],
-		["qcut editor transaction list --json"]
+		["offcut editor transaction list --json"]
 	),
 	"editor:transaction:status": ed(
 		"editor:transaction:status",
 		"Get one timeline transaction",
 		[TXN],
-		["qcut editor transaction status --transaction-id <id> --json"]
+		["offcut editor transaction status --transaction-id <id> --json"]
 	),
 	"editor:transaction:rollback": ed(
 		"editor:transaction:rollback",
 		"Roll back an open timeline transaction; one only the editor still holds is ended without restoring anything",
 		[TXN],
-		["qcut editor transaction rollback --transaction-id <id> --json"]
+		["offcut editor transaction rollback --transaction-id <id> --json"]
 	),
 	"editor:export:captions": ed(
 		"editor:export:captions",
@@ -1348,7 +1180,7 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 		"editor:export:status",
 		"Get export job status",
 		[PID, JID],
-		["qcut editor export status --project-id <id> --job-id <id> --json"]
+		["offcut editor export status --project-id <id> --job-id <id> --json"]
 	),
 	"editor:export:list-jobs": ed("editor:export:list-jobs", "List export jobs", [
 		PID,
@@ -1357,7 +1189,7 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 		"editor:export:cancel",
 		"Stop a running native export; its partial output is removed",
 		[PID, JID],
-		["qcut editor export cancel --project-id <id> --job-id <id> --json"]
+		["offcut editor export cancel --project-id <id> --job-id <id> --json"]
 	),
 
 	// ── Diagnostics & MCP ──
@@ -1471,83 +1303,7 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 		]
 	),
 
-	// ── Novel Parse ──
-	"editor:novel:parse": ed(
-		"editor:novel:parse",
-		"Parse novel text into structured screenplay",
-		[
-			f("--input", "string", "Path to novel text file", { required: true }),
-			f("--output", "string", "Output JSON path (default: stdout)"),
-			f("--language", "string", "Language hint (zh/en/auto)", {
-				default: "auto",
-				enum: ["zh", "en", "auto"],
-			}),
-			f("--max-clips", "number", "Maximum clips to generate"),
-			f("--json", "boolean", "JSON output format"),
-		],
-		[
-			"qcut-pipeline editor:novel:parse --input novel.txt --output screenplay.json --language zh",
-			"qcut-pipeline editor:novel:parse --input story.txt --json",
-		]
-	),
-
-	// ── Moyin (editor) ──
-	"editor:moyin:set-script": ed(
-		"editor:moyin:set-script",
-		"Push script text to director panel",
-		[
-			f("--text", "string", "Inline script text", { short: "-t" }),
-			f("--script", "string", "Script file path"),
-		]
-	),
-	"editor:moyin:parse": ed(
-		"editor:moyin:parse",
-		"Trigger Parse Script button",
-		[
-			f("--model", "string", "Parse model alias (e.g. gmi-glm-5.1)", {
-				short: "-m",
-			}),
-		]
-	),
-	"editor:moyin:status": ed("editor:moyin:status", "Get pipeline progress", []),
-	"editor:moyin:export": ed(
-		"editor:moyin:export",
-		"Export Script Director data as JSON",
-		[
-			f(
-				"--output",
-				"string",
-				"Output file path (default: ~/Documents/QCut/exports/)"
-			),
-		],
-		[
-			"qcut-pipeline editor:moyin:export --json",
-			"qcut-pipeline editor:moyin:export -o screenplay.json",
-		]
-	),
-	"editor:moyin:generate": ed(
-		"editor:moyin:generate",
-		"Generate a script from a description/idea",
-		[
-			f("--idea", "string", "Description or idea for the script", {
-				short: "-i",
-			}),
-			f("--genre", "string", "Genre hint (e.g. drama, comedy)"),
-			f("--target-duration", "string", "Target duration (e.g. 30s, 1m)"),
-		]
-	),
-
 	// ── Sticker ──
-	"editor:sticker:search": ed(
-		"editor:sticker:search",
-		"Search the Iconify sticker catalog",
-		[
-			f("--query", "string", "Sticker search query", { required: true }),
-			f("--collection", "string", "Limit results to an Iconify collection"),
-			f("--limit", "number", "Maximum results", { default: 24 }),
-		],
-		["qcut-pipeline editor:sticker:search --query detective --limit 12 --json"]
-	),
 	"editor:sticker:add": ed(
 		"editor:sticker:add",
 		"Add a sticker to the timeline at a specific position and time",
@@ -1562,7 +1318,7 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f(
 				"--sticker-id",
 				"string",
-				"Iconify sticker ID or local Sticker Lab resource ID"
+				"Local Sticker Lab resource ID, or a label for --source"
 			),
 			f(
 				"--batch-id",
@@ -1572,7 +1328,7 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f(
 				"--root",
 				"string",
-				"Private local reference root (defaults to QCUT_STICKER_LAB_ROOT, then the saved root, then the platform QCut Sticker Lab folder)"
+				"Private local reference root (defaults to QCUT_STICKER_LAB_ROOT, then the saved root, then the platform Offcut Sticker Lab folder)"
 			),
 			f("--source", "string", "Path to custom image file (PNG/JPG/GIF/WebP)"),
 			f("--x", "number", "X position in pixels", { default: 0 }),
@@ -1585,9 +1341,8 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f("--opacity", "number", "Opacity (0-1)", { default: 1 }),
 		],
 		[
-			"qcut-pipeline editor:sticker:add --project-id <id> --sticker-id fluent-emoji:fire --x 860 --y 440 --start-time 2 --end-time 5 --width 200 --json",
-			"qcut editor sticker add --project-id <id> --provider sticker-lab --batch-id jianying-2026-08-23-batch-18-v2 --sticker-id 7134619769205951784 --start-time 2 --end-time 5 --width 200 --json",
-			"qcut-pipeline editor:sticker:add --project-id <id> --source /tmp/logo.png --x 50 --y 50 --start-time 0 --end-time 10 --width 100 --json",
+			"offcut editor sticker add --project-id <id> --provider sticker-lab --batch-id jianying-2026-08-23-batch-18-v2 --sticker-id 7134619769205951784 --start-time 2 --end-time 5 --width 200 --json",
+			"offcut-pipeline editor:sticker:add --project-id <id> --source /tmp/logo.png --x 50 --y 50 --start-time 0 --end-time 10 --width 100 --json",
 		]
 	),
 	"editor:sticker:update": ed(
@@ -1621,7 +1376,7 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 		"editor:sticker:list",
 		"List all stickers on the timeline",
 		[PID],
-		["qcut-pipeline editor:sticker:list --project-id <id> --json"]
+		["offcut-pipeline editor:sticker:list --project-id <id> --json"]
 	),
 
 	// ── Search ──
@@ -1641,20 +1396,14 @@ export const EDITOR_COMMANDS: Record<string, CommandDef> = {
 			f("--media-id", "string", "Scope search to a single media item"),
 		],
 		[
-			'qcut-pipeline editor:search:query --project-id <id> --query "hello world" --json',
+			'offcut-pipeline editor:search:query --project-id <id> --query "hello world" --json',
 		]
 	),
 	"editor:search:status": ed(
 		"editor:search:status",
 		"List transcription status for all media in a project",
 		[PID],
-		["qcut-pipeline editor:search:status --project-id <id> --json"]
-	),
-	"editor:search:index": ed(
-		"editor:search:index",
-		"Trigger transcription for untranscribed media",
-		[PID, f("--media-id", "string", "Scope to a single media item")],
-		["qcut-pipeline editor:search:index --project-id <id> --json"]
+		["offcut-pipeline editor:search:status --project-id <id> --json"]
 	),
 
 	// ── State Control ──

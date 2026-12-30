@@ -46,8 +46,6 @@ export interface ProjectJSON {
 	/** Active/recent pipeline jobs */
 	jobs: JobEntry[];
 
-	/** API key availability (never exposes actual keys) */
-	apiKeys: ApiKeyStatus;
 
 	/** `export-state` only: the open editor's timeline snapshot. */
 	timeline?: unknown;
@@ -137,16 +135,6 @@ export interface JobEntry {
 	error: string | null;
 }
 
-export interface ApiKeyStatus {
-	fal: boolean;
-	elevenlabs: boolean;
-	openrouter: boolean;
-	gemini: boolean;
-	anthropic: boolean;
-	openai: boolean;
-	freesound: boolean;
-}
-
 // ---------------------------------------------------------------------------
 // Minimal Schema (~200 tokens)
 // ---------------------------------------------------------------------------
@@ -181,5 +169,4 @@ export interface ProjectJSONMinimal {
 		exportedAt: string;
 	} | null;
 
-	apiKeys: ApiKeyStatus;
 }

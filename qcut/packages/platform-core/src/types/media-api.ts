@@ -1,72 +1,9 @@
 /**
  * Media-related platform API namespace interfaces.
- * Sounds, audio, video, screenshot, screen recording, FFmpeg, transcription.
+ * Audio, video, screenshot, screen recording, FFmpeg.
  *
  * @module @qcut/platform-core/types/media-api
  */
-
-// ---------------------------------------------------------------------------
-// Sounds
-// ---------------------------------------------------------------------------
-
-export interface PlatformSoundsAPI {
-	search(params: {
-		q?: string;
-		query?: string;
-		type?: "effects" | "songs";
-		page?: number;
-		page_size?: number;
-		pageSize?: number;
-		sort?: "downloads" | "rating" | "created" | "score";
-		min_rating?: number;
-		commercial_only?: boolean;
-	}): Promise<{
-		success: boolean;
-		count?: number;
-		next?: string | null;
-		previous?: string | null;
-		results?: Array<{
-			id: number;
-			name: string;
-			description: string;
-			url: string;
-			previewUrl?: string;
-			downloadUrl?: string;
-			duration: number;
-			filesize: number;
-			type: string;
-			channels: number;
-			bitrate: number;
-			bitdepth: number;
-			samplerate: number;
-			username: string;
-			tags: string[];
-			license: string;
-			created: string;
-			downloads: number;
-			rating: number;
-			ratingCount: number;
-		}>;
-		query?: string;
-		type?: string;
-		page?: number;
-		pageSize?: number;
-		sort?: string;
-		minRating?: number;
-		error?: string;
-		message?: string;
-	}>;
-	downloadPreview(params: {
-		url?: string;
-		id: number | string;
-		previewUrl?: string;
-	}): Promise<{
-		success: boolean;
-		localPath?: string;
-		path?: string;
-		error?: string;
-	}>;
-}
 
 // ---------------------------------------------------------------------------
 // Audio (temp files)
@@ -427,47 +364,4 @@ export interface PlatformFFmpegAPI {
 		ffprobePath: string;
 		errors: string[];
 	}>;
-}
-
-// ---------------------------------------------------------------------------
-// Transcription
-// ---------------------------------------------------------------------------
-
-export interface PlatformTranscriptionAPI {
-	transcribe(request: { audioPath: string; language?: string }): Promise<{
-		text: string;
-		segments: Array<{
-			id: number;
-			seek: number;
-			start: number;
-			end: number;
-			text: string;
-			tokens: number[];
-			temperature: number;
-			avg_logprob: number;
-			compression_ratio: number;
-			no_speech_prob: number;
-		}>;
-		language: string;
-	}>;
-	cancel(id: string): Promise<{ cancelled: boolean }>;
-	elevenlabs(options: {
-		audioPath: string;
-		language?: string;
-		diarize?: boolean;
-		tagAudioEvents?: boolean;
-		keyterms?: string[];
-	}): Promise<{
-		text: string;
-		language_code: string;
-		language_probability: number;
-		words: Array<{
-			text: string;
-			start: number;
-			end: number;
-			type: "word" | "spacing" | "audio_event" | "punctuation";
-			speaker_id: string | null;
-		}>;
-	}>;
-	uploadToFal(filePath: string): Promise<{ url: string }>;
 }

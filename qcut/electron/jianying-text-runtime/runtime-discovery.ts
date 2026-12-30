@@ -92,7 +92,7 @@ function runtimeCandidates({
 			homeDirectory,
 			"Library",
 			"Application Support",
-			"QCut",
+			"Offcut",
 			"PrivateRuntimes",
 			"JianyingTransition",
 			"current"
@@ -308,7 +308,7 @@ async function inspectRuntime(): Promise<JianyingTextRuntimeInspection> {
 		return {
 			status: status({
 				state: "bridge-missing",
-				message: "QCut 剪映花字渲染桥未安装或构建失败。",
+				message: "Offcut 剪映花字渲染桥未安装或构建失败。",
 				bridgeReady: false,
 				runtimeReady: false,
 			}),
@@ -354,7 +354,7 @@ async function inspectRuntime(): Promise<JianyingTextRuntimeInspection> {
 				state: "runtime-incompatible",
 				message: details
 					? `本机剪映运行时未通过文字 ABI 自检：${details}`
-					: "本机剪映运行时与当前 QCut 文字桥 ABI 不兼容。",
+					: "本机剪映运行时与当前 Offcut 文字桥 ABI 不兼容。",
 				bridgeReady: true,
 				runtimeReady: false,
 			}),

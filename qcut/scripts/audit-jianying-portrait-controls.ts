@@ -98,7 +98,7 @@ const outputDirectory = path.resolve(
 const fixtureDirectory = path.join(outputDirectory, "fixtures");
 const renderDirectory = path.join(outputDirectory, "renders");
 const comparisonDirectory = path.join(outputDirectory, "comparisons");
-const auditFontFamily = "QCut Portrait Audit CJK";
+const auditFontFamily = "Offcut Portrait Audit CJK";
 GlobalFonts.registerFromPath(
 	"/System/Library/Fonts/STHeiti Medium.ttc",
 	auditFontFamily
@@ -589,7 +589,7 @@ function reportMarkdown({
 	contactSheets: Record<string, string>;
 }) {
 	const lines = [
-		"# QCut 剪映美颜美体逐项极值审计",
+		"# Offcut 剪映美颜美体逐项极值审计",
 		"",
 		`生成时间：${new Date().toISOString()}`,
 		"",

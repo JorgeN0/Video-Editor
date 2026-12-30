@@ -3,7 +3,7 @@
  * editor API/CLI checks and quick export gates. Each spec needs no private
  * runtime, real-media fixture or recording permission, and finishes within a
  * few minutes. Every test gets its own profile and API port, so the set runs
- * beside an open QCut. Timing-sensitive performance checks such as
+ * beside an open Offcut. Timing-sensitive performance checks such as
  * preview-quality-proxy (frame cache, decode timing) stay out of the set.
  */
 export const E2E_SMOKE_SPECS = [
@@ -19,7 +19,6 @@ export const E2E_SMOKE_SPECS = [
 	"effects-workflow.e2e.ts",
 	"file-operations-storage-management.e2e.ts",
 	"filter-library.e2e.ts",
-	"media-ai-outpaint.e2e.ts",
 	"media-canvas-transform.e2e.ts",
 	"media-lab-properties.e2e.ts",
 	"media-mask-overlay-handles.e2e.ts",
@@ -32,7 +31,6 @@ export const E2E_SMOKE_SPECS = [
 	"project-workflow-part2.e2e.ts",
 	"project-workflow-part3.e2e.ts",
 	"remotion-panel-stability.e2e.ts",
-	"review-collaboration.e2e.ts",
 	"simple-navigation.e2e.ts",
 	"sticker-media-database.e2e.ts",
 	"sticker-overlay-testing.e2e.ts",

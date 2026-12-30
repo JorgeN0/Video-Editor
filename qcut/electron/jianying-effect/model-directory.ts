@@ -10,7 +10,7 @@ import { qcutEffectPrivateRuntimeCurrent } from "./offline-runtime.js";
  */
 
 /**
- * Where the CV model weights live. QCut's local-only snapshot wins when ready;
+ * Where the CV model weights live. Offcut's local-only snapshot wins when ready;
  * the user's JianYing cache and app bundle remain fallbacks before that first
  * offline copy. None of these model files are part of the repository or app
  * package.
@@ -43,7 +43,7 @@ export function jianyingModelDirectories(): string[] {
 			home,
 			"Library",
 			"Application Support",
-			"QCut",
+			"Offcut",
 			"PrivateRuntimes",
 			"JianyingFilter",
 			"current",

@@ -2,7 +2,7 @@
  * AI Video Save Handler
  *
  * Persists AI-generated videos under the user's project tree at
- * `Documents/QCut/Projects/<projectId>/media/generated/videos/`.
+ * `Documents/Offcut/Projects/<projectId>/media/generated/videos/`.
  *
  * Reliability contract:
  *   1. Project tree is ensured via the shared `ensureProjectStructure` so this
@@ -85,7 +85,7 @@ export function sanitizeFilename(filename: string): string {
 
 /**
  * Get the Documents-based AI video directory for a project.
- * Path: Documents/QCut/Projects/{projectId}/media/generated/videos/
+ * Path: Documents/Offcut/Projects/{projectId}/media/generated/videos/
  *
  * Routes through `getProjectRoot` so an invalid `projectId` (empty after
  * sanitization, or one that resolves to the projects base directory like

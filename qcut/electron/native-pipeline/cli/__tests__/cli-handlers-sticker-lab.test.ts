@@ -18,7 +18,7 @@ type LocalStickerLabDiscovery = Awaited<
 	ReturnType<StickerLabHandlerDependencies["discover"]>
 >;
 
-const ROOT_PATH = "/private/QCut Sticker Lab";
+const ROOT_PATH = "/private/Offcut Sticker Lab";
 
 function discovery(): LocalStickerLabDiscovery {
 	return {
@@ -245,7 +245,7 @@ describe("sticker-lab persistent root handlers", () => {
 
 describe("sticker-lab CLI handlers", () => {
 	test("lists catalog summaries with reference-only policy and provenance", async () => {
-		vi.stubEnv("QCUT_STICKER_LAB_ROOT", "/configured/QCut Sticker Lab");
+		vi.stubEnv("QCUT_STICKER_LAB_ROOT", "/configured/Offcut Sticker Lab");
 		const discover = vi.fn(async () => discovery());
 		const result = await handleStickerLabCatalogs(
 			{
@@ -283,7 +283,7 @@ describe("sticker-lab CLI handlers", () => {
 	});
 
 	test("uses QCUT_STICKER_LAB_ROOT when --root is absent", async () => {
-		vi.stubEnv("QCUT_STICKER_LAB_ROOT", "  /configured/QCut Sticker Lab  ");
+		vi.stubEnv("QCUT_STICKER_LAB_ROOT", "  /configured/Offcut Sticker Lab  ");
 		const discover = vi.fn(async () => discovery());
 
 		const result = await handleStickerLabCatalogs(
@@ -293,7 +293,7 @@ describe("sticker-lab CLI handlers", () => {
 
 		expect(result.success).toBe(true);
 		expect(discover).toHaveBeenCalledWith({
-			rootPath: "/configured/QCut Sticker Lab",
+			rootPath: "/configured/Offcut Sticker Lab",
 		});
 	});
 
@@ -340,7 +340,7 @@ describe("sticker-lab CLI handlers", () => {
 			baseOptions({ command: "sticker-lab-catalogs" }),
 			dependencies({
 				discover: async ({ rootPath }) => ({
-					rootPath: rootPath ?? "/home/tester/Videos/QCut Sticker Lab",
+					rootPath: rootPath ?? "/home/tester/Videos/Offcut Sticker Lab",
 					catalogs: [],
 					warnings: [{ message: "Sticker Lab root is unavailable" }],
 					summary: {

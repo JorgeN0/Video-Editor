@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { findStickerCatalogItem } from "@/lib/stickers/sticker-catalog";
 import { StickerGrid } from "./sticker-grid";
@@ -9,7 +9,6 @@ import { StickerItem } from "./sticker-item";
 interface StickersSearchResultsProps {
 	searchResults: string[];
 	searchQuery: string;
-	isSearching: boolean;
 	onDownload: (iconId: string, name: string) => void | Promise<void>;
 	onSelect: (iconId: string, name: string) => void;
 }
@@ -17,20 +16,9 @@ interface StickersSearchResultsProps {
 export function StickersSearchResults({
 	searchResults,
 	searchQuery,
-	isSearching,
 	onDownload,
 	onSelect,
 }: StickersSearchResultsProps) {
-	if (isSearching && searchResults.length === 0) {
-		return (
-			<div className="flex items-center justify-center py-12">
-				<Loader2 className="h-8 w-8 animate-spin text-muted-foreground">
-					<title>Searching stickers</title>
-				</Loader2>
-			</div>
-		);
-	}
-
 	if (searchResults.length === 0 && searchQuery) {
 		return (
 			<div className="flex flex-col items-center justify-center py-12 text-center">

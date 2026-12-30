@@ -1,6 +1,11 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MediaKeyframeNav } from "../media-keyframe-nav";
+import { useLocaleStore } from "@/stores/locale-store";
+
+const startingLocale = useLocaleStore.getState().locale;
+beforeEach(() => useLocaleStore.setState({ locale: "zh" }));
+afterEach(() => useLocaleStore.setState({ locale: startingLocale }));
 
 describe("MediaKeyframeNav", () => {
 	it("seeks to the nearest previous and next keyframes across the covered properties", () => {

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createCanvas, GlobalFonts } from "@napi-rs/canvas";
 import { assFontFilesForFamilies } from "./ass-font-metrics.js";
 import { overlayWeight } from "./caption-ass-style.js";
@@ -21,7 +22,9 @@ export function createNativeCaptionMeasurer(): CaptionTextMeasurer {
 				families: [request.fontFamily],
 			})) {
 				if (registeredFontFiles.has(file)) continue;
-				GlobalFonts.registerFromPath(file);
+				// Native code cannot open a file inside the packaged app.asar.
+				if (file.includes(".asar")) GlobalFonts.register(readFileSync(file));
+				else GlobalFonts.registerFromPath(file);
 				registeredFontFiles.add(file);
 			}
 			families.add(request.fontFamily);

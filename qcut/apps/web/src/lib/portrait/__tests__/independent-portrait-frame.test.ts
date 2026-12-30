@@ -337,7 +337,7 @@ describe("independent portrait error message", () => {
 		).toBe("自研美颜引擎出错：RuntimeError: landmark model failed");
 	});
 
-	it("drops the IPC wrapper from QCut's own errors", () => {
+	it("drops the IPC wrapper from Offcut's own errors", () => {
 		expect(
 			independentPortraitErrorMessage({
 				error: new Error(

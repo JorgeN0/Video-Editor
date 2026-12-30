@@ -133,7 +133,7 @@ describe("Jianying generated text style covers", () => {
 		});
 	});
 
-	it("creates a cached QCut cover when the native runtime is unavailable", async () => {
+	it("creates a cached Offcut cover when the native runtime is unavailable", async () => {
 		const { cacheRoot } = await createWorkspace();
 		const entry = runtimeEntry();
 		const render = vi.fn(async () => {
@@ -158,7 +158,7 @@ describe("Jianying generated text style covers", () => {
 		expect(render).toHaveBeenCalledOnce();
 	});
 
-	it("replaces a nearly empty runtime frame with a QCut cover", async () => {
+	it("replaces a nearly empty runtime frame with an Offcut cover", async () => {
 		const { cacheRoot, frames } = await createWorkspace({
 			frameBytes: createFrameBytes({ tiny: true }),
 		});

@@ -1,7 +1,7 @@
 /**
  * Remotion Folder Import E2E Tests
  *
- * Tests for importing Remotion project folders into QCut, including:
+ * Tests for importing Remotion project folders into Offcut, including:
  * - Folder validation IPC handlers
  * - Composition scanning
  * - Bundling and loading

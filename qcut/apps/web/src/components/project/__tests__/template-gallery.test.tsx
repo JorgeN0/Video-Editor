@@ -1,26 +1,29 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { useLocaleStore } from "@/stores/locale-store";
 import { TemplateGallery } from "../template-gallery";
 
 vi.mock("lucide-react", () => ({
 	Film: () => <svg data-testid="film-icon" />,
 	MonitorPlay: () => <svg data-testid="monitor-icon" />,
 	Package: () => <svg data-testid="package-icon" />,
-	User: () => <svg data-testid="user-icon" />,
 }));
 
 describe("TemplateGallery", () => {
+	beforeEach(() => {
+		useLocaleStore.setState({ locale: "en" });
+	});
+
 	it("renders section heading", () => {
 		render(<TemplateGallery onCreateFromTemplate={() => {}} />);
 		expect(screen.getByText("Start from Template")).toBeTruthy();
 	});
 
-	it("renders all 4 templates", () => {
+	it("renders all 3 templates", () => {
 		render(<TemplateGallery onCreateFromTemplate={() => {}} />);
 		expect(screen.getByText("Social Reel")).toBeTruthy();
 		expect(screen.getByText("YouTube Video")).toBeTruthy();
 		expect(screen.getByText("Product Demo")).toBeTruthy();
-		expect(screen.getByText("AI Avatar")).toBeTruthy();
 	});
 
 	it("calls onCreateFromTemplate with correct canvas size for Social Reel", () => {
@@ -43,11 +46,4 @@ describe("TemplateGallery", () => {
 		});
 	});
 
-	it("renders hint labels for each template", () => {
-		render(<TemplateGallery onCreateFromTemplate={() => {}} />);
-		expect(screen.getByText("Trending format")).toBeTruthy();
-		expect(screen.getByText("Optimized for retention")).toBeTruthy();
-		expect(screen.getByText("Presentation-ready")).toBeTruthy();
-		expect(screen.getByText("Agent-ready")).toBeTruthy();
-	});
 });

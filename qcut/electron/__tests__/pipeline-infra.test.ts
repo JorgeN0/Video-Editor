@@ -20,7 +20,7 @@ describe("XDG directory support", () => {
 		process.env.XDG_CONFIG_HOME = testPath;
 		try {
 			const dir = configDir();
-			expect(dir).toContain("qcut-pipeline");
+			expect(dir).toContain("offcut-pipeline");
 			expect(path.normalize(dir)).toContain(path.normalize(testPath));
 		} finally {
 			if (orig) process.env.XDG_CONFIG_HOME = orig;
@@ -35,7 +35,7 @@ describe("XDG directory support", () => {
 		process.env.XDG_CACHE_HOME = testPath;
 		try {
 			const dir = cacheDir();
-			expect(dir).toContain("qcut-pipeline");
+			expect(dir).toContain("offcut-pipeline");
 			expect(path.normalize(dir)).toContain(path.normalize(testPath));
 		} finally {
 			if (orig) process.env.XDG_CACHE_HOME = orig;
@@ -50,7 +50,7 @@ describe("XDG directory support", () => {
 		process.env.XDG_STATE_HOME = testPath;
 		try {
 			const dir = stateDir();
-			expect(dir).toContain("qcut-pipeline");
+			expect(dir).toContain("offcut-pipeline");
 			expect(path.normalize(dir)).toContain(path.normalize(testPath));
 		} finally {
 			if (orig) process.env.XDG_STATE_HOME = orig;

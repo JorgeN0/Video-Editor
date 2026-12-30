@@ -85,7 +85,7 @@ async function executable({ filePath }: { filePath: string }) {
 
 async function resolveHost() {
 	if (process.platform !== "darwin")
-		throw new Error("QCut Metal filters require macOS.");
+		throw new Error("Offcut Metal filters require macOS.");
 	const resources = (process as NodeJS.Process & { resourcesPath?: string })
 		.resourcesPath;
 	if (resources) {
@@ -99,7 +99,7 @@ async function resolveHost() {
 	].find((directory) => existsSync(join(directory, SOURCE, "host.mm")));
 	if (!root)
 		throw new Error(
-			"QCut Metal filter host is not installed. Rebuild QCut with its independent filter host."
+			"Offcut Metal filter host is not installed. Rebuild Offcut with its independent filter host."
 		);
 	const sources = await Promise.all(
 		["host.mm", "fog.metal", "graph.metal", "graph-plan.h", "dual.metal"].map(
@@ -116,7 +116,7 @@ async function resolveHost() {
 		.digest("hex");
 	const outputPath = join(
 		homedir(),
-		"Library/Caches/QCut/independent-filter",
+		"Library/Caches/Offcut/independent-filter",
 		fingerprint,
 		INDEPENDENT_FILTER_HOST
 	);

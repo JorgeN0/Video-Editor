@@ -1,6 +1,5 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ModelAccessError } from "../model-manager/release.js";
 import { setupApplicationMenu } from "../app-menu.js";
 
 const mock = vi.hoisted(() => ({
@@ -16,7 +15,7 @@ const mock = vi.hoisted(() => ({
 }));
 
 vi.mock("electron", () => ({
-	app: { name: "QCut", getLocale: mock.locale },
+	app: { name: "Offcut", getLocale: mock.locale },
 	BrowserWindow: {
 		getFocusedWindow: mock.window,
 		getAllWindows: () => [mock.window(), { isDestroyed: () => true }],
@@ -84,7 +83,7 @@ describe("Local Models menu", () => {
 		async () => {
 			await menu().click("Install Filter Skin Masks v5.1 (Core ML)");
 			expect(mock.ensure.mock.calls).toEqual([
-				[{ feature: "filter-v51", offline: false, checkOnly: false }],
+				[{ feature: "filter-v51", checkOnly: false }],
 			]);
 			expect(mock.runtime).toHaveBeenCalledWith(
 				expect.objectContaining({ includeSkeleton: false, checkOnly: false })
@@ -102,9 +101,7 @@ describe("Local Models menu", () => {
 		"%s requests only its own pack and shared runtime",
 		async (label, feature) => {
 			await menu().click(label);
-			expect(mock.ensure.mock.calls).toEqual([
-				[{ feature, offline: false, checkOnly: false }],
-			]);
+			expect(mock.ensure.mock.calls).toEqual([[{ feature, checkOnly: false }]]);
 			expect(mock.runtime).toHaveBeenCalledWith(
 				expect.objectContaining({ includeSkeleton: false, checkOnly: false })
 			);
@@ -117,7 +114,7 @@ describe("Local Models menu", () => {
 			await menu().click("Install Body Tracking for Effects");
 			expect(mock.ensure.mock.calls).toEqual(
 				["filter-scenes", "effect-body"].map((feature) => [
-					{ feature, offline: false, checkOnly: false },
+					{ feature, checkOnly: false },
 				])
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
@@ -130,7 +127,7 @@ describe("Local Models menu", () => {
 			await menu().click("Install Video Face Refinement for Effects");
 			expect(mock.ensure.mock.calls).toEqual(
 				["effect-face", "effect-detail"].map((feature) => [
-					{ feature, offline: false, checkOnly: false },
+					{ feature, checkOnly: false },
 				])
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
@@ -143,7 +140,7 @@ describe("Local Models menu", () => {
 			await menu().click("Install Face Liquify for Effects");
 			expect(mock.ensure.mock.calls).toEqual(
 				["effect-face", "effect-liquify"].map((feature) => [
-					{ feature, offline: false, checkOnly: false },
+					{ feature, checkOnly: false },
 				])
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
@@ -156,7 +153,7 @@ describe("Local Models menu", () => {
 			await menu().click("Install 3D Face Fitting for Effects");
 			expect(mock.ensure.mock.calls).toEqual(
 				["effect-face", "effect-detail", "effect-mesh", "effect-fitting"].map(
-					(feature) => [{ feature, offline: false, checkOnly: false }]
+					(feature) => [{ feature, checkOnly: false }]
 				)
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
@@ -169,7 +166,7 @@ describe("Local Models menu", () => {
 			await menu().click("Install Dense 3D Face Fitting for Effects");
 			expect(mock.ensure.mock.calls).toEqual(
 				["effect-face", "effect-detail", "effect-dense-fitting"].map(
-					(feature) => [{ feature, offline: false, checkOnly: false }]
+					(feature) => [{ feature, checkOnly: false }]
 				)
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
@@ -182,7 +179,7 @@ describe("Local Models menu", () => {
 			await menu().click("Install Face Mesh for Effects");
 			expect(mock.ensure.mock.calls).toEqual(
 				["effect-face", "effect-detail", "effect-mesh"].map((feature) => [
-					{ feature, offline: false, checkOnly: false },
+					{ feature, checkOnly: false },
 				])
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
@@ -205,7 +202,7 @@ describe("Local Models menu", () => {
 					"effect-expression",
 					"effect-head",
 					feature,
-				].map((item) => [{ feature: item, offline: false, checkOnly: false }])
+				].map((item) => [{ feature: item, checkOnly: false }])
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
 		}
@@ -225,7 +222,7 @@ describe("Local Models menu", () => {
 					"effect-head",
 					"effect-makeup",
 					"effect-baoman",
-				].map((feature) => [{ feature, offline: false, checkOnly: false }])
+				].map((feature) => [{ feature, checkOnly: false }])
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
 			expect(mock.notify).toHaveBeenCalledOnce();
@@ -245,7 +242,7 @@ describe("Local Models menu", () => {
 					"effect-head",
 					"effect-makeup",
 					"effect-baoman",
-				].map((feature) => [{ feature, offline: false, checkOnly: false }])
+				].map((feature) => [{ feature, checkOnly: false }])
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
 			expect(mock.notify).toHaveBeenCalledOnce();
@@ -261,7 +258,7 @@ describe("Local Models menu", () => {
 					"effect-detail",
 					"effect-mesh",
 					"effect-expression",
-				].map((feature) => [{ feature, offline: false, checkOnly: false }])
+				].map((feature) => [{ feature, checkOnly: false }])
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
 			expect(mock.notify).toHaveBeenCalledOnce();
@@ -275,7 +272,7 @@ describe("Local Models menu", () => {
 			);
 			expect(mock.ensure.mock.calls).toEqual(
 				["filter-scenes", "effect-face", "effect-body", "effect-portrait"].map(
-					(feature) => [{ feature, offline: false, checkOnly: false }]
+					(feature) => [{ feature, checkOnly: false }]
 				)
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
@@ -288,7 +285,7 @@ describe("Local Models menu", () => {
 			await menu().click("Install Scene Depth for Effects");
 			expect(mock.ensure.mock.calls).toEqual(
 				["filter-scenes", "effect-face", "effect-detail", "effect-depth"].map(
-					(feature) => [{ feature, offline: false, checkOnly: false }]
+					(feature) => [{ feature, checkOnly: false }]
 				)
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
@@ -301,7 +298,7 @@ describe("Local Models menu", () => {
 			await menu().click("Install Head Segmentation for Effects");
 			expect(mock.ensure.mock.calls).toEqual(
 				["effect-face", "effect-head"].map((feature) => [
-					{ feature, offline: false, checkOnly: false },
+					{ feature, checkOnly: false },
 				])
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
@@ -314,7 +311,7 @@ describe("Local Models menu", () => {
 			await menu().click("Install 3D Avatars for Effects");
 			expect(mock.ensure.mock.calls).toEqual(
 				["effect-face", "effect-avatar"].map((feature) => [
-					{ feature, offline: false, checkOnly: false },
+					{ feature, checkOnly: false },
 				])
 			);
 			expect(mock.runtime).toHaveBeenCalledOnce();
@@ -355,7 +352,7 @@ describe("Local Models menu", () => {
 							"effect-matte",
 						]
 					: []),
-			].map((feature) => [{ feature, offline: true, checkOnly: true }])
+			].map((feature) => [{ feature, checkOnly: true }])
 		);
 		const options = mock.show.mock.calls[0][1];
 		expect(options.message).toContain(mac ? "23 of 24" : "2 of 3");
@@ -364,7 +361,6 @@ describe("Local Models menu", () => {
 			expect(mock.runtime).toHaveBeenCalledWith(
 				expect.objectContaining({
 					checkOnly: true,
-					offline: true,
 					includeSkeleton: false,
 				})
 			);
@@ -388,7 +384,7 @@ describe("Local Models menu", () => {
 				expect.stringContaining("qcut:beauty-runtime-installed")
 			);
 			expect(mock.runtime).toHaveBeenLastCalledWith(
-				expect.objectContaining({ checkOnly: true, offline: true })
+				expect.objectContaining({ checkOnly: true })
 			);
 		}
 	);
@@ -403,9 +399,7 @@ describe("Local Models menu", () => {
 		],
 	])("runs only the selected action %s", async (label, feature, detail) => {
 		await menu().click(label);
-		expect(mock.ensure.mock.calls).toEqual([
-			[{ feature, offline: false, checkOnly: false }],
-		]);
+		expect(mock.ensure.mock.calls).toEqual([[{ feature, checkOnly: false }]]);
 		const options = mock.show.mock.calls[0][1];
 		expect(options.detail).toContain(detail);
 		expect(options.detail).not.toContain("/private/cache");
@@ -415,7 +409,7 @@ describe("Local Models menu", () => {
 	it("offers the same skeleton pack for photo and video in Chinese", async () => {
 		await menu({ locale: "zh-CN" }).click("安装照片与视频美体");
 		expect(mock.ensure.mock.calls).toEqual([
-			[{ feature: "body-photo", offline: false, checkOnly: false }],
+			[{ feature: "body-photo", checkOnly: false }],
 		]);
 		const dialog = mock.show.mock.calls[0][1];
 		expect(dialog.detail).toContain("视频跟踪策略");
@@ -430,7 +424,6 @@ describe("Local Models menu", () => {
 				expect.objectContaining({
 					includeSkeleton: true,
 					checkOnly: false,
-					offline: false,
 				})
 			);
 			expect(mock.ensure).not.toHaveBeenCalled();
@@ -463,7 +456,7 @@ describe("Local Models menu", () => {
 		);
 		mock.ensure
 			.mockReturnValueOnce(pending)
-			.mockRejectedValueOnce(new ModelAccessError("Access denied"));
+			.mockRejectedValueOnce(new Error("Access denied"));
 		const installing = click("安装全部缺失模型");
 		await vi.waitFor(() => expect(mock.ensure).toHaveBeenCalledTimes(1));
 		await click("安装智能分镜");
@@ -505,26 +498,21 @@ describe("Local Models menu", () => {
 		const options = mock.show.mock.calls[0][1];
 		expect(options.detail).toContain("智能分镜 — 本地已验证");
 		expect(options.detail).toContain("照片与视频美体 — Access denied");
-		expect(options.detail).toContain("GitHub CLI");
+		expect(options.detail).toContain("QCUT_MODEL_ARCHIVES");
 		expect(options.message).toContain(mac ? "23 / 24" : "2 / 3");
 	});
 
 	it.each([
-		["1", "Offline: no verified local copy", "QCUT_MODEL_ARCHIVES"],
-		["0", "Keep QCUT_MODEL_CACHE outside Git worktrees", "QCUT_MODEL_CACHE"],
-		["0", "Model size or SHA-256 mismatch", "SHA-256"],
-	])("does not recommend signing in for %s / %s", async (mode, reason, expected) => {
-		vi.stubEnv("QCUT_MODEL_OFFLINE", mode);
-		try {
-			const { click } = menu();
-			mock.ensure.mockRejectedValueOnce(new Error(reason));
-			await click("Install Shot Detection");
-			const { detail } = mock.show.mock.calls[0][1];
-			expect(detail).toContain(expected);
-			expect(detail).not.toContain("GitHub CLI");
-		} finally {
-			vi.unstubAllEnvs();
-		}
+		["Not available: no verified local copy", "QCUT_MODEL_ARCHIVES"],
+		["Keep QCUT_MODEL_CACHE outside Git worktrees", "QCUT_MODEL_CACHE"],
+		["Model size or SHA-256 mismatch", "SHA-256"],
+	])("does not recommend signing in for %s", async (reason, expected) => {
+		const { click } = menu();
+		mock.ensure.mockRejectedValueOnce(new Error(reason));
+		await click("Install Shot Detection");
+		const { detail } = mock.show.mock.calls[0][1];
+		expect(detail).toContain(expected);
+		expect(detail).not.toContain("GitHub CLI");
 	});
 
 	it("reports generic errors for non-Error throws and can retry without a window", async () => {

@@ -224,7 +224,7 @@ function leftoverNote({
 	absent?: boolean;
 }): string {
 	const name = imported?.name ?? mediaId;
-	const removal = ` — "qcut editor:media:delete --project-id ${projectId} --media-id ${mediaId}" removes it`;
+	const removal = ` — "offcut editor:media:delete --project-id ${projectId} --media-id ${mediaId}" removes it`;
 	if (absent) {
 		return (
 			"; the editor found no media to remove for the file this command" +

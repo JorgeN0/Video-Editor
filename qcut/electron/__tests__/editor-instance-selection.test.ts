@@ -37,13 +37,13 @@ afterEach(() => {
 	}
 });
 
-describe("QCut instance selection", () => {
+describe("Offcut instance selection", () => {
 	it("discovers the installed and dev instances concurrently", async () => {
 		const stateDir = mkdtempSync(join(tmpdir(), "qcut-instances-"));
 		tempDirs.push(stateDir);
 		const fetchImpl = vi.fn(async (url: string | URL) => {
 			const port = new URL(String(url)).port;
-			if (port !== "8765" && port !== "8878") {
+			if (port !== "8795" && port !== "8898") {
 				throw new Error("offline");
 			}
 			return new Response(
@@ -61,8 +61,8 @@ describe("QCut instance selection", () => {
 			timeoutMs: 50,
 		});
 
-		expect(instances.map((instance) => instance.port)).toEqual([8765, 8878]);
-		expect(instances[1].appVersion).toBe("test-8878");
+		expect(instances.map((instance) => instance.port)).toEqual([8795, 8898]);
+		expect(instances[1].appVersion).toBe("test-8898");
 	});
 
 	it("probes ports published by running editors with their bearer token", async () => {
@@ -95,7 +95,7 @@ describe("QCut instance selection", () => {
 
 		expect(instances.map((instance) => instance.port)).toEqual([9123]);
 		expect(authorizationByPort.get("9123")).toBe("Bearer published-token");
-		expect(authorizationByPort.get("8765")).toBeUndefined();
+		expect(authorizationByPort.get("8795")).toBeUndefined();
 	});
 
 	it("fails fast when multiple instances are live and none is selected", async () => {
@@ -106,7 +106,7 @@ describe("QCut instance selection", () => {
 			"fetch",
 			vi.fn(async (url: string | URL) => {
 				const port = new URL(String(url)).port;
-				if (port === "8765" || port === "8878") {
+				if (port === "8795" || port === "8898") {
 					return new Response(JSON.stringify({ status: "ok" }), {
 						status: 200,
 					});
@@ -117,7 +117,7 @@ describe("QCut instance selection", () => {
 
 		await expect(
 			resolveEditorInstance(options("editor:health", stateDir))
-		).rejects.toThrow("Multiple QCut instances");
+		).rejects.toThrow("Multiple Offcut instances");
 	});
 
 	it("persists instances use for following commands and named sessions", async () => {
@@ -126,7 +126,7 @@ describe("QCut instance selection", () => {
 		vi.stubGlobal(
 			"fetch",
 			vi.fn(async (url: string | URL) => {
-				if (new URL(String(url)).port === "8878") {
+				if (new URL(String(url)).port === "8898") {
 					return new Response(JSON.stringify({ status: "ok" }), {
 						status: 200,
 					});
@@ -136,7 +136,7 @@ describe("QCut instance selection", () => {
 		);
 
 		const selected = await handleInstancesCommand(
-			options("instances-use", stateDir, { port: "8878" })
+			options("instances-use", stateDir, { port: "8898" })
 		);
 		const resolved = await resolveEditorInstance(
 			options("editor:health", stateDir)
@@ -145,15 +145,15 @@ describe("QCut instance selection", () => {
 		expect(selected.success).toBe(true);
 		expect(selected.data).toEqual(
 			expect.objectContaining({
-				instance: expect.objectContaining({ port: 8878, selected: true }),
+				instance: expect.objectContaining({ port: 8898, selected: true }),
 			})
 		);
 		expect(resolved).toEqual(
-			expect.objectContaining({ port: "8878", source: "instances use" })
+			expect.objectContaining({ port: "8898", source: "instances use" })
 		);
 		const persisted = JSON.parse(
 			readFileSync(join(stateDir, "selected-instance.json"), "utf8")
 		);
-		expect(persisted.port).toBe(8878);
+		expect(persisted.port).toBe(8898);
 	});
 });

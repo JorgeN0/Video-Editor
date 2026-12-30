@@ -9,6 +9,7 @@
  * lose its colour too.
  */
 
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -23,10 +24,7 @@ import {
 import type { ExportSegment } from "../claude/handlers/claude-export-handler/types";
 import { DEFAULT_VIDEO_COLOR_SETTINGS } from "../ffmpeg/color-settings";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 const tempDir = path.resolve(
 	__dirname,
 	"../../.tmp/media-overlay-adjustment-test"

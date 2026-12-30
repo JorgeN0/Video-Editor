@@ -9,26 +9,10 @@ import { describe, expect, it } from "vitest";
  * `:projectId` route without the check fails this test.
  */
 const EXEMPT: Record<string, string> = {
-	"POST /api/claude/analyze/:projectId": "reads media files by project id",
-	"POST /api/claude/transcribe/:projectId": "reads media files by project id",
-	"POST /api/claude/transcribe/:projectId/start": "job over media files",
-	"POST /api/claude/transcribe/:projectId/jobs/:jobId/cancel": "job id scoped",
 	"POST /api/claude/analyze/:projectId/scenes": "reads media files",
-	"POST /api/claude/analyze/:projectId/frames": "reads media files",
 	"POST /api/claude/analyze/:projectId/fillers": "reads media files",
 	"POST /api/claude/analyze/:projectId/beats": "reads media files",
 	"POST /api/claude/analyze/:projectId/onset": "reads media files",
-	"POST /api/claude/analyze/:projectId/suggest-cuts": "reads media files",
-	"POST /api/claude/analyze/:projectId/suggest-cuts/start":
-		"job over media files",
-	"POST /api/claude/analyze/:projectId/suggest-cuts/jobs/:jobId/cancel":
-		"job id scoped",
-	"POST /api/claude/timeline/:projectId/auto-edit/jobs/:jobId/cancel":
-		"job id scoped",
-	"POST /api/claude/generate/:projectId/start":
-		"writes into the project folder",
-	"POST /api/claude/generate/:projectId/jobs/:jobId/cancel": "job id scoped",
-	"POST /api/claude/search/:projectId/index": "indexes the project's media",
 	"POST /api/claude/media/:projectId/:mediaId/extract-frame":
 		"reads a media file",
 	"PATCH /api/claude/project/:projectId/settings":

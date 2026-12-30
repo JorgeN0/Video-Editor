@@ -1,7 +1,7 @@
 /**
  * Built-in Text Animation Components
  *
- * This module exports all built-in text animation components for QCut.
+ * This module exports all built-in text animation components for Offcut.
  * Each component includes a React component, Zod schema, and component definition.
  *
  * @module lib/remotion/built-in/text

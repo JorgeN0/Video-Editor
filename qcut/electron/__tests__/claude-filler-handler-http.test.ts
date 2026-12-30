@@ -41,16 +41,6 @@ vi.mock("electron-log", () => ({
 	log: vi.fn(),
 }));
 
-vi.mock("../api-key-handler", () => ({
-	getDecryptedApiKeys: vi.fn(async () => ({
-		falApiKey: "",
-		freesoundApiKey: "",
-		geminiApiKey: "",
-		openRouterApiKey: "",
-		anthropicApiKey: "",
-	})),
-}));
-
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
@@ -121,8 +111,7 @@ describe("claude-filler-handler (HTTP)", () => {
 		expect(result.totalSilenceTime).toBeGreaterThan(0);
 	});
 
-	it("uses tri-provider fallback (pattern when no API keys)", async () => {
-		// With no API keys configured, should fall back to pattern matching
+	it("flags hesitation sounds", async () => {
 		const result = await analyzeFillers("test-project", {
 			words: [
 				{ id: "word-0", text: "hmm", start: 0, end: 0.3, type: "word" },

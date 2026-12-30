@@ -709,9 +709,8 @@ All Electron code is 100% TypeScript:
 - `utility-process.ts` - Utility process management
 - `utility-pty-manager.ts` - Utility PTY manager
 
-**`electron/mcp/`** — MCP server (1 TS file + HTML apps):
-- `qcut-mcp-server.ts` - QCut MCP server
-- `apps/` - MCP app HTML interfaces (configure-media, export-settings, project-stats, wan-video)
+**`electron/mcp/`** — MCP server:
+- `connector/` - Assistant connector, built to `dist/assistant-connector/`
 
 **`electron/ai-pipeline-handler/`** — AI pipeline handler module (6 files):
 - `index.ts`, `auto-import.ts`, `command-builder.ts`

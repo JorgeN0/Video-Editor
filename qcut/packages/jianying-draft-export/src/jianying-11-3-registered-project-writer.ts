@@ -83,7 +83,7 @@ export async function writeJianying113RegisteredProjectContent({
 			failJianying113RegisteredProjectWriteback({
 				code: "WRITEBACK_ALREADY_RUNNING",
 				message:
-					"Another QCut Jianying writeback transaction is already running.",
+					"Another Offcut Jianying writeback transaction is already running.",
 			});
 		}
 		throw error;

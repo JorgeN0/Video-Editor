@@ -126,7 +126,7 @@ export async function loadLumiMaterial({
 	const profile = LUMI_PRESETS.find((p) => p.effectId === effectId);
 	const data = profile && (await verifiedMaterial({ profile, signal }));
 	if (!profile || !data)
-		throw new Error("Missing or invalid local QCut effect material.");
+		throw new Error("Missing or invalid local Offcut effect material.");
 	if (embeddedPlane(profile.clock)) {
 		const scene = sceneMaterial({
 			text: data.fragment.toString("utf8"),

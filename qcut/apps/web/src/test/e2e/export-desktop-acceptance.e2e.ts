@@ -160,7 +160,7 @@ for (const scenario of [
 				"--data",
 				JSON.stringify({
 					type: "text",
-					content: "QCut Export",
+					content: "Offcut Export",
 					startTime: 0,
 					duration: 3,
 					fontSize: 52,

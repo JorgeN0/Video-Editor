@@ -480,7 +480,7 @@ describe("Jianying 11.3 project export client", () => {
 		expect(api.chooseJianying113ProjectExportDirectory).not.toHaveBeenCalled();
 	});
 
-	it("does not commit if QCut changes while directories are selected", async () => {
+	it("does not commit if Offcut changes while directories are selected", async () => {
 		const { bytes, project } = fixture();
 		const api = bridge();
 		const verifySnapshotCurrent = vi.fn(async () => false);

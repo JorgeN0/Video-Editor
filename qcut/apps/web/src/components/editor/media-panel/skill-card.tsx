@@ -79,13 +79,6 @@ export function SkillCard({ skill, onDelete }: SkillCardProps) {
 		});
 	};
 
-	const handleRunWithOpenRouter = () => {
-		runSkill(skill.id, "openrouter");
-		toast.info(`Running "${skill.name}" with OpenRouter Agent`, {
-			description: "Switching to terminal...",
-		});
-	};
-
 	const handleRunWithClaude = () => {
 		runSkill(skill.id, "claude");
 		toast.info(`Running "${skill.name}" with Claude Code`, {
@@ -275,10 +268,6 @@ export function SkillCard({ skill, onDelete }: SkillCardProps) {
 							<DropdownMenuItem onClick={handleRunWithCodex}>
 								<Bot className="h-4 w-4 mr-2" />
 								Run with OpenAI Codex CLI
-							</DropdownMenuItem>
-							<DropdownMenuItem onClick={handleRunWithOpenRouter}>
-								<Bot className="h-4 w-4 mr-2" />
-								Run with OpenRouter Agent
 							</DropdownMenuItem>
 							<DropdownMenuItem onClick={handleRunWithGemini}>
 								<Sparkles className="h-4 w-4 mr-2" />

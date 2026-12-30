@@ -1,27 +1,13 @@
 import { useCallback, useEffect, useRef } from "react";
-import type {
-	AudioStemName,
-	MediaAudioSettings,
-	MediaElement,
-} from "@/types/timeline";
+import type { MediaAudioSettings, MediaElement } from "@/types/timeline";
 import type { MediaItem } from "@/stores/media/media-store-types";
+import { useMediaStore } from "@/stores/media/media-store";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 import { useProjectStore } from "@/stores/project-store";
-import {
-	convertClipVoice,
-	enhanceSpeechAudio,
-	separateAudioStems,
-} from "@/lib/audio/audio-ai-service";
-import type { RemoteAudioFile } from "@/lib/audio/audio-ai-service";
-import {
-	addQcutLocalAudioMedia,
-	addRemoteAudioMedia,
-	audioFileToFalUrl,
-	mediaItemToFalAudioUrl,
-} from "@/lib/audio/audio-ai-media";
 import { normalizeMediaAudioSettings } from "@/lib/audio/audio-properties";
 import { processQcutLocalDenoise } from "@/lib/audio/qcut-local-audio";
 import { platform } from "@qcut/platform-core";
+import type { QcutAudioProcessResult } from "../../../../../../../electron/qcut-audio-runtime-contract";
 
 type PersistSettings = ({
 	next,
@@ -32,51 +18,48 @@ type PersistSettings = ({
 }) => void;
 
 function message(error: unknown): string {
-	return error instanceof Error ? error.message : "Audio AI processing failed";
+	return error instanceof Error ? error.message : "Audio processing failed";
 }
 
-async function addSeparatedStemMedia({
-	stems,
+async function addQcutLocalAudioMedia({
 	projectId,
-	element,
+	result,
+	name,
 	duration,
+	metadata,
 	signal,
 }: {
-	stems: Partial<Record<AudioStemName, RemoteAudioFile>>;
 	projectId: string;
-	element: MediaElement;
+	result: QcutAudioProcessResult;
+	name: string;
 	duration: number;
+	metadata: Record<string, unknown>;
 	signal: AbortSignal;
-}): Promise<{
-	stemMediaIds: Partial<Record<AudioStemName, string>>;
-	stemGains: Partial<Record<AudioStemName, number>>;
-}> {
-	const entries = Object.entries(stems).filter(
-		(entry): entry is [AudioStemName, RemoteAudioFile] => entry[1] !== undefined
-	);
-	const added = await Promise.all(
-		entries.map(async ([stem, remote]) => {
-			const mediaId = await addRemoteAudioMedia({
-				projectId,
-				remote,
-				name: `${element.name}-${stem}.wav`,
-				duration,
-				metadata: {
-					source: "audio-stem-separation",
-					provider: "fal",
-					model: "fal-ai/demucs",
-					stem,
-					sourceMediaId: element.mediaId,
-				},
-				signal,
-			});
-			return [stem, mediaId] as const;
-		})
-	);
-	return {
-		stemMediaIds: Object.fromEntries(added),
-		stemGains: Object.fromEntries(added.map(([stem]) => [stem, 1] as const)),
-	};
+}): Promise<string> {
+	const data = await platform().files.readFile(result.outputPath);
+	if (signal.aborted) throw new Error("Audio processing was cancelled");
+	if (!data) throw new Error("Unable to read Offcut local audio result");
+	const fileName = name.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+/, "");
+	const file = new File([new Uint8Array(data)], fileName, {
+		type: "audio/flac",
+	});
+	return useMediaStore.getState().addMediaItem(projectId, {
+		name: fileName,
+		type: "audio",
+		file,
+		url: URL.createObjectURL(file),
+		localPath: result.outputPath,
+		isLocalFile: true,
+		duration,
+		metadata: {
+			...metadata,
+			provider: result.provider,
+			engine: result.engine,
+			cacheKey: result.cacheKey,
+			cacheHit: result.cacheHit,
+			sha256: result.sha256,
+		},
+	});
 }
 
 export function useAudioAiActions({
@@ -161,50 +144,25 @@ export function useAudioAiActions({
 			history: false,
 		});
 		try {
-			let processedMediaId: string;
-			if (platform().isElectron) {
-				const result = await processQcutLocalDenoise({
-					mediaItem: operation.mediaItem,
-					settings: current,
-					requestId: crypto.randomUUID(),
-					signal: operation.controller.signal,
-				});
-				if (!isCurrentOperation(operation)) return;
-				processedMediaId = await addQcutLocalAudioMedia({
-					projectId: operation.projectId,
-					result,
-					name: `${element.name}-qcut-denoised.flac`,
-					duration,
-					metadata: {
-						source: "audio-qcut-local-denoise",
-						model: "qcut-spectral-denoise-v1",
-						sourceMediaId: element.mediaId,
-					},
-					signal: operation.controller.signal,
-				});
-			} else {
-				const audioUrl = await mediaItemToFalAudioUrl({
-					mediaItem: operation.mediaItem,
-				});
-				const remote = await enhanceSpeechAudio({
-					audioUrl,
-					signal: operation.controller.signal,
-				});
-				if (!isCurrentOperation(operation)) return;
-				processedMediaId = await addRemoteAudioMedia({
-					projectId: operation.projectId,
-					remote,
-					name: `${element.name}-ai-denoised.wav`,
-					duration,
-					metadata: {
-						source: "audio-ai-denoise",
-						provider: "fal",
-						model: "fal-ai/deepfilternet3",
-						sourceMediaId: element.mediaId,
-					},
-					signal: operation.controller.signal,
-				});
-			}
+			const result = await processQcutLocalDenoise({
+				mediaItem: operation.mediaItem,
+				settings: current,
+				requestId: crypto.randomUUID(),
+				signal: operation.controller.signal,
+			});
+			if (!isCurrentOperation(operation)) return;
+			const processedMediaId = await addQcutLocalAudioMedia({
+				projectId: operation.projectId,
+				result,
+				name: `${element.name}-qcut-denoised.flac`,
+				duration,
+				metadata: {
+					source: "audio-qcut-local-denoise",
+					model: "qcut-spectral-denoise-v1",
+					sourceMediaId: element.mediaId,
+				},
+				signal: operation.controller.signal,
+			});
 			if (!isCurrentOperation(operation)) return;
 			const latest = latestSettings();
 			persistSettings({
@@ -250,355 +208,5 @@ export function useAudioAiActions({
 		persistSettings,
 	]);
 
-	const runSeparation = useCallback(async () => {
-		const operation = begin();
-		const current = latestSettings();
-		persistSettings({
-			next: {
-				...current,
-				separation: {
-					...current.separation,
-					enabled: true,
-					status: "processing",
-					error: undefined,
-				},
-			},
-			history: false,
-		});
-		try {
-			const audioUrl = await mediaItemToFalAudioUrl({
-				mediaItem: operation.mediaItem,
-			});
-			const stems = await separateAudioStems({
-				audioUrl,
-				signal: operation.controller.signal,
-			});
-			if (!isCurrentOperation(operation)) return;
-			const { stemMediaIds, stemGains } = await addSeparatedStemMedia({
-				stems,
-				projectId: operation.projectId,
-				element,
-				duration,
-				signal: operation.controller.signal,
-			});
-			if (!isCurrentOperation(operation)) return;
-			const latest = latestSettings();
-			persistSettings({
-				next: {
-					...latest,
-					separation: {
-						...latest.separation,
-						enabled: true,
-						status: "ready",
-						stemMediaIds,
-						stemGains,
-						error: undefined,
-					},
-				},
-				history: false,
-			});
-			finishOperation(operation);
-		} catch (error) {
-			if (!isCurrentOperation(operation)) return;
-			const latest = latestSettings();
-			persistSettings({
-				next: {
-					...latest,
-					separation: {
-						...latest.separation,
-						status: "error",
-						error: message(error),
-					},
-				},
-				history: false,
-			});
-			finishOperation(operation);
-			throw error;
-		}
-	}, [
-		begin,
-		duration,
-		element,
-		finishOperation,
-		isCurrentOperation,
-		latestSettings,
-		persistSettings,
-	]);
-
-	const runVoiceConversion = useCallback(
-		async ({
-			targetVoiceUrl,
-			targetVoiceFile,
-		}: {
-			targetVoiceUrl?: string;
-			targetVoiceFile?: File;
-		}) => {
-			const operation = begin();
-			const current = latestSettings();
-			persistSettings({
-				next: {
-					...current,
-					voiceConversion: {
-						...current.voiceConversion,
-						enabled: true,
-						status: "processing",
-						provider: "fal",
-						model: "fal-ai/chatterbox/speech-to-speech",
-						inputMediaId: element.mediaId,
-						sourceStem: undefined,
-						error: undefined,
-					},
-					cover: { ...current.cover, enabled: false },
-				},
-				history: false,
-			});
-			try {
-				const [sourceAudioUrl, uploadedTargetUrl] = await Promise.all([
-					mediaItemToFalAudioUrl({ mediaItem: operation.mediaItem }),
-					targetVoiceFile
-						? audioFileToFalUrl({ file: targetVoiceFile })
-						: Promise.resolve(undefined),
-				]);
-				const remote = await convertClipVoice({
-					sourceAudioUrl,
-					targetVoiceAudioUrl:
-						uploadedTargetUrl || targetVoiceUrl?.trim() || undefined,
-					signal: operation.controller.signal,
-				});
-				if (!isCurrentOperation(operation)) return;
-				const sourceMediaId = await addRemoteAudioMedia({
-					projectId: operation.projectId,
-					remote,
-					name: `${element.name}-voice-converted.wav`,
-					duration,
-					metadata: {
-						source: "audio-voice-conversion",
-						provider: "fal",
-						model: "fal-ai/chatterbox/speech-to-speech",
-						sourceMediaId: element.mediaId,
-					},
-					signal: operation.controller.signal,
-				});
-				if (!isCurrentOperation(operation)) return;
-				const latest = latestSettings();
-				persistSettings({
-					next: {
-						...latest,
-						voiceConversion: {
-							...latest.voiceConversion,
-							enabled: true,
-							status: "ready",
-							sourceMediaId,
-							provider: "fal",
-							model: "fal-ai/chatterbox/speech-to-speech",
-							inputMediaId: element.mediaId,
-							sourceStem: undefined,
-							error: undefined,
-						},
-					},
-					history: false,
-				});
-				finishOperation(operation);
-			} catch (error) {
-				if (!isCurrentOperation(operation)) return;
-				const latest = latestSettings();
-				persistSettings({
-					next: {
-						...latest,
-						voiceConversion: {
-							...latest.voiceConversion,
-							status: "error",
-							error: message(error),
-						},
-					},
-					history: false,
-				});
-				finishOperation(operation);
-				throw error;
-			}
-		},
-		[
-			begin,
-			duration,
-			element.mediaId,
-			element.name,
-			finishOperation,
-			isCurrentOperation,
-			latestSettings,
-			persistSettings,
-		]
-	);
-
-	const runCover = useCallback(
-		async ({
-			targetVoiceUrl,
-			targetVoiceFile,
-		}: {
-			targetVoiceUrl?: string;
-			targetVoiceFile?: File;
-		}) => {
-			const operation = begin();
-			const previous = latestSettings();
-			let stage: "separating" | "converting" = "separating";
-			persistSettings({
-				next: {
-					...previous,
-					separation: {
-						...previous.separation,
-						status: "processing",
-						error: undefined,
-					},
-					cover: {
-						...previous.cover,
-						enabled: false,
-						status: "separating",
-						error: undefined,
-					},
-				},
-				history: false,
-			});
-			try {
-				const targetVoicePromise = targetVoiceFile
-					? audioFileToFalUrl({ file: targetVoiceFile })
-					: Promise.resolve(undefined);
-				const sourceAudioUrl = await mediaItemToFalAudioUrl({
-					mediaItem: operation.mediaItem,
-				});
-				const [stems, uploadedTargetUrl] = await Promise.all([
-					separateAudioStems({
-						audioUrl: sourceAudioUrl,
-						signal: operation.controller.signal,
-					}),
-					targetVoicePromise,
-				]);
-				if (!stems.vocals) {
-					throw new Error("Voice separation did not return a vocal stem");
-				}
-				const { stemMediaIds, stemGains } = await addSeparatedStemMedia({
-					stems,
-					projectId: operation.projectId,
-					element,
-					duration,
-					signal: operation.controller.signal,
-				});
-				if (!isCurrentOperation(operation)) return;
-				stage = "converting";
-				const separated = latestSettings();
-				persistSettings({
-					next: {
-						...separated,
-						separation: {
-							...separated.separation,
-							enabled: true,
-							status: "ready",
-							stemMediaIds,
-							stemGains,
-							error: undefined,
-						},
-						cover: {
-							...separated.cover,
-							status: "converting",
-							error: undefined,
-						},
-					},
-					history: false,
-				});
-				const convertedVocal = await convertClipVoice({
-					sourceAudioUrl: stems.vocals.url,
-					targetVoiceAudioUrl:
-						uploadedTargetUrl || targetVoiceUrl?.trim() || undefined,
-					signal: operation.controller.signal,
-				});
-				if (!isCurrentOperation(operation)) return;
-				const convertedVocalMediaId = await addRemoteAudioMedia({
-					projectId: operation.projectId,
-					remote: convertedVocal,
-					name: `${element.name}-cover-vocals.wav`,
-					duration,
-					metadata: {
-						source: "audio-ai-cover-vocals",
-						provider: "fal",
-						model: "fal-ai/chatterbox/speech-to-speech",
-						sourceMediaId: element.mediaId,
-						inputVocalMediaId: stemMediaIds.vocals,
-					},
-					signal: operation.controller.signal,
-				});
-				if (!isCurrentOperation(operation)) return;
-				const latest = latestSettings();
-				persistSettings({
-					next: {
-						...latest,
-						separation: {
-							...latest.separation,
-							enabled: true,
-							status: "ready",
-							stemMediaIds,
-							stemGains,
-						},
-						voiceConversion: {
-							enabled: true,
-							status: "ready",
-							sourceMediaId: convertedVocalMediaId,
-							inputMediaId: stemMediaIds.vocals,
-							sourceStem: "vocals",
-							provider: "fal",
-							model: "fal-ai/chatterbox/speech-to-speech",
-						},
-						cover: {
-							enabled: true,
-							status: "ready",
-							convertedVocalMediaId,
-							targetVoiceLabel:
-								targetVoiceFile?.name ||
-								(targetVoiceUrl?.trim() ? "Voice URL" : "Default voice"),
-							provider: "fal",
-							model: "fal-ai/chatterbox/speech-to-speech",
-						},
-					},
-					history: false,
-				});
-				finishOperation(operation);
-			} catch (error) {
-				if (!isCurrentOperation(operation)) return;
-				const latest = latestSettings();
-				persistSettings({
-					next: {
-						...latest,
-						separation:
-							stage === "separating"
-								? {
-										...previous.separation,
-										status: "error",
-										error: message(error),
-									}
-								: latest.separation,
-						voiceConversion:
-							stage === "converting"
-								? previous.voiceConversion
-								: latest.voiceConversion,
-						cover: {
-							...previous.cover,
-							status: "error",
-							error: message(error),
-						},
-					},
-					history: false,
-				});
-				finishOperation(operation);
-				throw error;
-			}
-		},
-		[
-			begin,
-			duration,
-			element,
-			finishOperation,
-			isCurrentOperation,
-			latestSettings,
-			persistSettings,
-		]
-	);
-
-	return { runAiDenoise, runSeparation, runVoiceConversion, runCover };
+	return { runAiDenoise };
 }

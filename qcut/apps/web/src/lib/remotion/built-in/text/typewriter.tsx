@@ -173,7 +173,7 @@ export const Typewriter: React.FC<Partial<TypewriterProps>> = ({
 // ============================================================================
 
 /**
- * Typewriter component definition for QCut
+ * Typewriter component definition for Offcut
  */
 export const TypewriterDefinition: RemotionComponentDefinition = {
 	id: "built-in-typewriter",

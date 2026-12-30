@@ -1,6 +1,6 @@
 ---
 name: jianying-text-style-reference
-description: Trace Jianying (剪映专业版) decorative text and word-art cards from local ressdk catalog metadata to downloaded artistEffect packages, classify TextStyle versus InfoSticker, inspect gradients, textures, strokes, shadows, and SDF runtime dependencies, and plan clean-room QCut parity. Use for 剪映花字, 文字样式, 花字缓存, word art, decorative text, transparent text textures, effectStyle.json, SDFTextSystem, or questions about how a Jianying text style is stored and reproduced.
+description: Trace Jianying (剪映专业版) decorative text and word-art cards from local ressdk catalog metadata to downloaded artistEffect packages, classify TextStyle versus InfoSticker, inspect gradients, textures, strokes, shadows, and SDF runtime dependencies, and plan clean-room Offcut parity. Use for 剪映花字, 文字样式, 花字缓存, word art, decorative text, transparent text textures, effectStyle.json, SDFTextSystem, or questions about how a Jianying text style is stored and reproduced.
 ---
 
 # Jianying Text Style Reference
@@ -21,7 +21,7 @@ Follow `jianying-draft-binary-reference` for private ABI ownership evidence and
 verified private backup instead of creating another binary collection.
 
 Read [package-formats.md](references/package-formats.md) before interpreting an
-`effectStyle.json`, shader package, or QCut implementation gap.
+`effectStyle.json`, shader package, or Offcut implementation gap.
 
 ## Keep Evidence Private
 
@@ -31,8 +31,8 @@ Read [package-formats.md](references/package-formats.md) before interpreting an
   prefab data, and captures in a scratch directory outside the repository.
 - Never commit or redistribute Jianying assets. A `free` or `VIP` flag is
   product access state, not a redistribution license.
-- Record behavior, normalized parameters, equations, and original QCut code.
-  Use synthetic fixtures and QCut-owned or separately licensed visual assets.
+- Record behavior, normalized parameters, equations, and original Offcut code.
+  Use synthetic fixtures and Offcut-owned or separately licensed visual assets.
 
 ## Locate the Catalog Record
 
@@ -129,7 +129,7 @@ Route by type:
 |---|---|---|
 | `TextStyle` | Editable layered glyph appearance | Decode `effectStyle.json` |
 | `InfoSticker` | Runtime scene, commonly SDF text plus materials/shaders | Inspect dependencies; verify with the local oracle when available |
-| `ScriptInfoSticker` | Script-driven runtime package | Use the verified type-10 oracle; keep QCut application support separate |
+| `ScriptInfoSticker` | Script-driven runtime package | Use the verified type-10 oracle; keep Offcut application support separate |
 | `AmazingFeature` | Engine feature or opaque graph | Classify dependencies; do not guess semantics |
 
 Do not infer behavior from the package folder name, card title, or
@@ -157,7 +157,7 @@ scale, range, wrap, flip, and blend parameters. Resolve texture paths relative
 to the package only for local analysis.
 
 Render through a glyph alpha or SDF mask. A normal `TextStyle` does not imply a
-rectangular background; a visible thumbnail-colored rectangle in QCut usually
+rectangular background; a visible thumbnail-colored rectangle in Offcut usually
 means the preview image or texture was composited without the glyph mask.
 
 ## Handle Runtime Text Packages
@@ -178,7 +178,7 @@ Use the repository's independently written probe when private runtime evidence
 is needed. It reuses the durable local-only runtime at:
 
 ```text
-~/Library/Application Support/QCut/PrivateRuntimes/JianyingTransition/current
+~/Library/Application Support/Offcut/PrivateRuntimes/JianyingTransition/current
 ```
 
 Do not make another binary copy when that manifest passes. Never commit the
@@ -187,7 +187,7 @@ runtime, package, font, generated payload, or rendered frame.
 Render one real package with Jianying's host payload and type-3 text segment:
 
 ```bash
-JY_RUNTIME_ROOT="$HOME/Library/Application Support/QCut/PrivateRuntimes/JianyingTransition/current" \
+JY_RUNTIME_ROOT="$HOME/Library/Application Support/Offcut/PrivateRuntimes/JianyingTransition/current" \
   JY_TEXT_PACKAGE="$CACHE_ROOT/artistEffect/<resource-id>/<md5>" \
   JY_TEXT_OUTPUT="$SCRATCH/frame.rgba" \
   JY_TEXT_PAYLOAD_OUTPUT="$SCRATCH/payload.json" \
@@ -267,22 +267,22 @@ rich-text slots, edits only the copied `content.json`, and creates the type-10
 segment from that copy. It never mutates the Jianying cache. The app-less local
 matrix rendered visible transparent output for `25/25`, with all 25 hashes
 different from their default frames. Keep this as a private-adapter fallback,
-not as evidence that QCut's portable renderer supports `ScriptInfoSticker`.
+not as evidence that Offcut's portable renderer supports `ScriptInfoSticker`.
 
 Keep style-package and font-file coverage separate. This matrix varies the
 flower package while holding one known-good font constant. Use the font lab's
 own load, glyph, preview, and export audit before claiming every cached font file
-works in QCut.
+works in Offcut.
 
 Use this binary route only as a local oracle, optional private adapter, and
 regression reference. Runtime rendering proves pixel execution, not editable
-QCut semantics. The ABI is private and version-specific, and package assets are
-not redistributable. A shippable QCut feature must use QCut-owned code and
+Offcut semantics. The ABI is private and version-specific, and package assets are
+not redistributable. A shippable Offcut feature must use Offcut-owned code and
 licensed assets.
 
-## Reproduce in QCut
+## Reproduce in Offcut
 
-Inspect the current QCut boundary before editing:
+Inspect the current Offcut boundary before editing:
 
 ```bash
 rg -n "interface TextElement|ResolvedTextStyle|resolveTextStyle" \
@@ -303,7 +303,7 @@ Implement in this order:
 2. Preserve layer data and normalization without Jianying-owned files.
 3. Render solid and gradient glyph fills through the glyph mask.
 4. Add ordered multi-stroke and inner/outer shadow composition.
-5. Add QCut-owned texture fills with explicit mapping and wrapping semantics.
+5. Add Offcut-owned texture fills with explicit mapping and wrapping semantics.
 6. Add an SDF/WebGL path only for behavior that Canvas cannot reproduce.
 7. Verify transparent pixels, layer ordering, bounds, seek stability, preview,
    thumbnail, and export with synthetic fixtures.
@@ -321,7 +321,7 @@ For each researched card, retain:
 - decoded layers, parameter units, texture/runtime dependencies, and ambiguity;
 - same-text captures on transparent and high-contrast backgrounds;
 - runtime-oracle result, no-effect baseline hash, and fallback classification;
-- QCut capability gap, original implementation scope, tests, and asset provenance;
+- Offcut capability gap, original implementation scope, tests, and asset provenance;
 - confidence level and unresolved black boxes.
 
 Call a mapping proven only when catalog identity, local package identity, and

@@ -45,7 +45,7 @@ const props: BeautyLabResultsProps = {
 	candidate,
 	gain: 4,
 	nativeLabel: "Native renderer",
-	candidateLabel: "QCut renderer",
+	candidateLabel: "Offcut renderer",
 	locale: "en",
 };
 
@@ -137,12 +137,14 @@ describe("BeautyLabResults", () => {
 			)
 		).toBeVisible();
 		expect(
-			within(getFigure({ name: "Original → QCut renderer" })).getByText("2.667")
+			within(getFigure({ name: "Original → Offcut renderer" })).getByText(
+				"2.667"
+			)
 		).toBeVisible();
 		expect(
-			within(getFigure({ name: "Native renderer → QCut renderer" })).getByText(
-				"2.000"
-			)
+			within(
+				getFigure({ name: "Native renderer → Offcut renderer" })
+			).getByText("2.000")
 		).toBeVisible();
 		expect(screen.getByText("RGB x4")).toBeVisible();
 		expect(screen.queryByRole("button")).not.toBeInTheDocument();
@@ -175,12 +177,12 @@ describe("BeautyLabResults", () => {
 		{
 			slot: "input",
 			empty: "No input frame",
-			validPair: "Native renderer → QCut renderer",
+			validPair: "Native renderer → Offcut renderer",
 		},
 		{
 			slot: "native",
 			empty: "No native result",
-			validPair: "Original → QCut renderer",
+			validPair: "Original → Offcut renderer",
 		},
 		{
 			slot: "candidate",
@@ -244,12 +246,12 @@ describe("BeautyLabResults", () => {
 		flushComparisons();
 		for (const name of [
 			"Original → Native renderer",
-			"Original → QCut renderer",
+			"Original → Offcut renderer",
 		]) {
 			expect(within(getFigure({ name })).getByText("1 / 1")).toBeVisible();
 		}
 		const match = within(
-			getFigure({ name: "Native renderer → QCut renderer" })
+			getFigure({ name: "Native renderer → Offcut renderer" })
 		);
 		expect(match.getByText("0 / 1")).toBeVisible();
 		expect(match.getByText("0.000")).toBeVisible();
@@ -399,7 +401,7 @@ describe("BeautyLabResults", () => {
 		render(<BeautyLabResults {...props} candidate={invalid} />);
 		flushComparisons();
 		expect(screen.getByText("Invalid frame")).toBeVisible();
-		expect(screen.getAllByText(/^Missing:.*QCut renderer/)).toHaveLength(2);
+		expect(screen.getAllByText(/^Missing:.*Offcut renderer/)).toHaveLength(2);
 		expect(compare).toHaveBeenCalledTimes(1);
 		expect(createImageData.mock.calls.every(([width]) => width === 1)).toBe(
 			true
@@ -413,7 +415,7 @@ describe("BeautyLabResults", () => {
 		rerender(<BeautyLabResults {...props} candidate={null} />);
 		expect(screen.getAllByText("Changed")).toHaveLength(1);
 		expect(screen.getByText("No candidate result")).toBeVisible();
-		expect(screen.getAllByText(/^Missing:.*QCut renderer/)).toHaveLength(2);
+		expect(screen.getAllByText(/^Missing:.*Offcut renderer/)).toHaveLength(2);
 	});
 
 	it("cancels pending work and ignores callbacks that outlive their render", () => {
@@ -504,6 +506,6 @@ describe("BeautyLabResults", () => {
 		expect(screen.getByText("暂无原生结果")).toBeVisible();
 		expect(screen.getByText("暂无候选结果")).toBeVisible();
 		expect(screen.getByText("Native renderer")).toBeVisible();
-		expect(screen.getByText("QCut renderer")).toBeVisible();
+		expect(screen.getByText("Offcut renderer")).toBeVisible();
 	});
 });

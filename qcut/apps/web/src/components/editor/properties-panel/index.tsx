@@ -23,7 +23,6 @@ import {
 import { PanelTabs } from "./panel-tabs";
 import { useExportStore } from "@/stores/export-store";
 import { ExportPanelContent } from "./export-panel-content";
-import { SettingsView } from "./settings/settings-view";
 import { PanelView } from "@/types/panel";
 import { useEffectsStore } from "@/stores/ai/effects-store";
 import { EffectsProperties } from "./effects-properties";
@@ -288,8 +287,6 @@ export function PropertiesPanel() {
 			<div className="min-w-0 flex-1 overflow-auto">
 				{panelView === PanelView.EXPORT ? (
 					<ExportPanelContent />
-				) : panelView === PanelView.SETTINGS ? (
-					<SettingsView />
 				) : (
 					<ScrollArea className="h-full min-w-0 rounded-sm bg-panel">
 						{resolvedTransition ? (

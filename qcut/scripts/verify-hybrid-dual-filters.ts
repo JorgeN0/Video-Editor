@@ -37,7 +37,7 @@ if (rgba.some((value, index) => index % 4 === 3 && value !== 255))
 const runtime = await inspectJianyingFilterLocalRuntime();
 if (!runtime.status.offlineReady)
 	throw new Error(
-		"This verification requires the QCut private model and runtime snapshot."
+		"This verification requires the Offcut private model and runtime snapshot."
 	);
 const selected = HYBRID_DUAL_PROFILES.filter(
 	(profile) => !values.ids || values.ids.split(",").includes(profile.resourceId)

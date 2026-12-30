@@ -237,7 +237,7 @@ function normalizeTask({
 			Math.min(100, finiteNumber({ value: record.progress }) ?? 0)
 		),
 		message: interrupted
-			? "QCut 关闭时任务被中断，请重试。"
+			? "Offcut 关闭时任务被中断，请重试。"
 			: typeof record.message === "string"
 				? record.message.slice(0, 500)
 				: "",

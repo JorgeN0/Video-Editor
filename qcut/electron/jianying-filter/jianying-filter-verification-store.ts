@@ -75,7 +75,7 @@ interface VerificationStoreLock {
 }
 
 export function getJianyingFilterVerificationStorePath() {
-	return join(homedir(), ".qcut", "filter-lab", "verifications.json");
+	return join(homedir(), ".offcut", "filter-lab", "verifications.json");
 }
 
 function isRecord({ value }: { value: unknown }): boolean {

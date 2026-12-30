@@ -115,7 +115,7 @@ export async function prepareIndependentRuntime({
 		const binary = path.join(resources, "bin", TRANSITION_HOST);
 		await access(binary, constants.X_OK).catch((cause: unknown) => {
 			throw new Error(
-				"The bundled QCut transition renderer is missing or not executable.",
+				"The bundled Offcut transition renderer is missing or not executable.",
 				{ cause }
 			);
 		});
@@ -134,7 +134,7 @@ export async function prepareIndependentRuntime({
 		})
 		.catch((error: unknown) => {
 			throw new Error(
-				"Independent transition sources are missing from this QCut checkout.",
+				"Independent transition sources are missing from this Offcut checkout.",
 				{ cause: error }
 			);
 		});

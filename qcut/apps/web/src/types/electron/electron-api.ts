@@ -7,39 +7,27 @@
 
 import type { ElectronFileOps } from "./api-file-ops";
 import type { ElectronStorageOps } from "./api-storage";
-import type { ElectronSoundOps } from "./api-sounds";
 import type {
 	ElectronAudioOps,
 	ElectronVideoOps,
 	ElectronScreenRecordingOps,
 	ElectronScreenshotOps,
 } from "./api-audio-video";
-import type { ElectronTranscriptionOps } from "./api-transcription";
 import type { ElectronFFmpegOps } from "./api-ffmpeg";
 import type {
-	ElectronApiKeyOps,
 	ElectronShellOps,
 	ElectronAppMaintenanceOps,
-	ElectronGitHubOps,
-	ElectronFalOps,
 } from "./api-external";
-import type {
-	ElectronGeminiChatOps,
-	ElectronPtyOps,
-	ElectronMcpOps,
-} from "./api-gemini-pty-mcp";
+import type { ElectronPtyOps, ElectronMcpOps } from "./api-gemini-pty-mcp";
 import type { ElectronSkillsOps } from "./api-skills";
+import type { ElectronAssistantConnectOps } from "./api-assistant-connect";
 import type { ElectronClaudeOps } from "./api-claude";
 import type {
 	ElectronRemotionFolderOps,
 	ElectronRemotionOps,
 } from "./api-remotion";
 import type { ElectronHyperframesOps } from "./api-hyperframes";
-import type { ElectronMoyinOps } from "./api-moyin";
 import type { ElectronUpdateOps } from "./api-updates";
-import type { ElectronLicenseOps } from "./api-license";
-import type { ElectronPiAgentOps } from "./api-pi-agent";
-import type { ElectronYouTubeOps } from "./api-youtube";
 import type { ElectronWallpaperOps } from "./api-wallpapers";
 import type { ElectronJianyingDraftExportOps } from "./api-jianying-draft-export";
 import type { ElectronJianyingEffectOps } from "./api-jianying-effects";
@@ -59,13 +47,6 @@ import type { ElectronJianyingDraftImportOps } from "./api-jianying-draft-import
 import type { ElectronJianyingSameProfileWritebackOps } from "./api-jianying-same-profile-writeback";
 import type { ElectronJianyingProjectExportOps } from "./api-jianying-project-export";
 import type { ElectronPlanarTrackingStorageOps } from "./api-planar-tracking-storage";
-import type {
-	AIPipelineProgress,
-	AIPipelineGenerateOptions,
-	AIPipelineResult,
-	AIPipelineCostEstimate,
-	AIPipelineStatus,
-} from "./ai-pipeline";
 import type { MediaImportOptions, MediaImportResult } from "./media-import";
 import type {
 	ProjectFolderFileInfo,
@@ -75,31 +56,22 @@ import type {
 export interface ElectronAPI
 	extends ElectronFileOps,
 		ElectronStorageOps,
-		ElectronSoundOps,
 		ElectronAudioOps,
 		ElectronVideoOps,
 		ElectronScreenRecordingOps,
 		ElectronScreenshotOps,
-		ElectronTranscriptionOps,
 		ElectronFFmpegOps,
-		ElectronApiKeyOps,
 		ElectronShellOps,
 		ElectronAppMaintenanceOps,
-		ElectronGitHubOps,
-		ElectronFalOps,
-		ElectronGeminiChatOps,
 		ElectronPtyOps,
 		ElectronMcpOps,
 		ElectronSkillsOps,
+		ElectronAssistantConnectOps,
 		ElectronClaudeOps,
 		ElectronRemotionFolderOps,
 		ElectronRemotionOps,
 		ElectronHyperframesOps,
-		ElectronMoyinOps,
 		ElectronUpdateOps,
-		ElectronLicenseOps,
-		ElectronPiAgentOps,
-		ElectronYouTubeOps,
 		ElectronWallpaperOps,
 		ElectronPlanarTrackingStorageOps,
 		ElectronJianyingDraftExportOps,
@@ -121,14 +93,13 @@ export interface ElectronAPI
 		ElectronJianyingProjectExportOps {
 	// System info
 	platform: string;
-	aiStudio?: import("../../../../../electron/ai-studio/contract").AiStudioAPI;
 	isElectron: boolean;
 	jianyingCover?: import("../../../../../electron/jianying-cover/jianying-cover-contract").JianyingCoverAPI;
 
 	/** Date-based release version, e.g. "2026.07.26.5". */
 	getAppVersion?: () => Promise<string>;
 
-	/** Fired when the OS opens a video file with QCut ("Open With"). */
+	/** Fired when the OS opens a video file with Offcut ("Open With"). */
 	onOpenMediaFile?: (callback: (filePath: string) => void) => () => void;
 
 	/** Drains files opened before the renderer handler mounted. */
@@ -136,22 +107,6 @@ export interface ElectronAPI
 
 	// Generic IPC invoke method
 	invoke: (channel: string, ...args: unknown[]) => Promise<unknown>;
-
-	// AI Pipeline operations
-	aiPipeline?: {
-		check: () => Promise<{ available: boolean; error?: string }>;
-		status: () => Promise<AIPipelineStatus>;
-		generate: (options: AIPipelineGenerateOptions) => Promise<AIPipelineResult>;
-		listModels: () => Promise<AIPipelineResult>;
-		estimateCost: (
-			options: AIPipelineCostEstimate
-		) => Promise<AIPipelineResult>;
-		cancel: (sessionId: string) => Promise<{ success: boolean }>;
-		refresh: () => Promise<AIPipelineStatus>;
-		onProgress: (
-			callback: (progress: AIPipelineProgress) => void
-		) => () => void;
-	};
 
 	// Media Import operations
 	mediaImport?: {
@@ -198,55 +153,5 @@ export interface ElectronAPI
 	// Project JSON auto-sync
 	projectJson?: {
 		write: (projectId: string) => Promise<{ ok: boolean }>;
-	};
-
-	// Video semantic search
-	videoSearch?: {
-		search: (
-			projectId: string,
-			query: string,
-			options?: { topK?: number; minScore?: number; mediaFilter?: string[] }
-		) => Promise<{
-			results: Array<{
-				mediaId: string;
-				mediaName: string;
-				chunkIndex: number;
-				startTime: number;
-				endTime: number;
-				score: number;
-				thumbnailPath?: string;
-			}>;
-			error?: string;
-			message?: string;
-		}>;
-		indexMedia: (
-			projectId: string,
-			mediaId: string,
-			mediaPath: string,
-			mediaName: string,
-			totalDuration: number
-		) => Promise<{
-			status: string;
-			mediaId: string;
-			chunks?: number;
-			error?: string;
-		}>;
-		cancelIndexing: (projectId: string) => Promise<void>;
-		indexStatus: (projectId: string) => Promise<{ indexedMediaIds: string[] }>;
-		deleteIndex: (
-			projectId: string,
-			mediaId: string
-		) => Promise<{ ok: boolean }>;
-		providerStatus: () => Promise<{ name: string; available: boolean }>;
-		onIndexProgress: (
-			callback: (progress: {
-				phase: string;
-				current: number;
-				total: number;
-				mediaId?: string;
-				mediaName?: string;
-			}) => void
-		) => void;
-		removeListeners: () => void;
 	};
 }

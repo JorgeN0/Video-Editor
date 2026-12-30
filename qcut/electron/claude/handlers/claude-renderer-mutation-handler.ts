@@ -37,7 +37,7 @@ export async function requestRendererMutation<TPayload extends object>({
 	win: BrowserWindow;
 }): Promise<unknown> {
 	if (win.isDestroyed() || win.webContents.isDestroyed()) {
-		throw new Error("QCut main window is unavailable.");
+		throw new Error("Offcut main window is unavailable.");
 	}
 
 	return new Promise<unknown>((resolve, reject) => {

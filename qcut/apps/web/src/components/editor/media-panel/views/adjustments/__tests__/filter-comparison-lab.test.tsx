@@ -56,7 +56,7 @@ describe("filter comparison UI", () => {
 			expect.objectContaining({ width: 320, height: 180, intensity: 100 })
 		);
 		expect(compare.mock.calls[0][0].rgba).toHaveLength(320 * 180 * 4);
-		expect(screen.getByAltText("QCut Metal 输出")).toBeVisible();
+		expect(screen.getByAltText("Offcut Metal 输出")).toBeVisible();
 		expect(screen.getByText("0.1000")).toBeVisible();
 		fireEvent.change(screen.getByLabelText("C++ 计算阶段"), {
 			target: { value: "01-blur-x" },

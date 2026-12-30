@@ -53,7 +53,7 @@ function bridgeWithPlan({
 	} as unknown as JianyingDraftImportAPI;
 }
 
-describe("live QCut Jianying project import", () => {
+describe("live Offcut Jianying project import", () => {
 	it("reports that the desktop import bridge is unavailable", async () => {
 		await expect(
 			executeLiveQCutJianyingProjectImport({

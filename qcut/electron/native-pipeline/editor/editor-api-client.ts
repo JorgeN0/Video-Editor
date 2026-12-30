@@ -2,21 +2,18 @@
  * Editor API Client
  *
  * Shared HTTP client for proxying CLI commands to a running
- * QCut editor instance via its REST API at http://127.0.0.1:8765.
+ * Offcut editor instance via its REST API at http://127.0.0.1:8795.
  *
  * @module electron/native-pipeline/editor-api-client
  */
 
 import { describeRequestFailure } from "./editor-api-failure.js";
-import { noticeLastUpdate } from "./editor-update-notice.js";
-import { LAST_UPDATE_HEADER } from "../../update-notice.js";
 import type { CLIRunOptions } from "../cli/cli-runner/types.js";
 import { readClaudeInstanceInfo } from "../../claude/http/claude-api-token.js";
 import type {
 	ApiVersionInfo,
 	CapabilityManifest,
 } from "../../types/claude-api.js";
-import { getAdaptivePollInterval } from "../infra/api-caller.js";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -28,6 +25,13 @@ export interface EditorApiConfig {
 	timeout: number;
 	/** Skip per-request capability warning checks (saves ~1-2s in E2E flows) */
 	skipCapabilityCheck?: boolean;
+}
+
+/** Poll every 500ms for 10s, then every 2s until 30s, then every 4s. */
+function getAdaptivePollInterval(elapsedMs: number): number {
+	if (elapsedMs < 10_000) return 500;
+	if (elapsedMs < 30_000) return 2_000;
+	return 4_000;
 }
 
 /** EditorApiError class. */
@@ -120,14 +124,14 @@ export class EditorApiClient {
 
 	constructor(config?: Partial<EditorApiConfig>) {
 		this.config = {
-			baseUrl: config?.baseUrl ?? "http://127.0.0.1:8765",
+			baseUrl: config?.baseUrl ?? "http://127.0.0.1:8795",
 			token: config?.token,
 			timeout: config?.timeout ?? 30_000,
 			skipCapabilityCheck: config?.skipCapabilityCheck ?? false,
 		};
 	}
 
-	/** Check if the QCut editor HTTP server is reachable. */
+	/** Check if the Offcut editor HTTP server is reachable. */
 	async checkHealth(): Promise<boolean> {
 		try {
 			await this.get("/api/claude/health");
@@ -162,7 +166,7 @@ export class EditorApiClient {
 						this.warnOnce({
 							key: "capabilities:invalid-manifest",
 							message:
-								"[QCut CLI] Capability negotiation skipped: invalid manifest response.",
+								"[Offcut CLI] Capability negotiation skipped: invalid manifest response.",
 						});
 						return null;
 					}
@@ -176,19 +180,19 @@ export class EditorApiClient {
 						this.warnOnce({
 							key: "capabilities:unsupported-endpoint",
 							message:
-								"[QCut CLI] Capability negotiation endpoint not available; continuing without feature checks.",
+								"[Offcut CLI] Capability negotiation endpoint not available; continuing without feature checks.",
 						});
 						return null;
 					}
 					if (
 						error instanceof EditorApiError &&
-						error.message.includes("Cannot connect to QCut")
+						error.message.includes("Cannot connect to Offcut")
 					) {
 						return null;
 					}
 					this.warnOnce({
 						key: "capabilities:request-failed",
-						message: `[QCut CLI] Capability negotiation failed: ${
+						message: `[Offcut CLI] Capability negotiation failed: ${
 							error instanceof Error ? error.message : String(error)
 						}`,
 					});
@@ -215,11 +219,11 @@ export class EditorApiClient {
 		const requirement = `'${name}' ${minVersion}+`;
 		const nextStep = remediation?.trim()
 			? ` ${remediation.trim()}`
-			: " Update the running QCut editor and try again.";
+			: " Update the running Offcut editor and try again.";
 
 		if (!manifest) {
 			throw new EditorApiError(
-				`${feature} requires QCut capability ${requirement}, but the running editor did not provide a valid capability manifest.${nextStep}`
+				`${feature} requires Offcut capability ${requirement}, but the running editor did not provide a valid capability manifest.${nextStep}`
 			);
 		}
 
@@ -228,7 +232,7 @@ export class EditorApiClient {
 		);
 		if (!capability) {
 			throw new EditorApiError(
-				`${feature} requires QCut capability ${requirement}, but the running editor does not advertise it.${nextStep}`
+				`${feature} requires Offcut capability ${requirement}, but the running editor does not advertise it.${nextStep}`
 			);
 		}
 		if (!this.parseSemver({ value: minVersion })) {
@@ -241,7 +245,7 @@ export class EditorApiClient {
 			!this.parseSemver({ value: capability.version })
 		) {
 			throw new EditorApiError(
-				`${feature} requires QCut capability ${requirement}, but the running editor advertises an invalid version.${nextStep}`
+				`${feature} requires Offcut capability ${requirement}, but the running editor advertises an invalid version.${nextStep}`
 			);
 		}
 
@@ -249,7 +253,7 @@ export class EditorApiClient {
 			this.compareSemver({ left: capability.version, right: minVersion }) < 0
 		) {
 			throw new EditorApiError(
-				`${feature} requires QCut capability ${requirement}, but the running editor advertises ${capability.version}.${nextStep}`
+				`${feature} requires Offcut capability ${requirement}, but the running editor advertises ${capability.version}.${nextStep}`
 			);
 		}
 	}
@@ -345,7 +349,6 @@ export class EditorApiClient {
 			if (failure) throw new EditorApiError(failure);
 			throw new EditorApiError(`HTTP request failed for ${url}: ${msg}`);
 		}
-		noticeLastUpdate(response.headers?.get(LAST_UPDATE_HEADER));
 
 		if (!response.body) {
 			throw new EditorApiError("No response body for streaming request");
@@ -476,7 +479,6 @@ export class EditorApiClient {
 			}
 			throw new EditorApiError(`HTTP request failed for ${url}: ${msg}`);
 		}
-		noticeLastUpdate(response.headers?.get(LAST_UPDATE_HEADER));
 
 		if (!response.ok) {
 			const text = await response.text().catch(() => "");
@@ -631,7 +633,7 @@ export class EditorApiClient {
 			if (!capability) {
 				this.warnOnce({
 					key: `capability:missing:${requirement.name}`,
-					message: `[QCut CLI] Server does not advertise capability '${requirement.name}' for ${method} ${path}. Request may fail.`,
+					message: `[Offcut CLI] Server does not advertise capability '${requirement.name}' for ${method} ${path}. Request may fail.`,
 				});
 				return;
 			}
@@ -645,7 +647,7 @@ export class EditorApiClient {
 			) {
 				this.warnOnce({
 					key: `capability:version:${requirement.name}:${requirement.minVersion}`,
-					message: `[QCut CLI] Capability '${requirement.name}' is ${capability.version}; ${requirement.minVersion}+ recommended for ${method} ${path}.`,
+					message: `[Offcut CLI] Capability '${requirement.name}' is ${capability.version}; ${requirement.minVersion}+ recommended for ${method} ${path}.`,
 				});
 			}
 		} catch {
@@ -743,31 +745,13 @@ export class EditorApiClient {
 			if (path.startsWith("/api/claude/ui/")) {
 				return { name: "state.ui.panelSwitch" };
 			}
-			if (path.startsWith("/api/claude/moyin/")) {
-				return { name: "state.moyin.pipeline" };
-			}
 			if (path.startsWith("/api/claude/mcp/")) {
 				return { name: "events.mcpPreview" };
 			}
 			if (path.startsWith("/api/claude/diagnostics/")) {
 				return { name: "analysis.diagnostics" };
 			}
-			if (
-				path === "/api/claude/analyze/models" ||
-				path === "/api/claude/generate/models"
-			) {
-				return { name: "analysis.models" };
-			}
-			if (path.startsWith("/api/claude/transcribe/")) {
-				return { name: "analysis.transcription" };
-			}
-			if (path.startsWith("/api/claude/generate/")) {
-				return { name: "analysis.generate" };
-			}
 			if (path.startsWith("/api/claude/analyze/")) {
-				if (path.includes("/suggest-cuts")) {
-					return { name: "analysis.suggestCuts" };
-				}
 				return { name: "analysis.video" };
 			}
 			if (
@@ -967,8 +951,6 @@ export class EditorApiClient {
 			if (failure) throw new EditorApiError(failure);
 			throw new EditorApiError(`HTTP request failed for ${url}: ${msg}`);
 		}
-		// Said once per update: QCut changed under this CLI (N26).
-		noticeLastUpdate(response.headers?.get(LAST_UPDATE_HEADER));
 
 		let envelope: ApiEnvelope<T>;
 		try {
@@ -1059,7 +1041,7 @@ function discoverClaudeApiToken({
 /** Create an EditorApiClient from CLI options + environment variables. */
 export function createEditorClient(options: CLIRunOptions): EditorApiClient {
 	const host = options.host ?? process.env.QCUT_API_HOST ?? "127.0.0.1";
-	const port = options.port ?? process.env.QCUT_API_PORT ?? "8765";
+	const port = options.port ?? process.env.QCUT_API_PORT ?? "8795";
 	const token =
 		options.token ??
 		nonEmpty(process.env.QCUT_API_TOKEN) ??

@@ -1,6 +1,6 @@
 /**
  * Real muxer export of BT.709- and BT.601-tagged color-bar sources through
- * a QCut wipe seam, judged by the exported file's own color tags.
+ * an Offcut wipe seam, judged by the exported file's own color tags.
  *
  * WebCodecs fixes the stream's color tags when the encoder is configured,
  * but Chromium historically chose the RGB->Y'CbCr matrix per frame from

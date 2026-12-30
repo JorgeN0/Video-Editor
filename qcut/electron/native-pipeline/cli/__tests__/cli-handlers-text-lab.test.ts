@@ -10,7 +10,6 @@ import type {
 import {
 	handleTextLabAnimations,
 	handleTextLabFonts,
-	handleTextLabInstallFonts,
 	handleTextLabList,
 	handleTextLabRender,
 	type TextLabHandlerDependencies,
@@ -133,7 +132,7 @@ function baseOptions({
 }
 
 describe("text-lab CLI", () => {
-	test("separates a read-only private font search from the explicit installer", async () => {
+	test("searches local fonts read-only and has no installer", async () => {
 		const list = parseCliArgs([
 			"text-lab",
 			"fonts",
@@ -143,16 +142,13 @@ describe("text-lab CLI", () => {
 			"3",
 			"--json",
 		]);
-		const install = parseCliArgs(["text-lab", "install-fonts", "--json"]);
 		expect(list).toMatchObject({
 			command: "text-lab-fonts",
 			query: "楷体",
 			limit: 3,
 		});
-		expect(install).toMatchObject({ command: "text-lab-install-fonts" });
 		const directory = await mkdtemp(path.join(tmpdir(), "qcut-offline-fonts-"));
 		vi.stubEnv("QCUT_USER_DATA_DIR", directory);
-		vi.stubEnv("QCUT_FONT_OFFLINE", "1");
 		try {
 			const options = baseOptions({
 				command: "text-lab-fonts",
@@ -165,20 +161,12 @@ describe("text-lab CLI", () => {
 					total: 0,
 					matching: 0,
 					fonts: [],
-					privatePack: { cached: false },
 				},
 			});
 			expect(JSON.stringify(result)).not.toContain(directory);
 			await expect(
 				handleTextLabFonts({ ...options, limit: -1 })
 			).rejects.toThrow("--limit");
-			await expect(
-				handleTextLabInstallFonts(
-					{ ...options, command: "text-lab-install-fonts" },
-					vi.fn(),
-					new AbortController().signal
-				)
-			).rejects.toThrow("Offline");
 		} finally {
 			vi.unstubAllEnvs();
 			await rm(directory, { recursive: true, force: true });
@@ -206,7 +194,7 @@ describe("text-lab CLI", () => {
 			"--style",
 			"金色标题",
 			"--text",
-			"QCut",
+			"Offcut",
 			"--loop-animation",
 			"波浪",
 			"--font-size",
@@ -227,7 +215,7 @@ describe("text-lab CLI", () => {
 		expect(render).toMatchObject({
 			command: "text-lab-render",
 			style: "金色标题",
-			text: "QCut",
+			text: "Offcut",
 			loopAnimation: "波浪",
 			fontSize: 108,
 			output: "flower.webm",
@@ -292,7 +280,7 @@ describe("text-lab CLI", () => {
 				{
 					...baseOptions({ command: "text-lab-render", outputDir: directory }),
 					style: "金色标题",
-					text: "QCut 花字",
+					text: "Offcut 花字",
 					loopAnimation: "波浪",
 					fontSize: 108,
 					width: 1280,
@@ -306,7 +294,7 @@ describe("text-lab CLI", () => {
 			expect(result).toMatchObject({ success: true, outputPath: output });
 			expect(await readFile(output, "utf8")).toBe("transparent-frame");
 			expect(capturedRequest).toMatchObject({
-				content: "QCut 花字",
+				content: "Offcut 花字",
 				fontSize: 108,
 				canvasWidth: 1280,
 				canvasHeight: 720,

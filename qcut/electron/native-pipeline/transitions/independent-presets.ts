@@ -92,7 +92,7 @@ export function resolveIndependentTimelinePreset({
 }): IndependentPreset | undefined {
 	if (
 		presetId === "lab-quint-move-left" &&
-		// Only macOS packages currently ship the C++ host. Preserve portable QCut jobs elsewhere.
+		// Only macOS packages currently ship the C++ host. Preserve portable Offcut jobs elsewhere.
 		(!platform || platform === "darwin") &&
 		(!engine || engine === "qcut") &&
 		type === "push" &&

@@ -2,7 +2,7 @@
  * Editor API token — real Electron evidence.
  *
  * Launched without QCUT_API_TOKEN, the app mints a per-launch bearer token,
- * publishes it in `<XDG_STATE_HOME>/qcut-pipeline/instances/<port>.json`
+ * publishes it in `<XDG_STATE_HOME>/offcut-pipeline/instances/<port>.json`
  * (owner-only), and rejects unauthenticated or wrongly authenticated pointer
  * requests. The CLI, given only the port, discovers the token from that file,
  * and `instances list` probes the editor with it.
@@ -40,7 +40,7 @@ isolatedElectronTest.describe("Editor API token", () => {
 
 			const instancePath = resolve(
 				stateHome,
-				"qcut-pipeline",
+				"offcut-pipeline",
 				"instances",
 				`${apiPort}.json`
 			);

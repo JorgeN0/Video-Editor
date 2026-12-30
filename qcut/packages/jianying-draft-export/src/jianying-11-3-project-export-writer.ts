@@ -45,7 +45,7 @@ function sanitizeDraftName({ draftName }: { draftName: string }): string {
 		.replace(/\s+/gu, " ")
 		.trim()
 		.slice(0, 64);
-	return sanitized.length > 0 ? sanitized : "QCut-Jianying-Export";
+	return sanitized.length > 0 ? sanitized : "Offcut-Jianying-Export";
 }
 
 function isSameOrDescendant({

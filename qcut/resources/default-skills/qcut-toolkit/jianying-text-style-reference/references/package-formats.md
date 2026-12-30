@@ -7,7 +7,7 @@
 - [InfoSticker packages](#infosticker-packages)
 - [Verified runtime contract](#verified-runtime-contract)
 - [Transparent rendering](#transparent-rendering)
-- [QCut implementation boundary](#qcut-implementation-boundary)
+- [Offcut implementation boundary](#qcut-implementation-boundary)
 - [Evidence and tests](#evidence-and-tests)
 
 ## Catalog Records
@@ -137,7 +137,7 @@ render-target definitions
 other runtime components. Readable shader variants can reveal SDF fill,
 multiple outlines, inner line, gradients, texture mapping, and shadow passes.
 Use that evidence to describe the architecture and equations; do not copy the
-shader into QCut.
+shader into Offcut.
 
 Prefabs and materials can store required numeric parameters in binary form and
 can reference fonts or engine resources absent from the cache. Record every
@@ -201,7 +201,7 @@ fixtures.
 App-less evidence used only the 23-library private runtime with core UUID
 `D6342ECD-5432-33F0-A2AD-0C28F5699994`. The complete 25-package script matrix
 reproduced the same package hashes with the Jianying app Framework path removed.
-Keep this runtime as a local oracle. Do not bundle it or make the portable QCut
+Keep this runtime as a local oracle. Do not bundle it or make the portable Offcut
 renderer depend on the private ABI.
 
 Post-load script editing uses `bef_swing_segment_set_params` with the updated
@@ -210,7 +210,7 @@ sampled packages changed at two seconds, while three retained their default
 hash. A package can partially construct and render before a script exception,
 then lack the root/widget references required by its `setParameters` handler.
 
-The verified compatibility fallback is a package copy created under QCut's
+The verified compatibility fallback is a package copy created under Offcut's
 external research/evidence directory. Edit the copy's structured
 `content.json` before segment creation, preserve every rich-text slot, and
 distribute replacement code points across those slots so per-character
@@ -232,7 +232,7 @@ texture: texture(mappedGlyphCoordinates) * glyphCoverage
 ```
 
 Apply stroke and shadow coverage from expanded or blurred glyph masks. Keep any
-explicit text-background box as a separate QCut feature. Do not infer a box
+explicit text-background box as a separate Offcut feature. Do not infer a box
 from `cover_icon.png` or a source texture's opaque pixels.
 
 Test transparency with:
@@ -244,7 +244,7 @@ Test transparency with:
 - shadow-only pixels and texture alpha;
 - preview, thumbnail, and exported-frame comparisons.
 
-## QCut Implementation Boundary
+## Offcut Implementation Boundary
 
 The current flat style path resolves one fill color, one stroke, one shadow,
 one glow, and an optional background. Inspect these files before planning a
@@ -268,7 +268,7 @@ back to another renderer.
 Separate these concerns:
 
 - catalog metadata and search taxonomy;
-- QCut-owned visual resources and provenance;
+- Offcut-owned visual resources and provenance;
 - style normalization and migration;
 - glyph layout and masks;
 - layer evaluation and bounds;

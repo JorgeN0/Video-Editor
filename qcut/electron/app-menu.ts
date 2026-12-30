@@ -1,16 +1,11 @@
 /**
- * Application menu with a real Help section (Help Center, Feedback,
- * Keyboard Shortcuts, Quick Start). Standard roles keep every default
+ * Application menu with a real Help section (Keyboard Shortcuts, Quick
+ * Start). Standard roles keep every default
  * accelerator (copy/paste/undo/fullscreen) intact.
  */
 
-import { app, BrowserWindow, Menu, shell } from "electron";
+import { app, BrowserWindow, Menu } from "electron";
 import { localModelsMenu } from "./model-manager/menu.js";
-
-const HELP_CENTER_URL =
-	"https://github.com/Quriosity-agent/qcut/tree/master/docs";
-const FEEDBACK_URL = "https://github.com/Quriosity-agent/qcut/issues/new";
-const DISCORD_URL = "https://discord.gg/zmR9N35cjK";
 
 /** Events the renderer listens for on `window` (see apps/web components). */
 const OPEN_QUICK_START_EVENT = "qcut:open-quick-start";
@@ -105,25 +100,6 @@ export function setupApplicationMenu(): void {
 		{
 			role: "help",
 			submenu: [
-				{
-					label: "Help Center",
-					click: () => {
-						void shell.openExternal(HELP_CENTER_URL);
-					},
-				},
-				{
-					label: "Feedback",
-					click: () => {
-						void shell.openExternal(FEEDBACK_URL);
-					},
-				},
-				{
-					label: "Discord",
-					click: () => {
-						void shell.openExternal(DISCORD_URL);
-					},
-				},
-				{ type: "separator" },
 				{
 					label: "Keyboard Shortcuts",
 					click: dispatchRendererEvent(OPEN_KEYBOARD_SHORTCUTS_EVENT),

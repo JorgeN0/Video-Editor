@@ -1,5 +1,5 @@
 /**
- * Unit tests for `qcut record-daemon` utility command.
+ * Unit tests for `offcut record-daemon` utility command.
  */
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -115,7 +115,7 @@ describe("handleRecordDaemon --stop", () => {
 			() => undefined,
 			new AbortController().signal,
 			{
-				findExistingImpl: () => ({ pid: 42, port: 8765 }),
+				findExistingImpl: () => ({ pid: 42, port: 8795 }),
 				killImpl: (pid, signal) => {
 					killed.push({ pid, signal: signal as string });
 					if (signal === "SIGTERM") sigtermSent = true;
@@ -125,7 +125,7 @@ describe("handleRecordDaemon --stop", () => {
 		);
 		expect(result.success).toBe(true);
 		expect(killed).toEqual([{ pid: 42, signal: "SIGTERM" }]);
-		expect(result.data).toMatchObject({ stopped: true, pid: 42, port: 8765 });
+		expect(result.data).toMatchObject({ stopped: true, pid: 42, port: 8795 });
 	});
 
 	it("returns an error when kill throws", async () => {
@@ -137,7 +137,7 @@ describe("handleRecordDaemon --stop", () => {
 			() => undefined,
 			new AbortController().signal,
 			{
-				findExistingImpl: () => ({ pid: 42, port: 8765 }),
+				findExistingImpl: () => ({ pid: 42, port: 8795 }),
 				killImpl: () => {
 					throw new Error("EPERM");
 				},
@@ -161,7 +161,7 @@ describe("handleRecordDaemon --start", () => {
 			() => undefined,
 			new AbortController().signal,
 			{
-				findExistingImpl: () => ({ pid: 42, port: 8765 }),
+				findExistingImpl: () => ({ pid: 42, port: 8795 }),
 				launchImpl: async () => {
 					throw new Error("should not be called");
 				},
@@ -171,7 +171,7 @@ describe("handleRecordDaemon --start", () => {
 		expect(result.data).toMatchObject({
 			started: false,
 			pid: 42,
-			port: 8765,
+			port: 8795,
 		});
 	});
 
@@ -188,13 +188,13 @@ describe("handleRecordDaemon --start", () => {
 				findExistingImpl: () => null,
 				launchImpl: async () => {
 					spawned = true;
-					return { port: 8765 };
+					return { port: 8795 };
 				},
 			}
 		);
 		expect(spawned).toBe(true);
 		expect(result.success).toBe(true);
-		expect(result.data).toMatchObject({ started: true, port: 8765 });
+		expect(result.data).toMatchObject({ started: true, port: 8795 });
 	});
 
 	it("surfaces launch errors", async () => {

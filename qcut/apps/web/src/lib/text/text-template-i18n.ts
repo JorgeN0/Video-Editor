@@ -175,6 +175,10 @@ export function getLocalizedTextTemplateCategoryLabel({
 	category: Pick<TextTemplateCategory, "id" | "label">;
 	locale: AppLocale;
 }): string {
+	// Every template is local, so the "downloaded" shelf is shown as extra styles
+	if (category.id === "downloaded") {
+		return locale === "en" ? "More styles" : "更多样式";
+	}
 	return locale === "en"
 		? ENGLISH_CATEGORY_LABELS[category.id]
 		: category.label;
@@ -193,7 +197,10 @@ export function getLocalizedTextTemplateDefinition({
 	return {
 		...definition,
 		content: ENGLISH_CATEGORY_CONTENT[definition.category],
-		name: `${ENGLISH_CATEGORY_LABELS[definition.category]} ${variantLabel}`,
+		name:
+			definition.category === "downloaded"
+				? variantLabel
+				: `${ENGLISH_CATEGORY_LABELS[definition.category]} ${variantLabel}`,
 	};
 }
 

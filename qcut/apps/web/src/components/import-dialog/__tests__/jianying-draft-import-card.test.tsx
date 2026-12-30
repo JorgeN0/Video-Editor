@@ -192,7 +192,7 @@ describe("JianyingDraftImportCard", () => {
 		).toBeInTheDocument();
 		expect(
 			within(warning).getByText(
-				"QCut found 2 damaged recovery records and left them untouched. No project data was deleted from those records."
+				"Offcut found 2 damaged recovery records and left them untouched. No project data was deleted from those records."
 			)
 		).toBeInTheDocument();
 		expect(warning).not.toHaveTextContent("import-token");

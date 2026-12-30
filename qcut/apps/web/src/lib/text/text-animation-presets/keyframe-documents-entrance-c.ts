@@ -60,7 +60,7 @@ export const ENTRANCE_KEYFRAME_DOCUMENTS_C: Record<
 	// 剪映 逐字显影 (7038882772450021896), transcribed from its T-script Lua data
 	// tables. Custom per-char timing, not mode 0/1: char i's window runs from
 	// (i-1-0.7)*D/n to the END of the phase, so per-char durations shrink along
-	// the line while all chars land at scale 1 together at t=1; nearest QCut
+	// the line while all chars land at scale 1 together at t=1; nearest Offcut
 	// stagger model is staggerRatio 0.8 (starts spread over 80%, equal slots).
 	// Dropped: shader 'appear' develop wash on the block RT; per-char ease
 	// spread; per-char peak scale 1+((i/n)^0.25+0.2), ranging ~1.96.
@@ -385,7 +385,7 @@ export const ENTRANCE_KEYFRAME_DOCUMENTS_C: Record<
 	// tables. The live animation is the tween param list in updateAnim(), block-
 	// level only. Dropped: 4-pass glitch shader chain; dormant
 	// animate()/animateChar() tables; hard position/scale snaps are encoded as
-	// 0.001-apart key pairs; if QCut ever grows a hold flag these should beco.
+	// 0.001-apart key pairs; if Offcut ever grows a hold flag these should beco.
 	"screen-rush": {
 		sequence: { unit: "all", order: "forward", staggerRatio: 0 },
 		effect: {

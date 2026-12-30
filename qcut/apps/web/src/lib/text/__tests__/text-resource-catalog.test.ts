@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-	DEFAULT_TEXT_ASSET_REMOTE_BASE_URL,
 	buildTextTemplateResourcePackages,
 	getTextTemplateCatalogThumbnailUrl,
 	getTextTemplateResource,
@@ -34,7 +33,6 @@ function createDefinition({
 		stylePresetId: "clean-white",
 		keywords: [id, category, "text", "resource", "test"],
 		premium,
-		downloaded: false,
 		resource: withResource
 			? {
 					assetId: `asset-${id}`,
@@ -50,10 +48,7 @@ function createDefinition({
 }
 
 function isConcreteTextAssetUrl({ url }: { url: string }): boolean {
-	return (
-		url.startsWith("/text-assets/") ||
-		url.startsWith(`${DEFAULT_TEXT_ASSET_REMOTE_BASE_URL}/text-assets/`)
-	);
+	return url.startsWith("/text-assets/");
 }
 
 describe("text resource catalog", () => {
@@ -90,37 +85,20 @@ describe("text resource catalog", () => {
 			})
 		).toEqual({
 			thumbnailUrl:
-				"https://assets.qcut.app/text-assets/pack-a/poster@1/thumbnail.webp",
+				"/text-assets/pack-a/poster@1/thumbnail.webp",
 			sourceUrl:
-				"https://assets.qcut.app/text-assets/pack-a/poster@1/template.json",
+				"/text-assets/pack-a/poster@1/template.json",
 			packageUrl:
-				"https://assets.qcut.app/text-assets/pack-a/poster@1/template.qctext",
+				"/text-assets/pack-a/poster@1/template.qctext",
 			byteSize: 128 * 1024,
 			thumbnailByteSize: Math.round(128 * 1024 * 0.18),
 			sourceByteSize: 128 * 1024,
 			packageByteSize: 128 * 1024,
-			bundled: false,
-		});
-		expect(DEFAULT_TEXT_ASSET_REMOTE_BASE_URL).toBe("https://assets.qcut.app");
-		expect(
-			getTextTemplateResourceFiles({
-				definition: createDefinition({ id: "poster", packageId: "pack-a" }),
-				remoteBaseUrl: "https://cdn.example.test/assets/",
-			})
-		).toMatchObject({
-			thumbnailUrl:
-				"https://cdn.example.test/assets/text-assets/pack-a/poster@1/thumbnail.webp",
-			sourceUrl:
-				"https://cdn.example.test/assets/text-assets/pack-a/poster@1/template.json",
-			packageUrl:
-				"https://cdn.example.test/assets/text-assets/pack-a/poster@1/template.qctext",
 		});
 	});
 
-	it("resolves generated bundled file metadata for downloaded templates", () => {
-		const downloadedDefinition = TEXT_TEMPLATE_DEFINITIONS.find(
-			(definition) => definition.downloaded
-		);
+	it("resolves generated bundled file metadata", () => {
+		const downloadedDefinition = TEXT_TEMPLATE_DEFINITIONS[0];
 
 		expect(downloadedDefinition).toBeDefined();
 		expect(
@@ -135,7 +113,6 @@ describe("text resource catalog", () => {
 			packageUrl: expect.stringMatching(
 				/^\/text-assets\/.+\/template\.qctext$/
 			),
-			bundled: true,
 			thumbnailChecksumSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
 			sourceChecksumSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
 			packageChecksumSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
@@ -146,9 +123,9 @@ describe("text resource catalog", () => {
 		});
 	});
 
-	it("uses bundled generated files for not-downloaded templates when available", () => {
+	it("uses bundled generated files for other templates when available", () => {
 		const bundledDefinition = TEXT_TEMPLATE_DEFINITIONS.find(
-			(definition) => definition.category === "red" && !definition.downloaded
+			(definition) => definition.category === "red" && definition.variantId !== "plain"
 		);
 
 		expect(bundledDefinition).toBeDefined();
@@ -164,13 +141,12 @@ describe("text resource catalog", () => {
 			packageUrl: expect.stringMatching(
 				/^\/text-assets\/.+\/template\.qctext$/
 			),
-			bundled: true,
 		});
 	});
 
-	it("uses generated thumbnails for catalog cards before a template is downloaded", () => {
+	it("uses generated thumbnails for catalog cards before a template is used", () => {
 		const remoteDefinition = TEXT_TEMPLATE_DEFINITIONS.find(
-			(definition) => definition.category === "red" && !definition.downloaded
+			(definition) => definition.category === "red" && definition.variantId !== "plain"
 		);
 
 		expect(remoteDefinition).toBeDefined();
@@ -187,7 +163,6 @@ describe("text resource catalog", () => {
 			thumbnailUrl: expect.stringMatching(
 				/^\/text-assets\/.+\/thumbnail\.webp$/
 			),
-			bundled: true,
 		});
 	});
 
@@ -209,7 +184,6 @@ describe("text resource catalog", () => {
 				}
 			}
 
-			if (!files.bundled) continue;
 			if (
 				!files.thumbnailChecksumSha256 ||
 				!files.sourceChecksumSha256 ||

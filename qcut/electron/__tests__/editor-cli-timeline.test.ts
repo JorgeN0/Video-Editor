@@ -208,39 +208,6 @@ describe("Editing handlers — uncovered actions", () => {
 		globalThis.fetch = originalFetch;
 	});
 
-	describe("auto-edit-status", () => {
-		it("requires project-id and job-id", async () => {
-			const result = await handleTimelineEditingCommand(
-				client,
-				makeOpts({
-					command: "editor:editing:auto-edit-status",
-					projectId: "p1",
-				}),
-				noopProgress
-			);
-			expect(result.success).toBe(false);
-			expect(result.error).toContain("--job-id");
-		});
-
-		it("calls GET on auto-edit job endpoint", async () => {
-			mockRoute("GET", "/api/claude/timeline/p1/auto-edit/jobs/j1", {
-				success: true,
-				data: { status: "completed", progress: 100, edits: 5 },
-			});
-			const result = await handleTimelineEditingCommand(
-				client,
-				makeOpts({
-					command: "editor:editing:auto-edit-status",
-					projectId: "p1",
-					jobId: "j1",
-				}),
-				noopProgress
-			);
-			expect(result.success).toBe(true);
-			expect((result.data as { status: string }).status).toBe("completed");
-		});
-	});
-
 	describe("delete-range with ripple flags", () => {
 		it("sends ripple and crossTrackRipple in body", async () => {
 			mockRoute("DELETE", "/api/claude/timeline/p1/range", {

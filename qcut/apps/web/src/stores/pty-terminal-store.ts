@@ -1,11 +1,7 @@
 import { create } from "zustand";
 import { platform } from "@qcut/platform-core";
 import type { CliProvider } from "@/types/cli-provider";
-import {
-	CLI_PROVIDERS,
-	getDefaultOpenRouterModel,
-	getDefaultClaudeModel,
-} from "@/types/cli-provider";
+import { CLI_PROVIDERS, getDefaultClaudeModel } from "@/types/cli-provider";
 import type {
 	ConnectionStatus,
 	SessionState,
@@ -59,7 +55,6 @@ interface PtyTerminalState {
 	exitCode: number | null;
 	error: string | null;
 	cliProvider: CliProvider;
-	selectedModel: string | null;
 	selectedClaudeModel: string | null;
 	isGeminiMode: boolean;
 	activeSkill: import("./pty-session-types").ActiveSkillContext | null;
@@ -89,7 +84,6 @@ interface PtyTerminalActions {
 
 	// CLI provider management (active session)
 	setCliProvider: (provider: CliProvider) => void;
-	setSelectedModel: (modelId: string | null) => void;
 	setSelectedClaudeModel: (modelId: string | null) => void;
 
 	// Legacy mode management
@@ -174,6 +168,11 @@ function getProviderChangeLabel({
 	return generateSessionLabel(provider, otherSessions);
 }
 
+/** A stored provider that no longer exists falls back to Claude Code. */
+function resolveProvider(provider: CliProvider): CliProvider {
+	return provider in CLI_PROVIDERS ? provider : "claude";
+}
+
 function createDefaultSession(
 	provider: CliProvider,
 	label: string
@@ -184,7 +183,6 @@ function createDefaultSession(
 		exitCode: null,
 		error: null,
 		cliProvider: provider,
-		selectedModel: getDefaultOpenRouterModel(),
 		selectedClaudeModel: getDefaultClaudeModel(),
 		isGeminiMode: provider === "gemini",
 		activeSkill: null,
@@ -204,7 +202,6 @@ function flatFieldsFrom(
 	| "exitCode"
 	| "error"
 	| "cliProvider"
-	| "selectedModel"
 	| "selectedClaudeModel"
 	| "isGeminiMode"
 	| "activeSkill"
@@ -217,7 +214,6 @@ function flatFieldsFrom(
 			exitCode: null,
 			error: null,
 			cliProvider: "claude",
-			selectedModel: getDefaultOpenRouterModel(),
 			selectedClaudeModel: getDefaultClaudeModel(),
 			isGeminiMode: false,
 			activeSkill: null,
@@ -230,7 +226,6 @@ function flatFieldsFrom(
 		exitCode: session.exitCode,
 		error: session.error,
 		cliProvider: session.cliProvider,
-		selectedModel: session.selectedModel,
 		selectedClaudeModel: session.selectedClaudeModel,
 		isGeminiMode: session.isGeminiMode,
 		activeSkill: session.activeSkill,
@@ -281,21 +276,6 @@ function getConnectErrorMessage({
 	return message;
 }
 
-function buildSkillFilePath(
-	workingDirectory: string,
-	skillFolderName: string
-): string {
-	if (
-		skillFolderName.includes("..") ||
-		skillFolderName.includes("/") ||
-		skillFolderName.includes("\\")
-	) {
-		throw new Error("Invalid skill folder name");
-	}
-	const separator = workingDirectory.includes("\\") ? "\\" : "/";
-	return `${workingDirectory}${separator}skills${separator}${skillFolderName}${separator}Skill.md`;
-}
-
 // ============================================================================
 // Initial State
 // ============================================================================
@@ -318,7 +298,6 @@ const initialState: PtyTerminalState = {
 	exitCode: null,
 	error: null,
 	cliProvider: "claude",
-	selectedModel: getDefaultOpenRouterModel(),
 	selectedClaudeModel: getDefaultClaudeModel(),
 	isGeminiMode: false,
 	activeSkill: null,
@@ -371,12 +350,11 @@ export const usePtyTerminalStore = create<PtyTerminalStore>((set, get) => {
 				return state.activeSessionId ?? "";
 			}
 
-			const resolvedProvider = provider ?? state.cliProvider;
+			const resolvedProvider = resolveProvider(provider ?? state.cliProvider);
 			const tabId = generateTabId();
 			const label = generateSessionLabel(resolvedProvider, state.sessions);
 			const session = createDefaultSession(resolvedProvider, label);
 			// Inherit current flat fields (user may have set provider/model before creating a session)
-			session.selectedModel = state.selectedModel;
 			session.selectedClaudeModel = state.selectedClaudeModel;
 			session.activeSkill = state.activeSkill;
 			session.skillPromptSent = state.skillPromptSent;
@@ -488,8 +466,7 @@ export const usePtyTerminalStore = create<PtyTerminalStore>((set, get) => {
 				const currentSession = get().sessions.get(tabId);
 				if (!currentSession) return;
 
-				const { cliProvider, selectedModel, activeSkill, selectedClaudeModel } =
-					currentSession;
+				const { cliProvider, selectedClaudeModel } = currentSession;
 
 				const providerConfig = CLI_PROVIDERS[cliProvider];
 				let command: string | undefined;
@@ -498,39 +475,7 @@ export const usePtyTerminalStore = create<PtyTerminalStore>((set, get) => {
 				const resolvedCwd = options.cwd || workingDirectory || undefined;
 
 				// Build command based on provider
-				if (cliProvider === "openrouter") {
-					let apiKeysResult: Record<string, string>;
-					try {
-						apiKeysResult = await platform().apiKeys.get();
-					} catch {
-						setSession(tabId, {
-							status: "error",
-							error: "Failed to retrieve API keys. Please try again.",
-						});
-						return;
-					}
-					if (!apiKeysResult?.openRouterApiKey) {
-						setSession(tabId, {
-							status: "error",
-							error:
-								"OpenRouter API key not configured. Go to Settings > API Keys.",
-						});
-						return;
-					}
-					env.OPENROUTER_API_KEY = apiKeysResult.openRouterApiKey;
-					command = "npx open-codex --provider openrouter";
-					if (selectedModel) {
-						command += ` --model ${selectedModel}`;
-					}
-					if (activeSkill?.folderName && resolvedCwd) {
-						const skillFilePath = buildSkillFilePath(
-							resolvedCwd,
-							activeSkill.folderName
-						);
-						const escapedPath = escapeStringForShell(skillFilePath);
-						command += ` --project-doc "${escapedPath}"`;
-					}
-				} else if (cliProvider === "codex") {
+				if (cliProvider === "codex") {
 					command = providerConfig.command;
 					if (resolvedProjectId) {
 						env.QCUT_PROJECT_ID = resolvedProjectId;
@@ -538,17 +483,11 @@ export const usePtyTerminalStore = create<PtyTerminalStore>((set, get) => {
 					if (resolvedCwd) {
 						env.QCUT_PROJECT_ROOT = resolvedCwd;
 					}
-					env.QCUT_API_BASE_URL = "http://127.0.0.1:8765";
+					env.QCUT_API_BASE_URL = "http://127.0.0.1:8795";
 				} else if (cliProvider === "claude") {
-					try {
-						const claudeApiKeys = await platform().apiKeys.get();
-						if (claudeApiKeys?.anthropicApiKey) {
-							env.ANTHROPIC_API_KEY = claudeApiKeys.anthropicApiKey;
-						}
-					} catch {
-						// Continue without API key
-					}
-					command = "claude --dangerously-skip-permissions";
+					// Runs the user's own Claude Code with their own login. Never pass an API
+					// key here: Claude Code would bill the key instead of the subscription.
+					command = providerConfig.command;
 					if (selectedClaudeModel) {
 						command += ` --model ${selectedClaudeModel}`;
 					}
@@ -558,7 +497,7 @@ export const usePtyTerminalStore = create<PtyTerminalStore>((set, get) => {
 					if (resolvedCwd) {
 						env.QCUT_PROJECT_ROOT = resolvedCwd;
 					}
-					env.QCUT_API_BASE_URL = "http://127.0.0.1:8765";
+					env.QCUT_API_BASE_URL = "http://127.0.0.1:8795";
 				} else if (cliProvider === "gemini") {
 					command = providerConfig.command;
 				}
@@ -724,7 +663,8 @@ export const usePtyTerminalStore = create<PtyTerminalStore>((set, get) => {
 		},
 
 		// CLI provider management (active session, or flat fields if no session)
-		setCliProvider: (provider) => {
+		setCliProvider: (requested) => {
+			const provider = resolveProvider(requested);
 			const state = get();
 			if (state.activeSessionId) {
 				const session = state.sessions.get(state.activeSessionId);
@@ -749,14 +689,6 @@ export const usePtyTerminalStore = create<PtyTerminalStore>((set, get) => {
 				});
 			} else {
 				set({ cliProvider: provider, isGeminiMode: provider === "gemini" });
-			}
-		},
-
-		setSelectedModel: (modelId) => {
-			if (get().activeSessionId) {
-				setActiveSession({ selectedModel: modelId });
-			} else {
-				set({ selectedModel: modelId });
 			}
 		},
 

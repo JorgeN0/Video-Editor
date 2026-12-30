@@ -40,11 +40,6 @@ export interface CaptionTextHighlight {
 	kind: "normal" | "hotword" | "suspicious" | "filler";
 }
 
-export interface CaptionRewrite {
-	id: number;
-	text: string;
-}
-
 const FILLER_PATTERNS = [
 	/\b(um+|uh+|er+|ah+)\b/gi,
 	/\b(you know|kind of|sort of)\b/gi,
@@ -185,6 +180,16 @@ function getTokenHighlightKind({
 	return "normal";
 }
 
+/** Whether a single transcript word is a filler from the local list. */
+export function isFillerWord({ text }: { text: string }): boolean {
+	const word = text.replace(/[^\p{L}\p{N}'\s]/gu, "").trim();
+	if (!word) return false;
+	return FILLER_PATTERNS.some((pattern) => {
+		pattern.lastIndex = 0;
+		return pattern.exec(word)?.[0] === word;
+	});
+}
+
 function escapeRegExp(value: string): string {
 	return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -206,69 +211,6 @@ export function applyBatchReplace({
 		...segment,
 		text: segment.text.replace(pattern, rule.replace),
 	}));
-}
-
-export function applyCaptionRewrites({
-	rewrites,
-	segments,
-}: {
-	rewrites: CaptionRewrite[];
-	segments: TranscriptionSegment[];
-}): CaptionPostProcessResult {
-	const rewriteMap = new Map<number, string>();
-	for (const rewrite of rewrites) {
-		rewriteMap.set(rewrite.id, rewrite.text);
-	}
-
-	let changedCount = 0;
-	const nextSegments = segments.map((segment) => {
-		const nextText = rewriteMap.get(segment.id);
-		if (nextText === undefined || nextText === segment.text) return segment;
-		changedCount += 1;
-		return { ...segment, text: nextText };
-	});
-
-	return { segments: nextSegments, changedCount };
-}
-
-export function parseCaptionRewriteResponse({
-	content,
-}: {
-	content: string;
-}): CaptionRewrite[] {
-	const jsonText = extractJsonArray({ content });
-	const parsed: unknown = JSON.parse(jsonText);
-	if (!Array.isArray(parsed)) {
-		throw new Error("Caption rewrite response must be a JSON array");
-	}
-
-	return parsed.flatMap((item): CaptionRewrite[] => {
-		if (
-			typeof item === "object" &&
-			item !== null &&
-			"id" in item &&
-			"text" in item &&
-			typeof item.id === "number" &&
-			typeof item.text === "string"
-		) {
-			return [{ id: item.id, text: item.text }];
-		}
-
-		return [];
-	});
-}
-
-function extractJsonArray({ content }: { content: string }): string {
-	const fencedMatch = content.match(/```(?:json)?\s*([\s\S]*?)```/u);
-	if (fencedMatch?.[1]) return fencedMatch[1].trim();
-
-	const startIndex = content.indexOf("[");
-	const endIndex = content.lastIndexOf("]");
-	if (startIndex < 0 || endIndex <= startIndex) {
-		throw new Error("Caption rewrite response did not include JSON");
-	}
-
-	return content.slice(startIndex, endIndex + 1);
 }
 
 export function transformCaptionText({

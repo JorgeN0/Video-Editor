@@ -170,7 +170,7 @@ export interface EffectInstance {
 	/** Runtime range; omitted for legacy effects that cover their entire target clip. */
 	timelineRange?: EffectTimelineRange;
 	/**
-	 * Which renderer owns this effect. "qcut" (the default) uses QCut's own
+	 * Which renderer owns this effect. "qcut" (the default) uses Offcut's own
 	 * stages. Lab effects pin a package revision and keep their selected
 	 * renderer when the project is reopened.
 	 */

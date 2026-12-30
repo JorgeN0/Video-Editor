@@ -274,7 +274,7 @@ function collectStructureIssues({
 		if (!importedTrackIds.has(track.id)) {
 			issues.push({
 				code: "WRITEBACK_TRACK_ADDED",
-				message: `QCut track ${track.id} has no imported ${productLabel} owner.`,
+				message: `Offcut track ${track.id} has no imported ${productLabel} owner.`,
 				internalId: track.id,
 			});
 			continue;
@@ -283,7 +283,7 @@ function collectStructureIssues({
 			if (importedElementIds.has(element.id)) continue;
 			issues.push({
 				code: "WRITEBACK_SEGMENT_ADDED",
-				message: `QCut element ${element.id} has no imported ${productLabel} owner.`,
+				message: `Offcut element ${element.id} has no imported ${productLabel} owner.`,
 				internalId: element.id,
 			});
 		}
@@ -307,7 +307,7 @@ function toMicroseconds({
 			ok: false,
 			issue: {
 				code: "WRITEBACK_TIME_INVALID",
-				message: `QCut timing for ${semanticId} cannot be represented in integer microseconds.`,
+				message: `Offcut timing for ${semanticId} cannot be represented in integer microseconds.`,
 				semanticId,
 			},
 		};

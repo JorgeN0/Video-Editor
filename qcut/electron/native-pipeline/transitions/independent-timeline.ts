@@ -58,7 +58,7 @@ export async function renderIndependentTimeline({
 }) {
 	const { binary } = await prepareIndependentRuntime({ signal });
 	const settings = { width, height, fps, ffmpegPath };
-	onProgress({ stage: "decode", percent: 15, message: "解码 QCut 合成视频" });
+	onProgress({ stage: "decode", percent: 15, message: "解码 Offcut 合成视频" });
 	const { frameCount } = await publishTransition({
 		outputPath,
 		overwrite,
@@ -80,13 +80,13 @@ export async function renderIndependentTimeline({
 					onProgress({
 						stage: "render",
 						percent: 25 + Math.round((index / cuts.length) * 55),
-						message: `QCut C++ · ${cuts[index].preset.localizedName}`,
+						message: `Offcut C++ · ${cuts[index].preset.localizedName}`,
 					}),
 				onEncode: () =>
 					onProgress({
 						stage: "encode",
 						percent: 85,
-						message: "完成 QCut 转场编码",
+						message: "完成 Offcut 转场编码",
 					}),
 			}),
 	});

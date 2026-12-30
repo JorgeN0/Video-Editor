@@ -17,7 +17,7 @@ import { isolatedElectronTest as test } from "./helpers/isolated-electron-fixtur
  *   makes the export a renderer export, and an option only the native engine
  *   takes is refused by name instead of writing the file without it.
  *
- * It leaves no project folder in ~/Documents/QCut/Projects.
+ * It leaves no project folder in ~/Documents/Offcut/Projects.
  */
 
 /** The bundled FFmpeg of the machine the test runs on. */
@@ -197,7 +197,7 @@ async function exportedClip({
 	return { clip };
 }
 
-const PROJECTS_DIR = path.join(homedir(), "Documents", "QCut", "Projects");
+const PROJECTS_DIR = path.join(homedir(), "Documents", "Offcut", "Projects");
 
 /** Removes a folder; a failure is reported, not thrown over the test's own error. */
 function removeQuietly(folder: string): void {

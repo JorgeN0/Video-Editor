@@ -5,7 +5,7 @@ import {
 	resolveRequestedDisplay,
 } from "../window-sizing.js";
 
-describe("initial QCut window size", () => {
+describe("initial Offcut window size", () => {
 	it("keeps a full-HD capture surface when the display supports it", () => {
 		expect(
 			resolveInitialWindowSize({

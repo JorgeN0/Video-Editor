@@ -9,7 +9,7 @@
  * see. The fit therefore needs both, and this script produces the "real pixels"
  * half as a compact, committed, reproducible summary.
  *
- * Input frames are QCut's own test media. Output is a colour histogram, not
+ * Input frames are Offcut's own test media. Output is a colour histogram, not
  * imagery — quantised bins with pixel counts.
  *
  * Usage: bun run scripts/build-filter-colour-prior.ts <image-or-video>...

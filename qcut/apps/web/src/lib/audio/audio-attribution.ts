@@ -31,7 +31,7 @@ export function buildAudioAttribution({
 }
 
 /**
- * Whether the card should offer a credit line. CC0 and QCut's own tracks
+ * Whether the card should offer a credit line. CC0 and Offcut's own tracks
  * carry no attribution obligation, so offering one there is just noise.
  */
 export function requiresAttribution({

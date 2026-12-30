@@ -1,13 +1,13 @@
 /**
  * Auto-spawn helper for `editor:screen-recording:*` commands.
  *
- * Phase 2 of the dual-mode CLI recording plan — when the running QCut app
+ * Phase 2 of the dual-mode CLI recording plan — when the running Offcut app
  * is not reachable, transparently launch a hidden headless recorder so the
  * CLI works without the user having to open the app first.
  *
  * Scoped intentionally: only `editor:screen-recording:*` auto-spawns.
  * Other `editor:*` commands need an actual loaded project and must keep
- * failing (with the existing error message) when QCut is closed.
+ * failing (with the existing error message) when Offcut is closed.
  *
  * @module electron/native-pipeline/cli/auto-spawn-editor
  */
@@ -71,7 +71,7 @@ export async function ensureHeadlessDaemon(
 }
 
 /**
- * Lightweight "is QCut reachable on HTTP?" probe. Uses the health
+ * Lightweight "is Offcut reachable on HTTP?" probe. Uses the health
  * endpoint — the one `/api/claude/health` route that exists in both the
  * normal app build and the headless recorder utility process.
  */

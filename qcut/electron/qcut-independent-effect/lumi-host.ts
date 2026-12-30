@@ -110,10 +110,10 @@ async function resolveBinary() {
 	const location = await hostLocation();
 	if (!location)
 		throw new Error(
-			"The QCut GL effect helper is unavailable on this installation."
+			"The Offcut GL effect helper is unavailable on this installation."
 		);
 	if (location.file) return location.file;
-	if (!location.root) throw new Error("Missing QCut GL source.");
+	if (!location.root) throw new Error("Missing Offcut GL source.");
 	const dir = await mkdtemp(join(tmpdir(), "qcut-effect-gl-"));
 	try {
 		const file = await compileLumiHost({
@@ -137,7 +137,7 @@ async function probeAcceleration() {
 		case "software":
 			return false;
 		default:
-			throw new Error("Unknown QCut GL renderer.");
+			throw new Error("Unknown Offcut GL renderer.");
 	}
 }
 

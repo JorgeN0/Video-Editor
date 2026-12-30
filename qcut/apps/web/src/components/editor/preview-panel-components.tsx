@@ -27,6 +27,7 @@ import {
 import { useCallback, useState } from "react";
 import { platform } from "@qcut/platform-core";
 import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { useMcpAppStore } from "@/stores/mcp-app-store";
 import { useEditorStore } from "@/stores/editor/editor-store";
 import { useProjectStore } from "@/stores/project-store";
 import { useAspectRatio } from "@/hooks/media/use-aspect-ratio";
@@ -1073,6 +1074,7 @@ export function PreviewModeToggle({
 	onValueChange: (mode: string) => void;
 }) {
 	const { t } = useTranslation();
+	const hasMcpPage = useMcpAppStore((state) => Boolean(state.activeHtml));
 
 	return (
 		<ToggleGroup
@@ -1090,14 +1092,16 @@ export function PreviewModeToggle({
 				<MonitorPlay className="size-3" />
 				<span className="hidden sm:inline">{t("editor.preview.video")}</span>
 			</ToggleGroupItem>
-			<ToggleGroupItem
-				value="mcp"
-				aria-label={t("editor.preview.mcpLabel")}
-				className="px-2 py-1 text-xs gap-1"
-			>
-				<AppWindow className="size-3" />
-				<span className="hidden sm:inline">{t("editor.preview.mcp")}</span>
-			</ToggleGroupItem>
+			{hasMcpPage && (
+				<ToggleGroupItem
+					value="mcp"
+					aria-label={t("editor.preview.mcpLabel")}
+					className="px-2 py-1 text-xs gap-1"
+				>
+					<AppWindow className="size-3" />
+					<span className="hidden sm:inline">{t("editor.preview.mcp")}</span>
+				</ToggleGroupItem>
+			)}
 			<ToggleGroupItem
 				value="agent"
 				aria-label={t("editor.preview.agentLabel")}

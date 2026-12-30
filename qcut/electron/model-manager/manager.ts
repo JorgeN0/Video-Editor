@@ -6,7 +6,6 @@ import {
 	type ModelFeature,
 } from "./paths.js";
 import registry from "./registry.json";
-import { downloadAsset } from "./release.js";
 
 interface Model extends ModelEntry {
 	format: string;
@@ -120,15 +119,11 @@ export function packEntries({
 
 interface Options {
 	signal?: AbortSignal;
-	offline?: boolean;
 	environment?: NodeJS.ProcessEnv;
-	fetchAsset?: typeof downloadAsset;
 }
 
 export function modelSource({
 	environment = process.env,
-	offline = false,
-	fetchAsset = downloadAsset,
 	signal,
 }: Options) {
 	const archives = environment.QCUT_MODEL_ARCHIVES?.trim();
@@ -137,8 +132,6 @@ export function modelSource({
 	return {
 		cache: modelCacheRoot({ environment }),
 		archives,
-		offline: offline || environment.QCUT_MODEL_OFFLINE === "1",
-		fetchAsset,
 		signal,
 	};
 }

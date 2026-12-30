@@ -114,7 +114,7 @@ async function compileDevelopmentHost({
 			os.homedir(),
 			"Library",
 			"Caches",
-			"QCut",
+			"Offcut",
 			"jianying-portrait-adjustment-host",
 			version,
 			JIANYING_PORTRAIT_ADJUSTMENT_HOST_FILE_NAME

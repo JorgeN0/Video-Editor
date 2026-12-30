@@ -42,16 +42,8 @@ interface MediaIndexRequest {
 	sceneThreshold: number;
 	candidateDuration: number;
 	recursive: boolean;
-	semanticModel?: string;
 	signal?: AbortSignal;
 	onProgress?: (progress: IndexProgress) => void;
-	analyzeSemantics?: (options: {
-		path: string;
-		probe: MediaProbe;
-		sceneBoundaries: number[];
-		signal: AbortSignal;
-		onProgress: (percent: number, message: string) => void;
-	}) => Promise<SourceSemantics>;
 }
 
 function round({
@@ -453,32 +445,6 @@ async function indexSource({
 		height: SAMPLE_HEIGHT,
 	}).filter((sample) => sample.time <= probe.duration + 0.01);
 	const warnings: string[] = [];
-	let semantics: SourceSemantics | undefined;
-	if (request.analyzeSemantics) {
-		report({
-			stage: "semantic-analysis",
-			fraction: 0.58,
-			message: `Understanding ${filename}`,
-		});
-		try {
-			semantics = await request.analyzeSemantics({
-				path,
-				probe,
-				sceneBoundaries: boundaries,
-				signal: request.signal ?? new AbortController().signal,
-				onProgress: (percent, message) =>
-					report({
-						stage: "semantic-analysis",
-						fraction: 0.58 + (percent / 100) * 0.32,
-						message,
-					}),
-			});
-		} catch (error) {
-			warnings.push(
-				`Semantic analysis failed: ${error instanceof Error ? error.message : String(error)}`
-			);
-		}
-	}
 	const sourceId = `${slug({ value: filename })}-${fingerprint.slice(0, 8)}`;
 	const scenes = buildScenes({
 		sourceId,
@@ -487,7 +453,6 @@ async function indexSource({
 		samples,
 		candidateDuration: request.candidateDuration,
 		sampleFps: request.sampleFps,
-		semantics,
 	});
 	report({ stage: "indexed", fraction: 1, message: `Indexed ${filename}` });
 	return {
@@ -503,7 +468,6 @@ async function indexSource({
 		scenes,
 		stableRanges: scenes.flatMap((scene) => scene.stableRanges),
 		candidates: scenes.flatMap((scene) => scene.candidates),
-		semantics,
 		warnings,
 	};
 }
@@ -592,7 +556,6 @@ export async function createMediaIndex(
 			sceneThreshold: request.sceneThreshold,
 			candidateDuration: request.candidateDuration,
 			recursive: request.recursive,
-			semanticModel: request.semanticModel,
 		},
 		sources,
 		warnings,

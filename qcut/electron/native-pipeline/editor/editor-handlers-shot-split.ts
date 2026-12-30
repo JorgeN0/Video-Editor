@@ -100,8 +100,8 @@ async function waitForTimelineJob({
 			error.message.startsWith("Polling timed out")
 		) {
 			throw new FlagError(
-				`Waited ${Math.round(budgetMs / 1000)} s; the shot split is still running in QCut (jobId=${jobId}). ` +
-					`Follow it with: qcut editor timeline job-status --project-id ${projectId} --job-id ${jobId}`
+				`Waited ${Math.round(budgetMs / 1000)} s; the shot split is still running in Offcut (jobId=${jobId}). ` +
+					`Follow it with: offcut editor timeline job-status --project-id ${projectId} --job-id ${jobId}`
 			);
 		}
 		throw error;

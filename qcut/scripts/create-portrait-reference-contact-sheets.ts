@@ -92,7 +92,7 @@ async function createSheet({
 	}, Promise.resolve());
 	context.font = "13px Arial";
 	context.fillText(
-		"Jianying: UI JPEG crop. QCut: native-provider PNG at 600x900. These are not equal-resolution export parity tests.",
+		"Jianying: UI JPEG crop. Offcut: native-provider PNG at 600x900. These are not equal-resolution export parity tests.",
 		16,
 		canvas.height - 13
 	);
@@ -107,10 +107,10 @@ await createSheet({
 	name: "nose-position-before-after",
 	title: "Nose position: separate the classic and feature operators",
 	columns: [
-		"QCut neutral",
+		"Offcut neutral",
 		"Jianying reference",
-		"QCut classic: MoveNose",
-		"QCut current label: NosePosition",
+		"Offcut classic: MoveNose",
+		"Offcut current label: NosePosition",
 	],
 	rows: [
 		{
@@ -136,7 +136,7 @@ await createSheet({
 await createSheet({
 	name: "eyes-skin-reference",
 	title: "Single-slider comparison: matching regions, remaining strength gaps",
-	columns: ["QCut neutral", "Jianying reference", "QCut native provider"],
+	columns: ["Offcut neutral", "Jianying reference", "Offcut native provider"],
 	rows: [
 		{
 			label: "Enlarge eyes: 100",
@@ -167,7 +167,7 @@ await createSheet({
 await createSheet({
 	name: "nose-chin-reference",
 	title: "Unresolved calibration: size, contour and negative endpoint",
-	columns: ["QCut neutral", "Jianying reference", "QCut native provider"],
+	columns: ["Offcut neutral", "Jianying reference", "Offcut native provider"],
 	rows: [
 		{
 			label: "Nose size: -48 (not calibrated)",

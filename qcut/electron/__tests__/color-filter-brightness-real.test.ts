@@ -1,3 +1,4 @@
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -6,10 +7,7 @@ import { buildVideoColorFilter } from "../ffmpeg/color-filter";
 import { DEFAULT_VIDEO_COLOR_SETTINGS } from "../ffmpeg/color-settings";
 import { DEFAULT_VISUAL } from "../ffmpeg-video-transform";
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 const hasFfmpeg = fs.existsSync(ffmpegPath);
 
 /** Grey level after `filter`, measured on a flat frame through yuv420p. */

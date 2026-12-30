@@ -17,7 +17,7 @@ describe("Jianying text runtime discovery", () => {
 		).toEqual([
 			"/Applications/VideoFusion-macOS.app/Contents",
 			"/Users/tester/Applications/VideoFusion-macOS.app/Contents",
-			"/Users/tester/Library/Application Support/QCut/PrivateRuntimes/JianyingTransition/current",
+			"/Users/tester/Library/Application Support/Offcut/PrivateRuntimes/JianyingTransition/current",
 		]);
 	});
 

@@ -11,7 +11,7 @@ function sticker({
 		value: {
 			stickers: [
 				{
-					stickerId: "fluent-emoji:detective",
+					source: "/tmp/detective.png",
 					startTime: 2.25,
 					duration: 1.5,
 					x: 72,

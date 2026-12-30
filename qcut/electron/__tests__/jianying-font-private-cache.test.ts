@@ -33,8 +33,8 @@ afterEach(async () => {
 		roots.splice(0).map((root) => rm(root, { recursive: true, force: true }))
 	);
 });
-describe("QCut private font cache", () => {
-	it("stores fonts under the platform QCut user-data directory", async () => {
+describe("Offcut private font cache", () => {
+	it("stores fonts under the platform Offcut user-data directory", async () => {
 		const data = await fixture();
 		vi.stubEnv("QCUT_USER_DATA_DIR", data.root);
 		expect(jianyingPrivateFontRoot()).toBe(

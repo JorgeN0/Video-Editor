@@ -267,7 +267,7 @@ describe("Jianying filter package inspector", () => {
 		expect(JSON.stringify(result.get("tiled"))).not.toContain(cacheRoot);
 	});
 
-	it("inspects a QCut-managed package root after the primary cache", async () => {
+	it("inspects an Offcut-managed package root after the primary cache", async () => {
 		const primaryCacheRoot = await temporaryCache();
 		const managedCacheRoot = await temporaryCache();
 		await packageFile({

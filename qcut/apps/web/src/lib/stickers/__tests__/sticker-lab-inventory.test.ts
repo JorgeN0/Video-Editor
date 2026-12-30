@@ -29,7 +29,7 @@ function sha256({ filePath }: { filePath: string }): string {
 	return createHash("sha256").update(readFileSync(filePath)).digest("hex");
 }
 
-describe("QCut original sticker lab inventory", () => {
+describe("Offcut original sticker lab inventory", () => {
 	it("ships 42 categories with at least 10 distinct stickers each", () => {
 		const manifestText = readFileSync(MANIFEST_PATH, "utf8");
 		const catalog = parseLocalStickerManifest({ jsonText: manifestText });
@@ -80,7 +80,7 @@ describe("QCut original sticker lab inventory", () => {
 		expect(manifestText).not.toMatch(/jianying|剪映/i);
 	});
 
-	it("pins every source to the checked-in QCut original artwork", () => {
+	it("pins every source to the checked-in Offcut original artwork", () => {
 		const catalog = parseLocalStickerManifest({
 			jsonText: readFileSync(MANIFEST_PATH, "utf8"),
 		});

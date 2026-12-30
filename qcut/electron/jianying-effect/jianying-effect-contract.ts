@@ -48,7 +48,7 @@ export interface JianyingEffectDefinition {
 	defaultDurationMs: number;
 	adjustParameters: JianyingEffectAdjustParameter[];
 	access: JianyingEffectAccess;
-	/** False when the package needs CV models QCut cannot feed yet. */
+	/** False when the package needs CV models Offcut cannot feed yet. */
 	supported: boolean;
 	unsupportedReason?: string;
 	/**

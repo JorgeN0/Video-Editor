@@ -110,7 +110,7 @@ export function importCustomTimelineTemplates({
 		const template = parseTimelineTemplate({ value });
 		if (!template) throw new Error(`Template ${index + 1} is invalid`);
 		if (builtInIds.has(template.id)) {
-			throw new Error(`Template id ${template.id} is reserved by QCut`);
+			throw new Error(`Template id ${template.id} is reserved by Offcut`);
 		}
 		return template;
 	});

@@ -28,7 +28,7 @@ const CACHE_ROOT = path.join(
 	os.homedir(),
 	"Library",
 	"Caches",
-	"QCut",
+	"Offcut",
 	"person-cutout",
 	`v${CACHE_VERSION}`
 );

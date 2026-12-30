@@ -126,7 +126,7 @@ export function useBeautyLabIndependent({
 		try {
 			const api = window.electronAPI?.beautyLab;
 			if (!api?.renderIndependent)
-				throw new Error("Independent engine requires QCut Desktop");
+				throw new Error("Independent engine requires Offcut Desktop");
 			const result = await api.renderIndependent(request);
 			if (!mounted.current || token !== revision.current || current.cancelled)
 				return;

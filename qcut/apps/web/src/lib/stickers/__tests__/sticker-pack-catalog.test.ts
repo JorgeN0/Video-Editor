@@ -1,82 +1,37 @@
 import { describe, expect, it } from "vitest";
-import {
-	STICKER_STORE_PACKS,
-	canAccessStickerPack,
-} from "../sticker-pack-catalog";
+import { STICKER_STORE_PACKS } from "../sticker-pack-catalog";
 
 describe("sticker pack catalog", () => {
-	it("publishes complete free and animated premium packs", () => {
-		expect(STICKER_STORE_PACKS).toHaveLength(5);
+	it("publishes complete static and animated packs", () => {
+		expect(STICKER_STORE_PACKS).toHaveLength(4);
 		expect(
 			STICKER_STORE_PACKS.map((pack) => ({
 				id: pack.id,
 				items: pack.items.length,
 				animated: pack.animated,
-				accessTier: pack.accessTier,
 			}))
 		).toEqual([
 			{
 				id: "qcut-original-characters",
 				items: 288,
 				animated: false,
-				accessTier: "free",
 			},
 			{
 				id: "qcut-themed-creator",
 				items: 960,
 				animated: false,
-				accessTier: "free",
-			},
-			{
-				id: "fluent-creator-essentials",
-				items: 385,
-				animated: false,
-				accessTier: "free",
 			},
 			{
 				id: "qcut-motion-emphasis",
 				items: 12,
 				animated: true,
-				accessTier: "pro",
 			},
 			{
 				id: "qcut-motion-creator",
 				items: 12,
 				animated: true,
-				accessTier: "pro",
 			},
 		]);
-	});
-
-	it("requires an active Pro or Team license for premium packs", () => {
-		expect(
-			canAccessStickerPack({
-				accessTier: "free",
-				plan: undefined,
-				status: undefined,
-			})
-		).toBe(true);
-		expect(
-			canAccessStickerPack({
-				accessTier: "pro",
-				plan: "free",
-				status: "active",
-			})
-		).toBe(false);
-		expect(
-			canAccessStickerPack({
-				accessTier: "pro",
-				plan: "pro",
-				status: "expired",
-			})
-		).toBe(false);
-		expect(
-			canAccessStickerPack({
-				accessTier: "pro",
-				plan: "team",
-				status: "active",
-			})
-		).toBe(true);
 	});
 
 	it("declares install delivery and version metadata for every pack", () => {
@@ -99,12 +54,6 @@ describe("sticker pack catalog", () => {
 				delivery: "bundled",
 				id: "qcut-themed-creator",
 				version: 1,
-			},
-			{
-				builtIn: false,
-				delivery: "remote",
-				id: "fluent-creator-essentials",
-				version: 2,
 			},
 			{
 				builtIn: false,

@@ -76,7 +76,7 @@ function defaultPersistentFontCacheRoot() {
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"jianying-text-runtime",
 		"fonts"
 	);

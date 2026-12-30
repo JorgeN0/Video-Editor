@@ -42,7 +42,7 @@ const MAX_TIMELINE_SECONDS = 24 * 60 * 60;
 
 /**
  * Renders are written into scratch space, so the destination is confined to
- * the directories QCut itself uses — otherwise a renderer could name any path
+ * the directories Offcut itself uses — otherwise a renderer could name any path
  * and ffmpeg's -y would overwrite it.
  */
 function writableRoots(): string[] {
@@ -81,7 +81,7 @@ async function validateRenderRequest({
 		throw new Error("特效渲染输出不能覆盖输入。");
 	}
 	if (!isInsideWritableRoot({ target: request.outputPath })) {
-		throw new Error("特效渲染输出必须位于 QCut 的临时目录内。");
+		throw new Error("特效渲染输出必须位于 Offcut 的临时目录内。");
 	}
 	await access(request.inputPath, constants.R_OK).catch(() => {
 		throw new Error(`读取不到特效渲染输入：${request.inputPath}`);

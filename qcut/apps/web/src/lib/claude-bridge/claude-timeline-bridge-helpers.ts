@@ -307,7 +307,7 @@ export function normalizeClaudeTextAnimations({
 			? (value as Record<string, unknown>).schemaVersion
 			: undefined;
 		throw new Error(
-			`Unsupported QCut text animation schema version: ${String(schemaVersion)}`
+			`Unsupported Offcut text animation schema version: ${String(schemaVersion)}`
 		);
 	}
 	if (
@@ -315,7 +315,7 @@ export function normalizeClaudeTextAnimations({
 		!normalization.animation ||
 		normalization.issues.length > 0
 	) {
-		throw new Error("Invalid QCut text animation configuration");
+		throw new Error("Invalid Offcut text animation configuration");
 	}
 	return normalization.animation;
 }

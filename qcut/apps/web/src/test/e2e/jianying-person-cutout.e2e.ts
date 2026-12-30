@@ -210,7 +210,7 @@ interface CutoutHarnessWindow extends Omit<Window, "electronAPI"> {
 	};
 }
 
-test.describe("QCut local person cutout", () => {
+test.describe("Offcut local person cutout", () => {
 	test.setTimeout(180_000);
 	test.skip(!existsSync(sourcePath), "Real-person video fixture is missing");
 
@@ -303,7 +303,7 @@ test.describe("QCut local person cutout", () => {
 						(candidate) =>
 							candidate.metadata?.source === "qcut-local-person-cutout"
 					);
-				if (!item) throw new Error("QCut person cutout was not added");
+				if (!item) throw new Error("Offcut person cutout was not added");
 				const written = await harness.electronAPI.writeFile(
 					destination,
 					await item.file.arrayBuffer()
@@ -504,7 +504,7 @@ test.describe("QCut local person cutout", () => {
 							candidate.metadata?.source === "qcut-local-person-cutout"
 					);
 				const item = items.at(-1);
-				if (!item) throw new Error("Cached QCut person cutout was not added");
+				if (!item) throw new Error("Cached Offcut person cutout was not added");
 				return {
 					blendImplementation: item.metadata?.blendImplementation,
 					count: items.length,

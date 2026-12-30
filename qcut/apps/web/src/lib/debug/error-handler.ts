@@ -1,7 +1,7 @@
 import { toast } from "sonner";
 
 /**
- * Enhanced error handling system for QCut
+ * Enhanced error handling system for Offcut
  * Replaces scattered console.error calls with user-friendly notifications
  */
 
@@ -18,7 +18,6 @@ export const ErrorCategory = {
 	VALIDATION: "validation",
 	STORAGE: "storage",
 	MEDIA_PROCESSING: "media_processing",
-	AI_SERVICE: "ai_service",
 	EXPORT: "export",
 	AUTH: "auth",
 	UI: "ui",
@@ -85,13 +84,6 @@ const getUserFriendlyMessage = (
 				return "Video format not supported. Please try a different file.";
 			if (message.includes("memory"))
 				return "File too large to process. Please try a smaller file.";
-		}
-
-		if (context.category === ErrorCategory.AI_SERVICE) {
-			if (message.includes("API key"))
-				return "AI service configuration issue. Please check settings.";
-			if (message.includes("quota") || message.includes("limit"))
-				return "AI service usage limit reached. Please try again later.";
 		}
 
 		if (context.category === ErrorCategory.EXPORT) {
@@ -294,19 +286,6 @@ export const handleMediaProcessingError = (
 	});
 };
 
-export const handleAIServiceError = (
-	error: Error | unknown,
-	operation: string,
-	metadata?: Record<string, any>
-): ProcessedError => {
-	return handleError(error, {
-		operation,
-		category: ErrorCategory.AI_SERVICE,
-		severity: ErrorSeverity.MEDIUM,
-		metadata,
-	});
-};
-
 export const handleExportError = (
 	error: Error | unknown,
 	operation: string,
@@ -346,7 +325,6 @@ export const useErrorHandler = () => {
 		handleValidationError,
 		handleStorageError,
 		handleMediaProcessingError,
-		handleAIServiceError,
 		handleExportError,
 		withErrorHandling,
 		safeAsync,

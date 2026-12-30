@@ -1,17 +1,9 @@
-import {
-	DEFAULT_PRIVATE_STICKER_CATALOG_ID,
-	getPrivateStickerCatalogDefinition,
-	PRIVATE_STICKER_CATALOG_IDS,
-	type PrivateStickerCatalogId,
-} from "@qcut/editor-core/sticker-lab";
 import type {
 	LocalBridgeStickerCatalog,
 	LocalBridgeStickerReference,
 	LocalStickerCatalog,
 	LocalStickerCategory,
 	LocalStickerReference,
-	PrivateStickerCatalog,
-	PrivateStickerReference,
 	RemoteStickerCatalog,
 	RemoteStickerReference,
 } from "../../local-sticker-manifest";
@@ -73,6 +65,26 @@ export function createLocalBridgeStickerCatalog({
 			},
 		],
 	};
+}
+
+export function createLocalBridgeStickerCatalogs({
+	itemCount = 2,
+}: {
+	itemCount?: number;
+} = {}): LocalBridgeStickerCatalog[] {
+	return [1, 2, 3].map((batch) => {
+		const batchId = `jianying-batch-${batch}`;
+		const catalog = createLocalBridgeStickerCatalog({ batchId });
+		catalog.categories[0].items = Array.from(
+			{ length: itemCount },
+			(_, index) =>
+				createLocalBridgeStickerReference({
+					batchId,
+					id: `local-reference-${batch}-${index + 1}`,
+				})
+		);
+		return catalog;
+	});
 }
 
 export function createLocalStickerReference({
@@ -172,104 +184,6 @@ export function createRemoteStickerReference({
 			checksumSha256,
 		},
 	};
-}
-
-export function createPrivateStickerReference({
-	catalogId = DEFAULT_PRIVATE_STICKER_CATALOG_ID,
-	checksumSha256,
-	numericId,
-}: {
-	catalogId?: PrivateStickerCatalogId;
-	checksumSha256?: string;
-	numericId: string;
-}): PrivateStickerReference {
-	const catalogDefinition = getPrivateStickerCatalogDefinition({ catalogId });
-	if (!catalogDefinition) throw new Error(`Unknown test catalog: ${catalogId}`);
-	return {
-		id: numericId,
-		displayName: `参照贴纸 ${numericId}`,
-		fileName: `${numericId}-参照.gif`,
-		mimeType: "image/gif",
-		sourceKind: "preview-gif",
-		playback: {
-			kind: "animated",
-			frameCount: 8,
-			frameRate: 5,
-			cycleDuration: 1.6,
-			loop: true,
-		},
-		asset: {
-			kind: "supabase-storage",
-			objectKey: `${catalogDefinition.assetObjectPrefix}${numericId}.gif`,
-			byteSize: 4,
-			checksumSha256: checksumSha256 ?? numericId.padStart(64, "0"),
-		},
-	};
-}
-
-const PRIVATE_CATALOG_NUMERIC_IDS: Record<
-	PrivateStickerCatalogId,
-	readonly string[]
-> = {
-	"jianying-2026-07-31": [
-		"7437023238108105995",
-		"6911930254453984525",
-		"7437023238108105996",
-		"6911930254453984526",
-	],
-	"jianying-2026-08-01-batch-2": [
-		"7576165100781079870",
-		"7576165100781079871",
-		"7576165100781079872",
-		"7576165100781079873",
-	],
-	"jianying-2026-08-01-batch-3": [
-		"7613240652788239678",
-		"7613240652788239679",
-		"7613240652788239680",
-		"7613240652788239681",
-	],
-};
-
-export function createPrivateStickerCatalog({
-	catalogId = DEFAULT_PRIVATE_STICKER_CATALOG_ID,
-	itemCount = 2,
-}: {
-	catalogId?: PrivateStickerCatalogId;
-	itemCount?: number;
-} = {}): PrivateStickerCatalog {
-	const numericIds = PRIVATE_CATALOG_NUMERIC_IDS[catalogId];
-	if (itemCount > numericIds.length) {
-		throw new Error(
-			`Private sticker fixture supports at most ${numericIds.length}`
-		);
-	}
-	return {
-		version: 2,
-		catalogId,
-		categories: [
-			{
-				id: "hot",
-				label: "热门",
-				sourcePanel: "剪映贴纸面板 / 热门",
-				items: numericIds
-					.slice(0, itemCount)
-					.map((numericId) =>
-						createPrivateStickerReference({ catalogId, numericId })
-					),
-			},
-		],
-	};
-}
-
-export function createPrivateStickerCatalogs({
-	itemCount = 2,
-}: {
-	itemCount?: number;
-} = {}): PrivateStickerCatalog[] {
-	return PRIVATE_STICKER_CATALOG_IDS.map((catalogId) =>
-		createPrivateStickerCatalog({ catalogId, itemCount })
-	);
 }
 
 export function createRemoteStickerCatalog(): RemoteStickerCatalog {

@@ -78,7 +78,7 @@ test("indexes 520 local Jianying transitions with real lazy previews", async ({
 	await expect(view.getByText("526 个转场", { exact: true })).toBeVisible();
 	await expect(view.getByRole("tab", { name: /全部\s+526/ })).toBeVisible();
 	await expect(
-		view.getByRole("tab", { name: /QCut Shader\s+6/ })
+		view.getByRole("tab", { name: /Offcut Shader\s+6/ })
 	).toBeVisible();
 	const localSourceTab = view.getByRole("tab", {
 		name: /本机剪映\s+520/,

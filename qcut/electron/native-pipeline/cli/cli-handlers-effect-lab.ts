@@ -286,7 +286,7 @@ function resolveEffect({
 	if (exact.length === 1) return exact[0];
 	if (exact.length > 1) {
 		throw new Error(
-			`Effect selector is ambiguous: ${selector}. Use the QCut effect ID instead.`
+			`Effect selector is ambiguous: ${selector}. Use the Offcut effect ID instead.`
 		);
 	}
 	const partial = effects.filter((effect) =>

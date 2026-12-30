@@ -116,7 +116,8 @@ export async function runCapCut81SameProfileWriteback({
 		return {
 			ok: false,
 			reason: "prepare-blocked",
-			message: "The current QCut edits cannot be safely written to CapCut 8.1.",
+			message:
+				"The current Offcut edits cannot be safely written to CapCut 8.1.",
 			issues: prepared.issues,
 		};
 	}
@@ -127,7 +128,7 @@ export async function runCapCut81SameProfileWriteback({
 		return {
 			ok: false,
 			reason: "bridge-unavailable",
-			message: "Same-profile writeback requires the QCut desktop app.",
+			message: "Same-profile writeback requires the Offcut desktop app.",
 		};
 	}
 	const selected = await bridge.chooseCapCut81DraftDirectory();
@@ -147,7 +148,7 @@ export async function runCapCut81SameProfileWriteback({
 			ok: false,
 			reason: "qcut-state-changed",
 			message:
-				"The QCut project changed while the destination was selected. Review and retry the writeback.",
+				"The Offcut project changed while the destination was selected. Review and retry the writeback.",
 		};
 	}
 
@@ -189,7 +190,7 @@ export async function recoverCapCut81SameProfileWriteback({
 		return {
 			ok: false as const,
 			reason: "bridge-unavailable" as const,
-			message: "Same-profile recovery requires the QCut desktop app.",
+			message: "Same-profile recovery requires the Offcut desktop app.",
 		};
 	}
 	return bridge.recoverCapCut81Writeback({ selectionToken });

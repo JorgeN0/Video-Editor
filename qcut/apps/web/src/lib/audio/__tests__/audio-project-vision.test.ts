@@ -1,12 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { MediaItem } from "@/stores/media/media-store-types";
-import type { TimelineTrack } from "@/types/timeline";
 import {
 	AUDIO_RECOMMENDATION_VISION_METADATA_KEY,
-	analyzeProjectAudioVisuals,
 	audioVisionSourceSignature,
+	getAudioProjectVisionAnalysis,
 	parseAudioProjectVisionEvents,
-	type ProjectVideoAnalyzer,
 } from "../audio-project-vision";
 
 function videoMedia({
@@ -27,28 +25,6 @@ function videoMedia({
 	};
 }
 
-function timeline(): TimelineTrack[] {
-	return [
-		{
-			id: "main",
-			name: "Main",
-			type: "media",
-			elements: [
-				{
-					id: "clip-1",
-					type: "media",
-					mediaId: "video-1",
-					name: "Clip",
-					duration: 6,
-					startTime: 0,
-					trimStart: 0,
-					trimEnd: 0,
-				},
-			],
-		},
-	];
-}
-
 describe("audio project vision", () => {
 	it("parses fenced timeline JSON and normalizes event fields", () => {
 		expect(
@@ -66,59 +42,7 @@ describe("audio project vision", () => {
 		]);
 	});
 
-	it("analyzes referenced video once and persists structured metadata", async () => {
-		const mediaItem = videoMedia();
-		const analyzeVideo = vi.fn<ProjectVideoAnalyzer>(async () => ({
-			success: true,
-			json: {
-				events: [
-					{
-						start: 0,
-						end: 6,
-						label: "Snowy mountain travel scene",
-						tags: ["winter", "travel"],
-					},
-				],
-			},
-		}));
-		const updateMediaItem = vi.fn(async () => true);
-
-		await expect(
-			analyzeProjectAudioVisuals({
-				projectId: "project-1",
-				mediaItems: [mediaItem],
-				tracks: timeline(),
-				analyzeVideo,
-				updateMediaItem,
-				now: () => new Date("2026-07-17T00:00:00.000Z"),
-			})
-		).resolves.toEqual({ total: 1, analyzed: 1, cached: 0, eventCount: 1 });
-		expect(analyzeVideo).toHaveBeenCalledWith(
-			"project-1",
-			expect.objectContaining({
-				source: { type: "media", mediaId: "video-1" },
-				analysisType: "timeline",
-				format: "json",
-			})
-		);
-		expect(updateMediaItem).toHaveBeenCalledWith(
-			"project-1",
-			"video-1",
-			expect.objectContaining({
-				metadata: expect.objectContaining({
-					[AUDIO_RECOMMENDATION_VISION_METADATA_KEY]: expect.objectContaining({
-						version: 1,
-						analyzedAt: "2026-07-17T00:00:00.000Z",
-						events: [
-							expect.objectContaining({ label: "Snowy mountain travel scene" }),
-						],
-					}),
-				}),
-			})
-		);
-	});
-
-	it("reuses a valid cached analysis without spending another request", async () => {
+	it("reads a saved analysis while its source is unchanged", () => {
 		const base = videoMedia();
 		const mediaItem = videoMedia({
 			metadata: {
@@ -132,36 +56,14 @@ describe("audio project vision", () => {
 				},
 			},
 		});
-		const analyzeVideo = vi.fn<ProjectVideoAnalyzer>();
-		const updateMediaItem = vi.fn(async () => true);
 
-		await expect(
-			analyzeProjectAudioVisuals({
-				projectId: "project-1",
-				mediaItems: [mediaItem],
-				tracks: timeline(),
-				analyzeVideo,
-				updateMediaItem,
+		expect(getAudioProjectVisionAnalysis({ mediaItem })?.events).toHaveLength(
+			1
+		);
+		expect(
+			getAudioProjectVisionAnalysis({
+				mediaItem: { ...mediaItem, duration: 7 },
 			})
-		).resolves.toEqual({ total: 1, analyzed: 0, cached: 1, eventCount: 1 });
-		expect(analyzeVideo).not.toHaveBeenCalled();
-		expect(updateMediaItem).not.toHaveBeenCalled();
-	});
-
-	it("rejects successful provider responses that contain no scene events", async () => {
-		const analyzeVideo = vi.fn<ProjectVideoAnalyzer>(async () => ({
-			success: true,
-			markdown: "No timeline was returned",
-		}));
-
-		await expect(
-			analyzeProjectAudioVisuals({
-				projectId: "project-1",
-				mediaItems: [videoMedia()],
-				tracks: timeline(),
-				analyzeVideo,
-				updateMediaItem: vi.fn(async () => true),
-			})
-		).rejects.toThrow("returned no timeline events");
+		).toBeNull();
 	});
 });

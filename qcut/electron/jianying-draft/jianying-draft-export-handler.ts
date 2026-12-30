@@ -30,11 +30,11 @@ import {
 const MAX_ERROR_MESSAGE_LENGTH = 16_384;
 const MAX_ERROR_DETAIL_COUNT = 256;
 const CAPCUT_DRAFT_EXPORT_PATH_PARTS = [
-	"QCut",
+	"Offcut",
 	"Exports",
 	"CapCut Drafts",
 ] as const;
-const CAPCUT_ALLOWED_SOURCE_PATH_PARTS = ["QCut", "Projects"] as const;
+const CAPCUT_ALLOWED_SOURCE_PATH_PARTS = ["Offcut", "Projects"] as const;
 const CAPCUT_DRAFT_STORE_PATH_PARTS = [
 	"CapCut",
 	"User Data",
@@ -161,7 +161,9 @@ async function ensureDirectoryDefault({
 async function resolveTrustedFfprobePath(): Promise<string> {
 	const candidatePath = await getFFprobePath();
 	if (!isAbsolute(candidatePath)) {
-		throw new Error("QCut's FFprobe resolver did not return an absolute path.");
+		throw new Error(
+			"Offcut's FFprobe resolver did not return an absolute path."
+		);
 	}
 	return realpath(candidatePath);
 }

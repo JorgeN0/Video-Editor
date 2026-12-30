@@ -1,10 +1,10 @@
 /**
  * CLI ratio gate.
  *
- * `qcut editor:project:update-settings --ratio <name>` must land on the same
+ * `offcut editor:project:update-settings --ratio <name>` must land on the same
  * canvas size the preview ratio menu uses, so an agent picking "9:16" from the
  * terminal and an editor picking it from the menu end up in the same place.
- * This spec drives the real CLI against an isolated QCut instance and checks
+ * This spec drives the real CLI against an isolated Offcut instance and checks
  * the live editor state plus the menu's check mark.
  */
 

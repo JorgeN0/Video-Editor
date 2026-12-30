@@ -1,7 +1,7 @@
 /**
- * Which `qcut` command is running: the QCut version it was built from and
- * where it lives. `editor health` and `qcut update` compare it with the app,
- * because a command from another QCut install controls the app with the
+ * Which `offcut` command is running: the Offcut version it was built from and
+ * where it lives. `editor health` compares it with the app,
+ * because a command from another Offcut install controls the app with the
  * wrong set of commands.
  *
  * @module electron/native-pipeline/cli/cli-version
@@ -14,7 +14,7 @@ import { toReleaseVersion } from "../../update-version.js";
 export interface CliInstallInfo {
 	/** Release-style version ("2026.10.16.1"), or the package version as written. */
 	version: string;
-	/** The qcut package the command runs from, when one was found. */
+	/** The offcut package the command runs from, when one was found. */
 	packageDir?: string;
 	/** The running cli.js. */
 	scriptPath: string;
@@ -22,10 +22,10 @@ export interface CliInstallInfo {
 	bundledInApp: boolean;
 }
 
-const PACKAGE_NAME = "qcut";
+const PACKAGE_NAME = "offcut";
 const MAX_PARENT_DIRS = 6;
 
-/** The nearest enclosing `qcut` package: `dist/electron/...` in a checkout, the asar root in an app. */
+/** The nearest enclosing `offcut` package: `dist/electron/...` in a checkout, the asar root in an app. */
 export function findCliPackage({
 	startDir,
 }: {
@@ -91,5 +91,5 @@ export function describeVersionMismatch({
 	if (!appVersion || cliVersion === "unknown") return undefined;
 	const normalizedApp = toReleaseVersion({ packageVersion: appVersion });
 	if (normalizedApp === cliVersion) return undefined;
-	return `This qcut command (${cliVersion}, ${cliPath}) does not match QCut ${normalizedApp}; commands may be missing or behave differently. Run \`qcut cli install\` to use the command bundled with the app, or QCut > About & updates > command line tool.`;
+	return `This offcut command (${cliVersion}, ${cliPath}) does not match Offcut ${normalizedApp}; commands may be missing or behave differently. Run \`offcut cli install\` to use the command bundled with the app, or Offcut > About > command line tool.`;
 }

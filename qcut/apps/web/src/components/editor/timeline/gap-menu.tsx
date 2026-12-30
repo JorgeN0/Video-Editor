@@ -5,7 +5,7 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuShortcut,
 } from "../../ui/dropdown-menu";
-import type { GapGenerateMode, TimelineGap } from "@/stores/timeline/gap-store";
+import type { TimelineGap } from "@/stores/timeline/gap-store";
 import { useGapStore } from "@/stores/timeline/gap-store";
 import { closeGapOnTimeline } from "./gap-actions";
 
@@ -15,12 +15,7 @@ interface GapMenuProps {
 
 export function GapMenu({ gap }: GapMenuProps) {
 	const clearGapSelection = useGapStore((s) => s.clearGapSelection);
-	const setGapGenerateMode = useGapStore((s) => s.setGapGenerateMode);
 	const gapDuration = gap.endTime - gap.startTime;
-
-	const handleModeSelect = ({ mode }: { mode: GapGenerateMode }) => {
-		setGapGenerateMode(mode);
-	};
 
 	const handleCloseGap = () => {
 		closeGapOnTimeline({ gap });
@@ -39,19 +34,6 @@ export function GapMenu({ gap }: GapMenuProps) {
 				{gapDuration.toFixed(1)}s gap selected
 			</DropdownMenuLabel>
 			<DropdownMenuSeparator className="mx-0 mb-1" />
-			<DropdownMenuItem
-				className="px-3 py-1.5 text-xs"
-				onSelect={() => handleModeSelect({ mode: "text-to-image" })}
-			>
-				Fill with Image
-			</DropdownMenuItem>
-			<DropdownMenuItem
-				className="px-3 py-1.5 text-xs"
-				onSelect={() => handleModeSelect({ mode: "text-to-video" })}
-			>
-				Fill with Video
-			</DropdownMenuItem>
-			<DropdownMenuSeparator className="mx-0 my-1" />
 			<DropdownMenuItem
 				className="justify-between px-3 py-1.5 text-xs text-muted-foreground"
 				onSelect={handleCloseGap}

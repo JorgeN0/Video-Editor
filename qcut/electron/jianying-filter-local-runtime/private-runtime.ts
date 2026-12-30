@@ -34,7 +34,7 @@ export function jianyingFilterPrivateRuntimeRoot({
 		homeDirectory,
 		"Library",
 		"Application Support",
-		"QCut",
+		"Offcut",
 		"PrivateRuntimes",
 		JIANYING_FILTER_PRIVATE_RUNTIME_DIRECTORY
 	);

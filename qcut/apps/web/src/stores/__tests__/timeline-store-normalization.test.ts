@@ -29,7 +29,7 @@ function textElement(overrides: Partial<TextElement> = {}): TextElement {
 		id: "text-1",
 		type: "text",
 		name: "Title",
-		content: "QCut",
+		content: "Offcut",
 		fontSize: 48,
 		fontFamily: "Inter",
 		color: "#ffffff",

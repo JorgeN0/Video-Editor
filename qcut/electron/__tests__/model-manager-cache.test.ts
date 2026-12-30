@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { Readable } from "node:stream";
 import { deflateRawSync } from "node:zlib";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { artifactName, install, type ModelEntry } from "../model-manager/cache";
@@ -21,7 +21,13 @@ function identity({ data }: { data: Buffer }) {
 	};
 }
 
-function fixture({ cache }: { cache: string }) {
+function fixture({
+	cache,
+	archives = `${cache}-archives`,
+}: {
+	cache: string;
+	archives?: string;
+}) {
 	const model = Buffer.from("synthetic-model");
 	const contract = Buffer.from('{"frames":7}');
 	const assetName = "synthetic.zip";
@@ -49,15 +55,16 @@ function fixture({ cache }: { cache: string }) {
 		tag: "test",
 		...identity({ data: archive }),
 	};
-	const fetchAsset = vi.fn(() => Promise.resolve(Readable.from([archive])));
-	const source = { cache, offline: false, fetchAsset };
+	const local = path.join(archives, asset.tag, asset.name);
+	mkdirSync(path.dirname(local), { recursive: true });
+	writeFileSync(local, archive);
+	const source = { cache, archives };
 	const root = path.join(cache, "packs", "synthetic");
-	const download = path.join(cache, "downloads", asset.sha256, asset.name);
 	return {
 		model,
 		contract,
 		archive,
-		download,
+		local,
 		asset,
 		request: { root, entries, assets: [asset], source },
 	};
@@ -425,11 +432,12 @@ describe("model installation", () => {
 	});
 	afterEach(async () => {
 		await fs.rm(cache, { recursive: true, force: true });
+		await fs.rm(`${cache}-archives`, { recursive: true, force: true });
 	});
 
 	it("inflates only the pinned ranges and serves verified files without the source archive", async () => {
-		const { request, model, contract, download } = fixture({ cache });
-		const { root, source } = request;
+		const { request, model, contract, local } = fixture({ cache });
+		const { root } = request;
 		expect(await install(request)).toEqual({ root, cached: false });
 		expect((await fs.readdir(root)).sort()).toEqual([
 			"contract.json",
@@ -439,37 +447,29 @@ describe("model installation", () => {
 		expect(await fs.readFile(path.join(root, "contract.json"))).toEqual(
 			contract
 		);
-		await fs.rm(download);
-		expect(
-			await install({ ...request, source: { ...source, offline: true } })
-		).toEqual({ root, cached: true });
-		expect(source.fetchAsset).toHaveBeenCalledOnce();
+		await fs.rm(local);
+		expect(await install(request)).toEqual({ root, cached: true });
 	});
 
-	it("repairs same-length corruption offline from cache and refetches a damaged archive", async () => {
-		const { request, model, download, archive } = fixture({ cache });
+	it("repairs same-length corruption and rejects a damaged archive", async () => {
+		const { request, model, local, archive } = fixture({ cache });
 		const file = path.join(request.root, "model.onnx");
 		await install(request);
 		await fs.writeFile(file, Buffer.alloc(model.length));
-		const { source } = request;
-		const offline = { ...request, source: { ...source, offline: true } };
-		expect((await install(offline)).cached).toBe(false);
+		expect((await install(request)).cached).toBe(false);
 		expect(await fs.readFile(file)).toEqual(model);
 		await fs.rm(file);
-		await fs.writeFile(download, Buffer.alloc(archive.length));
-		await expect(install(offline)).rejects.toThrow("Offline");
-		expect(source.fetchAsset).toHaveBeenCalledOnce();
+		await fs.writeFile(local, Buffer.alloc(archive.length));
+		await expect(install(request)).rejects.toThrow("Not available");
+		await fs.writeFile(local, archive);
 		await install(request);
-		expect(source.fetchAsset).toHaveBeenCalledTimes(2);
 		expect(await fs.readFile(file)).toEqual(model);
-		expect(await fs.readFile(download)).toEqual(archive);
 	});
 
-	it("coalesces concurrent installs of one pack and shared downloads across roots", async () => {
+	it("coalesces concurrent installs of one pack and shares the archive across roots", async () => {
 		const { request, model } = fixture({ cache });
 		const other = { ...request, root: path.join(cache, "packs", "other") };
 		await Promise.all([install(request), install(request), install(other)]);
-		expect(request.source.fetchAsset).toHaveBeenCalledOnce();
 		const files = await Promise.all(
 			[request, other].map(({ root }) =>
 				fs.readFile(path.join(root, "model.onnx"))
@@ -482,7 +482,7 @@ describe("model installation", () => {
 		]);
 	});
 
-	it("uses a direct asset from the offline release folder without fetching it", async () => {
+	it("uses a direct asset from the local release folder", async () => {
 		const { request, model } = fixture({ cache });
 		const asset = {
 			name: "direct.onnx",
@@ -498,7 +498,7 @@ describe("model installation", () => {
 			member: "",
 			...identity({ data: model }),
 		};
-		const source = { ...request.source, offline: true, archives };
+		const source = { ...request.source, archives };
 		const { root } = await install({
 			root: request.root,
 			entries: [entry],
@@ -506,19 +506,6 @@ describe("model installation", () => {
 			source,
 		});
 		expect(await fs.readFile(path.join(root, asset.name))).toEqual(model);
-		expect(source.fetchAsset).not.toHaveBeenCalled();
-	});
-
-	it("cleans staging after a bad download and allows a fresh retry", async () => {
-		const { request, archive, download } = fixture({ cache });
-		request.source.fetchAsset.mockResolvedValueOnce(
-			Readable.from([Buffer.alloc(archive.length)])
-		);
-		await expect(install(request)).rejects.toThrow("SHA-256");
-		expect(await fs.readdir(path.dirname(download))).toEqual([]);
-		expect(await fs.readdir(path.dirname(request.root))).toEqual([]);
-		expect((await install(request)).cached).toBe(false);
-		expect(request.source.fetchAsset).toHaveBeenCalledTimes(2);
 	});
 
 	it("preserves the previous install and cleans staged siblings if a member fails verification", async () => {
@@ -534,7 +521,7 @@ describe("model installation", () => {
 		expect((await install(request)).cached).toBe(true);
 	});
 
-	it("rejects colliding output names before fetching", async () => {
+	it("rejects colliding output names before reading", async () => {
 		const { request } = fixture({ cache });
 		const entry = request.entries[0];
 		const entries = [
@@ -542,49 +529,32 @@ describe("model installation", () => {
 			{ ...entry, id: "alias", member: "other/model.onnx" },
 		];
 		await expect(install({ ...request, entries })).rejects.toThrow("duplicate");
-		expect(request.source.fetchAsset).not.toHaveBeenCalled();
 	});
 
-	it("honors explicit offline mode and QCUT_MODEL_OFFLINE even with offline set to false", async () => {
-		const { request } = fixture({ cache });
-		const { fetchAsset } = request.source;
-		const environment = { QCUT_MODEL_CACHE: cache };
+	it("reports a model with no local copy as not available", async () => {
 		await expect(
 			ensureModel({
 				id: "onnx-6cb814bb30",
-				offline: true,
-				environment,
-				fetchAsset,
+				environment: { QCUT_MODEL_CACHE: cache },
 			})
-		).rejects.toThrow("Offline");
-		await expect(
-			ensureFeature({
-				feature: "filter-v50",
-				offline: false,
-				environment: { ...environment, QCUT_MODEL_OFFLINE: "1" },
-				fetchAsset,
-			})
-		).rejects.toThrow("Offline");
-		expect(fetchAsset).not.toHaveBeenCalled();
+		).rejects.toThrow("Not available");
 	});
 
-	it("never downloads or changes disk contents when checking installation", async () => {
+	it("never changes disk contents when checking installation", async () => {
 		const { request } = fixture({ cache });
 		await expect(install({ ...request, checkOnly: true })).rejects.toThrow(
 			"missing or damaged"
 		);
 		expect(await fs.readdir(cache)).toEqual([]);
-		expect(request.source.fetchAsset).not.toHaveBeenCalled();
 		await install(request);
 		expect((await install({ ...request, checkOnly: true })).cached).toBe(true);
-		expect(request.source.fetchAsset).toHaveBeenCalledTimes(1);
 	});
 
 	it.each([
 		"checkout",
 		"worktree",
 		"alias",
-	])("blocks an uncreated cache inside a Git %s before any download", async (kind) => {
+	])("blocks an uncreated cache inside a Git %s before any write", async (kind) => {
 		const repo = path.join(cache, "repo");
 		const build = path.join(repo, "dist", "electron");
 		await fs.mkdir(build, { recursive: true });
@@ -599,9 +569,11 @@ describe("model installation", () => {
 			"missing",
 			"models"
 		);
-		const { request } = fixture({ cache: destination });
+		const { request } = fixture({
+			cache: destination,
+			archives: path.join(cache, "archives"),
+		});
 		await expect(install(request)).rejects.toThrow("outside Git worktrees");
-		expect(request.source.fetchAsset).not.toHaveBeenCalled();
 		expect(await fs.readdir(build)).toEqual([]);
 	});
 
@@ -610,7 +582,6 @@ describe("model installation", () => {
 		const downloads = path.join(cache, "downloads");
 		await fs.mkdir(path.join(downloads, ".git"), { recursive: true });
 		await expect(install(request)).rejects.toThrow("outside Git worktrees");
-		expect(request.source.fetchAsset).not.toHaveBeenCalled();
 		expect(await fs.readdir(downloads)).toEqual([".git"]);
 	});
 
@@ -621,17 +592,13 @@ describe("model installation", () => {
 		await fs.symlink(target, path.dirname(request.root), "junction");
 		await expect(install(request)).rejects.toThrow("regular directory");
 		expect(await fs.readdir(target)).toEqual([]);
-		expect(request.source.fetchAsset).not.toHaveBeenCalled();
 	});
 
 	it("rejects unknown IDs and relative storage overrides before I/O", async () => {
-		const { request } = fixture({ cache });
-		const { fetchAsset } = request.source;
 		await expect(
 			ensureModel({
 				id: "../unknown",
 				environment: { QCUT_MODEL_CACHE: cache },
-				fetchAsset,
 			})
 		).rejects.toThrow("Unknown model ID");
 		await expect(
@@ -641,10 +608,8 @@ describe("model installation", () => {
 					QCUT_MODEL_CACHE: cache,
 					QCUT_MODEL_ARCHIVES: "relative",
 				},
-				fetchAsset,
 			})
 		).rejects.toThrow("must be absolute");
-		expect(fetchAsset).not.toHaveBeenCalled();
 		expect(await fs.readdir(cache)).toEqual([]);
 	});
 });

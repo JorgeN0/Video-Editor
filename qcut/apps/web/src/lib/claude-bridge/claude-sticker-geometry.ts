@@ -29,7 +29,7 @@ function requireFinite({
 }
 
 /**
- * Resolves external sticker geometry into QCut's canonical percentages.
+ * Resolves external sticker geometry into Offcut's canonical percentages.
  * Pixel patches use a top-left x/y origin; canvas-percent patches already use
  * center-based x/y percentages. Width/height are percentages of the short side.
  */

@@ -2,7 +2,7 @@
  * Stage the authored ONNX shot-split runtime scripts for packaging.
  *
  * The research tree stays the source of truth (its unit tests run from
- * there), but the build manifest may only ship QCut-owned resources
+ * there), but the build manifest may only ship Offcut-owned resources
  * (scripts/check-filter-provenance.ts, rule no-research-in-build). So the
  * runtime files are copied into electron/resources/local-models/shot at
  * build time, and that staged copy is what `extraResources` packs as

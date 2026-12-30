@@ -204,7 +204,7 @@ describe("checkTrackedPaths", () => {
 });
 
 describe("checkBuildManifest", () => {
-	it("passes the current shape of QCut's build manifest", () => {
+	it("passes the current shape of Offcut's build manifest", () => {
 		expect(
 			checkBuildManifest({
 				files: [

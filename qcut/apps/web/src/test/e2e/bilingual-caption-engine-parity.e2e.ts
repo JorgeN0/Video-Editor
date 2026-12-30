@@ -110,7 +110,7 @@ const isWhite = (r: number, g: number, b: number) =>
 const isYellow = (r: number, g: number, b: number) =>
 	r > 170 && g > 170 && b < 90;
 
-test.use({ captureScreenshotVideo: false, appCredentials: "empty" });
+test.use({ captureScreenshotVideo: false });
 test.setTimeout(600_000);
 
 test("a bilingual caption's two lines measure the same from both export engines", async ({
@@ -304,7 +304,7 @@ test("a bilingual caption's two lines measure the same from both export engines"
 		const folder = path.join(
 			homedir(),
 			"Documents",
-			"QCut",
+			"Offcut",
 			"Projects",
 			projectId
 		);

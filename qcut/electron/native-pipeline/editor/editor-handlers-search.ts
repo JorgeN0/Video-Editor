@@ -2,7 +2,7 @@
  * Editor Handlers — Search
  *
  * CLI handlers for `editor:search:*` commands.
- * Proxies to the QCut HTTP API via EditorApiClient.
+ * Proxies to the Offcut HTTP API via EditorApiClient.
  *
  * @module electron/native-pipeline/editor-handlers-search
  */
@@ -22,7 +22,6 @@ type ProgressFn = (progress: {
  * Commands:
  * - `editor:search:query`  — Search transcriptions by text
  * - `editor:search:status` — List transcription status for all media in a project
- * - `editor:search:index`  — Trigger transcription for all untranscribed media
  */
 export async function handleSearchCommand(
 	client: EditorApiClient,
@@ -30,19 +29,17 @@ export async function handleSearchCommand(
 	_onProgress: ProgressFn
 ): Promise<CLIResult> {
 	const parts = options.command.split(":");
-	const action = parts[2]; // "query", "status", "index"
+	const action = parts[2]; // "query", "status"
 
 	switch (action) {
 		case "query":
 			return await handleSearchQuery(client, options);
 		case "status":
 			return await handleSearchStatus(client, options);
-		case "index":
-			return await handleSearchIndex(client, options);
 		default:
 			return {
 				success: false,
-				error: `Unknown search action: ${action}. Available: query, status, index`,
+				error: `Unknown search action: ${action}. Available: query, status`,
 			};
 	}
 }
@@ -86,26 +83,6 @@ async function handleSearchStatus(
 
 	const data = await client.get(
 		`/api/claude/search/${encodeURIComponent(projectId)}/status`
-	);
-	return { success: true, data };
-}
-
-/** Trigger batch transcription for untranscribed media. */
-async function handleSearchIndex(
-	client: EditorApiClient,
-	options: CLIRunOptions
-): Promise<CLIResult> {
-	const projectId = options.projectId;
-	if (!projectId) {
-		return { success: false, error: "Missing --project-id" };
-	}
-
-	const body: Record<string, unknown> = {};
-	if (options.mediaId) body.mediaId = options.mediaId;
-
-	const data = await client.post(
-		`/api/claude/search/${encodeURIComponent(projectId)}/index`,
-		body
 	);
 	return { success: true, data };
 }

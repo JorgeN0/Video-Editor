@@ -1,9 +1,9 @@
 ---
 name: qcut-slide
-description: CLI-first slide deck generator for QCut. Analyzes markdown or text content, creates a slide outline, generates per-slide image prompts, renders slide images through its own local fal-backed renderer, and merges the results into PPTX or PDF. Ships with its own local slide references. Use when the user wants a real command-line slide workflow rather than an interactive slash-skill flow.
+description: CLI-first slide deck generator for Offcut. Analyzes markdown or text content, creates a slide outline, generates per-slide image prompts, renders slide images through its own local fal-backed renderer, and merges the results into PPTX or PDF. Ships with its own local slide references. Use when the user wants a real command-line slide workflow rather than an interactive slash-skill flow.
 ---
 
-# QCut Slide
+# Offcut Slide
 
 CLI-first slide deck generation.
 
@@ -40,7 +40,7 @@ npx -y bun "$QCUT_SLIDE_ROOT/scripts/main.ts" slide-deck/my-topic --regenerate 2
 | `--provider <name>` | Currently `fal` only |
 | `--model <id>` | Override the fal model |
 | `--output-dir <path>` | Write artifacts to a specific directory |
-| `--project-id <id>` | Save into QCut project folder |
+| `--project-id <id>` | Save into Offcut project folder |
 | `--dry-run` | Skip actual rendering and export work |
 
 ## Modes
@@ -58,8 +58,8 @@ npx -y bun "$QCUT_SLIDE_ROOT/scripts/main.ts" slide-deck/my-topic --regenerate 2
 Default save location (priority order):
 
 1. `--output-dir <path>` — explicit override
-2. `--project-id <id>` — `~/Documents/QCut/Projects/<id>/slide-deck/{slug}/`
-3. No flags — `~/Documents/QCut/slide-deck/{slug}/`
+2. `--project-id <id>` — `~/Documents/Offcut/Projects/<id>/slide-deck/{slug}/`
+3. No flags — `~/Documents/Offcut/slide-deck/{slug}/`
 
 ```text
 slide-deck/{topic-slug}/

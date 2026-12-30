@@ -8,7 +8,7 @@ function createTextElement(overrides: Partial<TextElement> = {}): TextElement {
 		id: "text-1",
 		type: "text",
 		name: "Text",
-		content: "QCut\nStudio",
+		content: "Offcut\nStudio",
 		fontSize: 48,
 		fontFamily: "Arial",
 		color: "#ffffff",
@@ -46,7 +46,7 @@ describe("buildTextASSOverlay", () => {
 	) =>
 		buildTextASSOverlay({
 			tracks: [
-				createTrack(createTextElement({ content: "QCut", ...overrides })),
+				createTrack(createTextElement({ content: "Offcut", ...overrides })),
 			],
 			canvasWidth: 1920,
 			canvasHeight: 1080,
@@ -101,7 +101,7 @@ describe("buildTextASSOverlay", () => {
 	it("keeps a multiline block centered on its CSS line boxes after baseline correction", () => {
 		const content = build(
 			{
-				content: "QCut\nStudio",
+				content: "Offcut\nStudio",
 				fontSize: 100,
 				lineHeight: 1.2,
 				height: 400,
@@ -241,7 +241,7 @@ describe("buildTextASSOverlay", () => {
 
 		expect(result.renderedElementIds.has("text-1")).toBe(true);
 		expect(result.content).toContain("[V4+ Styles]");
-		expect(result.content).toContain("}QCut");
+		expect(result.content).toContain("}Offcut");
 		expect(result.content).toContain("}Studio");
 		expect(result.content).toContain("\\frz-12");
 		expect(result.content).toContain("\\move(");

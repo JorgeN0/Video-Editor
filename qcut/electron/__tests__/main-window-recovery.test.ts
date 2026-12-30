@@ -112,7 +112,7 @@ describe("ensureMainWindow", () => {
 		});
 
 		await expect(ensureMainWindow({ timeoutMs: 50 })).rejects.toThrow(
-			"QCut is still reopening its window; retry the command in a moment."
+			"Offcut is still reopening its window; retry the command in a moment."
 		);
 		// A later request gets the window once the editor is ready.
 		expect(await ensureMainWindow()).toBe(reopened);
@@ -125,14 +125,14 @@ describe("ensureMainWindow", () => {
 		});
 
 		await expect(ensureMainWindow({ timeoutMs: 0 })).rejects.toThrow(
-			"QCut is still reopening its window"
+			"Offcut is still reopening its window"
 		);
 	});
 
 	it("explains how to recover when it cannot reopen", async () => {
 		const { ensureMainWindow } = await loadModule();
 		await expect(ensureMainWindow()).rejects.toThrow(
-			"No active window: QCut's window is closed. Reopen it (click QCut in the Dock) and retry."
+			"No active window: Offcut's window is closed. Reopen it (click Offcut in the Dock) and retry."
 		);
 	});
 
@@ -143,7 +143,7 @@ describe("ensureMainWindow", () => {
 		];
 
 		await expect(ensureMainWindow({ timeoutMs: 250 })).rejects.toThrow(
-			"QCut's editor was not ready within 0.3s. Retry the command."
+			"Offcut's editor was not ready within 0.3s. Retry the command."
 		);
 	});
 });

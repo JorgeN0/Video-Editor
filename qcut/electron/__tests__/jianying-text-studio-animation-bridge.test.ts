@@ -82,8 +82,8 @@ describe("Jianying StudioAnim bridge", () => {
 	it("places an exit animation at the end of the text timeline", () => {
 		const environment = buildJianyingStudioAnimationEnvironment({
 			animations: [studioExitAnimation()],
-			content: "QCut",
-			fontPath: "/fonts/QCut.ttf",
+			content: "Offcut",
+			fontPath: "/fonts/Offcut.ttf",
 			fontSize: 96,
 			packageKind: "TextStyle",
 			packagePath: "/cache/artistEffect/2001/hash",
@@ -94,7 +94,7 @@ describe("Jianying StudioAnim bridge", () => {
 		});
 		expect(JSON.parse(environment.JY_TEXT_SEGMENT_PAYLOAD ?? "")).toEqual({
 			richText:
-				'<effectStyle id="2001" path="/cache/artistEffect/2001/hash"><font path="/fonts/QCut.ttf"><size=38.4>[QCut]</size></font></effectStyle>',
+				'<effectStyle id="2001" path="/cache/artistEffect/2001/hash"><font path="/fonts/Offcut.ttf"><size=38.4>[Offcut]</size></font></effectStyle>',
 			version: "2",
 		});
 
@@ -120,7 +120,7 @@ describe("Jianying StudioAnim bridge", () => {
 		const environment = buildJianyingStudioAnimationEnvironment({
 			animations: [studioExitAnimation()],
 			content: "Q[Cut] <&>",
-			fontPath: '/fonts/QCut "CJK" & More.ttf',
+			fontPath: '/fonts/Offcut "CJK" & More.ttf',
 			fontSize: 50,
 			packageKind: "TextStyle",
 			packagePath: "/cache/artistEffect/20'01/A & B",
@@ -132,7 +132,7 @@ describe("Jianying StudioAnim bridge", () => {
 
 		expect(JSON.parse(environment.JY_TEXT_SEGMENT_PAYLOAD ?? "")).toEqual({
 			richText:
-				'<effectStyle id="20&apos;01" path="/cache/artistEffect/20&apos;01/A &amp; B"><font path="/fonts/QCut &quot;CJK&quot; &amp; More.ttf"><size=20>[Q［Cut］ &lt;&amp;&gt;]</size></font></effectStyle>',
+				'<effectStyle id="20&apos;01" path="/cache/artistEffect/20&apos;01/A &amp; B"><font path="/fonts/Offcut &quot;CJK&quot; &amp; More.ttf"><size=20>[Q［Cut］ &lt;&amp;&gt;]</size></font></effectStyle>',
 			version: "2",
 		});
 	});
@@ -144,7 +144,7 @@ describe("Jianying StudioAnim bridge", () => {
 		expect(() =>
 			buildJianyingStudioAnimationEnvironment({
 				animations: [studioExitAnimation()],
-				content: "QCut",
+				content: "Offcut",
 				fontSize: 96,
 				packageKind,
 				packagePath: "/cache/artistEffect/2001/hash",
@@ -160,7 +160,7 @@ describe("Jianying StudioAnim bridge", () => {
 		expect(() =>
 			buildJianyingStudioAnimationEnvironment({
 				animations: [studioExitAnimation()],
-				content: "QCut",
+				content: "Offcut",
 				fontSize: 96,
 				packageKind: "TextStyle",
 				packagePath: "/cache/artistEffect/2001/hash",

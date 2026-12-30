@@ -57,7 +57,7 @@ describe("session state persistence", () => {
 			options: defaultOptions({
 				command: "editor:ui:switch-panel",
 				host: "127.0.0.1",
-				port: "8878",
+				port: "8898",
 				projectId: "proj_1",
 				panel: "moyin",
 				tab: "characters",
@@ -73,7 +73,7 @@ describe("session state persistence", () => {
 
 		expect(loaded).not.toBeNull();
 		expect(loaded?.host).toBe("127.0.0.1");
-		expect(loaded?.port).toBe("8878");
+		expect(loaded?.port).toBe("8898");
 		expect(loaded?.projectId).toBe("proj_1");
 		expect(loaded?.lastPanel).toBe("moyin");
 		expect(loaded?.lastTab).toBe("characters");
@@ -86,7 +86,7 @@ describe("session state persistence", () => {
 			options: defaultOptions({
 				command: "editor:ui:switch-panel",
 				host: "127.0.0.1",
-				port: "8878",
+				port: "8898",
 				projectId: "proj_2",
 				panel: "properties",
 				tab: "overview",
@@ -101,7 +101,7 @@ describe("session state persistence", () => {
 
 		expect(hydrated.projectId).toBe("proj_2");
 		expect(hydrated.host).toBe("127.0.0.1");
-		expect(hydrated.port).toBe("8878");
+		expect(hydrated.port).toBe("8898");
 		expect(hydrated.panel).toBe("properties");
 		expect(hydrated.tab).toBe("overview");
 	});
@@ -124,7 +124,7 @@ describe("session state persistence", () => {
 			resume: "agent-a",
 			stateDir: "/tmp/qcut-state",
 			host: "127.0.0.1",
-			port: "8878",
+			port: "8898",
 			projectId: "proj_sticky",
 			panel: "moyin",
 			tab: "characters",
@@ -135,18 +135,18 @@ describe("session state persistence", () => {
 		expect(opts?.resume).toBe("agent-a");
 		expect(opts?.stateDir).toBe("/tmp/qcut-state");
 		expect(opts?.host).toBe("127.0.0.1");
-		expect(opts?.port).toBe("8878");
+		expect(opts?.port).toBe("8898");
 		expect(opts?.projectId).toBe("proj_sticky");
 		expect(opts?.panel).toBe("moyin");
 		expect(opts?.tab).toBe("characters");
 	});
 
 	it("parses an editor port override inside an interactive session", () => {
-		const opts = parseSessionLine("editor:health --port 8878", {
+		const opts = parseSessionLine("editor:health --port 8898", {
 			session: true,
 		});
 
-		expect(opts?.port).toBe("8878");
+		expect(opts?.port).toBe("8898");
 	});
 
 	it("hydrates resumed one-shot commands before dispatch", async () => {
@@ -156,7 +156,7 @@ describe("session state persistence", () => {
 			sessionState: {
 				...createEmptySessionState({ sessionName: "agent-a" }),
 				host: "127.0.0.1",
-				port: "8878",
+				port: "8898",
 				projectId: "proj_resume",
 				commandHistory: ["editor:navigator:open project=proj_resume"],
 				savedAt: new Date().toISOString(),
@@ -178,7 +178,7 @@ describe("session state persistence", () => {
 		expect(handleEditorCommand).toHaveBeenCalledTimes(1);
 		const [calledOptions] = vi.mocked(handleEditorCommand).mock.calls[0] ?? [];
 		expect((calledOptions as CLIRunOptions).host).toBe("127.0.0.1");
-		expect((calledOptions as CLIRunOptions).port).toBe("8878");
+		expect((calledOptions as CLIRunOptions).port).toBe("8898");
 		expect((calledOptions as CLIRunOptions).projectId).toBe("proj_resume");
 	});
 
@@ -191,7 +191,7 @@ describe("session state persistence", () => {
 			defaultOptions({
 				command: "editor:ui:switch-panel",
 				host: "127.0.0.1",
-				port: "8878",
+				port: "8898",
 				projectId: "proj_saved",
 				panel: "moyin",
 				tab: "characters",
@@ -208,7 +208,7 @@ describe("session state persistence", () => {
 		});
 		expect(loaded).not.toBeNull();
 		expect(loaded?.host).toBe("127.0.0.1");
-		expect(loaded?.port).toBe("8878");
+		expect(loaded?.port).toBe("8898");
 		expect(loaded?.projectId).toBe("proj_saved");
 		expect(loaded?.lastPanel).toBe("moyin");
 		expect(loaded?.lastTab).toBe("characters");

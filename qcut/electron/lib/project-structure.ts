@@ -1,7 +1,7 @@
 /**
  * Project Structure
  *
- * Shared helpers for resolving and ensuring the QCut project folder layout
+ * Shared helpers for resolving and ensuring the Offcut project folder layout
  * under the user's Documents directory.
  *
  * Owned by this module so that every code path that writes into a project
@@ -22,7 +22,7 @@ import * as path from "path";
 // ============================================================================
 
 /**
- * Folders that must exist under every project root for QCut to function.
+ * Folders that must exist under every project root for Offcut to function.
  * Order matters only for log readability — `mkdir({ recursive: true })` will
  * create any intermediate parents.
  */
@@ -58,11 +58,11 @@ export interface EnsureStructureResult {
 // ============================================================================
 
 /**
- * Resolve the QCut projects base path: Documents/QCut/Projects.
+ * Resolve the Offcut projects base path: Documents/Offcut/Projects.
  */
 export function getProjectsBasePath(): string {
 	const documentsPath = app.getPath("documents");
-	return path.join(documentsPath, "QCut", "Projects");
+	return path.join(documentsPath, "Offcut", "Projects");
 }
 
 /**
@@ -135,8 +135,8 @@ export function getProjectRoot(projectId: string): string {
 // ============================================================================
 
 /**
- * Ensure the full QCut project folder tree exists under
- * `Documents/QCut/Projects/<sanitized projectId>/`.
+ * Ensure the full Offcut project folder tree exists under
+ * `Documents/Offcut/Projects/<sanitized projectId>/`.
  *
  * Idempotent and safe under concurrent calls (`mkdir({ recursive: true })`
  * tolerates `EEXIST`). Per-folder failures are collected, not thrown — the

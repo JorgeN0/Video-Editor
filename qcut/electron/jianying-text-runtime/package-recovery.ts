@@ -65,7 +65,7 @@ export async function recoverJianyingTextRootPackageResult({
 		? { packagePath: recovered.packagePath }
 		: {
 				packagePath: null,
-				recoveryReason: recovered.reason ?? "download-failed",
+				recoveryReason: recovered.reason ?? "not-local",
 			};
 }
 
@@ -131,7 +131,7 @@ async function recoverScriptDependencies({
 				? [
 						{
 							...request,
-							recoveryReason: result.reason ?? "download-failed",
+							recoveryReason: result.reason ?? "not-local",
 						},
 					]
 				: [];
@@ -250,11 +250,11 @@ export async function resolveJianyingTextAnimationsWithRecovery({
 			throw new JianyingTextAnimationPackageError({
 				code: "dependency-missing",
 				message: jianyingTextRecoveryFailureDiagnostic({
-					reason: recovered.reason ?? "download-failed",
+					reason: recovered.reason ?? "not-local",
 					resourceId: cause.dependency.resourceId,
 					role: "animation",
 				}).message,
-				recoveryReason: recovered.reason ?? "download-failed",
+				recoveryReason: recovered.reason ?? "not-local",
 				resourceId: cause.dependency.resourceId,
 			});
 		}

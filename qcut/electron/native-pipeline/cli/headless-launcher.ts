@@ -1,9 +1,9 @@
 /**
  * CLI Headless Launcher
  *
- * Spawns the QCut binary with the `--headless-recorder` flag when the
+ * Spawns the Offcut binary with the `--headless-recorder` flag when the
  * running editor isn't available, and waits until its HTTP health endpoint
- * responds. Used by `qcut record` (one-shot) and, in Phase 2, by the
+ * responds. Used by `offcut record` (one-shot) and, in Phase 2, by the
  * `editor:screen-recording:*` auto-spawn branch.
  *
  * @module electron/native-pipeline/cli/headless-launcher
@@ -29,7 +29,7 @@ export interface LaunchOptions {
 	daemon?: boolean;
 	/** Pre-computed binary path; overrides auto-resolution. */
 	binaryPathOverride?: string;
-	/** HTTP port to probe. Defaults to 8765, falling back to the port file. */
+	/** HTTP port to probe. Defaults to 8795, falling back to the port file. */
 	probePort?: number;
 	/**
 	 * Inject a fetch implementation. Only used by tests; production code
@@ -47,7 +47,7 @@ export interface LaunchedRecorder {
 }
 
 /**
- * Resolve the path to the QCut binary. Priority:
+ * Resolve the path to the Offcut binary. Priority:
  * 1. `QCUT_BINARY_PATH` env var (test/override)
  * 2. Packaged app location per OS
  * 3. Common dev binaries
@@ -62,16 +62,20 @@ export function resolveQcutBinaryPath(): string {
 
 	if (platform() === "darwin") {
 		candidates.push(
-			"/Applications/QCut.app/Contents/MacOS/QCut",
-			`${process.env.HOME ?? ""}/Applications/QCut.app/Contents/MacOS/QCut`
+			"/Applications/Offcut.app/Contents/MacOS/Offcut",
+			`${process.env.HOME ?? ""}/Applications/Offcut.app/Contents/MacOS/Offcut`
 		);
 	} else if (platform() === "win32") {
 		candidates.push(
-			"C:\\Program Files\\QCut\\QCut.exe",
-			`${process.env.LOCALAPPDATA ?? ""}\\Programs\\QCut\\QCut.exe`
+			"C:\\Program Files\\Offcut\\Offcut.exe",
+			`${process.env.LOCALAPPDATA ?? ""}\\Programs\\Offcut\\Offcut.exe`
 		);
 	} else {
-		candidates.push("/usr/bin/qcut", "/usr/local/bin/qcut", "/opt/qcut/qcut");
+		candidates.push(
+			"/usr/bin/offcut",
+			"/usr/local/bin/offcut",
+			"/opt/offcut/offcut"
+		);
 	}
 
 	for (const candidate of candidates) {
@@ -79,8 +83,8 @@ export function resolveQcutBinaryPath(): string {
 	}
 
 	throw new Error(
-		`QCut binary not found. Tried: ${candidates.filter(Boolean).join(", ")}. ` +
-			"Install QCut or set QCUT_BINARY_PATH."
+		`Offcut binary not found. Tried: ${candidates.filter(Boolean).join(", ")}. ` +
+			"Install Offcut or set QCUT_BINARY_PATH."
 	);
 }
 
@@ -127,7 +131,7 @@ function resolveProbePort(override?: number): number {
 	} catch {
 		/* ignore */
 	}
-	return 8765;
+	return 8795;
 }
 
 /**
@@ -208,7 +212,7 @@ export async function launchHeadlessRecorder(
 	// rejection warning on every successful launch.
 	earlyExit.catch(() => {});
 
-	// Phase 2: the daemon may bind a dynamic port if 8765 is busy. Wait up
+	// Phase 2: the daemon may bind a dynamic port if 8795 is busy. Wait up
 	// to 3s for the daemon to write its port file, then health-probe that
 	// port. If the daemon never writes one (e.g. it crashed on boot) fall
 	// through to the default and let the earlyExit handler surface the

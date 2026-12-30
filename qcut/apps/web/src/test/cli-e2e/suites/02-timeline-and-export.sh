@@ -32,7 +32,7 @@ FIXTURE_AUDIO="$REPO_ROOT/apps/web/src/test/e2e/fixtures/media/sample-audio.mp3"
 
 # --- export:presets must list known platform presets ---
 # Response shape: data.data is an array of preset objects.
-presets=$(unwrap "$(qcut editor:export:presets --json)")
+presets=$(unwrap "$(offcut editor:export:presets --json)")
 preset_total=$(jq -r 'length' <<<"$presets")
 if [ "$preset_total" -lt 1 ]; then
 	die "export:presets returned empty list"
@@ -49,14 +49,14 @@ PID=""
 with_project "cli-e2e-suite-02" PID
 
 log_step "importing video fixture"
-video_import=$(unwrap "$(qcut editor:media:import --project-id "$PID" --source "$FIXTURE_VIDEO" --json)")
+video_import=$(unwrap "$(offcut editor:media:import --project-id "$PID" --source "$FIXTURE_VIDEO" --json)")
 video_media_id=$(jq -r '.mediaId // .id // .media.id' <<<"$video_import")
 [ -n "$video_media_id" ] && [ "$video_media_id" != "null" ] \
 	|| die "video import returned no id (inner: $video_import)"
 log_ok "video imported: $video_media_id"
 
 log_step "importing audio fixture"
-audio_import=$(unwrap "$(qcut editor:media:import --project-id "$PID" --source "$FIXTURE_AUDIO" --json)")
+audio_import=$(unwrap "$(offcut editor:media:import --project-id "$PID" --source "$FIXTURE_AUDIO" --json)")
 audio_media_id=$(jq -r '.mediaId // .id // .media.id' <<<"$audio_import")
 [ -n "$audio_media_id" ] && [ "$audio_media_id" != "null" ] \
 	|| die "audio import returned no id (inner: $audio_import)"
@@ -64,17 +64,17 @@ log_ok "audio imported: $audio_media_id"
 
 # Use add-clip so the server picks a valid trackId for us.
 log_step "adding video clip to timeline"
-qcut editor:timeline:add-clip --project-id "$PID" --media-id "$video_media_id" --start-time 0 --json >/dev/null
+offcut editor:timeline:add-clip --project-id "$PID" --media-id "$video_media_id" --start-time 0 --json >/dev/null
 log_step "adding audio clip to timeline"
-qcut editor:timeline:add-clip --project-id "$PID" --media-id "$audio_media_id" --start-time 0 --json >/dev/null
+offcut editor:timeline:add-clip --project-id "$PID" --media-id "$audio_media_id" --start-time 0 --json >/dev/null
 
-info=$(unwrap "$(qcut editor:timeline:info --project-id "$PID" --json)")
+info=$(unwrap "$(offcut editor:timeline:info --project-id "$PID" --json)")
 # timeline:info reports elements under .tracks[].elements
 assert_json_ge "$info" '[.tracks[]?.elements[]?] | length' 2 \
 	'timeline has at least 2 elements after adding video + audio'
 
 # --- export:recommend sanity ---
-rec=$(unwrap "$(qcut editor:export:recommend --project-id "$PID" --target youtube --json)")
+rec=$(unwrap "$(offcut editor:export:recommend --project-id "$PID" --target youtube --json)")
 assert_json_truthy "$rec" '.preset.id // .id' \
 	'export:recommend returns a preset id for youtube target'
 
@@ -85,7 +85,7 @@ sleep 1
 
 # --- start export + poll for completion ---
 log_step "starting export (server-side) and polling"
-export_raw=$(qcut editor:export:start --project-id "$PID" --preset youtube-1080p --poll --timeout 300 --json)
+export_raw=$(offcut editor:export:start --project-id "$PID" --preset youtube-1080p --poll --timeout 300 --json)
 
 # --poll prints one JSON wrapper per poll tick. Keep only the last
 # object by feeding the full stream through `jq -s 'last'`.

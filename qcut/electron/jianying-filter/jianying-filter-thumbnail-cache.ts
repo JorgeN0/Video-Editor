@@ -19,15 +19,12 @@ export interface JianyingFilterThumbnail {
 export async function readJianyingFilterThumbnail({
 	source,
 	cacheRoot,
-	fetcher = fetch,
 }: {
 	source: JianyingFilterThumbnailSource;
 	cacheRoot: string;
-	fetcher?: typeof fetch;
 }): Promise<JianyingFilterThumbnail> {
 	const image = await readJianyingCachedImage({
 		cacheRoot,
-		fetcher,
 		label: "剪映滤镜缩略图",
 		source: {
 			cacheKey: [
@@ -37,7 +34,6 @@ export async function readJianyingFilterThumbnail({
 				source.sourceUrl ?? "",
 			].join("\0"),
 			...(source.sourcePath ? { sourcePath: source.sourcePath } : {}),
-			...(source.sourceUrl ? { sourceUrl: source.sourceUrl } : {}),
 		},
 	});
 	const { mimeType } = image;

@@ -105,7 +105,7 @@ async function renderNativeFromPreviewBaseline({ page }: { page: Page }) {
 			const api = window.electronAPI?.jianyingFilterLab;
 			if (!canvas || !source || !api) {
 				throw new Error(
-					"QCut preview source or local filter API is unavailable"
+					"Offcut preview source or local filter API is unavailable"
 				);
 			}
 			const fitted = document.createElement("canvas");
@@ -113,7 +113,7 @@ async function renderNativeFromPreviewBaseline({ page }: { page: Page }) {
 			fitted.height = canvas.height;
 			const context = fitted.getContext("2d", { willReadFrequently: true });
 			if (!context)
-				throw new Error("QCut preview source canvas is unavailable");
+				throw new Error("Offcut preview source canvas is unavailable");
 			const sourceWidth =
 				source instanceof HTMLVideoElement
 					? source.videoWidth
@@ -123,7 +123,7 @@ async function renderNativeFromPreviewBaseline({ page }: { page: Page }) {
 					? source.videoHeight
 					: source.naturalHeight;
 			if (sourceWidth <= 0 || sourceHeight <= 0) {
-				throw new Error("QCut preview source dimensions are unavailable");
+				throw new Error("Offcut preview source dimensions are unavailable");
 			}
 			const fitMode = getComputedStyle(source).objectFit;
 			if (fitMode === "fill") {
@@ -319,7 +319,7 @@ test.describe("Jianying cinematic soft-glow four-way parity", () => {
 	);
 
 	// biome-ignore lint/correctness/noEmptyPattern: the test launches its own isolated Electron process.
-	test("captures QCut preview and export through the native provider", async ({}, testInfo) => {
+	test("captures Offcut preview and export through the native provider", async ({}, testInfo) => {
 		test.setTimeout(360_000);
 		const evidenceDirectory =
 			process.env.QCUT_JIANYING_SOFT_GLOW_EVIDENCE ??

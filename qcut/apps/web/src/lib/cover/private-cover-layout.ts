@@ -32,7 +32,7 @@ export async function loadPrivateCoverTextLayout({
 		await window.electronAPI?.jianyingFontLab?.list({ refresh: true });
 	} else {
 		if (!import.meta.env.DEV)
-			throw new Error("Private templates require QCut desktop");
+			throw new Error("Private templates require Offcut desktop");
 		const response = await fetch(
 			`/__qcut/private-covers/layout/${packageHash}`,
 			{ method: "POST", cache: "no-store" }
@@ -200,7 +200,7 @@ export async function loadCoverLayoutFonts({
 	signal: AbortSignal;
 }) {
 	const api = privateFontAPI();
-	if (!api) throw new Error("QCut font runtime unavailable");
+	if (!api) throw new Error("Offcut font runtime unavailable");
 	await layout.texts.reduce(async (previous, { text }) => {
 		await previous;
 		signal.throwIfAborted();

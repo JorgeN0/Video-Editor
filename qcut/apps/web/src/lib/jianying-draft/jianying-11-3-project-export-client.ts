@@ -129,7 +129,7 @@ export async function runJianying113ProjectExport({
 			ok: false,
 			reason: "prepare-blocked",
 			message:
-				"The current QCut edits cannot be represented safely in this Jianying profile.",
+				"The current Offcut edits cannot be represented safely in this Jianying profile.",
 			issues: prepared.issues,
 		};
 	}
@@ -139,7 +139,7 @@ export async function runJianying113ProjectExport({
 		return {
 			ok: false,
 			reason: "bridge-unavailable",
-			message: "Jianying project export requires the QCut desktop app.",
+			message: "Jianying project export requires the Offcut desktop app.",
 		};
 	}
 	const selected = await bridge.chooseJianying113ProjectExportDirectory();
@@ -159,7 +159,7 @@ export async function runJianying113ProjectExport({
 			ok: false,
 			reason: "qcut-state-changed",
 			message:
-				"The QCut project changed while the Jianying directories were selected. Review and retry the export.",
+				"The Offcut project changed while the Jianying directories were selected. Review and retry the export.",
 		};
 	}
 

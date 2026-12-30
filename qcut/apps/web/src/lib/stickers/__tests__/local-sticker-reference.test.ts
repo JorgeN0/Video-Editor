@@ -1,29 +1,21 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { PRIVATE_STICKER_CATALOG_IDS } from "@qcut/editor-core/sticker-lab";
 import {
 	createLocalBridgeStickerCatalog,
 	createLocalBridgeStickerReference,
 	createLocalStickerReference,
-	createRemoteStickerCatalog,
 	createRemoteStickerReference,
 } from "./fixtures/local-sticker-catalog";
 import {
 	buildStickerReferenceUsageMetadata,
-	buildStickerLabAssetEntry,
 	clearLocalStickerReferenceFileCache,
-	createStickerLabAssetFetch,
 	discoverLocalStickerReferenceCatalogs,
 	getLocalStickerReferenceFileCacheStatus,
 	loadLocalBridgeStickerReferenceFile,
 	loadLocalStickerReferenceFile,
-	loadRemoteStickerReferenceFile,
 	loadStickerLabReferenceFile,
 	loadStickerLabReferenceRuntimePackage,
-	loadStickerLabThumbnail,
 	LOCAL_STICKER_REFERENCE_FILE_CACHE_LIMITS,
 	releaseLocalStickerReferenceFile,
-	stickerLabPrivateManifestUrl,
-	stickerLabThumbnailUrl,
 	supportsLocalStickerReferences,
 } from "../local-sticker-reference";
 
@@ -46,8 +38,6 @@ vi.mock("@qcut/platform-core", async (importOriginal) => {
 		}),
 	};
 });
-
-const REMOTE_PROVENANCE = createRemoteStickerCatalog().provenance;
 
 function createLocalRuntimeReference() {
 	const reference = createLocalBridgeStickerReference();
@@ -94,7 +84,7 @@ describe("local sticker reference files", () => {
 		clearLocalStickerReferenceFileCache();
 	});
 
-	it("uses remote fallback silently when local references are unsupported", async () => {
+	it("returns no references silently when local references are unsupported", async () => {
 		platformMocks.hasCapability.mockReturnValue(false);
 		expect(supportsLocalStickerReferences()).toBe(false);
 
@@ -109,7 +99,7 @@ describe("local sticker reference files", () => {
 		expect(supportsLocalStickerReferences()).toBe(true);
 	});
 
-	it("preserves discovery failures so callers can block remote fallback", async () => {
+	it("preserves discovery failures so callers can report them", async () => {
 		platformMocks.discoverLocalReferences.mockRejectedValue(
 			new Error("Configured Sticker Lab root is unavailable")
 		);
@@ -421,134 +411,7 @@ describe("local sticker reference files", () => {
 		).rejects.toThrow("Unable to read local sticker");
 	});
 
-	it("maps a remote reference to a stable checksummed asset entry", () => {
-		const reference = createRemoteStickerReference({ id: "curved-arrow" });
-
-		expect(
-			buildStickerLabAssetEntry({
-				licenseServerUrl: "https://license.example/",
-				provenance: REMOTE_PROVENANCE,
-				reference,
-			})
-		).toMatchObject({
-			id: `sticker-lab:${reference.asset.objectKey}`,
-			kind: "sticker",
-			delivery: "remote",
-			files: [
-				{
-					role: "source",
-					url: "https://license.example/api/sticker-lab/assets?objectKey=catalogs%2Fqcut-original-test%2Fassets%2Fcurved-arrow.gif",
-					mimeType: "image/gif",
-					byteSize: reference.asset.byteSize,
-					checksumSha256: reference.asset.checksumSha256,
-				},
-			],
-			license: {
-				name: "MIT",
-				commercialUse: "allowed",
-				attributionRequired: false,
-			},
-		});
-	});
-
-	it("adds a bearer token only for the configured license-server origin", async () => {
-		const fetchImpl = vi.fn<typeof fetch>(
-			async (_input, _init) => new Response("ok")
-		);
-		const getToken = vi.fn(async () => "session-token");
-		const authenticatedFetch = createStickerLabAssetFetch({
-			fetchImpl: fetchImpl as typeof fetch,
-			getToken,
-			licenseServerUrl: "https://license.example",
-		});
-
-		await authenticatedFetch("https://assets.example/reference.gif", {
-			headers: { "X-Test": "public" },
-		});
-		await authenticatedFetch(
-			"https://license.example/api/sticker-lab/assets?objectKey=asset",
-			{ headers: { "X-Test": "private" } }
-		);
-
-		expect(getToken).toHaveBeenCalledTimes(1);
-		const publicInit = fetchImpl.mock.calls[0]?.[1];
-		expect(new Headers(publicInit?.headers).get("Authorization")).toBeNull();
-		const privateInit = fetchImpl.mock.calls[1]?.[1];
-		expect(new Headers(privateInit?.headers).get("Authorization")).toBe(
-			"Bearer session-token"
-		);
-		expect(new Headers(privateInit?.headers).get("X-Test")).toBe("private");
-	});
-
-	it("fails clearly before requesting a protected asset when signed out", async () => {
-		const fetchImpl = vi.fn<typeof fetch>(
-			async (_input, _init) => new Response("unexpected")
-		);
-		const authenticatedFetch = createStickerLabAssetFetch({
-			fetchImpl: fetchImpl as typeof fetch,
-			getToken: async () => "",
-			licenseServerUrl: "https://license.example",
-		});
-
-		await expect(
-			authenticatedFetch(
-				"https://license.example/api/sticker-lab/assets?objectKey=asset"
-			)
-		).rejects.toThrow("Sign in to QCut");
-		expect(fetchImpl).not.toHaveBeenCalled();
-	});
-
-	it("turns a cached remote resource into the exact File for the timeline", async () => {
-		const reference = createRemoteStickerReference({ id: "curved-arrow" });
-		const abortController = new AbortController();
-		const cachedBlob = new Blob([new Uint8Array([1, 2, 3, 4])], {
-			type: "image/gif",
-		});
-		const ensureResources = vi.fn(async () => [
-			{
-				blob: cachedBlob,
-				byteSize: 4,
-				cacheKey: "sticker:cached",
-				checksumSha256: reference.asset.checksumSha256,
-				fromCache: true,
-				mimeType: "image/gif",
-				role: "source" as const,
-				sourceUrl: "https://license.example/api/sticker-lab/assets",
-				url: "https://license.example/api/sticker-lab/assets",
-			},
-		]);
-
-		const file = await loadRemoteStickerReferenceFile({
-			ensureResources,
-			getToken: async () => "unused-on-cache-hit",
-			licenseServerUrl: "https://license.example",
-			provenance: REMOTE_PROVENANCE,
-			reference,
-			signal: abortController.signal,
-		});
-
-		expect(file.name).toBe("curved-arrow.gif");
-		expect(file.type).toBe("image/gif");
-		expect([...new Uint8Array(await file.arrayBuffer())]).toEqual([1, 2, 3, 4]);
-		expect(ensureResources).toHaveBeenCalledWith(
-			expect.objectContaining({
-				asset: expect.objectContaining({
-					delivery: "remote",
-					files: [
-						expect.objectContaining({
-							byteSize: 4,
-							checksumSha256: reference.asset.checksumSha256,
-						}),
-					],
-				}),
-				fetchImpl: expect.any(Function),
-				roles: ["source"],
-				signal: abortController.signal,
-			})
-		);
-	});
-
-	it("dispatches local and remote references to their matching loader", async () => {
+	it("dispatches local and bundled references to their matching loader", async () => {
 		const local = createLocalStickerReference({ id: "local-arrow" });
 		const localFile = await loadStickerLabReferenceFile({
 			reference: local,
@@ -556,109 +419,32 @@ describe("local sticker reference files", () => {
 		});
 		expect(localFile.name).toBe("local-arrow.png");
 
-		const remote = createRemoteStickerReference({ id: "remote-arrow" });
+		const bundled = createRemoteStickerReference({ id: "bundled-arrow" });
 		const abortController = new AbortController();
-		const ensureResources = vi.fn(async () => [
-			{
-				blob: new Blob([new Uint8Array([1, 2, 3, 4])]),
-				byteSize: 4,
-				cacheKey: "remote",
-				checksumSha256: remote.asset.checksumSha256,
-				fromCache: true,
-				role: "source" as const,
-				sourceUrl: "https://license.example/asset",
-				url: "https://license.example/asset",
-			},
-		]);
-		const remoteFile = await loadStickerLabReferenceFile({
-			ensureResources,
-			provenance: REMOTE_PROVENANCE,
-			reference: remote,
+		const fetchImpl = vi.fn<typeof fetch>(async () => new Response("<svg/>"));
+		const bundledFile = await loadStickerLabReferenceFile({
+			fetchImpl,
+			reference: bundled,
 			signal: abortController.signal,
 		});
-		expect(remoteFile.name).toBe("remote-arrow.gif");
-		expect(ensureResources).toHaveBeenCalledWith(
-			expect.objectContaining({ signal: abortController.signal })
+
+		expect(bundledFile.name).toBe("bundled-arrow.svg");
+		expect(bundledFile.type).toBe("image/svg+xml");
+		expect(fetchImpl).toHaveBeenCalledWith(
+			`${import.meta.env.BASE_URL}stickers/qcut-original/capybara/bundled-arrow.svg`,
+			{ signal: abortController.signal }
 		);
 	});
 
-	it("requires provenance before loading a remote reference", async () => {
+	it.each([
+		[new Response("nope", { status: 404 }), "request failed (404)"],
+		[new Response(""), "Unable to load sticker lab asset"],
+	])("rejects a missing or empty bundled sticker", async (response, message) => {
 		await expect(
 			loadStickerLabReferenceFile({
-				reference: createRemoteStickerReference({ id: "remote-arrow" }),
+				fetchImpl: async () => response,
+				reference: createRemoteStickerReference({ id: "missing" }),
 			})
-		).rejects.toThrow("require catalog provenance");
-	});
-});
-
-describe("sticker lab preview tier", () => {
-	const licenseServerUrl = "https://license.example";
-
-	it("targets the preview endpoint rather than the gated asset one", () => {
-		const reference = createRemoteStickerReference({ id: "preview-01" });
-
-		expect(
-			stickerLabThumbnailUrl({
-				licenseServerUrl,
-				objectKey: reference.asset.objectKey,
-			})
-		).toBe(
-			`${licenseServerUrl}/api/sticker-lab/thumbnail?objectKey=${encodeURIComponent(
-				reference.asset.objectKey
-			)}`
-		);
-	});
-
-	it("sends the session token so previews stay behind sign-in", async () => {
-		const reference = createRemoteStickerReference({ id: "preview-02" });
-		const bytes = new Uint8Array([1, 2, 3, 4]);
-		const fetchImpl = vi.fn(
-			async () => new Response(bytes, { status: 200 })
-		) as unknown as typeof fetch;
-
-		const blob = await loadStickerLabThumbnail({
-			fetchImpl,
-			getToken: async () => "session-token",
-			licenseServerUrl,
-			reference,
-		});
-
-		expect(await blob.arrayBuffer()).toEqual(bytes.buffer);
-		const [, init] = (fetchImpl as unknown as ReturnType<typeof vi.fn>).mock
-			.calls[0];
-		expect(new Headers(init?.headers).get("Authorization")).toBe(
-			"Bearer session-token"
-		);
-	});
-
-	it("surfaces the status when a preview cannot be signed", async () => {
-		const reference = createRemoteStickerReference({ id: "preview-03" });
-		const fetchImpl = vi.fn(
-			async () => new Response("nope", { status: 403 })
-		) as unknown as typeof fetch;
-
-		await expect(
-			loadStickerLabThumbnail({
-				fetchImpl,
-				getToken: async () => "session-token",
-				licenseServerUrl,
-				reference,
-			})
-		).rejects.toThrow("403");
-	});
-});
-
-describe("private sticker catalog URLs", () => {
-	it.each(
-		PRIVATE_STICKER_CATALOG_IDS
-	)("requests %s explicitly so rolling deployments cannot substitute catalogs", (catalogId) => {
-		expect(
-			stickerLabPrivateManifestUrl({
-				catalogId,
-				licenseServerUrl: "https://license.example/",
-			})
-		).toBe(
-			`https://license.example/api/sticker-lab/private-manifest?catalogId=${catalogId}`
-		);
+		).rejects.toThrow(message);
 	});
 });

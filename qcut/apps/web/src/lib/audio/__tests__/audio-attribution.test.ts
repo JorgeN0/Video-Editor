@@ -40,7 +40,7 @@ function licenseFor({ track }: { track: SoundEffect }) {
 
 describe("catalog track licensing", () => {
 	it("keeps the real Creative Commons license on catalog tracks", () => {
-		// Catalog tracks carry source "qcut" like QCut's own loops; the license
+		// Catalog tracks carry source "qcut" like Offcut's own loops; the license
 		// URL is what distinguishes them.
 		const license = licenseFor({ track: sound() });
 
@@ -91,7 +91,7 @@ describe("catalog track licensing", () => {
 		);
 	});
 
-	it("still reports QCut's own bundled loops as QCut-licensed", () => {
+	it("still reports Offcut's own bundled loops as Offcut-licensed", () => {
 		const license = licenseFor({
 			track: sound({
 				license: "qcut://license/built-in",

@@ -379,7 +379,8 @@ export function validateColorMultiPassRuntime({
 			const maskPath = `${path}.nativeEffect.maskProvider`;
 			if (provider !== "qcut-metal-graph-v1") {
 				throw validationIssue({
-					message: "Only a QCut filter graph can select a skin mask provider.",
+					message:
+						"Only an Offcut filter graph can select a skin mask provider.",
 					path: maskPath,
 				});
 			}

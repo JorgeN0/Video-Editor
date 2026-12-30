@@ -1,7 +1,7 @@
 /**
  * Built-in Transition Components
  *
- * This module exports all built-in transition components for QCut.
+ * This module exports all built-in transition components for Offcut.
  * Each component includes a React component, Zod schema, and component definition.
  *
  * @module lib/remotion/built-in/transitions

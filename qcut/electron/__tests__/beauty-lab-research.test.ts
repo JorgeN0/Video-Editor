@@ -43,7 +43,11 @@ describe("Beauty Lab verified offline research", () => {
 		const { provider } = await fixture({ both: true });
 		expect(await provider.list()).toEqual([
 			{ id: "temporal", name: "Temporal Research Replay", frameCount: 7 },
-			{ id: "qcut-export", name: "QCut Export Research Replay", frameCount: 7 },
+			{
+				id: "qcut-export",
+				name: "Offcut Export Research Replay",
+				frameCount: 7,
+			},
 		]);
 		const frame = await provider.load({ caseId: "qcut-export", frameIndex: 0 });
 		const {

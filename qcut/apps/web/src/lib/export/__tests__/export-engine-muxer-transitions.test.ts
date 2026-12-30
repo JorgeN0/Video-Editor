@@ -270,7 +270,7 @@ describe("ExportEngineMuxer clip transitions", () => {
 
 	it.each([
 		{ installed: false, renderer: "本机剪映引擎" },
-		{ installed: true, renderer: "QCut C++" },
+		{ installed: true, renderer: "Offcut C++" },
 	])("reports $renderer for tunnel seams after muxing", async ({
 		installed,
 		renderer,
@@ -318,7 +318,7 @@ describe("ExportEngineMuxer clip transitions", () => {
 		expect(statuses.at(-1)).toBe("Export complete!");
 	});
 
-	it("fails closed before encoding when a QCut transition cannot render on canvas", async () => {
+	it("fails closed before encoding when an Offcut transition cannot render on canvas", async () => {
 		const engine = createEngine({
 			tracks: tracksWith({
 				transitions: [
@@ -350,7 +350,7 @@ describe("ExportEngineMuxer clip transitions", () => {
 		});
 
 		await expect(engine.export()).rejects.toThrow(
-			"本机剪映转场需要 QCut 桌面版"
+			"本机剪映转场需要 Offcut 桌面版"
 		);
 		expect(mocks.start).not.toHaveBeenCalled();
 	});

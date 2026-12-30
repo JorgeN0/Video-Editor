@@ -76,12 +76,12 @@ export async function diagnoseScreenRecording(): Promise<ScreenRecordingDiagnost
 	const remediation: string[] = [];
 	if (process.platform === "darwin" && denied) {
 		remediation.push(
-			"Open System Settings > Privacy & Security > Screen & System Audio Recording and enable QCut (or Electron while developing)."
+			"Open System Settings > Privacy & Security > Screen & System Audio Recording and enable Offcut (or Electron while developing)."
 		);
 	}
 	if (process.platform === "darwin" && permission === "not-determined") {
 		remediation.push(
-			"Start a recording once from QCut to trigger the macOS permission prompt."
+			"Start a recording once from Offcut to trigger the macOS permission prompt."
 		);
 	}
 	if (!sourceProbe.ok || sourceProbe.count === 0) {
@@ -91,7 +91,7 @@ export async function diagnoseScreenRecording(): Promise<ScreenRecordingDiagnost
 	}
 	if (restartRecommended) {
 		remediation.push(
-			"Quit QCut completely and reopen it after changing screen-recording permission."
+			"Quit Offcut completely and reopen it after changing screen-recording permission."
 		);
 	}
 	if (permissionCheckBypassed) {

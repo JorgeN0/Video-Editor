@@ -191,16 +191,16 @@ describe("export-output", () => {
 			(window as any).Capacitor = {
 				isNativePlatform: () => true,
 			};
-			mockWriteFile.mockResolvedValue({ uri: "file:///docs/QCut/test.mp4" });
+			mockWriteFile.mockResolvedValue({ uri: "file:///docs/Offcut/test.mp4" });
 
 			const blob = new Blob(["test"], { type: "video/mp4" });
 			const result = await saveExportedVideo(blob, "test.mp4");
 
 			expect(result.success).toBe(true);
-			expect(result.filePath).toBe("file:///docs/QCut/test.mp4");
+			expect(result.filePath).toBe("file:///docs/Offcut/test.mp4");
 			expect(mockWriteFile).toHaveBeenCalledWith(
 				expect.objectContaining({
-					path: "QCut/test.mp4",
+					path: "Offcut/test.mp4",
 					directory: "DOCUMENTS",
 					recursive: true,
 				})
@@ -211,14 +211,14 @@ describe("export-output", () => {
 			(window as any).Capacitor = {
 				isNativePlatform: () => true,
 			};
-			mockWriteFile.mockResolvedValue({ uri: "file:///docs/QCut/evil.mp4" });
+			mockWriteFile.mockResolvedValue({ uri: "file:///docs/Offcut/evil.mp4" });
 
 			const blob = new Blob(["test"], { type: "video/mp4" });
 			await saveExportedVideo(blob, "../../evil.mp4");
 
 			expect(mockWriteFile).toHaveBeenCalledWith(
 				expect.objectContaining({
-					path: "QCut/evil.mp4",
+					path: "Offcut/evil.mp4",
 				})
 			);
 		});

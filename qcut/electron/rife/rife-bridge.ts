@@ -79,7 +79,7 @@ async function resolveHost(): Promise<RifeHost> {
 		}
 	}
 	throw new Error(
-		`未安装 RIFE ${RIFE_RELEASE} 补帧程序（${RIFE_EXECUTABLE} + ${RIFE_MODEL}）。请运行 bun scripts/stage-rife-binaries.ts 或重新构建 QCut。`
+		`未安装 RIFE ${RIFE_RELEASE} 补帧程序（${RIFE_EXECUTABLE} + ${RIFE_MODEL}）。请运行 bun scripts/stage-rife-binaries.ts 或重新构建 Offcut。`
 	);
 }
 

@@ -98,7 +98,7 @@ describe("sanitizePathComponent", () => {
 // ============================================================================
 
 describe("validatePathWithinBase", () => {
-	const base = path.resolve("/mock/Documents/QCut/Projects");
+	const base = path.resolve("/mock/Documents/Offcut/Projects");
 
 	it("accepts a path inside the base", () => {
 		expect(() =>
@@ -130,7 +130,7 @@ describe("validatePathWithinBase", () => {
 describe("getProjectRoot", () => {
 	it("resolves a valid project ID under the base", () => {
 		expect(getProjectRoot("proj-1")).toBe(
-			path.join("/mock/Documents", "QCut", "Projects", "proj-1")
+			path.join("/mock/Documents", "Offcut", "Projects", "proj-1")
 		);
 	});
 
@@ -161,9 +161,9 @@ describe("getProjectRoot", () => {
 // ============================================================================
 
 describe("getProjectsBasePath", () => {
-	it("returns Documents/QCut/Projects", () => {
+	it("returns Documents/Offcut/Projects", () => {
 		expect(getProjectsBasePath()).toBe(
-			path.join("/mock/Documents", "QCut", "Projects")
+			path.join("/mock/Documents", "Offcut", "Projects")
 		);
 	});
 });
@@ -209,7 +209,7 @@ describe("ensureProjectStructure", () => {
 		expect(result.existing).toEqual([]);
 		expect(mkdirMock).toHaveBeenCalledTimes(REQUIRED_PROJECT_FOLDERS.length);
 		expect(result.projectRoot).toBe(
-			path.join("/mock/Documents", "QCut", "Projects", "proj-1")
+			path.join("/mock/Documents", "Offcut", "Projects", "proj-1")
 		);
 	});
 
@@ -269,7 +269,7 @@ describe("ensureProjectStructure", () => {
 		const result = await ensureProjectStructure("../escape");
 
 		expect(result.projectRoot).toBe(
-			path.join("/mock/Documents", "QCut", "Projects", "escape")
+			path.join("/mock/Documents", "Offcut", "Projects", "escape")
 		);
 		expect(result.projectRoot).not.toContain("..");
 	});

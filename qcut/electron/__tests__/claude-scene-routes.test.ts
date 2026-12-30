@@ -14,15 +14,10 @@ vi.mock("../claude/handlers/claude-scene-handler.js", () => ({
 	detectScenes: mocks.detectScenes,
 	inspectSceneEngines: mocks.inspectSceneEngines,
 }));
-vi.mock("../claude/handlers/claude-analyze-handler.js", () => ({}));
-vi.mock("../claude/handlers/claude-transcribe-handler.js", () => ({}));
-vi.mock("../claude/handlers/claude-vision-handler.js", () => ({}));
 vi.mock("../claude/handlers/claude-filler-handler.js", () => ({}));
 vi.mock("../claude/handlers/claude-beats-handler.js", () => ({}));
 vi.mock("../claude/handlers/claude-cuts-handler.js", () => ({}));
 vi.mock("../claude/handlers/claude-range-handler.js", () => ({}));
-vi.mock("../claude/handlers/claude-auto-edit-handler.js", () => ({}));
-vi.mock("../claude/handlers/claude-suggest-handler.js", () => ({}));
 vi.mock("../claude/handlers/claude-media-handler.js", () => ({}));
 vi.mock("../claude/http/claude-http-search-routes.js", () => ({}));
 vi.mock("../claude/http/claude-http-meta-routes.js", () => ({}));
@@ -73,12 +68,11 @@ beforeEach(() => {
 describe("scene HTTP engine routing", () => {
 	it("forwards the explicit ONNX selection and records returned engine metadata", async () => {
 		const result = await sceneRoute()({
-			body: { mediaId: "video", engine: "onnx", aiAnalysis: false },
+			body: { mediaId: "video", engine: "onnx" },
 		});
 		expect(mocks.detectScenes).toHaveBeenCalledWith("project", {
 			mediaId: "video",
 			engine: "onnx",
-			aiAnalysis: false,
 		});
 		expect(result).toMatchObject({ engine: "onnx" });
 		expect(mocks.logOperation).toHaveBeenCalledWith(
@@ -126,18 +120,6 @@ describe("scene HTTP engine routing", () => {
 			"project",
 			expect.objectContaining({ engine: "auto" })
 		);
-	});
-
-	it.each([
-		"true",
-		"false",
-		1,
-		null,
-	])("rejects ambiguous cloud opt-in %j", async (aiAnalysis) => {
-		await expect(
-			sceneRoute()({ body: { mediaId: "video", engine: "onnx", aiAnalysis } })
-		).rejects.toMatchObject({ status: 400 });
-		expect(mocks.detectScenes).not.toHaveBeenCalled();
 	});
 
 	it("rejects a FFmpeg threshold on the fixed ONNX profile", async () => {

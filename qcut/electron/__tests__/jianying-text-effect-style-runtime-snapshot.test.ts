@@ -163,8 +163,8 @@ describe("Jianying effectStyle runtime snapshot", () => {
 				value: content,
 				content: "花字验证",
 				resourcePaths: resources.resourcePaths,
-				fallbackFontPath: "/fonts/QCut-CJK.ttf",
-				fontOverridePath: "/fonts/QCut-CJK.ttf",
+				fallbackFontPath: "/fonts/Offcut-CJK.ttf",
+				fontOverridePath: "/fonts/Offcut-CJK.ttf",
 			});
 			const snapshot = normalizeTemporaryPaths({
 				// Both forms can appear in resolved paths (macOS /var vs
@@ -217,7 +217,7 @@ describe("Jianying effectStyle runtime snapshot", () => {
 				        "anim_resource_id": "1001",
 				        "anim_resource_path": "<cache>/Cache/effect/1001/anim-v1",
 				        "text_params": {
-				          "richText": "<effectStyle id="3003" path="<cache>/Cache/artistEffect/3003/style-v1"><font path="/fonts/QCut-CJK.ttf">[花字验证]</font></effectStyle>",
+				          "richText": "<effectStyle id="3003" path="<cache>/Cache/artistEffect/3003/style-v1"><font path="/fonts/Offcut-CJK.ttf">[花字验证]</font></effectStyle>",
 				        },
 				        "type": "text",
 				      },

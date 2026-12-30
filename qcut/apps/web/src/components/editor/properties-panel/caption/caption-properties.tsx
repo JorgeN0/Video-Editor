@@ -1,5 +1,4 @@
 import { useCallback, useId, useRef, useState } from "react";
-import { AudioLines, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -10,13 +9,11 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CloudTaskStatus } from "@/components/editor/cloud-task-status";
 import {
 	activateOnKeyboard,
 	CaptionStyleSlider,
 	ColorControl,
 } from "@/components/captions/caption-style-controls";
-import { useSpeechAvatarGeneration } from "@/hooks/use-speech-avatar-generation";
 import {
 	CAPTION_ANIMATION_TYPES,
 	resolveSubtitleStyle,
@@ -186,8 +183,6 @@ export function CaptionProperties({
 	trackId: string;
 }) {
 	const { t } = useTranslation();
-	const voiceModelId = useId();
-	const portraitId = useId();
 	const updateCaptionElement = useTimelineStore(
 		(state) => state.updateCaptionElement
 	);
@@ -202,15 +197,6 @@ export function CaptionProperties({
 	const interactionActive = useRef(false);
 	const style = resolveSubtitleStyle(element.style);
 	const scope: CaptionStyleScope = applyToAll ? "project" : "element";
-	const generation = useSpeechAvatarGeneration({
-		captionElementId: element.id,
-		text: element.text,
-		startTime: element.startTime,
-		duration: Math.max(
-			0.1,
-			element.duration - element.trimStart - element.trimEnd
-		),
-	});
 	const beginInteraction = useCallback(() => {
 		if (interactionActive.current) return;
 		interactionActive.current = true;
@@ -235,7 +221,7 @@ export function CaptionProperties({
 	return (
 		<div className="pb-4" data-testid="caption-properties">
 			<Tabs defaultValue="captions">
-				<TabsList className="sticky top-0 z-10 grid h-9 w-full grid-cols-5 rounded-none border-b border-border bg-panel p-0">
+				<TabsList className="sticky top-0 z-10 grid h-9 w-full grid-cols-3 rounded-none border-b border-border bg-panel p-0">
 					<TabsTrigger
 						value="captions"
 						className={TAB_CLASS}
@@ -252,16 +238,6 @@ export function CaptionProperties({
 					</TabsTrigger>
 					<TabsTrigger value="motion" className={TAB_CLASS}>
 						{t("caption.tab.motion")}
-					</TabsTrigger>
-					<TabsTrigger value="voice" className={TAB_CLASS}>
-						{t("caption.tab.voice")}
-					</TabsTrigger>
-					<TabsTrigger
-						value="avatar"
-						className={TAB_CLASS}
-						data-testid="caption-avatar-tab"
-					>
-						{t("caption.tab.avatar")}
 					</TabsTrigger>
 				</TabsList>
 				<TabsContent value="captions" className="mt-4 px-4">
@@ -294,141 +270,6 @@ export function CaptionProperties({
 						onInteractionEnd={endInteraction}
 					/>
 					<KaraokeControls style={style} onChange={updateStyle} />
-				</TabsContent>
-				<TabsContent value="voice" className="mt-4 space-y-4 px-4">
-					<div className="space-y-1.5">
-						<Label className="text-xs" htmlFor={voiceModelId}>
-							{t("caption.voiceModel")}
-						</Label>
-						<Select
-							value={generation.speechModel}
-							onValueChange={generation.setSpeechModel}
-						>
-							<SelectTrigger
-								id={voiceModelId}
-								className="h-8 text-xs"
-								aria-label={t("caption.voiceModel")}
-							>
-								<SelectValue />
-							</SelectTrigger>
-							<SelectContent>
-								<SelectItem value="chatterbox_tts">Chatterbox</SelectItem>
-								<SelectItem value="chatterbox_tts_turbo">
-									Chatterbox Turbo
-								</SelectItem>
-								<SelectItem value="elevenlabs_v3">ElevenLabs v3</SelectItem>
-								<SelectItem value="qwen3_tts">Qwen3 TTS</SelectItem>
-							</SelectContent>
-						</Select>
-					</div>
-					<Button
-						type="button"
-						className="w-full"
-						disabled={!generation.canGenerateSpeech}
-						onClick={generation.createSpeech}
-						onKeyDown={(event) =>
-							activateOnKeyboard({
-								event,
-								action: generation.createSpeech,
-							})
-						}
-					>
-						{generation.isGenerating &&
-						generation.generationKind === "speech" ? (
-							<Loader2 className="size-4 animate-spin" />
-						) : (
-							<AudioLines className="size-4" />
-						)}
-						{generation.isGenerating && generation.generationKind === "speech"
-							? (generation.progress?.message ?? t("caption.generatingSpeech"))
-							: t("caption.generateSpeech")}
-					</Button>
-				</TabsContent>
-				<TabsContent value="avatar" className="mt-4 space-y-4 px-4">
-					<div className="space-y-1.5">
-						<Label className="text-xs" htmlFor={portraitId}>
-							{t("caption.portrait")}
-						</Label>
-						<Select
-							value={generation.avatarImageId}
-							onValueChange={generation.setAvatarImageId}
-						>
-							<SelectTrigger
-								id={portraitId}
-								className="h-8 text-xs"
-								aria-label={t("caption.portrait")}
-								data-testid="caption-avatar-portrait"
-							>
-								<SelectValue placeholder={t("caption.chooseImage")} />
-							</SelectTrigger>
-							<SelectContent>
-								{generation.avatarImages.map((image) => (
-									<SelectItem key={image.id} value={image.id}>
-										{image.name}
-									</SelectItem>
-								))}
-							</SelectContent>
-						</Select>
-					</div>
-					<Button
-						type="button"
-						className="w-full"
-						disabled={!generation.canGenerateAlignedPair}
-						onClick={() => void generation.createAlignedPair()}
-						onKeyDown={(event) =>
-							activateOnKeyboard({
-								event,
-								action: () => void generation.createAlignedPair(),
-							})
-						}
-						data-testid="generate-aligned-avatar"
-					>
-						{generation.isGenerating && generation.generationKind === "pair" ? (
-							<Loader2 className="size-4 animate-spin">
-								<title>{t("caption.generatingPair")}</title>
-							</Loader2>
-						) : (
-							<Sparkles className="size-4">
-								<title>{t("caption.generatePair")}</title>
-							</Sparkles>
-						)}
-						{generation.isGenerating && generation.generationKind === "pair"
-							? (generation.progress?.message ?? t("caption.generatingPair"))
-							: t("caption.generatePair")}
-					</Button>
-					<CloudTaskStatus
-						taskId={generation.alignedTaskId}
-						onCancel={generation.cancelAlignedPair}
-						onRetry={generation.retryAlignedPair}
-					/>
-					<div className="border-t border-border pt-3">
-						<p className="mb-2 text-[10px] text-muted-foreground">
-							{t("caption.videoOnly")}
-						</p>
-						<Button
-							type="button"
-							className="w-full"
-							disabled={!generation.canGenerateAvatar}
-							onClick={generation.createAvatar}
-							onKeyDown={(event) =>
-								activateOnKeyboard({
-									event,
-									action: generation.createAvatar,
-								})
-							}
-						>
-							{generation.isGenerating &&
-							generation.generationKind === "avatar" ? (
-								<Loader2 className="size-4 animate-spin" />
-							) : (
-								<Sparkles className="size-4" />
-							)}
-							{generation.isGenerating && generation.generationKind === "avatar"
-								? (generation.progress?.message ??
-									t("caption.generatingAvatar"))
-								: t("caption.generateAvatar")}
-						</Button>
-					</div>
 				</TabsContent>
 			</Tabs>
 		</div>

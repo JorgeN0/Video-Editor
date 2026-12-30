@@ -22,7 +22,7 @@ import {
 
 export { mapWithConcurrency } from "./batch-reconciler.js";
 
-const LOCAL_REFERENCE_DIRECTORY_NAME = "QCut Sticker Lab";
+const LOCAL_REFERENCE_DIRECTORY_NAME = "Offcut Sticker Lab";
 const BATCH_DIRECTORY_PATTERN =
 	/^jianying-\d{4}-\d{2}-\d{2}(?:-batch-[1-9]\d*)?(?:-v[1-9]\d*)?$/;
 

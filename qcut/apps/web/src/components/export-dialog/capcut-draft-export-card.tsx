@@ -106,7 +106,7 @@ export function CapCutDraftExportCard({
 			setRevealError(
 				error instanceof Error
 					? error.message
-					: "QCut could not show the output directory."
+					: "Offcut could not show the output directory."
 			);
 		}
 	};

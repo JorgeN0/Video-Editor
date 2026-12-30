@@ -75,8 +75,8 @@ async function resolveActiveProjectId(
 
 /**
  * The manifest track marked `isMain`, as `timeline export` marks the track
- * QCut cannot do without; -1 when none is. More than one mark, or a mark on
- * a track that is not a media track, is a manifest QCut cannot build.
+ * Offcut cannot do without; -1 when none is. More than one mark, or a mark on
+ * a track that is not a media track, is a manifest Offcut cannot build.
  */
 function markedMainTrackIndex({
 	manifest,
@@ -98,14 +98,14 @@ function markedMainTrackIndex({
 	const [index] = marked;
 	if (tracks[index].type !== "media") {
 		throw new Error(
-			`Track ${name(index)} is marked isMain but is a ${tracks[index].type ?? "typeless"} track; QCut's main track is a media track`
+			`Track ${name(index)} is marked isMain but is a ${tracks[index].type ?? "typeless"} track; Offcut's main track is a media track`
 		);
 	}
 	return index;
 }
 
 /**
- * Which manifest track a replace gives QCut's required main track: the one
+ * Which manifest track a replace gives Offcut's required main track: the one
  * marked `isMain`, else the first media track. The first media track alone
  * used to decide, so a timeline exported with an overlay track above its
  * main track came back with the overlay track as the main one.
@@ -122,7 +122,7 @@ function mainManifestTrackIndex({
 	);
 	if (firstMedia < 0) {
 		throw new Error(
-			"A replace manifest must contain a media track for QCut's required main track"
+			"A replace manifest must contain a media track for Offcut's required main track"
 		);
 	}
 	return firstMedia;
@@ -159,7 +159,7 @@ async function createManifestTracks({
 		mainManifestIndex = mainManifestTrackIndex({ manifest });
 		const mainTrack = before.tracks.find((track) => track.isMain);
 		if (!mainTrack?.id) {
-			throw new Error("QCut did not expose its required main track");
+			throw new Error("Offcut did not expose its required main track");
 		}
 		preservedMainId = mainTrack?.id;
 		// A locked track refuses the deletes below, so the old lock is lifted

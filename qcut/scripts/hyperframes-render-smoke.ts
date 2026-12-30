@@ -36,7 +36,7 @@ const FIXTURE_HTML = `<!doctype html>
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=${WIDTH}, height=${HEIGHT}">
-    <title>QCut HyperFrames smoke fixture</title>
+    <title>Offcut HyperFrames smoke fixture</title>
     <style>
       * { box-sizing: border-box; }
       html, body {
@@ -376,7 +376,7 @@ async function runSmoke(): Promise<void> {
 				renderId: `smoke-${Date.now()}`,
 				elementId: "smoke-element",
 				sourcePath,
-				variables: { title: "QCut + HyperFrames" },
+				variables: { title: "Offcut + HyperFrames" },
 				width: WIDTH,
 				height: HEIGHT,
 				fps: FPS,

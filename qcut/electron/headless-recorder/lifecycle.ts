@@ -2,7 +2,7 @@
  * Headless Recorder — lifecycle utilities.
  *
  * Tracks the running headless process via a PID file and port file under
- * ~/.qcut/ so a concurrent CLI invocation can discover and reuse an
+ * ~/.offcut/ so a concurrent CLI invocation can discover and reuse an
  * existing daemon instead of spawning a second one.
  *
  * @module electron/headless-recorder/lifecycle
@@ -12,8 +12,8 @@ import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 
-export const PID_FILE = join(homedir(), ".qcut", ".headless-record.pid");
-export const PORT_FILE = join(homedir(), ".qcut", ".headless-record.port");
+export const PID_FILE = join(homedir(), ".offcut", ".headless-record.pid");
+export const PORT_FILE = join(homedir(), ".offcut", ".headless-record.port");
 
 /** Write the current process PID to the PID file, best-effort. */
 export function writePidFile(pid: number = process.pid): void {

@@ -7,7 +7,7 @@ interface QCutUserDataPathOptions {
 	environment?: NodeJS.ProcessEnv;
 }
 
-/** Resolves Electron's QCut user-data directory from a standalone Node CLI. */
+/** Resolves Electron's Offcut user-data directory from a standalone Node CLI. */
 export function qcutStandaloneUserDataRoot({
 	homeDirectory = os.homedir(),
 	platform = process.platform,
@@ -17,16 +17,16 @@ export function qcutStandaloneUserDataRoot({
 	if (override) return path.resolve(override);
 
 	if (platform === "darwin") {
-		return path.join(homeDirectory, "Library", "Application Support", "QCut");
+		return path.join(homeDirectory, "Library", "Application Support", "Offcut");
 	}
 	if (platform === "win32") {
 		return path.join(
 			environment.APPDATA ?? path.join(homeDirectory, "AppData", "Roaming"),
-			"QCut"
+			"Offcut"
 		);
 	}
 	return path.join(
 		environment.XDG_CONFIG_HOME ?? path.join(homeDirectory, ".config"),
-		"QCut"
+		"Offcut"
 	);
 }

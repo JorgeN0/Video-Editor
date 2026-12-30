@@ -14,7 +14,6 @@ import {
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { Readable } from "node:stream";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import payload from "../beauty-lab-runtime-payload.json";
 import { INDEPENDENT_BODY_VIDEO_POLICY } from "../beauty-lab/beauty-lab-video-policy";
@@ -30,7 +29,6 @@ import {
 	installedBeautyRoot,
 } from "../model-manager/beauty-runtime-paths";
 import { ensureFeature } from "../model-manager/manager";
-import { downloadAsset } from "../model-manager/release";
 
 vi.mock("node:fs/promises", async (importOriginal) => {
 	const fs = await importOriginal<typeof import("node:fs/promises")>();
@@ -43,7 +41,6 @@ vi.mock("../beauty-lab/beauty-lab-video-policy", () => ({
 vi.mock("../beauty-lab/beauty-lab-independent-process", () => ({
 	runIndependentBeautyJob: vi.fn(),
 }));
-vi.mock("../model-manager/release.js", () => ({ downloadAsset: vi.fn() }));
 vi.mock("../model-manager/manager.js", async (importOriginal) => ({
 	...(await importOriginal<typeof import("../model-manager/manager")>()),
 	ensureFeature: vi.fn(),
@@ -81,7 +78,6 @@ beforeEach(async () => {
 	environment = {
 		QCUT_MODEL_CACHE: path.join(directory, "cache"),
 		QCUT_MODEL_ARCHIVES: path.join(directory, "archives"),
-		QCUT_MODEL_OFFLINE: "1",
 		QCUT_INDEPENDENT_BEAUTY_BUN: process.execPath,
 		QCUT_BEAUTY_UV: process.execPath,
 		QCUT_BEAUTY_BASE_PYTHON: process.execPath,
@@ -106,9 +102,6 @@ beforeEach(async () => {
 		file: policyName,
 		...identity({ data: policy }),
 	});
-	vi.mocked(downloadAsset).mockRejectedValue(
-		new Error("Unexpected network access")
-	);
 	vi.mocked(runIndependentBeautyJob).mockResolvedValue();
 	vi.mocked(ensureFeature).mockResolvedValue({
 		root: path.join(directory, "skeleton"),
@@ -169,11 +162,10 @@ it("binds the shipped pack to the engine, runtime files and video policy", async
 	).toBe(originalAsset.bytes);
 });
 
-it("does not install or fetch on an unsupported platform", async () => {
+it("does not install on an unsupported platform", async () => {
 	Object.defineProperty(process, "platform", { value: "linux" });
 	await expect(prepare()).rejects.toThrow(/macOS/);
 	expect(ensureFeature).not.toHaveBeenCalled();
-	expect(downloadAsset).not.toHaveBeenCalled();
 });
 
 describe.skipIf(process.platform === "win32")(
@@ -183,9 +175,8 @@ describe.skipIf(process.platform === "win32")(
 			Object.defineProperty(process, "platform", { value: "darwin" });
 		});
 
-		it("checks an absent runtime without installing or fetching it", async () => {
+		it("checks an absent runtime without installing it", async () => {
 			await savePack();
-			environment.QCUT_MODEL_OFFLINE = "0";
 			expect(installedBeautyRoot({ environment })).toBeUndefined();
 			expect(
 				beautyExecutionPaths({
@@ -201,10 +192,8 @@ describe.skipIf(process.platform === "win32")(
 				expect.objectContaining({
 					feature: "body-photo",
 					checkOnly: true,
-					offline: true,
 				})
 			);
-			expect(downloadAsset).not.toHaveBeenCalled();
 			expect(runIndependentBeautyJob).not.toHaveBeenCalled();
 			await expect(readdir(parent)).rejects.toMatchObject({ code: "ENOENT" });
 		});
@@ -223,7 +212,7 @@ describe.skipIf(process.platform === "win32")(
 				python: path.join(first.root, ".venv/bin/python"),
 			});
 			expect(ensureFeature).toHaveBeenCalledWith(
-				expect.objectContaining({ feature: "body-photo", offline: true })
+				expect.objectContaining({ feature: "body-photo" })
 			);
 			expect(runIndependentBeautyJob).toHaveBeenCalledWith(
 				expect.objectContaining({
@@ -250,7 +239,6 @@ describe.skipIf(process.platform === "win32")(
 					.mocked(runIndependentBeautyJob)
 					.mock.calls.some(([job]) => job.args.includes("install"))
 			).toBe(false);
-			expect(downloadAsset).not.toHaveBeenCalled();
 		});
 
 		it("honors explicit tools and runtimes before examining a broken managed pointer", async () => {
@@ -334,14 +322,12 @@ describe.skipIf(process.platform === "win32")(
 			await expect(prepare()).rejects.toThrow(/outside Git/);
 			expect(await readdir(repo)).toEqual([".git"]);
 			expect(ensureFeature).not.toHaveBeenCalled();
-			expect(downloadAsset).not.toHaveBeenCalled();
 		});
 
-		it("fails offline on missing or tampered archive bytes without trying the network", async () => {
-			await expect(prepare()).rejects.toThrow(/Offline/);
+		it("fails on missing or tampered archive bytes", async () => {
+			await expect(prepare()).rejects.toThrow(/Not available/);
 			await savePack({ bytes: Buffer.alloc(pack.length) });
-			await expect(prepare()).rejects.toThrow(/Offline/);
-			expect(downloadAsset).not.toHaveBeenCalled();
+			await expect(prepare()).rejects.toThrow(/Not available/);
 			expect(runIndependentBeautyJob).not.toHaveBeenCalled();
 			expect(await readdir(parent)).toEqual([]);
 		});
@@ -392,9 +378,8 @@ describe.skipIf(process.platform === "win32")(
 			expect(runIndependentBeautyJob).not.toHaveBeenCalled();
 		});
 
-		it("reuses the verified download for offline repair, retaining the previous runtime", async () => {
-			environment.QCUT_MODEL_OFFLINE = "0";
-			vi.mocked(downloadAsset).mockResolvedValueOnce(Readable.from([pack]));
+		it("repairs from the local pack, retaining the previous runtime", async () => {
+			await savePack();
 			const old = await prepare({ includeSkeleton: false });
 			expect(ensureFeature).not.toHaveBeenCalled();
 			const file = path.join(old.root, policyName);
@@ -402,7 +387,7 @@ describe.skipIf(process.platform === "win32")(
 			await expect(prepare({ checkOnly: true })).rejects.toThrow(
 				/tracking.json/
 			);
-			const repaired = await prepare({ offline: true });
+			const repaired = await prepare();
 			expect(repaired.cached).toBe(false);
 			expect(repaired.root).not.toBe(old.root);
 			expect(installedBeautyRoot({ environment })).toBe(repaired.root);
@@ -410,7 +395,6 @@ describe.skipIf(process.platform === "win32")(
 				policy
 			);
 			expect(await readFile(file)).toEqual(Buffer.alloc(policy.length));
-			expect(downloadAsset).toHaveBeenCalledOnce();
 		});
 
 		it("keeps the old pointer and removes partial installs on a failed replacement", async () => {
@@ -474,10 +458,9 @@ describe.skipIf(process.platform === "win32")(
 			expect(await readFile(path.join(installed.root, policyName))).toEqual(
 				policy
 			);
-			expect(downloadAsset).not.toHaveBeenCalled();
 		});
 
-		it("cancels before any downloads or subprocesses", async () => {
+		it("cancels before any subprocesses", async () => {
 			const controller = new AbortController();
 			controller.abort(new Error("cancelled"));
 			await expect(prepare({ signal: controller.signal })).rejects.toThrow(
@@ -485,7 +468,6 @@ describe.skipIf(process.platform === "win32")(
 			);
 			expect(ensureFeature).not.toHaveBeenCalled();
 			expect(runIndependentBeautyJob).not.toHaveBeenCalled();
-			expect(downloadAsset).not.toHaveBeenCalled();
 		});
 	}
 );

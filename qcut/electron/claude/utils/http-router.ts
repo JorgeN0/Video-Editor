@@ -323,6 +323,3 @@ export function createRouter(): Router {
 		handle,
 	};
 }
-
-// CommonJS export for compatibility
-module.exports = { createRouter, HttpError };

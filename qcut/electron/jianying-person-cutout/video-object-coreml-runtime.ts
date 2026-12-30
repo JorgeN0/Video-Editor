@@ -268,7 +268,7 @@ function coreMLCacheRoot() {
 			os.homedir(),
 			"Library",
 			"Caches",
-			"QCut",
+			"Offcut",
 			"jianying-video-object-coreml"
 		)
 	);

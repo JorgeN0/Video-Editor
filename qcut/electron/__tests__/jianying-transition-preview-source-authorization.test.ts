@@ -35,7 +35,7 @@ beforeEach(async () => {
 	electronPaths.documents = path.join(root, "Documents");
 	electronPaths.userData = path.join(root, "UserData");
 	await Promise.all([
-		mkdir(path.join(electronPaths.documents, "QCut", "Projects"), {
+		mkdir(path.join(electronPaths.documents, "Offcut", "Projects"), {
 			recursive: true,
 		}),
 		mkdir(electronPaths.userData, { recursive: true }),
@@ -53,10 +53,10 @@ afterEach(async () => {
 });
 
 describe("Jianying timeline preview source authorization", () => {
-	it("allows QCut-managed media and explicitly selected files", async () => {
+	it("allows Offcut-managed media and explicitly selected files", async () => {
 		const managedPath = path.join(
 			electronPaths.documents,
-			"QCut",
+			"Offcut",
 			"Projects",
 			"project-1",
 			"media",
@@ -88,7 +88,7 @@ describe("Jianying timeline preview source authorization", () => {
 		);
 		const linkedPath = path.join(
 			electronPaths.documents,
-			"QCut",
+			"Offcut",
 			"Projects",
 			"linked.mp4"
 		);

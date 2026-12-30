@@ -48,7 +48,7 @@ export async function createBodyPhotoWindow({
 		});
 	});
 	const window = new BrowserWindow({
-		title: "QCut · 独立美体照片实验室",
+		title: "Offcut · 独立美体照片实验室",
 		width: 1360,
 		height: 950,
 		minWidth: 900,

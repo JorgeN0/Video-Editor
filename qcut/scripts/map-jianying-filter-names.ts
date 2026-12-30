@@ -1,5 +1,5 @@
 /**
- * Resolves which reference LUT each QCut parity preset is meant to replicate.
+ * Resolves which reference LUT each Offcut parity preset is meant to replicate.
  *
  * Parity presets carry the filter's Chinese name in `localizedName`, but the
  * local LUT cache is keyed only by numeric resource id — its own `name` field
@@ -11,7 +11,7 @@
  * The editor's own resource catalogue closes that gap: cached listing
  * responses carry title/id pairs, so a preset's localizedName resolves to a
  * resource id by exact name. Only names and ids are read; no imagery, no LUT
- * data, and nothing is copied into QCut.
+ * data, and nothing is copied into Offcut.
  *
  * Output is written outside the repo — it is derived from another app's local
  * cache and exists to drive the fit, not to be redistributed.

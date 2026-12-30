@@ -72,7 +72,7 @@ const localCatalogMock = vi.hoisted(() => ({
 								},
 								asset: {
 									kind: "local-reference" as const,
-									rootPath: "/Users/tester/Movies/QCut Sticker Lab",
+									rootPath: "/Users/tester/Movies/Offcut Sticker Lab",
 									batchId: "jianying-batch-18",
 									stickerId: "private-1",
 									byteSize: 4,
@@ -154,10 +154,7 @@ describe("StickersView", () => {
 		useAssetLibraryStore.getState().resetLibrary();
 		useStickerPackStore.getState().resetPacks();
 		useStickersStore.setState({
-			searchResults: [],
 			recentStickers: [],
-			error: null,
-			isLoading: false,
 		});
 	});
 
@@ -247,7 +244,7 @@ describe("StickersView", () => {
 		).toBeInTheDocument();
 	});
 
-	it("switches between the library, store, AI, recent, favorites, and sticker lab", () => {
+	it("switches between the library, store, recent, favorites, and sticker lab", () => {
 		render(<StickersView />);
 
 		fireEvent.click(screen.getByRole("button", { name: "商店" }));
@@ -259,14 +256,11 @@ describe("StickersView", () => {
 		fireEvent.click(screen.getByRole("button", { name: "收藏" }));
 		expect(screen.getByText("No favorite stickers")).toBeInTheDocument();
 
-		fireEvent.click(screen.getByRole("button", { name: "AI生成" }));
-		expect(screen.getByTestId("ai-sticker-generator")).toBeInTheDocument();
-
 		const sidebar = screen.getByTestId("sticker-sidebar");
 		expect(screen.getByTestId("sticker-reference-lab-entry")).toHaveTextContent(
 			"可导出本地成片 · 原素材及工程包禁止导出、禁止二次分发"
 		);
-		fireEvent.click(within(sidebar).getByRole("button", { name: "QCut 原创" }));
+		fireEvent.click(within(sidebar).getByRole("button", { name: "原创" }));
 		expect(
 			screen.getByTestId("local-sticker-reference-panel")
 		).toBeInTheDocument();
@@ -290,7 +284,7 @@ describe("StickersView", () => {
 		expect(screen.queryByTestId("local-sticker-reference-panel")).toBeNull();
 	});
 
-	it("folds the QCut 原创 and 贴纸实验室 sections independently", () => {
+	it("folds the 原创 and 贴纸实验室 sections independently", () => {
 		render(<StickersView />);
 		const sidebar = screen.getByTestId("sticker-sidebar");
 		const labHeader = within(sidebar).getByRole("button", {
@@ -352,7 +346,7 @@ describe("StickersView", () => {
 		render(<StickersView />);
 
 		expect(screen.queryByRole("button", { name: "贴纸实验室" })).toBeNull();
-		expect(screen.queryByRole("button", { name: "QCut 原创" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "原创" })).toBeNull();
 	});
 
 	it("shows an empty Sticker Lab entry by default on desktop", () => {
@@ -383,7 +377,7 @@ describe("StickersView", () => {
 	it("surfaces a failed local reference upload as a retryable card error", async () => {
 		stickerSelectMocks.upload.mockResolvedValue(undefined);
 		render(<StickersView />);
-		fireEvent.click(screen.getByRole("button", { name: "QCut 原创" }));
+		fireEvent.click(screen.getByRole("button", { name: "原创" }));
 
 		const referenceButton = await screen.findByRole("button", {
 			name: "添加手绘弯箭头到时间线",

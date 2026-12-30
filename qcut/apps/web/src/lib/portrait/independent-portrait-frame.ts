@@ -94,7 +94,7 @@ export async function renderIndependentPortraitFrame({
 		);
 	const api = window.electronAPI?.beautyLab;
 	if (!api?.renderIndependentFrame || !api.cancelIndependent)
-		throw new Error("自研美颜需要 QCut 桌面版");
+		throw new Error("自研美颜需要 Offcut 桌面版");
 	const describe = (error: unknown) => {
 		signal?.throwIfAborted();
 		throw independentPortraitError({ error });
@@ -150,7 +150,7 @@ async function renderIndependentStillFrame({
 	const { width, height } = source;
 	const render = api.renderIndependentFrame;
 	if (!render || !api.cancelIndependent)
-		throw new Error("自研美颜需要 QCut 桌面版");
+		throw new Error("自研美颜需要 Offcut 桌面版");
 	const rgba = new Uint8Array(source.data);
 	for (let index = 3; index < rgba.length; index += 4) rgba[index] = 255;
 	const sourceEvidence =

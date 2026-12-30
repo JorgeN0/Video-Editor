@@ -283,7 +283,7 @@ export function assertPointerWindowAvailable({
 }): void {
 	if (win.isDestroyed() || win.webContents.isDestroyed()) {
 		throw new AgentPointerError({
-			message: "The QCut editor window is no longer available.",
+			message: "The Offcut editor window is no longer available.",
 			statusCode: 503,
 		});
 	}

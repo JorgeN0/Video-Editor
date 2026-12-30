@@ -111,7 +111,7 @@ function createInputHarness({
 }
 
 describe("AgentPointerInput", () => {
-	it("dispatches background input without activating the QCut window", async () => {
+	it("dispatches background input without activating the Offcut window", async () => {
 		const harness = createInputHarness();
 		const session = await harness.input.begin({ inputMode: "background" });
 

@@ -21,7 +21,7 @@ export const JIANYING_LOCAL_TRANSITION_GROUPS =
 		label: string;
 	}>;
 
-// QCut's own clean-room shaders and the vendored gl-transitions are both
+// Offcut's own clean-room shaders and the vendored gl-transitions are both
 // distributable GLSL, but they are not the same thing to a user or a
 // reviewer, so the lab counts and filters them as separate sources.
 const CLEAN_ROOM_PRESET_COUNT = TRANSITION_LAB_PRESETS.filter(
@@ -38,7 +38,7 @@ export const TRANSITION_LAB_SOURCE_OPTIONS = [
 		count:
 			TRANSITION_LAB_PRESETS.length + JIANYING_LOCAL_TRANSITION_PRESETS.length,
 	},
-	{ id: "qcut", label: "QCut Shader", count: CLEAN_ROOM_PRESET_COUNT },
+	{ id: "qcut", label: "Offcut Shader", count: CLEAN_ROOM_PRESET_COUNT },
 	{
 		id: "gl-transitions",
 		label: "开源 Shader",

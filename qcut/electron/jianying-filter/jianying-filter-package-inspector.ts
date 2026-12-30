@@ -275,7 +275,7 @@ function cacheStatus({
 	return "cached";
 }
 
-/** Inspects installed, private-runtime, and QCut-managed package roots. */
+/** Inspects installed, private-runtime, and Offcut-managed package roots. */
 export async function inspectJianyingFilterPackages({
 	filters,
 	references,

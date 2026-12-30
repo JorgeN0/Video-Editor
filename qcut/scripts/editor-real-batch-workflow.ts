@@ -445,7 +445,7 @@ async function verifySidecar() {
 		outputRoot,
 		sidecarPath: path.join(
 			documents,
-			"QCut",
+			"Offcut",
 			"Projects",
 			session.projectId,
 			"project.json"

@@ -8,10 +8,10 @@
 
 import { randomBytes } from "node:crypto";
 import { test as base, Page } from "@playwright/test";
-import { copyFile, mkdir, mkdtemp, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
-import { homedir, tmpdir } from "node:os";
+import { tmpdir } from "node:os";
 import { ElectronApplication, _electron as electron } from "playwright";
 import { join as pathJoin, resolve as pathResolve } from "path";
 import ffmpegStaticPath from "ffmpeg-static";
@@ -129,34 +129,6 @@ const ISOLATION_ENV_NAMES = [
 	"QCUT_CREDENTIALS_HOME",
 ] as const;
 
-/** The user's credential files, relative to their home folder. */
-const CREDENTIAL_FILES = [
-	[".qcut", ".env"],
-	[".config", "video-ai-studio", "credentials.env"],
-] as const;
-
-/**
- * A home for the app's credential files holding copies of the user's: keys a
- * spec saves (e.g. `apiKeys.set({ falApiKey: "test-…-e2e" })`) land in the
- * copy, never in the files the user's own QCut reads.
- */
-async function copyCredentialHome({
-	copy,
-}: {
-	copy: boolean;
-}): Promise<string> {
-	const home = await mkdtemp(pathJoin(tmpdir(), "qcut-e2e-credentials-"));
-	if (!copy) return home;
-	for (const segments of CREDENTIAL_FILES) {
-		const target = pathJoin(home, ...segments);
-		await mkdir(pathJoin(target, ".."), { recursive: true });
-		await copyFile(pathJoin(homedir(), ...segments), target).catch(() => {
-			// A user without that file gets none in the copy either.
-		});
-	}
-	return home;
-}
-
 /**
  * Electron-specific test fixtures that extend Playwright's base fixtures.
  */
@@ -173,22 +145,16 @@ export interface ElectronFixtures {
 	 */
 	captureScreenshotVideo: boolean;
 	/**
-	 * UI language the test runs in. QCut defaults to Chinese, so specs that
+	 * UI language the test runs in. Tests default to Chinese; specs that
 	 * look for English copy opt in with `test.use({ appLocale: "en" })`.
 	 */
 	appLocale: AppLocale;
 	/**
 	 * Set up for every test: a fresh profile, a free API port and a temporary
 	 * state directory, so tests never share state with each other or touch a
-	 * QCut the user has open on the default port.
+	 * Offcut the user has open on the default port.
 	 */
 	appIsolation: AppIsolation;
-	/**
-	 * The app's credential files: copies of the user's (`copy`, the default,
-	 * so specs that call providers keep working) or none at all (`empty`,
-	 * for specs that must never reach a provider with the user's account).
-	 */
-	appCredentials: "copy" | "empty";
 }
 
 export async function findAvailablePort(): Promise<number> {
@@ -378,16 +344,16 @@ export const test = base.extend<ElectronFixtures>({
 		{ option: true },
 	],
 	appLocale: ["zh", { option: true }],
-	appCredentials: ["copy", { option: true }],
 	appIsolation: [
-		async ({ appCredentials }, use) => {
+		async ({}, use) => {
 			const userDataDirectory = await mkdtemp(
 				pathJoin(tmpdir(), "qcut-e2e-profile-")
 			);
 			const stateHome = await mkdtemp(pathJoin(tmpdir(), "qcut-e2e-state-"));
-			const credentialHome = await copyCredentialHome({
-				copy: appCredentials === "copy",
-			});
+			// Empty, so the app never reads the user's own credential files.
+			const credentialHome = await mkdtemp(
+				pathJoin(tmpdir(), "qcut-e2e-credentials-")
+			);
 			const apiPort = await findAvailablePort();
 			const previous = ISOLATION_ENV_NAMES.map((name) => ({
 				name,

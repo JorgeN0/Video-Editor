@@ -121,7 +121,7 @@ async function preparePlateLayer({
 	background = false,
 }: PlateRequest & { background?: boolean }) {
 	const bytes = await readPlate({ profile, signal });
-	if (!bytes) throw new Error("Missing or invalid local QCut video texture.");
+	if (!bytes) throw new Error("Missing or invalid local Offcut video texture.");
 	// A seekable snapshot pins the verified bytes across loops and supports trailing moov atoms.
 	const filename = path.join(
 		directory,

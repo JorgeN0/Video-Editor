@@ -5,9 +5,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [master]
+    branches: [main]
   push:
-    branches: [master]
+    branches: [main]
 
 # Commits are pushed one file at a time, and every push queued a full
 # three-OS run, though only the head commit's checks gate a pull request:
@@ -108,13 +108,3 @@ jobs:
 
       - name: Run standalone body photo UI contract tests
         run: bun test ./research/body-photo/body/tests
-
-      - name: Upload coverage to Codecov
-        if: matrix.os == 'ubuntu'
-        uses: codecov/codecov-action@v5
-        with:
-          files: qcut/apps/web/coverage/lcov.info
-          fail_ci_if_error: false
-          verbose: true
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

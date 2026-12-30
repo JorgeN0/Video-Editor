@@ -25,7 +25,7 @@ const { values } = parseArgs({
 const root = values.destination ?? coverCacheRoot();
 if (values.verify) {
 	const catalog = await readCoverCatalog({ root });
-	if (!catalog) throw new Error("No QCut cover catalog to verify");
+	if (!catalog) throw new Error("No Offcut cover catalog to verify");
 	await verifyCoverCatalog({ root, catalog });
 } else {
 	if (!values.observations)
@@ -36,7 +36,7 @@ if (values.verify) {
 		values.source ?? path.join(homedir(), "Movies/JianyingPro/User Data/Cache");
 	const textCache = path.join(
 		homedir(),
-		"Library/Application Support/QCut/PrivateAssets/JianyingText/Cache"
+		"Library/Application Support/Offcut/PrivateAssets/JianyingText/Cache"
 	);
 	const resolveDependency = values.recover
 		? (
@@ -52,10 +52,9 @@ if (values.verify) {
 				recoveryRoot: path.join(textCache, "recovered-resources"),
 				filterRoot: path.join(
 					homedir(),
-					"Library/Application Support/QCut/JianyingFilterPackages"
+					"Library/Application Support/Offcut/JianyingFilterPackages"
 				),
 				applicationResources: values["application-resources"],
-				allowDownload: true,
 			})
 		: undefined;
 	await cacheJianyingCovers({

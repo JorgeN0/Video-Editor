@@ -141,7 +141,7 @@ export function openFrameWorker({
 	const closed = new Promise<void>((resolve) => {
 		worker.once("close", (code) => {
 			signal.removeEventListener("abort", abort);
-			stop(new Error(`QCut GL worker exited (${code}): ${detail}`));
+			stop(new Error(`Offcut GL worker exited (${code}): ${detail}`));
 			resolve();
 		});
 	});

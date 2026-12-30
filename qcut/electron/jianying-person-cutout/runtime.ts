@@ -90,7 +90,7 @@ const PRIVATE_RUNTIME_ROOT = path.join(
 	os.homedir(),
 	"Library",
 	"Application Support",
-	"QCut",
+	"Offcut",
 	"PrivateRuntimes"
 );
 
@@ -250,7 +250,7 @@ function createVideoObjectRuntime({
 	settings: PersonCutoutCacheIdentity["settings"];
 	videoObject: JianyingVideoObjectRuntimeCandidate;
 }): ReadyRuntime {
-	console.info("QCut person-cutout video-object provider candidate", {
+	console.info("Offcut person-cutout video-object provider candidate", {
 		capabilitySha256: videoObject.capabilitySha256,
 		providerCapability: videoObject.providerCapability,
 		readiness: videoObject.readiness,
@@ -343,7 +343,7 @@ async function selectInferenceRuntime({
 			videoObjects.length !== resolvedVideoObjects.length;
 		if (didProviderSelectionFallback) {
 			console.info(
-				"QCut person-cutout skipped a video-object runtime rejected earlier in this app session."
+				"Offcut person-cutout skipped a video-object runtime rejected earlier in this app session."
 			);
 		}
 		const videoObjectRuntimes = videoObjects.map((videoObject) =>
@@ -361,7 +361,7 @@ async function selectInferenceRuntime({
 				videoObjectCandidateAvailable: Boolean(videoObjectRuntime),
 				width: metadata.width,
 			});
-			console.info("QCut person-cutout automatic route", routeDecision);
+			console.info("Offcut person-cutout automatic route", routeDecision);
 			const selectedVideoObject =
 				routeDecision.route === "video-object" ? videoObjectRuntime : undefined;
 			return {
@@ -620,7 +620,7 @@ function runAlphaInference({
 			for (const line of lines) {
 				const timing = parsePersonCutoutBridgeTiming({ line });
 				if (timing) {
-					console.info("QCut person-cutout bridge timing", timing);
+					console.info("Offcut person-cutout bridge timing", timing);
 					continue;
 				}
 				const match = /progress frame=(\d+) total=(\d+)/.exec(line);
@@ -1120,7 +1120,7 @@ export async function renderJianyingPersonCutout({
 					});
 					if (circuitOpened) {
 						console.warn(
-							"QCut rejected the video-object candidate after its confirmed hostless Alpha signature.",
+							"Offcut rejected the video-object candidate after its confirmed hostless Alpha signature.",
 							{
 								capabilitySha256: videoObjectCandidate.capabilitySha256,
 								providerCapability: videoObjectCandidate.providerCapability,

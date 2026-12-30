@@ -1,8 +1,7 @@
 /**
  * Sounds Store
  *
- * Manages sound effects search, playback, and saved sounds library.
- * Integrates with Freesound API for sound effect discovery.
+ * Manages the saved sounds library and audio timeline insertion.
  *
  * @module stores/sounds-store
  */
@@ -12,13 +11,7 @@ import type { SoundEffect, SavedSound } from "@/types/sounds";
 import { toast } from "sonner";
 import { createObjectURL, revokeObjectURL } from "@/lib/media/blob-manager";
 import { createAudioLibraryAssetEntry } from "@/lib/assets/freesound-asset";
-import { reportAudioTrackDownload } from "@/lib/audio/audio-download-metrics";
 import { ensureAssetResources } from "@/lib/assets/asset-resource-cache";
-import { createSoundEffectsLabAssetFetch } from "@/lib/audio/local-sound-effect-reference";
-import {
-	isPersistableSoundEffectsLabSound,
-	isRestrictedSoundEffectsLabSound,
-} from "@/lib/audio/sound-effects-lab-rights";
 import { useAssetLibraryStore } from "@/stores/asset-library-store";
 import { translate, type TranslationKey } from "@/lib/i18n";
 import { useLocaleStore } from "@/stores/locale-store";
@@ -69,29 +62,6 @@ const MAX_RECENT_SOUNDS = 24;
 const isBrowser = typeof window !== "undefined";
 
 interface SoundsStore {
-	topSoundEffects: SoundEffect[];
-	isLoading: boolean;
-	error: string | null;
-	hasLoaded: boolean;
-
-	// Filter state
-	showCommercialOnly: boolean;
-	toggleCommercialFilter: () => void;
-
-	// Search state
-	searchQuery: string;
-	searchResults: SoundEffect[];
-	isSearching: boolean;
-	searchError: string | null;
-	lastSearchQuery: string;
-	scrollPosition: number;
-
-	// Pagination state
-	currentPage: number;
-	hasNextPage: boolean;
-	totalCount: number;
-	isLoadingMore: boolean;
-
 	// Saved sounds state
 	savedSounds: SavedSound[];
 	isSavedSoundsLoaded: boolean;
@@ -118,28 +88,6 @@ interface SoundsStore {
 			startTime: number;
 		}>;
 	}) => Promise<number>;
-
-	setTopSoundEffects: (sounds: SoundEffect[]) => void;
-	setLoading: (loading: boolean) => void;
-	setError: (error: string | null) => void;
-	setHasLoaded: (loaded: boolean) => void;
-
-	// Search actions
-	setSearchQuery: (query: string) => void;
-	setSearchResults: (results: SoundEffect[]) => void;
-	setSearching: (searching: boolean) => void;
-	setSearchError: (error: string | null) => void;
-	setLastSearchQuery: (query: string) => void;
-	setScrollPosition: (position: number) => void;
-
-	// Pagination actions
-	setCurrentPage: (page: number) => void;
-	setHasNextPage: (hasNext: boolean) => void;
-	setTotalCount: (count: number) => void;
-	setLoadingMore: (loading: boolean) => void;
-	appendSearchResults: (results: SoundEffect[]) => void;
-	appendTopSounds: (results: SoundEffect[]) => void;
-	resetPagination: () => void;
 
 	// Saved sounds actions
 	loadSavedSounds: () => Promise<void>;
@@ -199,7 +147,7 @@ function soundToSavedSound({
 		kind,
 		name: sound.name,
 		username: sound.username,
-		previewUrl: sound.soundEffectsLab?.asset ? undefined : sound.previewUrl,
+		previewUrl: sound.previewUrl,
 		downloadUrl: sound.downloadUrl,
 		duration: sound.duration,
 		tags: sound.tags,
@@ -217,7 +165,6 @@ function soundToSavedSound({
 		moods: sound.moods,
 		scenes: sound.scenes,
 		loopable: sound.loopable,
-		soundEffectsLab: sound.soundEffectsLab,
 	};
 }
 
@@ -276,30 +223,6 @@ function matchesImportedAudioAsset({
 }
 
 export const useSoundsStore = create<SoundsStore>((set, get) => ({
-	topSoundEffects: [],
-	isLoading: false,
-	error: null,
-	hasLoaded: false,
-	showCommercialOnly: true,
-
-	toggleCommercialFilter: () => {
-		set((state) => ({ showCommercialOnly: !state.showCommercialOnly }));
-	},
-
-	// Search state
-	searchQuery: "",
-	searchResults: [],
-	isSearching: false,
-	searchError: null,
-	lastSearchQuery: "",
-	scrollPosition: 0,
-
-	// Pagination state
-	currentPage: 1,
-	hasNextPage: false,
-	totalCount: 0,
-	isLoadingMore: false,
-
 	// Saved sounds state
 	savedSounds: [],
 	isSavedSoundsLoaded: false,
@@ -307,45 +230,6 @@ export const useSoundsStore = create<SoundsStore>((set, get) => ({
 	savedSoundsError: null,
 	recentSounds: [],
 	audioFolders: [],
-
-	setTopSoundEffects: (sounds) => set({ topSoundEffects: sounds }),
-	setLoading: (loading) => set({ isLoading: loading }),
-	setError: (error) => set({ error }),
-	setHasLoaded: (loaded) => set({ hasLoaded: loaded }),
-
-	// Search actions
-	setSearchQuery: (query) => set({ searchQuery: query }),
-	setSearchResults: (results) =>
-		set({ searchResults: results, currentPage: 1 }),
-	setSearching: (searching) => set({ isSearching: searching }),
-	setSearchError: (error) => set({ searchError: error }),
-	setLastSearchQuery: (query) => set({ lastSearchQuery: query }),
-	setScrollPosition: (position) => set({ scrollPosition: position }),
-
-	// Pagination actions
-	setCurrentPage: (page) => set({ currentPage: page }),
-	setHasNextPage: (hasNext) => set({ hasNextPage: hasNext }),
-	setTotalCount: (count) => set({ totalCount: count }),
-	setLoadingMore: (loading) => set({ isLoadingMore: loading }),
-	appendSearchResults: (results) =>
-		set((state) => {
-			const existingIds = new Set(state.searchResults.map((s) => s.id));
-			const deduped = results.filter((r) => !existingIds.has(r.id));
-			return { searchResults: [...state.searchResults, ...deduped] };
-		}),
-	appendTopSounds: (results) =>
-		set((state) => {
-			const existingIds = new Set(state.topSoundEffects.map((s) => s.id));
-			const deduped = results.filter((r) => !existingIds.has(r.id));
-			return { topSoundEffects: [...state.topSoundEffects, ...deduped] };
-		}),
-	resetPagination: () =>
-		set({
-			currentPage: 1,
-			hasNextPage: false,
-			totalCount: 0,
-			isLoadingMore: false,
-		}),
 
 	// Saved sounds and folders are persisted locally and synced by user-library.
 	loadSavedSounds: async () => {
@@ -395,12 +279,6 @@ export const useSoundsStore = create<SoundsStore>((set, get) => ({
 		soundEffect: SoundEffect,
 		kind: AudioAssetKind = "sound-effect"
 	) => {
-		if (
-			soundEffect.source === "sound-effects-lab" &&
-			!isPersistableSoundEffectsLabSound({ sound: soundEffect })
-		) {
-			return;
-		}
 		try {
 			const savedSound = soundToSavedSound({
 				sound: soundEffect,
@@ -529,13 +407,6 @@ export const useSoundsStore = create<SoundsStore>((set, get) => ({
 	},
 
 	markSoundRecent: (sound, kind: AudioAssetKind = "sound-effect") => {
-		if (isRestrictedSoundEffectsLabSound({ sound })) return;
-		if (
-			sound.source === "sound-effects-lab" &&
-			!isPersistableSoundEffectsLabSound({ sound })
-		) {
-			return;
-		}
 		const recentSound = soundToSavedSound({
 			sound,
 			kind,
@@ -699,16 +570,6 @@ export const useSoundsStore = create<SoundsStore>((set, get) => ({
 		autoDucking?: boolean;
 		beatAlignment?: AudioBeatAlignment;
 	}) => {
-		// Restricted Sound Effects Lab references are preview-only: never
-		// materialize them into project media, storage, or export flows.
-		if (isRestrictedSoundEffectsLabSound({ sound })) {
-			toast.error(
-				localizedAudioMessage({
-					key: "audioLibrary.soundEffectsLab.internalReference",
-				})
-			);
-			return false;
-		}
 		// Dynamic imports to avoid circular dependencies and improve code splitting
 		const [
 			{ useProjectStore },
@@ -771,7 +632,6 @@ export const useSoundsStore = create<SoundsStore>((set, get) => ({
 			});
 			if (insertion.success) {
 				get().markSoundRecent(sound, kind);
-				reportAudioTrackDownload({ sound, kind });
 			}
 			return insertion.success;
 		}
@@ -794,7 +654,6 @@ export const useSoundsStore = create<SoundsStore>((set, get) => ({
 			});
 			if (insertion.success) {
 				get().markSoundRecent(sound, kind);
-				reportAudioTrackDownload({ sound, kind });
 			}
 			return insertion.success;
 		}
@@ -811,7 +670,6 @@ export const useSoundsStore = create<SoundsStore>((set, get) => ({
 
 		let objectUrl: string | null = null;
 		const asset = createAudioLibraryAssetEntry({ sound, kind });
-		const soundEffectsLabAsset = sound.soundEffectsLab?.asset;
 		const updateRuntimeState =
 			useAssetLibraryStore.getState().updateRuntimeState;
 
@@ -828,15 +686,12 @@ export const useSoundsStore = create<SoundsStore>((set, get) => ({
 			const [resource] = await ensureAssetResources({
 				asset,
 				cacheBundledResources: true,
-				...(soundEffectsLabAsset
-					? { fetchImpl: createSoundEffectsLabAssetFetch() }
-					: {}),
 				onProgress: ({ progress }) =>
 					updateRuntimeState({
 						asset,
 						patch: { progress: 0.1 + progress * 0.8 },
 					}),
-				roles: [soundEffectsLabAsset ? "source" : "preview"],
+				roles: ["preview"],
 			});
 			const blob = resource?.blob;
 			if (!blob) {
@@ -900,7 +755,6 @@ export const useSoundsStore = create<SoundsStore>((set, get) => ({
 
 			if (success) {
 				get().markSoundRecent(sound, kind);
-				reportAudioTrackDownload({ sound, kind });
 				updateRuntimeState({
 					asset,
 					patch: {

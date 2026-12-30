@@ -10,7 +10,6 @@ import {
 	Download,
 	Flame,
 	FolderPlus,
-	Gem,
 	Heart,
 	Loader2,
 	MoreHorizontal,
@@ -56,10 +55,6 @@ import { useAssetLibraryStore } from "@/stores/asset-library-store";
 import { useSoundsStore } from "@/stores/media/sounds-store";
 import type { AudioTimelineAddMode } from "@/stores/media/sounds-store";
 import type { SoundEffect } from "@/types/sounds";
-import {
-	isPersistableSoundEffectsLabSound,
-	isReusableSoundEffectsLabSound,
-} from "@/lib/audio/sound-effects-lab-rights";
 import type { AudioBeatAlignment } from "@/lib/audio/audio-library-placement";
 import {
 	audioLibraryAssetKey,
@@ -67,8 +62,6 @@ import {
 } from "@/lib/audio/audio-library-personal";
 
 export type AudioAssetKind = "sound-effect" | "music";
-
-const REMOTE_TRACK_URL_PATTERN = /^https?:/i;
 
 interface AudioLibraryItemProps {
 	sound: SoundEffect;
@@ -162,17 +155,6 @@ export function AudioLibraryItem({
 			? (sound.localizedDescription ?? sound.description)
 			: sound.description;
 	const colors = sound.artworkColors ?? ["#28465c", "#9ed7c7"];
-	// Drawing a real waveform means downloading and decoding the entire track.
-	// That is fine for a short bundled loop or something already cached, but a
-	// grid of full-length remote songs would pull hundreds of megabytes just to
-	// decorate a 28px strip — those keep the static bars until the audio is
-	// local, at which point the waveform costs nothing extra.
-	const isRemoteTrack = REMOTE_TRACK_URL_PATTERN.test(
-		sound.previewUrl ?? sound.url ?? ""
-	);
-	const showRealWaveform =
-		Boolean(sound.previewUrl) &&
-		(!isRemoteTrack || runtime.cacheStatus === "cached");
 	const licenseLabel = asset.license.spdxId ?? asset.license.name;
 	const needsAttribution = requiresAttribution({ license: asset.license });
 	const copyAttribution = useCallback(async () => {
@@ -201,13 +183,6 @@ export function AudioLibraryItem({
 		kind: assetKind,
 		id: sound.id,
 	});
-	const isSoundEffectsLabReference = sound.source === "sound-effects-lab";
-	const isReusableLabSound = isReusableSoundEffectsLabSound({ sound });
-	const isPersistableLabSound = isPersistableSoundEffectsLabSound({ sound });
-	const canManagePersonalLibrary =
-		!isSoundEffectsLabReference || isPersistableLabSound;
-	const canDrag = !isSoundEffectsLabReference || isReusableLabSound;
-
 	const handleAdd = async ({
 		mode = "single",
 		autoDucking = false,
@@ -238,9 +213,8 @@ export function AudioLibraryItem({
 				isDragging && "border-primary/70 opacity-55"
 			)}
 			data-testid={`audio-library-item-${assetKind}-${sound.id}`}
-			draggable={canDrag}
+			draggable
 			onDragStart={(event) => {
-				if (!canDrag) return;
 				cancelHoverPlay();
 				setIsDragging(true);
 				event.dataTransfer.effectAllowed = "copy";
@@ -303,10 +277,10 @@ export function AudioLibraryItem({
 						/>
 					))}
 				</div>
-				{showRealWaveform ? (
+				{sound.previewUrl ? (
 					<div className="pointer-events-none absolute inset-x-2 bottom-2 h-7 overflow-hidden">
 						<AudioWaveform
-							audioUrl={sound.previewUrl ?? ""}
+							audioUrl={sound.previewUrl}
 							cacheKey={`audio-library:${assetKind}:${sound.id}`}
 							height={28}
 							className="w-full opacity-90"
@@ -350,14 +324,6 @@ export function AudioLibraryItem({
 							<div className="truncate text-[11px] font-medium" title={name}>
 								{name}
 							</div>
-							{sound.soundEffectsLab?.isVip === true ? (
-								<Gem
-									className="size-3 shrink-0 text-cyan-300"
-									aria-label={t("audioLibrary.soundEffectsLab.vip")}
-								>
-									<title>{t("audioLibrary.soundEffectsLab.vip")}</title>
-								</Gem>
-							) : null}
 						</div>
 						<div
 							className="mt-0.5 truncate text-[9px] text-muted-foreground"
@@ -366,36 +332,34 @@ export function AudioLibraryItem({
 							{description || sound.username}
 						</div>
 					</div>
-					{canManagePersonalLibrary ? (
-						<Button
-							type="button"
-							variant="text"
-							size="icon"
-							className={cn(
-								"-mr-1 -mt-1 size-7 text-muted-foreground",
-								favorite && "text-rose-400"
-							)}
-							aria-label={
-								favorite
-									? t("audioLibrary.card.unfavorite", { name })
-									: t("audioLibrary.card.favorite", { name })
+					<Button
+						type="button"
+						variant="text"
+						size="icon"
+						className={cn(
+							"-mr-1 -mt-1 size-7 text-muted-foreground",
+							favorite && "text-rose-400"
+						)}
+						aria-label={
+							favorite
+								? t("audioLibrary.card.unfavorite", { name })
+								: t("audioLibrary.card.favorite", { name })
+						}
+						title={
+							favorite
+								? t("audioLibrary.card.removeFavorite")
+								: t("audioLibrary.card.addFavorite")
+						}
+						onClick={onToggleSaved}
+						onKeyDown={(event) => {
+							if (event.key === "Enter" || event.key === " ") {
+								event.preventDefault();
+								onToggleSaved();
 							}
-							title={
-								favorite
-									? t("audioLibrary.card.removeFavorite")
-									: t("audioLibrary.card.addFavorite")
-							}
-							onClick={onToggleSaved}
-							onKeyDown={(event) => {
-								if (event.key === "Enter" || event.key === " ") {
-									event.preventDefault();
-									onToggleSaved();
-								}
-							}}
-						>
-							<Heart className={cn("size-3.5", favorite && "fill-current")} />
-						</Button>
-					) : null}
+						}}
+					>
+						<Heart className={cn("size-3.5", favorite && "fill-current")} />
+					</Button>
 				</div>
 				{sound.musicalKey ||
 				localizedMoods.length > 0 ||
@@ -480,7 +444,7 @@ export function AudioLibraryItem({
 								<Download className="size-3.5" />
 							)}
 						</Button>
-						{(canManagePersonalLibrary && folders.length > 0) ||
+						{folders.length > 0 ||
 						needsAttribution ||
 						(assetKind === "music" && (sound.bpm || sound.loopable)) ? (
 							<DropdownMenu>
@@ -500,7 +464,7 @@ export function AudioLibraryItem({
 									</Button>
 								</DropdownMenuTrigger>
 								<DropdownMenuContent align="end" className="w-48">
-									{canManagePersonalLibrary && folders.length > 0 ? (
+									{folders.length > 0 ? (
 										<DropdownMenuSub>
 											<DropdownMenuSubTrigger>
 												<FolderPlus />
@@ -522,8 +486,7 @@ export function AudioLibraryItem({
 											</DropdownMenuSubContent>
 										</DropdownMenuSub>
 									) : null}
-									{canManagePersonalLibrary &&
-									folders.length > 0 &&
+									{folders.length > 0 &&
 									(needsAttribution ||
 										(assetKind === "music" &&
 											(sound.bpm || sound.loopable))) ? (

@@ -178,7 +178,7 @@ describe("FiltersView", () => {
 		// No electronAPI in this environment, so the lab renders its
 		// desktop-only notice — proof the lab itself is mounted here.
 		expect(
-			await screen.findByText("滤镜实验室仅在 QCut 桌面版中可用")
+			await screen.findByText("滤镜实验室仅在 Offcut 桌面版中可用")
 		).toBeInTheDocument();
 		// The preset browser chrome steps aside while the lab is active.
 		expect(screen.queryByLabelText("Search filters")).not.toBeInTheDocument();

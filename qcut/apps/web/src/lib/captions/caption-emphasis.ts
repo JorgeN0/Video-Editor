@@ -4,7 +4,6 @@ import {
 } from "@/lib/captions/caption-style-presets";
 import { resolveSubtitleStyle } from "@/lib/captions/subtitle-style";
 import { getQuoteCandidateScore } from "@/lib/captions/workbench";
-import type { TranscriptionSegment } from "@/types/captions";
 import type { CaptionElement, SubtitleStyle } from "@/types/timeline";
 
 export const DEFAULT_EMPHASIS_PRESET_ID = "knowledge-highlight";
@@ -25,7 +24,7 @@ export function findEmphasisPreset({
 }
 
 /**
- * Local fallback for 自动划重点: score every caption like the workbench's
+ * 自动划重点: score every caption like the workbench's
  * quote finder and keep the strongest fifth (at least one, at most five).
  */
 export function pickEmphasisCandidates({
@@ -43,26 +42,6 @@ export function pickEmphasisCandidates({
 		.sort((a, b) => b.score - a.score)
 		.slice(0, limit)
 		.map((item) => item.id);
-}
-
-/** Timeline captions as the segments the key-point labeler expects (ids are indexes). */
-export function captionsToSegments({
-	captions,
-}: {
-	captions: readonly Pick<CaptionElement, "text" | "startTime" | "duration">[];
-}): TranscriptionSegment[] {
-	return captions.map((caption, index) => ({
-		id: index,
-		seek: 0,
-		start: caption.startTime,
-		end: caption.startTime + caption.duration,
-		text: caption.text,
-		tokens: [],
-		temperature: 0,
-		avg_logprob: 0,
-		compression_ratio: 1,
-		no_speech_prob: 0,
-	}));
 }
 
 /**

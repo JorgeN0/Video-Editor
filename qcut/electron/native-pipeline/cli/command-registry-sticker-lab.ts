@@ -26,7 +26,7 @@ function command({
 const ROOT_FLAG = flag(
 	"--root",
 	"string",
-	"Private local reference root (defaults to QCUT_STICKER_LAB_ROOT, then the saved root, then the platform QCut Sticker Lab folder)"
+	"Private local reference root (defaults to QCUT_STICKER_LAB_ROOT, then the saved root, then the platform Offcut Sticker Lab folder)"
 );
 const BATCH_FLAG = flag(
 	"--batch-id",
@@ -56,7 +56,7 @@ export const STICKER_LAB_COMMANDS: Record<string, CommandDef> = {
 		description:
 			"Show the effective Sticker Lab root, its source, and config path",
 		flags: [],
-		examples: ["qcut sticker-lab root --json"],
+		examples: ["offcut sticker-lab root --json"],
 	}),
 	"sticker-lab-set-root": command({
 		name: "sticker-lab-set-root",
@@ -64,7 +64,7 @@ export const STICKER_LAB_COMMANDS: Record<string, CommandDef> = {
 			"Validate and save a Sticker Lab root shared with the desktop app",
 		flags: [{ ...ROOT_FLAG, required: true }],
 		examples: [
-			'qcut sticker-lab set-root --root "/Volumes/External/QCut Sticker Lab" --json',
+			'offcut sticker-lab set-root --root "/Volumes/External/Offcut Sticker Lab" --json',
 		],
 	}),
 	"sticker-lab-reset-root": command({
@@ -72,15 +72,15 @@ export const STICKER_LAB_COMMANDS: Record<string, CommandDef> = {
 		description:
 			"Remove the saved Sticker Lab root without changing any assets",
 		flags: [],
-		examples: ["qcut sticker-lab reset-root --json"],
+		examples: ["offcut sticker-lab reset-root --json"],
 	}),
 	"sticker-lab-catalogs": command({
 		name: "sticker-lab-catalogs",
 		description: "List private local Sticker Lab reference batches",
 		flags: [ROOT_FLAG, BATCH_FLAG, QUERY_FLAG, ...PAGINATION_FLAGS],
 		examples: [
-			'qcut sticker-lab catalogs --root "$QCUT_STICKER_LAB_ROOT" --json',
-			"qcut sticker-lab catalogs --query batch-18 --json",
+			'offcut sticker-lab catalogs --root "$QCUT_STICKER_LAB_ROOT" --json',
+			"offcut sticker-lab catalogs --query batch-18 --json",
 		],
 	}),
 	"sticker-lab-categories": command({
@@ -94,8 +94,8 @@ export const STICKER_LAB_COMMANDS: Record<string, CommandDef> = {
 			...PAGINATION_FLAGS,
 		],
 		examples: [
-			"qcut sticker-lab categories --batch-id jianying-2026-08-23-batch-18-v2 --json",
-			'qcut sticker-lab categories --query "热门" --json',
+			"offcut sticker-lab categories --batch-id jianying-2026-08-23-batch-18-v2 --json",
+			'offcut sticker-lab categories --query "热门" --json',
 		],
 	}),
 	"sticker-lab-items": command({
@@ -109,8 +109,8 @@ export const STICKER_LAB_COMMANDS: Record<string, CommandDef> = {
 			...PAGINATION_FLAGS,
 		],
 		examples: [
-			"qcut sticker-lab items --batch-id jianying-2026-08-23-batch-18-v2 --limit 20 --json",
-			'qcut sticker-lab items --category "热门" --json',
+			"offcut sticker-lab items --batch-id jianying-2026-08-23-batch-18-v2 --limit 20 --json",
+			'offcut sticker-lab items --category "热门" --json',
 		],
 	}),
 	"sticker-lab-search": command({
@@ -129,8 +129,8 @@ export const STICKER_LAB_COMMANDS: Record<string, CommandDef> = {
 			...PAGINATION_FLAGS,
 		],
 		examples: [
-			'qcut sticker-lab search --query "安排" --json',
-			"qcut sticker-lab search --query 7134619769205951784 --batch-id jianying-2026-08-23-batch-18-v2 --json",
+			'offcut sticker-lab search --query "安排" --json',
+			"offcut sticker-lab search --query 7134619769205951784 --batch-id jianying-2026-08-23-batch-18-v2 --json",
 		],
 	}),
 };

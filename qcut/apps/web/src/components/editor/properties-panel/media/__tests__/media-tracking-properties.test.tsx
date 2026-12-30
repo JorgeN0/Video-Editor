@@ -82,7 +82,7 @@ describe("MediaTrackingProperties", () => {
 		const mask = {
 			...createMediaMask({
 				id: "object-mask",
-				type: "object",
+				type: "person",
 				index: 0,
 			}),
 			keyframes: {
@@ -269,14 +269,14 @@ describe("MediaTrackingProperties", () => {
 		const mask = {
 			...createMediaMask({
 				id: "object-mask",
-				type: "object",
+				type: "person",
 				index: 0,
 				name: "物体",
 			}),
 			tracking: {
 				direction: "forward" as const,
 				status: "processing" as const,
-				source: "sam3" as const,
+				source: "mediapipe" as const,
 				progress: 24,
 			},
 		};
@@ -285,7 +285,7 @@ describe("MediaTrackingProperties", () => {
 			runtime: {
 				elementId: "clip-1",
 				maskId: "object-mask",
-				source: "sam3",
+				source: "mediapipe",
 				direction: "forward",
 				cancel,
 			},
@@ -310,14 +310,14 @@ describe("MediaTrackingProperties", () => {
 		const mask = {
 			...createMediaMask({
 				id: "object-mask",
-				type: "object",
+				type: "person",
 				index: 0,
 				name: "物体",
 			}),
 			tracking: {
 				direction: "forward" as const,
 				status: "paused" as const,
-				source: "sam3" as const,
+				source: "mediapipe" as const,
 				progress: 24,
 			},
 		};
@@ -328,7 +328,7 @@ describe("MediaTrackingProperties", () => {
 			runtime: {
 				elementId: "clip-1",
 				maskId: "object-mask",
-				source: "sam3",
+				source: "mediapipe",
 				direction: "forward",
 				cancel: vi.fn(),
 				resume: () => Promise.reject(new Error("resume failed")),

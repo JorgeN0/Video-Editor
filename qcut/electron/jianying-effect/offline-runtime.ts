@@ -71,7 +71,7 @@ export function qcutEffectPrivateRuntimeRoot({
 		homeDirectory,
 		"Library",
 		"Application Support",
-		"QCut",
+		"Offcut",
 		"PrivateRuntimes",
 		"JianyingTransition"
 	);
@@ -227,7 +227,7 @@ async function listOptionalDirectoryFiles({
 	});
 	if (!metadata) return [];
 	if (!metadata.isDirectory()) {
-		throw new Error("QCut 现有本机资源包目录无效。");
+		throw new Error("Offcut 现有本机资源包目录无效。");
 	}
 	return listFiles({ directory });
 }
@@ -327,7 +327,7 @@ async function findCompatibleRuntimeSource({
 		.sort((left, right) => right.packageCount - left.packageCount)[0];
 	if (!compatible) {
 		throw new Error(
-			`未找到与 QCut bridge 兼容的本机特效运行库（需要 ${SUPPORTED_CORE_UUID}）。`
+			`未找到与 Offcut bridge 兼容的本机特效运行库（需要 ${SUPPORTED_CORE_UUID}）。`
 		);
 	}
 	return compatible.runtimeRoot;
@@ -662,7 +662,7 @@ async function createOfflineRuntime({
 		if (
 			!(await isReadyQCutEffectOfflineRuntime({ runtimeRoot: stagingRoot }))
 		) {
-			throw new Error("QCut 本机特效运行环境备份不完整。");
+			throw new Error("Offcut 本机特效运行环境备份不完整。");
 		}
 		const digest = createHash("sha256")
 			.update(coreUuid)

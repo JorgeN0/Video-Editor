@@ -1,5 +1,5 @@
 /**
- * The 2026-11-08 report (兽族版开场, QCut 2026.11.06.1), through the real CLI
+ * The 2026-11-08 report (兽族版开场, Offcut 2026.11.06.1), through the real CLI
  * on a project of its own:
  *
  * - Q1: a trimmed clip whose `duration` is its length after the trims is
@@ -13,7 +13,7 @@
  * - Q5: batch import reports each file's length, and `project create` prints
  *   no `[FFmpeg]` line on stderr.
  *
- * It leaves no project folder in ~/Documents/QCut/Projects.
+ * It leaves no project folder in ~/Documents/Offcut/Projects.
  */
 
 import { execFileSync, spawnSync } from "node:child_process";
@@ -30,7 +30,7 @@ import { expect, type Page } from "@playwright/test";
 import { isolatedElectronTest as test } from "./helpers/isolated-electron-fixture";
 
 const FFMPEG = path.resolve("electron/resources/ffmpeg/darwin-arm64/ffmpeg");
-const PROJECTS_DIR = path.join(homedir(), "Documents", "QCut", "Projects");
+const PROJECTS_DIR = path.join(homedir(), "Documents", "Offcut", "Projects");
 const PROJECT_NAME = "Trimmed clip lengths (delete me)";
 
 /** 6 s at 24 fps, so trims land on whole frames. */
@@ -133,7 +133,7 @@ function projectFolders(): string[] {
 	return existsSync(PROJECTS_DIR) ? readdirSync(PROJECTS_DIR) : [];
 }
 
-test.use({ captureScreenshotVideo: false, appCredentials: "empty" });
+test.use({ captureScreenshotVideo: false });
 test.setTimeout(600_000);
 
 test("trimmed clips take the length they were given, or are refused with the reason", async ({

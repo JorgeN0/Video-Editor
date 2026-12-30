@@ -112,7 +112,7 @@ describe("bridgeEnvironment", () => {
 		}
 	});
 	// The bridge enters algorithm mode purely on JY_MODEL_DIRECTORY being
-	// present, so a value inherited from QCut's own environment must not
+	// present, so a value inherited from Offcut's own environment must not
 	// leak into a blit render whose definition never asked for models.
 	it("drops an inherited JY_MODEL_DIRECTORY for blit renders", () => {
 		vi.stubEnv("JY_EFFECT_NATIVE_INPUT", "1");

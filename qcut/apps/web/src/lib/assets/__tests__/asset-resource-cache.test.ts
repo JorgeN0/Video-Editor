@@ -79,7 +79,7 @@ function remoteAsset({
 		license: {
 			attributionRequired: false,
 			commercialUse: "allowed",
-			name: "QCut",
+			name: "Offcut",
 		},
 		name: "Whip Pack",
 		schemaVersion: ASSET_MANIFEST_SCHEMA_VERSION,

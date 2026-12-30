@@ -10,25 +10,18 @@ import {
 	AlertCircle,
 	Check,
 	CloudDownload,
-	Gem,
 	Heart,
 	Loader2,
 	LockKeyhole,
 	Play,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { resolveStickerAssetEntry } from "@/lib/assets/qcut-asset-manifest";
-import { debugLog } from "@/lib/debug/debug-config";
-import {
-	buildIconSvgUrl,
-	iconCollectionUsesPalette,
-} from "@/lib/stickers/iconify-api";
-import { createCachedStickerPreviewUrl } from "@/lib/stickers/sticker-resource";
 import { cn } from "@/lib/utils";
 import { useAssetLibraryStore } from "@/stores/asset-library-store";
 import type { StickerItemProps } from "../types/stickers.types";
@@ -49,7 +42,6 @@ export function StickerItem({
 	icon,
 	name,
 	collection,
-	accessTier = "free",
 	animated = false,
 	isLocked = false,
 	onDownload,
@@ -60,8 +52,6 @@ export function StickerItem({
 }: StickerItemProps) {
 	const [isLoading, setIsLoading] = useState(true);
 	const [hasError, setHasError] = useState(false);
-	const [imageUrl, setImageUrl] = useState("");
-	const resolvedImageUrl = useRef("");
 	const asset = useMemo(
 		() => resolveStickerAssetEntry({ collectionPrefix: collection, icon }),
 		[collection, icon]
@@ -81,6 +71,7 @@ export function StickerItem({
 	const persistedRuntime = useAssetLibraryStore(
 		(state) => state.runtimeByAssetKey[assetKey]
 	);
+	const imageUrl = bundledStickerPreviewUrl({ asset });
 	const toggleFavorite = useAssetLibraryStore((state) => state.toggleFavorite);
 	const runtime = persistedRuntime ?? createInitialAssetRuntimeState({ asset });
 	const displayName = name || icon;
@@ -89,76 +80,6 @@ export function StickerItem({
 		runtime.downloadStatus === "downloading" ||
 		runtime.cacheStatus === "caching";
 	const isCached = runtime.cacheStatus === "cached";
-
-	useEffect(() => {
-		let disposed = false;
-		let cachedObjectUrl: string | undefined;
-		const showPreview = ({ url }: { url: string }) => {
-			if (disposed || resolvedImageUrl.current === url) return;
-			resolvedImageUrl.current = url;
-			setImageUrl(url);
-			setIsLoading(true);
-			setHasError(false);
-		};
-		const resolvePreview = async () => {
-			try {
-				if (asset.delivery === "bundled") {
-					const bundledPreview = bundledStickerPreviewUrl({ asset });
-					if (!bundledPreview) {
-						throw new Error(`Bundled sticker has no preview file: ${asset.id}`);
-					}
-					showPreview({ url: bundledPreview });
-					return;
-				}
-				if (isCached && asset.delivery === "remote") {
-					const cachedPreview = await createCachedStickerPreviewUrl({
-						collection,
-						icon,
-					}).catch((error: unknown) => {
-						debugLog(
-							`[StickerItem] Cached preview unavailable for ${iconId}:`,
-							error
-						);
-						return undefined;
-					});
-					if (cachedPreview) {
-						if (disposed) {
-							if (cachedPreview.revoke) URL.revokeObjectURL(cachedPreview.url);
-							return;
-						}
-						cachedObjectUrl = cachedPreview.revoke
-							? cachedPreview.url
-							: undefined;
-						showPreview({ url: cachedPreview.url });
-						return;
-					}
-				}
-				showPreview({
-					url: buildIconSvgUrl(collection, icon, {
-						color: iconCollectionUsesPalette({ prefix: collection })
-							? undefined
-							: "#FFFFFF",
-						width: layout === "catalog" ? 64 : 32,
-						height: layout === "catalog" ? 64 : 32,
-					}),
-				});
-			} catch (error) {
-				debugLog(
-					`[StickerItem] Failed to resolve preview for ${iconId}:`,
-					error
-				);
-				if (!disposed) {
-					setHasError(true);
-					setIsLoading(false);
-				}
-			}
-		};
-		resolvePreview();
-		return () => {
-			disposed = true;
-			if (cachedObjectUrl) URL.revokeObjectURL(cachedObjectUrl);
-		};
-	}, [asset, collection, icon, iconId, isCached, layout]);
 
 	const handleSelect = () => {
 		if (isLocked) {
@@ -181,7 +102,7 @@ export function StickerItem({
 		if (isLocked) {
 			return (
 				<LockKeyhole className="size-3 text-amber-300">
-					<title>Premium sticker locked</title>
+					<title>Sticker pack not added</title>
 				</LockKeyhole>
 			);
 		}
@@ -240,7 +161,7 @@ export function StickerItem({
 						}}
 						disabled={hasError || !imageUrl}
 						aria-pressed={Boolean(isSelected)}
-						aria-label={`${displayName} (${collection})${isLocked ? " Premium" : ""}`}
+						aria-label={`${displayName} (${collection})`}
 						data-testid="sticker-item"
 						data-sticker-id={iconId}
 					>
@@ -276,21 +197,10 @@ export function StickerItem({
 				<TooltipContent side="bottom">
 					<p className="text-sm font-medium">{displayName}</p>
 					<p className="text-xs text-muted-foreground">
-						{accessTier === "pro" ? "QCut Pro · " : ""}
 						{asset.license.name}
 					</p>
 				</TooltipContent>
 			</Tooltip>
-			{accessTier === "pro" && (
-				<span
-					className="pointer-events-none absolute left-0.5 top-0.5 z-10 flex size-5 items-center justify-center rounded-sm bg-background/85 text-cyan-300"
-					title="QCut Pro sticker"
-				>
-					<Gem className="size-3">
-						<title>QCut Pro sticker</title>
-					</Gem>
-				</span>
-			)}
 			{animated && (
 				<span
 					className="pointer-events-none absolute bottom-0.5 left-0.5 z-10 flex size-5 items-center justify-center rounded-sm bg-background/85 text-emerald-300"
@@ -307,14 +217,14 @@ export function StickerItem({
 					className="absolute bottom-0.5 right-0.5 z-10 flex size-5 items-center justify-center rounded-sm bg-background/85 text-muted-foreground transition-colors hover:text-foreground disabled:cursor-default"
 					aria-label={
 						isLocked
-							? `Unlock ${displayName}`
+							? `Add the pack to use ${displayName}`
 							: isCached
 								? `${displayName} cached`
 								: `Download ${displayName}`
 					}
 					title={
 						isLocked
-							? "Unlock with QCut Pro"
+							? "Add the pack first"
 							: isCached
 								? "Available offline"
 								: "Download sticker"

@@ -60,6 +60,5 @@ export function cacheLabel({
 }) {
 	if (filter.available) return "可用";
 	if (filter.cacheStatus === "cached") return "已缓存";
-	if (filter.cacheStatus === "partial") return "缓存不完整";
-	return "未缓存";
+	return "缓存不完整";
 }

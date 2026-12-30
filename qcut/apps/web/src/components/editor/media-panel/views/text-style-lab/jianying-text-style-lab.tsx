@@ -41,7 +41,7 @@ function compatibilityLabel({
 	style: JianyingTextStyleLabStyleSummary;
 }) {
 	if (style.compatibility === "flat-compatible") return "可直接映射";
-	if (style.compatibility === "approximated") return "QCut 近似";
+	if (style.compatibility === "approximated") return "Offcut 近似";
 	if (style.compatibility === "native-runtime") return "本机原版渲染";
 	return "仅参考预览";
 }
@@ -360,7 +360,7 @@ export function JianyingTextStyleLabPanel({
 					variant="text"
 					size="icon"
 					className="size-8"
-					aria-label="同步 QCut 花字私有备份"
+					aria-label="同步 Offcut 花字私有备份"
 					disabled={checking}
 					onClick={() => void refresh({ force: true })}
 					onKeyDown={(event) => {
@@ -392,7 +392,7 @@ export function JianyingTextStyleLabPanel({
 					{!error && checking && result.count === 0 ? (
 						<div className="flex h-56 items-center justify-center text-xs text-muted-foreground">
 							<Loader2 className="mr-2 size-4 animate-spin" />
-							正在读取 QCut 花字私有备份
+							正在读取 Offcut 花字私有备份
 						</div>
 					) : null}
 					{!error && (!checking || result.count > 0) ? (

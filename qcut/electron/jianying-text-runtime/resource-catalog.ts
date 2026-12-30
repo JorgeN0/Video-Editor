@@ -10,7 +10,6 @@ export interface JianyingTextResourceCatalogCandidate {
 	catalogResourceId?: string;
 	packageHash: string;
 	title?: string;
-	downloadUrls: string[];
 	timestamp: string;
 }
 
@@ -19,7 +18,6 @@ interface CatalogRow {
 	catalogResourceId: string | null;
 	packageHash: string | null;
 	title: string | null;
-	downloadUrlsJson: string | null;
 	timestamp: string | null;
 }
 
@@ -63,8 +61,6 @@ function readCatalogRows({
 							AS packageHash,
 						CAST(json_extract(node.value, '$.common_attr.title') AS TEXT)
 							AS title,
-						CAST(json_extract(node.value, '$.common_attr.item_urls') AS TEXT)
-							AS downloadUrlsJson,
 						CAST(cache.timestamp AS TEXT) AS timestamp
 					FROM http_cache AS cache,
 						json_tree(
@@ -78,7 +74,6 @@ function readCatalogRows({
 					catalogNodes.catalogResourceId,
 					catalogNodes.packageHash,
 					catalogNodes.title,
-					catalogNodes.downloadUrlsJson,
 					catalogNodes.timestamp
 				FROM catalogNodes
 				INNER JOIN requested
@@ -104,21 +99,6 @@ function collectRows({
 	}
 }
 
-function parseDownloadUrls({ value }: { value: string | null }) {
-	if (!value) return [];
-	try {
-		const parsed = JSON.parse(value) as unknown;
-		return Array.isArray(parsed)
-			? parsed.filter(
-					(candidate): candidate is string =>
-						typeof candidate === "string" && candidate.length > 0
-				)
-			: [];
-	} catch {
-		return [];
-	}
-}
-
 function normalizeCatalogRow({ row }: { row: CatalogRow }) {
 	if (
 		!row.resourceId ||
@@ -130,8 +110,6 @@ function normalizeCatalogRow({ row }: { row: CatalogRow }) {
 	) {
 		return null;
 	}
-	const downloadUrls = parseDownloadUrls({ value: row.downloadUrlsJson });
-	if (downloadUrls.length === 0) return null;
 	return {
 		resourceId: row.resourceId,
 		...(row.catalogResourceId !== row.resourceId
@@ -139,7 +117,6 @@ function normalizeCatalogRow({ row }: { row: CatalogRow }) {
 			: {}),
 		packageHash: row.packageHash,
 		...(row.title?.trim() ? { title: row.title.trim() } : {}),
-		downloadUrls,
 		timestamp: row.timestamp ?? "",
 	} satisfies JianyingTextResourceCatalogCandidate;
 }
@@ -180,7 +157,7 @@ export async function findJianyingTextResourceCatalogCandidates({
 	>();
 	const seen = new Set<string>();
 	for (const candidate of candidates) {
-		const key = `${candidate.resourceId}/${candidate.catalogResourceId ?? candidate.resourceId}/${candidate.packageHash}/${candidate.downloadUrls.join("\0")}`;
+		const key = `${candidate.resourceId}/${candidate.catalogResourceId ?? candidate.resourceId}/${candidate.packageHash}`;
 		if (seen.has(key)) continue;
 		seen.add(key);
 		const current = byResourceId.get(candidate.resourceId) ?? [];

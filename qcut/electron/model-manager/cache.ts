@@ -5,7 +5,13 @@ import path from "node:path";
 import { Transform, type Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { createInflateRaw } from "node:zlib";
-import type { ReleaseAsset, downloadAsset } from "./release.js";
+
+export interface ReleaseAsset {
+	name: string;
+	tag: string;
+	bytes: number;
+	sha256: string;
+}
 
 interface Identity {
 	bytes: number;
@@ -23,8 +29,6 @@ interface Source {
 	signal?: AbortSignal;
 	cache: string;
 	archives?: string;
-	offline: boolean;
-	fetchAsset: typeof downloadAsset;
 }
 
 async function inspect({ file }: { file: string }) {
@@ -220,41 +224,17 @@ export async function sourceFile({
 	const folder = path.join(source.cache, "downloads", asset.sha256);
 	await checkCachePath({ cache: source.cache, root: folder });
 	const file = path.join(folder, asset.name);
-	const key = JSON.stringify([file, source.offline, source.archives]);
-	return share({
-		key,
-		signal: source.signal,
-		run: async ({ signal }) => {
-			if (
-				(await directory({ root: folder })) &&
-				(await valid({ file, expected: asset, signal }))
-			)
-				return file;
-			if (source.archives) {
-				const local = path.join(source.archives, asset.tag, asset.name);
-				if (await valid({ file: local, expected: asset, signal })) return local;
-			}
-			if (source.offline)
-				throw new Error("Offline: no verified local copy of " + asset.name);
-			await directory({ root: folder, create: true });
-			const tmp = await mkdtemp(path.join(folder, ".download-"));
-			try {
-				signal?.throwIfAborted();
-				const tempFile = path.join(tmp, asset.name);
-				await writeChecked({
-					input: await source.fetchAsset({ asset, signal }),
-					signal,
-					file: tempFile,
-					expected: asset,
-				});
-				signal?.throwIfAborted();
-				await rename(tempFile, file);
-				return file;
-			} finally {
-				await rm(tmp, { recursive: true, force: true });
-			}
-		},
-	});
+	const { signal } = source;
+	if (
+		(await directory({ root: folder })) &&
+		(await valid({ file, expected: asset, signal }))
+	)
+		return file;
+	if (source.archives) {
+		const local = path.join(source.archives, asset.tag, asset.name);
+		if (await valid({ file: local, expected: asset, signal })) return local;
+	}
+	throw new Error("Not available: no verified local copy of " + asset.name);
 }
 
 export function artifactName({ entry }: { entry: ModelEntry }) {
@@ -347,7 +327,7 @@ export async function install({
 	if (await complete({ root, entries, signal: source.signal }))
 		return { root, cached: true };
 	if (checkOnly) throw new Error("Model pack missing or damaged");
-	const key = JSON.stringify([root, source.offline, source.archives]);
+	const key = JSON.stringify([root, source.archives]);
 	await share({
 		key,
 		signal: source.signal,

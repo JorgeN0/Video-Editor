@@ -27,8 +27,6 @@ const textAssetManifest = generatedTextAssetManifest as Readonly<
 	Record<string, TextTemplateGeneratedAsset | undefined>
 >;
 
-export const DEFAULT_TEXT_ASSET_REMOTE_BASE_URL = "https://assets.qcut.app";
-
 export interface TextTemplateResourcePackage {
 	packageId: string;
 	version: number;
@@ -51,7 +49,6 @@ export interface TextTemplateResourceFiles {
 	sourceChecksumSha256?: string;
 	packageChecksumSha256?: string;
 	packageUrl: string;
-	bundled: boolean;
 	provenance?: TextTemplateResourceProvenance;
 }
 
@@ -77,18 +74,14 @@ function matchingGeneratedAsset({
 	return undefined;
 }
 
-function remoteTextAssetFileUrl({
+function textAssetFileUrl({
 	cacheKey,
 	fileName,
-	remoteBaseUrl,
 }: {
 	cacheKey: string;
 	fileName: string;
-	remoteBaseUrl: string;
 }): string {
-	const baseUrl = remoteBaseUrl.replace(/\/+$/, "");
-	const remotePath = `${cacheKey}/${fileName}`.replace(/^\/+/, "");
-	return `${baseUrl}/${remotePath}`;
+	return `/${cacheKey}/${fileName}`;
 }
 
 function getLegacyTextTemplateProvenance({
@@ -121,10 +114,8 @@ export function getTextTemplateResource({
 
 export function getTextTemplateResourceFiles({
 	definition,
-	remoteBaseUrl = DEFAULT_TEXT_ASSET_REMOTE_BASE_URL,
 }: {
 	definition: TextTemplateDefinition;
-	remoteBaseUrl?: string;
 }): TextTemplateResourceFiles {
 	const resource = getTextTemplateResource({ definition });
 	const bundledAsset = matchingGeneratedAsset({ resource });
@@ -134,10 +125,9 @@ export function getTextTemplateResourceFiles({
 			sourceUrl: bundledAsset.source.url,
 			packageUrl:
 				bundledAsset.qcutPackage?.url ??
-				remoteTextAssetFileUrl({
+				textAssetFileUrl({
 					cacheKey: resource.cacheKey,
 					fileName: "template.qctext",
-					remoteBaseUrl: DEFAULT_TEXT_ASSET_REMOTE_BASE_URL,
 				}),
 			byteSize: bundledAsset.source.byteSize,
 			thumbnailByteSize: bundledAsset.thumbnail.byteSize,
@@ -147,50 +137,29 @@ export function getTextTemplateResourceFiles({
 			thumbnailChecksumSha256: bundledAsset.thumbnail.checksumSha256,
 			sourceChecksumSha256: bundledAsset.source.checksumSha256,
 			packageChecksumSha256: bundledAsset.qcutPackage?.checksumSha256,
-			bundled: true,
 			provenance: bundledAsset.provenance,
 		};
 	}
-	const thumbnailUrl = remoteTextAssetFileUrl({
-		cacheKey: resource.cacheKey,
-		fileName: "thumbnail.webp",
-		remoteBaseUrl,
-	});
-	const sourceUrl = remoteTextAssetFileUrl({
-		cacheKey: resource.cacheKey,
-		fileName: "template.json",
-		remoteBaseUrl,
-	});
-	const packageUrl = remoteTextAssetFileUrl({
-		cacheKey: resource.cacheKey,
-		fileName: "template.qctext",
-		remoteBaseUrl,
-	});
+	const fileUrl = (fileName: string) =>
+		textAssetFileUrl({ cacheKey: resource.cacheKey, fileName });
 	return {
-		thumbnailUrl,
-		sourceUrl,
-		packageUrl,
+		thumbnailUrl: fileUrl("thumbnail.webp"),
+		sourceUrl: fileUrl("template.json"),
+		packageUrl: fileUrl("template.qctext"),
 		byteSize: resource.sizeKb * 1024,
 		thumbnailByteSize: Math.round(resource.sizeKb * 1024 * 0.18),
 		sourceByteSize: resource.sizeKb * 1024,
 		packageByteSize: resource.sizeKb * 1024,
-		bundled: false,
 		provenance: getLegacyTextTemplateProvenance({ definition }),
 	};
 }
 
 export function getTextTemplateCatalogThumbnailUrl({
 	definition,
-	remoteBaseUrl = DEFAULT_TEXT_ASSET_REMOTE_BASE_URL,
 }: {
 	definition: TextTemplateDefinition;
-	remoteBaseUrl?: string;
 }): string {
-	const resource = getTextTemplateResource({ definition });
-	const bundledAsset = matchingGeneratedAsset({ resource });
-	if (bundledAsset) return bundledAsset.thumbnail.url;
-	return getTextTemplateResourceFiles({ definition, remoteBaseUrl })
-		.thumbnailUrl;
+	return getTextTemplateResourceFiles({ definition }).thumbnailUrl;
 }
 
 export function buildTextTemplateResourcePackages({

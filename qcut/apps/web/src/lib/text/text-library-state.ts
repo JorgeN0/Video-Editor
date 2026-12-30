@@ -2,7 +2,6 @@ import type {
 	TextTemplateCategoryId,
 	TextTemplateDefinition,
 } from "./text-template-registry";
-import { getTextTemplateResource } from "./text-resource-catalog";
 import {
 	getRecommendedTextTemplateDefinitions,
 	getTrendingTextTemplateDefinitions,
@@ -13,40 +12,14 @@ import {
 export const TEXT_LIBRARY_STATE_STORAGE_KEY = "qcut-text-library-state-v1";
 const MAX_RECENT_TEXT_TEMPLATES = 30;
 
-export type TextTemplateDownloadStatus =
-	| "remote"
-	| "downloading"
-	| "cached"
-	| "failed";
-type TextTemplateDownloadRecordStatus = "cached" | "failed";
-export type TextTemplateResourceAccess = "allowed" | "svip-required";
-
-export interface TextTemplateDownloadRecord {
-	templateId: string;
-	assetId: string;
-	packageId: string;
-	cacheKey: string;
-	version: number;
-	status: TextTemplateDownloadRecordStatus;
-	attemptCount: number;
-	updatedAt: number;
-	errorCode?: string;
-}
-
 export interface TextLibraryState {
 	favoriteIds: readonly string[];
-	downloadedIds: readonly string[];
 	recentIds: readonly string[];
-	downloadRecords: readonly TextTemplateDownloadRecord[];
-	hasSvipAccess: boolean;
 }
 
 export const EMPTY_TEXT_LIBRARY_STATE: TextLibraryState = {
 	favoriteIds: [],
-	downloadedIds: [],
 	recentIds: [],
-	downloadRecords: [],
-	hasSvipAccess: false,
 };
 
 export function parseTextLibraryState({
@@ -60,10 +33,7 @@ export function parseTextLibraryState({
 	const record = value as Record<string, unknown>;
 	return {
 		favoriteIds: parseStringList({ value: record.favoriteIds }),
-		downloadedIds: parseStringList({ value: record.downloadedIds }),
 		recentIds: parseStringList({ value: record.recentIds }),
-		downloadRecords: parseDownloadRecords({ value: record.downloadRecords }),
-		hasSvipAccess: record.hasSvipAccess === true,
 	};
 }
 
@@ -106,89 +76,6 @@ export function toggleFavoriteTextTemplate({
 	return { ...state, favoriteIds: [...favoriteIds] };
 }
 
-export function markTextTemplateDownloaded({
-	definition,
-	now = Date.now(),
-	state,
-	templateId,
-}: {
-	definition?: TextTemplateDefinition;
-	now?: number;
-	state: TextLibraryState;
-	templateId?: string;
-}): TextLibraryState {
-	const resolvedTemplateId = definition?.id ?? templateId;
-	if (!resolvedTemplateId) return state;
-	const currentDownloadedIds = state.downloadedIds ?? [];
-	const currentDownloadRecords = state.downloadRecords ?? [];
-	const downloadedIds = currentDownloadedIds.includes(resolvedTemplateId)
-		? state.downloadedIds
-		: [...currentDownloadedIds, resolvedTemplateId];
-	const downloadRecords = definition
-		? upsertDownloadRecord({
-				record: buildDownloadRecord({
-					definition,
-					now,
-					status: "cached",
-				}),
-				records: currentDownloadRecords,
-			})
-		: currentDownloadRecords;
-	if (
-		downloadedIds === state.downloadedIds &&
-		downloadRecords === state.downloadRecords
-	) {
-		return state;
-	}
-	return { ...state, downloadedIds, downloadRecords };
-}
-
-export function markTextTemplateDownloadFailed({
-	definition,
-	errorCode,
-	now = Date.now(),
-	state,
-}: {
-	definition: TextTemplateDefinition;
-	errorCode: string;
-	now?: number;
-	state: TextLibraryState;
-}): TextLibraryState {
-	return {
-		...state,
-		downloadRecords: upsertDownloadRecord({
-			record: buildDownloadRecord({
-				definition,
-				errorCode,
-				now,
-				status: "failed",
-			}),
-			records: state.downloadRecords ?? [],
-		}),
-	};
-}
-
-export function retryTextTemplateDownload({
-	definition,
-	now = Date.now(),
-	state,
-}: {
-	definition: TextTemplateDefinition;
-	now?: number;
-	state: TextLibraryState;
-}): TextLibraryState {
-	const access = getTextTemplateResourceAccess({ definition, state });
-	if (access !== "allowed") {
-		return markTextTemplateDownloadFailed({
-			definition,
-			errorCode: "SVIP_REQUIRED",
-			now,
-			state,
-		});
-	}
-	return markTextTemplateDownloaded({ definition, now, state });
-}
-
 export function markTextTemplateUsed({
 	state,
 	templateId,
@@ -205,20 +92,6 @@ export function markTextTemplateUsed({
 	};
 }
 
-export function isTextTemplateDownloaded({
-	definition,
-	state,
-}: {
-	definition: TextTemplateDefinition;
-	state: TextLibraryState;
-}): boolean {
-	return (
-		getTextTemplateDownloadStatus({ definition, state }) === "cached" ||
-		definition.downloaded ||
-		state.downloadedIds.includes(definition.id)
-	);
-}
-
 export function isTextTemplateFavorite({
 	definition,
 	state,
@@ -227,42 +100,6 @@ export function isTextTemplateFavorite({
 	state: TextLibraryState;
 }): boolean {
 	return state.favoriteIds.includes(definition.id);
-}
-
-export function getTextTemplateDownloadStatus({
-	definition,
-	state,
-}: {
-	definition: TextTemplateDefinition;
-	state: TextLibraryState;
-}): TextTemplateDownloadStatus {
-	if (definition.downloaded) return "cached";
-	const record = (state.downloadRecords ?? []).find(
-		(candidate) => candidate.templateId === definition.id
-	);
-	if (record) {
-		return isCurrentDownloadRecord({ definition, record })
-			? record.status
-			: "remote";
-	}
-	if ((state.downloadedIds ?? []).includes(definition.id)) return "cached";
-	return "remote";
-}
-
-export function getTextTemplateResourceAccess({
-	definition,
-	state,
-}: {
-	definition: TextTemplateDefinition;
-	state: TextLibraryState;
-}): TextTemplateResourceAccess {
-	// Every template is usable. The svip entitlement stays on the resource as
-	// marketplace metadata, but nothing ever granted hasSvipAccess — it was
-	// scaffolding copied from Jianying's market model with no billing behind
-	// it, which permanently dead-locked 20 premium styles for everyone.
-	void definition;
-	void state;
-	return "allowed";
 }
 
 export function getTextDefinitionsForLibraryCategory({
@@ -293,11 +130,6 @@ export function getTextDefinitionsForLibraryCategory({
 			return definition ? [definition] : [];
 		});
 	}
-	if (category === "downloaded") {
-		return definitions.filter((definition) =>
-			isTextTemplateDownloaded({ definition, state })
-		);
-	}
 	if (category === "recommended") {
 		return getRecommendedTextTemplateDefinitions({
 			definitions,
@@ -316,135 +148,6 @@ export function getTextDefinitionsForLibraryCategory({
 		return [];
 	}
 	return definitions.filter((definition) => definition.category === category);
-}
-
-function buildDownloadRecord({
-	definition,
-	errorCode,
-	now,
-	status,
-}: {
-	definition: TextTemplateDefinition;
-	errorCode?: string;
-	now: number;
-	status: TextTemplateDownloadRecordStatus;
-}): TextTemplateDownloadRecord {
-	const resource = getTextTemplateResource({ definition });
-	return {
-		templateId: definition.id,
-		assetId: resource.assetId,
-		packageId: resource.packageId,
-		cacheKey: resource.cacheKey,
-		version: resource.version,
-		status,
-		attemptCount: getNextAttemptCount({
-			definition,
-			status,
-		}),
-		updatedAt: now,
-		errorCode,
-	};
-}
-
-function getNextAttemptCount({
-	definition,
-	status,
-}: {
-	definition: TextTemplateDefinition;
-	status: TextTemplateDownloadRecordStatus;
-}): number {
-	if (status === "cached" && definition.downloaded) return 1;
-	return 1;
-}
-
-function upsertDownloadRecord({
-	record,
-	records,
-}: {
-	record: TextTemplateDownloadRecord;
-	records: readonly TextTemplateDownloadRecord[];
-}): TextTemplateDownloadRecord[] {
-	const result: TextTemplateDownloadRecord[] = [];
-	let inserted = false;
-	for (const current of records) {
-		if (current.templateId !== record.templateId) {
-			result.push(current);
-			continue;
-		}
-		result.push({
-			...record,
-			attemptCount: current.attemptCount + 1,
-		});
-		inserted = true;
-	}
-	if (!inserted) result.push(record);
-	return result;
-}
-
-function isCurrentDownloadRecord({
-	definition,
-	record,
-}: {
-	definition: TextTemplateDefinition;
-	record: TextTemplateDownloadRecord;
-}): boolean {
-	const resource = getTextTemplateResource({ definition });
-	return (
-		record.assetId === resource.assetId &&
-		record.packageId === resource.packageId &&
-		record.cacheKey === resource.cacheKey &&
-		record.version === resource.version
-	);
-}
-
-function parseDownloadRecords({
-	value,
-}: {
-	value: unknown;
-}): TextTemplateDownloadRecord[] {
-	if (!Array.isArray(value)) return [];
-	const result: TextTemplateDownloadRecord[] = [];
-	const seen = new Set<string>();
-	for (const item of value) {
-		const record = parseDownloadRecord({ value: item });
-		if (!record || seen.has(record.templateId)) continue;
-		seen.add(record.templateId);
-		result.push(record);
-	}
-	return result;
-}
-
-function parseDownloadRecord({
-	value,
-}: {
-	value: unknown;
-}): TextTemplateDownloadRecord | null {
-	if (typeof value !== "object" || value === null) return null;
-	const record = value as Record<string, unknown>;
-	if (
-		typeof record.templateId !== "string" ||
-		typeof record.assetId !== "string" ||
-		typeof record.packageId !== "string" ||
-		typeof record.cacheKey !== "string" ||
-		typeof record.version !== "number" ||
-		typeof record.attemptCount !== "number" ||
-		typeof record.updatedAt !== "number"
-	) {
-		return null;
-	}
-	if (record.status !== "cached" && record.status !== "failed") return null;
-	return {
-		templateId: record.templateId,
-		assetId: record.assetId,
-		packageId: record.packageId,
-		cacheKey: record.cacheKey,
-		version: record.version,
-		status: record.status,
-		attemptCount: record.attemptCount,
-		updatedAt: record.updatedAt,
-		errorCode:
-			typeof record.errorCode === "string" ? record.errorCode : undefined,
-	};
 }
 
 function parseStringList({ value }: { value: unknown }): string[] {

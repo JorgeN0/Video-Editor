@@ -28,7 +28,7 @@ export function useJianyingTextAnimationLab({ enabled }: { enabled: boolean }) {
 			setState({
 				checking: false,
 				result: EMPTY_RESULT,
-				error: "剪映文字动画目录仅在 QCut 桌面版中可用",
+				error: "剪映文字动画目录仅在 Offcut 桌面版中可用",
 			});
 			return null;
 		}

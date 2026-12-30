@@ -10,7 +10,7 @@ import {
 } from "../transition-presets";
 
 describe("Jianying exact-ten transition parity manifest", () => {
-	it("contains exactly ten unique Jianying names and QCut preset ids", () => {
+	it("contains exactly ten unique Jianying names and Offcut preset ids", () => {
 		const jianyingNames = TRANSITION_PARITY_CASES.map(
 			(item) => item.jianyingName
 		);

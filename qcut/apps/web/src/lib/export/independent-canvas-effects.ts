@@ -102,7 +102,7 @@ export async function applyIndependentCanvasEffects({
 	if (!effects.length) return;
 	const render = window.electronAPI?.jianyingEffects?.independentFrame;
 	if (!render)
-		throw new Error("当前环境无法渲染 QCut 独立特效，请使用已更新的桌面版。");
+		throw new Error("当前环境无法渲染 Offcut 独立特效，请使用已更新的桌面版。");
 	signal?.throwIfAborted();
 	const { width, height } = canvas;
 	const image = ctx.getImageData(0, 0, width, height);

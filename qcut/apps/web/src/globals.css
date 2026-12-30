@@ -7,6 +7,148 @@
 @plugin "@tailwindcss/typography";
 @plugin "tailwindcss-animate";
 
+/* Bundled fonts (electron/types/bundled-fonts.ts); the app is offline. */
+@font-face {
+	font-family: "Inter";
+	src: url("/fonts/inter/Inter-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}
+@font-face {
+	font-family: "Inter";
+	src: url("/fonts/inter/Inter-Italic.ttf") format("truetype");
+	font-weight: 400;
+	font-style: italic;
+	font-display: block;
+}
+@font-face {
+	font-family: "Inter";
+	src: url("/fonts/inter/Inter-Bold.ttf") format("truetype");
+	font-weight: 700;
+	font-style: normal;
+	font-display: block;
+}
+@font-face {
+	font-family: "Inter";
+	src: url("/fonts/inter/Inter-BoldItalic.ttf") format("truetype");
+	font-weight: 700;
+	font-style: italic;
+	font-display: block;
+}
+@font-face {
+	font-family: "Roboto";
+	src: url("/fonts/roboto/Roboto-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}
+@font-face {
+	font-family: "Roboto";
+	src: url("/fonts/roboto/Roboto-Italic.ttf") format("truetype");
+	font-weight: 400;
+	font-style: italic;
+	font-display: block;
+}
+@font-face {
+	font-family: "Roboto";
+	src: url("/fonts/roboto/Roboto-Bold.ttf") format("truetype");
+	font-weight: 700;
+	font-style: normal;
+	font-display: block;
+}
+@font-face {
+	font-family: "Roboto";
+	src: url("/fonts/roboto/Roboto-BoldItalic.ttf") format("truetype");
+	font-weight: 700;
+	font-style: italic;
+	font-display: block;
+}
+@font-face {
+	font-family: "Open Sans";
+	src: url("/fonts/opensans/OpenSans-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}
+@font-face {
+	font-family: "Open Sans";
+	src: url("/fonts/opensans/OpenSans-Italic.ttf") format("truetype");
+	font-weight: 400;
+	font-style: italic;
+	font-display: block;
+}
+@font-face {
+	font-family: "Open Sans";
+	src: url("/fonts/opensans/OpenSans-Bold.ttf") format("truetype");
+	font-weight: 700;
+	font-style: normal;
+	font-display: block;
+}
+@font-face {
+	font-family: "Open Sans";
+	src: url("/fonts/opensans/OpenSans-BoldItalic.ttf") format("truetype");
+	font-weight: 700;
+	font-style: italic;
+	font-display: block;
+}
+@font-face {
+	font-family: "Playfair Display";
+	src: url("/fonts/playfairdisplay/PlayfairDisplay-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}
+@font-face {
+	font-family: "Playfair Display";
+	src: url("/fonts/playfairdisplay/PlayfairDisplay-Italic.ttf") format("truetype");
+	font-weight: 400;
+	font-style: italic;
+	font-display: block;
+}
+@font-face {
+	font-family: "Playfair Display";
+	src: url("/fonts/playfairdisplay/PlayfairDisplay-Bold.ttf") format("truetype");
+	font-weight: 700;
+	font-style: normal;
+	font-display: block;
+}
+@font-face {
+	font-family: "Playfair Display";
+	src: url("/fonts/playfairdisplay/PlayfairDisplay-BoldItalic.ttf") format("truetype");
+	font-weight: 700;
+	font-style: italic;
+	font-display: block;
+}
+@font-face {
+	font-family: "Comic Neue";
+	src: url("/fonts/comicneue/ComicNeue-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}
+@font-face {
+	font-family: "Comic Neue";
+	src: url("/fonts/comicneue/ComicNeue-Italic.ttf") format("truetype");
+	font-weight: 400;
+	font-style: italic;
+	font-display: block;
+}
+@font-face {
+	font-family: "Comic Neue";
+	src: url("/fonts/comicneue/ComicNeue-Bold.ttf") format("truetype");
+	font-weight: 700;
+	font-style: normal;
+	font-display: block;
+}
+@font-face {
+	font-family: "Comic Neue";
+	src: url("/fonts/comicneue/ComicNeue-BoldItalic.ttf") format("truetype");
+	font-weight: 700;
+	font-style: italic;
+	font-display: block;
+}
+
 :root {
 	/* Custom colors - light mode (default) */
 	--background: hsl(0 0% 100%);
@@ -129,7 +271,7 @@
   --breakpoint-xs: 30rem;
 
   /* Typography */
-  --font-sans: var(--font-inter), sans-serif;
+  --font-sans: var(--font-inter, Inter), "Segoe UI", system-ui, sans-serif;
 
   /* Font sizes */
   --text-base: 0.95rem;

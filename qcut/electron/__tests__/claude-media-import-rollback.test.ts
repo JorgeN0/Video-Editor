@@ -106,7 +106,13 @@ describe("a restricted import whose metadata the disk holds up", () => {
 	let bridge: TestBridge;
 	let source = "";
 	const mediaFolder = () =>
-		path.join(testState.documentsRoot, "QCut", "Projects", PROJECT_ID, "media");
+		path.join(
+			testState.documentsRoot,
+			"Offcut",
+			"Projects",
+			PROJECT_ID,
+			"media"
+		);
 	const sidecarFolder = () =>
 		path.join(mediaFolder(), ".qcut-restricted-media");
 	const mediaFiles = async () =>

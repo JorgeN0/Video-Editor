@@ -62,7 +62,6 @@ describe("parseCliArgs editorial commands", () => {
 			"0.28",
 			"--candidate-duration",
 			"7",
-			"--no-ai",
 		]);
 		const verify = parseCliArgs([
 			"edit",
@@ -77,7 +76,6 @@ describe("parseCliArgs editorial commands", () => {
 
 		expect(index.threshold).toBe(0.28);
 		expect(index.candidateDuration).toBe(7);
-		expect(index.noAi).toBe(true);
 		expect(verify.edl).toBe("edl.json");
 		expect(verify.video).toBe("final.mp4");
 		expect(verify.cutWindow).toBe(1.5);

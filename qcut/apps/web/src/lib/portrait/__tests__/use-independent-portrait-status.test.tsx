@@ -1,8 +1,9 @@
 import { useEffect } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, render, renderHook, waitFor } from "@/test/test-utils";
 import type { BeautyLabIndependentStatus } from "@/types/electron";
 import { useIndependentPortraitStatus } from "../use-independent-portrait-status";
+import { useLocaleStore } from "@/stores/locale-store";
 
 const ready: BeautyLabIndependentStatus = {
 	available: true,
@@ -34,6 +35,10 @@ function StatusHarness({
 	const state = useIndependentPortraitStatus({ enabled });
 	return <CapabilityObserver state={state} onCommit={onCommit} />;
 }
+
+const startingLocale = useLocaleStore.getState().locale;
+beforeEach(() => useLocaleStore.setState({ locale: "zh" }));
+afterEach(() => useLocaleStore.setState({ locale: startingLocale }));
 
 describe("independent portrait capability inspection", () => {
 	it.each([
@@ -124,7 +129,7 @@ describe("independent portrait capability inspection", () => {
 		await waitFor(() =>
 			expect(observe).toHaveBeenLastCalledWith({
 				status: previous === "ready" ? ready : null,
-				error: previous === "ready" ? null : "Requires QCut Desktop",
+				error: previous === "ready" ? null : "Requires Offcut Desktop",
 				loading: false,
 			})
 		);
@@ -215,7 +220,7 @@ describe("independent portrait capability inspection", () => {
 		);
 		expect(result.current.error).toBeNull();
 		rerender({ enabled: true });
-		expect(result.current.error).toBe("Requires QCut Desktop");
+		expect(result.current.error).toBe("Requires Offcut Desktop");
 		expect(result.current.loading).toBe(false);
 	});
 });

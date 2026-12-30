@@ -1,13 +1,13 @@
 /**
- * Reads the 3D LUTs that Jianying caches locally and compares them with QCut's
+ * Reads the 3D LUTs that Jianying caches locally and compares them with Offcut's
  * own filter cubes, so recipe work can be measured against a reference instead
  * of eyeballed.
  *
  * Two roots are read: Jianying's own cache, populated when the user applies a
- * filter there, and QCut's managed root, populated by an explicit user-invoked
+ * filter there, and Offcut's managed root, populated by an explicit user-invoked
  * download (see electron/jianying-filter/jianying-filter-download.ts). Jianying's cache is
- * read-only to QCut — downloads never write into another application's data.
- * No LUT is copied into QCut's source or bundled with it; values are decoded
+ * read-only to Offcut — downloads never write into another application's data.
+ * No LUT is copied into Offcut's source or bundled with it; values are decoded
  * on demand for local scoring or an editor session.
  *
  * @module electron/native-pipeline/filters/filter-lab-lut
@@ -83,25 +83,25 @@ function qcutDesktopUserDataRoot(): string | null {
 	const override = process.env.QCUT_USER_DATA_PATH;
 	if (override) return override;
 	if (process.platform === "darwin") {
-		return join(homedir(), "Library", "Application Support", "QCut");
+		return join(homedir(), "Library", "Application Support", "Offcut");
 	}
 	if (process.platform === "win32") {
 		return join(
 			process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"),
-			"QCut"
+			"Offcut"
 		);
 	}
 	if (process.platform === "linux") {
 		return join(
 			process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"),
-			"QCut"
+			"Offcut"
 		);
 	}
 	return null;
 }
 
 /**
- * Where QCut unpacks filter packages it downloads on demand. The platform
+ * Where Offcut unpacks filter packages it downloads on demand. The platform
  * fallback keeps the native CLI and Electron pointed at the same app profile.
  */
 export function qcutManagedFilterPackageRoot(): string | null {

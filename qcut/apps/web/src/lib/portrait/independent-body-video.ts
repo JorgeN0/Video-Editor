@@ -330,7 +330,7 @@ export async function renderIndependentBodyVideoFrame({
 	signal?.throwIfAborted();
 	const api = window.electronAPI?.beautyLab;
 	if (!api?.renderIndependentSequenceFrame)
-		throw new Error("自研美体视频需要 QCut 桌面版");
+		throw new Error("自研美体视频需要 Offcut 桌面版");
 	const render = api.renderIndependentSequenceFrame;
 	const renderAdjustments = structuredClone(adjustments);
 	const identity = await independentBodyVideoClipIdentity({

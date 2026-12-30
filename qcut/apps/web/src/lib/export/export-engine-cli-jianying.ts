@@ -139,7 +139,7 @@ export async function applyJianyingTimelineTransitions({
 	if (transitions.length === 0) return inputPath;
 	const api = window.electronAPI?.jianyingTransitions;
 	if (!api) {
-		throw new Error("转场实验室导出仅在 QCut 桌面版中可用。");
+		throw new Error("转场实验室导出仅在 Offcut 桌面版中可用。");
 	}
 	const result = await api.renderTimeline({
 		inputPath,
@@ -175,8 +175,8 @@ export async function applyJianyingTimelineTransitions({
 		independentCount === 0
 			? "本机剪映引擎"
 			: independentCount === transitions.length
-				? "QCut C++"
-				: "QCut C++ 和本机剪映引擎";
+				? "Offcut C++"
+				: "Offcut C++ 和本机剪映引擎";
 	onProgress?.(94, `已用${renderer}渲染 ${result.transitionCount} 个转场`);
 	return result.outputPath;
 }

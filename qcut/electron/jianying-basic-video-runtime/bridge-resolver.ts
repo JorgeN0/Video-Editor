@@ -193,7 +193,7 @@ export async function resolveJianyingDeflickerHost({
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"JianyingBasicVideoBridge",
 		fingerprint,
 		JIANYING_DEFLICKER_HOST_FILE_NAME

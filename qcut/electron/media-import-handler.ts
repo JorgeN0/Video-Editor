@@ -65,11 +65,11 @@ try {
 // ============================================================================
 
 /**
- * Get the base path for QCut projects in the user's Documents folder.
+ * Get the base path for Offcut projects in the user's Documents folder.
  */
 function getProjectsBasePath(): string {
 	const documentsPath = app.getPath("documents");
-	return path.join(documentsPath, "QCut", "Projects");
+	return path.join(documentsPath, "Offcut", "Projects");
 }
 
 /**

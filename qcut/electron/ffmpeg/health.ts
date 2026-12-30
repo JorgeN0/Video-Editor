@@ -47,7 +47,7 @@ function checkBinaryVersion(
 				clearTimeout(timeoutId);
 				if (code === 0) {
 					const firstLine = stdout.split("\n")[0] ?? "";
-					const versionMatch = firstLine.match(/version\s+([\d.]+)/);
+					const versionMatch = firstLine.match(/version\s+n?([\d.]+)/);
 					resolve({
 						ok: true,
 						version: versionMatch?.[1] ?? "unknown",

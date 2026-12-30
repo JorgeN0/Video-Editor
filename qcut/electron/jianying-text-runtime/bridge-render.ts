@@ -233,7 +233,7 @@ function strategyCachePath({ cacheKey }: { cacheKey: string }) {
 		os.homedir(),
 		"Library",
 		"Caches",
-		"QCut",
+		"Offcut",
 		"jianying-text-runtime",
 		"strategies",
 		`${cacheKey}.json`
@@ -349,7 +349,7 @@ async function inspectRuntimeParameterEditing({
 		});
 		const resources = scriptResources({ packageInfo });
 		const degradedResourceIds = degradedScriptResourceIds({ packageInfo });
-		const probeContent = "QCut 9Z 验证";
+		const probeContent = "Offcut 9Z 验证";
 		const edited = prepareJianyingScriptContent({
 			value: source,
 			content: probeContent,

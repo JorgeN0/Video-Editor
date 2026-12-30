@@ -77,7 +77,7 @@ async function readCaptionTracks({
 }
 
 const transcriptData: RawWordTimelineJson = {
-	text: "Um today we test QCut. 短口播",
+	text: "Um today we test Offcut. 短口播",
 	language_code: "eng",
 	language_probability: 1,
 	words: [
@@ -112,7 +112,7 @@ const transcriptData: RawWordTimelineJson = {
 		},
 		{
 			id: "word-4",
-			text: "QCut.",
+			text: "Offcut.",
 			start: 1.2,
 			end: 1.55,
 			type: "word",
@@ -166,7 +166,7 @@ test.describe("Smart Speech caption bridge", () => {
 
 		expect(captions).toHaveLength(2);
 		expect(captions.map((caption) => caption.text)).toEqual([
-			"today we test QCut.",
+			"today we test Offcut.",
 			"短口播",
 		]);
 		expect(captions[0].words?.map((word) => word.id)).toEqual([

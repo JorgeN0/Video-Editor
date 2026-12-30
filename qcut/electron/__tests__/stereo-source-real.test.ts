@@ -1,3 +1,4 @@
+import { REAL_FFMPEG } from "./real-ffmpeg";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -24,10 +25,7 @@ import type {
  * writes each channel at 1/√2: 3.01 dB under the file.
  */
 
-const ffmpegPath = path.resolve(
-	__dirname,
-	"../resources/ffmpeg/darwin-arm64/ffmpeg"
-);
+const ffmpegPath = REAL_FFMPEG;
 const tempDir = path.resolve(__dirname, "../../.tmp/stereo-source-test");
 /** The level of a sine of amplitude 1/8, in dB. */
 const TONE_DB = 20 * Math.log10(0.125 / Math.SQRT2);

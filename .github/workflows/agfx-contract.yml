@@ -2,7 +2,7 @@ name: Independent binary C++ contracts
 
 on:
   pull_request:
-    branches: [master]
+    branches: [main]
     paths:
       - qcut/research/independent-*-contract/**
       - qcut/research/independent-soft-glow/**
@@ -16,7 +16,7 @@ on:
       - qcut/research/jianying-runtime-probe/graphics-*.h
       - .github/workflows/agfx-contract.yml
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - qcut/research/independent-*-contract/**
       - qcut/research/independent-soft-glow/**

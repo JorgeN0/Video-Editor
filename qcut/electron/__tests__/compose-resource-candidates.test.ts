@@ -8,7 +8,6 @@ import {
 	discoverComposeGeneratedMedia,
 	resolveComposeGeneratedMedia,
 } from "../native-pipeline/compose/compose-generated-media";
-import { sanitizeComposeModelOperations } from "../native-pipeline/compose/providers/compose-model-response";
 import type {
 	ComposeAssetReference,
 	ComposeSnapshot,
@@ -26,42 +25,22 @@ afterEach(async () => {
 });
 
 describe("Compose lab candidates", () => {
-	it("keeps sounds and transitions available when Sticker Lab configuration is corrupt", async () => {
+	it("keeps transitions available when Sticker Lab configuration is corrupt", async () => {
 		const profile = await mkdtemp(join(tmpdir(), "compose-sticker-config-"));
 		directories.push(profile);
 		await writeFile(join(profile, "sticker-lab-root.json"), "broken json");
 		vi.stubEnv("QCUT_USER_DATA_DIR", profile);
 		vi.stubEnv("QCUT_STICKER_LAB_ROOT", "");
-		vi.stubEnv(
-			"QCUT_SOUND_EFFECTS_LAB_MANIFEST_PATH",
-			join(profile, "sounds.json")
-		);
 		const discoverStickers = vi.fn();
-		const listSounds = vi.fn().mockResolvedValue([
-			{
-				id: "sound",
-				name: "Sound",
-				reusable: true,
-				provider: "local",
-				redistribution: "allowed",
-				tags: [],
-				localPath: "/test/sound.wav",
-			},
-		]);
 		const inspectJianyingTransitions = vi.fn().mockResolvedValue(null);
 		const result = await discoverComposeResources({
 			dependencies: {
 				discoverStickers,
-				listSounds,
 				inspectJianyingTransitions,
 			},
 		});
 		expect(discoverStickers).not.toHaveBeenCalled();
-		expect(listSounds).toHaveBeenCalledTimes(1);
 		expect(inspectJianyingTransitions).toHaveBeenCalledTimes(1);
-		expect(
-			result.resources.some(({ assetType }) => assetType === "sound-effect")
-		).toBe(true);
 		expect(
 			result.resources.some(({ assetType }) => assetType === "transition")
 		).toBe(true);
@@ -193,7 +172,6 @@ describe("Compose lab candidates", () => {
 					warnings: [],
 				}),
 				discoverStickers: vi.fn().mockResolvedValue({ catalogs: [] }),
-				listSounds: vi.fn().mockResolvedValue([]),
 				inspectJianyingTransitions: vi.fn().mockResolvedValue(null),
 			},
 		});
@@ -259,123 +237,3 @@ describe("Compose lab candidates", () => {
 	});
 });
 
-describe("model resource selection", () => {
-	const resource = ({
-		assetType,
-	}: {
-		assetType: ComposeAssetReference["assetType"];
-	}): ComposeAssetReference => ({
-		provider: "local",
-		assetType,
-		assetId: assetType,
-		availability: "ready",
-		tags: assetType === "generated-media" ? ["video"] : [],
-		duration: 5,
-		localPath: "/private/source",
-		provenance: { secret: "private" },
-	});
-	const resources = [
-		"font",
-		"fancy-word",
-		"text-template",
-		"text-animation",
-		"filter",
-		"generated-media",
-	].map((assetType) =>
-		resource({ assetType: assetType as ComposeAssetReference["assetType"] })
-	);
-	const snapshot = {
-		project: { duration: 10 },
-		media: [{ trackId: "track", elementId: "clip" }],
-		availableResources: resources,
-	} as ComposeSnapshot;
-	it("retains real text and filter selections, but not model-supplied paths", () => {
-		const operations = sanitizeComposeModelOperations({
-			snapshot,
-			value: {
-				operations: [
-					{
-						kind: "add-caption",
-						text: "Hello",
-						language: "zh",
-						stylePresetId: "cinematic",
-						font: "font",
-						asset: "text-template",
-						textAnimation: "text-animation",
-						startTime: 0,
-						duration: 2,
-					},
-					{
-						kind: "set-media-filter-stack",
-						trackId: "track",
-						elementId: "clip",
-						filters: [
-							{
-								asset: {
-									...resource({ assetType: "filter" }),
-									localPath: "/forged",
-								},
-								intensity: 70,
-							},
-						],
-						startTime: 0,
-						duration: 2,
-					},
-					{
-						kind: "insert-media-clip",
-						asset: "generated-media",
-						mediaKind: "video",
-						startTime: 0,
-						duration: 3,
-					},
-				],
-			},
-		});
-		expect(operations).toHaveLength(3);
-		expect(operations[0]).toMatchObject({
-			stylePresetId: "cinematic",
-			font: { assetId: "font" },
-			textAnimation: { assetId: "text-animation" },
-		});
-		expect(operations[2]).toMatchObject({ sourceDuration: 5, trimEnd: 2 });
-		expect(JSON.stringify(operations)).not.toMatch(/private|forged|localPath/);
-	});
-	it("rejects invented assets, wrong kinds and out-of-range filters", () => {
-		const operations = sanitizeComposeModelOperations({
-			snapshot,
-			value: {
-				operations: [
-					{
-						kind: "add-caption",
-						text: "Hello",
-						language: "en",
-						font: "invented",
-						startTime: 0,
-						duration: 2,
-					},
-					{
-						kind: "add-filter-layer",
-						filters: [{ asset: "filter", intensity: 101 }],
-						startTime: 0,
-						duration: 2,
-					},
-					{
-						kind: "insert-media-clip",
-						asset: "generated-media",
-						mediaKind: "image",
-						startTime: 0,
-						duration: 2,
-					},
-					{
-						kind: "insert-media-clip",
-						asset: "generated-media",
-						mediaKind: "video",
-						startTime: 0,
-						duration: 6,
-					},
-				],
-			},
-		});
-		expect(operations).toEqual([]);
-	});
-});

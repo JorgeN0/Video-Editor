@@ -165,10 +165,10 @@ function differences({
 	return expected === actual ? [] : [at];
 }
 
-test.use({ captureScreenshotVideo: false, appCredentials: "empty" });
+test.use({ captureScreenshotVideo: false });
 test.setTimeout(900_000);
 
-test("QCut 1114 report: modified time, LUTs, blend patch, preflight, rollback", async ({
+test("Offcut 1114 report: modified time, LUTs, blend patch, preflight, rollback", async ({
 	apiPort,
 	page,
 }) => {

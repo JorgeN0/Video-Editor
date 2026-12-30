@@ -8,17 +8,11 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import type { CLIRunOptions } from "../../cli/cli-runner/types";
 import type { EditorApiClient } from "../editor-api-client";
 import { handleStickerCommand } from "../editor-handlers-sticker";
 import { stickerLabDependencies } from "./helpers/editor-sticker-test-fixtures";
-
-const originalFetch = globalThis.fetch;
-
-afterEach(() => {
-	globalThis.fetch = originalFetch;
-});
 
 function baseOptions({ command }: { command: string }): CLIRunOptions {
 	return {
@@ -37,7 +31,7 @@ describe("editor sticker handlers", () => {
 		try {
 			writeFileSync(
 				join(profile, "sticker-lab-root.json"),
-				JSON.stringify({ version: 1, rootPath: "/private/QCut Sticker Lab" })
+				JSON.stringify({ version: 1, rootPath: "/private/Offcut Sticker Lab" })
 			);
 			vi.stubEnv("QCUT_USER_DATA_DIR", profile);
 			vi.stubEnv("QCUT_STICKER_LAB_ROOT", "");
@@ -63,81 +57,13 @@ describe("editor sticker handlers", () => {
 			);
 			expect(result.success).toBe(true);
 			expect(discover).toHaveBeenCalledWith({
-				rootPath: "/private/QCut Sticker Lab",
+				rootPath: "/private/Offcut Sticker Lab",
 			});
 		} finally {
 			vi.unstubAllEnvs();
 			rmSync(profile, { recursive: true, force: true });
 		}
 	});
-	test("searches without requiring an open project", async () => {
-		globalThis.fetch = async () =>
-			new Response(
-				JSON.stringify({
-					icons: ["fluent-emoji-flat:warning"],
-					total: 1,
-				}),
-				{ status: 200 }
-			);
-		const result = await handleStickerCommand({} as EditorApiClient, {
-			...baseOptions({ command: "editor:sticker:search" }),
-			query: "warning",
-			collection: "fluent-emoji-flat",
-		});
-
-		expect(result.success).toBe(true);
-		expect(result.data).toMatchObject({
-			total: 1,
-			results: [{ id: "fluent-emoji-flat:warning" }],
-		});
-	});
-
-	test("materializes a searched sticker before adding it to the timeline", async () => {
-		globalThis.fetch = async () =>
-			new Response(
-				'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" fill="#ffb020"/></svg>',
-				{ status: 200, headers: { "Content-Type": "image/svg+xml" } }
-			);
-		let importedSource = "";
-		let elementPayload: Record<string, unknown> | undefined;
-		const client = {
-			post: async (path: string, body: Record<string, unknown>) => {
-				if (path.includes("/media/")) {
-					importedSource = String(body.source);
-					expect(existsSync(importedSource)).toBe(true);
-					return { id: "media-sticker" };
-				}
-				elementPayload = body;
-				return { id: "element-sticker" };
-			},
-		} as unknown as EditorApiClient;
-		const result = await handleStickerCommand(client, {
-			...baseOptions({ command: "editor:sticker:add" }),
-			projectId: "project-1",
-			stickerId: "fluent-emoji-flat:warning",
-			startTime: 2,
-			endTime: 4,
-			x: 100,
-			y: 120,
-			width: 220,
-		});
-
-		expect(result.success).toBe(true);
-		expect(importedSource.endsWith(".png")).toBe(true);
-		expect(existsSync(importedSource)).toBe(false);
-		expect(elementPayload).toMatchObject({
-			type: "sticker",
-			stickerAssetId: "fluent-emoji-flat:warning",
-			stickerId: expect.stringMatching(/^sticker-/),
-			mediaId: "media-sticker",
-			startTime: 2,
-			duration: 2,
-			x: 100,
-			y: 120,
-			width: 220,
-		});
-	});
-
 	test("imports an animated local reference with strict private metadata", async () => {
 		let importedSource = "";
 		let importPayload: Record<string, unknown> | undefined;
@@ -164,7 +90,7 @@ describe("editor sticker handlers", () => {
 				...baseOptions({ command: "editor:sticker:add" }),
 				projectId: "project-1",
 				provider: "sticker-lab",
-				root: "/private/QCut Sticker Lab",
+				root: "/private/Offcut Sticker Lab",
 				batchId: "jianying-2026-08-23-batch-18-v2",
 				stickerId: "18001",
 				startTime: 1,
@@ -206,7 +132,7 @@ describe("editor sticker handlers", () => {
 				warning: expect.stringContaining("Do not redistribute"),
 				provenance: {
 					kind: "local-reference",
-					rootPath: "/private/QCut Sticker Lab",
+					rootPath: "/private/Offcut Sticker Lab",
 					batchId: "jianying-2026-08-23-batch-18-v2",
 					stickerId: "18001",
 					byteSize: 6,

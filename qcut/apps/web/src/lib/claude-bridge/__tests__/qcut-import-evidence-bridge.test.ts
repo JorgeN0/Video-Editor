@@ -74,7 +74,7 @@ function createStorage({
 	};
 }
 
-describe("persisted QCut import evidence", () => {
+describe("persisted Offcut import evidence", () => {
 	it("captures two stable storage passes without local paths", async () => {
 		const storage = createStorage();
 		const snapshot = await capturePersistedQCutImportEvidence({

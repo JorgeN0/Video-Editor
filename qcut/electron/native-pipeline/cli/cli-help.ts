@@ -10,7 +10,7 @@ import type { FlagDef } from "./command-registry-types.js";
 import { jsonError, jsonOk } from "./json-output.js";
 import { describeCliInstall } from "./cli-version.js";
 
-/** The QCut version this command was built from (release form), or "unknown". */
+/** The Offcut version this command was built from (release form), or "unknown". */
 export const CLI_VERSION = describeCliInstall().version;
 
 /** Detect CLI binary name from process.argv. */
@@ -24,7 +24,7 @@ export function getCliName(): string {
 	) {
 		return "qcut";
 	}
-	return "qcut-pipeline";
+	return "offcut-pipeline";
 }
 
 /** Handle print help — shows group-based taxonomy as primary. */
@@ -37,7 +37,7 @@ export function printHelp(): void {
 
 	console.log(
 		`
-${bin} v${CLI_VERSION} — AI content generation CLI
+${bin} v${CLI_VERSION} — Local video editor CLI
 
 Usage:
   ${bin} <group> <action> [options]
@@ -48,14 +48,14 @@ ${groupLines}
 
 Run "${bin} <group> --help" for group details.
 
-Editor Commands (requires running QCut — use --project-id for most):
+Editor Commands (requires running Offcut — use --project-id for most):
   editor:health, editor:console, editor:errors, editor:undo, editor:redo,
   editor:media:*, editor:project:*, editor:timeline:*, editor:editing:*,
-  editor:analyze:*, editor:transcribe:*, editor:search:*, editor:generate:*,
+  editor:analyze:*, editor:search:*,
   editor:export:*, editor:remotion:*, editor:snapshot:*, editor:screenshot:*,
   editor:diff:*, editor:session:*, editor:screen-recording:*, editor:state:*,
-  editor:sticker:*, editor:transition-lab:*, editor:moyin:*, editor:novel:*,
-  editor:auth:*, editor:diagnostics:*, editor:mcp:forward-html,
+  editor:sticker:*, editor:transition-lab:*,
+  editor:diagnostics:*, editor:mcp:forward-html,
   editor:ui:switch-panel, editor:ui:context-menu,
   editor:navigator:*,
   editor:pointer:swarm, editor:pointer:move, editor:pointer:hover, editor:pointer:click,
@@ -66,7 +66,7 @@ Editor Commands (requires running QCut — use --project-id for most):
   editor:keyboard:press, editor:keyboard:type,
   editor:windows, editor:windows:focus
 
-Local Jianying Reference (read-only; does not require running QCut):
+Local Jianying Reference (read-only; does not require running Offcut):
   editor:jianying-transition:*
   editor:jianying-import:inspect, editor:jianying-import:plan,
   editor:jianying-import:verify-roundtrip, editor:jianying-import:commit
@@ -74,8 +74,7 @@ Local Jianying Reference (read-only; does not require running QCut):
   Use <command> --help --json for detailed flag info per command.
 
 Global Options:
-  --output-dir, -o    Output directory (default: $QCUT_OUTPUT_DIR or ~/Documents/QCut/exports)
-  --model, -m         Model key (e.g. kling_2_6_pro, flux_dev)
+  --output-dir, -o    Output directory (default: $QCUT_OUTPUT_DIR or ~/Documents/Offcut/exports)
   --policy            Path to JSON action policy file
   --resume            Resume and autosave a named CLI session
   --json              Output results as JSON
@@ -86,11 +85,9 @@ Global Options:
   --version           Show version
 
 Examples:
-  ${bin} gen image -t "A cat in space"
-  ${bin} gen video -m kling_2_6_pro -t "Ocean waves" -d 5s
-  ${bin} flow run -c pipeline.yaml -i "A sunset"
-  ${bin} analyze transcribe -i video.mp4 --srt
-  ${bin} system models --json
+  ${bin} edit stamp --input photo.png
+  ${bin} edit clean-audio -i video.mp4 --srt-file video.srt
+  ${bin} system doctor --json
   ${bin} editor:timeline:export --project-id my-proj --json
 `.trim()
 	);
@@ -136,7 +133,7 @@ export function isEditorArea(area: string): boolean {
 	);
 }
 
-/** List every action in one editor area, e.g. `qcut editor timeline --help`. */
+/** List every action in one editor area, e.g. `offcut editor timeline --help`. */
 export function printEditorAreaHelp(
 	area: string,
 	{ json = false }: { json?: boolean } = {}
@@ -278,7 +275,7 @@ export function printHelpJson(): void {
 	}));
 	jsonOk({
 		version: CLI_VERSION,
-		description: "AI content generation CLI",
+		description: "Local video editor CLI",
 		categories: CATEGORIES,
 		commands,
 		globalFlags: GLOBAL_FLAGS,
@@ -353,7 +350,7 @@ export function printCommandHelpJson(command: string): void {
 		command: def.name,
 		description: def.description,
 		category: def.category,
-		usage: def.usage ?? `qcut-pipeline ${def.name} [options]`,
+		usage: def.usage ?? `offcut-pipeline ${def.name} [options]`,
 		required,
 		optional,
 		examples: def.examples,

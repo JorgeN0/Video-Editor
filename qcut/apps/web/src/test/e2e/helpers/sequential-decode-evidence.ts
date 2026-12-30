@@ -261,7 +261,7 @@ function apiHeaders({ token }: { token?: string }): Record<string, string> {
 
 /**
  * Starts a renderer muxer export through the editor HTTP API — the same
- * production route the `qcut-pipeline editor:export:start --engine muxer`
+ * production route the `offcut-pipeline editor:export:start --engine muxer`
  * benchmarks use, with the same profiler and sequential-decode knobs.
  */
 export async function startRendererMuxerExport({

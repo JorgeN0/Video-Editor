@@ -2,7 +2,7 @@
  * Editor Handlers — Media + Project
  *
  * CLI handlers for editor:health, editor:media:*, and editor:project:*
- * commands. Each handler proxies to the QCut HTTP API via EditorApiClient.
+ * commands. Each handler proxies to the Offcut HTTP API via EditorApiClient.
  *
  * @module electron/native-pipeline/editor-handlers-media
  */
@@ -80,7 +80,7 @@ export async function handleMediaProjectCommand(
 
 /**
  * The running command's version beside the app's, with a warning when they
- * differ: an old qcut lacks the app's newer commands.
+ * differ: an old offcut lacks the app's newer commands.
  */
 function describeCliVersions({ appVersion }: { appVersion: unknown }): {
 	cliVersion: string;
@@ -596,7 +596,7 @@ async function projectCreate(
 	if ((opts.open || opts.waitReady || wantsSettings) && !projectId) {
 		return {
 			success: false,
-			error: "Project created, but QCut did not return its project ID",
+			error: "Project created, but Offcut did not return its project ID",
 			data: created,
 		};
 	}
@@ -694,7 +694,7 @@ async function projectInfo(
 		return {
 			success: false,
 			error:
-				"No project is open in the editor; pass --project-id (see `qcut editor project list`)",
+				"No project is open in the editor; pass --project-id (see `offcut editor project list`)",
 		};
 	}
 	const data =

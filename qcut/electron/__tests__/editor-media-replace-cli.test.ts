@@ -329,7 +329,7 @@ describe("editor media replace", () => {
 			data: {
 				oldMediaRemoved: true,
 				warning:
-					'shake_03_1.mov may not have been given the name shake_03.mov back (shake_03.mov is already taken in the project\'s media folder); "qcut editor:media:list --project-id p1" shows the name and id it has now',
+					'shake_03_1.mov may not have been given the name shake_03.mov back (shake_03.mov is already taken in the project\'s media folder); "offcut editor:media:list --project-id p1" shows the name and id it has now',
 			},
 		});
 	});
@@ -375,7 +375,7 @@ describe("editor media replace", () => {
 
 		expect(result.success).toBe(false);
 		expect(result.error).toContain(
-			`shake_03_1.mov (${NEW}) is still in the project ("qcut editor:media:delete --project-id p1 --media-id ${NEW}" removes it).`
+			`shake_03_1.mov (${NEW}) is still in the project ("offcut editor:media:delete --project-id p1 --media-id ${NEW}" removes it).`
 		);
 		expect(editor.remove).not.toHaveBeenCalled();
 	});
@@ -407,8 +407,8 @@ describe("editor media replace", () => {
 			error:
 				"Clip shake-b (shake-b) could not take shake_03_1.mov: The new media ends before the clip's out-point. " +
 				"The clips changed before it could not be put back either: the rollback failed (the editor did not answer). " +
-				'Transaction txn-1 may still be open; the editor rolls it back when it times out, and "qcut editor:transaction:rollback --transaction-id txn-1" does it now. ' +
-				`shake_03_1.mov (${NEW}) was left in the project, since clips may still play it; once none does, "qcut editor:media:delete --project-id p1 --media-id ${NEW}" removes it.`,
+				'Transaction txn-1 may still be open; the editor rolls it back when it times out, and "offcut editor:transaction:rollback --transaction-id txn-1" does it now. ' +
+				`shake_03_1.mov (${NEW}) was left in the project, since clips may still play it; once none does, "offcut editor:media:delete --project-id p1 --media-id ${NEW}" removes it.`,
 		});
 		expect(editor.remove).not.toHaveBeenCalled();
 	});
@@ -420,8 +420,8 @@ describe("editor media replace", () => {
 		expect(result.success).toBe(false);
 		expect(result.error).toBe(
 			"Every clip was given shake_03_1.mov, but the change could not be committed (the editor did not answer). " +
-				'Transaction txn-1 may still be open; the editor rolls it back when it times out, and "qcut editor:transaction:rollback --transaction-id txn-1" does it now. ' +
-				`shake_03_1.mov (${NEW}) was left in the project, since clips may still play it; once none does, "qcut editor:media:delete --project-id p1 --media-id ${NEW}" removes it. ` +
+				'Transaction txn-1 may still be open; the editor rolls it back when it times out, and "offcut editor:transaction:rollback --transaction-id txn-1" does it now. ' +
+				`shake_03_1.mov (${NEW}) was left in the project, since clips may still play it; once none does, "offcut editor:media:delete --project-id p1 --media-id ${NEW}" removes it. ` +
 				"shake_03.mov was kept."
 		);
 		// Neither item is removed: the clips play one now and the other after
@@ -453,7 +453,7 @@ describe("editor media replace", () => {
 			data: {
 				oldMediaRemoved: false,
 				warning: expect.stringContaining(
-					`shake_03.mov could not be removed (the file is in use); "qcut editor:media:delete --project-id p1 --media-id ${OLD}" removes it`
+					`shake_03.mov could not be removed (the file is in use); "offcut editor:media:delete --project-id p1 --media-id ${OLD}" removes it`
 				),
 			},
 		});

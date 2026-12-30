@@ -1,6 +1,6 @@
 ---
 name: jianying-transition-reference
-description: Trace Jianying (剪映专业版) transitions from catalog cards through plaintext draft ownership and local effect packages, classify GLSL/Lua/Lumi/ThreeJS/sequence implementations, and produce five-stop QCut parity reports. Use for 剪映转场, 转场对标, transition cache inspection, materials.transitions, extra_material_refs, Cache/effect packages, or planning exact QCut transition replicas.
+description: Trace Jianying (剪映专业版) transitions from catalog cards through plaintext draft ownership and local effect packages, classify GLSL/Lua/Lumi/ThreeJS/sequence implementations, and produce five-stop Offcut parity reports. Use for 剪映转场, 转场对标, transition cache inspection, materials.transitions, extra_material_refs, Cache/effect packages, or planning exact Offcut transition replicas.
 ---
 
 # Jianying Transition Reference
@@ -18,7 +18,7 @@ before claiming visual parity.
 Read
 [representative-implementation-plan.md](references/representative-implementation-plan.md)
 before implementing the five representative transitions. It records the
-derived package behavior, the current QCut gap, and the preview/export
+derived package behavior, the current Offcut gap, and the preview/export
 renderer boundary.
 
 ## Inspect structure first
@@ -78,7 +78,7 @@ it from the card title.
 
 ## Prove parity
 
-Capture Jianying and QCut at normalized progress `0, .25, .5, .75, 1` using
+Capture Jianying and Offcut at normalized progress `0, .25, .5, .75, 1` using
 the calibration protocol. Then run:
 
 ```bash
@@ -88,12 +88,12 @@ bun "$SKILL_DIR/scripts/inspect-transition.ts" parity-report \
   --formula "C(p) = (1 - p) A + p B"
 ```
 
-The report keeps catalog, draft, package, formula, QCut preview error, QCut
+The report keeps catalog, draft, package, formula, Offcut preview error, Offcut
 export error, ambiguity, and confidence separate. `high` requires all five
 preview and export samples, complete structural evidence, no unresolved
 identity ambiguity, and worst RGB RMSE at or below 8/255.
 
-## Reproduce in QCut
+## Reproduce in Offcut
 
 Work in this order:
 
@@ -104,8 +104,8 @@ Work in this order:
 5. `立方旋转`: use it to define the 3D implementation boundary.
 
 Analyze sequence-based effects, but do not copy Jianying textures, scripts,
-shaders, databases, or cached packages into QCut. Reimplement observed behavior
-with original code and QCut-owned or separately licensed assets. Jianying
+shaders, databases, or cached packages into Offcut. Reimplement observed behavior
+with original code and Offcut-owned or separately licensed assets. Jianying
 `free`/`VIP` metadata is product access state, not a redistribution license.
 
 ## Required output
@@ -119,4 +119,4 @@ For each researched transition, retain:
 - renderer family, input/progress/output protocol, internal easing, formula,
   parameter mapping, and unresolved black boxes;
 - five-stop captures, preview/export metrics, confidence, and explicit reasons;
-- QCut implementation scope, tests, unsupported behavior, and asset provenance.
+- Offcut implementation scope, tests, unsupported behavior, and asset provenance.

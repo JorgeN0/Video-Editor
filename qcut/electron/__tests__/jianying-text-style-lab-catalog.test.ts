@@ -134,7 +134,7 @@ describe("Jianying text style lab catalog", () => {
 		).toBe(true);
 	});
 
-	it("classifies editable TextStyle packages and builds a bounded QCut mapping", async () => {
+	it("classifies editable TextStyle packages and builds a bounded Offcut mapping", async () => {
 		const root = await createTemporaryDirectory();
 		await Promise.all([
 			createPackage({

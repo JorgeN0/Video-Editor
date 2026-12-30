@@ -30,7 +30,7 @@ export function BeautyLabBodyPhoto({
 				</p>
 				{!photo.desktop && (
 					<p className="text-muted-foreground">
-						{isZh ? "请在 QCut 桌面版中打开。" : "Open in QCut Desktop."}
+						{isZh ? "请在 Offcut 桌面版中打开。" : "Open in Offcut Desktop."}
 					</p>
 				)}
 				{photo.status && unavailable && (
