@@ -1,5 +1,4 @@
 import { platform } from "@qcut/platform-core";
-import { debugError } from "@/lib/debug/debug-config";
 import type { MediaItem } from "@/stores/media/media-store-types";
 
 /**
@@ -28,7 +27,7 @@ async function saveProjectCopy({
 		});
 		if (!result.success) throw new Error(result.error);
 	} catch (error) {
-		debugError(`[Media] No project copy of ${mediaItem.name}`, error);
+		console.error(`[Media] No project copy of ${mediaItem.name}`, error);
 	}
 }
 

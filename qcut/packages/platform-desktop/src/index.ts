@@ -13,6 +13,7 @@ import {
 	type PlatformAPI,
 	type PlatformAudioWaveformOptions,
 	type PlatformClaudeAPI,
+	type PlatformMediaImportAPI,
 	type PlatformVideoCompositionFramePreviewOptions,
 	type PlatformStickerLabAPI,
 } from "@qcut/platform-core";
@@ -171,8 +172,9 @@ const skillsAdapter = {
 	syncForClaude: (id: any) => api().skills.syncForClaude(id),
 };
 
-const mediaImportAdapter = {
+const mediaImportAdapter: PlatformMediaImportAPI = {
 	import: (o: Record<string, unknown>) => api().mediaImport.import(o),
+	save: (o) => api().mediaImport.save(o),
 	validateSymlink: (p: string) => api().mediaImport.validateSymlink(p),
 	locateOriginal: (p: string) => api().mediaImport.locateOriginal(p),
 	relinkMedia: (id: string, m: string, p: string) =>

@@ -93,3 +93,28 @@ describe("desktop Sticker Lab adapter", () => {
 		});
 	});
 });
+
+describe("desktop media import adapter", () => {
+	it("passes a media save through the preload API", async () => {
+		const saved = {
+			success: true as const,
+			targetPath: "/project/media/imported/take.wav",
+		};
+		const save = vi.fn().mockResolvedValue(saved);
+		Object.defineProperty(window, "electronAPI", {
+			configurable: true,
+			value: { mediaImport: { save } },
+		});
+		const options = {
+			projectId: "project",
+			mediaId: "take",
+			fileName: "take.wav",
+			data: new Uint8Array([1, 2, 3]),
+		};
+
+		await expect(
+			createDesktopAdapter().mediaImport.save(options)
+		).resolves.toBe(saved);
+		expect(save).toHaveBeenCalledWith(options);
+	});
+});

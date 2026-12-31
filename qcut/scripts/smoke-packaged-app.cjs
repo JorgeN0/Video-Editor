@@ -31,10 +31,9 @@ fs.mkdirSync(shots, { recursive: true });
 
 const results = [];
 function check({ name, ok, detail = "" }) {
-	results.push({ name, ok });
-	console.log(
-		`${ok ? "PASS" : "FAIL"}  ${name}${detail ? `  (${detail})` : ""}`
-	);
+	const line = `${ok ? "PASS" : "FAIL"}  ${name}${detail ? `  (${detail})` : ""}`;
+	results.push({ ok, line });
+	console.log(line);
 }
 
 function bundledTool(name) {
@@ -311,9 +310,9 @@ async function main() {
 
 		if (recorded) {
 			const saved = await connector.call("list_media");
-			const voiceFile = (Array.isArray(saved) ? saved : find(saved, "media"))
-				.map((item) => item.path)
-				.find((file) => /voice/i.test(path.basename(file ?? "")));
+			const voiceFile = (
+				Array.isArray(saved) ? saved : find(saved, "media")
+			).find((item) => item.type === "audio")?.path;
 			const level = voiceFile
 				? spawnSync(
 						bundledTool("ffmpeg"),
@@ -370,6 +369,13 @@ async function main() {
 	const failed = results.filter((result) => !result.ok);
 	console.log(`${results.length - failed.length} of ${results.length} passed`);
 	if (failed.length > 0) console.log(log.join("").slice(-3000));
+	if (process.env.GITHUB_ACTIONS) {
+		// GitHub shows notes to everyone, but its logs only to people signed in.
+		const summary = results.map((result) => result.line).join("%0A");
+		console.log(
+			`::notice title=App test on ${process.platform}::${summary.replace(/\n/g, "%0A")}`
+		);
+	}
 	process.exit(failed.length > 0 ? 1 : 0);
 }
 
