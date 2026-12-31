@@ -16,3 +16,4 @@ channel: "stable"
 ### Fixed
 
 - Voice-overs, music, and pictures added in the editor are now saved in the project folder too, so Claude and ChatGPT can export a project that uses them.
+- Offcut picks another port when its usual one is taken, so assistants connect even while an older QCut or another program uses it.

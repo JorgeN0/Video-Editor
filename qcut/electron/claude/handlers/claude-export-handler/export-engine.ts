@@ -187,6 +187,21 @@ import {
 
 export { resolveExportSettings } from "./export-settings.js";
 
+function indexMediaFiles({ mediaFiles }: { mediaFiles: MediaFile[] }): {
+	mediaById: Map<string, MediaFile>;
+	mediaByName: Map<string, MediaFile>;
+} {
+	const mediaById = new Map<string, MediaFile>();
+	const mediaByName = new Map<string, MediaFile>();
+	for (const mediaFile of mediaFiles) {
+		// Media added in the editor is saved under the id its clips ask for.
+		mediaById.set(path.parse(mediaFile.path).name, mediaFile);
+		mediaByName.set(mediaFile.name, mediaFile);
+	}
+	for (const mediaFile of mediaFiles) mediaById.set(mediaFile.id, mediaFile);
+	return { mediaById, mediaByName };
+}
+
 /** Look up the media file for a timeline element by ID or filename. */
 function findMediaForElement({
 	element,
@@ -245,12 +260,7 @@ export async function collectTimelineAudioFiles({
 	/** Filled with the clips whose media was not found, when given. */
 	missingMedia?: MissingClipMedia[];
 }): Promise<AudioFile[]> {
-	const mediaById = new Map<string, MediaFile>();
-	const mediaByName = new Map<string, MediaFile>();
-	for (const mediaFile of mediaFiles) {
-		mediaById.set(mediaFile.id, mediaFile);
-		mediaByName.set(mediaFile.name, mediaFile);
-	}
+	const { mediaById, mediaByName } = indexMediaFiles({ mediaFiles });
 
 	const audioFiles: AudioFile[] = [];
 	const diskFallbackCache = new Map<string, MediaFile | null>();
@@ -405,12 +415,7 @@ export async function collectExportSegments({
 	missingMedia?: MissingClipMedia[];
 }): Promise<ExportSegment[]> {
 	try {
-		const mediaById = new Map<string, MediaFile>();
-		const mediaByName = new Map<string, MediaFile>();
-		for (const mediaFile of mediaFiles) {
-			mediaById.set(mediaFile.id, mediaFile);
-			mediaByName.set(mediaFile.name, mediaFile);
-		}
+		const { mediaById, mediaByName } = indexMediaFiles({ mediaFiles });
 
 		const segments: ExportSegment[] = [];
 		const diskFallbackCache = new Map<string, MediaFile | null>();
@@ -769,12 +774,7 @@ export async function collectStickerOverlays({
 	settings?: Pick<ResolvedExportSettings, "width" | "height">;
 }): Promise<StickerOverlay[]> {
 	try {
-		const mediaById = new Map<string, MediaFile>();
-		const mediaByName = new Map<string, MediaFile>();
-		for (const mf of mediaFiles) {
-			mediaById.set(mf.id, mf);
-			mediaByName.set(mf.name, mf);
-		}
+		const { mediaById, mediaByName } = indexMediaFiles({ mediaFiles });
 
 		const overlays: StickerOverlay[] = [];
 		const diskFallbackCache = new Map<string, MediaFile | null>();

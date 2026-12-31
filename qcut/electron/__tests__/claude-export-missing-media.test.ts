@@ -248,6 +248,34 @@ describe("a native export of clips whose media is not in the project", () => {
 		});
 	});
 
+	it("finds media the editor saved under the id its clips ask for", async () => {
+		const id = "8e486fc2-7e74-4d23-8eee-daffbf7a89f7";
+		const missingMedia: MissingClipMedia[] = [];
+		const options = {
+			timeline: timelineWith({
+				overlay: clip({ id: "main-3", sourceId: id, startTime: 1 }),
+				sound: clip({ id: "voice-1", sourceId: id, startTime: 3 }),
+			}),
+			mediaFiles: [
+				...mediaFiles,
+				{
+					...mediaFiles[0],
+					id: "media_encoded_file_name",
+					name: `${id}.mp4`,
+					path: `/tmp/imported/${id}.mp4`,
+				},
+			],
+			missingMedia,
+		};
+		const segments = await collectExportSegments(options);
+		const sounds = await collectTimelineAudioFiles(options);
+		expect(missingMedia).toEqual([]);
+		expect(segments.map((segment) => segment.elementId)).toContain("main-3");
+		expect(sounds.map((sound) => sound.path)).toEqual([
+			`/tmp/imported/${id}.mp4`,
+		]);
+	});
+
 	it("does not count a clip that names no media as missing one", async () => {
 		const missingMedia: MissingClipMedia[] = [];
 		const segments = await collectExportSegments({

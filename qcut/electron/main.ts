@@ -49,6 +49,7 @@ import {
 	writeClaudeInstanceInfo,
 } from "./claude/http/claude-api-token.js";
 import { resolveQCutRuntimeEndpoint } from "./claude/runtime-endpoint.js";
+import { findFreePort } from "./headless-recorder/find-port.js";
 import {
 	clampBoundsToWorkArea,
 	resolveInitialWindowSize,
@@ -672,6 +673,17 @@ if (!isHeadlessRecorder) {
 		// Windows and OneDrive can move the Documents folder, and only this
 		// process can ask where it is. The others inherit the answer.
 		process.env[DOCUMENTS_FOLDER_ENV] = app.getPath("documents");
+		// Another program, or an older QCut, may hold the usual port. Assistants
+		// read the real one from the instance file.
+		if (!process.env.QCUT_API_PORT) {
+			try {
+				process.env.QCUT_API_PORT = String(
+					await findFreePort({ rangeStart: 8796, rangeEnd: 8898 })
+				);
+			} catch (error: unknown) {
+				logger.warn("⚠️ No free port for the editor API:", String(error));
+			}
+		}
 		// Mint the editor API token before any child process snapshots the
 		// environment (utility HTTP server, PTY sessions, MCP server).
 		const claudeApiToken = ensureClaudeApiToken();
