@@ -89,6 +89,9 @@ function sha256({ bytes }: { bytes: Buffer }): string {
 	return createHash("sha256").update(bytes).digest("hex");
 }
 
+// Mac-only: inspects an Apple app bundle via executable mode bits.
+const posixIt = it.skipIf(process.platform === "win32");
+
 afterEach(async () => {
 	await Promise.all(
 		temporaryDirectories
@@ -98,98 +101,106 @@ afterEach(async () => {
 });
 
 describe("CapCut 8.1.1 system font stack inspection", () => {
-	it("accepts the union of en.ttf and zh-hans.ttf cmap coverage", async () => {
-		const capCutAppPath = await createFakeCapCutApp();
-		const inspection = await inspectCapCut81SystemFontStack({
-			capCutAppPath,
-			inspectGlyphCoverage: createGlyphInspector({
-				enCodePoints: [0x41],
-				zhCodePoints: [0x526a],
-			}),
-			text: "A剪",
-		});
+	posixIt(
+		"accepts the union of en.ttf and zh-hans.ttf cmap coverage",
+		async () => {
+			const capCutAppPath = await createFakeCapCutApp();
+			const inspection = await inspectCapCut81SystemFontStack({
+				capCutAppPath,
+				inspectGlyphCoverage: createGlyphInspector({
+					enCodePoints: [0x41],
+					zhCodePoints: [0x526a],
+				}),
+				text: "A剪",
+			});
 
-		expect(inspection.missing).toEqual([]);
-		expect(inspection.evidence.app).toMatchObject({
-			bundleIdentifier: "com.lemon.lvoverseas",
-			bundleVersion: "8.1.1",
-			shortVersion: "8.1.1",
-		});
-		expect(inspection.evidence.fonts).toHaveLength(2);
-		for (const font of inspection.evidence.fonts) {
-			expect(font.bytes).toBeGreaterThan(0);
-			expect(font.sha256).toMatch(/^[a-f0-9]{64}$/);
-			expect(font.canonicalPath).toContain(capCutAppPath);
+			expect(inspection.missing).toEqual([]);
+			expect(inspection.evidence.app).toMatchObject({
+				bundleIdentifier: "com.lemon.lvoverseas",
+				bundleVersion: "8.1.1",
+				shortVersion: "8.1.1",
+			});
+			expect(inspection.evidence.fonts).toHaveLength(2);
+			for (const font of inspection.evidence.fonts) {
+				expect(font.bytes).toBeGreaterThan(0);
+				expect(font.sha256).toMatch(/^[a-f0-9]{64}$/);
+				expect(font.canonicalPath).toContain(capCutAppPath);
+			}
 		}
-	});
+	);
 
-	it("binds cmap inspection and evidence to the same bytes when font paths mutate", async () => {
-		const capCutAppPath = await createFakeCapCutApp();
-		const fontDirectory = join(
-			capCutAppPath,
-			"Contents",
-			"Resources",
-			"Font",
-			"SystemFont"
-		);
-		const originalBytes = new Map(
-			await Promise.all(
-				(["en.ttf", "zh-hans.ttf"] as const).map(
-					async (fileName) =>
-						[fileName, await readFile(join(fontDirectory, fileName))] as const
+	posixIt(
+		"binds cmap inspection and evidence to the same bytes when font paths mutate",
+		async () => {
+			const capCutAppPath = await createFakeCapCutApp();
+			const fontDirectory = join(
+				capCutAppPath,
+				"Contents",
+				"Resources",
+				"Font",
+				"SystemFont"
+			);
+			const originalBytes = new Map(
+				await Promise.all(
+					(["en.ttf", "zh-hans.ttf"] as const).map(
+						async (fileName) =>
+							[fileName, await readFile(join(fontDirectory, fileName))] as const
+					)
 				)
-			)
-		);
-		const inspectedBytes = new Map<string, Buffer>();
-		const inspectGlyphCoverage: CapCut81FontGlyphCoverageInspector = async ({
-			fontBytes,
-			fontPath,
-			text,
-		}) => {
-			const fileName = basename(fontPath);
-			await writeFile(fontPath, `mutated-${fileName}`);
-			inspectedBytes.set(fileName, Buffer.from(fontBytes));
-			const supportedCodePoints = fileName === "en.ttf" ? [0x41] : [0x526a];
-			return inspectLoadedFontGlyphCoverage({
-				font: {
-					familyName: `Fixture ${fileName}`,
-					fullName: `Fixture ${fileName} Regular`,
-					hasGlyphForCodePoint: (codePoint) =>
-						supportedCodePoints.includes(codePoint),
-					postscriptName: `Fixture-${fileName}`,
-				},
+			);
+			const inspectedBytes = new Map<string, Buffer>();
+			const inspectGlyphCoverage: CapCut81FontGlyphCoverageInspector = async ({
+				fontBytes,
 				fontPath,
 				text,
+			}) => {
+				const fileName = basename(fontPath);
+				await writeFile(fontPath, `mutated-${fileName}`);
+				inspectedBytes.set(fileName, Buffer.from(fontBytes));
+				const supportedCodePoints = fileName === "en.ttf" ? [0x41] : [0x526a];
+				return inspectLoadedFontGlyphCoverage({
+					font: {
+						familyName: `Fixture ${fileName}`,
+						fullName: `Fixture ${fileName} Regular`,
+						hasGlyphForCodePoint: (codePoint) =>
+							supportedCodePoints.includes(codePoint),
+						postscriptName: `Fixture-${fileName}`,
+					},
+					fontPath,
+					text,
+				});
+			};
+
+			const inspection = await inspectCapCut81SystemFontStack({
+				capCutAppPath,
+				inspectGlyphCoverage,
+				text: "A剪",
 			});
-		};
 
-		const inspection = await inspectCapCut81SystemFontStack({
-			capCutAppPath,
-			inspectGlyphCoverage,
-			text: "A剪",
-		});
-
-		expect(inspection.missing).toEqual([]);
-		const currentDiskBytes = new Map(
-			await Promise.all(
-				inspection.evidence.fonts.map(
-					async ({ canonicalPath, fileName }) =>
-						[fileName, await readFile(canonicalPath)] as const
+			expect(inspection.missing).toEqual([]);
+			const currentDiskBytes = new Map(
+				await Promise.all(
+					inspection.evidence.fonts.map(
+						async ({ canonicalPath, fileName }) =>
+							[fileName, await readFile(canonicalPath)] as const
+					)
 				)
-			)
-		);
-		for (const evidence of inspection.evidence.fonts) {
-			const expectedBytes = originalBytes.get(evidence.fileName);
-			const actualBytes = inspectedBytes.get(evidence.fileName);
-			expect(actualBytes).toEqual(expectedBytes);
-			expect(evidence.sha256).toBe(
-				sha256({ bytes: actualBytes ?? Buffer.alloc(0) })
 			);
-			expect(currentDiskBytes.get(evidence.fileName)).not.toEqual(actualBytes);
+			for (const evidence of inspection.evidence.fonts) {
+				const expectedBytes = originalBytes.get(evidence.fileName);
+				const actualBytes = inspectedBytes.get(evidence.fileName);
+				expect(actualBytes).toEqual(expectedBytes);
+				expect(evidence.sha256).toBe(
+					sha256({ bytes: actualBytes ?? Buffer.alloc(0) })
+				);
+				expect(currentDiskBytes.get(evidence.fileName)).not.toEqual(
+					actualBytes
+				);
+			}
 		}
-	});
+	);
 
-	it("reports a scalar only when both system fonts lack it", async () => {
+	posixIt("reports a scalar only when both system fonts lack it", async () => {
 		const capCutAppPath = await createFakeCapCutApp();
 		const inspection = await inspectCapCut81SystemFontStack({
 			capCutAppPath,
@@ -210,25 +221,28 @@ describe("CapCut 8.1.1 system font stack inspection", () => {
 		]);
 	});
 
-	it("returns a typed error when a required system font is absent", async () => {
-		const capCutAppPath = await createFakeCapCutApp({
-			writeChineseFont: false,
-		});
+	posixIt(
+		"returns a typed error when a required system font is absent",
+		async () => {
+			const capCutAppPath = await createFakeCapCutApp({
+				writeChineseFont: false,
+			});
 
-		await expect(
-			inspectCapCut81SystemFontStack({
-				capCutAppPath,
-				inspectGlyphCoverage: createGlyphInspector({
-					enCodePoints: [],
-					zhCodePoints: [],
-				}),
-				text: "剪",
-			})
-		).rejects.toMatchObject({
-			code: "CAPCUT_8_1_SYSTEM_FONT_INVALID",
-			name: "CapCut81FontStackInspectionError",
-		});
-	});
+			await expect(
+				inspectCapCut81SystemFontStack({
+					capCutAppPath,
+					inspectGlyphCoverage: createGlyphInspector({
+						enCodePoints: [],
+						zhCodePoints: [],
+					}),
+					text: "剪",
+				})
+			).rejects.toMatchObject({
+				code: "CAPCUT_8_1_SYSTEM_FONT_INVALID",
+				name: "CapCut81FontStackInspectionError",
+			});
+		}
+	);
 
 	it("returns a typed error when the application bundle is absent", async () => {
 		await expect(
@@ -265,7 +279,7 @@ describe("CapCut 8.1.1 system font stack inspection", () => {
 		});
 	});
 
-	it.each([
+	posixIt.each([
 		{
 			expectedCode: "CAPCUT_8_1_APP_ID_MISMATCH",
 			options: { bundleIdentifier: "invalid.bundle" },
@@ -278,25 +292,25 @@ describe("CapCut 8.1.1 system font stack inspection", () => {
 			expectedCode: "CAPCUT_8_1_APP_VERSION_MISMATCH",
 			options: { bundleVersion: "8.1.0" },
 		},
-	])("rejects an app identity mismatch: $expectedCode", async ({
-		expectedCode,
-		options,
-	}) => {
-		const capCutAppPath = await createFakeCapCutApp(options);
+	])(
+		"rejects an app identity mismatch: $expectedCode",
+		async ({ expectedCode, options }) => {
+			const capCutAppPath = await createFakeCapCutApp(options);
 
-		await expect(
-			inspectCapCut81SystemFontStack({
-				capCutAppPath,
-				inspectGlyphCoverage: createGlyphInspector({
-					enCodePoints: [],
-					zhCodePoints: [],
-				}),
-				text: "剪",
-			})
-		).rejects.toSatisfy(
-			(error: unknown) =>
-				error instanceof CapCut81FontStackInspectionError &&
-				error.code === expectedCode
-		);
-	});
+			await expect(
+				inspectCapCut81SystemFontStack({
+					capCutAppPath,
+					inspectGlyphCoverage: createGlyphInspector({
+						enCodePoints: [],
+						zhCodePoints: [],
+					}),
+					text: "剪",
+				})
+			).rejects.toSatisfy(
+				(error: unknown) =>
+					error instanceof CapCut81FontStackInspectionError &&
+					error.code === expectedCode
+			);
+		}
+	);
 });

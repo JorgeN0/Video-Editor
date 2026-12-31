@@ -15,6 +15,7 @@
  * @module stores/timeline-store
  */
 
+import { isSeparatedAudioPairGroup } from "@/lib/timeline/separated-audio-pair";
 import { create } from "zustand";
 import { sortTracksByOrder, ensureMainTrack } from "@/types/timeline";
 import { DEFAULT_PROJECT_TIMELINE_SETTINGS } from "@/types/project";
@@ -28,7 +29,6 @@ import {
 import { createTimelineOperations } from "./timeline-store-operations";
 import { createAutoSaveHelpers } from "./timeline-store-autosave";
 import { createCrudOperations } from "./timeline-store-crud";
-import { isSeparatedAudioPairGroup } from "./timeline-group-operations";
 import { createPersistenceOperations } from "./timeline-store-persistence";
 import { useProjectStore } from "../project-store";
 

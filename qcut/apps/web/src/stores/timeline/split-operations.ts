@@ -10,6 +10,7 @@ import { generateUUID } from "@/lib/utils";
 import type { OperationContext } from "./types";
 import { getElementNameWithSuffix, createTrack } from "./utils";
 import { getTimelineElementEndTime } from "@/lib/timeline";
+import { resolveRightSplitGroupId } from "./timeline-group-operations";
 import { getTimelineSplitUpdates } from "./timeline-split-utils";
 import {
 	assignNewStickerInstanceId,
@@ -88,6 +89,13 @@ function splitElementOperationNoHistory(
 			startTime: splitTime,
 			...splitUpdates.right,
 			name: getElementNameWithSuffix(element.name, "right"),
+			// One clip is cut here: it can only join pieces already cut at this time.
+			groupId: resolveRightSplitGroupId({
+				tracks,
+				element,
+				splitTime,
+				splitWithIds: [],
+			}),
 		},
 		newStickerId: createStickerInstanceId(),
 	});

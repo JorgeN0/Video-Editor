@@ -7,6 +7,7 @@
  * @module stores/timeline-store-crud
  */
 
+import { isSeparatedAudioPairGroup } from "@/lib/timeline/separated-audio-pair";
 import type { TimelineElement, TimelineTrack } from "@/types/timeline";
 import { useAppSettingsStore } from "@/stores/app-settings-store";
 import {
@@ -38,7 +39,6 @@ import { normalizeTrackAudioSettings } from "@/lib/audio/audio-mix-settings";
 import { applyCaptionStyleToTracks } from "./caption-style-operations";
 import {
 	groupTimelineElements,
-	isSeparatedAudioPairGroup,
 	moveTimelineElementGroup,
 	ungroupTimelineElements,
 } from "./timeline-group-operations";

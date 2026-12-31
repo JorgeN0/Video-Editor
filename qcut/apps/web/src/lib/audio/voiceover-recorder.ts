@@ -70,9 +70,12 @@ async function toWavTake({
 export function createVoiceoverRecorder({
 	deviceId,
 	onLevel,
+	onDisconnect,
 }: {
 	deviceId?: string;
 	onLevel?: (level: number) => void;
+	/** The microphone went away (unplugged) while it was open. */
+	onDisconnect?: () => void;
 } = {}): VoiceoverRecorder {
 	let stream: MediaStream | null = null;
 	let context: AudioContext | null = null;
@@ -127,6 +130,10 @@ export function createVoiceoverRecorder({
 			if (recorder) recorder.onstop = () => resolve();
 		});
 		recorder.start();
+		// `ended` only fires when the device goes away, not on our own stop().
+		for (const track of media.getTracks()) {
+			track.onended = () => onDisconnect?.();
+		}
 	};
 
 	return {

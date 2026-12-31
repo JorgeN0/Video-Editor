@@ -18,6 +18,9 @@ import { selectIndependentCatalog } from "../qcut-independent-filter/lut-catalog
 import { independentLutSettings } from "../qcut-independent-filter/contract.js";
 import type { JianyingFilterCatalogCard } from "../jianying-filter/jianying-filter-catalog-export.js";
 import { createIndependentFilterSession } from "../qcut-independent-filter/session.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const identityText = [
 	"# synthetic 3DL",
@@ -47,7 +50,7 @@ describe("independent graph asset contracts", () => {
 			})
 		).rejects.toThrow("does not match");
 	});
-	it("detects changed controls and LUT bytes, and rejects symbolic links", async () => {
+	it("detects changed controls and LUT bytes", async () => {
 		const root = await mkdtemp(join(tmpdir(), "qcut-graph-digest-"));
 		try {
 			await mkdir(join(root, "AmazingFeature", "texture"), { recursive: true });
@@ -65,6 +68,16 @@ describe("independent graph asset contracts", () => {
 			await writeFile(asset, identityText.replaceAll("4095", "2048"));
 			expect(await hashIndependentGraphControls({ root })).not.toBe(controls);
 			expect(await hashIndependentGraphAssets(options)).not.toBe(assets);
+		} finally {
+			await rm(root, { recursive: true, force: true });
+		}
+	});
+	symlinkIt("rejects symbolic links among graph controls", async () => {
+		const root = await mkdtemp(join(tmpdir(), "qcut-graph-digest-"));
+		try {
+			const control = join(root, "config.json");
+			await writeFile(control, "{}");
+			await hashIndependentGraphControls({ root });
 			await symlink(control, join(root, "linked.json"));
 			await expect(hashIndependentGraphControls({ root })).rejects.toThrow(
 				"Unsafe"

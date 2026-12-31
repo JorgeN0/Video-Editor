@@ -20,7 +20,7 @@ describe("Sticker Lab CLI root selection", () => {
 				root: "  /explicit/stickers  ",
 				environment: { QCUT_STICKER_LAB_ROOT: "/configured/stickers" },
 			})
-		).toBe("/explicit/stickers");
+		).toBe(path.resolve("/explicit/stickers"));
 	});
 
 	test("uses a non-empty configured root when the explicit root is absent", () => {
@@ -30,7 +30,7 @@ describe("Sticker Lab CLI root selection", () => {
 					QCUT_STICKER_LAB_ROOT: "  /configured/stickers  ",
 				},
 			})
-		).toBe("/configured/stickers");
+		).toBe(path.resolve("/configured/stickers"));
 	});
 
 	test("leaves the root undefined when both selectors are blank", () => {

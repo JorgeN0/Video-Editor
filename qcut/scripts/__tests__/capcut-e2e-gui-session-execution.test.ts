@@ -23,6 +23,8 @@ import {
 	writeStepEvidenceFiles,
 } from "./capcut-e2e-gui-store-fixture.js";
 
+const describePosix = describe.skipIf(process.platform === "win32");
+
 afterEach(cleanupGuiFixtures);
 
 interface SessionExecutionHarness {
@@ -113,7 +115,8 @@ async function executeHarness({
 	});
 }
 
-describe("CapCut GUI runner session boundaries", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut GUI runner session boundaries", () => {
 	it("refuses a pre-existing CapCut process before invoking the adapter", async () => {
 		const harness = await createSessionExecutionHarness({});
 		const fixtureInspector = createFixtureSessionInspector();

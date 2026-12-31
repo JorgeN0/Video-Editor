@@ -22,7 +22,15 @@ export function isSameGap({
 	);
 }
 
+/** A locked track's gaps stay, so nothing else may move to "stay in sync". */
+export function isGapTrackLocked({ trackId }: { trackId: string }) {
+	return useTimelineStore
+		.getState()
+		._tracks.some((track) => track.id === trackId && track.locked);
+}
+
 export function closeGapOnTimeline({ gap }: { gap: TimelineGap }) {
+	if (isGapTrackLocked(gap)) return;
 	const store = useTimelineStore.getState();
 	store.pushHistory();
 	const newTracks = closeGapInTracks(store._tracks, gap);
@@ -31,6 +39,7 @@ export function closeGapOnTimeline({ gap }: { gap: TimelineGap }) {
 
 /** Close every gap on one track as a single undo step. */
 export function closeAllGapsOnTrack({ trackId }: { trackId: string }) {
+	if (isGapTrackLocked({ trackId })) return;
 	const store = useTimelineStore.getState();
 	const gaps = detectTimelineGaps(store._tracks)
 		.filter((gap) => gap.trackId === trackId)

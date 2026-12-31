@@ -80,6 +80,26 @@ export function assertSafeEntryId({ entryId }: { entryId: string }): void {
 	}
 }
 
+/** Whether publishing failed because the entry id is already in use. */
+export async function isEntryTakenError({
+	error,
+	entryDirectory,
+}: {
+	error: unknown;
+	entryDirectory: string;
+}): Promise<boolean> {
+	const code = (error as NodeJS.ErrnoException).code ?? "";
+	if (["EEXIST", "ENOTEMPTY"].includes(code)) return true;
+	// Windows reports renaming onto an existing directory as EPERM.
+	return (
+		code === "EPERM" &&
+		(await lstat(entryDirectory).then(
+			() => true,
+			() => false
+		))
+	);
+}
+
 export async function ensurePrivateDirectory({
 	directory,
 }: {
@@ -271,11 +291,7 @@ export async function enqueueDesktopImport({
 		await rm(temporaryDirectory, { recursive: true, force: true }).catch(
 			() => undefined
 		);
-		if (
-			["EEXIST", "ENOTEMPTY"].includes(
-				(error as NodeJS.ErrnoException).code ?? ""
-			)
-		) {
+		if (await isEntryTakenError({ error, entryDirectory })) {
 			throw new DesktopImportInboxMalformedError();
 		}
 		throw error;

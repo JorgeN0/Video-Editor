@@ -31,7 +31,7 @@ async function createCanonicalAppFixture(): Promise<{
 		mkdir(join(rootDirectory, "Requested"), { recursive: true }),
 	]);
 	await writeFile(executablePath, "");
-	await symlink(canonicalAppPath, requestedAppPath, "dir");
+	await symlink(canonicalAppPath, requestedAppPath, "junction");
 	return { canonicalAppPath, executablePath, requestedAppPath };
 }
 

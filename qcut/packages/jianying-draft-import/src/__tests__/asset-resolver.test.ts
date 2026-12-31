@@ -5,6 +5,9 @@ import { join } from "node:path";
 import type { InteropResource } from "@qcut/editor-core/draft-interop";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { resolveImportAssets } from "../asset-resolver.js";
+import { canCreateFileSymlinks } from "../../../../electron/__tests__/helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 /**
  * JYI-008 acceptance: hash priority, same-name conflicts, missing/relink,
@@ -239,7 +242,7 @@ describe("resolveImportAssets", () => {
 		expect(probes).toBe(1);
 	});
 
-	it("never follows symlinked name candidates", async () => {
+	symlinkIt("never follows symlinked name candidates", async () => {
 		await writeFile(join(draftRoot, "real.mp4"), "bytes");
 		await symlink(join(draftRoot, "real.mp4"), join(draftRoot, "clip.mp4"));
 		const { assets } = await resolveImportAssets({

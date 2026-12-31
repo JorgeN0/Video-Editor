@@ -12,6 +12,9 @@ import {
 	verifyDraftSourceUnchanged,
 } from "../snapshot-reader.js";
 import { validateDraftInspectRequest } from "../runtime-validation.js";
+import { canCreateFileSymlinks } from "../../../../electron/__tests__/helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 /**
  * JYI-006 acceptance: symlink refusal, TOCTOU / active-source-change
@@ -61,7 +64,16 @@ describe("discoverDraftDirectory", () => {
 		expect(roles["assets/clip.bin"]).toBe("asset");
 	});
 
-	it("never follows symlinks", async () => {
+	it("never follows folder symlinks", async () => {
+		await writeDraftFixture();
+		await symlink(draftRoot, join(draftRoot, "loop-dir"), "junction");
+		const result = await discoverDraftDirectory({ draftDirectory: draftRoot });
+		expect(result.skipped).toEqual([
+			expect.objectContaining({ relativePath: "loop-dir", reason: "symlink" }),
+		]);
+	});
+
+	symlinkIt("never follows symlinks", async () => {
 		await writeDraftFixture();
 		await writeFile(join(draftRoot, "real-target.json"), "{}");
 		await symlink(
@@ -228,7 +240,7 @@ describe("readDraftSourceSnapshot", () => {
 		).toBe(true);
 	});
 
-	it("refuses to read through a symlink even if listed", async () => {
+	symlinkIt("refuses to read through a symlink even if listed", async () => {
 		await writeFile(join(draftRoot, "target.json"), "{}");
 		await symlink(
 			join(draftRoot, "target.json"),

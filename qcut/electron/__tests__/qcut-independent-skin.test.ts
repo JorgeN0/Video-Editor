@@ -230,9 +230,10 @@ describe("independent mask pipe", () => {
 			expect(config?.env).not.toHaveProperty("DYLD_LIBRARY_PATH");
 			expect(config?.env).not.toHaveProperty("PYTHONPATH");
 			const first = worker.render(frame);
-			expect(child.stdin.read()).toEqual(
-				Buffer.concat([header(frame), frame.rgba])
-			);
+			// Sized read: newer Node returns one chunk per unsized read().
+			const sent = Buffer.concat([header(frame), frame.rgba]);
+			expect(child.stdin.read(sent.length)).toEqual(sent);
+			expect(child.stdin.readableLength).toBe(0);
 			await expect(worker.render(frame)).rejects.toThrow("busy");
 			const bytes = Buffer.concat([header(), Buffer.alloc(128 * 128, 15)]);
 			child.stdout.write(bytes.subarray(0, 3));

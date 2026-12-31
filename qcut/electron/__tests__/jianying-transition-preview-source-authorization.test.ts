@@ -26,6 +26,9 @@ import {
 	registerJianyingTimelinePreviewSource,
 	resolveAuthorizedJianyingTimelinePreviewPath,
 } from "../jianying-transition/preview-source-authorization.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const temporaryDirectories: string[] = [];
 
@@ -81,7 +84,19 @@ describe("Jianying timeline preview source authorization", () => {
 		).resolves.toBe(await realpath(selectedPath));
 	});
 
-	it("rejects unregistered files and managed-directory symlink escapes", async () => {
+	it("rejects unregistered files", async () => {
+		const outsidePath = path.join(
+			path.dirname(electronPaths.documents),
+			"outside.mp4"
+		);
+		await writeFile(outsidePath, "outside");
+
+		await expect(
+			resolveAuthorizedJianyingTimelinePreviewPath({ inputPath: outsidePath })
+		).rejects.toThrow("outside an authorized media directory");
+	});
+
+	symlinkIt("rejects managed-directory symlink escapes", async () => {
 		const outsidePath = path.join(
 			path.dirname(electronPaths.documents),
 			"outside.mp4"
@@ -95,9 +110,6 @@ describe("Jianying timeline preview source authorization", () => {
 		await writeFile(outsidePath, "outside");
 		await symlink(outsidePath, linkedPath);
 
-		await expect(
-			resolveAuthorizedJianyingTimelinePreviewPath({ inputPath: outsidePath })
-		).rejects.toThrow("outside an authorized media directory");
 		await expect(
 			resolveAuthorizedJianyingTimelinePreviewPath({ inputPath: linkedPath })
 		).rejects.toThrow("outside an authorized media directory");

@@ -26,6 +26,9 @@ import {
 	sourceHash,
 	temporaryRoots,
 } from "./beauty-lab-owned-chain-fixture.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 vi.mock("node:fs/promises", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("node:fs/promises")>();
@@ -428,11 +431,13 @@ describe("Beauty Lab owned-chain offline provider", () => {
 			provider.load({ caseId: "owned-preprocess", frameIndex: 0 })
 		).rejects.toThrow();
 	});
-	it.each([
-		"frames/input-00.png",
-		"reports/capture.json",
-		"frames/native-06.rgba",
-	])("refuses file symlink %s", async (relative) => {
+	it
+		.skipIf(!canCreateFileSymlinks)
+		.each([
+			"frames/input-00.png",
+			"reports/capture.json",
+			"frames/native-06.rgba",
+		])("refuses file symlink %s", async (relative) => {
 		const { temporary, root, provider } = await fixture();
 		const filename = path.join(root, relative);
 		const outside = path.join(temporary, "outside");
@@ -446,7 +451,7 @@ describe("Beauty Lab owned-chain offline provider", () => {
 	it("rejects symlinked package and current source roots", async () => {
 		const { temporary, root, currentSourceRoot } = await fixture();
 		const link = path.join(temporary, "link");
-		await fs.symlink(root, link);
+		await fs.symlink(root, link, "junction");
 		expect(
 			await createBeautyLabOwnedChainProvider({
 				root: link,
@@ -454,7 +459,7 @@ describe("Beauty Lab owned-chain offline provider", () => {
 			}).list()
 		).toEqual([]);
 		const sourceLink = path.join(temporary, "source-link");
-		await fs.symlink(currentSourceRoot, sourceLink);
+		await fs.symlink(currentSourceRoot, sourceLink, "junction");
 		expect(
 			await createBeautyLabOwnedChainProvider({
 				root,
@@ -467,7 +472,7 @@ describe("Beauty Lab owned-chain offline provider", () => {
 		expect(await provider.list()).toHaveLength(1);
 		const moved = path.join(temporary, "moved");
 		await fs.rename(root, moved);
-		await fs.symlink(moved, root);
+		await fs.symlink(moved, root, "junction");
 		await expect(
 			provider.load({ caseId: "owned-preprocess", frameIndex: 0 })
 		).rejects.toThrow("changed research root");
@@ -537,7 +542,7 @@ describe("Beauty Lab owned-chain offline provider", () => {
 		});
 		expect(await provider.list()).toEqual([]);
 	});
-	it("rejects a symlink swap before open", async () => {
+	symlinkIt("rejects a symlink swap before open", async () => {
 		const { temporary, root, provider } = await fixture();
 		const filename = path.join(root, "frames/input-00.png");
 		const outside = path.join(temporary, "outside.png");

@@ -21,6 +21,9 @@ import {
 } from "./capcut-e2e-gui-fixture.js";
 import { FIXTURE_CAPCUT_SIGNATURE_RECEIPT } from "./capcut-e2e-gui-app-fixture.js";
 
+// Mac-only: inspects an Apple app bundle via executable mode bits.
+const posixIt = it.skipIf(process.platform === "win32");
+
 afterEach(cleanupGuiFixtures);
 
 function createCodeSignOutput({
@@ -46,13 +49,16 @@ function createCodeSignOutput({
 }
 
 describe("CapCut GUI Apple Developer ID signature", () => {
-	it("rejects the unsigned fixture through the production inspector", async () => {
-		const fixture = await createGuiFixture();
+	posixIt(
+		"rejects the unsigned fixture through the production inspector",
+		async () => {
+			const fixture = await createGuiFixture();
 
-		await expect(
-			inspectCapCutApp({ capCutAppPath: fixture.appPath })
-		).rejects.toThrow("required valid Apple Developer ID signature");
-	});
+			await expect(
+				inspectCapCutApp({ capCutAppPath: fixture.appPath })
+			).rejects.toThrow("required valid Apple Developer ID signature");
+		}
+	);
 
 	it("binds the approved signature receipt and absolute codesign commands", async () => {
 		const run = vi.fn<CapCutGuiCodeSignRunner>(async () => ({
@@ -150,21 +156,29 @@ describe("CapCut GUI Apple Developer ID signature", () => {
 		).rejects.toThrow("exactly one TeamIdentifier");
 	});
 
-	it("rejects an executable mutation during signature verification", async () => {
-		const fixture = await createGuiFixture();
-		const executablePath = join(fixture.appPath, "Contents", "MacOS", "CapCut");
+	posixIt(
+		"rejects an executable mutation during signature verification",
+		async () => {
+			const fixture = await createGuiFixture();
+			const executablePath = join(
+				fixture.appPath,
+				"Contents",
+				"MacOS",
+				"CapCut"
+			);
 
-		await expect(
-			capCutGuiAppProfileTesting.inspectCapCutAppWithSignatureInspector({
-				capCutAppPath: fixture.appPath,
-				inspectSignature: async () => {
-					await writeFile(executablePath, "mutated-during-codesign", {
-						encoding: "utf8",
-						mode: 0o755,
-					});
-					return FIXTURE_CAPCUT_SIGNATURE_RECEIPT;
-				},
-			})
-		).rejects.toThrow("executable changed while verifying");
-	});
+			await expect(
+				capCutGuiAppProfileTesting.inspectCapCutAppWithSignatureInspector({
+					capCutAppPath: fixture.appPath,
+					inspectSignature: async () => {
+						await writeFile(executablePath, "mutated-during-codesign", {
+							encoding: "utf8",
+							mode: 0o755,
+						});
+						return FIXTURE_CAPCUT_SIGNATURE_RECEIPT;
+					},
+				})
+			).rejects.toThrow("executable changed while verifying");
+		}
+	);
 });

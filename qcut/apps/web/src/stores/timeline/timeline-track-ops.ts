@@ -1,3 +1,4 @@
+import { isSeparatedAudioPairGroup } from "@/lib/timeline/separated-audio-pair";
 import {
 	ErrorCategory,
 	ErrorSeverity,
@@ -15,11 +16,12 @@ import type {
 	StoreSet,
 } from "./timeline-store-operations";
 import { rippleProjectMixAutomation } from "./timeline-gap-ops";
+import { closeGapInTracks } from "./gap-store";
 import { blockedByTrackLock } from "./timeline-lock-guard";
 import { dropEmptiedTracks } from "./utils";
 import { overwriteRangeInElements } from "./timeline-collision-utils";
 import { rippleAutomation } from "@/lib/audio/audio-mix-automation";
-import { isSeparatedAudioPairGroup } from "./timeline-group-operations";
+import { applyRightGroups, planRightGroups } from "./timeline-group-operations";
 import {
 	deriveTimelineLinks,
 	resolveRippleDomain,
@@ -76,7 +78,14 @@ function applyDeleteTimeRangeToTracks({
 	const rangeDuration = endTime - startTime;
 	// One shared overwrite implementation (QTL-002): the same trim/split math
 	// backs add-with-overwrite and every range-deletion path.
-	const rangeAdjustedTracks = tracks.map((track) => {
+	const rightGroups = planRightGroups({
+		tracks,
+		cutTrackIds: targetTrackIds,
+		startTime,
+		endTime,
+		fps,
+	});
+	const cutTracks = tracks.map((track) => {
 		if (!targetTrackIds.has(track.id)) {
 			return track;
 		}
@@ -84,10 +93,18 @@ function applyDeleteTimeRangeToTracks({
 			elements: track.elements,
 			range: { startTime, endTime },
 			fps,
+			rightGroups,
 		});
 		deletedElements += result.deletedElements;
 		splitElements += result.splitElements;
 		return { ...track, elements: result.elements };
+	});
+
+	const rangeAdjustedTracks = applyRightGroups({
+		tracks: cutTracks,
+		rightGroups,
+		time: endTime,
+		fps,
 	});
 
 	const tracksAfterRipple = rangeAdjustedTracks
@@ -136,6 +153,57 @@ function applyDeleteTimeRangeToTracks({
 		deletedElements,
 		splitElements,
 		totalRemovedDuration: rangeDuration,
+	};
+}
+
+/**
+ * Remove the selected clips from one track and close only the space they held.
+ * Another track's selection must never cut or move this track's clips.
+ */
+function rippleDeleteClipsFromTrack({
+	track,
+	elementIds,
+	fps,
+}: {
+	track: TimelineTrack;
+	elementIds: Set<string>;
+	fps: number;
+}): TimelineTrack {
+	const ranges = mergeTimelineRanges({
+		ranges: track.elements
+			.filter((element) => elementIds.has(element.id))
+			.map((element) => ({
+				startTime: element.startTime,
+				endTime: getTimelineElementEndTime({ element }),
+			})),
+	});
+	const elements = track.elements
+		.filter((element) => !elementIds.has(element.id))
+		.map((element) => {
+			const removed = ranges
+				.filter((range) =>
+					startsAtOrAfter({
+						startTime: element.startTime,
+						time: range.endTime,
+						fps,
+					})
+				)
+				.reduce((total, range) => total + range.endTime - range.startTime, 0);
+			return removed > 0
+				? { ...element, startTime: Math.max(0, element.startTime - removed) }
+				: element;
+		});
+	// Latest range first, so the earlier ones keep their positions.
+	let automation = track.audio?.automation;
+	for (const range of [...ranges].reverse()) {
+		if (automation) automation = rippleAutomation({ automation, ...range });
+	}
+	return {
+		...track,
+		elements,
+		...(track.audio && automation
+			? { audio: { ...track.audio, automation } }
+			: {}),
 	};
 }
 
@@ -449,6 +517,7 @@ export function createTrackOps(
 
 				get().pushHistory();
 
+				const fps = getProjectFps();
 				const excludedTrackIds = new Set(excludeTrackIds);
 				const updatedTracks = get()._tracks.map((track) => {
 					// Locked tracks hold their position during cross-track ripple.
@@ -457,7 +526,13 @@ export function createTrackOps(
 					}
 
 					const updatedElements = track.elements.map((element) => {
-						if (element.startTime < endTime) {
+						if (
+							!startsAtOrAfter({
+								startTime: element.startTime,
+								time: endTime,
+								fps,
+							})
+						) {
 							return element;
 						}
 						return {
@@ -565,24 +640,54 @@ export function createTrackOps(
 
 				if (pushHistory) get().pushHistory();
 
-				let workingTracks = _tracks;
 				let deletedElements = 0;
-				let splitElements = 0;
 				let totalRemovedDuration = 0;
+				const splitElements = 0;
+				const fps = getProjectFps();
+				let workingTracks = _tracks.map((track) => {
+					if (!selectedTrackIds.has(track.id)) return track;
+					const elementIds = new Set(
+						selections
+							.filter((selection) => selection.trackId === track.id)
+							.map((selection) => selection.elementId)
+					);
+					const next = rippleDeleteClipsFromTrack({ track, elementIds, fps });
+					deletedElements += track.elements.length - next.elements.length;
+					return next;
+				});
+				// Linked tracks with nothing selected follow every removed range,
+				// but only as far as they have room.
+				const followerTrackIds = new Set(
+					[...rippleDomain.domainTrackIds].filter(
+						(trackId) => !selectedTrackIds.has(trackId)
+					)
+				);
 				for (const range of [...mergedRanges].reverse()) {
-					const result = applyDeleteTimeRangeToTracks({
-						tracks: workingTracks,
-						startTime: range.startTime,
-						endTime: range.endTime,
-						targetTrackIds: selectedTrackIds,
-						rippleTrackIds: rippleDomain.domainTrackIds,
-						fps: getProjectFps(),
+					workingTracks = workingTracks.map((track) => {
+						if (!followerTrackIds.has(track.id)) return track;
+						const [moved] = closeGapInTracks([track], {
+							trackId: track.id,
+							...range,
+							fps,
+						});
+						const automation = track.audio?.automation
+							? rippleAutomation({
+									automation: track.audio.automation,
+									...range,
+								})
+							: undefined;
+						return track.audio && automation
+							? { ...moved, audio: { ...track.audio, automation } }
+							: moved;
 					});
-					workingTracks = result.tracks;
-					deletedElements += result.deletedElements;
-					splitElements += result.splitElements;
-					totalRemovedDuration += result.totalRemovedDuration;
+					totalRemovedDuration += range.endTime - range.startTime;
 				}
+				workingTracks = workingTracks.filter(
+					(track) =>
+						track.elements.length > 0 ||
+						track.isMain ||
+						!selectedTrackIds.has(track.id)
+				);
 
 				updateTracksAndSave(workingTracks);
 				get().clearSelectedElements();

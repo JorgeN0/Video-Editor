@@ -18,6 +18,11 @@ import {
 	type GuiFixture,
 } from "./capcut-e2e-gui-fixture.js";
 
+const describePosix = describe.skipIf(process.platform === "win32");
+
+// Mac-only GUI regression tooling: requires a POSIX UID.
+const posixIt = it.skipIf(process.platform === "win32");
+
 afterEach(cleanupGuiFixtures);
 
 interface GuardHarness {
@@ -95,7 +100,8 @@ function assertReport({
 	assertCapCutGuiSessionReport({ app, expectation, identity, report, store });
 }
 
-describe("CapCut GUI Aqua session guard", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut GUI Aqua session guard", () => {
 	it("requires the /dev/console owner to be the process user", async () => {
 		const harness = await createGuardHarness();
 		const expectation = {
@@ -152,7 +158,8 @@ describe("CapCut GUI Aqua session guard", () => {
 	});
 });
 
-describe("CapCut GUI process binding", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut GUI process binding", () => {
 	it("rejects a CapCut PID owned by another UID", async () => {
 		const harness = await createGuardHarness();
 		const expectation = {
@@ -264,142 +271,150 @@ describe("CapCut GUI session inspection", () => {
 		expect(parsed[1]?.executablePath).toContain("CapCut Helper (Renderer)");
 	});
 
-	it("reads console, container, store, and all CapCut process identities from injected runtime", async () => {
-		const harness = await createGuardHarness();
-		const { app, identity, store } = harness.preflight;
-		const containerPath = join(
-			identity.userInfoHomePath,
-			"Library",
-			"Containers",
-			"com.lemon.lvoverseas"
-		);
-		const inspectDirectory = vi.fn(async ({ path }: { path: string }) => ({
-			canonicalPath: path,
-			identity: createFileIdentity({ ownerUid: identity.processUid }),
-			ownerUid: identity.processUid,
-			path,
-			status: "present" as const,
-		}));
-		const report = await capCutGuiSessionGuardTesting.inspectSessionWithRuntime(
-			{
-				app,
-				expectation: { containerRequired: true, processState: "present" },
-				identity,
-				runtime: {
-					inspectDirectory,
+	posixIt(
+		"reads console, container, store, and all CapCut process identities from injected runtime",
+		async () => {
+			const harness = await createGuardHarness();
+			const { app, identity, store } = harness.preflight;
+			const containerPath = join(
+				identity.userInfoHomePath,
+				"Library",
+				"Containers",
+				"com.lemon.lvoverseas"
+			);
+			const inspectDirectory = vi.fn(async ({ path }: { path: string }) => ({
+				canonicalPath: path,
+				identity: createFileIdentity({ ownerUid: identity.processUid }),
+				ownerUid: identity.processUid,
+				path,
+				status: "present" as const,
+			}));
+			const report =
+				await capCutGuiSessionGuardTesting.inspectSessionWithRuntime({
+					app,
+					expectation: { containerRequired: true, processState: "present" },
+					identity,
+					runtime: {
+						inspectDirectory,
+						inspectProcessExecutable: async ({ path }) => ({
+							canonicalPath: path,
+							identity: createFileIdentity({ ownerUid: identity.processUid }),
+						}),
+						platform: "darwin",
+						readConsoleStats: async () =>
+							({
+								isCharacterDevice: () => true,
+								isSymbolicLink: () => false,
+								uid: BigInt(identity.processUid),
+							}) as BigIntStats,
+						readProcessExecutable: async ({ expectedPath }) => ({
+							deviceId: "10",
+							executablePath: expectedPath,
+							inode: "20",
+						}),
+						readProcessTable: async () =>
+							processTableRow({
+								executablePath: app.executablePath,
+								pid: process.pid,
+								uid: identity.processUid,
+							}),
+					},
+					store,
+				});
+
+			expect(inspectDirectory).toHaveBeenCalledWith({
+				allowMissing: true,
+				path: containerPath,
+			});
+			expect(report.processes).toEqual([
+				expect.objectContaining({
+					canonicalExecutablePath: app.executablePath,
+					pgid: process.pid,
+					ppid: 1,
+					startIdentity: "Sat Aug 1 12:00:01 2026",
+					uid: identity.processUid,
+				}),
+			]);
+		}
+	);
+
+	posixIt(
+		"rejects a process that exits between the two process-table samples",
+		async () => {
+			const harness = await createGuardHarness();
+			const { app, identity } = harness.preflight;
+			const readProcessTable = vi
+				.fn()
+				.mockResolvedValueOnce(
+					processTableRow({
+						executablePath: app.executablePath,
+						uid: identity.processUid,
+					})
+				)
+				.mockResolvedValueOnce("");
+
+			await expect(
+				capCutGuiSessionGuardTesting.inspectCapCutProcesses({
+					app,
+					inspectProcessExecutable: async ({ path }) => ({
+						canonicalPath: path,
+						identity: createFileIdentity({
+							deviceId: app.executableIntegrity.device,
+							inode: app.executableIntegrity.inode,
+							ownerUid: identity.processUid,
+						}),
+					}),
+					readProcessExecutable: async ({ expectedPath }) => ({
+						deviceId: app.executableIntegrity.device,
+						executablePath: expectedPath,
+						inode: app.executableIntegrity.inode,
+					}),
+					readProcessTable,
+				})
+			).rejects.toThrow("process set or generation changed");
+		}
+	);
+
+	posixIt(
+		"rejects PID reuse or a changed start identity between samples",
+		async () => {
+			const harness = await createGuardHarness();
+			const { app, identity } = harness.preflight;
+			const readProcessTable = vi
+				.fn()
+				.mockResolvedValueOnce(
+					processTableRow({
+						executablePath: app.executablePath,
+						uid: identity.processUid,
+					})
+				)
+				.mockResolvedValueOnce(
+					processTableRow({
+						executablePath: app.executablePath,
+						startIdentity: "Sat Aug 1 12:00:02 2026",
+						uid: identity.processUid,
+					})
+				);
+
+			await expect(
+				capCutGuiSessionGuardTesting.inspectCapCutProcesses({
+					app,
 					inspectProcessExecutable: async ({ path }) => ({
 						canonicalPath: path,
 						identity: createFileIdentity({ ownerUid: identity.processUid }),
 					}),
-					platform: "darwin",
-					readConsoleStats: async () =>
-						({
-							isCharacterDevice: () => true,
-							isSymbolicLink: () => false,
-							uid: BigInt(identity.processUid),
-						}) as BigIntStats,
 					readProcessExecutable: async ({ expectedPath }) => ({
 						deviceId: "10",
 						executablePath: expectedPath,
 						inode: "20",
 					}),
-					readProcessTable: async () =>
-						processTableRow({
-							executablePath: app.executablePath,
-							pid: process.pid,
-							uid: identity.processUid,
-						}),
-				},
-				store,
-			}
-		);
-
-		expect(inspectDirectory).toHaveBeenCalledWith({
-			allowMissing: true,
-			path: containerPath,
-		});
-		expect(report.processes).toEqual([
-			expect.objectContaining({
-				canonicalExecutablePath: app.executablePath,
-				pgid: process.pid,
-				ppid: 1,
-				startIdentity: "Sat Aug 1 12:00:01 2026",
-				uid: identity.processUid,
-			}),
-		]);
-	});
-
-	it("rejects a process that exits between the two process-table samples", async () => {
-		const harness = await createGuardHarness();
-		const { app, identity } = harness.preflight;
-		const readProcessTable = vi
-			.fn()
-			.mockResolvedValueOnce(
-				processTableRow({
-					executablePath: app.executablePath,
-					uid: identity.processUid,
+					readProcessTable,
 				})
-			)
-			.mockResolvedValueOnce("");
+			).rejects.toThrow("process set or generation changed");
+		}
+	);
 
-		await expect(
-			capCutGuiSessionGuardTesting.inspectCapCutProcesses({
-				app,
-				inspectProcessExecutable: async ({ path }) => ({
-					canonicalPath: path,
-					identity: createFileIdentity({
-						deviceId: app.executableIntegrity.device,
-						inode: app.executableIntegrity.inode,
-						ownerUid: identity.processUid,
-					}),
-				}),
-				readProcessExecutable: async ({ expectedPath }) => ({
-					deviceId: app.executableIntegrity.device,
-					executablePath: expectedPath,
-					inode: app.executableIntegrity.inode,
-				}),
-				readProcessTable,
-			})
-		).rejects.toThrow("process set or generation changed");
-	});
-
-	it("rejects PID reuse or a changed start identity between samples", async () => {
-		const harness = await createGuardHarness();
-		const { app, identity } = harness.preflight;
-		const readProcessTable = vi
-			.fn()
-			.mockResolvedValueOnce(
-				processTableRow({
-					executablePath: app.executablePath,
-					uid: identity.processUid,
-				})
-			)
-			.mockResolvedValueOnce(
-				processTableRow({
-					executablePath: app.executablePath,
-					startIdentity: "Sat Aug 1 12:00:02 2026",
-					uid: identity.processUid,
-				})
-			);
-
-		await expect(
-			capCutGuiSessionGuardTesting.inspectCapCutProcesses({
-				app,
-				inspectProcessExecutable: async ({ path }) => ({
-					canonicalPath: path,
-					identity: createFileIdentity({ ownerUid: identity.processUid }),
-				}),
-				readProcessExecutable: async ({ expectedPath }) => ({
-					deviceId: "10",
-					executablePath: expectedPath,
-					inode: "20",
-				}),
-				readProcessTable,
-			})
-		).rejects.toThrow("process set or generation changed");
-	});
-
-	it("rejects non-macOS runtimes before inspecting paths", async () => {
+	posixIt("rejects non-macOS runtimes before inspecting paths", async () => {
 		const harness = await createGuardHarness();
 		const { app, identity, store } = harness.preflight;
 		const runtimeMethod = vi.fn();
@@ -423,7 +438,7 @@ describe("CapCut GUI session inspection", () => {
 		expect(runtimeMethod).not.toHaveBeenCalled();
 	});
 
-	it("refuses symlinked session directories", async () => {
+	posixIt("refuses symlinked session directories", async () => {
 		const harness = await createGuardHarness();
 		const target = join(harness.fixture.canonicalHomePath, "container-target");
 		const link = join(harness.fixture.canonicalHomePath, "container-link");
@@ -438,33 +453,36 @@ describe("CapCut GUI session inspection", () => {
 		).rejects.toThrow("must be a real directory");
 	});
 
-	it("rejects a directory identity race during canonicalization", async () => {
-		const harness = await createGuardHarness();
-		const beforePath = join(harness.fixture.canonicalHomePath, "directory-a");
-		const afterPath = join(harness.fixture.canonicalHomePath, "directory-b");
-		await Promise.all([mkdir(beforePath), mkdir(afterPath)]);
-		const [beforeStats, afterStats] = await Promise.all([
-			lstat(beforePath, { bigint: true }),
-			lstat(afterPath, { bigint: true }),
-		]);
-		const lstatPath = vi
-			.fn()
-			.mockResolvedValueOnce(beforeStats)
-			.mockResolvedValueOnce(afterStats);
+	posixIt(
+		"rejects a directory identity race during canonicalization",
+		async () => {
+			const harness = await createGuardHarness();
+			const beforePath = join(harness.fixture.canonicalHomePath, "directory-a");
+			const afterPath = join(harness.fixture.canonicalHomePath, "directory-b");
+			await Promise.all([mkdir(beforePath), mkdir(afterPath)]);
+			const [beforeStats, afterStats] = await Promise.all([
+				lstat(beforePath, { bigint: true }),
+				lstat(afterPath, { bigint: true }),
+			]);
+			const lstatPath = vi
+				.fn()
+				.mockResolvedValueOnce(beforeStats)
+				.mockResolvedValueOnce(afterStats);
 
-		await expect(
-			capCutGuiSessionGuardTesting.inspectCanonicalDirectoryWithRuntime({
-				allowMissing: false,
-				path: beforePath,
-				runtime: {
-					lstatPath,
-					realpathPath: async ({ path }) => path,
-				},
-			})
-		).rejects.toThrow("changed during inspection");
-	});
+			await expect(
+				capCutGuiSessionGuardTesting.inspectCanonicalDirectoryWithRuntime({
+					allowMissing: false,
+					path: beforePath,
+					runtime: {
+						lstatPath,
+						realpathPath: async ({ path }) => path,
+					},
+				})
+			).rejects.toThrow("changed during inspection");
+		}
+	);
 
-	it("refuses symlinked process executables", async () => {
+	posixIt("refuses symlinked process executables", async () => {
 		const harness = await createGuardHarness();
 		const link = join(harness.fixture.canonicalHomePath, "CapCut");
 		await symlink(harness.preflight.app.executablePath, link);

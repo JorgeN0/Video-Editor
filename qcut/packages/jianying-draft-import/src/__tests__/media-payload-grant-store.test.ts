@@ -13,6 +13,9 @@ import {
 	MAX_MEDIA_PAYLOAD_CHUNK_BYTES,
 	verifyMediaPayloadSource,
 } from "../media-payload-reader.js";
+import { canCreateFileSymlinks } from "../../../../electron/__tests__/helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const TOKEN_A = "a".repeat(43);
 const TOKEN_B = "b".repeat(43);
@@ -293,7 +296,7 @@ describe("MediaPayloadGrantStore", () => {
 		expect(MAX_IMPORT_MEDIA_BYTES).toBeGreaterThan(100_000_000_000);
 	});
 
-	it("refuses symlink sources", async () => {
+	symlinkIt("refuses symlink sources", async () => {
 		const targetPath = join(root, "target.mp4");
 		const symlinkPath = join(root, "clip.mp4");
 		await writeFile(targetPath, "0123456789");

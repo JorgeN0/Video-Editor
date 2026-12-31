@@ -11,6 +11,12 @@ export const VOICEOVER_EN_TRANSLATIONS = {
 	"voiceover.cancelCountdown": "Cancel countdown",
 	"voiceover.saving": "Saving recording…",
 	"voiceover.added": "Voice-over added to the timeline",
+	"voiceover.disconnected":
+		"The microphone was disconnected. Recording stopped.",
+	"voiceover.notSaved":
+		"The project was closed, so the voice-over was not saved.",
+	"voiceover.notPlaced":
+		"The project was closed, so the voice-over was not added to the timeline. Check its media library.",
 	"voiceover.error.denied":
 		"Microphone access was denied. Allow it in Windows Settings > Privacy & security > Microphone, then try again.",
 	"voiceover.error.noDevice": "No microphone found. Connect one and try again.",
@@ -32,6 +38,10 @@ export const VOICEOVER_ZH_TRANSLATIONS: Record<
 	"voiceover.cancelCountdown": "取消倒计时",
 	"voiceover.saving": "正在保存录音…",
 	"voiceover.added": "配音已添加到时间线",
+	"voiceover.disconnected": "麦克风已断开连接，录音已停止。",
+	"voiceover.notSaved": "项目已关闭，配音未保存。",
+	"voiceover.notPlaced":
+		"项目已关闭，配音未添加到时间线。请检查该项目的素材库。",
 	"voiceover.error.denied":
 		"无法访问麦克风。请在 Windows 设置 > 隐私和安全性 > 麦克风中允许访问，然后重试。",
 	"voiceover.error.noDevice": "未找到麦克风。请连接麦克风后重试。",

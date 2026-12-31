@@ -8,6 +8,7 @@
  * @module stores/timeline/gap-store
  */
 
+import { startsAtOrAfter } from "@/lib/timeline-occupancy";
 import { create } from "zustand";
 import { getTimelineElementEndTime } from "@/lib/timeline";
 import type { TimelineElement, TimelineTrack } from "@/types/timeline";
@@ -92,13 +93,18 @@ export function detectTimelineGaps(tracks: TimelineTrack[]): TimelineGap[] {
  */
 export function closeGapInTracks(
 	tracks: TimelineTrack[],
-	gap: TimelineGap
+	gap: TimelineGap & { fps?: number }
 ): TimelineTrack[] {
 	const gapDuration = gap.endTime - gap.startTime;
 
 	return tracks.map((track) => {
 		if (track.locked) return track;
-		const isAfterGap = (el: TimelineElement) => el.startTime >= gap.endTime;
+		const isAfterGap = (el: TimelineElement) =>
+			startsAtOrAfter({
+				startTime: el.startTime,
+				time: gap.endTime,
+				fps: gap.fps,
+			});
 		const firstMovedStart = Math.min(
 			...track.elements.filter(isAfterGap).map((el) => el.startTime)
 		);

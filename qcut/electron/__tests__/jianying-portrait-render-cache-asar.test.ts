@@ -16,6 +16,9 @@ import { createPackageWithOptions, uncache } from "@electron/asar";
 import electron from "electron";
 import { build } from "esbuild";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const execute = promisify(execFile);
 const directories: string[] = [];
@@ -175,19 +178,22 @@ describe("native frame cache in real Electron ASAR", () => {
 		expect(result.files).toHaveLength(2);
 	}, 30_000);
 
-	it("tracks unpacked symlink targets outside the requested ASAR directory", async () => {
-		const f = await fixture();
-		await mkdir(path.join(f.source, "shared"));
-		await writeFile(path.join(f.source, "shared/unpacked.txt"), "shared-v1");
-		await symlink(
-			"../shared/unpacked.txt",
-			path.join(f.source, "assets/alias")
-		);
-		await f.pack();
-		expect(await f.run({ mode: "linked-unpacked" })).toMatchObject({
-			linkedUnpackedMutationDetected: true,
-		});
-	});
+	symlinkIt(
+		"tracks unpacked symlink targets outside the requested ASAR directory",
+		async () => {
+			const f = await fixture();
+			await mkdir(path.join(f.source, "shared"));
+			await writeFile(path.join(f.source, "shared/unpacked.txt"), "shared-v1");
+			await symlink(
+				"../shared/unpacked.txt",
+				path.join(f.source, "assets/alias")
+			);
+			await f.pack();
+			expect(await f.run({ mode: "linked-unpacked" })).toMatchObject({
+				linkedUnpackedMutationDetected: true,
+			});
+		}
+	);
 
 	it.each([
 		"assets/absent.txt",

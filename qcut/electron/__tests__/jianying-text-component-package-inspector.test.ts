@@ -4,6 +4,9 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { inspectJianyingTextComponentPackage } from "../jianying-text-runtime/component-package-inspector.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const temporaryDirectories: string[] = [];
 
@@ -88,19 +91,24 @@ describe("Jianying text component package inspector", () => {
 		expect(manifest.capabilities.feedbackComponents).toBe(false);
 	});
 
-	it("rejects package entries that resolve outside the package root", async () => {
-		const packagePath = await createPackage();
-		const outside = await mkdtemp(path.join(os.tmpdir(), "qcut-text-outside-"));
-		temporaryDirectories.push(outside);
-		await mkdir(path.join(packagePath, "nested"), { recursive: true });
-		await writeFile(path.join(outside, "secret.frag"), "void main() {}");
-		await symlink(
-			path.join(outside, "secret.frag"),
-			path.join(packagePath, "nested", "escape.frag")
-		);
+	symlinkIt(
+		"rejects package entries that resolve outside the package root",
+		async () => {
+			const packagePath = await createPackage();
+			const outside = await mkdtemp(
+				path.join(os.tmpdir(), "qcut-text-outside-")
+			);
+			temporaryDirectories.push(outside);
+			await mkdir(path.join(packagePath, "nested"), { recursive: true });
+			await writeFile(path.join(outside, "secret.frag"), "void main() {}");
+			await symlink(
+				path.join(outside, "secret.frag"),
+				path.join(packagePath, "nested", "escape.frag")
+			);
 
-		await expect(
-			inspectJianyingTextComponentPackage({ packagePath })
-		).rejects.toThrow("unsafe path");
-	});
+			await expect(
+				inspectJianyingTextComponentPackage({ packagePath })
+			).rejects.toThrow("unsafe path");
+		}
+	);
 });

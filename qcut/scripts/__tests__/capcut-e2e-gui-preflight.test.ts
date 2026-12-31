@@ -27,9 +27,15 @@ import {
 	writeExecutionSentinel,
 } from "./capcut-e2e-gui-fixture.js";
 
+const describePosix = describe.skipIf(process.platform === "win32");
+
+// Mac-only GUI regression tooling: requires a POSIX UID.
+const posixIt = it.skipIf(process.platform === "win32");
+
 afterEach(cleanupGuiFixtures);
 
-describe("CapCut GUI isolated-session identity", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut GUI isolated-session identity", () => {
 	it("rejects the peter login before invoking the bundle verifier", async () => {
 		const fixture = await createGuiFixture();
 		const verifyBundle = vi.fn(fixture.verifyBundle);
@@ -123,7 +129,7 @@ describe("CapCut GUI application and bundle verification", () => {
 		).toThrow("requires bundle ID");
 	});
 
-	it("rejects a non-executable CapCut binary", async () => {
+	posixIt("rejects a non-executable CapCut binary", async () => {
 		const fixture = await createGuiFixture();
 		await chmod(join(fixture.appPath, "Contents", "MacOS", "CapCut"), 0o644);
 
@@ -132,7 +138,7 @@ describe("CapCut GUI application and bundle verification", () => {
 		);
 	});
 
-	it.each([
+	posixIt.each([
 		CAPCUT_GUI_SYSTEM_FONT_FILE_NAMES.english,
 		CAPCUT_GUI_SYSTEM_FONT_FILE_NAMES.simplifiedChinese,
 	])("requires the bundled %s system font", async (fontFileName) => {
@@ -144,7 +150,7 @@ describe("CapCut GUI application and bundle verification", () => {
 		await expect(preflightFixture({ fixture })).rejects.toThrow("system font");
 	});
 
-	it("rejects a symlinked bundled system font", async () => {
+	posixIt("rejects a symlinked bundled system font", async () => {
 		const fixture = await createGuiFixture();
 		const fontPath = getFixtureCapCutSystemFontPath({
 			appPath: fixture.appPath,
@@ -165,117 +171,130 @@ describe("CapCut GUI application and bundle verification", () => {
 		);
 	});
 
-	it("rejects bundle ownership mismatch and symlinked bundle paths", async () => {
-		const fixture = await createGuiFixture();
-		const inspect = capCutGuiRegressionPreflightTesting.inspectBundleRun;
+	posixIt(
+		"rejects bundle ownership mismatch and symlinked bundle paths",
+		async () => {
+			const fixture = await createGuiFixture();
+			const inspect = capCutGuiRegressionPreflightTesting.inspectBundleRun;
 
-		await expect(
-			inspect({
-				bundleManifestPath: fixture.bundleManifestPath,
-				expectedOwnerUid: getProcessUid() + 1,
-				storePath: fixture.canonicalStorePath,
-				verifyBundle: fixture.verifyBundle,
-			})
-		).rejects.toThrow("manifest must be owned");
-
-		if (process.platform !== "win32") {
-			const aliasPath = join(
-				fixture.canonicalHomePath,
-				"bundle-manifest-alias.json"
-			);
-			await symlink(fixture.bundleManifestPath, aliasPath, "file");
 			await expect(
 				inspect({
-					bundleManifestPath: aliasPath,
-					expectedOwnerUid: getProcessUid(),
+					bundleManifestPath: fixture.bundleManifestPath,
+					expectedOwnerUid: getProcessUid() + 1,
 					storePath: fixture.canonicalStorePath,
 					verifyBundle: fixture.verifyBundle,
 				})
-			).rejects.toThrow("must not be a symbolic link");
+			).rejects.toThrow("manifest must be owned");
+
+			if (process.platform !== "win32") {
+				const aliasPath = join(
+					fixture.canonicalHomePath,
+					"bundle-manifest-alias.json"
+				);
+				await symlink(fixture.bundleManifestPath, aliasPath, "file");
+				await expect(
+					inspect({
+						bundleManifestPath: aliasPath,
+						expectedOwnerUid: getProcessUid(),
+						storePath: fixture.canonicalStorePath,
+						verifyBundle: fixture.verifyBundle,
+					})
+				).rejects.toThrow("must not be a symbolic link");
+			}
 		}
-	});
+	);
 
-	it("rehashes control files and rejects a tampered complete marker", async () => {
-		const fixture = await createGuiFixture();
-		await writeFile(fixture.bundles[0]?.completeMarkerPath ?? "", "tampered");
+	posixIt(
+		"rehashes control files and rejects a tampered complete marker",
+		async () => {
+			const fixture = await createGuiFixture();
+			await writeFile(fixture.bundles[0]?.completeMarkerPath ?? "", "tampered");
 
-		await expect(preflightFixture({ fixture })).rejects.toThrow(
-			"complete marker hash no longer matches"
-		);
-	});
+			await expect(preflightFixture({ fixture })).rejects.toThrow(
+				"complete marker hash no longer matches"
+			);
+		}
+	);
 
-	it("requires every bundle to pass the existing migration verifier", async () => {
-		const fixture = await createGuiFixture();
-		const verifyBundle = vi.fn(async () => {
-			throw new Error("verified asset hash mismatch");
-		});
+	posixIt(
+		"requires every bundle to pass the existing migration verifier",
+		async () => {
+			const fixture = await createGuiFixture();
+			const verifyBundle = vi.fn(async () => {
+				throw new Error("verified asset hash mismatch");
+			});
 
-		await expect(preflightFixture({ fixture, verifyBundle })).rejects.toThrow(
-			"verified asset hash mismatch"
-		);
-		expect(verifyBundle).toHaveBeenCalled();
-	});
+			await expect(preflightFixture({ fixture, verifyBundle })).rejects.toThrow(
+				"verified asset hash mismatch"
+			);
+			expect(verifyBundle).toHaveBeenCalled();
+		}
+	);
 
-	it("binds verifier output and control-file hashes into the report", async () => {
-		const fixture = await createGuiFixture();
-		const verifyBundle = vi.fn(fixture.verifyBundle);
-		const report = await preflightFixture({ fixture, verifyBundle });
+	posixIt(
+		"binds verifier output and control-file hashes into the report",
+		async () => {
+			const fixture = await createGuiFixture();
+			const verifyBundle = vi.fn(fixture.verifyBundle);
+			const report = await preflightFixture({ fixture, verifyBundle });
 
-		expect(verifyBundle).toHaveBeenCalledTimes(3);
-		expect(report.app).toMatchObject({
-			executableIntegrity: {
-				sha256: expect.stringMatching(/^[a-f0-9]{64}$/u),
-			},
-			executablePath: join(fixture.appPath, "Contents", "MacOS", "CapCut"),
-			signature: {
-				cdHash: expect.stringMatching(/^[a-f0-9]{40}$/u),
-				codesignPath: CAPCUT_GUI_CODESIGN_PATH,
-				designatedRequirement: CAPCUT_GUI_APP_DESIGNATED_REQUIREMENT,
-				identifier: CAPCUT_GUI_APP_BUNDLE_IDENTIFIER,
-				teamIdentifier: CAPCUT_GUI_APP_TEAM_IDENTIFIER,
-			},
-			systemFonts: {
-				english: {
-					bytes: expect.any(Number),
-					device: expect.any(String),
-					inode: expect.any(String),
-					modifiedAtMilliseconds: expect.any(Number),
-					path: getFixtureCapCutSystemFontPath({
-						appPath: fixture.appPath,
-						fontFileName: CAPCUT_GUI_SYSTEM_FONT_FILE_NAMES.english,
-					}),
+			expect(verifyBundle).toHaveBeenCalledTimes(3);
+			expect(report.app).toMatchObject({
+				executableIntegrity: {
 					sha256: expect.stringMatching(/^[a-f0-9]{64}$/u),
 				},
-				simplifiedChinese: {
-					bytes: expect.any(Number),
-					device: expect.any(String),
-					inode: expect.any(String),
-					modifiedAtMilliseconds: expect.any(Number),
-					path: getFixtureCapCutSystemFontPath({
-						appPath: fixture.appPath,
-						fontFileName: CAPCUT_GUI_SYSTEM_FONT_FILE_NAMES.simplifiedChinese,
+				executablePath: join(fixture.appPath, "Contents", "MacOS", "CapCut"),
+				signature: {
+					cdHash: expect.stringMatching(/^[a-f0-9]{40}$/u),
+					codesignPath: CAPCUT_GUI_CODESIGN_PATH,
+					designatedRequirement: CAPCUT_GUI_APP_DESIGNATED_REQUIREMENT,
+					identifier: CAPCUT_GUI_APP_BUNDLE_IDENTIFIER,
+					teamIdentifier: CAPCUT_GUI_APP_TEAM_IDENTIFIER,
+				},
+				systemFonts: {
+					english: {
+						bytes: expect.any(Number),
+						device: expect.any(String),
+						inode: expect.any(String),
+						modifiedAtMilliseconds: expect.any(Number),
+						path: getFixtureCapCutSystemFontPath({
+							appPath: fixture.appPath,
+							fontFileName: CAPCUT_GUI_SYSTEM_FONT_FILE_NAMES.english,
+						}),
+						sha256: expect.stringMatching(/^[a-f0-9]{64}$/u),
+					},
+					simplifiedChinese: {
+						bytes: expect.any(Number),
+						device: expect.any(String),
+						inode: expect.any(String),
+						modifiedAtMilliseconds: expect.any(Number),
+						path: getFixtureCapCutSystemFontPath({
+							appPath: fixture.appPath,
+							fontFileName: CAPCUT_GUI_SYSTEM_FONT_FILE_NAMES.simplifiedChinese,
+						}),
+						sha256: expect.stringMatching(/^[a-f0-9]{64}$/u),
+					},
+				},
+			});
+			expect(report.bundleRun.bundles[0]?.verification).toMatchObject({
+				completeMarker: { sha256: expect.stringMatching(/^[a-f0-9]{64}$/u) },
+				content: fixture.bundles[0]?.content,
+				copiedAssets: [
+					expect.objectContaining({
+						sha256: fixture.bundles[0]?.copiedAssets[0]?.sha256,
 					}),
+				],
+				migrationManifest: {
 					sha256: expect.stringMatching(/^[a-f0-9]{64}$/u),
 				},
-			},
-		});
-		expect(report.bundleRun.bundles[0]?.verification).toMatchObject({
-			completeMarker: { sha256: expect.stringMatching(/^[a-f0-9]{64}$/u) },
-			content: fixture.bundles[0]?.content,
-			copiedAssets: [
-				expect.objectContaining({
-					sha256: fixture.bundles[0]?.copiedAssets[0]?.sha256,
-				}),
-			],
-			migrationManifest: {
-				sha256: expect.stringMatching(/^[a-f0-9]{64}$/u),
-			},
-			outputDirectory: fixture.bundles[0]?.bundleDirectory,
-		});
-	});
+				outputDirectory: fixture.bundles[0]?.bundleDirectory,
+			});
+		}
+	);
 });
 
-describe("CapCut GUI execute authorization", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut GUI execute authorization", () => {
 	it("requires both the execute flag and the bound execution sentinel", async () => {
 		const fixture = await createGuiFixture();
 		const identity = createIdentity({ homePath: fixture.canonicalHomePath });

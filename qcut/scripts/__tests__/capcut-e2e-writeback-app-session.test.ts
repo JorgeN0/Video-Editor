@@ -42,6 +42,8 @@ import {
 } from "../capcut-e2e/gui-regression-app-signature";
 import type { CapCutGuiProcessReport } from "../capcut-e2e/gui-regression-process-inspector";
 
+const describePosix = describe.skipIf(process.platform === "win32");
+
 const PROFILE_ID = "capcut-desktop-8.1-plaintext";
 const ACTIVE_MIRROR_TEMPLATES = [
 	"draft_info.json",
@@ -289,7 +291,8 @@ function createDependencies({
 	};
 }
 
-describe("CapCut 8.1 writeback app session", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut 8.1 writeback app session", () => {
 	it("binds five process and draft boundaries into path-free evidence", async () => {
 		const fixture = await createFixture();
 		const app = buildAppReport();

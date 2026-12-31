@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
@@ -259,9 +259,11 @@ async function archiveDesignerPack({
 	archivePath: string;
 	packDir: string;
 }): Promise<void> {
-	await execFileAsync("tar", ["-czf", archivePath, "-C", packDir, "."], {
-		maxBuffer: 1024 * 1024,
-	});
+	await execFileAsync(
+		"tar",
+		["-czf", basename(archivePath), "-C", packDir, "."],
+		{ cwd: dirname(archivePath), maxBuffer: 1024 * 1024 }
+	);
 }
 
 async function writeDesignerPackSummary({

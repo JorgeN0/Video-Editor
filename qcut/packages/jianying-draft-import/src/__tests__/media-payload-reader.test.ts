@@ -11,6 +11,9 @@ import {
 	verifyMediaPayloadIdentity,
 	verifyMediaPayloadSource,
 } from "../media-payload-reader.js";
+import { canCreateFileSymlinks } from "../../../../electron/__tests__/helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 let root: string;
 
@@ -85,7 +88,7 @@ describe("readVerifiedMediaPayload", () => {
 		});
 	});
 
-	it("refuses a symlink even when its target matches", async () => {
+	symlinkIt("refuses a symlink even when its target matches", async () => {
 		const targetPath = join(root, "target.mp4");
 		const symlinkPath = join(root, "clip.mp4");
 		await writeFile(targetPath, "media-bytes");
@@ -98,7 +101,9 @@ describe("readVerifiedMediaPayload", () => {
 				expectedSha256: sha256({ value: "media-bytes" }),
 				remainingBudget: 1024,
 			})
-		).rejects.toMatchObject<MediaPayloadReadError>({ code: "source-changed" });
+		).rejects.toMatchObject<MediaPayloadReadError>({
+			code: "source-changed",
+		});
 	});
 
 	it("verifies once and reads bounded chunks against the captured identity", async () => {

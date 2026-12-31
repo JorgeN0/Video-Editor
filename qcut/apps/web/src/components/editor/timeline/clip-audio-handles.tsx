@@ -17,6 +17,7 @@ import { useTranslation } from "@/lib/i18n";
 import {
 	buildClipAudioShape,
 	clampFadeLength,
+	clampFades,
 	positionToVolumeDb,
 	volumeDbToPosition,
 } from "@/lib/timeline/clip-audio-shape";
@@ -33,6 +34,11 @@ interface Drag {
 	height: number;
 	start: MediaAudioSettings;
 	changed: boolean;
+	/** Undo and redo as they were, for a cancelled drag. */
+	undoState?: Pick<
+		ReturnType<typeof useTimelineStore.getState>,
+		"history" | "redoStack"
+	>;
 }
 
 interface DragLabel {
@@ -144,6 +150,19 @@ export function ClipAudioHandles({
 		width: widthPx,
 		height: 100,
 	});
+	// Trimming can leave stored fades longer than the clip; a fade is edited
+	// from the length that is drawn.
+	const drawnSettings = (control: Control): MediaAudioSettings =>
+		control === "volumeDb"
+			? settings
+			: {
+					...settings,
+					...clampFades({
+						fadeIn: settings.fadeIn,
+						fadeOut: settings.fadeOut,
+						durationSeconds,
+					}),
+				};
 	const showControls =
 		interactive &&
 		!isLocked &&
@@ -192,6 +211,7 @@ export function ClipAudioHandles({
 				value: drag.start[drag.control],
 				history: false,
 			});
+			if (drag.undoState) useTimelineStore.setState(drag.undoState);
 		}
 		endDrag();
 	};
@@ -228,7 +248,7 @@ export function ClipAudioHandles({
 			startX: event.clientX,
 			startY: event.clientY,
 			height: rootRef.current?.getBoundingClientRect().height || 1,
-			start: settings,
+			start: drawnSettings(control),
 			changed: false,
 		};
 	};
@@ -253,6 +273,8 @@ export function ClipAudioHandles({
 		if (!drag.changed) {
 			if (value === start[control]) return;
 			drag.changed = true;
+			const { history, redoStack } = useTimelineStore.getState();
+			drag.undoState = { history, redoStack };
 			pushHistory();
 		}
 		write({ base: start, control, value, history: false });
@@ -272,14 +294,15 @@ export function ClipAudioHandles({
 		if (isKeyframed(control)) return;
 		const step =
 			(control === "volumeDb" ? 0.5 : 0.1) * (event.shiftKey ? 5 : 1);
+		const base = drawnSettings(control);
 		const value = limitValue({
 			control,
-			value: settings[control] + direction * step,
-			settings,
+			value: base[control] + direction * step,
+			settings: base,
 			durationSeconds,
 		});
-		if (value === settings[control]) return;
-		write({ base: settings, control, value, history: true });
+		if (value === base[control]) return;
+		write({ base, control, value, history: true });
 	};
 
 	const controlProps = (control: Control) => ({

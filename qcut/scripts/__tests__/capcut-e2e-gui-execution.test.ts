@@ -33,6 +33,8 @@ import {
 	writeStepEvidenceFiles,
 } from "./capcut-e2e-gui-store-fixture.js";
 
+const describePosix = describe.skipIf(process.platform === "win32");
+
 afterEach(cleanupGuiFixtures);
 interface ExecutionHarness {
 	fixture: GuiFixture;
@@ -115,7 +117,8 @@ async function executeHarness({
 	});
 }
 
-describe("CapCut GUI per-step TOCTOU guard", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut GUI per-step TOCTOU guard", () => {
 	it("revalidates all source bundles and the app around every step", async () => {
 		const harness = await createExecutionHarness({ adapterStepCount: 3 });
 		const { fixture } = harness;
@@ -422,7 +425,8 @@ describe("CapCut GUI per-step TOCTOU guard", () => {
 	});
 });
 
-describe("CapCut GUI capture-only evidence semantics", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut GUI capture-only evidence semantics", () => {
 	it("cannot promote arbitrary non-empty PNG files to visual verification", async () => {
 		const harness = await createExecutionHarness({ adapterStepCount: 5 });
 		const draftIds = harness.fixture.bundles.map(({ draftId }) => draftId);

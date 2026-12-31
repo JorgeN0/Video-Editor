@@ -13,6 +13,9 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { captureBeautyLabLiveDependencies } from "../beauty-lab/beauty-lab-live-candidate-provenance.js";
 import { pinRoot } from "../beauty-lab/beauty-lab-research-files.js";
 import { JOB_SCRIPT, setupFiles } from "./beauty-lab-live-candidate-fixture.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 let root: string;
 let files: Awaited<ReturnType<typeof setupFiles>>;
@@ -60,15 +63,18 @@ describe("static backend executing-source and ONNX identity (synthetic only)", (
 		);
 		await expect(snapshot.verify()).rejects.toThrow(/inventory changed/);
 	});
-	it("rejects source symlinks even when the target is readable", async () => {
-		await symlink(
-			path.join(root, JOB_SCRIPT),
-			path.join(root, "research/local-model-pytorch/alias.py")
-		);
-		await expect(
-			captureBeautyLabLiveDependencies({ source: await pinRoot({ root }) })
-		).rejects.toThrow(/symlink/);
-	});
+	symlinkIt(
+		"rejects source symlinks even when the target is readable",
+		async () => {
+			await symlink(
+				path.join(root, JOB_SCRIPT),
+				path.join(root, "research/local-model-pytorch/alias.py")
+			);
+			await expect(
+				captureBeautyLabLiveDependencies({ source: await pinRoot({ root }) })
+			).rejects.toThrow(/symlink/);
+		}
+	);
 	it("bounds actual model reads", async () => {
 		await truncate(
 			path.join(files.models, "align-160/artifacts/model.onnx"),

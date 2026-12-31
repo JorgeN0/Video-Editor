@@ -9,12 +9,13 @@ import {
 } from "@/stores/editor/playback-store";
 import { useProjectStore } from "@/stores/project-store";
 import { toast } from "sonner";
-import { getTimelineElementEndTime } from "@/lib/timeline";
 import {
 	deleteSelectedClips,
 	goToEditPoint,
 	goToMarker,
 	splitAllTracksAt,
+	splitSelectedAt,
+	pasteClipAttributes,
 } from "@/lib/timeline/edit-commands";
 import { translate } from "@/lib/i18n";
 import { useShuttleStore } from "@/stores/editor/shuttle-store";
@@ -38,7 +39,6 @@ export function useEditorActions() {
 		clearSelectedElements,
 		setSelectedElements,
 		removeElementFromTrack,
-		splitElement,
 		addElementToTrack,
 		snappingEnabled,
 		toggleSnapping,
@@ -205,28 +205,13 @@ export function useEditorActions() {
 	useActionHandler(
 		"split-element",
 		() => {
-			if (selectedElements.length !== 1) {
-				toast.error("Select exactly one element to split");
-				return;
-			}
-
-			const { trackId, elementId } = selectedElements[0];
-			const track = tracks.find((t: any) => t.id === trackId);
-			const element = track?.elements.find((el: any) => el.id === elementId);
-
-			if (track && element) {
-				const effectiveStart = element.startTime;
-				const effectiveEnd = getTimelineElementEndTime({ element });
-
-				if (
-					getPlayheadTime() > effectiveStart &&
-					getPlayheadTime() < effectiveEnd
-				) {
-					splitElement(trackId, elementId, getPlayheadTime());
-				} else {
-					toast.error("Playhead must be within selected element");
-				}
-			}
+			if (splitSelectedAt({ time: getPlayheadTime() }) > 0) return;
+			toast.error(
+				translate({
+					locale: useLocaleStore.getState().locale,
+					key: "timeline.toast.nothingSelectedToSplit",
+				})
+			);
 		},
 		undefined
 	);
@@ -416,9 +401,7 @@ export function useEditorActions() {
 				toast.error("Attributes can only be pasted onto media clips");
 				return;
 			}
-			useTimelineStore
-				.getState()
-				.updateMediaElement(selection.trackId, selection.elementId, attributes);
+			pasteClipAttributes({ ...selection, attributes });
 			toast.success("Clip attributes pasted");
 		},
 		undefined

@@ -87,7 +87,13 @@ export const useShuttleStore = create<ShuttleState>((set, get) => ({
 // the end), so the shuttle follows those events instead of assuming it is the
 // only one in control.
 if (typeof window !== "undefined") {
-	window.addEventListener("playback-play", clearReverseTimer);
+	window.addEventListener("playback-play", () => {
+		clearReverseTimer();
+		// A reverse rate left over would mislabel forward playback.
+		if (useShuttleStore.getState().rate < 0) {
+			useShuttleStore.setState({ rate: 0 });
+		}
+	});
 	window.addEventListener("playback-pause", () => {
 		if (speedBeforeShuttle !== null) {
 			usePlaybackStore.getState().setSpeed(speedBeforeShuttle);

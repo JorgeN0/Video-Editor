@@ -100,6 +100,20 @@ describe("voice-over recorder", () => {
 		});
 	});
 
+	it("says when the microphone goes away mid-take", async () => {
+		const track: { stop: () => void; onended?: () => void } = {
+			stop: stopTrack,
+		};
+		getUserMedia.mockResolvedValue({ getTracks: () => [track] });
+		const onDisconnect = vi.fn();
+		const recorder = createVoiceoverRecorder({ onDisconnect });
+		await recorder.start();
+		track.onended?.();
+
+		expect(onDisconnect).toHaveBeenCalledTimes(1);
+		expect((await recorder.stop()).durationSeconds).toBe(2);
+	});
+
 	it("releases a stream that arrives after cancel", async () => {
 		const recorder = createVoiceoverRecorder();
 		const started = recorder.start();

@@ -18,6 +18,9 @@ import {
 } from "../native-pipeline/cli/cli-handlers-filter-lab-render.js";
 import type { CLIRunOptions } from "../native-pipeline/cli/cli-runner/types.js";
 import type { FilterLabRenderPlan } from "../native-pipeline/filters/filter-lab-render-plan.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const card: JianyingFilterCatalogCard = {
 	resourceId: "123",
@@ -156,7 +159,7 @@ describe("filter-lab render CLI", () => {
 		expect(deps.render).not.toHaveBeenCalled();
 	});
 
-	it("protects source files, hard links, and symlinks even with force", async () => {
+	it("protects source files and hard links even with force", async () => {
 		expect(
 			(await run({ overrides: { output: options.input, force: true } })).error
 		).toContain("overwrite the input");
@@ -165,6 +168,10 @@ describe("filter-lab render CLI", () => {
 		expect(
 			(await run({ overrides: { output: alias, force: true } })).error
 		).toContain("overwrite the input");
+		expect(await readFile(options.input!, "utf8")).toBe("source");
+	});
+
+	symlinkIt("protects symlinks even with force", async () => {
 		const symbolic = join(directory, "symlink.png");
 		await symlink(options.input!, symbolic);
 		expect(

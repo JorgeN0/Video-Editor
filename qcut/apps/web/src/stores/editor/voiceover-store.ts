@@ -12,6 +12,7 @@ import { translate, type TranslationKey } from "@/lib/i18n";
 import { processMediaFiles } from "@/lib/media/media-processing";
 import { generateUUID } from "@/lib/utils";
 import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { useShuttleStore } from "@/stores/editor/shuttle-store";
 import { useLocaleStore } from "@/stores/locale-store";
 import { useMediaStore } from "@/stores/media/media-store";
 import { useProjectStore } from "@/stores/project-store";
@@ -46,6 +47,8 @@ interface Session {
 	recorder: VoiceoverRecorder | null;
 	ticker: ReturnType<typeof setInterval> | null;
 	mutedByUs: boolean;
+	/** Puts back the preview speed and loop changed for the take. */
+	restorePlayback: (() => void) | null;
 	unwatchProject: () => void;
 }
 
@@ -77,6 +80,8 @@ function release({ current }: { current: Session }) {
 	if (current.recorder && playback.isPlaying) playback.pause();
 	if (current.mutedByUs) playback.unmute();
 	current.mutedByUs = false;
+	current.restorePlayback?.();
+	current.restorePlayback = null;
 }
 
 function nextTakeName(): string {
@@ -95,10 +100,12 @@ async function importTake({
 }: {
 	projectId: string;
 	take: VoiceoverTake;
-}): Promise<string> {
+}): Promise<string | null> {
 	const file = new File([take.file], nextTakeName(), { type: take.file.type });
 	const [item] = await processMediaFiles([file]);
 	if (!item) throw new Error("The recording could not be processed");
+	// Adding now would list the take in whatever project is open instead.
+	if (activeProjectId() !== projectId) return null;
 	const id = generateUUID();
 	try {
 		await useMediaStore.getState().addMediaItem(projectId, {
@@ -176,6 +183,11 @@ export const useVoiceoverStore = create<VoiceoverState>((set, get) => {
 		const recorder = createVoiceoverRecorder({
 			deviceId: get().deviceId ?? undefined,
 			onLevel: (level) => set({ level }),
+			onDisconnect: () => {
+				if (session !== current || get().status !== "recording") return;
+				toast.error(message("voiceover.disconnected"));
+				void get().finish();
+			},
 		});
 		current.recorder = recorder;
 		await recorder.start();
@@ -186,6 +198,14 @@ export const useVoiceoverStore = create<VoiceoverState>((set, get) => {
 			playback.mute();
 			current.mutedByUs = true;
 		}
+		// Narration only stays in sync at 1x, and a loop would wrap the picture.
+		const { speed, loopEnabled } = playback;
+		playback.setSpeed(1);
+		usePlaybackStore.setState({ loopEnabled: false });
+		current.restorePlayback = () => {
+			usePlaybackStore.getState().setSpeed(speed);
+			usePlaybackStore.setState({ loopEnabled });
+		};
 		const startedAt = performance.now();
 		current.ticker = setInterval(() => {
 			set({ elapsedSeconds: (performance.now() - startedAt) / 1000 });
@@ -211,9 +231,19 @@ export const useVoiceoverStore = create<VoiceoverState>((set, get) => {
 		take: VoiceoverTake;
 	}) => {
 		const { projectId, startTime } = current;
-		if (activeProjectId() !== projectId) return;
-		const mediaId = await importTake({ projectId, take });
-		if (activeProjectId() !== projectId) return;
+		// The media store can only add to the open project safely.
+		const mediaId =
+			activeProjectId() === projectId
+				? await importTake({ projectId, take })
+				: null;
+		if (mediaId === null) {
+			toast.error(message("voiceover.notSaved"));
+			return;
+		}
+		if (activeProjectId() !== projectId) {
+			toast.error(message("voiceover.notPlaced"));
+			return;
+		}
 		const duration = take.durationSeconds;
 		if (!placeTake({ mediaId, startTime, duration })) {
 			throw new Error("The recording could not be placed on the timeline");
@@ -240,15 +270,15 @@ export const useVoiceoverStore = create<VoiceoverState>((set, get) => {
 		begin: async () => {
 			const projectId = activeProjectId();
 			if (get().status !== "idle" || !projectId) return;
-			if (usePlaybackStore.getState().isPlaying) {
-				usePlaybackStore.getState().pause();
-			}
+			// Also ends reverse shuttle, which would keep moving the playhead.
+			useShuttleStore.getState().stop();
 			const current: Session = {
 				projectId,
 				startTime: usePlaybackStore.getState().currentTime,
 				recorder: null,
 				ticker: null,
 				mutedByUs: false,
+				restorePlayback: null,
 				unwatchProject: useProjectStore.subscribe(() => {
 					if (activeProjectId() !== projectId) get().cancel();
 				}),

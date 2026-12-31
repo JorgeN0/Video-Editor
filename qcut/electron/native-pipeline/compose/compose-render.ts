@@ -248,7 +248,10 @@ export async function renderResolvedComposeProject({
 		...resolved.overlays.map(({ sourcePath }) => sourcePath),
 		...resolved.audio.map(({ sourcePath }) => sourcePath),
 	];
-	if (inputPaths.includes(outputPath)) {
+	// Windows paths are case-insensitive: "A.mp4" and "a.mp4" are one file.
+	const pathKey = (path: string) =>
+		process.platform === "win32" ? resolve(path).toLowerCase() : resolve(path);
+	if (inputPaths.map(pathKey).includes(pathKey(outputPath))) {
 		throw new Error("Compose output cannot replace an input asset.");
 	}
 	if (!force) {

@@ -17,6 +17,9 @@ import {
 	readMirrors,
 	sha256,
 } from "./support/capcut-8-1-same-profile-fixture.js";
+import { canCreateFileSymlinks } from "../../../../electron/__tests__/helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 let rootDirectory = "";
 
@@ -273,7 +276,7 @@ describe("CapCut 8.1 same-profile writer", () => {
 		).toEqual([]);
 	});
 
-	it("rejects unsafe mirror symlinks", async () => {
+	symlinkIt("rejects unsafe mirror symlinks", async () => {
 		const fixture = await createDraftFixture();
 		const mirrorPath = join(
 			fixture.draftDirectory,

@@ -7,6 +7,8 @@ import {
 	type GuiVisualBridgeFixture,
 } from "./capcut-e2e-gui-visual-fixture.js";
 
+const describePosix = describe.skipIf(process.platform === "win32");
+
 afterEach(cleanupGuiVisualBridgeFixtures);
 
 async function writeOracle({
@@ -32,7 +34,8 @@ function captureFixture({ fixture }: { fixture: GuiVisualBridgeFixture }) {
 	});
 }
 
-describe("CapCut GUI LUT/mask visual recomputation", () => {
+// Mac-only GUI evidence: requires files owned by a POSIX UID.
+describePosix("CapCut GUI LUT/mask visual recomputation", () => {
 	it("rejects a structurally valid but forged probe comparison", async () => {
 		const fixture = await createGuiVisualBridgeFixture({
 			verifiedVisuals: true,

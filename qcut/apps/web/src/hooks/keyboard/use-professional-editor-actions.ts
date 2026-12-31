@@ -8,8 +8,9 @@ import {
 	dispatchMediaKeyframeCommand,
 	dispatchTimelineZoom,
 } from "@/lib/editor-shortcut-events";
-import { getTimelineElementEndTime } from "@/lib/timeline";
 import { getPlayheadTime } from "@/stores/editor/playback-store";
+import { useProjectStore } from "@/stores/project-store";
+import { isInsideClip } from "@/lib/timeline/edit-points";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 import type { MediaElement, TimelineElement } from "@/types/timeline";
 
@@ -42,8 +43,8 @@ function trimSelection({ side }: { side: "start" | "end" }) {
 	const selection = getSingleSelection();
 	if (!selection) return;
 	const currentTime = getPlayheadTime();
-	const endTime = getTimelineElementEndTime({ element: selection.element });
-	if (currentTime <= selection.element.startTime || currentTime >= endTime) {
+	const fps = useProjectStore.getState().activeProject?.fps ?? 30;
+	if (!isInsideClip({ element: selection.element, time: currentTime, fps })) {
 		return;
 	}
 	const timeline = useTimelineStore.getState();

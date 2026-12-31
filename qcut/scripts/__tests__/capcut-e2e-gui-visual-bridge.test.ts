@@ -16,6 +16,8 @@ import {
 } from "./capcut-e2e-gui-visual-fixture.js";
 import { buildNativeCjkReviewReceipt } from "./capcut-e2e-gui-visual-review-fixture.js";
 
+const describePosix = describe.skipIf(process.platform === "win32");
+
 afterEach(cleanupGuiVisualBridgeFixtures);
 
 async function writeCaptureManifest({
@@ -59,7 +61,8 @@ async function writeReviewReceipt({
 	return { path, receipt };
 }
 
-describe("CapCut GUI visual evidence bridge", () => {
+// Mac-only GUI evidence: requires files owned by a POSIX UID.
+describePosix("CapCut GUI visual evidence bridge", () => {
 	it("binds the complete GUI result to the exact oracle capture layout", async () => {
 		const { capture, fixture } = await writeCaptureManifest();
 

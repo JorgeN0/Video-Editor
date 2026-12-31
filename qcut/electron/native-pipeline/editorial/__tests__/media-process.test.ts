@@ -27,13 +27,11 @@ describe("editorial media discovery", () => {
 				recursive: false,
 			});
 
-			expect(recursive.map((path) => path.replace(`${root}/`, ""))).toEqual([
-				"nested/second.mov",
-				"visible.mp4",
+			expect(recursive).toEqual([
+				resolve(nested, "second.mov"),
+				resolve(root, "visible.mp4"),
 			]);
-			expect(direct.map((path) => path.replace(`${root}/`, ""))).toEqual([
-				"visible.mp4",
-			]);
+			expect(direct).toEqual([resolve(root, "visible.mp4")]);
 		} finally {
 			await fs.rm(root, { recursive: true, force: true });
 		}

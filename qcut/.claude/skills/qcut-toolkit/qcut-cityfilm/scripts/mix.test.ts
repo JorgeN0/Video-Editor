@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import {
 	assertLabelsConsumed,
@@ -77,6 +78,6 @@ describe("qcut-cityfilm mix entry surface", () => {
 		expect(typeof computeTimelineDuration).toBe("function");
 		expect(
 			resolveVoFile({ assetsDir: "/a", language: "zh", cueId: "t09" })
-		).toBe("/a/vo/vo-zh-t09.mp3");
+		).toBe(join("/a", "vo", "vo-zh-t09.mp3"));
 	});
 });

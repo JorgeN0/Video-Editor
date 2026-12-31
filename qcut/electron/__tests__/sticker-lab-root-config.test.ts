@@ -9,6 +9,9 @@ import {
 	stickerLabRootConfigPath,
 	writeStickerLabRootConfig,
 } from "../native-pipeline/stickers/sticker-lab-root-config";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 describe("persistent Sticker Lab root", () => {
 	let temporaryRoot: string;
@@ -137,7 +140,7 @@ describe("persistent Sticker Lab root", () => {
 	it("rejects a symlink library and preserves the previous selection", async () => {
 		await writeStickerLabRootConfig({ userDataPath, rootPath: library });
 		const link = path.join(temporaryRoot, "alias");
-		fs.symlinkSync(library, link, "dir");
+		fs.symlinkSync(library, link, "junction");
 		await expect(
 			writeStickerLabRootConfig({ userDataPath, rootPath: link })
 		).rejects.toThrow("non-symlink");
@@ -146,7 +149,7 @@ describe("persistent Sticker Lab root", () => {
 		).toBe(library);
 	});
 
-	it("rejects symlink and oversized config files", () => {
+	symlinkIt("rejects symlink config files", () => {
 		fs.mkdirSync(userDataPath);
 		const target = path.join(temporaryRoot, "other.json");
 		fs.writeFileSync(target, JSON.stringify({ version: 1, rootPath: library }));
@@ -155,7 +158,11 @@ describe("persistent Sticker Lab root", () => {
 		expect(() =>
 			resolveStickerLabRoot({ userDataPath, environment: {} })
 		).toThrow("Invalid Sticker Lab configuration");
-		fs.unlinkSync(configPath);
+	});
+
+	it("rejects oversized config files", () => {
+		fs.mkdirSync(userDataPath);
+		const configPath = stickerLabRootConfigPath({ userDataPath });
 		fs.writeFileSync(configPath, " ".repeat(16 * 1024 + 1));
 		expect(() =>
 			resolveStickerLabRoot({ userDataPath, environment: {} })

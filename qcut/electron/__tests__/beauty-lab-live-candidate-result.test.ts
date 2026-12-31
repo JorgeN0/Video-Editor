@@ -21,6 +21,7 @@ import {
 	setupResultJob,
 	successfulJob,
 } from "./beauty-lab-live-candidate-fixture.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
 
 let root: string;
 let files: Awaited<ReturnType<typeof setupFiles>>;
@@ -368,12 +369,13 @@ describe("live host receipt binding (synthetic files, no codesign or native laun
 		);
 	});
 
-	it.each([
+	it.for([
 		"missing",
 		"symlink",
 		"directory",
 		"oversized",
-	])("rejects a %s host snapshot", async (kind) => {
+	])("rejects a %s host snapshot", async (kind, { skip }) => {
+		if (kind === "symlink" && !canCreateFileSymlinks) skip();
 		if (kind === "oversized") {
 			await truncate(hostSnapshotPath, 32 * 1024 ** 2 + 1);
 		} else {
@@ -432,7 +434,7 @@ describe("live host receipt binding (synthetic files, no codesign or native laun
 		let hostDirectory = "beauty-live-host";
 		if (kind === "alias") {
 			hostDirectory = path.join(root, "host-alias");
-			await symlink(files.hostDirectory, hostDirectory);
+			await symlink(files.hostDirectory, hostDirectory, "junction");
 		}
 		if (kind === "normalized")
 			hostDirectory = `${files.hostDirectory}/../beauty-live-host`;

@@ -21,13 +21,19 @@ import {
 } from "./capcut-e2e-gui-fixture.js";
 import { CAPCUT_GUI_SYSTEM_FONT_FILE_NAMES } from "../capcut-e2e/gui-regression-app-profile.js";
 
+const describePosix = describe.skipIf(process.platform === "win32");
+
+// Mac-only GUI regression tooling: requires a POSIX UID.
+const posixIt = it.skipIf(process.platform === "win32");
+
 afterEach(cleanupGuiFixtures);
 
 function quiescentStepResult() {
 	return { applicationState: CAPCUT_GUI_ADAPTER_APPLICATION_STATE } as const;
 }
 
-describe("CapCut GUI regression plan", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut GUI regression plan", () => {
 	it("orders install, first-open, save/quit, reopen, export, and fingerprints", async () => {
 		const fixture = await createGuiFixture();
 		const preflight = await preflightFixture({ fixture });
@@ -112,206 +118,227 @@ describe("CapCut GUI regression plan", () => {
 });
 
 describe("CapCut GUI execute TOCTOU guard", () => {
-	it("refuses a changed root fingerprint before invoking the adapter", async () => {
-		const fixture = await createGuiFixture();
-		await writeExecutionSentinel({ fixture });
-		const preflight = await preflightFixture({ fixture, mode: "execute" });
-		const plan = buildCapCutGuiRegressionPlan({
-			evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
-			preflight,
-		});
-		await mkdir(plan.evidenceDirectory);
-		await writeJson({
-			path: fixture.rootMetaInfoPath,
-			value: {
-				all_draft_store: [{ draft_id: "unexpected-draft" }],
-				draft_ids: 1,
-				root_path: fixture.canonicalStorePath,
-			},
-		});
-		const performStep = vi.fn(async () => quiescentStepResult());
+	posixIt(
+		"refuses a changed root fingerprint before invoking the adapter",
+		async () => {
+			const fixture = await createGuiFixture();
+			await writeExecutionSentinel({ fixture });
+			const preflight = await preflightFixture({ fixture, mode: "execute" });
+			const plan = buildCapCutGuiRegressionPlan({
+				evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
+				preflight,
+			});
+			await mkdir(plan.evidenceDirectory);
+			await writeJson({
+				path: fixture.rootMetaInfoPath,
+				value: {
+					all_draft_store: [{ draft_id: "unexpected-draft" }],
+					draft_ids: 1,
+					root_path: fixture.canonicalStorePath,
+				},
+			});
+			const performStep = vi.fn(async () => quiescentStepResult());
 
-		await expect(
-			capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
-				adapter: { performStep },
-				inspectApp: fixture.inspectApp,
-				inspectSession: createFixtureSessionInspector(),
-				plan,
-				planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
-				verifyBundle: fixture.verifyBundle,
-			})
-		).rejects.toThrow("unplanned draft_id");
-		expect(performStep).not.toHaveBeenCalled();
-	});
+			await expect(
+				capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
+					adapter: { performStep },
+					inspectApp: fixture.inspectApp,
+					inspectSession: createFixtureSessionInspector(),
+					plan,
+					planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
+					verifyBundle: fixture.verifyBundle,
+				})
+			).rejects.toThrow("unplanned draft_id");
+			expect(performStep).not.toHaveBeenCalled();
+		}
+	);
 
-	it("reverifies all planned bundles before invoking the adapter", async () => {
-		const fixture = await createGuiFixture();
-		await writeExecutionSentinel({ fixture });
-		const preflight = await preflightFixture({ fixture, mode: "execute" });
-		const plan = buildCapCutGuiRegressionPlan({
-			evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
-			preflight,
-		});
-		await mkdir(plan.evidenceDirectory);
-		await writeFile(
-			fixture.bundles[0]?.completeMarkerPath ?? "",
-			"changed after plan"
-		);
-		const performStep = vi.fn(async () => quiescentStepResult());
+	posixIt(
+		"reverifies all planned bundles before invoking the adapter",
+		async () => {
+			const fixture = await createGuiFixture();
+			await writeExecutionSentinel({ fixture });
+			const preflight = await preflightFixture({ fixture, mode: "execute" });
+			const plan = buildCapCutGuiRegressionPlan({
+				evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
+				preflight,
+			});
+			await mkdir(plan.evidenceDirectory);
+			await writeFile(
+				fixture.bundles[0]?.completeMarkerPath ?? "",
+				"changed after plan"
+			);
+			const performStep = vi.fn(async () => quiescentStepResult());
 
-		await expect(
-			capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
-				adapter: { performStep },
-				inspectApp: fixture.inspectApp,
-				inspectSession: createFixtureSessionInspector(),
-				plan,
-				planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
-				verifyBundle: fixture.verifyBundle,
-			})
-		).rejects.toThrow("complete marker hash no longer matches");
-		expect(performStep).not.toHaveBeenCalled();
-	});
+			await expect(
+				capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
+					adapter: { performStep },
+					inspectApp: fixture.inspectApp,
+					inspectSession: createFixtureSessionInspector(),
+					plan,
+					planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
+					verifyBundle: fixture.verifyBundle,
+				})
+			).rejects.toThrow("complete marker hash no longer matches");
+			expect(performStep).not.toHaveBeenCalled();
+		}
+	);
 
-	it("rechecks the CapCut application before invoking the adapter", async () => {
-		const fixture = await createGuiFixture();
-		await writeExecutionSentinel({ fixture });
-		const preflight = await preflightFixture({ fixture, mode: "execute" });
-		const plan = buildCapCutGuiRegressionPlan({
-			evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
-			preflight,
-		});
-		await mkdir(plan.evidenceDirectory);
-		await writeFile(
-			join(fixture.appPath, "Contents", "Info.plist"),
-			createInfoPlist({ shortVersion: "8.1.2" }),
-			"utf8"
-		);
-		const performStep = vi.fn(async () => quiescentStepResult());
+	posixIt(
+		"rechecks the CapCut application before invoking the adapter",
+		async () => {
+			const fixture = await createGuiFixture();
+			await writeExecutionSentinel({ fixture });
+			const preflight = await preflightFixture({ fixture, mode: "execute" });
+			const plan = buildCapCutGuiRegressionPlan({
+				evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
+				preflight,
+			});
+			await mkdir(plan.evidenceDirectory);
+			await writeFile(
+				join(fixture.appPath, "Contents", "Info.plist"),
+				createInfoPlist({ shortVersion: "8.1.2" }),
+				"utf8"
+			);
+			const performStep = vi.fn(async () => quiescentStepResult());
 
-		await expect(
-			capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
-				adapter: { performStep },
-				inspectApp: fixture.inspectApp,
-				inspectSession: createFixtureSessionInspector(),
-				plan,
-				planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
-				verifyBundle: fixture.verifyBundle,
-			})
-		).rejects.toThrow("requires exact version 8.1.1");
-		expect(performStep).not.toHaveBeenCalled();
-	});
+			await expect(
+				capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
+					adapter: { performStep },
+					inspectApp: fixture.inspectApp,
+					inspectSession: createFixtureSessionInspector(),
+					plan,
+					planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
+					verifyBundle: fixture.verifyBundle,
+				})
+			).rejects.toThrow("requires exact version 8.1.1");
+			expect(performStep).not.toHaveBeenCalled();
+		}
+	);
 
-	it("rejects an app-bundle replacement even with the same version", async () => {
-		const fixture = await createGuiFixture();
-		await writeExecutionSentinel({ fixture });
-		const preflight = await preflightFixture({ fixture, mode: "execute" });
-		const plan = buildCapCutGuiRegressionPlan({
-			evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
-			preflight,
-		});
-		await mkdir(plan.evidenceDirectory);
-		await rm(fixture.appPath, { recursive: true });
-		await writeFixtureCapCutApp({ appPath: fixture.appPath });
-		const performStep = vi.fn(async () => quiescentStepResult());
+	posixIt(
+		"rejects an app-bundle replacement even with the same version",
+		async () => {
+			const fixture = await createGuiFixture();
+			await writeExecutionSentinel({ fixture });
+			const preflight = await preflightFixture({ fixture, mode: "execute" });
+			const plan = buildCapCutGuiRegressionPlan({
+				evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
+				preflight,
+			});
+			await mkdir(plan.evidenceDirectory);
+			await rm(fixture.appPath, { recursive: true });
+			await writeFixtureCapCutApp({ appPath: fixture.appPath });
+			const performStep = vi.fn(async () => quiescentStepResult());
 
-		await expect(
-			capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
-				adapter: { performStep },
-				inspectApp: fixture.inspectApp,
-				inspectSession: createFixtureSessionInspector(),
-				plan,
-				planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
-				verifyBundle: fixture.verifyBundle,
-			})
-		).rejects.toThrow("application changed after plan creation");
-		expect(performStep).not.toHaveBeenCalled();
-	});
+			await expect(
+				capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
+					adapter: { performStep },
+					inspectApp: fixture.inspectApp,
+					inspectSession: createFixtureSessionInspector(),
+					plan,
+					planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
+					verifyBundle: fixture.verifyBundle,
+				})
+			).rejects.toThrow("application changed after plan creation");
+			expect(performStep).not.toHaveBeenCalled();
+		}
+	);
 
-	it("rejects system font drift with an unchanged app version", async () => {
-		const fixture = await createGuiFixture();
-		await writeExecutionSentinel({ fixture });
-		const preflight = await preflightFixture({ fixture, mode: "execute" });
-		const plan = buildCapCutGuiRegressionPlan({
-			evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
-			preflight,
-		});
-		await mkdir(plan.evidenceDirectory);
-		await writeFile(
-			getFixtureCapCutSystemFontPath({
-				appPath: fixture.appPath,
-				fontFileName: CAPCUT_GUI_SYSTEM_FONT_FILE_NAMES.simplifiedChinese,
-			}),
-			"changed-capcut-zh-hans-font",
-			"utf8"
-		);
-		const performStep = vi.fn(async () => quiescentStepResult());
+	posixIt(
+		"rejects system font drift with an unchanged app version",
+		async () => {
+			const fixture = await createGuiFixture();
+			await writeExecutionSentinel({ fixture });
+			const preflight = await preflightFixture({ fixture, mode: "execute" });
+			const plan = buildCapCutGuiRegressionPlan({
+				evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
+				preflight,
+			});
+			await mkdir(plan.evidenceDirectory);
+			await writeFile(
+				getFixtureCapCutSystemFontPath({
+					appPath: fixture.appPath,
+					fontFileName: CAPCUT_GUI_SYSTEM_FONT_FILE_NAMES.simplifiedChinese,
+				}),
+				"changed-capcut-zh-hans-font",
+				"utf8"
+			);
+			const performStep = vi.fn(async () => quiescentStepResult());
 
-		await expect(
-			capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
-				adapter: { performStep },
-				inspectApp: fixture.inspectApp,
-				inspectSession: createFixtureSessionInspector(),
-				plan,
-				planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
-				verifyBundle: fixture.verifyBundle,
-			})
-		).rejects.toThrow("application changed after plan creation");
-		expect(performStep).not.toHaveBeenCalled();
-	});
+			await expect(
+				capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
+					adapter: { performStep },
+					inspectApp: fixture.inspectApp,
+					inspectSession: createFixtureSessionInspector(),
+					plan,
+					planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
+					verifyBundle: fixture.verifyBundle,
+				})
+			).rejects.toThrow("application changed after plan creation");
+			expect(performStep).not.toHaveBeenCalled();
+		}
+	);
 
-	it("rejects executable replacement with an unchanged plist and version", async () => {
-		const fixture = await createGuiFixture();
-		await writeExecutionSentinel({ fixture });
-		const preflight = await preflightFixture({ fixture, mode: "execute" });
-		const plan = buildCapCutGuiRegressionPlan({
-			evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
-			preflight,
-		});
-		await mkdir(plan.evidenceDirectory);
-		await writeFile(
-			join(fixture.appPath, "Contents", "MacOS", "CapCut"),
-			"changed-capcut-executable",
-			{ encoding: "utf8", mode: 0o755 }
-		);
-		const performStep = vi.fn(async () => quiescentStepResult());
+	posixIt(
+		"rejects executable replacement with an unchanged plist and version",
+		async () => {
+			const fixture = await createGuiFixture();
+			await writeExecutionSentinel({ fixture });
+			const preflight = await preflightFixture({ fixture, mode: "execute" });
+			const plan = buildCapCutGuiRegressionPlan({
+				evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
+				preflight,
+			});
+			await mkdir(plan.evidenceDirectory);
+			await writeFile(
+				join(fixture.appPath, "Contents", "MacOS", "CapCut"),
+				"changed-capcut-executable",
+				{ encoding: "utf8", mode: 0o755 }
+			);
+			const performStep = vi.fn(async () => quiescentStepResult());
 
-		await expect(
-			capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
-				adapter: { performStep },
-				inspectApp: fixture.inspectApp,
-				inspectSession: createFixtureSessionInspector(),
-				plan,
-				planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
-				verifyBundle: fixture.verifyBundle,
-			})
-		).rejects.toThrow("application changed after plan creation");
-		expect(performStep).not.toHaveBeenCalled();
-	});
+			await expect(
+				capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
+					adapter: { performStep },
+					inspectApp: fixture.inspectApp,
+					inspectSession: createFixtureSessionInspector(),
+					plan,
+					planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
+					verifyBundle: fixture.verifyBundle,
+				})
+			).rejects.toThrow("application changed after plan creation");
+			expect(performStep).not.toHaveBeenCalled();
+		}
+	);
 
-	it("rechecks the bound execution sentinel before invoking the adapter", async () => {
-		const fixture = await createGuiFixture();
-		await writeExecutionSentinel({ fixture });
-		const preflight = await preflightFixture({ fixture, mode: "execute" });
-		const plan = buildCapCutGuiRegressionPlan({
-			evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
-			preflight,
-		});
-		await mkdir(plan.evidenceDirectory);
-		await writeExecutionSentinel({ fixture, username: "changed-user" });
-		const performStep = vi.fn(async () => quiescentStepResult());
+	posixIt(
+		"rechecks the bound execution sentinel before invoking the adapter",
+		async () => {
+			const fixture = await createGuiFixture();
+			await writeExecutionSentinel({ fixture });
+			const preflight = await preflightFixture({ fixture, mode: "execute" });
+			const plan = buildCapCutGuiRegressionPlan({
+				evidenceDirectory: join(fixture.canonicalHomePath, "gui-evidence"),
+				preflight,
+			});
+			await mkdir(plan.evidenceDirectory);
+			await writeExecutionSentinel({ fixture, username: "changed-user" });
+			const performStep = vi.fn(async () => quiescentStepResult());
 
-		await expect(
-			capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
-				adapter: { performStep },
-				inspectApp: fixture.inspectApp,
-				inspectSession: createFixtureSessionInspector(),
-				plan,
-				planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
-				verifyBundle: fixture.verifyBundle,
-			})
-		).rejects.toThrow("execution sentinel does not match");
-		expect(performStep).not.toHaveBeenCalled();
-	});
+			await expect(
+				capCutGuiRegressionRunnerTesting.executeCapCutGuiRegression({
+					adapter: { performStep },
+					inspectApp: fixture.inspectApp,
+					inspectSession: createFixtureSessionInspector(),
+					plan,
+					planPath: join(plan.evidenceDirectory, "gui-regression-plan.json"),
+					verifyBundle: fixture.verifyBundle,
+				})
+			).rejects.toThrow("execution sentinel does not match");
+			expect(performStep).not.toHaveBeenCalled();
+		}
+	);
 
 	it.each([
 		["path", "/changed/root_meta_info.json"],

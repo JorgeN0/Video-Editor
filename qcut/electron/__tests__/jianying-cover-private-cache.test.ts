@@ -22,6 +22,9 @@ import {
 	readCoverCatalog,
 	verifyCoverCatalog,
 } from "../jianying-cover/jianying-cover-private-cache";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const roots: string[] = [];
 const packageHash = "a".repeat(32);
@@ -254,32 +257,35 @@ describe("private Jianying cover cache", () => {
 			reason: "catalog-missing",
 		});
 	});
-	it("rejects symlinks inside recovered lab packages without replacing the catalog", async () => {
-		const options = await fixture();
-		await cacheJianyingCovers(options);
-		const before = await readFile(
-			path.join(options.destination, "catalog.json")
-		);
-		await rm(path.join(options.sourceRoot, "effect"), { recursive: true });
-		const lab = path.join(options.root, "lab");
-		await mkdir(lab);
-		await symlink(options.definition, path.join(lab, "escape"));
-		await expect(
-			cacheJianyingCovers({
-				...options,
-				resolveDependency: async () => ({
-					source: {
-						root: options.root,
-						relativePath: "lab",
-						resolution: { method: "exact-package", source: "text-lab" },
-					},
-				}),
-			})
-		).rejects.toThrow("Symlink");
-		expect(
-			await readFile(path.join(options.destination, "catalog.json"))
-		).toEqual(before);
-	});
+	symlinkIt(
+		"rejects symlinks inside recovered lab packages without replacing the catalog",
+		async () => {
+			const options = await fixture();
+			await cacheJianyingCovers(options);
+			const before = await readFile(
+				path.join(options.destination, "catalog.json")
+			);
+			await rm(path.join(options.sourceRoot, "effect"), { recursive: true });
+			const lab = path.join(options.root, "lab");
+			await mkdir(lab);
+			await symlink(options.definition, path.join(lab, "escape"));
+			await expect(
+				cacheJianyingCovers({
+					...options,
+					resolveDependency: async () => ({
+						source: {
+							root: options.root,
+							relativePath: "lab",
+							resolution: { method: "exact-package", source: "text-lab" },
+						},
+					}),
+				})
+			).rejects.toThrow("Symlink");
+			expect(
+				await readFile(path.join(options.destination, "catalog.json"))
+			).toEqual(before);
+		}
+	);
 	it("reports missing dependencies instead of claiming offline readiness", async () => {
 		const options = await fixture();
 		await rm(path.join(options.sourceRoot, "effect"), { recursive: true });
@@ -341,7 +347,7 @@ describe("private Jianying cover cache", () => {
 			})
 		).rejects.toThrow("Duplicate");
 	});
-	it("rejects symlink source previews and resource files", async () => {
+	symlinkIt("rejects symlink source previews and resource files", async () => {
 		const options = await fixture();
 		const preview = path.join(options.sourceRoot, "image", previewHash);
 		await rm(preview);
@@ -414,7 +420,8 @@ describe("private Jianying cover cache", () => {
 		await mkdir(options.destination);
 		await symlink(
 			options.sourceRoot,
-			path.join(options.destination, "objects")
+			path.join(options.destination, "objects"),
+			"junction"
 		);
 		await expect(cacheJianyingCovers(options)).rejects.toThrow("Symlink");
 	});

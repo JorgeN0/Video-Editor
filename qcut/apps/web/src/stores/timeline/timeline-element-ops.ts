@@ -8,10 +8,7 @@ import {
 	clipMediaKind,
 	mediaKindMismatch,
 } from "@/lib/media/media-replace-kind";
-import {
-	getTimelineElementDuration,
-	getTimelineElementEndTime,
-} from "@/lib/timeline";
+import { getTimelineElementDuration } from "@/lib/timeline";
 import { generateUUID } from "@/lib/utils";
 import type {
 	MediaElement,
@@ -40,6 +37,11 @@ import {
 	resolveLaneOverlaps,
 	startsAtOrAfter,
 } from "@/lib/timeline-occupancy";
+import { isInsideClip } from "@/lib/timeline/edit-points";
+import {
+	applyRightGroups,
+	resolveRightSplitGroupId,
+} from "./timeline-group-operations";
 
 export function createElementOps(
 	get: StoreGet,
@@ -165,9 +167,10 @@ export function createElementOps(
 			trackId: string,
 			elementId: string,
 			splitTime: number,
-			savePushHistory = true
+			savePushHistory = true,
+			splitWithIds?: readonly string[]
 		): string | null => {
-			const { _tracks } = get();
+			const { _tracks, selectedElements } = get();
 			const track = _tracks.find((t) => t.id === trackId);
 			const element = track?.elements.find((c) => c.id === elementId);
 
@@ -182,14 +185,22 @@ export function createElementOps(
 				return null;
 			}
 
-			const effectiveStart = element.startTime;
-			const effectiveEnd = getTimelineElementEndTime({ element });
-
-			if (splitTime <= effectiveStart || splitTime >= effectiveEnd) return null;
+			// An edge or a sliver under half a frame is no cut.
+			if (!isInsideClip({ element, time: splitTime, fps: getProjectFps() })) {
+				return null;
+			}
 
 			if (savePushHistory) get().pushHistory();
 
 			const secondElementId = generateUUID();
+			const rightGroupId = resolveRightSplitGroupId({
+				tracks: _tracks,
+				element,
+				splitTime,
+				// Without a list, a multi-selection is what gets cut together.
+				splitWithIds:
+					splitWithIds ?? selectedElements.map((item) => item.elementId),
+			});
 			const splitUpdates = getTimelineSplitUpdates({
 				element,
 				splitTime,
@@ -213,44 +224,55 @@ export function createElementOps(
 						startTime: splitTime,
 						...splitUpdates.right,
 						name: getElementNameWithSuffix(element.name, "right"),
+						groupId: rightGroupId,
 					},
 					fade: "fadeIn",
 				}),
 				newStickerId: createStickerInstanceId(),
 			});
 
+			const splitTracks = get()._tracks.map((track) =>
+				track.id === trackId
+					? {
+							...track,
+							elements: track.elements.flatMap((c) =>
+								c.id === elementId ? [leftPart, rightPart] : [c]
+							),
+							// The transition (and crossfade) out of the clip belongs to
+							// the piece that still meets the next clip; left on the left
+							// piece it would no longer touch anything and be dropped.
+							...(track.transitions
+								? {
+										transitions: track.transitions.map((item) =>
+											item.fromElementId === elementId
+												? { ...item, fromElementId: secondElementId }
+												: item
+										),
+									}
+								: {}),
+							...(track.audioCrossfades
+								? {
+										audioCrossfades: track.audioCrossfades.map((item) =>
+											item.fromElementId === elementId
+												? { ...item, fromElementId: secondElementId }
+												: item
+										),
+									}
+								: {}),
+						}
+					: track
+			);
 			updateTracksAndSave(
-				get()._tracks.map((track) =>
-					track.id === trackId
-						? {
-								...track,
-								elements: track.elements.flatMap((c) =>
-									c.id === elementId ? [leftPart, rightPart] : [c]
-								),
-								// The transition (and crossfade) out of the clip belongs to
-								// the piece that still meets the next clip; left on the left
-								// piece it would no longer touch anything and be dropped.
-								...(track.transitions
-									? {
-											transitions: track.transitions.map((item) =>
-												item.fromElementId === elementId
-													? { ...item, fromElementId: secondElementId }
-													: item
-											),
-										}
-									: {}),
-								...(track.audioCrossfades
-									? {
-											audioCrossfades: track.audioCrossfades.map((item) =>
-												item.fromElementId === elementId
-													? { ...item, fromElementId: secondElementId }
-													: item
-											),
-										}
-									: {}),
-							}
-						: track
-				)
+				applyRightGroups({
+					tracks: splitTracks,
+					rightGroups: new Map(
+						element.groupId && rightGroupId
+							? [[element.groupId, rightGroupId]]
+							: []
+					),
+					time: splitTime,
+					fps: getProjectFps(),
+				})
 			);
 
 			return secondElementId;
@@ -278,10 +300,10 @@ export function createElementOps(
 				return;
 			}
 
-			const effectiveStart = element.startTime;
-			const effectiveEnd = getTimelineElementEndTime({ element });
-
-			if (splitTime <= effectiveStart || splitTime >= effectiveEnd) return;
+			// An edge or a sliver under half a frame is no cut.
+			if (!isInsideClip({ element, time: splitTime, fps: getProjectFps() })) {
+				return;
+			}
 
 			if (savePushHistory) get().pushHistory();
 
@@ -333,10 +355,10 @@ export function createElementOps(
 				return;
 			}
 
-			const effectiveStart = element.startTime;
-			const effectiveEnd = getTimelineElementEndTime({ element });
-
-			if (splitTime <= effectiveStart || splitTime >= effectiveEnd) return;
+			// An edge or a sliver under half a frame is no cut.
+			if (!isInsideClip({ element, time: splitTime, fps: getProjectFps() })) {
+				return;
+			}
 
 			if (savePushHistory) get().pushHistory();
 

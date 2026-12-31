@@ -6,6 +6,9 @@ import {
 	resolveHyperframesAsset,
 	validateHyperframesSource,
 } from "../hyperframes/source-security";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const temporaryPaths: string[] = [];
 
@@ -61,7 +64,7 @@ describe("resolveHyperframesAsset", () => {
 		).toBe(fs.realpathSync(project.assetPath));
 	});
 
-	it("blocks traversal and symlink escape", () => {
+	it("blocks traversal and linked-folder escape", () => {
 		const project = createProject();
 		const outsideRoot = fs.mkdtempSync(
 			path.join(os.tmpdir(), "qcut-hf-outside-")
@@ -69,8 +72,11 @@ describe("resolveHyperframesAsset", () => {
 		temporaryPaths.push(outsideRoot);
 		const outsideFile = path.join(outsideRoot, "secret.txt");
 		fs.writeFileSync(outsideFile, "secret");
-		const symlinkPath = path.join(project.rootPath, "assets", "secret.txt");
-		fs.symlinkSync(outsideFile, symlinkPath);
+		fs.symlinkSync(
+			outsideRoot,
+			path.join(project.rootPath, "assets", "linked"),
+			"junction"
+		);
 
 		expect(
 			resolveHyperframesAsset({
@@ -78,6 +84,26 @@ describe("resolveHyperframesAsset", () => {
 				urlPath: "../secret.txt",
 			})
 		).toBeNull();
+		expect(
+			resolveHyperframesAsset({
+				projectPath: fs.realpathSync(project.rootPath),
+				urlPath: "assets/linked/secret.txt",
+			})
+		).toBeNull();
+	});
+	symlinkIt("blocks a file symlink escape", () => {
+		const project = createProject();
+		const outsideRoot = fs.mkdtempSync(
+			path.join(os.tmpdir(), "qcut-hf-outside-")
+		);
+		temporaryPaths.push(outsideRoot);
+		const outsideFile = path.join(outsideRoot, "secret.txt");
+		fs.writeFileSync(outsideFile, "secret");
+		fs.symlinkSync(
+			outsideFile,
+			path.join(project.rootPath, "assets", "secret.txt")
+		);
+
 		expect(
 			resolveHyperframesAsset({
 				projectPath: fs.realpathSync(project.rootPath),

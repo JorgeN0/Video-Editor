@@ -31,6 +31,9 @@ import {
 	PersistentImportPlanStoreUnavailableError,
 } from "../persistent-import-plan-store.js";
 import type { DraftSourceSnapshot } from "../snapshot-reader.js";
+import { canCreateFileSymlinks } from "../../../../electron/__tests__/helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const BUILD: ImportPlanBuildIdentity = {
 	appVersion: "2026.08.04.1",
@@ -302,7 +305,7 @@ describe("PersistentImportPlanStore", () => {
 		).toBe("persistent-token");
 	});
 
-	it("fails closed for a symlinked store file", async () => {
+	symlinkIt("fails closed for a symlinked store file", async () => {
 		const symlinkDirectory = await createTemporaryDirectory();
 		const targetPath = join(symlinkDirectory, "outside.json");
 		await writeFile(

@@ -60,3 +60,37 @@ describe("marker details", () => {
 		expect(storageService.saveProject).not.toHaveBeenCalled();
 	});
 });
+
+describe("markers added at another frame rate", () => {
+	const added = 1 / 30;
+
+	beforeEach(() => {
+		useProjectStore.setState({
+			activeProject: {
+				id: "project",
+				fps: 24,
+				bookmarks: [added],
+			} as ActiveProject,
+		});
+	});
+
+	it("can still be removed", async () => {
+		await useProjectStore.getState().removeBookmark(added);
+		expect(project()?.bookmarks).toEqual([]);
+	});
+
+	it.each([
+		added,
+		1 / 24,
+		0.055,
+	])("is toggled off, not doubled, from %s s", async (time) => {
+		expect(useProjectStore.getState().isBookmarked(time)).toBe(true);
+		await useProjectStore.getState().toggleBookmark(time);
+		expect(project()?.bookmarks).toEqual([]);
+	});
+
+	it("rounds only a newly added marker", async () => {
+		await useProjectStore.getState().toggleBookmark(1.01);
+		expect(project()?.bookmarks).toEqual([added, 1]);
+	});
+});

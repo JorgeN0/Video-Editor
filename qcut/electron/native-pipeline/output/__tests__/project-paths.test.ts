@@ -68,7 +68,7 @@ describe("project metadata round-trip", () => {
 		// now trusts its input.
 		const paths = resolveProjectPaths("my.story");
 		expect(paths.slug).toBe("my.story");
-		expect(paths.root.endsWith("/my.story")).toBe(true);
+		expect(paths.root).toBe(path.join(tmpRoot, "my.story"));
 	});
 
 	it("resolveProjectPaths exposes all expected paths", () => {

@@ -453,17 +453,17 @@ describe.each(pathModes)("catalog paths (Windows: $windows)", ({ windows }) => {
 			resolution.packagePath = path.win32.join("\\\\server\\share", "package");
 		if (kind === "alias") {
 			resolution.packagePath = path.join(root, "alias");
-			await symlink(packagePath, resolution.packagePath);
+			await symlink(packagePath, resolution.packagePath, "junction");
 		}
 		if (kind === "symlink" || kind === "file") {
 			await rm(packagePath, { recursive: true });
 			if (kind === "file") await writeFile(packagePath, "not a directory");
-			if (kind === "symlink") await symlink(root, packagePath);
+			if (kind === "symlink") await symlink(root, packagePath, "junction");
 		}
 		if (kind === "parent-symlink") {
 			const parent = path.dirname(packagePath);
 			await rename(parent, `${parent}-moved`);
-			await symlink(`${parent}-moved`, parent);
+			await symlink(`${parent}-moved`, parent, "junction");
 		}
 		if (kind === "wrong-group") resolution.group = "body";
 		if (kind === "wrong-runtime") resolution.runtimePackage = "face";
@@ -498,7 +498,7 @@ describe.each(pathModes)("catalog paths (Windows: $windows)", ({ windows }) => {
 		if (kind === "package" || kind === "effect-root") {
 			const target = kind === "package" ? packagePath : effectRoot;
 			await rename(target, `${target}-moved`);
-			await symlink(`${target}-moved`, target);
+			await symlink(`${target}-moved`, target, "junction");
 		}
 		if (kind === "wrong-version")
 			resolution.packagePath = path.join(path.dirname(packagePath), "forged");
@@ -527,7 +527,7 @@ describe.each(pathModes)("catalog paths (Windows: $windows)", ({ windows }) => {
 		if (kind === "missing-card") resolution.packagePath = null;
 		if (kind === "symlink") {
 			await rename(cardPath, `${cardPath}-moved`);
-			await symlink(`${cardPath}-moved`, cardPath);
+			await symlink(`${cardPath}-moved`, cardPath, "junction");
 		}
 		mocks.makeup.mockResolvedValue(resolution);
 		const resolve = await resolver();
@@ -544,14 +544,14 @@ describe.each(pathModes)("catalog paths (Windows: $windows)", ({ windows }) => {
 		const realRuntime = runtime;
 		const alias = path.join(root, "current");
 		await install({ identity: JIANYING_PORTRAIT_PACKAGE_IDENTITIES.features });
-		await symlink(realRuntime, alias);
+		await symlink(realRuntime, alias, "junction");
 		mocks.current.mockReturnValue(alias);
 		const resolve = createBeautyLabLiveSelectionResolver({
 			runtimeRoot: await pinRoot({ root: alias }),
 		});
 		await resolve({ selection: select() });
 		await rm(alias);
-		await symlink(root, alias);
+		await symlink(root, alias, "junction");
 		await expect(resolve({ selection: select() })).rejects.toThrow();
 	});
 });

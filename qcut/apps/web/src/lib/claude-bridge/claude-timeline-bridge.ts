@@ -485,10 +485,13 @@ export function setupClaudeTimelineBridge(): void {
 					data.splitTime
 				);
 			} else {
+				// Only this clip is cut, whatever is selected with it.
 				secondElementId = timelineStore.splitElement(
 					track.id,
 					data.elementId,
-					data.splitTime
+					data.splitTime,
+					true,
+					[]
 				);
 			}
 
@@ -750,16 +753,18 @@ export function setupClaudeTimelineBridge(): void {
 				}
 
 				// Cut in middle → split at start, split at end, remove middle
+				// Batch cuts edit one clip, so nothing is cut along with it.
 				const rightId = store.splitElement(
 					track.id,
 					targetElement.id,
 					clampedStart,
-					false
+					false,
+					[]
 				);
 				if (rightId) {
 					const tailId = useTimelineStore
 						.getState()
-						.splitElement(track.id, rightId, clampedEnd, false);
+						.splitElement(track.id, rightId, clampedEnd, false, []);
 					if (tailId) {
 						useTimelineStore
 							.getState()

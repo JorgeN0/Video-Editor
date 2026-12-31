@@ -20,6 +20,9 @@ import {
 	sourceHash,
 	WIDTH,
 } from "./beauty-lab-research-fixture.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 vi.mock("node:fs/promises", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("node:fs/promises")>();
@@ -234,11 +237,13 @@ describe("Beauty Lab verified offline research", () => {
 		).rejects.toThrow("unsafe research path");
 	});
 
-	it.each([
-		"probe/baseline/frame-00.rgba",
-		"render/frame-00.rgba",
-		"probe/input-00.png",
-	])("refuses escaping file symlinks for %s", async (relative) => {
+	it
+		.skipIf(!canCreateFileSymlinks)
+		.each([
+			"probe/baseline/frame-00.rgba",
+			"render/frame-00.rgba",
+			"probe/input-00.png",
+		])("refuses escaping file symlinks for %s", async (relative) => {
 		const { root, temporary, provider } = await fixture();
 		const filename = path.join(root, "campaign-00", relative);
 		const outside = path.join(temporary, "outside");
@@ -255,14 +260,14 @@ describe("Beauty Lab verified offline research", () => {
 		await provider.list();
 		const moved = path.join(temporary, "moved");
 		await fs.rename(root, moved);
-		await fs.symlink(moved, root);
+		await fs.symlink(moved, root, "junction");
 		await expect(
 			provider.load({ caseId: "temporal", frameIndex: 0 })
 		).rejects.toThrow("changed research root");
 	});
 
-	it("refuses directory symlinks and symlinked current source files", async () => {
-		const { root, temporary, currentSourceRoot, provider } = await fixture();
+	symlinkIt("refuses symlinked current source files", async () => {
+		const { temporary, currentSourceRoot, provider } = await fixture();
 		const outside = path.join(temporary, "outside-source.py");
 		await fs.writeFile(outside, sourceBytes);
 		await fs.unlink(path.join(currentSourceRoot, "probe.py"));
@@ -270,9 +275,17 @@ describe("Beauty Lab verified offline research", () => {
 		await expect(
 			provider.load({ caseId: "temporal", frameIndex: 0 })
 		).rejects.toThrow("symlink");
+	});
+
+	it("refuses directory symlinks", async () => {
+		const { root, temporary, provider } = await fixture();
 		const directory = path.join(root, "campaign-00/render");
 		await fs.rename(directory, path.join(temporary, "outside-render"));
-		await fs.symlink(path.join(temporary, "outside-render"), directory);
+		await fs.symlink(
+			path.join(temporary, "outside-render"),
+			directory,
+			"junction"
+		);
 		expect(await provider.list()).toEqual([]);
 	});
 
@@ -476,26 +489,29 @@ describe("Beauty Lab verified offline research", () => {
 		).rejects.toThrow("report SHA or frame links differ");
 	});
 
-	it("rejects an escaping symlink swapped between path checking and open", async () => {
-		const { root, temporary, provider } = await fixture();
-		const filename = await fs.realpath(
-			path.join(root, "campaign-00/probe/input-00.png")
-		);
-		const outside = path.join(temporary, "outside.png");
-		await fs.writeFile(outside, png);
-		const { open: originalOpen } =
-			await vi.importActual<typeof fs>("node:fs/promises");
-		vi.mocked(fs.open).mockImplementation(async (...args) => {
-			if (args[0] === filename) {
-				await fs.unlink(filename);
-				await fs.symlink(outside, filename);
-			}
-			return originalOpen(...args);
-		});
-		await expect(
-			provider.load({ caseId: "temporal", frameIndex: 0 })
-		).rejects.toThrow();
-	});
+	symlinkIt(
+		"rejects an escaping symlink swapped between path checking and open",
+		async () => {
+			const { root, temporary, provider } = await fixture();
+			const filename = await fs.realpath(
+				path.join(root, "campaign-00/probe/input-00.png")
+			);
+			const outside = path.join(temporary, "outside.png");
+			await fs.writeFile(outside, png);
+			const { open: originalOpen } =
+				await vi.importActual<typeof fs>("node:fs/promises");
+			vi.mocked(fs.open).mockImplementation(async (...args) => {
+				if (args[0] === filename) {
+					await fs.unlink(filename);
+					await fs.symlink(outside, filename);
+				}
+				return originalOpen(...args);
+			});
+			await expect(
+				provider.load({ caseId: "temporal", frameIndex: 0 })
+			).rejects.toThrow();
+		}
+	);
 
 	it("detects a file growing during the bounded read", async () => {
 		const { root, provider } = await fixture();

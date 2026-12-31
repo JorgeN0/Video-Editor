@@ -225,6 +225,9 @@ async function planSnapshot({
 	});
 }
 
+// Mac-only: inspects an Apple app bundle via executable mode bits.
+const posixIt = it.skipIf(process.platform === "win32");
+
 afterEach(async () => {
 	mockedWriter.write.mockClear();
 	await Promise.all(
@@ -262,34 +265,37 @@ describe("CapCut migration runtime font preflight", () => {
 		]);
 	});
 
-	it("binds app and font evidence when the two-font union covers content", async () => {
-		const app = await createFakeCapCutApp();
-		const session = await createSession({
-			capCutAppPath: app.appPath,
-			inspectFontGlyphCoverage: createGlyphInspector({
-				enCodePoints: [0x41],
-				zhCodePoints: [0x526a],
-			}),
-		});
-		const plan = await planSnapshot({
-			session,
-			snapshot: createSnapshot({ text: createTextElement() }),
-		});
+	posixIt(
+		"binds app and font evidence when the two-font union covers content",
+		async () => {
+			const app = await createFakeCapCutApp();
+			const session = await createSession({
+				capCutAppPath: app.appPath,
+				inspectFontGlyphCoverage: createGlyphInspector({
+					enCodePoints: [0x41],
+					zhCodePoints: [0x526a],
+				}),
+			});
+			const plan = await planSnapshot({
+				session,
+				snapshot: createSnapshot({ text: createTextElement() }),
+			});
 
-		expect(plan.canCommit).toBe(true);
-		expect(plan.issues).toContainEqual(
-			expect.objectContaining({
-				code: "CAPCUT_8_1_FONT_FILES_CMAP_VERIFIED",
-				message: expect.stringContaining(app.appPath),
-				severity: "info",
-			})
-		);
-		expect(plan.issues).not.toContainEqual(
-			expect.objectContaining({ code: "CAPCUT_8_1_FONT_GLYPH_MISSING" })
-		);
-	});
+			expect(plan.canCommit).toBe(true);
+			expect(plan.issues).toContainEqual(
+				expect.objectContaining({
+					code: "CAPCUT_8_1_FONT_FILES_CMAP_VERIFIED",
+					message: expect.stringContaining(app.appPath),
+					severity: "info",
+				})
+			);
+			expect(plan.issues).not.toContainEqual(
+				expect.objectContaining({ code: "CAPCUT_8_1_FONT_GLYPH_MISSING" })
+			);
+		}
+	);
 
-	it("binds a missing union glyph to its element and track", async () => {
+	posixIt("binds a missing union glyph to its element and track", async () => {
 		const app = await createFakeCapCutApp();
 		const session = await createSession({
 			capCutAppPath: app.appPath,
@@ -317,30 +323,33 @@ describe("CapCut migration runtime font preflight", () => {
 		);
 	});
 
-	it("reports app identity failures with text ownership context", async () => {
-		const app = await createFakeCapCutApp({
-			bundleIdentifier: "invalid.bundle",
-		});
-		const session = await createSession({
-			capCutAppPath: app.appPath,
-			inspectFontGlyphCoverage: createGlyphInspector({
-				enCodePoints: [],
-				zhCodePoints: [],
-			}),
-		});
-		const plan = await planSnapshot({
-			session,
-			snapshot: createSnapshot({ text: createTextElement() }),
-		});
+	posixIt(
+		"reports app identity failures with text ownership context",
+		async () => {
+			const app = await createFakeCapCutApp({
+				bundleIdentifier: "invalid.bundle",
+			});
+			const session = await createSession({
+				capCutAppPath: app.appPath,
+				inspectFontGlyphCoverage: createGlyphInspector({
+					enCodePoints: [],
+					zhCodePoints: [],
+				}),
+			});
+			const plan = await planSnapshot({
+				session,
+				snapshot: createSnapshot({ text: createTextElement() }),
+			});
 
-		expect(plan.issues).toContainEqual(
-			expect.objectContaining({
-				code: "CAPCUT_8_1_APP_ID_MISMATCH",
-				elementId: "text-1",
-				trackId: "text-track",
-			})
-		);
-	});
+			expect(plan.issues).toContainEqual(
+				expect.objectContaining({
+					code: "CAPCUT_8_1_APP_ID_MISMATCH",
+					elementId: "text-1",
+					trackId: "text-track",
+				})
+			);
+		}
+	);
 
 	it("skips hidden and core-rejected explicit-font elements", async () => {
 		const session = await createSession({
@@ -369,33 +378,36 @@ describe("CapCut migration runtime font preflight", () => {
 		);
 	});
 
-	it("turns a plan-to-commit font mutation into PlanStateChanged", async () => {
-		const app = await createFakeCapCutApp();
-		const session = await createSession({
-			capCutAppPath: app.appPath,
-			inspectFontGlyphCoverage: createGlyphInspector({
-				enCodePoints: [0x41],
-				zhCodePoints: [],
-			}),
-		});
-		const plan = await planSnapshot({
-			session,
-			snapshot: createSnapshot({
-				text: createTextElement({ content: "A" }),
-			}),
-		});
-		await writeFile(app.enFontPath, "runtime-en-font-mutated");
+	posixIt(
+		"turns a plan-to-commit font mutation into PlanStateChanged",
+		async () => {
+			const app = await createFakeCapCutApp();
+			const session = await createSession({
+				capCutAppPath: app.appPath,
+				inspectFontGlyphCoverage: createGlyphInspector({
+					enCodePoints: [0x41],
+					zhCodePoints: [],
+				}),
+			});
+			const plan = await planSnapshot({
+				session,
+				snapshot: createSnapshot({
+					text: createTextElement({ content: "A" }),
+				}),
+			});
+			await writeFile(app.enFontPath, "runtime-en-font-mutated");
 
-		await expect(
-			session.commit({
-				input: {
-					acceptedWarningFingerprints: plan.warningFingerprints,
-					planToken: plan.planToken,
-				},
-			})
-		).rejects.toBeInstanceOf(CapCut81MigrationPlanStateChangedError);
-		expect(mockedWriter.write).not.toHaveBeenCalled();
-	});
+			await expect(
+				session.commit({
+					input: {
+						acceptedWarningFingerprints: plan.warningFingerprints,
+						planToken: plan.planToken,
+					},
+				})
+			).rejects.toBeInstanceOf(CapCut81MigrationPlanStateChangedError);
+			expect(mockedWriter.write).not.toHaveBeenCalled();
+		}
+	);
 
 	it("leaves plans without exportable text independent of CapCut", async () => {
 		const session = await createSession();

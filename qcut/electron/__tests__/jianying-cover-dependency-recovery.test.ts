@@ -156,9 +156,9 @@ describe("lab-backed cover recovery", () => {
 			packageHash: newHash,
 			packagePath,
 		});
-		expect(
-			await resolver()({ reference, materials })
-		).toEqual({ reason: "package-not-downloaded" });
+		expect(await resolver()({ reference, materials })).toEqual({
+			reason: "package-not-downloaded",
+		});
 	});
 	it("copies an explicit system-font dependency, not a font with an unavailable ID", async () => {
 		await mkdir(path.join(root, "Font/SystemFont"), { recursive: true });
@@ -226,7 +226,7 @@ describe("lab-backed cover recovery", () => {
 	it("rejects a symlinked package directory", async () => {
 		const packagePath = await packageDirectory();
 		const link = path.join(root, oldHash);
-		await symlink(packagePath, link);
+		await symlink(packagePath, link, "junction");
 		vi.mocked(findJianyingLocalPackagesByHash).mockResolvedValue([link]);
 		expect((await resolver()({ reference, materials })).source).toBeUndefined();
 	});

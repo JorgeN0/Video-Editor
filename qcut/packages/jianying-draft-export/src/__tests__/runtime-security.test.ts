@@ -15,6 +15,7 @@ import { cloneJsonValue, type JsonValue } from "../runtime-json.js";
 import type { NormalizedStandaloneJianyingDraftPlanRequest } from "../runtime-validation.js";
 import { validateSnapshot } from "../snapshot-runtime-validation.js";
 import { TrustedJianyingDraftExportSessionCore } from "../trusted-export-session.js";
+import { canCreateFileSymlinks } from "../../../../electron/__tests__/helpers/file-symlinks";
 
 const temporaryDirectories: string[] = [];
 const TRUSTED_FFPROBE_PATH = "/trusted/qcut/ffprobe-8";
@@ -476,21 +477,37 @@ describe("planned media identity", () => {
 });
 
 describe("CapCut trusted media root", () => {
-	it("rejects paths that escape the root while allowing an in-root symlink", async () => {
+	it.for([
+		"file",
+		"folder",
+	] as const)("rejects paths that escape the root while allowing an in-root %s link", async (kind, {
+		skip,
+	}) => {
+		if (kind === "file" && !canCreateFileSymlinks) skip();
 		const outputParentDirectory = await createTemporaryDirectory();
 		const projectDirectory = await createTemporaryDirectory();
 		const externalDirectory = await createTemporaryDirectory();
 		const externalSourcePath = join(externalDirectory, "external.png");
 		const internalSourcePath = join(projectDirectory, "internal.png");
-		const internalLinkedSourcePath = join(
-			projectDirectory,
-			"internal-linked.png"
-		);
-		const linkedSourcePath = join(projectDirectory, "linked.png");
+		const internalLinkedSourcePath =
+			kind === "file"
+				? join(projectDirectory, "internal-linked.png")
+				: join(projectDirectory, "inside", "internal.png");
+		const linkedSourcePath =
+			kind === "file"
+				? join(projectDirectory, "linked.png")
+				: join(projectDirectory, "outside", "external.png");
 		await writeFile(externalSourcePath, "external-source");
 		await writeFile(internalSourcePath, "internal-source");
-		await symlink(internalSourcePath, internalLinkedSourcePath);
-		await symlink(externalSourcePath, linkedSourcePath);
+		if (kind === "file") {
+			await symlink(internalSourcePath, internalLinkedSourcePath);
+			await symlink(externalSourcePath, linkedSourcePath);
+		} else {
+			const inside = join(projectDirectory, "inside");
+			await symlink(projectDirectory, inside, "junction");
+			const outside = join(projectDirectory, "outside");
+			await symlink(externalDirectory, outside, "junction");
+		}
 		const session = new CapCut81MigrationExportSession({
 			allowedSourceRootDirectory: projectDirectory,
 			ffprobePath: TRUSTED_FFPROBE_PATH,

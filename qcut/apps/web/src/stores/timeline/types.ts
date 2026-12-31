@@ -450,7 +450,8 @@ export interface TimelineStore {
 		trackId: string,
 		elementId: string,
 		splitTime: number,
-		savePushHistory?: boolean
+		savePushHistory?: boolean,
+		splitWithIds?: readonly string[]
 	) => string | null;
 	splitAndKeepLeft: (
 		trackId: string,

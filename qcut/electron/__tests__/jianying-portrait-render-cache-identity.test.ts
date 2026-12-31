@@ -19,6 +19,9 @@ import {
 	portraitSourceWindowCacheKey,
 } from "../jianying-portrait-adjustment-runtime/render-cache-identity.js";
 import type { JianyingPortraitAdjustmentRenderRequest } from "../jianying-portrait-adjustment-runtime/jianying-portrait-adjustment-contract.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const directories: string[] = [];
 afterEach(async () => {
@@ -222,7 +225,7 @@ describe("native source-window render identity", () => {
 		expect(await read()).toBe(changed);
 		expect(await read({ backend: "cpu" })).not.toBe(changed);
 	});
-	it("follows symlink targets and stops aborted scans", async () => {
+	symlinkIt("follows symlink targets and stops aborted scans", async () => {
 		const root = await mkdtemp(path.join(os.tmpdir(), "native-identity-"));
 		directories.push(root);
 		await writeFile(path.join(root, "model"), "v1");
@@ -340,7 +343,7 @@ describe("native source-window render identity", () => {
 	it("rejects physical directory symlink cycles", async () => {
 		const root = await mkdtemp(path.join(os.tmpdir(), "native-identity-"));
 		directories.push(root);
-		await symlink(root, path.join(root, "cycle"));
+		await symlink(root, path.join(root, "cycle"), "junction");
 		await expect(
 			createPortraitRuntimeFingerprinter().fingerprint({
 				paths: [root],

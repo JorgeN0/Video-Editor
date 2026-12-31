@@ -702,7 +702,7 @@ describe("editor element color --lut-file", () => {
 	});
 
 	// The whole CLI is imported in the test: on a busy machine that alone has
-	// taken six seconds, past the five a test gets by default.
+	// taken six seconds, and over thirty with the full suite running.
 	it("parses the LUT flags from the command line", async () => {
 		const { parseCliArgs } = await import("../native-pipeline/cli/cli.js");
 		expect(
@@ -756,5 +756,5 @@ describe("editor element color --lut-file", () => {
 			parseCliArgs(["editor:element:color", "--lut-intensity", "  "])
 				.lutIntensity
 		).toBeNaN();
-	}, 30_000);
+	}, 90_000);
 });

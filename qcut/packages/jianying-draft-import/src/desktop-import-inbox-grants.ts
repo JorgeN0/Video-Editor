@@ -9,6 +9,7 @@ import {
 	assertSafeEntryId,
 	DesktopImportInboxMalformedError,
 	ensurePrivateDirectory,
+	isEntryTakenError,
 	type InboxManifestV1,
 	type InboxMediaDescriptorV1,
 	INBOX_ENTRY_SCHEMA_VERSION,
@@ -334,11 +335,7 @@ export async function enqueueDesktopImportFromGrants({
 		await rm(temporaryDirectory, { recursive: true, force: true }).catch(
 			() => undefined
 		);
-		if (
-			["EEXIST", "ENOTEMPTY"].includes(
-				(error as NodeJS.ErrnoException).code ?? ""
-			)
-		) {
+		if (await isEntryTakenError({ error, entryDirectory })) {
 			throw new DesktopImportInboxMalformedError();
 		}
 		throw error;

@@ -16,6 +16,9 @@ import {
 	createBeautyLabLiveJobError,
 	type BeautyLabLiveJobFailureKind,
 } from "../beauty-lab/beauty-lab-live-candidate-failure.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const LEASE = "beauty-lab-static:synthetic-lease";
 let directory: string;
@@ -166,7 +169,7 @@ describe("retry without restart requires proof of clean native cleanup", () => {
 	it("latches when the job left no report", async () => {
 		await expect(allows({ kind: "exit-code" })).resolves.toBe(false);
 	});
-	it("latches a symlinked report", async () => {
+	symlinkIt("latches a symlinked report", async () => {
 		const outside = path.join(directory, "outside.json");
 		await writeFile(outside, JSON.stringify(receipt()));
 		await mkdir(path.join(directory, "audit"));

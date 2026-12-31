@@ -13,6 +13,9 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { materializeJianyingTextRuntimeBridge } from "../jianying-text-runtime/bridge-resolver.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const temporaryDirectories: string[] = [];
 
@@ -33,7 +36,8 @@ describe("Jianying text runtime bridge resolver", () => {
 		);
 	});
 
-	it("places the bridge beside a stable Frameworks link", async () => {
+	// The macOS-only bridge links Frameworks with a symlink.
+	symlinkIt("places the bridge beside a stable Frameworks link", async () => {
 		const root = await createTemporaryDirectory();
 		const bridgePath = path.join(root, "source", "bridge");
 		const runtimeRoot = path.join(root, "runtime");

@@ -66,12 +66,15 @@ export function GapIndicator({
 				return;
 			}
 
+			// Claims the key, so a selected clip is not deleted along with the gap.
+			e.preventDefault();
 			closeGapOnTimeline({ gap });
 			clearGapSelection();
 		};
 
-		window.addEventListener("keydown", handleKeyDown);
-		return () => window.removeEventListener("keydown", handleKeyDown);
+		// Capture: has to run before the editor's shortcut listener on document.
+		window.addEventListener("keydown", handleKeyDown, true);
+		return () => window.removeEventListener("keydown", handleKeyDown, true);
 	}, [gap, isSelected, clearGapSelection]);
 
 	useEffect(() => {

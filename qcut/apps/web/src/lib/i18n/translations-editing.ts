@@ -18,6 +18,8 @@ export const EDITING_EN_TRANSLATIONS = {
 	"timeline.toolbar.splitAll": "Split all tracks",
 	"timeline.toolbar.zoomFit": "Fit timeline to window",
 	"timeline.toast.nothingToSplit": "Move the playhead over a clip to split it",
+	"timeline.toast.nothingSelectedToSplit":
+		"Select a clip under the playhead to split it",
 	"timeline.gap.selected": "{{seconds}}s gap selected",
 	"timeline.gap.close": "Close gap",
 	"timeline.gap.closeAll": "Close all gaps on this track",
@@ -58,6 +60,7 @@ export const EDITING_ZH_TRANSLATIONS: Record<
 	"timeline.toolbar.splitAll": "分割所有轨道",
 	"timeline.toolbar.zoomFit": "时间线适应窗口",
 	"timeline.toast.nothingToSplit": "请将播放头移到片段上再分割",
+	"timeline.toast.nothingSelectedToSplit": "请选择播放头下的片段再进行分割",
 	"timeline.gap.selected": "已选择 {{seconds}} 秒间隙",
 	"timeline.gap.close": "闭合间隙",
 	"timeline.gap.closeAll": "闭合此轨道的所有间隙",

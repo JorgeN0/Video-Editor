@@ -207,7 +207,10 @@ describe("Jianying 11.3 registered-project writer", () => {
 		expect(await readFile(fixture.contentPath)).toEqual(
 			Buffer.from(preparedBytes)
 		);
-		expect((await stat(fixture.contentPath)).mode & 0o777).toBe(0o640);
+		// Windows has no POSIX file mode bits.
+		if (process.platform !== "win32") {
+			expect((await stat(fixture.contentPath)).mode & 0o777).toBe(0o640);
+		}
 		expect(await readFile(fixture.sidecarPath)).toEqual(
 			Buffer.from([0xff, 0x00, 0x7f])
 		);
@@ -281,7 +284,10 @@ describe("Jianying 11.3 registered-project writer", () => {
 		expect(await readFile(fixture.contentPath)).toEqual(
 			Buffer.from(fixture.originalBytes)
 		);
-		expect((await stat(fixture.contentPath)).mode & 0o777).toBe(0o640);
+		// Windows has no POSIX file mode bits.
+		if (process.platform !== "win32") {
+			expect((await stat(fixture.contentPath)).mode & 0o777).toBe(0o640);
+		}
 		expect(
 			await listQCutArtifacts({ contentPath: fixture.contentPath })
 		).toEqual([]);

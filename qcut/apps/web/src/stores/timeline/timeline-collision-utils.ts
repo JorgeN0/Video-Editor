@@ -39,10 +39,13 @@ export function overwriteRangeInElements({
 	elements,
 	range,
 	fps,
+	rightGroups,
 }: {
 	elements: readonly TimelineElement[];
 	range: TimeRange;
 	fps: number;
+	/** From planRightGroups, when other tracks are cut in the same action. */
+	rightGroups?: ReadonlyMap<string, string>;
 }): OverwriteRangeResult {
 	const nextElements: TimelineElement[] = [];
 	let deletedElements = 0;
@@ -116,6 +119,9 @@ export function overwriteRangeInElements({
 					id: generateUUID(),
 					startTime: range.endTime,
 					...rightSplitUpdates.right,
+					// The old group must not grow; without a partner cut in the
+					// same action the piece has no group.
+					groupId: rightGroups?.get(element.groupId ?? ""),
 				},
 				newStickerId: createStickerInstanceId(),
 			})
@@ -135,10 +141,12 @@ function splitElementsAtTime({
 	elements,
 	time,
 	fps,
+	rightGroups,
 }: {
 	elements: readonly TimelineElement[];
 	time: number;
 	fps: number;
+	rightGroups?: ReadonlyMap<string, string>;
 }): Array<{ element: TimelineElement; after: boolean; split?: true }> {
 	const tolerance = getSeamToleranceSeconds(fps);
 	const pieces: Array<{
@@ -180,6 +188,8 @@ function splitElementsAtTime({
 					startTime: time,
 					...splitUpdates.right,
 					name: getElementNameWithSuffix(element.name, "right"),
+					// As above: the old group must not grow.
+					groupId: rightGroups?.get(element.groupId ?? ""),
 				},
 				newStickerId: createStickerInstanceId(),
 			}),
@@ -238,17 +248,19 @@ export function openGapInElements({
 	time,
 	duration,
 	fps,
+	rightGroups,
 }: {
 	elements: readonly TimelineElement[];
 	time: number;
 	duration: number;
 	fps: number;
+	rightGroups?: ReadonlyMap<string, string>;
 }): {
 	elements: TimelineElement[];
 	movedElements: number;
 	splitElements: number;
 } {
-	const pieces = splitElementsAtTime({ elements, time, fps });
+	const pieces = splitElementsAtTime({ elements, time, fps, rightGroups });
 	return {
 		elements: pieces.map(({ element, after }) =>
 			after ? { ...element, startTime: element.startTime + duration } : element

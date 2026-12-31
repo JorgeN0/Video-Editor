@@ -1,7 +1,15 @@
 import type { SelectedElement } from "./types";
 import type { TimelineElement, TimelineTrack } from "@/types/timeline";
-import { getTimelineElementDuration } from "@/lib/timeline";
-import { findOccupyingElement } from "@/lib/timeline-occupancy";
+import {
+	getTimelineElementDuration,
+	getTimelineElementEndTime,
+} from "@/lib/timeline";
+import { generateUUID } from "@/lib/utils";
+import {
+	findOccupyingElement,
+	getSeamToleranceSeconds,
+	startsAtOrAfter,
+} from "@/lib/timeline-occupancy";
 
 export function groupTimelineElements({
 	tracks,
@@ -52,33 +60,159 @@ export function ungroupTimelineElements({
 }
 
 /**
- * A groupId shared by exactly one media clip and its detached audio twin is
- * a timing link, not a user group: deleting the video must not take the
- * separated audio with it (QTL-008). Everything else deletes as a group.
+ * Ids of groups made by cutting `groupId` start with this. It is a short hash,
+ * so ids keep one length however often a clip is cut.
  */
-export function isSeparatedAudioPairGroup({
+function rightGroupPrefix({ groupId }: { groupId: string }): string {
+	let hash = 5381;
+	for (let index = 0; index < groupId.length; index += 1) {
+		hash = (Math.imul(hash, 33) ^ groupId.charCodeAt(index)) >>> 0;
+	}
+	return `${hash.toString(36)}~`;
+}
+
+/**
+ * The groupId for the right piece of a cut, so it stops being grouped with the
+ * left pieces. Right pieces of one action share an id: the first is linked by
+ * `splitWithIds` (what is being cut along with it), later ones join it. A piece
+ * cut on its own gets no group.
+ */
+export function resolveRightSplitGroupId({
 	tracks,
-	groupId,
+	element,
+	splitTime,
+	splitWithIds,
 }: {
 	tracks: TimelineTrack[];
-	groupId: string;
-}): boolean {
-	const members: Array<{ element: TimelineElement; trackType: string }> = [];
+	element: TimelineElement;
+	splitTime: number;
+	splitWithIds: readonly string[];
+}): string | undefined {
+	const { groupId } = element;
+	if (!groupId) return;
+
+	const prefix = rightGroupPrefix({ groupId });
+	const sibling = tracks
+		.flatMap((track) => track.elements)
+		.find(
+			(other) =>
+				other.startTime === splitTime && other.groupId?.startsWith(prefix)
+		);
+	if (sibling) return sibling.groupId;
+
+	const hasPartner = tracks.some(
+		(track) =>
+			!track.locked &&
+			track.elements.some(
+				(other) =>
+					other.id !== element.id &&
+					other.groupId === groupId &&
+					// Cut along with this one, or already wholly right of the cut.
+					(other.startTime >= splitTime ||
+						(splitWithIds.includes(other.id) &&
+							getTimelineElementEndTime({ element: other }) > splitTime))
+			)
+	);
+	return hasPartner ? `${prefix}${generateUUID()}` : undefined;
+}
+
+/**
+ * For an action that cuts several tracks at once: the new groupId of each
+ * group whose right-hand side gets two members or more. Made once, before any
+ * track is cut, so every right piece of a group gets the same id. An opened gap
+ * has `startTime` equal to `endTime`.
+ */
+export function planRightGroups({
+	tracks,
+	cutTrackIds,
+	startTime,
+	endTime,
+	fps,
+}: {
+	tracks: TimelineTrack[];
+	cutTrackIds: ReadonlySet<string>;
+	startTime: number;
+	endTime: number;
+	fps: number;
+}): Map<string, string> {
+	const tolerance = getSeamToleranceSeconds(fps);
+	const cutGroups = new Set<string>();
+	const rightCounts = new Map<string, number>();
 	for (const track of tracks) {
+		if (track.locked) continue;
 		for (const element of track.elements) {
-			if (element.groupId === groupId) {
-				members.push({ element, trackType: track.type });
+			const { groupId } = element;
+			if (!groupId) continue;
+			const after = startsAtOrAfter({
+				startTime: element.startTime,
+				time: endTime,
+				fps,
+			});
+			if (!after) {
+				const reachesPast =
+					getTimelineElementEndTime({ element }) - endTime > tolerance;
+				if (!(cutTrackIds.has(track.id) && reachesPast)) continue;
+				// A clip that only loses its head is not cut in two.
+				if (startTime - element.startTime > tolerance) cutGroups.add(groupId);
 			}
+			rightCounts.set(groupId, (rightCounts.get(groupId) ?? 0) + 1);
 		}
 	}
-	if (members.length !== 2) return false;
-	const [first, second] = members;
-	return (
-		first.element.type === "media" &&
-		second.element.type === "media" &&
-		first.element.mediaId === second.element.mediaId &&
-		(first.trackType === "audio") !== (second.trackType === "audio")
+	return new Map(
+		[...cutGroups]
+			.filter((groupId) => (rightCounts.get(groupId) ?? 0) > 1)
+			.map((groupId) => [
+				groupId,
+				`${rightGroupPrefix({ groupId })}${generateUUID()}`,
+			])
 	);
+}
+
+/**
+ * Moves whatever lies right of the cut into its group's new id, on every
+ * unlocked track, and drops an old group that is left with one member.
+ */
+export function applyRightGroups({
+	tracks,
+	rightGroups,
+	time,
+	fps,
+}: {
+	tracks: TimelineTrack[];
+	rightGroups: ReadonlyMap<string, string>;
+	time: number;
+	fps: number;
+}): TimelineTrack[] {
+	if (rightGroups.size === 0) return tracks;
+	const moved = tracks.map((track) =>
+		track.locked
+			? track
+			: {
+					...track,
+					elements: track.elements.map((element) => {
+						const groupId = rightGroups.get(element.groupId ?? "");
+						return groupId &&
+							startsAtOrAfter({ startTime: element.startTime, time, fps })
+							? { ...element, groupId }
+							: element;
+					}),
+				}
+	);
+
+	const counts = new Map<string, number>();
+	for (const { groupId } of moved.flatMap((track) => track.elements)) {
+		if (groupId) counts.set(groupId, (counts.get(groupId) ?? 0) + 1);
+	}
+	return moved.map((track) => ({
+		...track,
+		elements: track.elements.map((element) =>
+			element.groupId &&
+			rightGroups.has(element.groupId) &&
+			counts.get(element.groupId) === 1
+				? { ...element, groupId: undefined }
+				: element
+		),
+	}));
 }
 
 function collidesOnTrack({

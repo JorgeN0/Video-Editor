@@ -5,6 +5,7 @@ import {
 } from "@/lib/stickers/sticker-keyframes";
 import { MAX_STICKER_SPLIT_SAMPLES_PER_SEGMENT } from "@/lib/stickers/sticker-keyframe-slice";
 import { useProjectStore } from "@/stores/project-store";
+import { getTimelineSplitUpdates } from "@/stores/timeline/timeline-split-utils";
 import { clearAutoSaveTimer } from "@/stores/timeline/timeline-store-autosave";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 import type { TProject } from "@/types/project";
@@ -491,26 +492,32 @@ describe("sticker keyframes across timeline splits", () => {
 	});
 
 	it("keeps the split value at frame zero when the right clip rounds to zero frames", () => {
-		resetTimeline({
-			element: stickerElement({
-				duration: 0.04,
-				keyframes: {
-					x: [
-						keyframe({ id: "start", frame: 0, value: 5 }),
-						keyframe({ id: "end", frame: 1, value: 9 }),
-					],
-				},
-			}),
+		const element = stickerElement({
+			duration: 0.04,
+			keyframes: {
+				x: [
+					keyframe({ id: "start", frame: 0, value: 5 }),
+					keyframe({ id: "end", frame: 1, value: 9 }),
+				],
+			},
 		});
 
+		const { right } = getTimelineSplitUpdates({
+			element,
+			splitTime: 0.02,
+			fps: PROJECT_FPS,
+		});
+		const keyframes = (right as Partial<StickerElement>).keyframes;
+		expect(keyframes?.x?.map(({ frame, value }) => ({ frame, value }))).toEqual(
+			[{ frame: 0, value: 5 }]
+		);
+
+		// Both pieces would be under half a frame, so the editor makes no cut.
+		resetTimeline({ element });
 		useTimelineStore
 			.getState()
 			.splitElement(STICKER_TRACK_ID, "sticker-element", 0.02);
-		const right = stickerElements().find((element) => element.startTime > 0);
-
-		expect(
-			right?.keyframes?.x?.map(({ frame, value }) => ({ frame, value }))
-		).toEqual([{ frame: 0, value: 5 }]);
-		if (right) expectKeyframesInsideClip({ element: right });
+		expect(stickerElements()).toEqual([element]);
+		expect(useTimelineStore.getState().history).toHaveLength(0);
 	});
 });

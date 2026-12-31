@@ -9,7 +9,7 @@ import {
 	ProjectTimelineSettings,
 	resolveProjectTimelineSettings,
 } from "@/types/project";
-import { withBookmarkDetail } from "@/lib/timeline/bookmarks";
+import { findBookmarkTime, withBookmarkDetail } from "@/lib/timeline/bookmarks";
 import { CanvasSize, CanvasMode } from "@/types/editor";
 import {
 	getDefaultCanvasOption,
@@ -188,13 +188,11 @@ export const useProjectStore = create<ProjectStore>((set, get) => ({
 		let updatedBookmarks: number[];
 
 		// Check if already bookmarked
-		const bookmarkIndex = bookmarks.findIndex(
-			(bookmark) => Math.abs(bookmark - frameTime) < 0.001
-		);
+		const existing = findBookmarkTime({ bookmarks, time, fps });
 
-		if (bookmarkIndex !== -1) {
+		if (existing !== undefined) {
 			// Remove bookmark
-			updatedBookmarks = bookmarks.filter((_, i) => i !== bookmarkIndex);
+			updatedBookmarks = bookmarks.filter((bookmark) => bookmark !== existing);
 		} else {
 			// Add bookmark
 			updatedBookmarks = [...bookmarks, frameTime].sort((a, b) => a - b);
@@ -227,31 +225,24 @@ export const useProjectStore = create<ProjectStore>((set, get) => ({
 		const { activeProject } = get();
 		if (!activeProject || !activeProject.bookmarks) return false;
 
-		// Round time to the nearest frame
-		const fps = activeProject.fps || 30;
-		const frameTime = Math.round(time * fps) / fps;
-
-		return activeProject.bookmarks.some(
-			(bookmark) => Math.abs(bookmark - frameTime) < 0.001
-		);
+		const { bookmarks, fps } = activeProject;
+		return findBookmarkTime({ bookmarks, time, fps: fps || 30 }) !== undefined;
 	},
 
 	removeBookmark: async (time: number) => {
 		const { activeProject } = get();
 		if (!activeProject || !activeProject.bookmarks) return;
 
-		// Round time to the nearest frame
-		const fps = activeProject.fps || 30;
-		const frameTime = Math.round(time * fps) / fps;
+		const existing = findBookmarkTime({
+			bookmarks: activeProject.bookmarks,
+			time,
+			fps: activeProject.fps || 30,
+		});
+		if (existing === undefined) return;
 
 		const updatedBookmarks = activeProject.bookmarks.filter(
-			(bookmark) => Math.abs(bookmark - frameTime) >= 0.001
+			(bookmark) => bookmark !== existing
 		);
-
-		if (updatedBookmarks.length === activeProject.bookmarks.length) {
-			// No bookmark found to remove
-			return;
-		}
 
 		const updatedProject = {
 			...activeProject,
@@ -270,7 +261,7 @@ export const useProjectStore = create<ProjectStore>((set, get) => ({
 			handleStorageError(error, "Remove project bookmark", {
 				projectId: updatedProject.id,
 				projectName: updatedProject.name,
-				bookmarkTime: frameTime,
+				bookmarkTime: existing,
 				operation: "removeBookmark",
 			});
 		}

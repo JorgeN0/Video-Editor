@@ -256,7 +256,9 @@ describe("sticker-lab CLI handlers", () => {
 			dependencies({ discover })
 		);
 
-		expect(discover).toHaveBeenCalledWith({ rootPath: ROOT_PATH });
+		expect(discover).toHaveBeenCalledWith({
+			rootPath: path.resolve(ROOT_PATH),
+		});
 		expect(result).toMatchObject({
 			success: true,
 			data: {
@@ -293,7 +295,7 @@ describe("sticker-lab CLI handlers", () => {
 
 		expect(result.success).toBe(true);
 		expect(discover).toHaveBeenCalledWith({
-			rootPath: "/configured/Offcut Sticker Lab",
+			rootPath: path.resolve("/configured/Offcut Sticker Lab"),
 		});
 	});
 
@@ -325,11 +327,11 @@ describe("sticker-lab CLI handlers", () => {
 
 		expect(explicit).toMatchObject({
 			success: false,
-			error: expect.stringContaining("/missing/explicit-root"),
+			error: expect.stringContaining(path.resolve("/missing/explicit-root")),
 		});
 		expect(configured).toMatchObject({
 			success: false,
-			error: expect.stringContaining("/missing/configured-root"),
+			error: expect.stringContaining(path.resolve("/missing/configured-root")),
 		});
 		expect(explicit.error).toContain("ENOENT");
 	});

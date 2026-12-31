@@ -16,6 +16,9 @@ import {
 	readVisualFileSnapshot,
 	readVisualJsonFileSnapshot,
 } from "../capcut-e2e/visual-files.js";
+import { canCreateFileSymlinks } from "../../electron/__tests__/helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const temporaryDirectories: string[] = [];
 
@@ -52,7 +55,7 @@ describe("visual file-integrity snapshots", () => {
 		expect(snapshot.value).toEqual({ runId: "stable" });
 	});
 
-	it("rejects a visual file symlink", async () => {
+	symlinkIt("rejects a visual file symlink", async () => {
 		const directory = await createTemporaryDirectory();
 		const targetPath = join(directory, "target.png");
 		const linkedPath = join(directory, "linked.png");
@@ -91,7 +94,7 @@ describe("visual file-integrity snapshots", () => {
 		).rejects.toThrow("outside its allowed captures directory");
 
 		const linkedDirectory = join(capturesDirectory, "linked");
-		await symlink(outsideDirectory, linkedDirectory, "dir");
+		await symlink(outsideDirectory, linkedDirectory, "junction");
 		await expect(
 			describeVisualCapture({
 				capturesDirectory,

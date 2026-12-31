@@ -1,6 +1,6 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parseComposeManifest } from "../compose-manifest";
 import { renderResolvedComposeProject } from "../compose-render";
@@ -109,6 +109,23 @@ describe("compose render publication", () => {
 			})
 		).rejects.toThrow(/cannot replace an input asset/);
 	});
+
+	it.skipIf(process.platform !== "win32")(
+		// Only Windows treats differently-cased paths as the same file.
+		"does not replace an input that differs only by letter case",
+		async () => {
+			await expect(
+				renderResolvedComposeProject({
+					resolved: resolvedProject({
+						clipSource: resolve("/tmp/Source.MP4"),
+					}),
+					outputPath: resolve("/tmp/source.mp4"),
+					force: true,
+					signal: new AbortController().signal,
+				})
+			).rejects.toThrow(/cannot replace an input asset/);
+		}
+	);
 
 	it("rejects a staged output with the wrong frame rate", async () => {
 		const directory = await mkdtemp(

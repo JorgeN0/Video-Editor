@@ -110,10 +110,27 @@ async function afterPack(context: AfterPackContext): Promise<void> {
 	if (fs.existsSync(rceditPath)) {
 		process.stdout.write(`Using rcedit from: ${rceditPath}\n`);
 
+		// Without these, Task Manager and Windows' security prompts say "Electron".
+		const { appInfo } = context.packager;
+		const appDetails = [
+			...Object.entries({
+				ProductName: appInfo.productName,
+				FileDescription: appInfo.productName,
+				InternalName: appInfo.productName,
+				OriginalFilename: "Offcut.exe",
+				CompanyName: "Offcut contributors",
+				LegalCopyright: appInfo.copyright,
+			}).flatMap(([key, value]) => ["--set-version-string", key, value]),
+			"--set-file-version",
+			appInfo.version,
+			"--set-product-version",
+			appInfo.version,
+		];
+
 		return new Promise<void>((resolve, reject) => {
 			execFile(
 				rceditPath,
-				[exePath, "--set-icon", icoPath],
+				[exePath, "--set-icon", icoPath, ...appDetails],
 				{ windowsHide: true },
 				(error, stdout, stderr) => {
 					if (error) {

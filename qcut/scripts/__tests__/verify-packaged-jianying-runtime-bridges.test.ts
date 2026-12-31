@@ -127,6 +127,9 @@ async function createFixture({
 	return { distRoot, projectRoot, stagedRoot, packagedRoot };
 }
 
+// Mac-only packaging check: runs the macOS bridge executables.
+const posixIt = it.skipIf(process.platform === "win32");
+
 afterEach(async () => {
 	await Promise.all(
 		temporaryDirectories
@@ -136,41 +139,46 @@ afterEach(async () => {
 });
 
 describe("packaged Jianying runtime bridge verification", () => {
-	it("accepts all bridges when the transition bridge supports effects", async () => {
-		const fixture = await createFixture();
-		await expect(
-			verifyPackagedJianyingRuntimeBridges(fixture)
-		).resolves.toMatchObject({
-			transitionBridge: expect.stringContaining(
-				JIANYING_TRANSITION_BRIDGE_FILE_NAME
-			),
-			textBridge: expect.stringContaining(
-				JIANYING_TEXT_RUNTIME_BRIDGE_FILE_NAME
-			),
-			filterBridge: expect.stringContaining(
-				JIANYING_FILTER_LOCAL_BRIDGE_FILE_NAME
-			),
-			portraitAdjustmentHost: expect.stringContaining(
-				JIANYING_PORTRAIT_ADJUSTMENT_HOST_FILE_NAME
-			),
-			personCutoutBridge: expect.stringContaining(
-				JIANYING_PERSON_CUTOUT_BRIDGE_FILE_NAME
-			),
-			saliencyBridge: expect.stringContaining(
-				JIANYING_SALIENCY_BRIDGE_FILE_NAME
-			),
-			videoObjectBachBridge: expect.stringContaining(
-				VIDEO_OBJECT_BACH_BRIDGE_FILE_NAME
-			),
-			videoObjectCoreMLBridge: expect.stringContaining(
-				VIDEO_OBJECT_COREML_BRIDGE_FILE_NAME
-			),
-			deflickerHost: expect.stringContaining(JIANYING_DEFLICKER_HOST_FILE_NAME),
-			independentFilterHost: expect.stringContaining(INDEPENDENT_FILTER_HOST),
-			softGlowHost: expect.stringContaining(SOFT_GLOW_HOST),
-			fogCpuHost: expect.stringContaining(FOG_CPU_HOST),
-		});
-	});
+	posixIt(
+		"accepts all bridges when the transition bridge supports effects",
+		async () => {
+			const fixture = await createFixture();
+			await expect(
+				verifyPackagedJianyingRuntimeBridges(fixture)
+			).resolves.toMatchObject({
+				transitionBridge: expect.stringContaining(
+					JIANYING_TRANSITION_BRIDGE_FILE_NAME
+				),
+				textBridge: expect.stringContaining(
+					JIANYING_TEXT_RUNTIME_BRIDGE_FILE_NAME
+				),
+				filterBridge: expect.stringContaining(
+					JIANYING_FILTER_LOCAL_BRIDGE_FILE_NAME
+				),
+				portraitAdjustmentHost: expect.stringContaining(
+					JIANYING_PORTRAIT_ADJUSTMENT_HOST_FILE_NAME
+				),
+				personCutoutBridge: expect.stringContaining(
+					JIANYING_PERSON_CUTOUT_BRIDGE_FILE_NAME
+				),
+				saliencyBridge: expect.stringContaining(
+					JIANYING_SALIENCY_BRIDGE_FILE_NAME
+				),
+				videoObjectBachBridge: expect.stringContaining(
+					VIDEO_OBJECT_BACH_BRIDGE_FILE_NAME
+				),
+				videoObjectCoreMLBridge: expect.stringContaining(
+					VIDEO_OBJECT_COREML_BRIDGE_FILE_NAME
+				),
+				deflickerHost: expect.stringContaining(
+					JIANYING_DEFLICKER_HOST_FILE_NAME
+				),
+				independentFilterHost: expect.stringContaining(INDEPENDENT_FILTER_HOST),
+				softGlowHost: expect.stringContaining(SOFT_GLOW_HOST),
+				fogCpuHost: expect.stringContaining(FOG_CPU_HOST),
+			});
+		}
+	);
 
 	describe.each([
 		INDEPENDENT_FILTER_HOST,
@@ -215,43 +223,55 @@ describe("packaged Jianying runtime bridge verification", () => {
 		);
 	});
 
-	it("rejects a deflicker host without the audited execution route", async () => {
-		const fixture = await createFixture({
-			deflickerCapabilities: JIANYING_DEFLICKER_HOST_REQUIRED_MARKERS[0],
-		});
-		await expect(verifyPackagedJianyingRuntimeBridges(fixture)).rejects.toThrow(
-			JIANYING_DEFLICKER_HOST_REQUIRED_MARKERS[1]
-		);
-	});
+	posixIt(
+		"rejects a deflicker host without the audited execution route",
+		async () => {
+			const fixture = await createFixture({
+				deflickerCapabilities: JIANYING_DEFLICKER_HOST_REQUIRED_MARKERS[0],
+			});
+			await expect(
+				verifyPackagedJianyingRuntimeBridges(fixture)
+			).rejects.toThrow(JIANYING_DEFLICKER_HOST_REQUIRED_MARKERS[1]);
+		}
+	);
 
-	it("rejects a transition bridge built before effect rendering existed", async () => {
-		const fixture = await createFixture({
-			transitionUsage: "transition-video|text-frame",
-		});
-		await expect(verifyPackagedJianyingRuntimeBridges(fixture)).rejects.toThrow(
-			"required mode: effect-video"
-		);
-	});
+	posixIt(
+		"rejects a transition bridge built before effect rendering existed",
+		async () => {
+			const fixture = await createFixture({
+				transitionUsage: "transition-video|text-frame",
+			});
+			await expect(
+				verifyPackagedJianyingRuntimeBridges(fixture)
+			).rejects.toThrow("required mode: effect-video");
+		}
+	);
 
-	it("rejects a transition bridge that reads frames back without waiting for the engine", async () => {
-		const fixture = await createFixture({
-			transitionUsage: "transition-video|effect-video",
-		});
-		await expect(verifyPackagedJianyingRuntimeBridges(fixture)).rejects.toThrow(
-			"no transition-finish capability"
-		);
-	});
+	posixIt(
+		"rejects a transition bridge that reads frames back without waiting for the engine",
+		async () => {
+			const fixture = await createFixture({
+				transitionUsage: "transition-video|effect-video",
+			});
+			await expect(
+				verifyPackagedJianyingRuntimeBridges(fixture)
+			).rejects.toThrow("no transition-finish capability");
+		}
+	);
 
-	it("rejects a video-object bridge without the Alpha quality gate", async () => {
-		const fixture = await createFixture({
-			saliencyCapabilities: "video-object-general-seg-v1",
-		});
-		await expect(verifyPackagedJianyingRuntimeBridges(fixture)).rejects.toThrow(
-			"video-object Alpha quality gate"
-		);
-	});
+	posixIt(
+		"rejects a video-object bridge without the Alpha quality gate",
+		async () => {
+			const fixture = await createFixture({
+				saliencyCapabilities: "video-object-general-seg-v1",
+			});
+			await expect(
+				verifyPackagedJianyingRuntimeBridges(fixture)
+			).rejects.toThrow("video-object Alpha quality gate");
+		}
+	);
 
-	it("rejects a stale same-model CoreML bridge", async () => {
+	posixIt("rejects a stale same-model CoreML bridge", async () => {
 		const fixture = await createFixture({
 			videoObjectCoreMLCapabilities: "video-object-alpha-quality-v1",
 		});
@@ -260,35 +280,45 @@ describe("packaged Jianying runtime bridge verification", () => {
 		);
 	});
 
-	it("rejects a Bach bridge without every audited runtime pin", async () => {
-		const fixture = await createFixture({
-			videoObjectBachCapabilities:
-				"video-object-jianying-bach-v2-exact-d634-v1 TEMattingBlendEffectV2-vendor-exact D6342ECD-5432-33F0-A2AD-0C28F5699994",
-		});
-		await expect(verifyPackagedJianyingRuntimeBridges(fixture)).rejects.toThrow(
-			"missing audited capability"
-		);
-	});
+	posixIt(
+		"rejects a Bach bridge without every audited runtime pin",
+		async () => {
+			const fixture = await createFixture({
+				videoObjectBachCapabilities:
+					"video-object-jianying-bach-v2-exact-d634-v1 TEMattingBlendEffectV2-vendor-exact D6342ECD-5432-33F0-A2AD-0C28F5699994",
+			});
+			await expect(
+				verifyPackagedJianyingRuntimeBridges(fixture)
+			).rejects.toThrow("missing audited capability");
+		}
+	);
 
-	it("rejects a Bach bridge without the pinned dependency closure", async () => {
-		const fixture = await createFixture({
-			videoObjectBachCapabilities:
-				VIDEO_OBJECT_BACH_BRIDGE_REQUIRED_MARKERS.filter(
-					(marker) => !marker.startsWith("jianying-runtime-framework-closure-")
-				).join(" "),
-		});
-		await expect(verifyPackagedJianyingRuntimeBridges(fixture)).rejects.toThrow(
-			"missing audited capability"
-		);
-	});
+	posixIt(
+		"rejects a Bach bridge without the pinned dependency closure",
+		async () => {
+			const fixture = await createFixture({
+				videoObjectBachCapabilities:
+					VIDEO_OBJECT_BACH_BRIDGE_REQUIRED_MARKERS.filter(
+						(marker) =>
+							!marker.startsWith("jianying-runtime-framework-closure-")
+					).join(" "),
+			});
+			await expect(
+				verifyPackagedJianyingRuntimeBridges(fixture)
+			).rejects.toThrow("missing audited capability");
+		}
+	);
 
-	it("rejects a person bridge that still claims full native Metal blending", async () => {
-		const fixture = await createFixture({
-			personCutoutCapabilities:
-				"TEMattingBlendEffectV2-native-metal Vision-person-fusion-v1",
-		});
-		await expect(verifyPackagedJianyingRuntimeBridges(fixture)).rejects.toThrow(
-			"native Metal canary validation"
-		);
-	});
+	posixIt(
+		"rejects a person bridge that still claims full native Metal blending",
+		async () => {
+			const fixture = await createFixture({
+				personCutoutCapabilities:
+					"TEMattingBlendEffectV2-native-metal Vision-person-fusion-v1",
+			});
+			await expect(
+				verifyPackagedJianyingRuntimeBridges(fixture)
+			).rejects.toThrow("native Metal canary validation");
+		}
+	);
 });

@@ -36,6 +36,7 @@ import { getFileType, useMediaStore } from "@/stores/media/media-store";
 import { useMediaPanelStore } from "@/components/editor/media-panel/store";
 import { usePtyTerminalStore } from "@/stores/pty-terminal-store";
 import { useCloudTaskStore } from "@/stores/cloud-task-store";
+import { pasteClipAttributes } from "@/lib/timeline/edit-commands";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 import { useSceneStore } from "@/stores/timeline/scene-store";
 import { getPlayheadTime } from "@/stores/editor/playback-store";
@@ -706,7 +707,11 @@ function TimelineElementComponent({
 			toast.error("Copy clip attributes first");
 			return;
 		}
-		updateMediaElement(track.id, element.id, attributes);
+		pasteClipAttributes({
+			trackId: track.id,
+			elementId: element.id,
+			attributes,
+		});
 		toast.success("Clip attributes pasted");
 	};
 
@@ -727,7 +732,11 @@ function TimelineElementComponent({
 			toast.error("Clip preset is no longer available");
 			return;
 		}
-		updateMediaElement(track.id, element.id, preset.attributes);
+		pasteClipAttributes({
+			trackId: track.id,
+			elementId: element.id,
+			attributes: preset.attributes,
+		});
 		toast.success(`Applied ${preset.name}`);
 	};
 

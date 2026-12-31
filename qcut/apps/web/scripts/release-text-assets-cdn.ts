@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { S3Client } from "@aws-sdk/client-s3";
@@ -880,7 +880,12 @@ async function runArchiveCommand({
 	args: string[];
 	command: string;
 }): Promise<void> {
-	await execFileAsync(command, args, { maxBuffer: 1024 * 1024 });
+	const [flags, archivePath, ...rest] = args;
+	// GNU tar reads "C:\..." as a remote host, so pass a bare archive name.
+	await execFileAsync(command, [flags, basename(archivePath), ...rest], {
+		cwd: dirname(archivePath),
+		maxBuffer: 1024 * 1024,
+	});
 }
 
 function emptyUploadSummary({

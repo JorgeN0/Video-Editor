@@ -9,6 +9,7 @@ import {
 } from "vitest";
 import { VoiceoverError } from "@/lib/audio/voiceover-recorder";
 import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { useShuttleStore } from "@/stores/editor/shuttle-store";
 import { useVoiceoverStore } from "@/stores/editor/voiceover-store";
 import { useMediaStore } from "@/stores/media/media-store";
 import type { MediaItem } from "@/stores/media/media-store-types";
@@ -19,11 +20,18 @@ const recorder = vi.hoisted(() => ({
 	start: vi.fn(),
 	stop: vi.fn(),
 	cancel: vi.fn(),
+	options: {} as { onDisconnect?: () => void },
 }));
+const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
+
+vi.mock("sonner", () => ({ toast }));
 
 vi.mock("@/lib/audio/voiceover-recorder", async (importOriginal) => ({
 	...(await importOriginal<typeof import("@/lib/audio/voiceover-recorder")>()),
-	createVoiceoverRecorder: () => recorder,
+	createVoiceoverRecorder: (options: { onDisconnect?: () => void }) => {
+		recorder.options = options;
+		return recorder;
+	},
 }));
 
 vi.mock("@/lib/media/media-processing", () => ({
@@ -96,6 +104,8 @@ beforeEach(() => {
 		muted: false,
 		volume: 0.8,
 		isPlaying: false,
+		speed: 1,
+		loopEnabled: false,
 	});
 	useVoiceoverStore.setState({ playProjectSound: false, error: null });
 });
@@ -176,6 +186,84 @@ describe("voice-over store", () => {
 		expect(addMediaItem).not.toHaveBeenCalled();
 		expect(usePlaybackStore.getState().muted).toBe(false);
 		expect(useVoiceoverStore.getState().status).toBe("idle");
+	});
+
+	it("keeps the take and says so when the microphone disconnects", async () => {
+		await startRecording();
+		recorder.options.onDisconnect?.();
+		await vi.advanceTimersByTimeAsync(0);
+
+		expect(useVoiceoverStore.getState().status).toBe("idle");
+		expect(audioTracks()[0].elements[0]).toMatchObject({ startTime: 5 });
+		expect(toast.error).toHaveBeenCalledWith(
+			expect.stringContaining("disconnected")
+		);
+	});
+
+	it("stops a reverse shuttle before the countdown", async () => {
+		useShuttleStore.getState().backward();
+		await startRecording();
+
+		expect(useShuttleStore.getState().rate).toBe(0);
+		await useVoiceoverStore.getState().finish();
+		expect(audioTracks()[0].elements[0].startTime).toBe(5);
+	});
+
+	it.each([
+		"finish",
+		"cancel",
+		"error",
+		"project switch",
+	])("records at 1x without loop and restores both on %s", async (exit) => {
+		usePlaybackStore.setState({ speed: 2, loopEnabled: true });
+		await startRecording();
+		expect(usePlaybackStore.getState()).toMatchObject({
+			speed: 1,
+			loopEnabled: false,
+		});
+
+		if (exit === "error") {
+			recorder.stop.mockRejectedValue(new VoiceoverError("failed"));
+		}
+		if (exit === "cancel") useVoiceoverStore.getState().cancel();
+		else if (exit === "project switch") {
+			useProjectStore.setState({ activeProject: null });
+		} else await useVoiceoverStore.getState().finish();
+
+		expect(usePlaybackStore.getState()).toMatchObject({
+			speed: 2,
+			loopEnabled: true,
+		});
+	});
+
+	it.each([
+		"stopping",
+		"processing",
+	])("says the take was not saved when the project closes while %s", async (when) => {
+		await startRecording();
+		const finished = useVoiceoverStore.getState().finish();
+		if (when === "processing") await Promise.resolve();
+		useProjectStore.setState({ activeProject: null });
+		await finished;
+
+		expect(addMediaItem).not.toHaveBeenCalled();
+		expect(toast.error).toHaveBeenCalledWith(
+			expect.stringContaining("not saved")
+		);
+	});
+
+	it("says the take was not placed when the project closes while saving", async () => {
+		addMediaItem.mockImplementationOnce(async () => {
+			useProjectStore.setState({ activeProject: null });
+			return "take";
+		});
+		await startRecording();
+		await useVoiceoverStore.getState().finish();
+
+		expect(toast.error).toHaveBeenCalledWith(
+			expect.stringContaining("not added to the timeline")
+		);
+		expect(audioTracks()).toHaveLength(0);
 	});
 
 	it("reports a denied microphone and leaves playback alone", async () => {

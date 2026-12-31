@@ -267,7 +267,7 @@ describe("private cover layout preparation", () => {
 			})
 		).rejects.toThrow("Duplicate");
 		await mkdir(input.packageRoot);
-		await symlink(input.root, path.join(input.packageRoot, "789"));
+		await symlink(input.root, path.join(input.packageRoot, "789"), "junction");
 		await expect(retainCoverLayoutWordArt(request)).rejects.toThrow(
 			"Symlinked"
 		);

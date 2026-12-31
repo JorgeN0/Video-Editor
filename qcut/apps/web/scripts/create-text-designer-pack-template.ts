@@ -454,8 +454,10 @@ export async function createTextDesignerPackTemplateArchive({
 	const fileCount = await countFiles({ dir: resolvedOutDir });
 	await execFileAsync(
 		command,
-		["-czf", resolvedArchivePath, "-C", outDir, "."],
+		["-czf", basename(resolvedArchivePath), "-C", resolvedOutDir, "."],
 		{
+			// GNU tar reads "C:\..." as a remote host, so pass a bare archive name.
+			cwd: dirname(resolvedArchivePath),
 			maxBuffer: 1024 * 1024,
 		}
 	);

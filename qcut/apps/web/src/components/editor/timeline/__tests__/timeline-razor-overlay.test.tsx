@@ -63,6 +63,32 @@ describe("razor tool", () => {
 		expect(elementCount("b")).toBe(1);
 	});
 
+	it("leaves the right piece ungrouped when one selected member is cut", () => {
+		const overlay = renderOverlay();
+		const grouped = useTimelineStore.getState()._tracks.map((track) => ({
+			...track,
+			elements: track.elements.map((element) => ({
+				...element,
+				groupId: "g",
+			})),
+		}));
+		useTimelineStore.getState().restoreTracks(grouped);
+		useTimelineStore.setState({
+			selectedElements: ["a", "b"].map((id) => ({
+				trackId: id,
+				elementId: `${id}1`,
+			})),
+		});
+
+		fireEvent.click(overlay, { clientX: 350, detail: 1 });
+
+		const groupIds = useTimelineStore
+			.getState()
+			._tracks.find((track) => track.id === "a")
+			?.elements.map((element) => element.groupId);
+		expect(groupIds).toEqual(["g", undefined]);
+	});
+
 	it("cuts every track with Shift held", () => {
 		fireEvent.click(renderOverlay(), {
 			clientX: 350,

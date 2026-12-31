@@ -24,6 +24,10 @@ import {
 	assertPortraitAuditIdentityUnchanged,
 	finalizePortraitAuditAcceptance,
 } from "./jianying-portrait-session-process";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
+
+const describePosix = describe.skipIf(process.platform === "win32");
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const times = Array.from({ length: 10 }, (_value, index) => 2 + index / 30);
 const frames = times.map(
@@ -291,122 +295,119 @@ describe("portrait session regression plan", () => {
 	});
 });
 
-describe.skipIf(process.platform === "win32")(
-	"bounded portrait worker (CPU only)",
-	() => {
-		it("does not signal a process group after confirming it is gone", async () => {
-			const kill = vi.spyOn(process, "kill").mockImplementation(() => {
-				throw Object.assign(new Error("No such process"), { code: "ESRCH" });
-			});
-			try {
-				const result = await runBoundedPortraitWorker({
-					command: process.execPath,
-					args: ["-e", "process.exit(0)"],
-					timeoutMs: 2000,
-				});
-				expect(result.processGroupGone).toBe(true);
-				expect(kill.mock.calls.every(([, signal]) => signal === 0)).toBe(true);
-			} finally {
-				kill.mockRestore();
-			}
+describePosix("bounded portrait worker (CPU only)", () => {
+	it("does not signal a process group after confirming it is gone", async () => {
+		const kill = vi.spyOn(process, "kill").mockImplementation(() => {
+			throw Object.assign(new Error("No such process"), { code: "ESRCH" });
 		});
-		it("collects output and confirms normal process cleanup", async () => {
+		try {
 			const result = await runBoundedPortraitWorker({
 				command: process.execPath,
-				args: ["-e", "console.log('ok')"],
+				args: ["-e", "process.exit(0)"],
 				timeoutMs: 2000,
-				graceMs: 30,
 			});
-			expect(result).toMatchObject({
-				code: 0,
-				reason: null,
-				processGroupGone: true,
-			});
-			expect(result.stdout).toContain("ok");
+			expect(result.processGroupGone).toBe(true);
+			expect(kill.mock.calls.every(([, signal]) => signal === 0)).toBe(true);
+		} finally {
+			kill.mockRestore();
+		}
+	});
+	it("collects output and confirms normal process cleanup", async () => {
+		const result = await runBoundedPortraitWorker({
+			command: process.execPath,
+			args: ["-e", "console.log('ok')"],
+			timeoutMs: 2000,
+			graceMs: 30,
 		});
-		it("times out and SIGKILLs a worker that ignores SIGTERM", async () => {
-			const result = await runBoundedPortraitWorker({
-				command: process.execPath,
-				args: ["-e", "process.on('SIGTERM',()=>{}); setInterval(()=>{},1000)"],
-				timeoutMs: 200,
-				graceMs: 30,
-			});
-			expect(result).toMatchObject({
-				reason: "timeout",
-				processGroupGone: true,
-			});
-			expect(result.elapsedMs).toBeLessThan(2000);
+		expect(result).toMatchObject({
+			code: 0,
+			reason: null,
+			processGroupGone: true,
 		});
-		it("kills owned grandchildren even when the worker exits normally", async () => {
-			const code =
-				"const {spawn}=require('node:child_process'); const c=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:'ignore'}); c.unref(); console.log(c.pid)";
-			const result = await runBoundedPortraitWorker({
+		expect(result.stdout).toContain("ok");
+	});
+	it("times out and SIGKILLs a worker that ignores SIGTERM", async () => {
+		const result = await runBoundedPortraitWorker({
+			command: process.execPath,
+			args: ["-e", "process.on('SIGTERM',()=>{}); setInterval(()=>{},1000)"],
+			timeoutMs: 200,
+			graceMs: 30,
+		});
+		expect(result).toMatchObject({
+			reason: "timeout",
+			processGroupGone: true,
+		});
+		expect(result.elapsedMs).toBeLessThan(2000);
+	});
+	it("kills owned grandchildren even when the worker exits normally", async () => {
+		const code =
+			"const {spawn}=require('node:child_process'); const c=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:'ignore'}); c.unref(); console.log(c.pid)";
+		const result = await runBoundedPortraitWorker({
+			command: process.execPath,
+			args: ["-e", code],
+			timeoutMs: 2000,
+			graceMs: 30,
+		});
+		expect(result).toMatchObject({ code: 0, processGroupGone: true });
+		expect(portraitProcessGroupExists({ pid: result.pid })).toBe(false);
+	});
+	it("cancels after a marker split across chunks and does not wait for the deadline", async () => {
+		const result = await runBoundedPortraitWorker({
+			command: process.execPath,
+			args: [
+				"-e",
+				"process.stdout.write('REA'); setTimeout(()=>console.log('DY'),20); setInterval(()=>{},1000)",
+			],
+			timeoutMs: 2000,
+			graceMs: 30,
+			abortMarker: "READY",
+		});
+		expect(result).toMatchObject({
+			reason: "abort-marker",
+			processGroupGone: true,
+		});
+		expect(result.elapsedMs).toBeLessThan(1500);
+	});
+	it("supports caller cancellation and rejects pre-cancelled launches", async () => {
+		const controller = new AbortController();
+		const promise = runBoundedPortraitWorker({
+			command: process.execPath,
+			args: ["-e", "setInterval(()=>{},1000)"],
+			timeoutMs: 2000,
+			graceMs: 30,
+			signal: controller.signal,
+		});
+		controller.abort();
+		expect(await promise).toMatchObject({
+			reason: "cancelled",
+			processGroupGone: true,
+		});
+		await expect(
+			runBoundedPortraitWorker({
 				command: process.execPath,
-				args: ["-e", code],
+				args: [],
 				timeoutMs: 2000,
-				graceMs: 30,
-			});
-			expect(result).toMatchObject({ code: 0, processGroupGone: true });
-			expect(portraitProcessGroupExists({ pid: result.pid })).toBe(false);
-		});
-		it("cancels after a marker split across chunks and does not wait for the deadline", async () => {
-			const result = await runBoundedPortraitWorker({
-				command: process.execPath,
-				args: [
-					"-e",
-					"process.stdout.write('REA'); setTimeout(()=>console.log('DY'),20); setInterval(()=>{},1000)",
-				],
-				timeoutMs: 2000,
-				graceMs: 30,
-				abortMarker: "READY",
-			});
-			expect(result).toMatchObject({
-				reason: "abort-marker",
-				processGroupGone: true,
-			});
-			expect(result.elapsedMs).toBeLessThan(1500);
-		});
-		it("supports caller cancellation and rejects pre-cancelled launches", async () => {
-			const controller = new AbortController();
-			const promise = runBoundedPortraitWorker({
-				command: process.execPath,
-				args: ["-e", "setInterval(()=>{},1000)"],
-				timeoutMs: 2000,
-				graceMs: 30,
 				signal: controller.signal,
-			});
-			controller.abort();
-			expect(await promise).toMatchObject({
-				reason: "cancelled",
-				processGroupGone: true,
-			});
-			await expect(
-				runBoundedPortraitWorker({
-					command: process.execPath,
-					args: [],
-					timeoutMs: 2000,
-					signal: controller.signal,
-				})
-			).rejects.toThrow("Cancelled before");
-		});
-		it("rejects invalid bounds and spawn failures without leaving timers", async () => {
-			await expect(
-				runBoundedPortraitWorker({
-					command: process.execPath,
-					args: [],
-					timeoutMs: Number.NaN,
-				})
-			).rejects.toThrow("Invalid worker deadline");
-			await expect(
-				runBoundedPortraitWorker({
-					command: "/nonexistent/qcut-session-worker",
-					args: [],
-					timeoutMs: 2000,
-				})
-			).rejects.toThrow();
-		});
-	}
-);
+			})
+		).rejects.toThrow("Cancelled before");
+	});
+	it("rejects invalid bounds and spawn failures without leaving timers", async () => {
+		await expect(
+			runBoundedPortraitWorker({
+				command: process.execPath,
+				args: [],
+				timeoutMs: Number.NaN,
+			})
+		).rejects.toThrow("Invalid worker deadline");
+		await expect(
+			runBoundedPortraitWorker({
+				command: "/nonexistent/qcut-session-worker",
+				args: [],
+				timeoutMs: 2000,
+			})
+		).rejects.toThrow();
+	});
+});
 
 describe("immutable portrait audit identity", () => {
 	it.each([
@@ -497,27 +498,30 @@ describe("immutable portrait audit identity", () => {
 			await rm(directory, { recursive: true, force: true });
 		}
 	});
-	it("rejects symlink retargeting even when file bytes are identical", async () => {
-		const directory = await mkdtemp(
-			path.join(os.tmpdir(), "portrait-identity-")
-		);
-		try {
-			const first = path.join(directory, "first");
-			const second = path.join(directory, "second");
-			const link = path.join(directory, "current");
-			await writeFile(first, "same");
-			await writeFile(second, "same");
-			await symlink(first, link);
-			const before = await fingerprintPortraitAuditFiles({ paths: [link] });
-			await unlink(link);
-			await symlink(second, link);
-			const after = await fingerprintPortraitAuditFiles({ paths: [link] });
-			expect(before[0].sha256).toBe(after[0].sha256);
-			expect(() =>
-				assertPortraitAuditIdentityUnchanged({ before, after })
-			).toThrow("identity changed");
-		} finally {
-			await rm(directory, { recursive: true, force: true });
+	symlinkIt(
+		"rejects symlink retargeting even when file bytes are identical",
+		async () => {
+			const directory = await mkdtemp(
+				path.join(os.tmpdir(), "portrait-identity-")
+			);
+			try {
+				const first = path.join(directory, "first");
+				const second = path.join(directory, "second");
+				const link = path.join(directory, "current");
+				await writeFile(first, "same");
+				await writeFile(second, "same");
+				await symlink(first, link);
+				const before = await fingerprintPortraitAuditFiles({ paths: [link] });
+				await unlink(link);
+				await symlink(second, link);
+				const after = await fingerprintPortraitAuditFiles({ paths: [link] });
+				expect(before[0].sha256).toBe(after[0].sha256);
+				expect(() =>
+					assertPortraitAuditIdentityUnchanged({ before, after })
+				).toThrow("identity changed");
+			} finally {
+				await rm(directory, { recursive: true, force: true });
+			}
 		}
-	});
+	);
 });

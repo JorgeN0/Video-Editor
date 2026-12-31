@@ -1,6 +1,6 @@
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 import {
 	handlePortraitFilter,
@@ -57,7 +57,7 @@ describe("portrait-filter CLI", () => {
 		expect(args.join(" ")).toContain("hqdn3d=");
 		expect(args.join(" ")).toContain("lut3d=file=");
 		expect(args).toContain("0:a?");
-		expect(args.at(-1)).toBe("/project/filtered.mp4");
+		expect(args.at(-1)).toBe(resolve("/project", "filtered.mp4"));
 	});
 
 	test("renders and verifies a filtered MP4", async () => {

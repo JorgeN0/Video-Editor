@@ -21,16 +21,23 @@ const FIT_END_PADDING_PX = 48;
 const roundToFrame = ({ time, fps }: { time: number; fps: number }) =>
 	Math.round(time * fps) / fps;
 
-/** True when a cut at `time` leaves a piece on both sides. */
+/**
+ * True when a cut at `time` leaves a piece on both sides. With `fps`, each
+ * piece must be at least half a frame, so rounding noise on an edge is no cut.
+ */
 export function isInsideClip({
 	element,
 	time,
+	fps,
 }: {
 	element: TimelineElement;
 	time: number;
+	fps?: number;
 }): boolean {
+	const shortest = fps ? 0.5 / fps : Number.MIN_VALUE;
 	return (
-		time > element.startTime && time < getTimelineElementEndTime({ element })
+		time - element.startTime >= shortest &&
+		getTimelineElementEndTime({ element }) - time >= shortest
 	);
 }
 
@@ -67,28 +74,30 @@ export function resolveRazorTime({
 				playheadTime,
 				bookmarks,
 				excludeElementId: element.id,
-			}).filter((point) => isInsideClip({ element, time: point.time })),
+			}).filter((point) => isInsideClip({ element, time: point.time, fps })),
 			zoomLevel,
 		});
 		if (snapPoint) return snappedTime;
 	}
 	const frameTime = roundToFrame({ time: pointerTime, fps });
-	return isInsideClip({ element, time: frameTime }) ? frameTime : null;
+	return isInsideClip({ element, time: frameTime, fps }) ? frameTime : null;
 }
 
 /** Every clip on an unlocked track that a cut at `time` would divide. */
 export function findClipsAtTime({
 	tracks,
 	time,
+	fps,
 }: {
 	tracks: TimelineTrack[];
 	time: number;
+	fps?: number;
 }): Array<{ trackId: string; elementId: string }> {
 	return tracks
 		.filter((track) => !track.locked)
 		.flatMap((track) =>
 			track.elements
-				.filter((element) => isInsideClip({ element, time }))
+				.filter((element) => isInsideClip({ element, time, fps }))
 				.map((element) => ({ trackId: track.id, elementId: element.id }))
 		);
 }

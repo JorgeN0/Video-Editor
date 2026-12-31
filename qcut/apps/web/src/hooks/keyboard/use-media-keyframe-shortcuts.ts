@@ -69,15 +69,21 @@ export function useMediaKeyframeShortcuts({
 					fallback: existing?.easing ?? "linear",
 				}),
 			};
-			updateMediaElement(trackId, element.id, {
-				keyframes: {
-					...element.keyframes,
-					[keyframeProperty]: upsertMediaKeyframe({
-						keyframes,
-						keyframe,
-					}),
-				},
-			});
+			// An identical keyframe would still cost an undo step and the redo stack.
+			const unchanged =
+				existing?.value === keyframe.value &&
+				existing.easing === keyframe.easing;
+			if (!unchanged) {
+				updateMediaElement(trackId, element.id, {
+					keyframes: {
+						...element.keyframes,
+						[keyframeProperty]: upsertMediaKeyframe({
+							keyframes,
+							keyframe,
+						}),
+					},
+				});
+			}
 
 			if (command !== "edit-value") return;
 			requestAnimationFrame(() => {

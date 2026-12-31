@@ -23,6 +23,8 @@ import {
 } from "./capcut-e2e-gui-fixture.js";
 import { writeRootDraftIds } from "./capcut-e2e-gui-store-fixture.js";
 
+const describePosix = describe.skipIf(process.platform === "win32");
+
 afterEach(cleanupGuiFixtures);
 
 const FULL_DURATION = 6_000_000;
@@ -158,7 +160,8 @@ async function verifyHarnessPhase({
 	});
 }
 
-describe("CapCut GUI installed-draft verification", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut GUI installed-draft verification", () => {
 	it("proves exact source/target directories, relative paths, bytes, and hashes", async () => {
 		const harness = await createInstalledDraftHarness();
 		const result = await verifyHarnessPhase({
@@ -278,7 +281,8 @@ describe("CapCut GUI installed-draft verification", () => {
 	});
 });
 
-describe("CapCut GUI cross-case draft boundaries", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut GUI cross-case draft boundaries", () => {
 	it("rejects mutation of a non-current draft after any GUI step", async () => {
 		const harness = await createInstalledDraftHarness();
 		const dissolve = harness.plannedBundles.find(
@@ -361,7 +365,8 @@ describe("CapCut GUI cross-case draft boundaries", () => {
 	});
 });
 
-describe("CapCut GUI saved/reopened semantic verification", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut GUI saved/reopened semantic verification", () => {
 	it("verifies every active content mirror with existing case invariants", async () => {
 		const harness = await createInstalledDraftHarness({ caseId: "dissolve" });
 		const draftDirectory = join(

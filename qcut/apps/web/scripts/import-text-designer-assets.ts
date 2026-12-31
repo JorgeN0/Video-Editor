@@ -9,7 +9,7 @@ import {
 	writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import type {
@@ -316,9 +316,17 @@ export async function extractTextDesignerAssetPackArchive({
 	});
 	validateTextDesignerPackArchiveEntries({ entries });
 	await mkdir(packDir, { recursive: true });
-	await execFileAsync(command, ["-xzf", archivePath, "-C", packDir], {
-		maxBuffer: 1024 * 1024,
-	});
+	await execFileAsync(
+		command,
+		[
+			"-xzf",
+			basename(archivePath),
+			"-C",
+			// GNU tar unescapes backslashes here ("\n" in a path), so use "/".
+			resolve(packDir).split(sep).join("/"),
+		],
+		{ cwd: dirname(resolve(archivePath)), maxBuffer: 1024 * 1024 }
+	);
 	return {
 		fileCount: entries.filter((entry) => !entry.endsWith("/")).length,
 		manifestPath: join(packDir, DESIGNER_MANIFEST_FILE),
@@ -334,9 +342,12 @@ async function listTextDesignerPackArchiveEntries({
 	archivePath: string;
 	command: string;
 }): Promise<string[]> {
-	const { stdout } = await execFileAsync(command, ["-tzf", archivePath], {
-		maxBuffer: 1024 * 1024,
-	});
+	// GNU tar reads "C:\..." as a remote host, so pass a bare archive name.
+	const { stdout } = await execFileAsync(
+		command,
+		["-tzf", basename(archivePath)],
+		{ cwd: dirname(resolve(archivePath)), maxBuffer: 1024 * 1024 }
+	);
 	return stdout
 		.split(/\r?\n/)
 		.map((entry) => entry.trim())

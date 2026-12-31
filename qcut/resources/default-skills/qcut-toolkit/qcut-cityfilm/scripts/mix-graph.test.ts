@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import {
 	assertLabelsConsumed,
@@ -87,11 +88,11 @@ describe("qcut-cityfilm mix graph", () => {
 		const graph = buildMixGraph({ plan });
 
 		expect(graph.inputs).toEqual([
-			"/assets/melbourne/music/dawn-bed.mp3",
-			"/assets/melbourne/music/night-bed.mp3",
-			"/assets/melbourne/vo/vo-zh-t01.mp3",
-			"/assets/melbourne/vo/vo-zh-t02.mp3",
-			"/assets/melbourne/vo/vo-zh-t03.mp3",
+			join("/assets/melbourne", "music", "dawn-bed.mp3"),
+			join("/assets/melbourne", "music", "night-bed.mp3"),
+			join("/assets/melbourne", "vo", "vo-zh-t01.mp3"),
+			join("/assets/melbourne", "vo", "vo-zh-t02.mp3"),
+			join("/assets/melbourne", "vo", "vo-zh-t03.mp3"),
 		]);
 		expect(graph.maps).toEqual(["0:v", "[aout]"]);
 
@@ -238,7 +239,7 @@ describe("qcut-cityfilm mix graph", () => {
 	test("resolves VO filenames with the vo.ts naming rule", () => {
 		expect(
 			resolveVoFile({ assetsDir: "/a", language: "en", cueId: "t04" })
-		).toBe("/a/vo/vo-en-t04.mp3");
+		).toBe(join("/a", "vo", "vo-en-t04.mp3"));
 	});
 });
 

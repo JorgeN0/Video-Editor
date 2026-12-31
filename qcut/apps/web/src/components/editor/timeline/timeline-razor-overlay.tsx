@@ -41,7 +41,10 @@ export function TimelineRazorOverlay({
 		// A click made with the keyboard has no pointer position: cut at the
 		// playhead, like the split button does.
 		if (event.type === "click" && event.detail === 0) {
-			return isInsideClip({ element, time: currentTime }) ? currentTime : null;
+			const fps = useProjectStore.getState().activeProject?.fps ?? DEFAULT_FPS;
+			return isInsideClip({ element, time: currentTime, fps })
+				? currentTime
+				: null;
 		}
 		const { left, width } = event.currentTarget.getBoundingClientRect();
 		if (width <= 0) return null;
@@ -69,7 +72,10 @@ export function TimelineRazorOverlay({
 			splitAllTracksAt({ time });
 			return;
 		}
-		useTimelineStore.getState().splitElement(track.id, element.id, time);
+		// The razor cuts this clip alone, even when its whole group is selected.
+		useTimelineStore
+			.getState()
+			.splitElement(track.id, element.id, time, true, []);
 	};
 
 	return (

@@ -29,6 +29,8 @@ import {
 	writeStepEvidenceFiles,
 } from "./capcut-e2e-gui-store-fixture.js";
 
+const describePosix = describe.skipIf(process.platform === "win32");
+
 afterEach(cleanupGuiFixtures);
 
 async function createEvidenceHarness({
@@ -103,7 +105,8 @@ function createCurrentDraftInstaller({ fixture }: { fixture: GuiFixture }) {
 	};
 }
 
-describe("CapCut GUI immutable evidence records", () => {
+// Mac-only GUI regression tooling: requires a POSIX UID.
+describePosix("CapCut GUI immutable evidence records", () => {
 	it("records same-FD snapshot identity and SHA-256 in the result", async () => {
 		const harness = await createEvidenceHarness({});
 		const content = "captured evidence is not visual verification";

@@ -16,6 +16,7 @@ import {
 import { useProjectStore } from "@/stores/project-store";
 import type { AudioMixAutomation, TimelineTrack } from "@/types/timeline";
 import { openGapInElements } from "./timeline-collision-utils";
+import { applyRightGroups, planRightGroups } from "./timeline-group-operations";
 import type {
 	OperationDeps,
 	StoreGet,
@@ -68,6 +69,13 @@ export function applyInsertGapToTracks({
 }): { tracks: TimelineTrack[]; movedElements: number; splitElements: number } {
 	let movedElements = 0;
 	let splitElements = 0;
+	const rightGroups = planRightGroups({
+		tracks,
+		cutTrackIds: targetTrackIds,
+		startTime: time,
+		endTime: time,
+		fps,
+	});
 	const opened = tracks.map((track) => {
 		if (!targetTrackIds.has(track.id)) return track;
 		const result = openGapInElements({
@@ -75,6 +83,7 @@ export function applyInsertGapToTracks({
 			time,
 			duration,
 			fps,
+			rightGroups,
 		});
 		movedElements += result.movedElements;
 		splitElements += result.splitElements;
@@ -96,7 +105,11 @@ export function applyInsertGapToTracks({
 			...(audio ? { audio } : {}),
 		};
 	});
-	return { tracks: opened, movedElements, splitElements };
+	return {
+		tracks: applyRightGroups({ tracks: opened, rightGroups, time, fps }),
+		movedElements,
+		splitElements,
+	};
 }
 
 /** The project's bus and master automation, changed by `change`. */

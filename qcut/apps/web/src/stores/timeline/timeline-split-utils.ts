@@ -8,6 +8,7 @@ import {
 } from "@/lib/video/video-speed-edit";
 import { getStickerSplitKeyframeUpdates } from "@/lib/stickers/sticker-keyframe-slice";
 import type { StickerElement, TimelineElement } from "@/types/timeline";
+import { getSplitKeyframeUpdates } from "./timeline-split-keyframes";
 
 export interface TimelineSplitTrimValues {
 	leftTrimStart: number;
@@ -44,6 +45,15 @@ export function getTimelineSplitUpdates({
 		splitTime,
 		fps,
 	});
+	const cutFrame = Math.round(timelineOffset * fps);
+	const leftKeyframes = {
+		...getSplitKeyframeUpdates({ element, cutFrame, side: "left" }),
+		...stickerKeyframeUpdates.left,
+	};
+	const rightKeyframes = {
+		...getSplitKeyframeUpdates({ element, cutFrame, side: "right" }),
+		...stickerKeyframeUpdates.right,
+	};
 	if (element.type === "media") {
 		const mediaSplit = splitMediaTiming({
 			element,
@@ -51,8 +61,8 @@ export function getTimelineSplitUpdates({
 			fps,
 		}) as TimelineSplitUpdates;
 		return {
-			left: { ...mediaSplit.left, ...stickerKeyframeUpdates.left },
-			right: { ...mediaSplit.right, ...stickerKeyframeUpdates.right },
+			left: { ...mediaSplit.left, ...leftKeyframes },
+			right: { ...mediaSplit.right, ...rightKeyframes },
 		};
 	}
 
@@ -60,12 +70,12 @@ export function getTimelineSplitUpdates({
 		left: {
 			trimStart: element.trimStart,
 			trimEnd: element.trimEnd + sourceDuration - timelineOffset,
-			...stickerKeyframeUpdates.left,
+			...leftKeyframes,
 		},
 		right: {
 			trimStart: element.trimStart + timelineOffset,
 			trimEnd: element.trimEnd,
-			...stickerKeyframeUpdates.right,
+			...rightKeyframes,
 		},
 	};
 }

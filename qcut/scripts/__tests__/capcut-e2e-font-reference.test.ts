@@ -1,5 +1,5 @@
 import { readFile, symlink } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
 	analyzeCapCut81FontReferencePair,
@@ -42,9 +42,9 @@ describe("CapCut 8.1 native font reference analysis", () => {
 			fontLabel: "Reference Font",
 			targetText: TARGET_TEXT,
 		});
-		expect(options.beforeDraftDirectory).toMatch(/\/before$/u);
-		expect(options.afterDraftDirectory).toMatch(/\/after$/u);
-		expect(options.outputPath).toMatch(/\/reference\.json$/u);
+		expect(options.beforeDraftDirectory).toBe(resolve("before"));
+		expect(options.afterDraftDirectory).toBe(resolve("after"));
+		expect(options.outputPath).toBe(resolve("reference.json"));
 		expect(() =>
 			parseCapCut81FontReferenceCliOptions({
 				args: ["--before", "a", "--before", "b"],
@@ -582,7 +582,7 @@ describe("CapCut 8.1 native font reference analysis", () => {
 		await symlink(
 			join(symlinkDraft, "Timelines", "timeline-1"),
 			join(symlinkDraft, "Timelines", "timeline-alias"),
-			"dir"
+			"junction"
 		);
 		await expect(
 			inspectCapCut81FontReferenceDraft({

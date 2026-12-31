@@ -30,6 +30,7 @@ import {
 	setupFiles,
 	successfulJob,
 } from "./beauty-lab-live-candidate-fixture.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
 
 const mocks = vi.hoisted(() => ({
 	run: vi.fn(),
@@ -591,7 +592,7 @@ describe("development static candidate registration (synthetic jobs only)", () =
 		}
 		if (kind === "symlink") {
 			await rm(files.packagePath, { recursive: true });
-			await symlink(files.models, files.packagePath);
+			await symlink(files.models, files.packagePath, "junction");
 		}
 		mocks.resolve.mockResolvedValue({
 			group: "face",
@@ -602,12 +603,13 @@ describe("development static candidate registration (synthetic jobs only)", () =
 		await expect(provider.render({ request })).rejects.toThrow();
 		expect(mocks.run).not.toHaveBeenCalled();
 	});
-	it.each([
+	it.for([
 		"missing",
 		"hash",
 		"oversized",
 		"symlink",
-	])("requires real bounded baseline bytes: %s", async (kind) => {
+	])("requires real bounded baseline bytes: %s", async (kind, { skip }) => {
+		if (kind === "symlink" && !canCreateFileSymlinks) skip();
 		const { provider, request } = await fixture();
 		mocks.run.mockImplementation(async (args) => {
 			const row = await successfulJob(args);
@@ -681,14 +683,15 @@ describe("development static candidate registration (synthetic jobs only)", () =
 		});
 		await expect(provider.render({ request })).rejects.toThrow();
 	});
-	it.each([
+	it.for([
 		"hash",
 		"short",
 		"oversized",
 		"symlink",
 		"missing-audit",
 		"foreign-lease",
-	])("fails closed for %s outputs", async (kind) => {
+	])("fails closed for %s outputs", async (kind, { skip }) => {
+		if (kind === "symlink" && !canCreateFileSymlinks) skip();
 		const { provider, request } = await fixture();
 		mocks.run.mockImplementation(async (args) => {
 			const row = await successfulJob(args);

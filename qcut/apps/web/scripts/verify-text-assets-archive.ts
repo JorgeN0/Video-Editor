@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
-import { dirname, isAbsolute, join, sep } from "node:path";
+import { basename, dirname, isAbsolute, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { verifyTextAssetPackageResourceManifest } from "./text-asset-package-resource-contract";
@@ -333,10 +333,17 @@ async function readArchiveEntryBytes({
 }
 
 async function runTarCommand({ args }: { args: string[] }): Promise<Buffer> {
-	const { stdout } = await execFileAsync("tar", args, {
-		encoding: "buffer",
-		maxBuffer: 64 * 1024 * 1024,
-	});
+	const [flags, archivePath, ...rest] = args;
+	// GNU tar reads "C:\..." as a remote host, so pass a bare archive name.
+	const { stdout } = await execFileAsync(
+		"tar",
+		[flags, basename(archivePath), ...rest],
+		{
+			cwd: dirname(archivePath),
+			encoding: "buffer",
+			maxBuffer: 64 * 1024 * 1024,
+		}
+	);
 	return Buffer.isBuffer(stdout) ? stdout : Buffer.from(stdout);
 }
 

@@ -261,7 +261,7 @@ describe("Jianying text animation package resolver", () => {
 				PACKAGE_HASH
 			);
 			await mkdir(path.dirname(linkPath), { recursive: true });
-			await symlink(outside, linkPath);
+			await symlink(outside, linkPath, "junction");
 
 			await expect(
 				resolveJianyingTextAnimations({

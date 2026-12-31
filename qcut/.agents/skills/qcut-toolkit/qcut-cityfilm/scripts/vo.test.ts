@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { describe, expect, it, test } from "vitest";
 import type { ActPlan, CityFilmPlan, Cue } from "./types";
 import {
@@ -132,11 +133,11 @@ describe("qcut-cityfilm vo job planning", () => {
 		expect(jobs[0]).toEqual({
 			cueId: "t04",
 			prompt: "(用温柔、怀旧、带一点感慨的语气)好久不见,墨尔本。",
-			outputFile: "/films/melbourne/assets/vo/vo-zh-t04.mp3",
+			outputFile: join("/films/melbourne/assets", "vo", "vo-zh-t04.mp3"),
 		});
 		expect(jobs[1]?.prompt).toBe("(用明快、好奇的语气)市场醒了。");
 		expect(jobs[1]?.outputFile).toBe(
-			"/films/melbourne/assets/vo/vo-zh-t05.mp3"
+			join("/films/melbourne/assets", "vo", "vo-zh-t05.mp3")
 		);
 		// An unknown act id must not drop the cue — it renders undirected.
 		expect(jobs[2]?.prompt).toBe("没有情绪指令。");
@@ -147,9 +148,9 @@ describe("qcut-cityfilm vo job planning", () => {
 			plan: makePlan({ overrides: { language: "en" } }),
 		});
 		expect(jobs.map((job) => job.outputFile)).toEqual([
-			"/films/melbourne/assets/vo/vo-en-t04.mp3",
-			"/films/melbourne/assets/vo/vo-en-t05.mp3",
-			"/films/melbourne/assets/vo/vo-en-t06.mp3",
+			join("/films/melbourne/assets", "vo", "vo-en-t04.mp3"),
+			join("/films/melbourne/assets", "vo", "vo-en-t05.mp3"),
+			join("/films/melbourne/assets", "vo", "vo-en-t06.mp3"),
 		]);
 	});
 });

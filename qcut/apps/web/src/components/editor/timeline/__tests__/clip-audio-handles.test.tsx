@@ -10,8 +10,10 @@ const store = vi.hoisted(() => ({
 }));
 
 vi.mock("@/stores/timeline/timeline-store", () => ({
-	useTimelineStore: (selector: (state: typeof store) => unknown) =>
-		selector(store),
+	useTimelineStore: Object.assign(
+		(selector: (state: typeof store) => unknown) => selector(store),
+		{ getState: () => ({ history: [], redoStack: [] }), setState: vi.fn() }
+	),
 }));
 
 const clip: MediaElement = {
@@ -92,6 +94,17 @@ describe("ClipAudioHandles", () => {
 		fireEvent.pointerMove(handle, { pointerId: 1, clientX: 900 });
 		expect(lastUpdate()?.[2].audio.fadeIn).toBe(6);
 		expect(store.pushHistory).toHaveBeenCalledTimes(1);
+	});
+
+	it("moves a fade from where it is drawn after the clip was trimmed", () => {
+		// 5 s + 5 s of fades on 8 s are drawn as 5 s in and 3 s out.
+		mount({ element: { ...clip, audioFadeIn: 10, audioFadeOut: 5 } });
+		const handle = screen.getByRole("button", { name: "Fade in length" });
+		fireEvent.keyDown(handle, { key: "ArrowLeft" });
+		expect(lastUpdate()?.[2].audio.fadeIn).toBe(7.9);
+		fireEvent.pointerDown(handle, { button: 0, pointerId: 1, clientX: 400 });
+		fireEvent.pointerMove(handle, { pointerId: 1, clientX: 350 });
+		expect(lastUpdate()?.[2].audio.fadeIn).toBe(7);
 	});
 
 	it("restores the start value on Escape", () => {

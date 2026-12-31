@@ -211,6 +211,23 @@ describe("grant-backed desktop import inbox", () => {
 		).toBe(mediaBytes.byteLength);
 	});
 
+	it("rejects a duplicate entry id", async () => {
+		const options = {
+			inboxDirectory,
+			commit: await createGrantedCommit(),
+			readChunk: (
+				request: Parameters<typeof session.readMediaPayloadChunk>[0]
+			) => session.readMediaPayloadChunk(request),
+			entryId: "entry-1",
+			nowUnixMilliseconds: NOW,
+		};
+		const summary = await enqueueDesktopImportFromGrants(options);
+		await expect(
+			enqueueDesktopImportFromGrants(options)
+		).rejects.toBeInstanceOf(DesktopImportInboxMalformedError);
+		expect(await listDesktopImports({ inboxDirectory })).toEqual([summary]);
+	});
+
 	it("removes partial entries when a chunk response is malformed", async () => {
 		const commit = await createGrantedCommit();
 		await expect(

@@ -28,6 +28,9 @@ import {
 	writeStandaloneJianyingDraft as writeStandaloneJianyingDraftWithExplicitFfprobe,
 } from "../writer.js";
 import { buildJianyingDraft } from "@qcut/editor-core/jianying-draft";
+import { canCreateFileSymlinks } from "../../../../electron/__tests__/helpers/file-symlinks";
+
+const symlinkIt = it.skipIf(!canCreateFileSymlinks);
 
 const temporaryDirectories: string[] = [];
 const VALID_PNG_BYTES = Buffer.from(
@@ -259,7 +262,10 @@ describe("standalone JianYing draft writer", () => {
 			status: "complete",
 		});
 		const content = JSON.parse(await readFile(result.contentPath, "utf8"));
-		expect(content.materials.videos[0].path).toBe(copiedPath);
+		// A "macos" target writes "/" separators on every host.
+		expect(content.materials.videos[0].path).toBe(
+			`${result.outputDirectory}/${result.copiedAssets[0].relativePath}`
+		);
 		expect(result.durability).toMatch(/^(best-effort|fsync-complete)$/);
 		expect(
 			(await readdir(parentDirectory)).some((name) => name.endsWith(".staging"))
@@ -453,7 +459,7 @@ describe("standalone JianYing draft writer", () => {
 		expect(await readdir(parentDirectory)).toEqual(["source.png"]);
 	});
 
-	it("resolves symlink assets to regular files", async () => {
+	symlinkIt("resolves symlink assets to regular files", async () => {
 		const parentDirectory = await createTemporaryDirectory({
 			prefix: "qcut-jianying-symlink-",
 		});
@@ -489,7 +495,8 @@ describe("standalone JianYing draft writer", () => {
 		const sourceDirectory = join(parentDirectory, "media-directory");
 		const sourcePath = join(parentDirectory, "linked.png");
 		await mkdir(sourceDirectory);
-		await symlink(sourceDirectory, sourcePath);
+		// Junctions need no privileges on Windows; the type is ignored elsewhere.
+		await symlink(sourceDirectory, sourcePath, "junction");
 
 		await expect(
 			writeStandaloneJianyingDraft({

@@ -13,6 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { captureBeautyLabLiveRequestDependencies } from "../beauty-lab/beauty-lab-live-candidate-inventory.js";
 import { pinRoot } from "../beauty-lab/beauty-lab-research-files.js";
 import { digest, setupFiles } from "./beauty-lab-live-candidate-fixture.js";
+import { canCreateFileSymlinks } from "./helpers/file-symlinks";
 
 vi.mock("node:path", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("node:path")>();
@@ -103,12 +104,13 @@ describe.each(pathModes)("inventory paths (Windows: $windows)", ({
 		await expect(snapshot.verify()).rejects.toThrow(/inventory changed/);
 	});
 
-	it.each([
+	it.for([
 		{ directory: false },
 		{ directory: true },
-	])("rejects nested symlinks (directory: $directory)", async ({
-		directory,
+	])("rejects nested symlinks (directory: $directory)", async ({ directory }, {
+		skip,
 	}) => {
+		if (!directory && !canCreateFileSymlinks) skip();
 		const target = directory ? path.dirname(nestedFiles[4]) : nestedFiles[4];
 		await symlink(
 			target,

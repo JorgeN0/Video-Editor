@@ -29,6 +29,27 @@ const SAME_TIME_SECONDS = 0.001;
 const isSameTime = ({ left, right }: { left: number; right: number }) =>
 	Math.abs(left - right) < SAME_TIME_SECONDS;
 
+/**
+ * The marker a time refers to, within half a frame. Stored times are matched
+ * before any rounding: they may come from another frame rate.
+ */
+export function findBookmarkTime({
+	bookmarks = [],
+	time,
+	fps,
+}: {
+	bookmarks?: readonly number[];
+	time: number;
+	fps: number;
+}): number | undefined {
+	const nearest = (target: number) =>
+		bookmarks
+			.filter((bookmark) => Math.abs(bookmark - target) <= 0.5 / fps)
+			.sort((a, b) => Math.abs(a - target) - Math.abs(b - target))[0];
+	// The frame a new marker would take, so none is added right beside one.
+	return nearest(time) ?? nearest(Math.round(time * fps) / fps);
+}
+
 export function findBookmarkDetail({
 	details,
 	time,
