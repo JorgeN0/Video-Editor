@@ -12,9 +12,16 @@
 - Free to use.
 - Works offline. Editing, project storage and export run on your computer.
 - No account and no sign-in.
-- You can connect it to your own Claude or ChatGPT app with the **Connect** button in the editor's top bar. The assistant app is separate from this editor and has its own terms and network use.
+- You can connect it to your own Claude or ChatGPT app with the **Connect AI** button in the editor's top bar. The assistant app is separate from this editor and has its own terms and network use.
 
 Offcut is based on the open-source [QCut](https://github.com/Quriosity-agent/qcut) project. It installs next to QCut and keeps its own settings and projects.
+
+## Download
+
+1. Open the [latest release](https://github.com/JorgeN0/Video-Editor/releases/latest) and download `Offcut-Setup-….exe` (Windows, 64-bit).
+2. Run it. The installer is not signed yet, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**.
+
+There is no Mac or Linux download yet. On those, [build from source](#build-from-source).
 
 ## Product Tour
 
