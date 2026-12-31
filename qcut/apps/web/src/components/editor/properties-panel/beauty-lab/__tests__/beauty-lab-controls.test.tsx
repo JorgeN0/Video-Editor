@@ -471,7 +471,7 @@ describe("Beauty Lab draft controls", () => {
 		editNumber({ label: "磨皮", value: "11" });
 		activateTab({ name: "美颜预设" });
 		fireEvent.keyDown(
-			screen.getByRole("combobox", { name: "Face retouchPresets" }),
+			screen.getByRole("combobox", { name: "Face retouch presets" }),
 			{
 				key: "ArrowDown",
 			}
