@@ -38,7 +38,7 @@ import { usePtyTerminalStore } from "@/stores/pty-terminal-store";
 import { useCloudTaskStore } from "@/stores/cloud-task-store";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 import { useSceneStore } from "@/stores/timeline/scene-store";
-import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { getPlayheadTime } from "@/stores/editor/playback-store";
 import { useProjectStore } from "@/stores/project-store";
 import { useExportStore } from "@/stores/export-store";
 import { usePropertiesPanelStore } from "@/stores/editor/properties-panel-store";
@@ -115,7 +115,10 @@ import {
 	type ShotSplitSource,
 } from "@/lib/timeline/smart-shot-split";
 import { VideoClipContextMenu } from "./video-clip-context-menu";
+import { ClipAudioHandles } from "./clip-audio-handles";
+import { TimelineRazorOverlay } from "./timeline-razor-overlay";
 import { TimelineElementTaskBadge } from "./timeline-element-task-badge";
+import { TimelineKeyframeMarks } from "./timeline-keyframe-marks";
 import { TimelineSpeedKeyframeMarks } from "./timeline-speed-keyframe-marks";
 import {
 	loadClipAttributePresets,
@@ -587,7 +590,7 @@ function TimelineElementComponent({
 
 	const handleElementSplitContext = (e: React.MouseEvent) => {
 		e.stopPropagation();
-		const currentTime = usePlaybackStore.getState().currentTime;
+		const currentTime = getPlayheadTime();
 		const effectiveStart = element.startTime;
 		const effectiveEnd = getTimelineElementEndTime({ element });
 
@@ -603,7 +606,7 @@ function TimelineElementComponent({
 
 	const handleSplitAndKeepLeftContext = (e: React.MouseEvent) => {
 		e.stopPropagation();
-		const currentTime = usePlaybackStore.getState().currentTime;
+		const currentTime = getPlayheadTime();
 		const effectiveStart = element.startTime;
 		const effectiveEnd = getTimelineElementEndTime({ element });
 		if (currentTime <= effectiveStart || currentTime >= effectiveEnd) {
@@ -615,7 +618,7 @@ function TimelineElementComponent({
 
 	const handleSplitAndKeepRightContext = (e: React.MouseEvent) => {
 		e.stopPropagation();
-		const currentTime = usePlaybackStore.getState().currentTime;
+		const currentTime = getPlayheadTime();
 		const effectiveStart = element.startTime;
 		const effectiveEnd = getTimelineElementEndTime({ element });
 		if (currentTime <= effectiveStart || currentTime >= effectiveEnd) {
@@ -1479,6 +1482,16 @@ function TimelineElementComponent({
 							}
 							anchor="bottom"
 						/>
+						{element.type === "media" ? (
+							<ClipAudioHandles
+								element={element}
+								trackId={track.id}
+								widthPx={elementWidth}
+								durationSeconds={effectiveDuration}
+								isLocked={track.locked === true}
+								interactive={editMode === "select" && isSelected}
+							/>
+						) : null}
 					</div>
 				</div>
 			);
@@ -1578,6 +1591,12 @@ function TimelineElementComponent({
 						<div className="absolute inset-0 flex items-center h-full">
 							{renderElementContent()}
 						</div>
+						<TimelineKeyframeMarks
+							element={element}
+							fps={projectFps}
+							widthPx={elementWidth}
+							isSelected={isSelected}
+						/>
 						{element.type === "media" ? (
 							<TimelineSpeedKeyframeMarks
 								element={element}
@@ -1630,7 +1649,15 @@ function TimelineElementComponent({
 							</div>
 						)}
 
-						{isSelected && editMode !== "slip" && (
+						{editMode === "blade" ? (
+							<TimelineRazorOverlay
+								element={element}
+								track={track}
+								zoomLevel={zoomLevel}
+							/>
+						) : null}
+
+						{isSelected && editMode !== "slip" && editMode !== "blade" && (
 							<>
 								<button
 									type="button"

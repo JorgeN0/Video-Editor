@@ -9,7 +9,7 @@ import {
 	dispatchTimelineZoom,
 } from "@/lib/editor-shortcut-events";
 import { getTimelineElementEndTime } from "@/lib/timeline";
-import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { getPlayheadTime } from "@/stores/editor/playback-store";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 import type { MediaElement, TimelineElement } from "@/types/timeline";
 
@@ -41,7 +41,7 @@ function getSelectedMedia():
 function trimSelection({ side }: { side: "start" | "end" }) {
 	const selection = getSingleSelection();
 	if (!selection) return;
-	const currentTime = usePlaybackStore.getState().currentTime;
+	const currentTime = getPlayheadTime();
 	const endTime = getTimelineElementEndTime({ element: selection.element });
 	if (currentTime <= selection.element.startTime || currentTime >= endTime) {
 		return;
@@ -125,6 +125,7 @@ export function useProfessionalEditorActions() {
 			"trim-end-to-playhead": () => trimSelection({ side: "end" }),
 			"zoom-timeline-in": () => dispatchTimelineZoom({ direction: "in" }),
 			"zoom-timeline-out": () => dispatchTimelineZoom({ direction: "out" }),
+			"zoom-timeline-fit": () => dispatchTimelineZoom({ direction: "fit" }),
 			"add-keyframe": () => requestKeyframeCommand({ command: "add" }),
 			"keyframe-ease-in": () => requestKeyframeCommand({ command: "ease-in" }),
 			"keyframe-ease-out": () =>

@@ -1,9 +1,9 @@
 ---
 name: qcut-vlog
-description: End-to-end workflow for turning talking-head or vlog footage into a verified social-ready edit and publishing package. Builds a clean QCut baseline, makes restrained sticker and SFX variants, researches and archives rights-aware B-roll, composes a richer version without breaking audio, cadence, color, or captions, writes playful Xiaohongshu titles and copy, and creates an exact 9:16 cover. Use for vlog editing, 口播剪辑, 去口头词, 去停顿, 人像滤镜, 背景判断, 自动字幕, QCut stickers, 音效, B-roll 搜集或替换, 素材授权归档, 小红书文案, 标题, 封面, or a complete short-video release package.
+description: End-to-end workflow for turning talking-head or vlog footage into a verified social-ready edit and publishing package. Builds a clean Offcut baseline, makes restrained sticker and SFX variants, researches and archives rights-aware B-roll, composes a richer version without breaking audio, cadence, color, or captions, writes playful Xiaohongshu titles and copy, and creates an exact 9:16 cover. Use for vlog editing, 口播剪辑, 去口头词, 去停顿, 人像滤镜, 背景判断, 自动字幕, Offcut stickers, 音效, B-roll 搜集或替换, 素材授权归档, 小红书文案, 标题, 封面, or a complete short-video release package.
 ---
 
-# QCut Vlog
+# Offcut Vlog
 
 Turn a source video into a clean, reversible baseline first. Build the richer edit
 and publishing package as separate layers so an unsuccessful enhancement never
@@ -25,8 +25,8 @@ vlog project root:
 ```
 
 Never overwrite source footage or downloaded originals. Resolve and report
-absolute paths. Do not place renders, downloads, or generated covers in the QCut
-repository merely because QCut supplies the tools.
+absolute paths. Do not place renders, downloads, or generated covers in the Offcut
+repository merely because Offcut supplies the tools.
 
 ## Establish the Brief
 
@@ -52,7 +52,7 @@ bun "$QCUT_VLOG_ROOT/scripts/main.ts" /path/to/talking-head.mov \
 ```
 
 The runner resolves the current repository's `bun run pipeline` and bundled
-FFmpeg automatically. When the skill runs from a copy outside the QCut
+FFmpeg automatically. When the skill runs from a copy outside the Offcut
 checkout, point it at one without writing into that checkout:
 
 ```bash

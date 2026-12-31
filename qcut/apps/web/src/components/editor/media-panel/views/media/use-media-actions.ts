@@ -4,7 +4,7 @@ import type { MediaItem } from "@/stores/media/media-store-types";
 import { toast } from "sonner";
 import { debugLog, debugError } from "@/lib/debug/debug-config";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
-import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { getPlayheadTime } from "@/stores/editor/playback-store";
 import { useTranslation } from "@/lib/i18n";
 import { assertRestrictedMediaExportAllowed } from "../../../../../../../../electron/types/restricted-media-export-policy";
 
@@ -219,7 +219,7 @@ export function useMediaActions({
 
 	const handleAddSelectedToTimeline = useCallback(() => {
 		const { addMediaAtTime } = useTimelineStore.getState();
-		const { currentTime } = usePlaybackStore.getState();
+		const currentTime = getPlayheadTime();
 		const items = mediaItems.filter((m) => selectedIds.has(m.id));
 		for (const item of items) {
 			addMediaAtTime(item, currentTime);

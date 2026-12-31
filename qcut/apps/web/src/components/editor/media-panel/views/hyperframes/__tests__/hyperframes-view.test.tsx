@@ -51,6 +51,7 @@ vi.mock("@/stores/timeline/timeline-store", () => ({
 
 vi.mock("@/stores/editor/playback-store", () => ({
 	usePlaybackStore: mocks.usePlaybackStore,
+	getPlayheadTime: () => mocks.usePlaybackStore.getState().currentTime,
 }));
 
 vi.mock("sonner", () => ({

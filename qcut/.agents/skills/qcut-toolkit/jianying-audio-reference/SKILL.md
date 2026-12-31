@@ -1,13 +1,13 @@
 ---
 name: jianying-audio-reference
-description: Trace Jianying (剪映专业版) sound-effect cards from the local resource database to cached audio, inspect categories and licensing metadata, and prove mappings with content hashes and FFprobe. Use for 剪映音效, 音效库对标, audio cache inspection, Cache/music, downLoadcfg, sound-effect resource IDs, locating downloaded Jianying SFX, or building a reference-only QCut sound taxonomy.
+description: Trace Jianying (剪映专业版) sound-effect cards from the local resource database to cached audio, inspect categories and licensing metadata, and prove mappings with content hashes and FFprobe. Use for 剪映音效, 音效库对标, audio cache inspection, Cache/music, downLoadcfg, sound-effect resource IDs, locating downloaded Jianying SFX, or building a reference-only Offcut sound taxonomy.
 ---
 
 # Jianying Audio Reference
 
 Treat Jianying sound effects as a catalog record plus an audio payload, not as
 an `artistEffect` package. Recover metadata and cache relationships without
-copying Jianying audio into QCut or another distributable product.
+copying Jianying audio into Offcut or another distributable product.
 
 ## Inspect the catalog first
 
@@ -95,10 +95,10 @@ For each card, retain:
 Store reports in a scratch directory. Do not commit signed URLs, cached audio,
 database copies, security bookmarks, or decrypted/project data.
 
-## Reproduce in QCut
+## Reproduce in Offcut
 
 Use Jianying metadata to study taxonomy, search language, duration ranges, and
-interaction design. Use QCut-owned, CC0, generated, or separately licensed
+interaction design. Use Offcut-owned, CC0, generated, or separately licensed
 audio for the shipped catalog. A Jianying `free` or `VIP` flag describes access
 inside Jianying; it is not a redistribution license.
 

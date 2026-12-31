@@ -30,10 +30,10 @@ The default LLM for all ViMax agents is `google/gemini-3-flash-preview` (via Ope
 
 ```bash
 # Use default (Gemini 3 Flash)
-qcut flow script --idea "..."
+offcut flow script --idea "..."
 
 # Override with a specific model
-qcut flow script --idea "..." --llm-model "gpt-4o"
+offcut flow script --idea "..." --llm-model "gpt-4o"
 ```
 
 ## Commands
@@ -86,7 +86,7 @@ Extract character descriptions from text.
 | `--novel` | | string | Novel file path |
 | `--text` | `-t` | string | Input text or file path (required) |
 | `--input` | `-i` | string | Alias (reads file if path exists) |
-| `--project` | | string | Project slug under `~/Documents/QCut/projects/` |
+| `--project` | | string | Project slug under `~/Documents/Offcut/projects/` |
 | `--llm-model` | | string | LLM override |
 
 Output: `characters.json`
@@ -108,7 +108,7 @@ Extract scene and shot structure from a novel or raw text. This is the preferred
 Output: `scenes.json`
 
 ```bash
-qcut flow scenes \
+offcut flow scenes \
   --novel /tmp/qcut-input/novel.txt \
   --llm-model gemini-3.1-flash-lite \
   --max-scenes 3 \
@@ -164,7 +164,7 @@ Generate storyboard images from `flow scenes` output or a screenplay script. Pre
 | `--concurrency` | | integer | Parallel image requests; capped at 6 |
 
 ```bash
-qcut flow storyboard \
+offcut flow storyboard \
   --scenes /tmp/qcut-output/scenes.json \
   --image-model gpt_image_2_ima \
   --concurrency 3 \
@@ -196,5 +196,5 @@ Display contents of a portrait registry.
 List ViMax-relevant models (image, video, image-to-video, image-to-image).
 
 ```bash
-qcut system models --json
+offcut system models --json
 ```

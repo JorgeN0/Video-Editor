@@ -25,7 +25,10 @@ import type {
 	StoreGet,
 	StoreSet,
 } from "./timeline-store-operations";
-import { getTimelineSplitUpdates } from "./timeline-split-utils";
+import {
+	getTimelineSplitUpdates,
+	withoutAudioFade,
+} from "./timeline-split-utils";
 import { getTrackName } from "@qcut/editor-core";
 import {
 	assignNewStickerInstanceId,
@@ -193,20 +196,26 @@ export function createElementOps(
 				fps: getProjectFps(),
 			});
 
-			const leftPart = {
-				...element,
-				...splitUpdates.left,
-				name: getElementNameWithSuffix(element.name, "left"),
-			};
-
-			const rightPart = assignNewStickerInstanceId({
+			const leftPart = withoutAudioFade({
 				element: {
 					...element,
-					id: secondElementId,
-					startTime: splitTime,
-					...splitUpdates.right,
-					name: getElementNameWithSuffix(element.name, "right"),
+					...splitUpdates.left,
+					name: getElementNameWithSuffix(element.name, "left"),
 				},
+				fade: "fadeOut",
+			});
+
+			const rightPart = assignNewStickerInstanceId({
+				element: withoutAudioFade({
+					element: {
+						...element,
+						id: secondElementId,
+						startTime: splitTime,
+						...splitUpdates.right,
+						name: getElementNameWithSuffix(element.name, "right"),
+					},
+					fade: "fadeIn",
+				}),
 				newStickerId: createStickerInstanceId(),
 			});
 

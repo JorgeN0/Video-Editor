@@ -1,8 +1,6 @@
 "use client";
 
-import { Bookmark } from "lucide-react";
 import { usePlaybackStore } from "@/stores/editor/playback-store";
-import { useProjectStore } from "@/stores/project-store";
 import { TIMELINE_CONSTANTS } from "@/constants/timeline-constants";
 import { TimelineCacheIndicator } from "./timeline-cache-indicator";
 import { BeatMarkers } from "./beat-markers";
@@ -13,6 +11,7 @@ import type { TProject } from "@/types/project";
 import type { WordItem } from "@/types/word-timeline";
 import { TimelineWordLane } from "./timeline-word-lane";
 import { TimelineTimeMarkers } from "./timeline-time-markers";
+import { TimelineBookmarkMarkers } from "./timeline-bookmark-markers";
 
 interface TimelineRulerProps {
 	duration: number;
@@ -115,7 +114,7 @@ export function TimelineRuler({
 					/>
 
 					{/* Bookmark markers */}
-					<BookmarkMarkers zoomLevel={zoomLevel} />
+					<TimelineBookmarkMarkers zoomLevel={zoomLevel} />
 
 					{/* Silence gap regions from AI filtering */}
 					{silenceGapSegments.length > 0 &&
@@ -164,45 +163,5 @@ export function TimelineRuler({
 				</div>
 			</div>
 		</div>
-	);
-}
-
-const selectBookmarks = (state: { activeProject: TProject | null }) =>
-	state.activeProject?.bookmarks;
-
-function BookmarkMarkers({ zoomLevel }: { zoomLevel: number }) {
-	const bookmarks = useProjectStore(selectBookmarks);
-	if (!bookmarks?.length) return null;
-
-	return (
-		<>
-			{bookmarks.map((bookmarkTime, i) => (
-				<div
-					key={`bookmark-${i}`}
-					role="button"
-					tabIndex={0}
-					aria-label={`Bookmark at ${bookmarkTime.toFixed(1)}s`}
-					className="absolute top-0 h-14 w-0.5 !bg-primary cursor-pointer focus:ring-2 focus:ring-primary focus:outline-none"
-					style={{
-						left: `${bookmarkTime * TIMELINE_CONSTANTS.PIXELS_PER_SECOND * zoomLevel}px`,
-					}}
-					onClick={(e) => {
-						e.stopPropagation();
-						usePlaybackStore.getState().seek(bookmarkTime);
-					}}
-					onKeyDown={(e) => {
-						if (e.key === "Enter" || e.key === " ") {
-							e.preventDefault();
-							e.stopPropagation();
-							usePlaybackStore.getState().seek(bookmarkTime);
-						}
-					}}
-				>
-					<div className="absolute top-[-1px] left-[-5px] text-primary">
-						<Bookmark className="h-3 w-3 fill-primary" />
-					</div>
-				</div>
-			))}
-		</>
 	);
 }

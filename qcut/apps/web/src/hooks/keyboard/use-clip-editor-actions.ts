@@ -8,7 +8,7 @@ import {
 import { exportStillFrame } from "@/lib/export/export-still-frame";
 import { translate } from "@/lib/i18n";
 import { freezeSelectedElementAtPlayhead } from "@/lib/timeline/freeze-frame";
-import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { getPlayheadTime } from "@/stores/editor/playback-store";
 import { usePreviewViewStore } from "@/stores/editor/preview-view-store";
 import { useLocaleStore } from "@/stores/locale-store";
 import { useProjectStore } from "@/stores/project-store";
@@ -42,7 +42,7 @@ function separateAudioSelected() {
 }
 
 function toggleBookmarkAtPlayhead() {
-	const currentTime = usePlaybackStore.getState().currentTime;
+	const currentTime = getPlayheadTime();
 	useProjectStore
 		.getState()
 		.toggleBookmark(currentTime)

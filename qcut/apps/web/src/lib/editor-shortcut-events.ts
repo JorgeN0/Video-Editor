@@ -4,7 +4,7 @@ export const TIMELINE_ZOOM_EVENT = "qcut:timeline-zoom";
 export const MEDIA_KEYFRAME_COMMAND_EVENT = "qcut:media-keyframe-command";
 export const KEYFRAME_VALUE_FOCUS_EVENT = "qcut:keyframe-value-focus";
 
-export type TimelineZoomDirection = "in" | "out";
+export type TimelineZoomDirection = "in" | "out" | "fit";
 export type MediaKeyframeCommand =
 	| "add"
 	| "ease-in"

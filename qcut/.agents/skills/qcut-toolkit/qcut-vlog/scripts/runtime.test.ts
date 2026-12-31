@@ -51,7 +51,7 @@ describe("qcut-vlog artifact freshness", () => {
 		).toBe(false);
 	});
 
-	test("uses an explicit QCut repository when the skill lives elsewhere", () => {
+	test("uses an explicit Offcut repository when the skill lives elsewhere", () => {
 		const directory = mkdtempSync(join(tmpdir(), "qcut-vlog-repository-"));
 		writeFileSync(
 			join(directory, "package.json"),

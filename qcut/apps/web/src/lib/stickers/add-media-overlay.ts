@@ -1,4 +1,4 @@
-import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { getPlayheadTime } from "@/stores/editor/playback-store";
 import { useStickersOverlayStore } from "@/stores/stickers-overlay-store";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 
@@ -31,7 +31,7 @@ export async function addMediaItemAsOverlay({
 }): Promise<AddMediaOverlayResult> {
 	const { addOverlaySticker, removeOverlaySticker } =
 		useStickersOverlayStore.getState();
-	const { currentTime } = usePlaybackStore.getState();
+	const currentTime = getPlayheadTime();
 	const { getTotalDuration } = useTimelineStore.getState();
 
 	const totalDuration = getTotalDuration();

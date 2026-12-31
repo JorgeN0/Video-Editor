@@ -70,7 +70,7 @@ forwards the intensity event and contains no color math.
 
 When replaying a sampler3D shader on CPU, reproduce normalized texture sampling
 and edge clamping. Compare that replay with the captured Jianying chart. A low
-replay-to-capture error validates the package mapping and decoder before QCut is
+replay-to-capture error validates the package mapping and decoder before Offcut is
 evaluated.
 
 ## Skin-segmented dual LUT
@@ -92,7 +92,7 @@ with the alpha channel of the segmentation mask. Read the shader for exact tile
 coordinates, slice interpolation, mask orientation, and intensity behavior.
 
 A color chart has no skin region, so it verifies only the background LUT. Use a
-common face clip for parity claims. A single global QCut LUT cannot reproduce
+common face clip for parity claims. A single global Offcut LUT cannot reproduce
 this architecture on both skin and background.
 
 ## Shader or effect package
@@ -100,7 +100,7 @@ this architecture on both skin and background.
 If there is no recognized LUT but the package contains shaders, textures,
 passes, models, or algorithm nodes, switch to the `jianying-reference` workflow.
 Inspect readable compiled shaders and Lua, capture stepped visual evidence, and
-identify the missing QCut runtime capability before implementing an
+identify the missing Offcut runtime capability before implementing an
 approximation.
 
 ## Evidence and ownership
@@ -112,9 +112,9 @@ Record outside the worktree:
 - why duplicate-title candidates were rejected;
 - package classification and runtime dependencies;
 - package replay vs Jianying screenshot RMSE;
-- QCut vs package replay RMSE for natural colors and the full chart;
+- Offcut vs package replay RMSE for natural colors and the full chart;
 - labeled left/right comparison images.
 
 Do not commit cached LUT values, textures, Lua, compiled shaders, package dumps,
-or derived lookup tables. Transcribe behavior into QCut-owned math and prose;
+or derived lookup tables. Transcribe behavior into Offcut-owned math and prose;
 comparison screenshots may be retained as review evidence only when needed.

@@ -525,6 +525,9 @@ export function VideoPlayer({
 			// the URL failed and re-run this effect onto the blob path.
 			const protocolSrc = videoSource.protocolSrc;
 			if (protocolSrc && !failedProtocolSrcRef.current.has(protocolSrc)) {
+				// Without this the frames count as another site's: colour previews
+				// may not read them and audio processing gets silence.
+				video.crossOrigin = "anonymous";
 				video.src = protocolSrc;
 				if (pendingCleanupRef.current) {
 					releaseObjectURL(
@@ -572,6 +575,10 @@ export function VideoPlayer({
 		}
 
 		if (videoSource.type === "remote") {
+			// Offcut's own preview files allow reading; other sites may not.
+			video.crossOrigin = videoSource.src.startsWith("app://")
+				? "anonymous"
+				: null;
 			video.src = videoSource.src;
 			// Release any pending blob URL when switching to remote
 			if (pendingCleanupRef.current) {

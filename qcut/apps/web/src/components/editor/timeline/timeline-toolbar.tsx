@@ -1,6 +1,12 @@
 "use client";
 
-import { useRef, useEffect, useLayoutEffect, useState } from "react";
+import {
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from "react";
 import { ToolbarOverflow } from "../toolbar-overflow";
 import {
 	Scissors,
@@ -22,7 +28,9 @@ import {
 	Redo2,
 	Rewind,
 	RotateCw,
+	SquareSplitVertical,
 	Undo2,
+	UnfoldHorizontal,
 	ZoomIn,
 	ZoomOut,
 	Bookmark,
@@ -48,7 +56,10 @@ import {
 } from "../../ui/split-button";
 import { Slider } from "@/components/ui/slider";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
-import { usePlaybackStore } from "@/stores/editor/playback-store";
+import {
+	getPlayheadTime,
+	usePlaybackStore,
+} from "@/stores/editor/playback-store";
 import { useProjectStore } from "@/stores/project-store";
 import { useSceneStore } from "@/stores/timeline/scene-store";
 import { ScenesView } from "../scenes-view";
@@ -56,11 +67,17 @@ import { EFFECTS_ENABLED } from "@/config/features";
 import {
 	COMPACT_TRACK_HEIGHTS,
 	TIMELINE_CONSTANTS,
-	TEST_MEDIA_ID,
 } from "@/constants/timeline-constants";
 import { toast } from "sonner";
 import { debugLog, debugError } from "@/lib/debug/debug-config";
 import { getTimelineElementEndTime } from "@/lib/timeline";
+import { deleteSelectedClips } from "@/lib/timeline/edit-commands";
+import { formatTimeCode } from "@/lib/time";
+import {
+	MAX_TIMELINE_ZOOM,
+	MIN_TIMELINE_ZOOM,
+	nextTimelineZoom,
+} from "@/hooks/timeline/use-timeline-zoom";
 import { addAdjustmentLayer } from "@/lib/timeline/adjustment-layer";
 import { freezeSelectedElementAtPlayhead } from "@/lib/timeline/freeze-frame";
 import { invokeAction } from "@/constants/actions";
@@ -83,6 +100,10 @@ import {
 	localizeTrackTypeName,
 } from "@/lib/i18n/timeline-names";
 import { TimelineEditModeControl } from "./timeline-edit-mode-control";
+import { TimelineHistoryPopover } from "./timeline-history-popover";
+import { TimelineMarkersMenu } from "./timeline-markers-menu";
+import { TimelineToolbarButton } from "./timeline-toolbar-button";
+import { VoiceoverButton } from "./voiceover-button";
 
 const ADD_TRACK_OPTIONS: TrackType[] = [
 	"media",
@@ -123,12 +144,6 @@ export function TimelineToolbar({
 	const addElementToTrack = useTimelineStore((s) => s.addElementToTrack);
 	const getTotalDuration = useTimelineStore((s) => s.getTotalDuration);
 	const addMarkdownAtTime = useTimelineStore((s) => s.addMarkdownAtTime);
-	const removeElementFromTrack = useTimelineStore(
-		(s) => s.removeElementFromTrack
-	);
-	const deleteSelectedElementsWithRipple = useTimelineStore(
-		(s) => s.deleteSelectedElementsWithRipple
-	);
 	const selectedElements = useTimelineStore((s) => s.selectedElements);
 	const clearSelectedElements = useTimelineStore(
 		(s) => s.clearSelectedElements
@@ -157,7 +172,7 @@ export function TimelineToolbar({
 	const showEffectsTrack = useTimelineStore((s) => s.showEffectsTrack);
 	const toggleEffectsTrack = useTimelineStore((s) => s.toggleEffectsTrack);
 	const currentTime = usePlaybackStore((s) => s.currentTime);
-	const duration = usePlaybackStore((s) => s.duration);
+	const contentDuration = getTotalDuration();
 	const isPlaying = usePlaybackStore((s) => s.isPlaying);
 	const toggle = usePlaybackStore((s) => s.toggle);
 	const toggleBookmark = useProjectStore((s) => s.toggleBookmark);
@@ -184,6 +199,12 @@ export function TimelineToolbar({
 	const hasSingleSelection = selectedElements.length === 1;
 	const hasSingleMediaSelection = selectedElement?.type === "media";
 
+	const formatPosition = useCallback(
+		(time: number) =>
+			`${formatTimeCode(time, "HH:MM:SS:FF", projectFps)} / ${formatTimeCode(contentDuration, "HH:MM:SS:FF", projectFps)}`,
+		[contentDuration, projectFps]
+	);
+
 	// DOM-direct timecode update during playback (avoids React re-renders)
 	const timecodeRef = useRef<HTMLDivElement>(null);
 	useEffect(() => {
@@ -191,14 +212,11 @@ export function TimelineToolbar({
 		if (!el) return;
 		const handleTick = (e: Event) => {
 			const time = (e as CustomEvent).detail?.time;
-			if (time != null) {
-				el.textContent = `${time.toFixed(1)}s / ${duration.toFixed(1)}s`;
-			}
+			if (time != null) el.textContent = formatPosition(time);
 		};
 		// Also sync on pause (store updates currentTime on pause)
 		const handleUpdate = () => {
-			const t = usePlaybackStore.getState().currentTime;
-			el.textContent = `${t.toFixed(1)}s / ${duration.toFixed(1)}s`;
+			el.textContent = formatPosition(usePlaybackStore.getState().currentTime);
 		};
 		window.addEventListener("playback-update", handleTick);
 		window.addEventListener("playback-seek", handleUpdate);
@@ -206,10 +224,11 @@ export function TimelineToolbar({
 			window.removeEventListener("playback-update", handleTick);
 			window.removeEventListener("playback-seek", handleUpdate);
 		};
-	}, [duration]);
+	}, [formatPosition]);
 
 	const handleSplitSelected = () => {
 		if (selectedElements.length === 0) return;
+		const time = getPlayheadTime();
 		let splitCount = 0;
 		for (const { trackId, elementId } of selectedElements) {
 			const track = tracks.find((t) => t.id === trackId);
@@ -217,8 +236,8 @@ export function TimelineToolbar({
 			if (element && track) {
 				const effectiveStart = element.startTime;
 				const effectiveEnd = getTimelineElementEndTime({ element });
-				if (currentTime > effectiveStart && currentTime < effectiveEnd) {
-					const newElementId = splitElement(trackId, elementId, currentTime);
+				if (time > effectiveStart && time < effectiveEnd) {
+					const newElementId = splitElement(trackId, elementId, time);
 					if (newElementId) splitCount++;
 				}
 			}
@@ -268,11 +287,12 @@ export function TimelineToolbar({
 		if (!element) return;
 		const effectiveStart = element.startTime;
 		const effectiveEnd = getTimelineElementEndTime({ element });
-		if (currentTime <= effectiveStart || currentTime >= effectiveEnd) {
+		const time = getPlayheadTime();
+		if (time <= effectiveStart || time >= effectiveEnd) {
 			toast.error("Playhead must be within selected element");
 			return;
 		}
-		splitAndKeepLeft(trackId, elementId, currentTime);
+		splitAndKeepLeft(trackId, elementId, time);
 	};
 
 	const handleSplitAndKeepRight = () => {
@@ -286,11 +306,12 @@ export function TimelineToolbar({
 		if (!element) return;
 		const effectiveStart = element.startTime;
 		const effectiveEnd = getTimelineElementEndTime({ element });
-		if (currentTime <= effectiveStart || currentTime >= effectiveEnd) {
+		const time = getPlayheadTime();
+		if (time <= effectiveStart || time >= effectiveEnd) {
 			toast.error("Playhead must be within selected element");
 			return;
 		}
-		splitAndKeepRight(trackId, elementId, currentTime);
+		splitAndKeepRight(trackId, elementId, time);
 	};
 
 	const handleSeparateAudio = () => {
@@ -324,15 +345,7 @@ export function TimelineToolbar({
 	};
 
 	const handleDeleteSelected = () => {
-		if (selectedElements.length === 0) return;
-		if (rippleEditingEnabled) {
-			deleteSelectedElementsWithRipple(selectedElements);
-			return;
-		}
-		for (const { trackId, elementId } of selectedElements) {
-			removeElementFromTrack(trackId, elementId);
-		}
-		clearSelectedElements();
+		deleteSelectedClips({ ripple: rippleEditingEnabled });
 	};
 
 	const handleAddMarkdown = () => {
@@ -362,7 +375,7 @@ export function TimelineToolbar({
 					rotation: 0,
 					opacity: 1,
 				},
-				currentTime
+				getPlayheadTime()
 			);
 		} catch (error) {
 			debugError("Failed to add markdown element:", error);
@@ -371,29 +384,20 @@ export function TimelineToolbar({
 	};
 
 	const handleZoomIn = () => {
-		const next = TIMELINE_CONSTANTS.ZOOM_LEVELS.find(
-			(v) => v > zoomLevel + 0.001
-		);
-		setZoomLevel(next ?? 4);
+		setZoomLevel(nextTimelineZoom({ current: zoomLevel, direction: "in" }));
 	};
 
 	const handleZoomOut = () => {
-		const prev = [...TIMELINE_CONSTANTS.ZOOM_LEVELS]
-			.reverse()
-			.find((v) => v < zoomLevel - 0.001);
-		setZoomLevel(prev ?? 0.05);
+		setZoomLevel(nextTimelineZoom({ current: zoomLevel, direction: "out" }));
 	};
 
-	const handleZoomSliderChange = (values: number[]) => {
-		const [nextZoomLevel] = values;
-		if (typeof nextZoomLevel === "number") {
-			setZoomLevel(nextZoomLevel);
-		}
+	const handleZoomSliderChange = ([position]: number[]) => {
+		if (typeof position === "number") setZoomLevel(2 ** position);
 	};
 
 	const handleToggleBookmark = async () => {
 		try {
-			await toggleBookmark(currentTime);
+			await toggleBookmark(getPlayheadTime());
 		} catch (error) {
 			debugError("Failed to toggle bookmark:", error);
 			toast.error("Failed to update bookmark");
@@ -414,7 +418,7 @@ export function TimelineToolbar({
 				getTotalDuration,
 				overlayStacking: useTimelineStore.getState().overlayStacking,
 			},
-			currentTime,
+			currentTime: getPlayheadTime(),
 		});
 	};
 
@@ -455,10 +459,10 @@ export function TimelineToolbar({
 					<div
 						ref={timecodeRef}
 						className="text-xs text-muted-foreground font-mono px-2"
-						style={{ minWidth: "18ch", textAlign: "center" }}
+						style={{ minWidth: "25ch", textAlign: "center" }}
 						data-testid="current-time-display"
 					>
-						{currentTime.toFixed(1)}s / {duration.toFixed(1)}s
+						{formatPosition(currentTime)}
 					</div>
 
 					<Tooltip>
@@ -509,6 +513,7 @@ export function TimelineToolbar({
 							{withShortcut(t("timeline.toolbar.redo"), "redo")}
 						</TooltipContent>
 					</Tooltip>
+					<TimelineHistoryPopover />
 					<Tooltip>
 						<TooltipTrigger asChild>
 							<Button
@@ -527,6 +532,12 @@ export function TimelineToolbar({
 							{withShortcut(t("timeline.toolbar.split"), "split-element")}
 						</TooltipContent>
 					</Tooltip>
+					<TimelineToolbarButton
+						action="split-all-tracks"
+						icon={SquareSplitVertical}
+						label={t("timeline.toolbar.splitAll")}
+						testId="split-all-button"
+					/>
 					<Tooltip>
 						<TooltipTrigger asChild>
 							<Button
@@ -554,13 +565,14 @@ export function TimelineToolbar({
 							)}
 						</TooltipContent>
 					</Tooltip>
+					<TimelineEditModeControl />
+					<VoiceoverButton />
 					<ToolbarOverflow
 						compact={compactToolbar}
 						label={t("timeline.toolbar.moreTools")}
 						testId="timeline-tools-overflow"
 					>
 						<CloudTaskCenter />
-						<TimelineEditModeControl />
 						<div className="mx-1 h-6 w-px bg-border" />
 						<DropdownMenu>
 							<DropdownMenuTrigger asChild>
@@ -621,38 +633,6 @@ export function TimelineToolbar({
 										</TooltipContent>
 									</Tooltip>
 								</ScenesView>
-							</>
-						)}
-
-						{tracks.length === 0 && (
-							<>
-								<div className="w-px h-6 bg-border mx-1" />
-								<Tooltip>
-									<TooltipTrigger asChild>
-										<Button
-											variant="outline"
-											size="sm"
-											onClick={() => {
-												const trackId = addTrack("media");
-												addElementToTrack(trackId, {
-													type: "media",
-													mediaId: TEST_MEDIA_ID,
-													name: "Test Clip",
-													duration: TIMELINE_CONSTANTS.DEFAULT_TEXT_DURATION,
-													startTime: 0,
-													trimStart: 0,
-													trimEnd: 0,
-												});
-											}}
-											className="text-xs"
-										>
-											Add Test Clip
-										</Button>
-									</TooltipTrigger>
-									<TooltipContent>
-										Add a test clip to try playback
-									</TooltipContent>
-								</Tooltip>
 							</>
 						)}
 
@@ -928,6 +908,7 @@ export function TimelineToolbar({
 								)}
 							</TooltipContent>
 						</Tooltip>
+						<TimelineMarkersMenu />
 					</ToolbarOverflow>
 				</TooltipProvider>
 			</div>
@@ -1144,10 +1125,11 @@ export function TimelineToolbar({
 					</Button>
 					<Slider
 						className="w-24"
-						value={[zoomLevel]}
+						// Zoom multiplies, so equal steps on the slider must too.
+						value={[Math.log2(zoomLevel)]}
 						onValueChange={handleZoomSliderChange}
-						min={0.05}
-						max={4}
+						min={Math.log2(MIN_TIMELINE_ZOOM)}
+						max={Math.log2(MAX_TIMELINE_ZOOM)}
 						step={0.05}
 						aria-label="Timeline zoom"
 						data-zoom-level={zoomLevel}
@@ -1160,6 +1142,14 @@ export function TimelineToolbar({
 					>
 						<ZoomIn className="h-4 w-4" />
 					</Button>
+					<TooltipProvider delayDuration={500}>
+						<TimelineToolbarButton
+							action="zoom-timeline-fit"
+							icon={UnfoldHorizontal}
+							label={t("timeline.toolbar.zoomFit")}
+							testId="zoom-fit-button"
+						/>
+					</TooltipProvider>
 				</div>
 			</div>
 		</div>

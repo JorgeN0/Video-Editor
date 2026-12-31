@@ -1,6 +1,6 @@
 ---
 name: jianying-video-effect-reference
-description: Trace how Jianying (剪映专业版) implements 画面特效/人物特效 (the 特效 panel) across its four layers — effects2/face-prop catalog in ressdk_db http_cache, materials.video_effects + dedicated effect tracks in drafts, AmazingFeature packages under Cache/effect, and the single-input render contract (seek-mode for script/Lua packages; wall-clock Lumi/AE packages have no SeekModeScript) — and map the QCut landing zone. Use for 剪映特效, 画面特效, 人物特效, 特效对标, effects2 panel, materials.video_effects, effect track render_index, AmazingFeature 包结构, effects_adjust_* params, or planning QCut video-effect parity.
+description: Trace how Jianying (剪映专业版) implements 画面特效/人物特效 (the 特效 panel) across its four layers — effects2/face-prop catalog in ressdk_db http_cache, materials.video_effects + dedicated effect tracks in drafts, AmazingFeature packages under Cache/effect, and the single-input render contract (seek-mode for script/Lua packages; wall-clock Lumi/AE packages have no SeekModeScript) — and map the Offcut landing zone. Use for 剪映特效, 画面特效, 人物特效, 特效对标, effects2 panel, materials.video_effects, effect track render_index, AmazingFeature 包结构, effects_adjust_* params, or planning Offcut video-effect parity.
 ---
 
 # Jianying Video Effect (画面特效) Reference
@@ -165,7 +165,7 @@ Renderer families observed (classify before porting):
 | (d) baked media | per-aspect PNG `seq/` + `.seq`/`.imageatlas`, no math | 怀旧边框 II, 胶片框 |
 | (e) algorithm hybrids | multiple AmazingFeature links (z 8011/8012/8013), face+matting models | 撕纸特写 |
 
-**Render contract** (the part QCut parity work must honor):
+**Render contract** (the part Offcut parity work must honor):
 
 - **Single input texture** — shaders sample one `inputImageTexture`; Lua reads
   `Amaz.BuiltinObject:getInputTextureWidth/Height()`; Lumi scripts get
@@ -180,7 +180,7 @@ Renderer families observed (classify before porting):
   accumulates `deltaTime` in `onUpdate` (default endTime 6.0) and pushes
   start/end/curTime down the layer tree, so they are wall-clock-stepped, not
   closed-form scrub-safe. Verify which contract a package uses before assuming
-  QCut-style `f(progress)` parity.
+  Offcut-style `f(progress)` parity.
 - **Params as events** — the host dispatches
   `onEvent(key = "effects_adjust_*", value ∈ [0,1])` with the draft's
   normalized value. An auto-generated `ImageBusinessSlider.lua` (header
@@ -193,12 +193,12 @@ Renderer families observed (classify before porting):
 - **CV pipeline** — `requirements` + `model_names` (catalog) declare it;
   `algorithmConfig.json` is the executable graph (blit downsample size, face
   detect ability flags). Effects needing matting/face cannot be ported as pure
-  shaders; QCut needs its own segmentation/landmark source or a documented
+  shaders; Offcut needs its own segmentation/landmark source or a documented
   known difference.
 
 ## Rendering a package through the local runtime (verified)
 
-QCut can render these packages by driving the Jianying runtime installed on the
+Offcut can render these packages by driving the Jianying runtime installed on the
 machine — the same libraries the Transition Lab uses. Decoded by reading each
 created object's vtable pointer back to its symbol:
 
@@ -240,7 +240,7 @@ Implementation: `research/jianying-runtime-probe/effect-probe.mm` +
 `scripts/jianying-effect-reference-batch.cjs` mass-produces ground-truth
 reference clips for every blit-only catalog effect — the scale path chosen
 2026-08-16 (the lab itself cannot scale to end users: macOS ∩ JianYing
-installed ∩ package cached; references drive QCut-native reimplementation
+installed ∩ package cached; references drive Offcut-native reimplementation
 instead, like the filter LUT fitting and sound-effects lab precedents).
 
 ```bash
@@ -317,7 +317,7 @@ Companion doc: `docs/task/jianying-effect-reference-line/README.md`.
    effects need the play-pause capture variant).
 5. All of jianying-reference's Capture Traps apply unchanged.
 
-## QCut landing zone (2026-08 state)
+## Offcut landing zone (2026-08 state)
 
 - Panel EXISTS: `apps/web/src/components/editor/media-panel/views/effects.tsx`
   (tab `effects`, label 特效, flag `VIDEO_EFFECTS` in `config/features.ts`),

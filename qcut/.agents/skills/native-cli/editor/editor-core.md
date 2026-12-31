@@ -1,6 +1,6 @@
-# QCut Editor CLI — Core Commands
+# Offcut Editor CLI — Core Commands
 
-Core `editor:*` commands for controlling a running QCut desktop instance. Commands are split across these files:
+Core `editor:*` commands for controlling a running Offcut desktop instance. Commands are split across these files:
 
 - **editor-core.md** (this file) — Quick start, connection, flags, workflows
 - [editor-media.md](editor-media.md) — Media & Project commands, project.json schema
@@ -10,15 +10,15 @@ Core `editor:*` commands for controlling a running QCut desktop instance. Comman
 ## Quick Start
 
 ```bash
-# Start QCut first: open the installed desktop app, or from a source checkout run
+# Start Offcut first: open the installed desktop app, or from a source checkout run
 bun run electron   # source checkout only
 
 # Run editor commands: three-level group syntax, or the legacy colon form
-qcut editor <area> <action> [options]      # e.g. qcut editor timeline export --project-id <id> --json
-qcut editor:<area>:<action> [options]      # e.g. qcut editor:timeline:export --project-id <id> --json
+offcut editor <area> <action> [options]      # e.g. offcut editor timeline export --project-id <id> --json
+offcut editor:<area>:<action> [options]      # e.g. offcut editor:timeline:export --project-id <id> --json
 
 # Check connection
-qcut editor health
+offcut editor health
 ```
 
 For scripts, `--json` prints one JSON document on stdout,
@@ -29,8 +29,8 @@ a failure still prints the error envelope and exits non-zero. Notices and
 `2>&1`.
 
 ```bash
-qcut editor timeline export --project-id <id> --json | jq '.data.data.tracks | length'
-qcut editor timeline export --project-id <id> --json --flat | jq '.tracks | length'
+offcut editor timeline export --project-id <id> --json | jq '.data.data.tracks | length'
+offcut editor timeline export --project-id <id> --json --flat | jq '.tracks | length'
 ```
 
 The payload is an object for most commands. Two are plain arrays:
@@ -45,16 +45,16 @@ the active project" for each command that does); the rest answer
 `Missing --project-id`.
 
 `editor health` also reports `window`: `{ "hasWindow": false, "count": 0 }`
-means QCut is running with its window closed (macOS keeps the app alive).
+means Offcut is running with its window closed (macOS keeps the app alive).
 Editor commands reopen the window themselves and wait until the editor is
 ready, so there is no need to click the Dock icon first.
 
-QCut updates itself. `editor health` gives the running version as releases
+Offcut updates itself. `editor health` gives the running version as releases
 name it (`releaseVersion`, e.g. `2026.10.29.3`; `appVersion` is the package's
 `2026.10.2903`) and the last update it found at launch, `lastUpdate`:
 `{ "from": "2026.10.29.2", "to": "2026.10.29.3", "at": "<first run, ISO>",
 "releaseNotes": "<GitHub release page>" }`. The first editor command after an
-update also says it once on stderr (`[QCut] QCut was updated from … What
+update also says it once on stderr (`[Offcut] Offcut was updated from … What
 changed: …`); `--json` output on stdout is unchanged. The version that first
 records launches cannot name the one before it, so the notice starts with
 the update after it.
@@ -63,12 +63,12 @@ Hold updates back while a project is under way, so its exports keep sounding
 and looking the same:
 
 ```bash
-qcut editor updates pause    # nothing downloads, nothing installs on quit
-qcut editor updates status   # paused or not, a version on offer, one downloaded (staged)
-qcut editor updates resume   # updates download and install on quit again
+offcut editor updates pause    # nothing downloads, nothing installs on quit
+offcut editor updates status   # paused or not, a version on offer, one downloaded (staged)
+offcut editor updates resume   # updates download and install on quit again
 ```
 
-While paused QCut downloads no update by itself and installs none when it
+While paused Offcut downloads no update by itself and installs none when it
 quits. An update it had already downloaded stays uninstalled (on macOS the
 install it had set up for the next quit is withdrawn) and installs at the
 first quit after `resume`. The pause lasts across launches until it is
@@ -85,7 +85,7 @@ Editor commands are split across these files:
 | Flag | Description | Default |
 |------|-------------|---------|
 | `--host` | API host | `127.0.0.1` |
-| `--port` | API port | `8765` |
+| `--port` | API port | `8795` |
 | `--token` | API bearer token (default: `QCUT_API_TOKEN`, then the editor's published instance file) | - |
 | `--timeout` | Job timeout in seconds | `300` (export: `600`) |
 | `--poll` | Auto-poll async jobs until complete | `false` |
@@ -170,7 +170,7 @@ echo '{"type":"text"}' | ... --data -         # From stdin
 | Variable | Description |
 |----------|-------------|
 | `QCUT_API_HOST` | Override editor API host (default: `127.0.0.1`) |
-| `QCUT_API_PORT` | Override editor API port (default: `8765`) |
+| `QCUT_API_PORT` | Override editor API port (default: `8795`) |
 
 ---
 
@@ -184,13 +184,13 @@ echo '{"type":"text"}' | ... --data -         # From stdin
 
 ```bash
 # Check auth status
-qcut editor:auth:token --json
+offcut editor:auth:token --json
 
 # Set token and activate
-qcut editor:auth:activate --from-stdin --json
+offcut editor:auth:activate --from-stdin --json
 
 # Logout
-qcut editor:auth:logout --json
+offcut editor:auth:logout --json
 ```
 
 ---
@@ -202,9 +202,9 @@ qcut editor:auth:logout --json
 ```bash
 PROJECT=my-project
 
-qcut editor:media:import --project-id $PROJECT --source /path/to/video.mp4
-qcut editor:media:list --project-id $PROJECT --json
-qcut editor:timeline:add-element \
+offcut editor:media:import --project-id $PROJECT --source /path/to/video.mp4
+offcut editor:media:list --project-id $PROJECT --json
+offcut editor:timeline:add-element \
   --project-id $PROJECT \
   --data '{"type":"video","sourceName":"video.mp4","startTime":0,"duration":30}'
 ```
@@ -214,10 +214,10 @@ qcut editor:timeline:add-element \
 ```bash
 PROJECT=my-project
 
-qcut editor:timeline:export --project-id $PROJECT --json
-qcut editor:timeline:split --project-id $PROJECT --element-id elem-1 --split-time 10
-qcut editor:timeline:delete-element --project-id $PROJECT --element-id elem-1-right
-qcut editor:timeline:arrange --project-id $PROJECT --track-id track-1 --mode sequential
+offcut editor:timeline:export --project-id $PROJECT --json
+offcut editor:timeline:split --project-id $PROJECT --element-id elem-1 --split-time 10
+offcut editor:timeline:delete-element --project-id $PROJECT --element-id elem-1-right
+offcut editor:timeline:arrange --project-id $PROJECT --track-id track-1 --mode sequential
 ```
 
 ### Export for social media
@@ -225,6 +225,6 @@ qcut editor:timeline:arrange --project-id $PROJECT --track-id track-1 --mode seq
 ```bash
 PROJECT=my-project
 
-qcut editor:export:recommend --project-id $PROJECT --target tiktok
-qcut editor:export:start --project-id $PROJECT --preset tiktok --poll --timeout 600
+offcut editor:export:recommend --project-id $PROJECT --target tiktok
+offcut editor:export:start --project-id $PROJECT --preset tiktok --poll --timeout 600
 ```

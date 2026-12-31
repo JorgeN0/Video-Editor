@@ -89,4 +89,30 @@ describe("canvas frame capture", () => {
 			expect(options.ignoreElements(owner.querySelector(selector)!)).toBe(true);
 		}
 	});
+
+	it("keeps readable inline colours in the cloned capture", async () => {
+		mocks.html2canvas.mockResolvedValue({ getContext: () => null });
+		await captureFrameToCanvas(document.createElement("div"), {
+			width: 100,
+			height: 50,
+		});
+		const { onclone } = mocks.html2canvas.mock.calls[0][1] as {
+			onclone: (doc: Document, root: HTMLElement) => void;
+		};
+		const clone = document.implementation.createHTMLDocument("Clone");
+		clone.body.innerHTML =
+			'<div id="root"><div id="a" style="color: rgb(255, 0, 0); background-color: rgb(0, 0, 255)"></div><div id="b" style="color: var(--x)"></div><div id="c"></div></div>';
+
+		onclone(clone, clone.getElementById("root")!);
+
+		const a = clone.getElementById("a")!.style;
+		expect(a.getPropertyValue("color")).toBe("rgb(255, 0, 0)");
+		expect(a.getPropertyPriority("color")).toBe("important");
+		expect(a.getPropertyValue("background-color")).toBe("rgb(0, 0, 255)");
+		expect(a.getPropertyPriority("background-color")).toBe("important");
+		for (const id of ["b", "c"]) {
+			const { style } = clone.getElementById(id)!;
+			expect(style.getPropertyPriority("color")).toBe("");
+		}
+	});
 });

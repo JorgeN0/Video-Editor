@@ -1,12 +1,12 @@
 ---
 name: jianying-filter-parity
-description: Trace a Jianying (剪映) filter from its local resource database to the downloaded package, classify its LUT/shader/segmentation implementation, then reproduce pure color grades in QCut with measured parity. Use for 剪映滤镜, 滤镜对标, 滤镜缓存, 拟合滤镜, 复刻滤镜, adding jy-* filter presets, or matching a reference color grade.
+description: Trace a Jianying (剪映) filter from its local resource database to the downloaded package, classify its LUT/shader/segmentation implementation, then reproduce pure color grades in Offcut with measured parity. Use for 剪映滤镜, 滤镜对标, 滤镜缓存, 拟合滤镜, 复刻滤镜, adding jy-* filter presets, or matching a reference color grade.
 argument-hint: <filter-name-or-family>
 ---
 
 # Jianying Filter Parity
 
-QCut filters ("System A", `apps/web/src/lib/filters/`) are procedurally
+Offcut filters ("System A", `apps/web/src/lib/filters/`) are procedurally
 generated 17³ LUTs: each preset is a `FilterLutRecipe` fed through the pure
 `transformFilterColor` function in `filter-lut.ts`. This model can closely fit
 some global color grades, but it cannot express every Jianying filter. A card
@@ -44,16 +44,16 @@ and classifies common implementations:
 - `unknown`: gather more UI/cache evidence before fitting.
 
 For a `skin-segmented-dual-lut` package with 512x512 `filter_bg.png` and
-`filter_skin.png`, QCut can expose both 64-level tiled cubes only when a
+`filter_skin.png`, Offcut can expose both 64-level tiled cubes only when a
 package shader also proves the two-LUT-plus-mask mix. `available` then means
 the cubes are loadable, not that segmentation parity is established. Keep the
 card `unverified` until a real portrait comparison includes mask IoU; the
 product's `skin-tone-v1` heuristic is not equivalent to spatial skin
 segmentation.
 
-QCut also has an **optional local-only product adapter** in
+Offcut also has an **optional local-only product adapter** in
 `electron/jianying-filter-local-runtime/`. It compiles and ships only a
-QCut-owned CGL bridge, then discovers the user's installed Jianying runtime,
+Offcut-owned CGL bridge, then discovers the user's installed Jianying runtime,
 skin-seg model, and selected cached package at runtime. Accept only known
 `libcccreator` UUIDs, require a real `tt_skin_seg*.model`, keep IPC restricted
 to the trusted main frame, and never return local paths to the renderer. A
@@ -164,18 +164,18 @@ the repo):
 4. **Do not hand-"fix" fitted values afterwards.** Outliers like
    `contrast: 2.82` or `gamma: 2.26` are legitimate fit results;
    `buildFilterCube` output is verified bounded by the catalog test.
-5. **Fit more candidates than you ship and keep the closest.** QCut's
+5. **Fit more candidates than you ship and keep the closest.** Offcut's
    recipe is a global tone/color transform — Jianying looks built on
    per-hue targeting or texture overlays cannot be expressed and fit at
    25–35 natural RMSE no matter the optimizer. Capturing 7–9 candidates
    per family and keeping the best 5 costs ~2 extra minutes per filter and
    keeps the catalogue honest. Rules of thumb: ≤12 natural RMSE is a close
    clone, 12–20 is a recognizable interpretation, >25 means the look needs
-   machinery QCut does not have — drop it rather than shipping a stand-in.
+   machinery Offcut does not have — drop it rather than shipping a stand-in.
 6. Compare the fit against the **package replay**, not only the screenshot.
    A package replay that differs from the Jianying capture by >8 natural RMSE
    usually means the resource mapping, sampler coordinates, intensity, or
-   segmented path is wrong. Fix that evidence chain before judging QCut.
+   segmented path is wrong. Fix that evidence chain before judging Offcut.
 
 For skin-segmented dual-LUT packages, a calibration chart validates only the
 background path. Capture a common face clip to measure the skin path. Do not
@@ -537,7 +537,7 @@ Follow the PR #373 layout in `apps/web/src/lib/filters/jianying-parity/`:
   worktrees, remove before committing).
 - Frame-verify every new preset against the same input at 100% intensity.
   Produce a labeled side-by-side image with Jianying/package replay on the left
-  and QCut on the right, and record package-replay, natural, and all-chart RMSE.
+  and Offcut on the right, and record package-replay, natural, and all-chart RMSE.
 - Keep raw cache assets and captured frames in a scratch directory outside the
   worktree. Comparison screenshots are acceptable evidence; proprietary package
   contents are not.

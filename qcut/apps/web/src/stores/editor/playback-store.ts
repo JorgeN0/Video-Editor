@@ -58,6 +58,9 @@ import("../project-store")
 	.catch((err) => console.error("Failed to pre-load project store:", err));
 
 interface PlaybackStore extends PlaybackState, PlaybackControls {
+	/** Start over instead of stopping when playback reaches the end. */
+	loopEnabled: boolean;
+	toggleLoop: () => void;
 	setDuration: (duration: number) => void;
 	setCurrentTime: (time: number) => void;
 }
@@ -71,10 +74,23 @@ let playbackTimer: number | null = null;
  */
 let _mutableCurrentTime = 0;
 
+/**
+ * Where the playhead is right now. While playing, the store's `currentTime`
+ * stays at the time playback began, so anything that edits "at the playhead"
+ * has to ask here.
+ */
+export const getPlayheadTime = (): number => {
+	const { isPlaying, currentTime } = usePlaybackStore.getState();
+	return isPlaying ? _mutableCurrentTime : currentTime;
+};
+
 /** How often (ms) to sync mutable time → Zustand store for UI updates.
  * Each sync triggers a full React re-render (~200ms on iPad).
  * 500ms = 2 re-renders/sec — balances timecode accuracy and performance. */
 const STORE_SYNC_INTERVAL_MS = 500;
+
+/** Slowest and fastest preview speed; 4x is the top shuttle speed. */
+export const PLAYBACK_SPEED_LIMITS = { min: 0.1, max: 4 } as const;
 
 const startTimer = (store: () => PlaybackStore) => {
 	if (playbackTimer) cancelAnimationFrame(playbackTimer);
@@ -119,6 +135,13 @@ const startTimer = (store: () => PlaybackStore) => {
 		const newTime = _mutableCurrentTime + delta * state.speed;
 
 		if (newTime >= effectiveDuration) refreshEffectiveDuration();
+		if (newTime >= effectiveDuration && state.loopEnabled) {
+			// Seeking while playing keeps the media elements running; they only
+			// have to jump back with the clock.
+			state.seek(0);
+			playbackTimer = requestAnimationFrame(updateTime);
+			return;
+		}
 		if (newTime >= effectiveDuration) {
 			const stopTime = Math.max(0, effectiveDuration - frameOffset);
 			_mutableCurrentTime = stopTime;
@@ -143,6 +166,19 @@ const startTimer = (store: () => PlaybackStore) => {
 	playbackTimer = requestAnimationFrame(updateTime);
 };
 
+/**
+ * Playback stops on the last frame, so playing again from there would end at
+ * once; editors start over instead. Later positions are left alone.
+ */
+const isAtProjectEnd = ({ time }: { time: number }): boolean => {
+	const contentDuration =
+		getTimelineStoreSync()?.getState()?.getTotalDuration() ?? 0;
+	if (contentDuration <= 0) return false;
+	const fps = getProjectStoreSync()?.getState()?.activeProject?.fps ?? 30;
+	const frame = 1 / fps;
+	return time >= contentDuration - 1.5 * frame && time <= contentDuration;
+};
+
 const stopTimer = () => {
 	if (playbackTimer) {
 		cancelAnimationFrame(playbackTimer);
@@ -164,11 +200,13 @@ export const usePlaybackStore = create<PlaybackStore>((set, get) => ({
 	muted: false,
 	previousVolume: 1,
 	speed: 1.0,
+	loopEnabled: false,
 	previewQuality: "auto",
 	runtimePreviewQuality: null,
 	runtimePreviewQualityDiagnostic: null,
 
 	play: () => {
+		if (isAtProjectEnd({ time: get().currentTime })) get().seek(0);
 		_mutableCurrentTime = get().currentTime;
 		set({
 			isPlaying: true,
@@ -201,6 +239,8 @@ export const usePlaybackStore = create<PlaybackStore>((set, get) => ({
 		}
 	},
 
+	toggleLoop: () => set((state) => ({ loopEnabled: !state.loopEnabled })),
+
 	seek: (time: number) => {
 		const { duration } = get();
 		const clampedTime = Math.max(0, Math.min(duration, time));
@@ -226,7 +266,10 @@ export const usePlaybackStore = create<PlaybackStore>((set, get) => ({
 		})),
 
 	setSpeed: (speed: number) => {
-		const newSpeed = Math.max(0.1, Math.min(2.0, speed));
+		const newSpeed = Math.max(
+			PLAYBACK_SPEED_LIMITS.min,
+			Math.min(PLAYBACK_SPEED_LIMITS.max, speed)
+		);
 		set({ speed: newSpeed });
 
 		const event = new CustomEvent("playback-speed", {

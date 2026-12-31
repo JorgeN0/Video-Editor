@@ -100,6 +100,8 @@ import { hasCurrentVideoFrames } from "@/lib/preview/preview-frame-cache-readine
 import { useMaskEditorStore } from "@/stores/editor/mask-editor-store";
 import { usePreviewViewStore } from "@/stores/editor/preview-view-store";
 import { useColorPickerStore } from "@/stores/editor/color-picker-store";
+import { useCompareStore } from "@/stores/editor/compare-store";
+import { stripEffectLooks, stripLooks } from "@/lib/preview/look-free";
 import { useStickersOverlayStore } from "@/stores/stickers-overlay-store";
 import { LoaderCircle, TriangleAlert } from "lucide-react";
 import { useJianyingTimelineTransitionPreview } from "./preview-panel/use-jianying-timeline-transition-preview";
@@ -168,6 +170,7 @@ export function PreviewPanel() {
 	const { canvasSize } = useEditorStore();
 	const maskEditorActive = useMaskEditorStore((state) => state.isEditing);
 	const colorPickerActive = useColorPickerStore((state) => state.active);
+	const showOriginal = useCompareStore((state) => state.showOriginal);
 	const stickerInteractionActive = useStickersOverlayStore(
 		(state) =>
 			Boolean(state.selectedStickerId) ||
@@ -727,7 +730,9 @@ export function PreviewPanel() {
 		height: canvasSize.height,
 		fps: activeProject?.fps ?? 30,
 	});
+	// Composited frames have the looks baked in, so comparing uses the DOM.
 	const canvasCompositionEligible =
+		!showOriginal &&
 		Boolean(canvasCompositionPlan) &&
 		previewMode === "video" &&
 		activeProject?.backgroundType !== "blur" &&
@@ -779,6 +784,7 @@ export function PreviewPanel() {
 		transitionPreviewTime >= proxy.windowStart &&
 		transitionPreviewTime < proxy.windowEnd;
 	const compositionPreviewEnabled =
+		!showOriginal &&
 		!proxyOwnsFrame &&
 		!canvasCompositionEnabled &&
 		!preparedPlaybackActive &&
@@ -863,12 +869,19 @@ export function PreviewPanel() {
 			width: previewDimensions.width,
 			height: previewDimensions.height,
 		});
-		if (!isPlaying && previewCaptureRef.current && hasDrawablePreview) {
+		// A look-free picture must never be cached as the project's frame.
+		const comparing = () => useCompareStore.getState().showOriginal;
+		if (
+			!isPlaying &&
+			!comparing() &&
+			previewCaptureRef.current &&
+			hasDrawablePreview
+		) {
 			const warmCache = () => {
 				preRenderNearbyFrames(
 					displayTime,
 					async (time) => {
-						if (generation !== warmCacheGenerationRef.current) {
+						if (comparing() || generation !== warmCacheGenerationRef.current) {
 							throw new Error("Stale warm-cache capture generation");
 						}
 						if (!previewCaptureRef.current) {
@@ -903,7 +916,7 @@ export function PreviewPanel() {
 							}
 						);
 						if (!imageData) throw new Error("Failed to capture frame");
-						if (generation !== warmCacheGenerationRef.current) {
+						if (comparing() || generation !== warmCacheGenerationRef.current) {
 							throw new Error("Stale warm-cache capture generation");
 						}
 						return imageData;
@@ -988,6 +1001,20 @@ export function PreviewPanel() {
 		[updateElementSize]
 	);
 
+	const drawnElements = useMemo(
+		() => (showOriginal ? stripLooks({ activeElements }) : activeElements),
+		[activeElements, showOriginal]
+	);
+	const drawnEffects = useMemo(
+		() =>
+			showOriginal
+				? stripEffectLooks({
+						renderingByElementId: effectsRenderingByElementId,
+					})
+				: effectsRenderingByElementId,
+		[effectsRenderingByElementId, showOriginal]
+	);
+
 	const loggedRemotionElementsRef = useRef<Set<string>>(new Set());
 
 	useEffect(() => {
@@ -1014,7 +1041,7 @@ export function PreviewPanel() {
 				activeProject={activeProject}
 				blurBackgroundElements={blurBackgroundElements}
 				blurBackgroundSource={blurBackgroundSource}
-				effectsRenderingByElementId={effectsRenderingByElementId}
+				effectsRenderingByElementId={drawnEffects}
 				timelineTime={isPlaying ? playbackTime : displayTime}
 			/>
 		),
@@ -1022,7 +1049,7 @@ export function PreviewPanel() {
 			activeProject,
 			blurBackgroundElements,
 			blurBackgroundSource,
-			effectsRenderingByElementId,
+			drawnEffects,
 			isPlaying,
 			playbackTime,
 			displayTime,
@@ -1035,9 +1062,7 @@ export function PreviewPanel() {
 			index: number,
 			lutLayers: BrowserColorGradeLayer[]
 		) => {
-			const effectRendering = effectsRenderingByElementId.get(
-				elementData.element.id
-			);
+			const effectRendering = drawnEffects.get(elementData.element.id);
 			const isPreload = elementData.preload === true;
 			return (
 				<div
@@ -1101,7 +1126,7 @@ export function PreviewPanel() {
 			currentMediaElement,
 			displayTime,
 			dragState,
-			effectsRenderingByElementId,
+			drawnEffects,
 			handleElementResize,
 			handleTextPointerDown,
 			isPlaying,
@@ -1279,7 +1304,7 @@ export function PreviewPanel() {
 												</div>
 											) : (
 												<AdjustmentLayerStack
-													activeElements={activeElements}
+													activeElements={drawnElements}
 													currentTime={displayTime}
 													fps={activeProject?.fps ?? 30}
 													renderElement={renderElement}
@@ -1354,7 +1379,7 @@ export function PreviewPanel() {
 							<canvas
 								ref={cacheCanvasRef}
 								className={`pointer-events-none absolute inset-0 z-[35] size-full ${
-									isCachedFrameVisible ? "" : "hidden"
+									isCachedFrameVisible && !showOriginal ? "" : "hidden"
 								}`}
 								data-testid="preview-frame-cache-overlay"
 								data-visible={isCachedFrameVisible}

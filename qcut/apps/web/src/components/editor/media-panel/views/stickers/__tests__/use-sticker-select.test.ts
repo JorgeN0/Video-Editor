@@ -60,7 +60,7 @@ vi.mock("@/lib/stickers/timeline-sticker-integration", () => ({
 }));
 
 vi.mock("@/stores/editor/playback-store", () => ({
-	usePlaybackStore: { getState: () => ({ currentTime: 2 }) },
+	getPlayheadTime: () => 2,
 }));
 
 vi.mock("@/stores/media/media-store", () => {

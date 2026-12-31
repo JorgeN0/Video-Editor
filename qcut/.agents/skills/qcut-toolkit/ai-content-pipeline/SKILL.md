@@ -1,6 +1,6 @@
 ---
 name: ai-content-pipeline
-description: Generate AI content (images, videos, audio, avatars) and analyze videos with AICP in QCut. Primary mode uses QCut's bundled AICP binary with secure API key injection.
+description: Generate AI content (images, videos, audio, avatars) and analyze videos with AICP in Offcut. Primary mode uses Offcut's bundled AICP binary with secure API key injection.
 ---
 
 # AI Content Pipeline Skill
@@ -13,12 +13,12 @@ Reference files:
 
 ## FAL API Key Setup
 
-QCut resolves the FAL key from a **3-tier fallback** (highest priority wins):
+Offcut resolves the FAL key from a **3-tier fallback** (highest priority wins):
 
 | Tier | Source | How to set |
 |------|--------|------------|
 | 1 | Environment variable | `export FAL_KEY=your_key` |
-| 2 | QCut Electron store | Editor -> Settings -> API Keys |
+| 2 | Offcut Electron store | Editor -> Settings -> API Keys |
 | 3 | AICP CLI credential store | `aicp set-key FAL_KEY` |
 
 **Recommended for Claude Code / CLI workflows:**
@@ -34,7 +34,7 @@ aicp check-keys
 ./electron/resources/bin/aicp/darwin-arm64/aicp set-key FAL_KEY
 ```
 
-Once set via any tier, QCut automatically injects the key when spawning AICP for generation commands. No `.env` file or GUI interaction is required.
+Once set via any tier, Offcut automatically injects the key when spawning AICP for generation commands. No `.env` file or GUI interaction is required.
 
 **Quick check** — verify FAL key is available before generating:
 
@@ -46,11 +46,11 @@ If `FAL_KEY` shows `not set`, set it using any method above.
 
 ## Usage Modes
 
-### Mode 1 (Recommended): QCut Bundled AICP
+### Mode 1 (Recommended): Offcut Bundled AICP
 
-Use this when working inside QCut.
+Use this when working inside Offcut.
 
-What QCut handles for you:
+What Offcut handles for you:
 - bundled `aicp` binary (no local Python or pip required)
 - 3-tier API key resolution (env > Electron store > AICP CLI store)
 - `FAL_KEY` injection at spawn time for generation commands
@@ -61,13 +61,13 @@ Setup steps:
 2. Use AI generation features from the app or CLI.
 
 Notes:
-- No `.env` file is required for normal QCut usage.
+- No `.env` file is required for normal Offcut usage.
 - If key is missing, app should fail fast with actionable guidance.
 - Settings UI shows a source badge (env/app/cli) next to each key.
 
 ### Mode 2: Standalone CLI (Debug/Dev)
 
-Use this for local debugging outside QCut.
+Use this for local debugging outside Offcut.
 
 ```bash
 # Use bundled binary directly
@@ -90,14 +90,14 @@ Or export keys manually per session:
 export FAL_KEY=your_fal_key
 ```
 
-### Mode 3: QCut CLI Key Management
+### Mode 3: Offcut CLI Key Management
 
-QCut's Electron binary can also delegate key management headlessly:
+Offcut's Electron binary can also delegate key management headlessly:
 
 ```bash
-./QCut set-key FAL_KEY      # Delegates to bundled aicp set-key
-./QCut check-keys           # Shows all key statuses
-./QCut delete-key FAL_KEY   # Removes a stored key
+./Offcut set-key FAL_KEY      # Delegates to bundled aicp set-key
+./Offcut check-keys           # Shows all key statuses
+./Offcut delete-key FAL_KEY   # Removes a stored key
 ```
 
 ## Quick Commands
@@ -173,27 +173,27 @@ aicp analyze-video -i video.mp4 -t describe -f json
 
 ### Analyze Video (HTTP API)
 
-QCut exposes video analysis through the Claude HTTP server (port 8765).
+Offcut exposes video analysis through the Claude HTTP server (port 8795).
 Accepts video from timeline elements, media panel items, or file paths.
 
 ```bash
 # Analyze from file path
-curl -X POST http://localhost:8765/api/claude/analyze/PROJECT_ID \
+curl -X POST http://localhost:8795/api/claude/analyze/PROJECT_ID \
   -H "Content-Type: application/json" \
   -d '{"source":{"type":"path","filePath":"/path/to/video.mp4"},"analysisType":"timeline","model":"gemini-2.5-flash"}'
 
 # Analyze from media panel
-curl -X POST http://localhost:8765/api/claude/analyze/PROJECT_ID \
+curl -X POST http://localhost:8795/api/claude/analyze/PROJECT_ID \
   -H "Content-Type: application/json" \
   -d '{"source":{"type":"media","mediaId":"MEDIA_ID"},"analysisType":"timeline"}'
 
 # Analyze from timeline element
-curl -X POST http://localhost:8765/api/claude/analyze/PROJECT_ID \
+curl -X POST http://localhost:8795/api/claude/analyze/PROJECT_ID \
   -H "Content-Type: application/json" \
   -d '{"source":{"type":"timeline","elementId":"ELEMENT_ID"},"analysisType":"transcribe"}'
 
 # List available analysis models
-curl http://localhost:8765/api/claude/analyze/models
+curl http://localhost:8795/api/claude/analyze/models
 ```
 
 ### Run YAML Pipeline
@@ -222,7 +222,7 @@ Practical rule:
 
 ## Output Structure
 
-Generated content should follow QCut project structure:
+Generated content should follow Offcut project structure:
 
 ```text
 media/generated/

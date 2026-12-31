@@ -1,4 +1,8 @@
 import {
+	buildLegacyAudioFields,
+	normalizeMediaAudioSettings,
+} from "@/lib/audio/audio-properties";
+import {
 	type MediaTimingUpdates,
 	splitMediaTiming,
 } from "@/lib/video/video-speed-edit";
@@ -82,4 +86,25 @@ export function getTimelineSplitTrimValues({
 		rightTrimStart: updates.right.trimStart,
 		rightTrimEnd: updates.right.trimEnd,
 	};
+}
+
+/**
+ * The sound does not dip at a cut: of the two pieces, only the first keeps the
+ * fade-in and only the second keeps the fade-out. Keyframed fades are split
+ * with the other keyframes.
+ */
+export function withoutAudioFade({
+	element,
+	fade,
+}: {
+	element: TimelineElement;
+	fade: "fadeIn" | "fadeOut";
+}): TimelineElement {
+	if (element.type !== "media") return element;
+	const settings = normalizeMediaAudioSettings({ element });
+	if (settings[fade] === 0 || settings.keyframes?.[fade]?.length) {
+		return element;
+	}
+	const audio = { ...settings, [fade]: 0 };
+	return { ...element, audio, ...buildLegacyAudioFields({ settings: audio }) };
 }

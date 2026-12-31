@@ -35,7 +35,6 @@ import { cn } from "@/lib/utils";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { formatTimeCode } from "@/lib/time";
 import { useAppSettingsStore } from "@/stores/app-settings-store";
-import { EditableTimecode } from "@/components/ui/editable-timecode";
 import { BackgroundSettings } from "../background-settings";
 import type { TProject } from "@/types/project";
 import type { ActiveElement } from "./preview-panel/types";
@@ -53,6 +52,12 @@ import { Input } from "@/components/ui/input";
 import type { CanvasPreset } from "@/types/editor";
 import { PREVIEW_QUALITY_OPTIONS } from "@/lib/preview/preview-quality";
 import type { BrowserColorGradeLayer } from "@/lib/color/browser-color-rendering";
+import {
+	PlayerCompareButton,
+	PlayerLoopButton,
+	PlayerSpeedMenu,
+} from "./preview/player-bar-extras";
+import { PlayerTimecode } from "./preview/player-timecode";
 
 interface PreviewProxyCacheStats {
 	cacheDir: string;
@@ -164,7 +169,7 @@ export function FullscreenToolbar({
 			className="flex items-center gap-2 p-1 pt-2 w-full text-white"
 		>
 			<div className="flex items-center gap-1 text-[0.70rem] tabular-nums text-white/90">
-				<EditableTimecode
+				<PlayerTimecode
 					time={currentTime}
 					duration={totalDuration}
 					format={timecodeFormat}
@@ -577,7 +582,7 @@ export function PreviewToolbar({
 						!hasAnyElements && "opacity-50"
 					)}
 				>
-					<EditableTimecode
+					<PlayerTimecode
 						time={currentTime}
 						duration={getTotalDuration()}
 						format={timecodeFormat}
@@ -639,8 +644,11 @@ export function PreviewToolbar({
 				>
 					<SkipForward className="h-3 w-3" />
 				</Button>
+				<PlayerLoopButton disabled={!hasAnyElements} />
 			</div>
 			<div className="flex flex-wrap items-center justify-end gap-2 ml-auto">
+				<PlayerCompareButton />
+				<PlayerSpeedMenu disabled={!hasAnyElements} />
 				<BackgroundSettings />
 				<DropdownMenu
 					onOpenChange={(open) => handlePreviewQualityMenuOpenChange({ open })}

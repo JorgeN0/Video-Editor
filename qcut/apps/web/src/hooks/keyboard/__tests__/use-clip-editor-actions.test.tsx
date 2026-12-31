@@ -46,6 +46,7 @@ vi.mock("@/stores/editor/playback-store", () => ({
 	usePlaybackStore: {
 		getState: () => mocks.playback,
 	},
+	getPlayheadTime: () => mocks.playback.currentTime,
 }));
 
 vi.mock("@/stores/project-store", () => ({

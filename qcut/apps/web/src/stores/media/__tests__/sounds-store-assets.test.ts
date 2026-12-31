@@ -53,9 +53,7 @@ vi.mock("@/stores/timeline/timeline-store", () => ({
 }));
 
 vi.mock("@/stores/editor/playback-store", () => ({
-	usePlaybackStore: {
-		getState: () => ({ currentTime: 3 }),
-	},
+	getPlayheadTime: () => 3,
 }));
 
 function sound(): SoundEffect {

@@ -103,7 +103,7 @@ function requireExecutable({
 		if (candidate) return candidate;
 	}
 	throw new Error(
-		`${name} was not found. Install QCut/FFmpeg or set its QCUT_VLOG_*_BIN override.`
+		`${name} was not found. Install Offcut/FFmpeg or set its QCUT_VLOG_*_BIN override.`
 	);
 }
 
@@ -137,8 +137,8 @@ export function resolveToolchain({
 	} else {
 		qcut = {
 			executable: requireExecutable({
-				name: "QCut CLI",
-				candidates: [Bun.which("qcut"), Bun.which("qcut-pipeline")],
+				name: "Offcut CLI",
+				candidates: [Bun.which("offcut"), Bun.which("offcut-pipeline")],
 			}),
 			prefixArgs: [],
 		};

@@ -1,19 +1,19 @@
 ---
 name: native-cli
-description: Run QCut's native TypeScript CLI (`qcut`) for AI content generation, video analysis, transcription, YAML pipelines, ViMax agentic video production, compose manifests, the Filter/Effect/Text/Sticker labs, Jianying draft interop, and project management. Also use for editor HTTP automation (state snapshots, events, transactions, tracks, stickers, pointer input, and notification bridge control) when the user needs deterministic state-aware control of a running QCut editor.
+description: Run Offcut's native TypeScript CLI (`offcut`) for AI content generation, video analysis, transcription, YAML pipelines, ViMax agentic video production, compose manifests, the Filter/Effect/Text/Sticker labs, Jianying draft interop, and project management. Also use for editor HTTP automation (state snapshots, events, transactions, tracks, stickers, pointer input, and notification bridge control) when the user needs deterministic state-aware control of a running Offcut editor.
 argument-hint: [group] [action] [--flags]
 ---
 
 # Native Pipeline CLI Skill
 
-Run QCut's built-in TypeScript CLI (`qcut`, legacy name `qcut-pipeline`).
+Run Offcut's built-in TypeScript CLI (`offcut`, legacy name `offcut-pipeline`).
 
 ## Active CLI Version
 
 - Active native CLI version: `1.0.0`
-- Verify with: `qcut --version`
+- Verify with: `offcut --version`
 - Inventory on 2026-09-07: 280 registered commands in 14 groups (163 of them
-  under `editor`). Check `qcut --help --json` for the live list.
+  under `editor`). Check `offcut --help --json` for the live list.
 
 ## Additional resources
 
@@ -33,13 +33,13 @@ Run QCut's built-in TypeScript CLI (`qcut`, legacy name `qcut-pipeline`).
 - For agent automation: accessibility snapshots with refs, console capture, visual diffs, session persistence, and action policy, see [editor-agent.md](editor/editor-agent.md)
 - For source file locations by responsibility (core, output, handlers, state, auth), see [reference-source-files.md](references/reference-source-files.md)
 
-## Step 1: Ensure QCut is Running
+## Step 1: Ensure Offcut is Running
 
-Before any `editor` command, check if QCut is running. If not, build and launch it.
+Before any `editor` command, check if Offcut is running. If not, build and launch it.
 
 ```bash
-# Check if QCut is running
-qcut editor health --status-only --json || echo "NOT_RUNNING"
+# Check if Offcut is running
+offcut editor health --status-only --json || echo "NOT_RUNNING"
 ```
 
 If NOT_RUNNING:
@@ -50,9 +50,9 @@ bun run electron &           # Launch in background
 sleep 5                      # Wait for startup
 ```
 
-Only one QCut instance runs per user-data directory; a second launch exits
+Only one Offcut instance runs per user-data directory; a second launch exits
 silently. With several editors open, pick the target with
-`qcut instances list --json` and `qcut instances use --port <port>`.
+`offcut instances list --json` and `offcut instances use --port <port>`.
 
 ## Step 2: Find Project, Media & Timeline
 
@@ -60,19 +60,19 @@ Most editor commands need `--project-id`, `--media-id`, or `--element-id`. Run t
 
 ```bash
 # 1. List projects → get project-id
-qcut editor navigator projects --json
+offcut editor navigator projects --json
 
 # 2. Open a project (navigates the editor)
-qcut editor navigator open --project-id <project-id> --json
+offcut editor navigator open --project-id <project-id> --json
 
 # 3. Switch to editor panel (navigator open lands on the landing page, NOT the editor)
-qcut editor ui switch-panel --panel video-edit --json
+offcut editor ui switch-panel --panel video-edit --json
 
 # 4. List media → get media-id values
-qcut editor media list --project-id <project-id> --json
+offcut editor media list --project-id <project-id> --json
 
 # 5. Export timeline → get track-id and element-id values
-qcut editor timeline export --project-id <project-id> --json
+offcut editor timeline export --project-id <project-id> --json
 ```
 
 Now you have the IDs needed for all other editor commands.
@@ -80,20 +80,20 @@ Now you have the IDs needed for all other editor commands.
 ## How to Run
 
 ```bash
-qcut <group> <action> [options]            # Group syntax (preferred)
-qcut editor <area> <action> [options]      # Editor commands are three-level
-qcut <command> [options]                   # Legacy flat syntax (e.g. editor:timeline:export)
-qcut-pipeline <group> <action> [options]   # Legacy binary name, same CLI
+offcut <group> <action> [options]            # Group syntax (preferred)
+offcut editor <area> <action> [options]      # Editor commands are three-level
+offcut <command> [options]                   # Legacy flat syntax (e.g. editor:timeline:export)
+offcut-pipeline <group> <action> [options]   # Legacy binary name, same CLI
 ```
 
-Where the `qcut` binary comes from:
+Where the `offcut` binary comes from:
 
-- Source checkout: `bun run qcut -- <args>` runs the TypeScript entry directly;
+- Source checkout: `bun run offcut -- <args>` runs the TypeScript entry directly;
   `bun run build` produces `dist/electron/native-pipeline/cli/cli.js`, which
-  `package.json` exposes as the `qcut` and `qcut-pipeline` bins. Rebuild after
+  `package.json` exposes as the `offcut` and `offcut-pipeline` bins. Rebuild after
   adding registry entries or handlers.
 - Packaged desktop app: the same `cli.js` ships inside `app.asar`. Run it with
-  `ELECTRON_RUN_AS_NODE=1 "<QCut executable>" "<Resources>/app.asar/electron/native-pipeline/cli/cli.js" <args>`.
+  `ELECTRON_RUN_AS_NODE=1 "<Offcut executable>" "<Resources>/app.asar/electron/native-pipeline/cli/cli.js" <args>`.
 
 ## Output Directory Contract
 
@@ -105,7 +105,7 @@ For image generation, the CLI default model is `gpt_image_2_ima`. Do not pass
 `--model/-m` unless the user explicitly requests a specific image model.
 
 The CLI default output directory is `$QCUT_OUTPUT_DIR` or
-`~/Documents/QCut/exports`. Override it with:
+`~/Documents/Offcut/exports`. Override it with:
 
 ```bash
 export QCUT_OUTPUT_DIR=/tmp/qcut-output
@@ -119,14 +119,14 @@ under `/tmp/qcut-tools` or `/tmp`.
 
 ## Video Review / 审片
 
-Use QCut's review mode when the user asks for video review, 审片, timestamped
+Use Offcut's review mode when the user asks for video review, 审片, timestamped
 feedback, CSV/JSON comments, or human-style short-drama notes. Do not use
 generic `aicp analyze-video` for this workflow.
 
 ```bash
 QCUT_DEBUG_OPENROUTER_VIDEO=1 \
 QCUT_OUTPUT_DIR=/tmp/qcut-output \
-qcut analyze video \
+offcut analyze video \
   -i /tmp/qcut-input/video.mp4 \
   --analysis-type review \
   --review-language zh \
@@ -170,27 +170,27 @@ path, or use a public/network URL that the model provider can read.
 | `analyze` | Analyze, index, transcribe, translate, and query media | `analyze transcribe -i audio.mp3 --srt` |
 | `edit` | Autoclip, upscale, motion, subtitles, cleanup, portrait, deflicker, stickers, sound search | `edit upscale --image img.png` |
 | `compose` | Snapshot, plan, validate, apply, render, and package multi-resource edits; `compose schema` prints the manifest format | `compose render --config edit.qcut-compose.json --output final.mp4` |
-| `filter-lab` | Browse, render, stack, and verify locally cached filters; QCut's own Metal renderer | `filter-lab render-independent --resource-id <id> -i in.png --output out.png` |
-| `effect-lab` | Discover and render [independent QCut effects](references/reference-labs-compose.md#independent-effects-for-agents) or use the native reference renderer | `effect-lab list-independent --query "迷茫" --json` |
+| `filter-lab` | Browse, render, stack, and verify locally cached filters; Offcut's own Metal renderer | `filter-lab render-independent --resource-id <id> -i in.png --output out.png` |
+| `effect-lab` | Discover and render [independent Offcut effects](references/reference-labs-compose.md#independent-effects-for-agents) or use the native reference renderer | `effect-lab list-independent --query "迷茫" --json` |
 | `text-lab` | Browse and render cached flower text and text animations | `text-lab animations --slot loop --json` |
 | `sticker-lab` | Browse private local sticker reference batches | `sticker-lab search --query "安排" --json` |
 | `transition` | Inspect and render transitions through the local Jianying runtime | `transition render --preset <preset> --input-a a.mp4 --input-b b.mp4` |
 | `draft` | Inspect, import, verify, and export Jianying Professional drafts | `draft inspect --draft "<draft folder>" --json` |
-| `instances` | Discover running QCut apps and select the CLI target | `instances list --json` |
+| `instances` | Discover running Offcut apps and select the CLI target | `instances list --json` |
 | `flow` | ViMax pipelines, YAML workflows, script/character generation | `flow run -c pipeline.yaml -i "A sunset"` |
 | `system` | Update, auth, keys, models, cost, project setup, diagnostics | `system doctor --json --skip-health` |
 
-Run `qcut <group> --help` for group details. `qcut editor --help` lists the
-editor areas, `qcut editor <area> --help` (or `editor:<area> --help`) lists
-every action in one area, and `qcut editor <area> <action> --help --json`
+Run `offcut <group> --help` for group details. `offcut editor --help` lists the
+editor areas, `offcut editor <area> --help` (or `editor:<area> --help`) lists
+every action in one area, and `offcut editor <area> <action> --help --json`
 gives an action's flags.
 
 ### Top-level commands (not in a group)
 
 | Command | Description | Example |
 |---------|-------------|---------|
-| `update` | Check, download, verify, and install the latest QCut app (also `system update`) | `update --check --json` |
-| `record` | Standalone screen recording — spawns its own hidden QCut | `record --record-duration 10 -o demo.mp4` |
+| `update` | Check, download, verify, and install the latest Offcut app (also `system update`) | `update --check --json` |
+| `record` | Standalone screen recording — spawns its own hidden Offcut | `record --record-duration 10 -o demo.mp4` |
 | `record-daemon` | Inspect / stop / start the headless recorder daemon | `record-daemon --status` |
 | `youtube:upload` | Upload a file to YouTube via Google OAuth | `youtube:upload -i video.mp4 --title "demo"` |
 | `generate-grid` | Generate an image grid in one call | `generate-grid -t "Seasons" --layout 2x2` |
@@ -200,7 +200,7 @@ gives an action's flags.
 | `replicate`, `replicate:analyze`, `replicate:generate` | Replicate a video: analyze → recipe → generate | `replicate:analyze --source input.mp4 --json` |
 | `vimax:list-models` | List ViMax-specific models | `vimax:list-models --json` |
 
-`record` and `record-daemon` do not require QCut to be open — they
+`record` and `record-daemon` do not require Offcut to be open — they
 auto-launch a hidden recorder. See
 [editor-output.md](editor/editor-output.md#standalone-recording--qcut-record-no-editor-needed)
 for flags and examples.
@@ -209,9 +209,9 @@ for flags and examples.
 
 Use these commands for project setup, file categorization, and structure audits:
 
-- `qcut system project-init`
-- `qcut system project-organize`
-- `qcut system project-info`
+- `offcut system project-init`
+- `offcut system project-organize`
+- `offcut system project-info`
 
 Standard structure:
 
@@ -234,23 +234,23 @@ Safe default workflow:
 
 ```bash
 # 1) Create missing folders
-qcut system project-init --directory ./my-project
+offcut system project-init --directory ./my-project
 
 # 2) Preview file moves first
-qcut system project-organize \
+offcut system project-organize \
   --directory ./my-project \
   --source ./incoming-media \
   --recursive \
   --dry-run
 
 # 3) Execute organization
-qcut system project-organize \
+offcut system project-organize \
   --directory ./my-project \
   --source ./incoming-media \
   --recursive
 
 # 4) Verify final structure and counts
-qcut system project-info --directory ./my-project --json
+offcut system project-info --directory ./my-project --json
 ```
 
 Safety rules:
@@ -263,43 +263,43 @@ Safety rules:
 ## Quick Commands
 
 ```bash
-qcut system models                        # List all models
-qcut gen image -t "A cinematic portrait at golden hour"
-qcut gen video -m kling_2_6_pro -t "Ocean waves at sunset" -d 5s
-qcut gen avatar -m omnihuman_v1_5 -t "Hello world" --image-url avatar.png
-qcut gen music -t "Upbeat pop, warm female vocal, 104 BPM"
-qcut analyze video -i video.mp4 --analysis-type summary
-qcut analyze transcribe -i audio.mp3 --srt
-qcut edit portrait-filter --list-presets --json
-qcut flow run -c pipeline.yaml -i "A sunset" --no-confirm
-qcut system cost -m veo3 -d 8s
-qcut record --record-duration 10 -o demo.mp4   # standalone screen recording, no editor needed
-qcut filter-lab catalog-independent --json      # filters QCut's own Metal renderer supports
-qcut compose schema --json                       # manifest fields, defaults, and an example
-qcut compose validate --config edit.qcut-compose.json --json
-qcut draft inspect --draft "~/Movies/JianyingPro Drafts/my-draft" --json
-qcut update --check --json
-qcut cli install --json                         # put the app's own qcut on PATH (~/.local/bin/qcut; Windows: %LOCALAPPDATA%\QCut\bin\qcut.cmd)
+offcut system models                        # List all models
+offcut gen image -t "A cinematic portrait at golden hour"
+offcut gen video -m kling_2_6_pro -t "Ocean waves at sunset" -d 5s
+offcut gen avatar -m omnihuman_v1_5 -t "Hello world" --image-url avatar.png
+offcut gen music -t "Upbeat pop, warm female vocal, 104 BPM"
+offcut analyze video -i video.mp4 --analysis-type summary
+offcut analyze transcribe -i audio.mp3 --srt
+offcut edit portrait-filter --list-presets --json
+offcut flow run -c pipeline.yaml -i "A sunset" --no-confirm
+offcut system cost -m veo3 -d 8s
+offcut record --record-duration 10 -o demo.mp4   # standalone screen recording, no editor needed
+offcut filter-lab catalog-independent --json      # filters Offcut's own Metal renderer supports
+offcut compose schema --json                       # manifest fields, defaults, and an example
+offcut compose validate --config edit.qcut-compose.json --json
+offcut draft inspect --draft "~/Movies/JianyingPro Drafts/my-draft" --json
+offcut update --check --json
+offcut cli install --json                         # put the app's own offcut on PATH (~/.local/bin/qcut; Windows: %LOCALAPPDATA%\Offcut\bin\qcut.cmd)
 ```
 
 ## Auth Token Management
 
-Get, set, or clear the QCut auth token directly from the CLI. No need for DevTools.
+Get, set, or clear the Offcut auth token directly from the CLI. No need for DevTools.
 
 ```bash
 # Check the current token (masked) and whether the editor is authenticated
-qcut editor auth token --json
+offcut editor auth token --json
 
 # Set a token without putting it on the command line: hidden prompt on a
 # TTY, or pipe it in
-qcut editor auth token --from-stdin --json
-printf '%s' "$QCUT_AUTH_TOKEN" | qcut editor auth token --from-stdin --json
+offcut editor auth token --from-stdin --json
+printf '%s' "$QCUT_AUTH_TOKEN" | offcut editor auth token --from-stdin --json
 
 # Activate the license on this device the same way
-qcut editor auth activate --from-stdin --json
+offcut editor auth activate --from-stdin --json
 
 # Clear token (logout)
-qcut editor auth logout --json
+offcut editor auth logout --json
 ```
 
 `--set <token>` and `--token <token>` still work but land in shell history
@@ -320,20 +320,20 @@ Never paste a revealed token into prompts, logs, or generated files.
 Upload videos to YouTube after authenticating with Google OAuth.
 
 **Prerequisites:**
-- Logged in via Google OAuth in QCut app
+- Logged in via Google OAuth in Offcut app
 - YouTube Data API v3 enabled in Google Cloud Console
 - YouTube channel created on the Google account
-- Auth token set (`qcut editor auth token --json` reports `authenticated`)
+- Auth token set (`offcut editor auth token --json` reports `authenticated`)
 
 ```bash
 # Set the auth token for CLI usage without exposing it (hidden prompt or pipe)
-qcut editor auth token --from-stdin --json
+offcut editor auth token --from-stdin --json
 
 # Upload a video (private by default)
-qcut youtube:upload -i video.mp4 --title "My Video"
+offcut youtube:upload -i video.mp4 --title "My Video"
 
 # Upload with all options
-qcut youtube:upload \
+offcut youtube:upload \
   -i video.mp4 \
   --title "My Video" \
   --text "Video description" \
@@ -364,13 +364,13 @@ qcut youtube:upload \
 ## ViMax Quick Start
 
 ```bash
-qcut flow idea2video --idea "A detective in 1920s Paris" -d 120
-qcut flow script2video --script script.json
-qcut flow novel2movie --novel book.txt --max-scenes 20
-qcut flow scenes --novel book.txt -o /tmp/qcut-output --json
-qcut flow storyboard --scenes /tmp/qcut-output/scenes.json --image-model gpt_image_2_ima --concurrency 3 --json
-qcut flow novel2script --novel book.txt --project my-story   # decomposed stage 3
-qcut flow novel2video --project my-story --cost-gate          # decomposed stage 4
+offcut flow idea2video --idea "A detective in 1920s Paris" -d 120
+offcut flow script2video --script script.json
+offcut flow novel2movie --novel book.txt --max-scenes 20
+offcut flow scenes --novel book.txt -o /tmp/qcut-output --json
+offcut flow storyboard --scenes /tmp/qcut-output/scenes.json --image-model gpt_image_2_ima --concurrency 3 --json
+offcut flow novel2script --novel book.txt --project my-story   # decomposed stage 3
+offcut flow novel2video --project my-story --cost-gate          # decomposed stage 4
 ```
 
 ## API Key Setup
@@ -378,11 +378,11 @@ qcut flow novel2video --project my-story --cost-gate          # decomposed stage
 Keys stored in `~/.qcut/.env` (mode `0600`).
 
 ```bash
-qcut system setup          # Create .env template
-qcut system set-key --name FAL_KEY   # Set a key (interactive)
-qcut system keys           # Show configured and missing keys
-qcut system check-keys     # Check configured keys
-qcut system sync-keys      # Pull keys from the cloud vault (requires login)
+offcut system setup          # Create .env template
+offcut system set-key --name FAL_KEY   # Set a key (interactive)
+offcut system keys           # Show configured and missing keys
+offcut system check-keys     # Check configured keys
+offcut system sync-keys      # Pull keys from the cloud vault (requires login)
 ```
 
 **Supported keys:** `FAL_KEY`, `GEMINI_API_KEY`, `GOOGLE_AI_API_KEY`, `OPENROUTER_API_KEY`, `ELEVENLABS_API_KEY`, `OPENAI_API_KEY`, `RUNWAY_API_KEY`, `HEYGEN_API_KEY`, `DID_API_KEY`, `SYNTHESIA_API_KEY`, `QCUT_AUTH_TOKEN`
@@ -392,7 +392,7 @@ qcut system sync-keys      # Pull keys from the cloud vault (requires login)
 All commands support `--json` for machine-readable output using a consistent envelope:
 
 ```bash
-qcut gen image -t "A cat" --json
+offcut gen image -t "A cat" --json
 ```
 
 Three possible envelope shapes:
@@ -415,13 +415,13 @@ The CLI provides structured help at three levels when using `--help --json`:
 
 ```bash
 # Level 1: Root — list all groups, commands, global flags
-qcut --help --json
+offcut --help --json
 
 # Level 2: Command — flags (required/optional), examples, usage
-qcut gen image --help --json
+offcut gen image --help --json
 
 # Level 3: Parameter — type, enum values, default, description
-qcut gen image --help model --json
+offcut gen image --help model --json
 ```
 
 Each level returns a JSON envelope (`{ "status": "ok", "data": { ... } }`).
@@ -435,14 +435,14 @@ Two CLI commands export the full project state as structured JSON:
 ```bash
 # Minimal (~200 tokens): counts + settings only.
 # Without --project-id it is the project the editor has open (`isActive` says so).
-qcut editor project info --json
-qcut editor project info --project-id <id> --json
+offcut editor project info --json
+offcut editor project info --project-id <id> --json
 
 # Full (~2000 tokens): settings + media[] + subtitles[] + generated[] + exports[] + jobs[]
-qcut editor project info --project-id <id> --full --json
+offcut editor project info --project-id <id> --full --json
 
 # Dump to disk
-qcut editor project export-state --project-id <id>
+offcut editor project export-state --project-id <id>
 ```
 
 See [editor-media.md](editor/editor-media.md) for the full project.json schema.
@@ -451,7 +451,7 @@ See [editor-media.md](editor/editor-media.md) for the full project.json schema.
 
 | Flag | Short | Description |
 |------|-------|-------------|
-| `--output-dir` | `-o` | Output directory (default: `$QCUT_OUTPUT_DIR` or `~/Documents/QCut/exports`) |
+| `--output-dir` | `-o` | Output directory (default: `$QCUT_OUTPUT_DIR` or `~/Documents/Offcut/exports`) |
 | `--model` | `-m` | Model key (e.g. `gpt_image_2_ima`, `kling_2_6_pro`) |
 | `--json` | | Output as JSON (includes `command_id`, `duration_ms`) |
 | `--flat` | | With `--json`, print only the command's payload (what is otherwise `data.data`) |
@@ -485,7 +485,7 @@ In non-JSON, non-quiet mode, every command appends to stderr:
 When a command fails in non-JSON mode, actionable hints are printed below the error:
 ```
 error: Missing API key for fal
-hint: Set the key with: qcut system set-key --name <provider> --value <key>
+hint: Set the key with: offcut system set-key --name <provider> --value <key>
 ```
 
 ### Debug Event Stream

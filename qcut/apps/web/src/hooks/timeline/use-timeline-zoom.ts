@@ -4,16 +4,18 @@ import {
 	type TimelineZoomDirection,
 } from "@/lib/editor-shortcut-events";
 
-const MIN_TIMELINE_ZOOM = 0.1;
-const MAX_TIMELINE_ZOOM = 10;
+/** Low enough that about two hours fit in the window. */
+export const MIN_TIMELINE_ZOOM = 0.005;
+export const MAX_TIMELINE_ZOOM = 10;
 const KEYBOARD_ZOOM_FACTOR = 1.25;
+const WHEEL_ZOOM_FACTOR = 1.15;
 
 export function nextTimelineZoom({
 	current,
 	direction,
 }: {
 	current: number;
-	direction: TimelineZoomDirection;
+	direction: Exclude<TimelineZoomDirection, "fit">;
 }): number {
 	const next =
 		direction === "in"
@@ -95,10 +97,10 @@ export function useTimelineZoom({
 			if (e.ctrlKey || e.metaKey) {
 				e.preventDefault();
 				if (e.deltaY === 0) return;
-				const delta = e.deltaY > 0 ? -0.15 : 0.15;
-				setZoomLevel((prev) =>
-					Math.max(MIN_TIMELINE_ZOOM, Math.min(MAX_TIMELINE_ZOOM, prev + delta))
-				);
+				// A fixed ratio feels the same at every zoom level; a fixed amount
+				// jumps when zoomed out and crawls when zoomed in.
+				const factor = e.deltaY > 0 ? 1 / WHEEL_ZOOM_FACTOR : WHEEL_ZOOM_FACTOR;
+				setZoomLevel((prev) => prev * factor);
 			}
 			// For horizontal scrolling (when shift is held or horizontal wheel movement),
 			// let the event bubble up to allow ScrollArea to handle it

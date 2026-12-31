@@ -120,10 +120,10 @@ describe("qcut-vlog orchestration", () => {
 		expect(
 			readFileSync(tools.invocationLog, "utf8").trim().split("\n")
 		).toEqual([
-			"qcut edit clean-audio",
-			"qcut edit portrait-filter",
-			"qcut analyze transcribe",
-			"qcut edit subtitle-export",
+			"offcut edit clean-audio",
+			"offcut edit portrait-filter",
+			"offcut analyze transcribe",
+			"offcut edit subtitle-export",
 		]);
 		await expect(
 			runVlog({
@@ -186,13 +186,13 @@ describe("qcut-vlog orchestration", () => {
 		expect(
 			readFileSync(tools.invocationLog, "utf8").trim().split("\n")
 		).toEqual([
-			"qcut edit clean-audio",
-			"qcut edit portrait-filter",
-			"qcut analyze transcribe",
-			"qcut edit subtitle-export",
-			"qcut edit portrait-filter",
-			"qcut analyze transcribe",
-			"qcut edit subtitle-export",
+			"offcut edit clean-audio",
+			"offcut edit portrait-filter",
+			"offcut analyze transcribe",
+			"offcut edit subtitle-export",
+			"offcut edit portrait-filter",
+			"offcut analyze transcribe",
+			"offcut edit subtitle-export",
 		]);
 
 		const manifest = JSON.parse(
@@ -270,10 +270,10 @@ describe("qcut-vlog orchestration", () => {
 		expect(
 			readFileSync(tools.invocationLog, "utf8").trim().split("\n")
 		).toEqual([
-			"qcut edit clean-audio",
-			"qcut edit person-cutout",
-			"qcut analyze transcribe",
-			"qcut edit subtitle-export",
+			"offcut edit clean-audio",
+			"offcut edit person-cutout",
+			"offcut analyze transcribe",
+			"offcut edit subtitle-export",
 		]);
 
 		const sharedTimestamp =

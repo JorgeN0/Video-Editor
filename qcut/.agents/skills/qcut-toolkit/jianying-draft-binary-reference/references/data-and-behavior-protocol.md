@@ -12,18 +12,18 @@ from UI labels alone. A compatibility claim needs both when both are available.
 
 ## Safety boundary
 
-Use a dedicated project named with the pattern `QCut-JY-Lab-YYYYMMDD`. It may
+Use a dedicated project named with the pattern `Offcut-JY-Lab-YYYYMMDD`. It may
 contain only generated calibration media. Never use an existing personal
 project. Never copy a project while `.locked` is present or while files are
 changing. Keep raw drafts, hashes, captures, exports, and databases in a local
-ignored evidence directory outside the QCut repository.
+ignored evidence directory outside the Offcut repository.
 
 The repository may contain only:
 
 - original test code and synthetic fixtures;
 - anonymized field paths, counts, formulas, and hashes;
 - behavior conclusions with app/profile version and confidence;
-- QCut-owned calibration media when its provenance is documented.
+- Offcut-owned calibration media when its provenance is documented.
 
 ## Read-only data inventory
 
@@ -197,7 +197,7 @@ create an overlay track.
 This confirms an insert-at-playhead contract for the media-bin add control in
 this profile. It does not prove that drag-and-drop into an occupied clip uses
 the same policy. Record add-control, seam drop, body drop, and overlay drop as
-separate commands in QCut parity tests.
+separate commands in Offcut parity tests.
 
 ### B-004 observed result
 

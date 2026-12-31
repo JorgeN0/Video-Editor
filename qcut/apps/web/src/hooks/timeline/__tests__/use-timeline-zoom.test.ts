@@ -2,7 +2,7 @@ import { act, cleanup, renderHook } from "@testing-library/react";
 import type { PointerEvent, WheelEvent } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TIMELINE_ZOOM_EVENT } from "@/lib/editor-shortcut-events";
-import { useTimelineZoom } from "../use-timeline-zoom";
+import { MIN_TIMELINE_ZOOM, useTimelineZoom } from "../use-timeline-zoom";
 
 const frames = new Map<number, FrameRequestCallback>();
 let frameId = 0;
@@ -50,16 +50,16 @@ describe("timeline zoom scheduling", () => {
 			useTimelineZoom({ containerRef: { current: null } })
 		);
 		act(() => {
-			for (let index = 0; index < 20; index++)
+			for (let index = 0; index < 10; index++)
 				result.current.handleWheel(wheel());
 		});
 		expect(frames.size).toBe(1);
 		expect(result.current.zoomLevel).toBe(1);
 		flushFrame();
-		expect(result.current.zoomLevel).toBeCloseTo(4);
+		expect(result.current.zoomLevel).toBeCloseTo(1.15 ** 10);
 		act(() => result.current.handleWheel(wheel({ deltaY: 1 })));
 		flushFrame();
-		expect(result.current.zoomLevel).toBeCloseTo(3.85);
+		expect(result.current.zoomLevel).toBeCloseTo(1.15 ** 9);
 	});
 
 	it("combines pending toolbar, keyboard and wheel zoom without stale state", () => {
@@ -74,7 +74,7 @@ describe("timeline zoom scheduling", () => {
 			result.current.handleWheel(wheel());
 		});
 		flushFrame();
-		expect(result.current.zoomLevel).toBeCloseTo(2.65);
+		expect(result.current.zoomLevel).toBeCloseTo(2 * 1.25 * 1.15);
 	});
 
 	it("ignores non-zoom scrolling, zero deltas and non-finite zoom; clamps bounds", () => {
@@ -92,7 +92,7 @@ describe("timeline zoom scheduling", () => {
 		expect(result.current.zoomLevel).toBe(10);
 		act(() => result.current.setZoomLevel(-100));
 		flushFrame();
-		expect(result.current.zoomLevel).toBe(0.1);
+		expect(result.current.zoomLevel).toBe(MIN_TIMELINE_ZOOM);
 	});
 
 	it("handles touch pinch and resets its origin after release", () => {

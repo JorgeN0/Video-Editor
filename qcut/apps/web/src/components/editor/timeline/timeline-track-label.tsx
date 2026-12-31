@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { DraggableProvidedDragHandleProps } from "@hello-pangea/dnd";
 import {
 	Eye,
@@ -25,6 +25,9 @@ import {
 } from "@/lib/timeline/timeline-color-labels";
 import { TIMELINE_COLOR_NAME_KEYS } from "./timeline-color-label-menu";
 import { TimelineTrackMixPopover } from "./timeline-track-mix-popover";
+import { useTimelineStore } from "@/stores/timeline/timeline-store";
+
+const MAX_TRACK_NAME_LENGTH = 40;
 
 interface TimelineTrackLabelProps {
 	track: TimelineTrack;
@@ -49,6 +52,70 @@ function handleKeyboardActivation({
 	event.preventDefault();
 	event.stopPropagation();
 	action();
+}
+
+function TrackName({
+	trackId,
+	displayName,
+}: {
+	trackId: string;
+	displayName: string;
+}) {
+	const { t } = useTranslation();
+	const [draft, setDraft] = useState<string | null>(null);
+	const inputRef = useRef<HTMLInputElement>(null);
+	// Enter/Escape unmount the field, which may still blur it: finish only once.
+	const finished = useRef(true);
+	const isEditing = draft !== null;
+
+	useEffect(() => {
+		if (isEditing) inputRef.current?.select();
+	}, [isEditing]);
+
+	const finish = ({ save }: { save: boolean }) => {
+		if (finished.current) return;
+		finished.current = true;
+		setDraft(null);
+		const name = draft?.trim().slice(0, MAX_TRACK_NAME_LENGTH);
+		// A translated default name left as shown must not be stored as custom.
+		if (!save || !name || name === displayName) return;
+		useTimelineStore.getState().renameTrack(trackId, name);
+	};
+
+	if (draft === null) {
+		return (
+			<span
+				className="truncate text-xs"
+				title={displayName}
+				onDoubleClick={() => {
+					finished.current = false;
+					setDraft(displayName);
+				}}
+			>
+				{displayName}
+			</span>
+		);
+	}
+
+	return (
+		<input
+			ref={inputRef}
+			className="min-w-0 flex-1 rounded-sm border border-primary bg-background px-1 text-xs outline-none"
+			aria-label={t("tracks.renameTrack", { name: displayName })}
+			maxLength={MAX_TRACK_NAME_LENGTH}
+			value={draft}
+			onChange={(event) => setDraft(event.target.value)}
+			onBlur={() => finish({ save: true })}
+			onPointerDown={(event) => event.stopPropagation()}
+			onMouseDown={(event) => event.stopPropagation()}
+			onKeyDown={(event) => {
+				event.stopPropagation();
+				if (event.nativeEvent.isComposing) return;
+				if (event.key === "Enter") finish({ save: true });
+				if (event.key === "Escape") finish({ save: false });
+			}}
+		/>
+	);
 }
 
 export function TimelineTrackLabel({
@@ -128,9 +195,7 @@ export function TimelineTrackLabel({
 
 				<div className="flex min-w-0 flex-1 items-center gap-1.5">
 					<TrackIcon type={track.type} />
-					<span className="truncate text-xs" title={displayName}>
-						{displayName}
-					</span>
+					<TrackName trackId={track.id} displayName={displayName} />
 				</div>
 
 				<button

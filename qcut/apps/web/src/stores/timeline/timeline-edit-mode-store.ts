@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-export type TimelineEditMode = "select" | "roll" | "slip" | "slide";
+export type TimelineEditMode = "select" | "blade" | "roll" | "slip" | "slide";
 
 interface TimelineEditModeState {
 	editMode: TimelineEditMode;

@@ -51,7 +51,7 @@ import { cn } from "@/lib/utils";
 import { useEffectsStore } from "@/stores/ai/effects-store";
 import { useMediaStore } from "@/stores/media/media-store";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
-import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { getPlayheadTime } from "@/stores/editor/playback-store";
 import type { EffectPreset } from "@/types/effects";
 import {
 	JianyingEffectLabCategoryNav,
@@ -240,10 +240,7 @@ export default function EffectsView() {
 			// No clip picked: drop the preset as a region effect segment at the
 			// playhead — a Jianying-style 特效轨 range covering the layers below
 			// it — instead of bouncing the user with a toast.
-			const elementId = addEffectAtTime(
-				preset,
-				usePlaybackStore.getState().currentTime
-			);
+			const elementId = addEffectAtTime(preset, getPlayheadTime());
 			if (elementId) toast.success(t("effects.toast.addedAsRegion"));
 			return;
 		}

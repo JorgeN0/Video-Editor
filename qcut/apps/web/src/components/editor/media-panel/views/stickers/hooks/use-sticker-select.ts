@@ -200,7 +200,7 @@ export function useStickerSelect() {
 			}
 
 			try {
-				const [{ timelineStickerIntegration }, { usePlaybackStore }] =
+				const [{ timelineStickerIntegration }, { getPlayheadTime }] =
 					await Promise.all([
 						import("@/lib/stickers/timeline-sticker-integration"),
 						import("@/stores/editor/playback-store"),
@@ -208,7 +208,7 @@ export function useStickerSelect() {
 				assertProjectActive({ projectId });
 				const result = await timelineStickerIntegration.addStickerToTimeline(
 					sticker,
-					usePlaybackStore.getState().currentTime,
+					getPlayheadTime(),
 					5,
 					() => isProjectActive({ projectId }),
 					stickerRuntime

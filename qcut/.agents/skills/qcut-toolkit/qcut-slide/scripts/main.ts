@@ -27,7 +27,7 @@ function printSummary({
 	skippedReason: string | null;
 }): void {
 	console.log("");
-	console.log("QCut Slide Complete");
+	console.log("Offcut Slide Complete");
 	console.log(`- Deck: ${title}`);
 	console.log(`- Style: ${style}`);
 	console.log(`- Location: ${deckDir}`);

@@ -60,6 +60,45 @@ describe("VideoPlayer", () => {
 		vi.restoreAllMocks();
 	});
 
+	it("asks to read the frames of videos streamed from disk", () => {
+		const protocolSrc = "app://local-media/token";
+		const { container } = render(
+			<VideoPlayer
+				videoId="asset"
+				videoSource={{
+					type: "file",
+					file: new File(["video"], "clip.mp4", { type: "video/mp4" }),
+					protocolSrc,
+				}}
+				clipStartTime={0}
+				trimStart={0}
+				trimEnd={0}
+				clipDuration={5}
+			/>
+		);
+		const video = container.querySelector("video");
+		expect(video?.getAttribute("src")).toBe(protocolSrc);
+		expect(video?.crossOrigin).toBe("anonymous");
+	});
+
+	it.each([
+		["app://video-preview-proxy/clip.mp4", "anonymous"],
+		["https://example.com/clip.mp4", null],
+	])("sets reading permission for %s to %s", (src, expected) => {
+		const { container } = render(
+			<VideoPlayer
+				videoSource={{ type: "remote", src }}
+				clipStartTime={0}
+				trimStart={0}
+				trimEnd={0}
+				clipDuration={5}
+			/>
+		);
+		expect(container.querySelector("video")?.crossOrigin ?? null).toBe(
+			expected
+		);
+	});
+
 	it("samples the same source frame as export without shifting timeline keyframes", () => {
 		const element = media({ overrides: { playbackRate: 1 } });
 		usePlaybackStore.setState({ currentTime: 11 });

@@ -1,14 +1,14 @@
 ---
 name: qcut-mcp-preview-test
-description: Switch QCut's center Preview Panel between normal video preview and MCP app mode, validate iframe rendering, and debug MCP HTML delivery through IPC and HTTP endpoints. Use when asked to test, demo, or troubleshoot MCP app preview behavior, the "MCP Media App" toggle, `mcp:app-html` events, `/api/claude/mcp/app`, or to craft prompts for Claude that modify the MCP media app UI safely.
+description: Switch Offcut's center Preview Panel between normal video preview and MCP app mode, validate iframe rendering, and debug MCP HTML delivery through IPC and HTTP endpoints. Use when asked to test, demo, or troubleshoot MCP app preview behavior, the "MCP Media App" toggle, `mcp:app-html` events, `/api/claude/mcp/app`, or to craft prompts for Claude that modify the MCP media app UI safely.
 allowed-tools: Bash(curl *), Read, Grep
 ---
 
-# QCut MCP Preview Test
+# Offcut MCP Preview Test
 
 ## Architecture
 
-QCut's preview panel supports two rendering modes: **Video Preview** (default) and **MCP App** (interactive iframe). The MCP system has two independent input paths:
+Offcut's preview panel supports two rendering modes: **Video Preview** (default) and **MCP App** (interactive iframe). The MCP system has two independent input paths:
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -79,7 +79,7 @@ Use when the user asks to:
 ## Quick Workflow
 
 ### 1. Toggle via UI
-- Open a project in QCut editor
+- Open a project in Offcut editor
 - Click `MCP Media App` in the preview toolbar → shows PersonaPlex template
 - Click `Video Preview` or `Return to Preview` to switch back
 
@@ -87,7 +87,7 @@ Use when the user asks to:
 Send HTML directly to the preview panel:
 
 ```bash
-curl -X POST http://127.0.0.1:8765/api/claude/mcp/app \
+curl -X POST http://127.0.0.1:8795/api/claude/mcp/app \
   -H "Content-Type: application/json" \
   -d '{"toolName":"manual-test","html":"<html><body><h1>MCP Manual Test</h1></body></html>"}'
 ```

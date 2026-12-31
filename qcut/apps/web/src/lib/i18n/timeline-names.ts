@@ -54,6 +54,23 @@ export function localizeTrackName({
 	return translate({ locale, key: TRACK_NAME_KEYS[track.type] });
 }
 
+/** For a name stored without its track, such as one in the undo history. */
+export function localizeStoredTrackName({
+	name,
+	locale,
+}: {
+	name: string;
+	locale: AppLocale;
+}): string {
+	if (MAIN_TRACK_NAMES.has(name)) {
+		return translate({ locale, key: "timeline.track.main" });
+	}
+	const type = (Object.keys(SYSTEM_TRACK_NAMES) as TrackType[]).find(
+		(candidate) => SYSTEM_TRACK_NAMES[candidate].has(name)
+	);
+	return type ? localizeTrackTypeName({ type, locale }) : name;
+}
+
 export function localizeTimelineElementName({
 	name,
 	locale,

@@ -13,7 +13,7 @@ import { ensureDir } from "../core/utils";
 import { writePromoArtifacts } from "./promo";
 
 function qcutBasePath(): string {
-	return join(homedir(), "Documents", "QCut");
+	return join(homedir(), "Documents", "Offcut");
 }
 
 /** Resolves the output directory for shot plan artifacts. */

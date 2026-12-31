@@ -2,7 +2,31 @@ import {
 	MIXER_EN_TRANSLATIONS,
 	MIXER_ZH_TRANSLATIONS,
 } from "./translations-mixer";
+import {
+	PLAYER_EN_TRANSLATIONS,
+	PLAYER_ZH_TRANSLATIONS,
+} from "./translations-player";
+import {
+	TRACKS_EN_TRANSLATIONS,
+	TRACKS_ZH_TRANSLATIONS,
+} from "./translations-tracks";
+import {
+	HISTORY_EN_TRANSLATIONS,
+	HISTORY_ZH_TRANSLATIONS,
+} from "./translations-history";
 import { ASSISTANT_EN, ASSISTANT_ZH } from "./translations-assistant";
+import {
+	VOICEOVER_EN_TRANSLATIONS,
+	VOICEOVER_ZH_TRANSLATIONS,
+} from "./translations-voiceover";
+import {
+	CLIP_AUDIO_EN_TRANSLATIONS,
+	CLIP_AUDIO_ZH_TRANSLATIONS,
+} from "./translations-clip-audio";
+import {
+	EDITING_EN_TRANSLATIONS,
+	EDITING_ZH_TRANSLATIONS,
+} from "./translations-editing";
 
 export const SUPPORTED_LOCALES = ["zh", "en"] as const;
 
@@ -1803,7 +1827,13 @@ const EN_TRANSLATIONS = {
 	"fileOpen.importing": "Importing {{name}}…",
 	"fileOpen.failed": "Couldn't open {{name}}",
 	...MIXER_EN_TRANSLATIONS,
+	...EDITING_EN_TRANSLATIONS,
+	...TRACKS_EN_TRANSLATIONS,
+	...CLIP_AUDIO_EN_TRANSLATIONS,
+	...HISTORY_EN_TRANSLATIONS,
 	...ASSISTANT_EN,
+	...VOICEOVER_EN_TRANSLATIONS,
+	...PLAYER_EN_TRANSLATIONS,
 } as const;
 
 export type TranslationKey = keyof typeof EN_TRANSLATIONS;
@@ -3541,7 +3571,13 @@ const ZH_TRANSLATIONS: Record<TranslationKey, string> = {
 	"fileOpen.importing": "正在导入 {{name}}…",
 	"fileOpen.failed": "无法打开 {{name}}",
 	...MIXER_ZH_TRANSLATIONS,
+	...EDITING_ZH_TRANSLATIONS,
+	...TRACKS_ZH_TRANSLATIONS,
+	...CLIP_AUDIO_ZH_TRANSLATIONS,
+	...HISTORY_ZH_TRANSLATIONS,
 	...ASSISTANT_ZH,
+	...VOICEOVER_ZH_TRANSLATIONS,
+	...PLAYER_ZH_TRANSLATIONS,
 };
 
 export const TRANSLATIONS: Record<AppLocale, Record<TranslationKey, string>> = {

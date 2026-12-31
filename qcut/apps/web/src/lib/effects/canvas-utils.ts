@@ -18,6 +18,30 @@ export function hasDrawableCaptureArea({
 	);
 }
 
+const INLINE_COLOR_PROPS = [
+	"color",
+	"background-color",
+	"border-top-color",
+	"border-right-color",
+	"border-bottom-color",
+	"border-left-color",
+];
+const UNREADABLE_COLOR =
+	/oklab|oklch|lab\(|lch\(|color\(|color-mix|var\(|inherit|currentcolor/i;
+
+// Stops the capture stylesheet from overriding colours set inline, such as the user's text colours.
+function keepInlineColors({ root }: { root: HTMLElement }): void {
+	const nodes = [root, ...root.querySelectorAll<HTMLElement>("[style]")];
+	for (const node of nodes) {
+		for (const prop of INLINE_COLOR_PROPS) {
+			const value = node.style.getPropertyValue(prop);
+			if (value && !UNREADABLE_COLOR.test(value)) {
+				node.style.setProperty(prop, value, "important");
+			}
+		}
+	}
+}
+
 /**
  * Capture a DOM element to canvas and return as ImageData
  * This is used for frame caching in the timeline
@@ -54,7 +78,7 @@ export async function captureFrameToCanvas(
 				!element.contains(candidate),
 			foreignObjectRendering: false, // Disable to avoid oklab color issues
 			// Important: preserve existing transforms and styles
-			onclone: (clonedDoc) => {
+			onclone: (clonedDoc, clonedRoot) => {
 				// Remove problematic CSS that uses oklab colors
 				const style = clonedDoc.createElement("style");
 				style.textContent = `
@@ -74,6 +98,8 @@ export async function captureFrameToCanvas(
 				if (clonedElement && element.style) {
 					clonedElement.style.cssText = element.style.cssText;
 				}
+				const captureRoot = clonedRoot ?? clonedElement;
+				if (captureRoot) keepInlineColors({ root: captureRoot });
 			},
 		});
 

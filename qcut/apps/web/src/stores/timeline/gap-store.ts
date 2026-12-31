@@ -9,7 +9,8 @@
  */
 
 import { create } from "zustand";
-import type { TimelineTrack } from "@/types/timeline";
+import { getTimelineElementEndTime } from "@/lib/timeline";
+import type { TimelineElement, TimelineTrack } from "@/types/timeline";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -63,11 +64,8 @@ export function detectTimelineGaps(tracks: TimelineTrack[]): TimelineGap[] {
 
 		// Gaps between consecutive elements
 		for (let i = 0; i < sorted.length - 1; i++) {
-			const endOfCurrent =
-				sorted[i].startTime +
-				sorted[i].duration -
-				sorted[i].trimStart -
-				sorted[i].trimEnd;
+			// Speed changes make a clip shorter or longer than its trimmed source.
+			const endOfCurrent = getTimelineElementEndTime({ element: sorted[i] });
 			const startOfNext = sorted[i + 1].startTime;
 			if (startOfNext - endOfCurrent > GAP_THRESHOLD) {
 				gaps.push({
@@ -88,6 +86,8 @@ export function detectTimelineGaps(tracks: TimelineTrack[]): TimelineGap[] {
 
 /**
  * Produce new tracks with all elements after the gap shifted earlier to close it.
+ * Other tracks move along to stay in sync, but only as far as they have room,
+ * so clips never land on top of each other. Locked tracks stay put.
  * Returns a new tracks array (immutable).
  */
 export function closeGapInTracks(
@@ -96,15 +96,31 @@ export function closeGapInTracks(
 ): TimelineTrack[] {
 	const gapDuration = gap.endTime - gap.startTime;
 
-	return tracks.map((track) => ({
-		...track,
-		elements: track.elements.map((el) => {
-			if (el.startTime >= gap.endTime) {
-				return { ...el, startTime: Math.max(0, el.startTime - gapDuration) };
-			}
-			return el;
-		}),
-	}));
+	return tracks.map((track) => {
+		if (track.locked) return track;
+		const isAfterGap = (el: TimelineElement) => el.startTime >= gap.endTime;
+		const firstMovedStart = Math.min(
+			...track.elements.filter(isAfterGap).map((el) => el.startTime)
+		);
+		const lastFixedEnd = Math.max(
+			0,
+			...track.elements
+				.filter((el) => !isAfterGap(el))
+				.map((element) => getTimelineElementEndTime({ element }))
+		);
+		const shift = Math.min(
+			gapDuration,
+			Math.max(0, firstMovedStart - lastFixedEnd)
+		);
+		return {
+			...track,
+			elements: track.elements.map((el) =>
+				isAfterGap(el)
+					? { ...el, startTime: Math.max(0, el.startTime - shift) }
+					: el
+			),
+		};
+	});
 }
 
 // ---------------------------------------------------------------------------

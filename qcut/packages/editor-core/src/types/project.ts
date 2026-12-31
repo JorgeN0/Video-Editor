@@ -89,6 +89,8 @@ export interface TProject {
 	blurIntensity?: BlurIntensity;
 	fps?: number;
 	bookmarks?: number[];
+	/** Names and colours of markers, matched to `bookmarks` by time. */
+	bookmarkDetails?: BookmarkDetail[];
 	/** Output canvas width/height used by renderer and preview. */
 	canvasSize: CanvasSize;
 	/** How the canvas size was decided. */
@@ -148,4 +150,18 @@ export function resolveProjectTimelineSettings({
 	settings?: Partial<ProjectTimelineSettings> | null;
 }): ProjectTimelineSettings {
 	return { ...DEFAULT_PROJECT_TIMELINE_SETTINGS, ...(settings ?? {}) };
+}
+
+export type BookmarkColor =
+	| "blue"
+	| "green"
+	| "yellow"
+	| "orange"
+	| "red"
+	| "purple";
+
+export interface BookmarkDetail {
+	time: number;
+	name?: string;
+	color?: BookmarkColor;
 }

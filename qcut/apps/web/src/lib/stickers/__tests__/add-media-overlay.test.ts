@@ -35,9 +35,7 @@ vi.mock("@/stores/stickers-overlay-store", () => ({
 }));
 
 vi.mock("@/stores/editor/playback-store", () => ({
-	usePlaybackStore: {
-		getState: () => ({ currentTime }),
-	},
+	getPlayheadTime: () => currentTime,
 }));
 
 vi.mock("@/stores/timeline/timeline-store", () => ({

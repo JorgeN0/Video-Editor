@@ -1,5 +1,6 @@
 import { platform } from "@qcut/platform-core";
 import {
+	BookmarkDetail,
 	TProject,
 	Scene,
 	BlurIntensity,
@@ -8,6 +9,7 @@ import {
 	ProjectTimelineSettings,
 	resolveProjectTimelineSettings,
 } from "@/types/project";
+import { withBookmarkDetail } from "@/lib/timeline/bookmarks";
 import { CanvasSize, CanvasMode } from "@/types/editor";
 import {
 	getDefaultCanvasOption,
@@ -144,6 +146,11 @@ interface ProjectStore {
 	toggleBookmark: (time: number) => Promise<void>;
 	isBookmarked: (time: number) => boolean;
 	removeBookmark: (time: number) => Promise<void>;
+	/** Name or colour an existing marker. */
+	updateBookmark: (options: {
+		time: number;
+		changes: Partial<Omit<BookmarkDetail, "time">>;
+	}) => Promise<void>;
 
 	// Preview guide methods
 	updateProjectGuides: (guides: ProjectGuides) => Promise<void>;
@@ -196,6 +203,9 @@ export const useProjectStore = create<ProjectStore>((set, get) => ({
 		const updatedProject = {
 			...activeProject,
 			bookmarks: updatedBookmarks,
+			bookmarkDetails: activeProject.bookmarkDetails?.filter((detail) =>
+				updatedBookmarks.some((time) => Math.abs(time - detail.time) < 0.001)
+			),
 			updatedAt: new Date(),
 		};
 
@@ -246,6 +256,9 @@ export const useProjectStore = create<ProjectStore>((set, get) => ({
 		const updatedProject = {
 			...activeProject,
 			bookmarks: updatedBookmarks,
+			bookmarkDetails: activeProject.bookmarkDetails?.filter((detail) =>
+				updatedBookmarks.some((time) => Math.abs(time - detail.time) < 0.001)
+			),
 			updatedAt: new Date(),
 		};
 
@@ -259,6 +272,38 @@ export const useProjectStore = create<ProjectStore>((set, get) => ({
 				projectName: updatedProject.name,
 				bookmarkTime: frameTime,
 				operation: "removeBookmark",
+			});
+		}
+	},
+
+	updateBookmark: async ({ time, changes }) => {
+		const { activeProject } = get();
+		if (!activeProject) return;
+		const bookmark = activeProject.bookmarks?.find(
+			(candidate) => Math.abs(candidate - time) < 0.001
+		);
+		if (bookmark === undefined) return;
+
+		const updatedProject = {
+			...activeProject,
+			bookmarkDetails: withBookmarkDetail({
+				details: activeProject.bookmarkDetails,
+				time: bookmark,
+				changes,
+			}),
+			updatedAt: new Date(),
+		};
+		// Before saving, so a colour picked right after typing a name builds on
+		// that name instead of on the project from before it.
+		set({ activeProject: updatedProject });
+		try {
+			await storageService.saveProject({ project: updatedProject });
+		} catch (error) {
+			handleStorageError(error, "Update project marker", {
+				projectId: updatedProject.id,
+				projectName: updatedProject.name,
+				bookmarkTime: bookmark,
+				operation: "updateBookmark",
 			});
 		}
 	},

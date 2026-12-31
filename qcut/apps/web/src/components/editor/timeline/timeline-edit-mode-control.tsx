@@ -4,6 +4,7 @@ import {
 	ChevronDown,
 	MousePointer2,
 	MoveHorizontal,
+	Slice,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -39,6 +40,12 @@ const EDIT_MODES: Array<{
 		labelKey: "timeline.editMode.select",
 		mode: "select",
 		action: "edit-mode-select",
+	},
+	{
+		icon: Slice,
+		labelKey: "timeline.editMode.blade",
+		mode: "blade",
+		action: "edit-mode-blade",
 	},
 	{
 		icon: BetweenHorizontalStart,

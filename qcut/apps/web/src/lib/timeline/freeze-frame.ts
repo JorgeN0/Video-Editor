@@ -1,7 +1,7 @@
 import { toast } from "sonner";
 import { getTimelineElementEndTime } from "@/lib/timeline";
 import { mapMediaTimelineTime } from "@/lib/video/video-timing";
-import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { getPlayheadTime } from "@/stores/editor/playback-store";
 import { useProjectStore } from "@/stores/project-store";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 
@@ -28,7 +28,7 @@ export function freezeSelectedElementAtPlayhead(): boolean {
 		toast.error("Select a video clip to add a freeze frame");
 		return false;
 	}
-	const currentTime = usePlaybackStore.getState().currentTime;
+	const currentTime = getPlayheadTime();
 	const elementEnd = getTimelineElementEndTime({ element });
 	if (currentTime < element.startTime || currentTime > elementEnd) {
 		toast.error("Move the playhead inside the selected clip");

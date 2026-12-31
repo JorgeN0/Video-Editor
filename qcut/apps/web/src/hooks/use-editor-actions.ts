@@ -3,10 +3,22 @@
 import { useEffect } from "react";
 import { useActionHandler } from "@/constants/actions";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
-import { usePlaybackStore } from "@/stores/editor/playback-store";
+import {
+	getPlayheadTime,
+	usePlaybackStore,
+} from "@/stores/editor/playback-store";
 import { useProjectStore } from "@/stores/project-store";
 import { toast } from "sonner";
 import { getTimelineElementEndTime } from "@/lib/timeline";
+import {
+	deleteSelectedClips,
+	goToEditPoint,
+	goToMarker,
+	splitAllTracksAt,
+} from "@/lib/timeline/edit-commands";
+import { translate } from "@/lib/i18n";
+import { useShuttleStore } from "@/stores/editor/shuttle-store";
+import { useLocaleStore } from "@/stores/locale-store";
 import {
 	createDuplicatedTimelineElement,
 	createPastedTimelineElement,
@@ -36,13 +48,18 @@ export function useEditorActions() {
 		redo,
 	} = useTimelineStore();
 
-	const { currentTime, duration, isPlaying, toggle, seek } = usePlaybackStore();
+	const { duration, isPlaying, toggle, seek } = usePlaybackStore();
 	const { activeProject } = useProjectStore();
 
 	// Playback actions
 	useActionHandler(
 		"toggle-play",
 		() => {
+			// Space while playing backwards means stop, not play forwards.
+			if (useShuttleStore.getState().rate < 0) {
+				useShuttleStore.getState().stop();
+				return;
+			}
 			toggle();
 		},
 		undefined
@@ -63,7 +80,7 @@ export function useEditorActions() {
 		"seek-forward",
 		(args) => {
 			const seconds = args?.seconds ?? 1;
-			seek(Math.min(duration, currentTime + seconds));
+			seek(Math.min(duration, getPlayheadTime() + seconds));
 		},
 		undefined
 	);
@@ -72,7 +89,7 @@ export function useEditorActions() {
 		"seek-backward",
 		(args) => {
 			const seconds = args?.seconds ?? 1;
-			seek(Math.max(0, currentTime - seconds));
+			seek(Math.max(0, getPlayheadTime() - seconds));
 		},
 		undefined
 	);
@@ -81,7 +98,7 @@ export function useEditorActions() {
 		"frame-step-forward",
 		() => {
 			const projectFps = activeProject?.fps || 30;
-			seek(Math.min(duration, currentTime + 1 / projectFps));
+			seek(Math.min(duration, getPlayheadTime() + 1 / projectFps));
 		},
 		undefined
 	);
@@ -90,7 +107,7 @@ export function useEditorActions() {
 		"frame-step-backward",
 		() => {
 			const projectFps = activeProject?.fps || 30;
-			seek(Math.max(0, currentTime - 1 / projectFps));
+			seek(Math.max(0, getPlayheadTime() - 1 / projectFps));
 		},
 		undefined
 	);
@@ -99,7 +116,7 @@ export function useEditorActions() {
 		"jump-forward",
 		(args) => {
 			const seconds = args?.seconds ?? 5;
-			seek(Math.min(duration, currentTime + seconds));
+			seek(Math.min(duration, getPlayheadTime() + seconds));
 		},
 		undefined
 	);
@@ -108,7 +125,7 @@ export function useEditorActions() {
 		"jump-backward",
 		(args) => {
 			const seconds = args?.seconds ?? 5;
-			seek(Math.max(0, currentTime - seconds));
+			seek(Math.max(0, getPlayheadTime() - seconds));
 		},
 		undefined
 	);
@@ -129,7 +146,62 @@ export function useEditorActions() {
 		undefined
 	);
 
+	useActionHandler(
+		"shuttle-forward",
+		() => useShuttleStore.getState().forward(),
+		undefined
+	);
+	useActionHandler(
+		"shuttle-backward",
+		() => useShuttleStore.getState().backward(),
+		undefined
+	);
+	useActionHandler(
+		"shuttle-stop",
+		() => useShuttleStore.getState().stop(),
+		undefined
+	);
+	useActionHandler(
+		"toggle-loop",
+		() => usePlaybackStore.getState().toggleLoop(),
+		undefined
+	);
+	useActionHandler(
+		"goto-next-edit",
+		() => goToEditPoint({ direction: "next" }),
+		undefined
+	);
+	useActionHandler(
+		"goto-previous-edit",
+		() => goToEditPoint({ direction: "previous" }),
+		undefined
+	);
+	useActionHandler(
+		"goto-next-marker",
+		() => goToMarker({ direction: "next" }),
+		undefined
+	);
+	useActionHandler(
+		"goto-previous-marker",
+		() => goToMarker({ direction: "previous" }),
+		undefined
+	);
+
 	// Timeline editing actions
+	useActionHandler(
+		"split-all-tracks",
+		() => {
+			const time = getPlayheadTime();
+			if (splitAllTracksAt({ time }) > 0) return;
+			toast.error(
+				translate({
+					locale: useLocaleStore.getState().locale,
+					key: "timeline.toast.nothingToSplit",
+				})
+			);
+		},
+		undefined
+	);
 	useActionHandler(
 		"split-element",
 		() => {
@@ -146,8 +218,11 @@ export function useEditorActions() {
 				const effectiveStart = element.startTime;
 				const effectiveEnd = getTimelineElementEndTime({ element });
 
-				if (currentTime > effectiveStart && currentTime < effectiveEnd) {
-					splitElement(trackId, elementId, currentTime);
+				if (
+					getPlayheadTime() > effectiveStart &&
+					getPlayheadTime() < effectiveEnd
+				) {
+					splitElement(trackId, elementId, getPlayheadTime());
 				} else {
 					toast.error("Playhead must be within selected element");
 				}
@@ -159,15 +234,16 @@ export function useEditorActions() {
 	useActionHandler(
 		"delete-selected",
 		() => {
-			if (selectedElements.length === 0) {
-				return;
-			}
-			selectedElements.forEach(
-				({ trackId, elementId }: { trackId: string; elementId: string }) => {
-					removeElementFromTrack(trackId, elementId);
-				}
-			);
-			clearSelectedElements();
+			deleteSelectedClips({
+				ripple: useTimelineStore.getState().rippleEditingEnabled,
+			});
+		},
+		undefined
+	);
+	useActionHandler(
+		"ripple-delete-selected",
+		() => {
+			deleteSelectedClips({ ripple: true });
 		},
 		undefined
 	);
@@ -288,7 +364,7 @@ export function useEditorActions() {
 			}
 			const elementId = addElementToTrack(
 				targetTrack.id,
-				createPastedTimelineElement({ entry, startTime: currentTime })
+				createPastedTimelineElement({ entry, startTime: getPlayheadTime() })
 			);
 			if (!elementId) {
 				toast.error("Failed to paste clip");
@@ -377,6 +453,13 @@ export function useEditorActions() {
 		"edit-mode-select",
 		() => {
 			setEditMode({ mode: "select" });
+		},
+		undefined
+	);
+	useActionHandler(
+		"edit-mode-blade",
+		() => {
+			setEditMode({ mode: "blade" });
 		},
 		undefined
 	);

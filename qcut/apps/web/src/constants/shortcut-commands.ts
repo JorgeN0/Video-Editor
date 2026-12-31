@@ -66,13 +66,53 @@ export const SHORTCUT_COMMANDS: Record<Action, ShortcutCommandDefinition> = {
 		category: "player",
 		labelKey: "shortcuts.action.gotoEnd",
 	},
+	"shuttle-forward": {
+		category: "player",
+		labelKey: "shortcuts.action.shuttleForward",
+	},
+	"shuttle-backward": {
+		category: "player",
+		labelKey: "shortcuts.action.shuttleBackward",
+	},
+	"shuttle-stop": {
+		category: "player",
+		labelKey: "shortcuts.action.shuttleStop",
+	},
+	"toggle-loop": {
+		category: "player",
+		labelKey: "shortcuts.action.toggleLoop",
+	},
+	"goto-next-edit": {
+		category: "player",
+		labelKey: "shortcuts.action.nextEdit",
+	},
+	"goto-previous-edit": {
+		category: "player",
+		labelKey: "shortcuts.action.previousEdit",
+	},
+	"goto-next-marker": {
+		category: "player",
+		labelKey: "shortcuts.action.nextMarker",
+	},
+	"goto-previous-marker": {
+		category: "player",
+		labelKey: "shortcuts.action.previousMarker",
+	},
 	"split-element": {
 		category: "timeline",
 		labelKey: "shortcuts.action.split",
 	},
+	"split-all-tracks": {
+		category: "timeline",
+		labelKey: "shortcuts.action.splitAll",
+	},
 	"delete-selected": {
 		category: "timeline",
 		labelKey: "shortcuts.action.delete",
+	},
+	"ripple-delete-selected": {
+		category: "timeline",
+		labelKey: "shortcuts.action.rippleDelete",
 	},
 	"trim-start-to-playhead": {
 		category: "timeline",
@@ -89,6 +129,10 @@ export const SHORTCUT_COMMANDS: Record<Action, ShortcutCommandDefinition> = {
 	"zoom-timeline-out": {
 		category: "timeline",
 		labelKey: "shortcuts.action.zoomOut",
+	},
+	"zoom-timeline-fit": {
+		category: "timeline",
+		labelKey: "shortcuts.action.zoomFit",
 	},
 	"add-keyframe": {
 		category: "timeline",
@@ -141,6 +185,10 @@ export const SHORTCUT_COMMANDS: Record<Action, ShortcutCommandDefinition> = {
 	"edit-mode-select": {
 		category: "timeline",
 		labelKey: "shortcuts.action.editModeSelect",
+	},
+	"edit-mode-blade": {
+		category: "timeline",
+		labelKey: "shortcuts.action.editModeBlade",
 	},
 	"edit-mode-roll": {
 		category: "timeline",

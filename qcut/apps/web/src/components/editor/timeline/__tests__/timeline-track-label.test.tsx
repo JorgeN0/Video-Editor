@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { TimelineTrack } from "@/types/timeline";
 import { TimelineTrackLabel } from "../timeline-track-label";
 import { useLocaleStore } from "@/stores/locale-store";
+import { useTimelineStore } from "@/stores/timeline/timeline-store";
 
 function renderAudioTrack({
 	locked = false,
@@ -180,5 +181,65 @@ describe("TimelineTrackLabel", () => {
 		expect(screen.getByTestId("timeline-track-header")).not.toContainElement(
 			card
 		);
+	});
+
+	describe("renaming", () => {
+		const renameTrack = vi.fn();
+
+		function startRename() {
+			useTimelineStore.setState({ renameTrack });
+			renameTrack.mockClear();
+			renderAudioTrack();
+			fireEvent.doubleClick(screen.getByText("Dialogue"));
+			return screen.getByRole("textbox", { name: "Rename Dialogue" });
+		}
+
+		it("saves once on Enter and caps the length", () => {
+			const input = startRename();
+			expect(input).toHaveAttribute("maxlength", "40");
+
+			fireEvent.change(input, { target: { value: "  Voice  " } });
+			fireEvent.keyDown(input, { key: "Enter" });
+
+			expect(renameTrack).toHaveBeenCalledExactlyOnceWith(
+				"audio-track",
+				"Voice"
+			);
+			expect(screen.queryByRole("textbox")).toBeNull();
+		});
+
+		it("saves on blur", () => {
+			const input = startRename();
+
+			fireEvent.change(input, { target: { value: "Voice" } });
+			fireEvent.blur(input);
+
+			expect(renameTrack).toHaveBeenCalledOnce();
+		});
+
+		it.each([
+			{ value: "Voice", key: "Escape" },
+			{ value: "   ", key: "Enter" },
+			{ value: "Dialogue", key: "Enter" },
+		])("saves nothing for '$value' then $key", ({ value, key }) => {
+			const input = startRename();
+
+			fireEvent.change(input, { target: { value } });
+			fireEvent.keyDown(input, { key });
+
+			expect(renameTrack).not.toHaveBeenCalled();
+			expect(screen.getByText("Dialogue")).toBeInTheDocument();
+		});
+
+		it("keeps typing away from editor shortcuts", () => {
+			const input = startRename();
+			const onDocumentKey = vi.fn();
+			document.addEventListener("keydown", onDocumentKey);
+
+			fireEvent.keyDown(input, { key: "s" });
+
+			document.removeEventListener("keydown", onDocumentKey);
+			expect(onDocumentKey).not.toHaveBeenCalled();
+		});
 	});
 });

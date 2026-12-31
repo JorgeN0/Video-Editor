@@ -101,6 +101,8 @@ export type {
 	OverlayStackingMode,
 	ProjectTimelineSettings,
 	Scene,
+	BookmarkColor,
+	BookmarkDetail,
 	TProject,
 	MediaType,
 	TrackType,

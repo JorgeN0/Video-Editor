@@ -1,6 +1,8 @@
 // Domain types re-exported from @qcut/editor-core
 export type {
 	BlurIntensity,
+	BookmarkColor,
+	BookmarkDetail,
 	DraftInteropProjectBindingV1,
 	DraftInteropWritebackStatus,
 	ProjectFolder,

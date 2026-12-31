@@ -1,5 +1,6 @@
 import {
 	closeGapInTracks,
+	detectTimelineGaps,
 	type TimelineGap,
 } from "@/stores/timeline/gap-store";
 import { usePlaybackStore } from "@/stores/editor/playback-store";
@@ -26,6 +27,18 @@ export function closeGapOnTimeline({ gap }: { gap: TimelineGap }) {
 	store.pushHistory();
 	const newTracks = closeGapInTracks(store._tracks, gap);
 	store.restoreTracks(newTracks);
+}
+
+/** Close every gap on one track as a single undo step. */
+export function closeAllGapsOnTrack({ trackId }: { trackId: string }) {
+	const store = useTimelineStore.getState();
+	const gaps = detectTimelineGaps(store._tracks)
+		.filter((gap) => gap.trackId === trackId)
+		// Last gap first: closing one only moves what comes after it.
+		.sort((left, right) => right.startTime - left.startTime);
+	if (gaps.length === 0) return;
+	store.pushHistory();
+	store.restoreTracks(gaps.reduce(closeGapInTracks, store._tracks));
 }
 
 export function pausePlaybackForGapInteraction() {

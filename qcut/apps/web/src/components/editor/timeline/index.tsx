@@ -25,6 +25,7 @@ import { TimelineToolbar } from "./timeline-toolbar";
 import { useDragHandlers } from "./timeline-drag-handlers";
 import { useTimelineDimensions } from "./hooks/use-timeline-dimensions";
 import { useTimelineScrollSync } from "./hooks/use-timeline-scroll-sync";
+import { useTimelineFitZoom } from "./hooks/use-timeline-fit-zoom";
 import { useTimelineClickHandler } from "./hooks/use-timeline-click-handler";
 import { TimelineRuler } from "./timeline-ruler";
 import { TimelineTracksArea } from "./timeline-tracks-area";
@@ -88,6 +89,7 @@ export function Timeline() {
 	// drop positions in useDragHandlers)
 	const rulerScrollRef = useRef<HTMLDivElement>(null);
 	const tracksScrollRef = useRef<HTMLDivElement>(null);
+	useTimelineFitZoom({ setZoomLevel, tracksScrollRef });
 
 	const { dragProps } = useDragHandlers({
 		mediaItems,
@@ -309,7 +311,6 @@ export function Timeline() {
 					activeProject={activeProject}
 				/>
 			</div>
-
 		</div>
 	);
 }

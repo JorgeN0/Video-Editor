@@ -14,7 +14,7 @@ import {
 	canElementGoOnTrack,
 } from "@/types/timeline";
 import { detectTimelineGaps } from "@/stores/timeline/gap-store";
-import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { getPlayheadTime } from "@/stores/editor/playback-store";
 import type {
 	TimelineElement as TimelineElementType,
 	DragData,
@@ -236,7 +236,7 @@ function TimelineTrackContentComponent({
 			let finalTime = adjustedTime;
 			let snapPoint = null;
 			if (snappingEnabled && !e.shiftKey) {
-				const currentTime = usePlaybackStore.getState().currentTime;
+				const currentTime = getPlayheadTime();
 				// Find the element being dragged to get its duration
 				let elementDuration = 5; // fallback duration
 				if (dragState.elementId && dragState.trackId) {
@@ -863,7 +863,7 @@ function TimelineTrackContentComponent({
 							);
 
 							const handleElementSplit = () => {
-								const splitTime = usePlaybackStore.getState().currentTime;
+								const splitTime = getPlayheadTime();
 								const effectiveStart = element.startTime;
 								const effectiveEnd = getTimelineElementEndTime({ element });
 

@@ -19,8 +19,11 @@ describe("Keybinding", () => {
 	it("registers default keybinding", () => {
 		const store = useKeybindingsStore.getState();
 		expect(store.keybindings.space).toBe("toggle-play");
-		expect(store.keybindings.j).toBe("seek-backward");
-		expect(store.keybindings.k).toBe("toggle-play");
+		expect(store.keybindings.j).toBe("shuttle-backward");
+		expect(store.keybindings.k).toBe("shuttle-stop");
+		expect(store.keybindings.l).toBe("shuttle-forward");
+		expect(store.keybindings.b).toBe("edit-mode-blade");
+		expect(store.keybindings["shift+delete"]).toBe("ripple-delete-selected");
 		expect(store.keybindings["ctrl+c"]).toBe("copy-selected");
 		expect(store.keybindings["ctrl+x"]).toBe("cut-selected");
 		expect(store.keybindings["ctrl+v"]).toBe("paste-clipboard");

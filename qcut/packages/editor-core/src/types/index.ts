@@ -40,6 +40,8 @@ export type {
 	OverlayStackingMode,
 	ProjectTimelineSettings,
 	Scene,
+	BookmarkColor,
+	BookmarkDetail,
 	TProject,
 } from "./project.js";
 

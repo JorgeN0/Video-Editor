@@ -34,7 +34,7 @@ import {
 	resolveTextTemplateForTimeline,
 } from "@/lib/text/text-template-resource";
 import { cn } from "@/lib/utils";
-import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { getPlayheadTime } from "@/stores/editor/playback-store";
 import { useSearchStore } from "@/stores/search-store";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 import type {
@@ -606,7 +606,7 @@ function TextTemplate({
 		currentTime?: number;
 		customCopyValues?: readonly string[];
 	} = {}) => {
-		const time = currentTime ?? usePlaybackStore.getState().currentTime;
+		const time = currentTime ?? getPlayheadTime();
 		const resolvedTemplate = await resolveTemplate();
 		const fallbackTemplatePack = buildTextTemplatePack({
 			baseTemplate: resolvedTemplate,
@@ -2055,7 +2055,7 @@ export function TextView() {
 				: t("textLibrary.generateAfterCaptions")
 			: t("textLibrary.styleCount", { count: visibleDefinitions.length });
 	const addMarkdown = (currentTime?: number) => {
-		const time = currentTime ?? usePlaybackStore.getState().currentTime;
+		const time = currentTime ?? getPlayheadTime();
 		useTimelineStore.getState().addMarkdownAtTime(markdownData, time);
 	};
 	const applyTextStyleLabStyle = ({
@@ -2093,10 +2093,7 @@ export function TextView() {
 		}
 		const element = buildTextStyleLabElement({ animations, style });
 		if (!element) return;
-		const added = timeline.addTextAtTime(
-			element,
-			usePlaybackStore.getState().currentTime
-		);
+		const added = timeline.addTextAtTime(element, getPlayheadTime());
 		if (added) toast.success(`已添加 ${style.title ?? "本机花字"}`);
 	};
 	const handleSelectCategory = ({

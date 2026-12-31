@@ -25,7 +25,7 @@ import {
 	type HyperframesComposition,
 } from "@/lib/hyperframes";
 import { useHyperframesStore } from "@/stores/ai/hyperframes-store";
-import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { getPlayheadTime } from "@/stores/editor/playback-store";
 import { useTimelineStore } from "@/stores/timeline/timeline-store";
 
 function formatDuration(duration: number): string {
@@ -167,7 +167,7 @@ export function HyperframesView() {
 	const handleAdd = useCallback(
 		(composition: HyperframesComposition) => {
 			const trackId = findOrCreateTrack("hyperframes");
-			const currentTime = usePlaybackStore.getState().currentTime;
+			const currentTime = getPlayheadTime();
 			addElementToTrack(trackId, {
 				type: "hyperframes",
 				name: composition.name,

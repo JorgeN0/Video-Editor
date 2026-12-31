@@ -49,11 +49,11 @@ describe("KeyboardShortcutsDialog", () => {
 		expect(screen.getByRole("tab", { name: "其他" })).toBeTruthy();
 
 		fireEvent.click(screen.getByTestId("shortcut-record-reverse-selected"));
-		fireEvent.keyDown(document, { key: "b", code: "KeyB" });
+		fireEvent.keyDown(document, { key: "y", code: "KeyY" });
 
-		expect(useKeybindingsStore.getState().keybindings.b).toBeUndefined();
+		expect(useKeybindingsStore.getState().keybindings.y).toBeUndefined();
 		fireEvent.click(screen.getByTestId("shortcut-save"));
-		expect(useKeybindingsStore.getState().keybindings.b).toBe(
+		expect(useKeybindingsStore.getState().keybindings.y).toBe(
 			"reverse-selected"
 		);
 		expect(useKeybindingsStore.getState().activeProfileId).toBe("custom");

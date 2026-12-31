@@ -551,3 +551,8 @@ html {
 		}
 	}
 }
+
+/* html2canvas measures font baselines with this probe image; block display shifts captured text down. */
+body > div > img[width="1"][height="1"] {
+	display: inline;
+}

@@ -63,7 +63,7 @@ One locally observed taxonomy was:
 | 10907 | `10907` | 悬疑 |
 
 Treat this as observed cache evidence. Re-read the panel response instead of
-hardcoding the list into QCut because Jianying can change taxonomy remotely.
+hardcoding the list into Offcut because Jianying can change taxonomy remotely.
 
 ## Payload cache
 

@@ -7,12 +7,15 @@ import { usePlaybackStore } from "@/stores/editor/playback-store";
 import { useProjectStore } from "@/stores/project-store";
 import { useSceneStore } from "@/stores/timeline/scene-store";
 
+const playhead = vi.hoisted(() => ({ time: 5 }));
+
 vi.mock("@/stores/timeline/timeline-store", () => ({
 	useTimelineStore: vi.fn(),
 }));
 
 vi.mock("@/stores/editor/playback-store", () => ({
 	usePlaybackStore: vi.fn(),
+	getPlayheadTime: () => playhead.time,
 }));
 
 vi.mock("@/stores/project-store", () => ({
@@ -358,6 +361,7 @@ describe("TimelineToolbar", () => {
 		).mockImplementation(<T,>(selector: TimelineSelector<T>) =>
 			selector(rippleState)
 		);
+		Object.assign(useTimelineStore, { getState: () => rippleState });
 
 		render(<TimelineToolbar zoomLevel={1} setZoomLevel={setZoomLevel} />);
 		fireEvent.click(screen.getByTestId("delete-selected-button"));

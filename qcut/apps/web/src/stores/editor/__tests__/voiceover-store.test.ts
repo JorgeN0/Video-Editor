@@ -1,0 +1,194 @@
+import {
+	afterEach,
+	beforeAll,
+	beforeEach,
+	describe,
+	expect,
+	it,
+	vi,
+} from "vitest";
+import { VoiceoverError } from "@/lib/audio/voiceover-recorder";
+import { usePlaybackStore } from "@/stores/editor/playback-store";
+import { useVoiceoverStore } from "@/stores/editor/voiceover-store";
+import { useMediaStore } from "@/stores/media/media-store";
+import type { MediaItem } from "@/stores/media/media-store-types";
+import { useProjectStore } from "@/stores/project-store";
+import { useTimelineStore } from "@/stores/timeline/timeline-store";
+
+const recorder = vi.hoisted(() => ({
+	start: vi.fn(),
+	stop: vi.fn(),
+	cancel: vi.fn(),
+}));
+
+vi.mock("@/lib/audio/voiceover-recorder", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@/lib/audio/voiceover-recorder")>()),
+	createVoiceoverRecorder: () => recorder,
+}));
+
+vi.mock("@/lib/media/media-processing", () => ({
+	processMediaFiles: async (files: File[]) =>
+		files.map((file) => ({ name: file.name, type: "audio", file })),
+}));
+
+const addMediaItem = vi.fn(
+	async (_projectId: string, item: Omit<MediaItem, "id"> & { id?: string }) => {
+		const id = item.id ?? "take";
+		useMediaStore.setState((state) => ({
+			mediaItems: [...state.mediaItems, { ...item, id }],
+		}));
+		return id;
+	}
+);
+
+const audioTracks = () =>
+	useTimelineStore.getState().tracks.filter((track) => track.type === "audio");
+
+async function startRecording() {
+	const started = useVoiceoverStore.getState().begin();
+	await vi.advanceTimersByTimeAsync(3000);
+	await started;
+}
+
+beforeAll(async () => {
+	// The timeline and playback stores load each other lazily.
+	await vi.dynamicImportSettled();
+});
+
+beforeEach(() => {
+	vi.useFakeTimers();
+	vi.clearAllMocks();
+	recorder.start.mockResolvedValue(undefined);
+	recorder.stop.mockResolvedValue({
+		file: new File(["x"], "voiceover.wav", { type: "audio/wav" }),
+		durationSeconds: 2,
+	});
+	useProjectStore.setState({
+		activeProject: { id: "project", fps: 30 } as ReturnType<
+			typeof useProjectStore.getState
+		>["activeProject"],
+	});
+	useMediaStore.setState({ mediaItems: [], addMediaItem });
+	useTimelineStore.getState().clearTimeline();
+	// Something to play along with; without it only the microphone runs.
+	useTimelineStore.getState().restoreTracks([
+		{
+			id: "video",
+			name: "Video",
+			type: "media",
+			elements: [
+				{
+					id: "clip",
+					type: "media",
+					name: "Clip",
+					mediaId: "clip",
+					startTime: 0,
+					duration: 60,
+					trimStart: 0,
+					trimEnd: 0,
+				},
+			],
+		},
+	]);
+	usePlaybackStore.setState({
+		currentTime: 5,
+		duration: 60,
+		muted: false,
+		volume: 0.8,
+		isPlaying: false,
+	});
+	useVoiceoverStore.setState({ playProjectSound: false, error: null });
+});
+
+afterEach(() => {
+	useVoiceoverStore.getState().cancel();
+	usePlaybackStore.getState().pause();
+	vi.useRealTimers();
+});
+
+describe("voice-over store", () => {
+	it("counts down, then records with playback and the sound muted", async () => {
+		const started = useVoiceoverStore.getState().begin();
+		expect(useVoiceoverStore.getState().countdown).toBe(3);
+		await vi.advanceTimersByTimeAsync(1000);
+		expect(useVoiceoverStore.getState().countdown).toBe(2);
+		expect(recorder.start).not.toHaveBeenCalled();
+		await vi.advanceTimersByTimeAsync(2000);
+		await started;
+
+		expect(useVoiceoverStore.getState().status).toBe("recording");
+		expect(usePlaybackStore.getState().isPlaying).toBe(true);
+		expect(usePlaybackStore.getState().muted).toBe(true);
+	});
+
+	it("places the take where recording began and restores the sound", async () => {
+		await startRecording();
+		usePlaybackStore.setState({ currentTime: 20 });
+		await useVoiceoverStore.getState().finish();
+
+		const [element] = audioTracks()[0].elements;
+		expect(element).toMatchObject({
+			name: "Voice-over 1.wav",
+			startTime: 5,
+			duration: 2,
+		});
+		expect(useTimelineStore.getState().selectedElements[0].elementId).toBe(
+			element.id
+		);
+		expect(usePlaybackStore.getState()).toMatchObject({
+			isPlaying: false,
+			muted: false,
+			volume: 0.8,
+		});
+		expect(useVoiceoverStore.getState().status).toBe("idle");
+	});
+
+	it("uses another track instead of overlapping, as one undo step", async () => {
+		await startRecording();
+		await useVoiceoverStore.getState().finish();
+		usePlaybackStore.setState({ currentTime: 5 });
+		const before = useTimelineStore.getState().history.length;
+		await startRecording();
+		await useVoiceoverStore.getState().finish();
+
+		expect(audioTracks()).toHaveLength(2);
+		expect(audioTracks()[1].elements[0].name).toBe("Voice-over 2.wav");
+		expect(useTimelineStore.getState().history).toHaveLength(before + 1);
+		useTimelineStore.getState().undo();
+		expect(audioTracks()).toHaveLength(1);
+	});
+
+	it("cancels during the countdown without opening the mic", async () => {
+		const started = useVoiceoverStore.getState().begin();
+		useVoiceoverStore.getState().cancel();
+		await vi.advanceTimersByTimeAsync(3000);
+		await started;
+
+		expect(recorder.start).not.toHaveBeenCalled();
+		expect(useVoiceoverStore.getState().status).toBe("idle");
+	});
+
+	it("cancels when the project is left and adds nothing", async () => {
+		await startRecording();
+		useProjectStore.setState({ activeProject: null });
+
+		expect(recorder.cancel).toHaveBeenCalled();
+		expect(addMediaItem).not.toHaveBeenCalled();
+		expect(usePlaybackStore.getState().muted).toBe(false);
+		expect(useVoiceoverStore.getState().status).toBe("idle");
+	});
+
+	it("reports a denied microphone and leaves playback alone", async () => {
+		recorder.start.mockRejectedValue(new VoiceoverError("denied"));
+		await startRecording();
+
+		expect(useVoiceoverStore.getState()).toMatchObject({
+			status: "idle",
+			error: "denied",
+		});
+		expect(usePlaybackStore.getState()).toMatchObject({
+			isPlaying: false,
+			muted: false,
+		});
+	});
+});

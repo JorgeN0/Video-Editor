@@ -41,8 +41,18 @@ export type Action =
 	| "jump-backward" // Jump backward by 5 seconds
 	| "goto-start" // Go to timeline start
 	| "goto-end" // Go to timeline end
+	| "shuttle-forward" // Play, and speed up with each press (L)
+	| "shuttle-backward" // Play backwards, faster with each press (J)
+	| "shuttle-stop" // Stop playing in either direction (K)
+	| "toggle-loop" // Start over when playback reaches the end
+	| "goto-next-edit" // Go to the next clip start or end
+	| "goto-previous-edit" // Go to the previous clip start or end
+	| "goto-next-marker" // Go to the next marker
+	| "goto-previous-marker" // Go to the previous marker
 	| "split-element" // Split element at current time
+	| "split-all-tracks" // Split every clip under the playhead
 	| "delete-selected" // Delete selected elements
+	| "ripple-delete-selected" // Delete selected elements and close the gap
 	| "select-all" // Select all elements
 	| "duplicate-selected" // Duplicate selected element
 	| "copy-selected" // Copy selected element
@@ -54,6 +64,7 @@ export type Action =
 	| "toggle-main-track-magnet" // Toggle the main-track magnet
 	| "toggle-linked-ripple" // Toggle linked ripple
 	| "edit-mode-select" // Switch to the select-and-trim tool
+	| "edit-mode-blade" // Switch to the razor tool
 	| "edit-mode-roll" // Switch to the roll edit tool
 	| "edit-mode-slip" // Switch to the slip edit tool
 	| "edit-mode-slide" // Switch to the slide edit tool
@@ -61,6 +72,7 @@ export type Action =
 	| "trim-end-to-playhead" // Remove the selected clip after the playhead
 	| "zoom-timeline-in" // Increase timeline zoom
 	| "zoom-timeline-out" // Decrease timeline zoom
+	| "zoom-timeline-fit" // Fit the whole project in the timeline
 	| "add-keyframe" // Add a keyframe at the playhead
 	| "keyframe-ease-in" // Set the playhead keyframe to ease in
 	| "keyframe-ease-out" // Set the playhead keyframe to ease out

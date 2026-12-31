@@ -7,7 +7,8 @@ import {
 } from "../../ui/dropdown-menu";
 import type { TimelineGap } from "@/stores/timeline/gap-store";
 import { useGapStore } from "@/stores/timeline/gap-store";
-import { closeGapOnTimeline } from "./gap-actions";
+import { useTranslation } from "@/lib/i18n";
+import { closeAllGapsOnTrack, closeGapOnTimeline } from "./gap-actions";
 
 interface GapMenuProps {
 	gap: TimelineGap;
@@ -15,6 +16,7 @@ interface GapMenuProps {
 
 export function GapMenu({ gap }: GapMenuProps) {
 	const clearGapSelection = useGapStore((s) => s.clearGapSelection);
+	const { t } = useTranslation();
 	const gapDuration = gap.endTime - gap.startTime;
 
 	const handleCloseGap = () => {
@@ -31,17 +33,27 @@ export function GapMenu({ gap }: GapMenuProps) {
 			onPointerDown={(e) => e.stopPropagation()}
 		>
 			<DropdownMenuLabel className="px-3 pt-1.5 pb-1.5 text-[10px] font-medium text-muted-foreground">
-				{gapDuration.toFixed(1)}s gap selected
+				{t("timeline.gap.selected", { seconds: gapDuration.toFixed(1) })}
 			</DropdownMenuLabel>
 			<DropdownMenuSeparator className="mx-0 mb-1" />
 			<DropdownMenuItem
 				className="justify-between px-3 py-1.5 text-xs text-muted-foreground"
 				onSelect={handleCloseGap}
 			>
-				<span>Close gap</span>
+				<span>{t("timeline.gap.close")}</span>
 				<DropdownMenuShortcut className="rounded border border-border bg-muted px-1 py-0.5 text-[9px] font-mono leading-none text-muted-foreground">
 					Del
 				</DropdownMenuShortcut>
+			</DropdownMenuItem>
+			<DropdownMenuItem
+				className="px-3 py-1.5 text-xs text-muted-foreground"
+				onSelect={() => {
+					closeAllGapsOnTrack({ trackId: gap.trackId });
+					clearGapSelection();
+				}}
+				data-testid="close-all-gaps"
+			>
+				{t("timeline.gap.closeAll")}
 			</DropdownMenuItem>
 		</DropdownMenuContent>
 	);

@@ -107,7 +107,7 @@ Show status of all known keys (source: `env` / `envfile` / `aicp-cli` / `none`).
 
 ### `init-project`
 
-Initialize a QCut project directory structure.
+Initialize an Offcut project directory structure.
 
 | Flag | Type | Default | Description |
 |------|------|---------|-------------|

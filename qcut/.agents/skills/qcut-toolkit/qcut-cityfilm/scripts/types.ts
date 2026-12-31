@@ -2,7 +2,7 @@
  * Shared contracts for the qcut-cityfilm skill.
  *
  * The workflow this encodes: analyze a reference film, gather licensed
- * footage, pick segments, narrate with emotion, assemble in QCut, and mix the
+ * footage, pick segments, narrate with emotion, assemble in Offcut, and mix the
  * final audio bed outside the editor.
  */
 
