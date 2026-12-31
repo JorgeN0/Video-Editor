@@ -298,7 +298,7 @@ export async function parseJianyingEffectStylePackage({
 		else
 			return invalidInspection({
 				code: "effect-style-config-invalid",
-				message: `花字外观资源 ${resourceId} 的 config.json 损坏。`,
+				message: `The config.json of styled text look resource ${resourceId} is damaged.`,
 				resourceId,
 			});
 	}
@@ -325,8 +325,8 @@ export async function parseJianyingEffectStylePackage({
 				? "effect-style-manifest-missing"
 				: "effect-style-manifest-invalid",
 			message: missing
-				? `花字外观资源 ${resourceId} 缺少 effectStyle.json。`
-				: `花字外观资源 ${resourceId} 的 effectStyle.json 无法解析。`,
+				? `Styled text look resource ${resourceId} has no effectStyle.json.`
+				: `The effectStyle.json of styled text look resource ${resourceId} could not be read.`,
 			resourceId,
 		});
 	}
@@ -334,7 +334,7 @@ export async function parseJianyingEffectStylePackage({
 	if (!style) {
 		return invalidInspection({
 			code: "effect-style-manifest-invalid",
-			message: `花字外观资源 ${resourceId} 的 effectStyle.json 根节点无效。`,
+			message: `The effectStyle.json of styled text look resource ${resourceId} does not hold a settings object.`,
 			resourceId,
 		});
 	}

@@ -206,7 +206,7 @@ async function resolveAnimation({
 	} catch {
 		throw new JianyingTextAnimationPackageError({
 			code: "package-invalid",
-			message: `剪映${slot}文字动画 ${animation.resourceId} 的 config.json 缺失或损坏。`,
+			message: `The config.json of JianYing ${slot} text animation ${animation.resourceId} is missing or damaged.`,
 			resourceId: animation.resourceId,
 		});
 	}

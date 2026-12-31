@@ -238,7 +238,8 @@ export async function resolveJianyingTextPackage({
 		} catch {
 			throw new JianyingTextPackageError({
 				code: "package-invalid",
-				message: "剪映花字 config.json 与 effectStyle.json 均缺失或损坏。",
+				message:
+					"The JianYing styled text config.json and effectStyle.json are both missing or damaged.",
 			});
 		}
 	} else {
@@ -246,7 +247,7 @@ export async function resolveJianyingTextPackage({
 			code: "package-invalid",
 			message:
 				config === undefined
-					? "剪映花字 config.json 缺失或损坏。"
+					? "The JianYing styled text config.json is missing or damaged."
 					: "The JianYing styled text cache type does not match the project reference.",
 		});
 	}
@@ -281,7 +282,8 @@ export async function resolveJianyingTextPackage({
 	} catch {
 		throw new JianyingTextPackageError({
 			code: "package-invalid",
-			message: "剪映脚本花字 content.json 缺失或损坏。",
+			message:
+				"The JianYing scripted styled text content.json is missing or damaged.",
 		});
 	}
 	const scriptResources =
@@ -313,7 +315,7 @@ export async function resolveJianyingTextPackage({
 			code: "package-invalid",
 			message:
 				effectStyleInspection?.diagnostics[0]?.message ??
-				"剪映花字 effectStyle.json 缺失或损坏。",
+				"The JianYing styled text effectStyle.json is missing or damaged.",
 		});
 	}
 	let animationResources: ResolvedJianyingTextAnimations;

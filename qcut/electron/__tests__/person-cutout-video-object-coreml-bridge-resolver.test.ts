@@ -132,7 +132,7 @@ describe.runIf(process.platform === "darwin")(
 
 			await expect(
 				compileVideoObjectCoreMLBridge({ outputPath, projectRoot: directory })
-			).rejects.toThrow("构建产物无效");
+			).rejects.toThrow("Invalid build output");
 			await expect(
 				isValidVideoObjectCoreMLBridge({ filePath: outputPath })
 			).resolves.toBe(false);

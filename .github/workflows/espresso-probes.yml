@@ -66,6 +66,6 @@ jobs:
       - name: Show why the tests failed
         if: failure()
         run: |
-          text=$(grep -vE '\.\.\. (ok|skipped)' espresso-tests.log | tail -60 | cut -c1-300)
+          text=$(sed -n '/^=====/,$p' espresso-tests.log | cut -c1-300 | head -80)
           text="${text//%/%25}"; text="${text//$'\r'/}"; text="${text//$'\n'/%0A}"
           echo "::error title=Espresso tests::$text"

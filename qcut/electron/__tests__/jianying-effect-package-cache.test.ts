@@ -117,7 +117,7 @@ describe("Offcut effect package cache", () => {
 					sourcePath,
 					managedRoot: path.join(root, "managed"),
 				})
-			).rejects.toThrow(/符号链接/);
+			).rejects.toThrow(/symbolic link/);
 		}
 	);
 });

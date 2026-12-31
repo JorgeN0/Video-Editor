@@ -1,6 +1,7 @@
 """Public synthetic regressions for original alignment probes and evidence gates."""
 import ctypes as ct
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -165,7 +166,9 @@ class CompiledInputBridgeTest(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         cls.addClassCleanup(temporary.cleanup)
         cls.binary = Path(temporary.name) / "input-bridge-test.exe"
-        build = subprocess.run([compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror",
+        # Microsoft's C++ headers refuse a Clang older than the one they were tested with.
+        flags = ["-D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH"] if os.name == "nt" else []
+        build = subprocess.run([compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror", *flags,
                                 str(Path(__file__).with_name("face_alignment_input_bridge_test.cpp")),
                                 "-o", str(cls.binary)], capture_output=True, text=True, timeout=60)
         if build.returncode != 0:

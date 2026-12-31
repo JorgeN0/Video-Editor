@@ -49,7 +49,7 @@ export function resolveOnnxShotConfig() {
 			: defaultOnnxShotContractPath();
 	if (!existsSync(contract)) {
 		throw new Error(
-			`请从“本地模型”安装智能分镜，或把已验证的 contract.json 放到 ${defaultOnnxShotContractPath()}，或设置 QCUT_JIANYING_SHOT_SPLIT_ONNX_CONTRACT 为它的绝对路径`
+			`Install smart shot split from "Local models", put a verified contract.json at ${defaultOnnxShotContractPath()}, or set QCUT_JIANYING_SHOT_SPLIT_ONNX_CONTRACT to its full path.`
 		);
 	}
 	const researchPath = path.join(

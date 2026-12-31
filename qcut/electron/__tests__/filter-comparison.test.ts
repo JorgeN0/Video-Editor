@@ -142,7 +142,7 @@ describe.skipIf(process.platform !== "darwin")(
 			const pending = compare({ request });
 			const failure = expect(pending).rejects.toThrow("Metal failed");
 			await vi.waitFor(() => expect(mocks.cpu).toHaveBeenCalled());
-			await expect(compare({ request })).rejects.toThrow("正在运行");
+			await expect(compare({ request })).rejects.toThrow("is running");
 			expect(mocks.dispose).not.toHaveBeenCalled();
 			finish({ rgba, binarySha256: "x", stages: [] });
 			await failure;
@@ -158,7 +158,9 @@ describe.skipIf(process.platform !== "darwin")(
 				provider: "qcut-metal-fog-v1",
 				rgba,
 			});
-			await expect(createFogComparison()({ request })).rejects.toThrow("尺寸");
+			await expect(createFogComparison()({ request })).rejects.toThrow(
+				"size does not match"
+			);
 			expect(mocks.dispose).toHaveBeenCalledOnce();
 		});
 	}
