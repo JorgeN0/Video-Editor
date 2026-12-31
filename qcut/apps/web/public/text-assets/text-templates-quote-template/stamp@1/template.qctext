@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 8952,
-			"checksumSha256": "a61f3fb6a31279b2917fab14ab519aae6e06527f057e39af1b880288e9c5c70e",
+			"byteSize": 9348,
+			"checksumSha256": "347def8cac997ce78ad6988f85d1141a20c179029b50e2988d409a34f1fdc70c",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/stamp@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6215,
-			"checksumSha256": "7c44c93f56abd39e2c1dcc204ff303ea65324019b436f9aad562a2b90ba7ab93",
+			"byteSize": 6254,
+			"checksumSha256": "de21925cac7d00835dbf39f63af71e93818dd5a19f7aafcedb4ce39a8a0ae1f3",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "quote-template-stamp",
-			"name": "引用模板印章",
+			"name": "Quote templatesStamp",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "stamp",
-			"content": "观点引用",
+			"content": "Quoted opinion",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"stamp",
+				"Stamp",
 				"印章",
 				"国风",
 				"红色",
 				"quote-template-stamp",
-				"引用模板印章",
+				"Quote templatesStamp",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-quote-template-stamp",
 				"packageId": "text-templates-quote-template",
@@ -99,8 +100,8 @@
 		"template": {
 			"id": "quote-template-stamp",
 			"type": "text",
-			"name": "引用模板印章",
-			"content": "观点引用",
+			"name": "Quote templatesStamp",
+			"content": "Quoted opinion",
 			"fontSize": 60,
 			"fontFamily": "Arial",
 			"color": "#c2410c",
@@ -144,27 +145,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-stamp",
-			"name": "引用模板印章 pack",
+			"name": "Quote templatesStamp pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "观点引用",
+					"defaultContent": "Quoted opinion",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-stamp",
 					"type": "text",
-					"name": "引用模板印章 Quote Mark",
+					"name": "Quote templatesStamp Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -210,8 +211,8 @@
 				{
 					"id": "quote-template-stamp",
 					"type": "text",
-					"name": "引用模板印章 Quote",
-					"content": "观点引用",
+					"name": "Quote templatesStamp Quote",
+					"content": "Quoted opinion",
 					"fontSize": 52,
 					"fontFamily": "Arial",
 					"color": "#c2410c",
@@ -256,8 +257,8 @@
 				{
 					"id": "quote-template-stamp",
 					"type": "text",
-					"name": "引用模板印章 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesStamp Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

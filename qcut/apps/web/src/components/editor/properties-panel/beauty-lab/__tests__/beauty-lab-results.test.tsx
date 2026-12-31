@@ -318,7 +318,7 @@ describe("BeautyLabResults", () => {
 		expect(schedule).not.toHaveBeenCalled();
 		expect(putImageData).not.toHaveBeenCalled();
 		expect(screen.getAllByRole("img")).toEqual(images);
-		expect(screen.getByText("原图")).toBeVisible();
+		expect(screen.getByText("Original")).toBeVisible();
 	});
 
 	it("recomputes only affected pairs when one result reference changes", () => {
@@ -502,9 +502,9 @@ describe("BeautyLabResults", () => {
 				locale="zh-Hans"
 			/>
 		);
-		expect(screen.getByText("暂无输入图像")).toBeVisible();
-		expect(screen.getByText("暂无原生结果")).toBeVisible();
-		expect(screen.getByText("暂无候选结果")).toBeVisible();
+		expect(screen.getByText("No input image")).toBeVisible();
+		expect(screen.getByText("No native result")).toBeVisible();
+		expect(screen.getByText("No candidate result")).toBeVisible();
 		expect(screen.getByText("Native renderer")).toBeVisible();
 		expect(screen.getByText("Offcut renderer")).toBeVisible();
 	});

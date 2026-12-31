@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 18550,
-			"checksumSha256": "0cb34908d33ad8a1af8f4d257948fcc54c3ef866b9cdf7b8800a1c812253d9f0",
+			"byteSize": 19304,
+			"checksumSha256": "c42984cac01019874d6000cdc799d24eefce537c8120e0e34be399c3cedd1679",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-headline-template/comic@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6602,
-			"checksumSha256": "2fe6ac54d56f5cfa3afee48a66a1affba1924dfc2e5b00276344373e594686c6",
+			"byteSize": 6657,
+			"checksumSha256": "3f0627eca9e1e1594d05964848b314ec2ca34361cc06685f743c94f46bf92c6d",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -52,34 +52,35 @@
 		},
 		"definition": {
 			"id": "headline-template-comic",
-			"name": "标题模板漫画",
+			"name": "Title templatesComic",
 			"category": "headline-template",
 			"groupId": "templates",
 			"variantId": "comic",
-			"content": "三段式标题",
+			"content": "Three-part title",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"headline-template",
-				"标题模板",
-				"标题",
-				"三段式标题",
-				"核心观点",
-				"爆点标题",
-				"结论先说",
+				"Title templates",
+				"Title",
+				"Three-part title",
+				"Core idea",
+				"Viral title",
+				"Conclusion first",
 				"headline",
+				"标题模板",
 				"结构",
 				"开头",
 				"comic",
+				"Comic",
 				"漫画",
 				"综艺",
 				"爆炸",
 				"boom",
 				"headline-template-comic",
-				"标题模板漫画",
+				"Title templatesComic",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-headline-template-comic",
 				"packageId": "text-templates-headline-template",
@@ -112,8 +113,8 @@
 		"template": {
 			"id": "headline-template-comic",
 			"type": "text",
-			"name": "标题模板漫画",
-			"content": "三段式标题",
+			"name": "Title templatesComic",
+			"content": "Three-part title",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",
@@ -157,34 +158,34 @@
 		},
 		"templatePack": {
 			"id": "pack-headline-template-comic",
-			"name": "标题模板漫画 pack",
+			"name": "Title templatesComic pack",
 			"category": "headline-template",
 			"copySlots": [
 				{
-					"defaultContent": "本期重点",
+					"defaultContent": "Key points today",
 					"elementIndex": 0,
 					"id": "kicker",
-					"label": "眉标题"
+					"label": "Eyebrow heading"
 				},
 				{
-					"defaultContent": "三段式标题",
+					"defaultContent": "Three-part title",
 					"elementIndex": 1,
 					"id": "headline",
-					"label": "主标题"
+					"label": "Main title"
 				},
 				{
-					"defaultContent": "三句话讲清楚",
+					"defaultContent": "Explained in three lines",
 					"elementIndex": 2,
 					"id": "subhead",
-					"label": "副标题"
+					"label": "Subtitle"
 				}
 			],
 			"elements": [
 				{
 					"id": "headline-template-comic",
 					"type": "text",
-					"name": "标题模板漫画 Kicker",
-					"content": "本期重点",
+					"name": "Title templatesComic Kicker",
+					"content": "Key points today",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "#020617",
@@ -229,8 +230,8 @@
 				{
 					"id": "headline-template-comic",
 					"type": "text",
-					"name": "标题模板漫画 Headline",
-					"content": "三段式标题",
+					"name": "Title templatesComic Headline",
+					"content": "Three-part title",
 					"fontSize": 72,
 					"fontFamily": "Arial",
 					"color": "#f8fafc",
@@ -275,8 +276,8 @@
 				{
 					"id": "headline-template-comic",
 					"type": "text",
-					"name": "标题模板漫画 Subhead",
-					"content": "三句话讲清楚",
+					"name": "Title templatesComic Subhead",
+					"content": "Explained in three lines",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#f8fafc",

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "@/lib/i18n";
 import { Search } from "lucide-react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { findStickerCatalogItem } from "@/lib/stickers/sticker-catalog";
@@ -19,6 +20,7 @@ export function StickersSearchResults({
 	onDownload,
 	onSelect,
 }: StickersSearchResultsProps) {
+	const { locale } = useTranslation();
 	if (searchResults.length === 0 && searchQuery) {
 		return (
 			<div className="flex flex-col items-center justify-center py-12 text-center">
@@ -49,7 +51,11 @@ export function StickersSearchResults({
 						<StickerItem
 							key={result}
 							icon={iconName}
-							name={catalogItem?.localizedName ?? iconName}
+							name={
+								(locale === "zh"
+									? catalogItem?.localizedName
+									: catalogItem?.name) ?? iconName
+							}
 							collection={collection}
 							layout="catalog"
 							onDownload={onDownload}

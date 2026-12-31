@@ -17,7 +17,7 @@ export const JIANYING_NATIVE_DISSOLVE_METADATA = {
 	effectId: "322577",
 	isOverlap: true,
 	md5: "2d641adc4bb63e37e3a0067d8c8cc3c3",
-	name: "叠化",
+	name: "Dissolve",
 	resourceId: "6724845717472416269",
 } as const;
 

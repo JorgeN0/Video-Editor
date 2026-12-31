@@ -67,8 +67,8 @@ export function PortraitPresetControls({
 	const isZh = locale === "zh";
 	const scopeName = isZh
 		? scope === "face"
-			? "美颜"
-			: "美体"
+			? "Face retouch"
+			: "Body shaping"
 		: scope === "face"
 			? "Retouch"
 			: "Body";
@@ -90,10 +90,12 @@ export function PortraitPresetControls({
 				>
 					<SelectTrigger
 						className="h-8 min-w-0 flex-1"
-						aria-label={`${scopeName}${isZh ? "预设" : " presets"}`}
+						aria-label={`${scopeName} presets`}
 					>
 						<SelectValue
-							placeholder={isZh ? `${scopeName}预设` : `${scopeName} presets`}
+							placeholder={
+								isZh ? `${scopeName} preset` : `${scopeName} presets`
+							}
 						/>
 					</SelectTrigger>
 					<SelectContent className={selectContentClassName}>
@@ -119,9 +121,11 @@ export function PortraitPresetControls({
 					size="icon"
 					className="size-8"
 					aria-label={
-						isZh ? `应用${scopeName}预设` : `Apply ${scopeName} preset`
+						isZh ? `Apply ${scopeName} preset` : `Apply ${scopeName} preset`
 					}
-					title={isZh ? `应用${scopeName}预设` : `Apply ${scopeName} preset`}
+					title={
+						isZh ? `Apply ${scopeName} preset` : `Apply ${scopeName} preset`
+					}
 					disabled={disabled || !selectedPresetId}
 					onClick={onApplyPreset}
 					onKeyDown={(event) => {
@@ -140,9 +144,11 @@ export function PortraitPresetControls({
 					size="icon"
 					className="size-8"
 					aria-label={
-						isZh ? `删除${scopeName}预设` : `Delete ${scopeName} preset`
+						isZh ? `Delete ${scopeName} preset` : `Delete ${scopeName} preset`
 					}
-					title={isZh ? `删除${scopeName}预设` : `Delete ${scopeName} preset`}
+					title={
+						isZh ? `Delete ${scopeName} preset` : `Delete ${scopeName} preset`
+					}
 					disabled={disabled || !selectedPresetId}
 					onClick={onDeletePreset}
 					onKeyDown={(event) => {
@@ -165,7 +171,7 @@ export function PortraitPresetControls({
 							if (event.key === "Enter") commitRename();
 							if (event.key === "Escape") setRenameTargetId(undefined);
 						}}
-						aria-label={isZh ? "重命名预设" : "Rename preset"}
+						aria-label={isZh ? "Rename preset" : "Rename preset"}
 						className="h-8 min-w-0 flex-1 text-xs"
 						ref={(node) => node?.focus()}
 					/>
@@ -174,7 +180,7 @@ export function PortraitPresetControls({
 						variant="outline"
 						size="icon"
 						className="size-8"
-						aria-label={isZh ? "确认重命名" : "Confirm rename"}
+						aria-label={isZh ? "Confirm rename" : "Confirm rename"}
 						onClick={commitRename}
 					>
 						<Check className="size-3.5" />
@@ -187,8 +193,8 @@ export function PortraitPresetControls({
 						variant="outline"
 						size="sm"
 						className="h-8 min-w-0 flex-1 gap-1 px-2 text-xs"
-						aria-label={isZh ? "重命名预设" : "Rename preset"}
-						title={isZh ? "重命名预设" : "Rename preset"}
+						aria-label={isZh ? "Rename preset" : "Rename preset"}
+						title={isZh ? "Rename preset" : "Rename preset"}
 						disabled={disabled || !selected}
 						onClick={() => {
 							if (!selected) return;
@@ -197,22 +203,24 @@ export function PortraitPresetControls({
 						}}
 					>
 						<Pencil className="size-3.5" />
-						{isZh ? "重命名" : "Rename"}
+						{isZh ? "Rename" : "Rename"}
 					</Button>
 					<Button
 						type="button"
 						variant="outline"
 						size="sm"
 						className="h-8 min-w-0 flex-1 gap-1 px-2 text-xs"
-						aria-label={isZh ? "覆盖保存预设" : "Overwrite preset"}
+						aria-label={isZh ? "Overwrite preset" : "Overwrite preset"}
 						title={
-							isZh ? "用当前参数覆盖所选预设" : "Overwrite with current values"
+							isZh
+								? "Overwrite the selected preset with current settings"
+								: "Overwrite with current values"
 						}
 						disabled={disabled || !selected}
 						onClick={onOverwritePreset}
 					>
 						<RefreshCw className="size-3.5" />
-						{isZh ? "覆盖" : "Update"}
+						{isZh ? "Overwrite" : "Update"}
 					</Button>
 				</div>
 			)}
@@ -222,26 +230,26 @@ export function PortraitPresetControls({
 					variant="text"
 					size="sm"
 					className="h-8 min-w-0 flex-1 gap-1 px-2 text-xs"
-					aria-label={isZh ? "导出预设" : "Export presets"}
-					title={isZh ? "导出预设" : "Export presets"}
+					aria-label={isZh ? "Export presets" : "Export presets"}
+					title={isZh ? "Export presets" : "Export presets"}
 					disabled={disabled}
 					onClick={onExportPresets}
 				>
 					<Download className="size-3.5" />
-					{isZh ? "导出" : "Export"}
+					{isZh ? "Export" : "Export"}
 				</Button>
 				<Button
 					type="button"
 					variant="text"
 					size="sm"
 					className="h-8 min-w-0 flex-1 gap-1 px-2 text-xs"
-					aria-label={isZh ? "导入预设" : "Import presets"}
-					title={isZh ? "导入预设" : "Import presets"}
+					aria-label={isZh ? "Import presets" : "Import presets"}
+					title={isZh ? "Import presets" : "Import presets"}
 					disabled={disabled}
 					onClick={() => importInputRef.current?.click()}
 				>
 					<Upload className="size-3.5" />
-					{isZh ? "导入" : "Import"}
+					{isZh ? "Import" : "Import"}
 				</Button>
 				<input
 					ref={importInputRef}
@@ -263,9 +271,9 @@ export function PortraitPresetControls({
 					onKeyDown={(event) => {
 						if (event.key === "Enter") save();
 					}}
-					placeholder={isZh ? "预设名称" : "Preset name"}
+					placeholder={isZh ? "Preset name" : "Preset name"}
 					aria-label={
-						isZh ? `${scopeName}预设名称` : `${scopeName} preset name`
+						isZh ? `${scopeName} preset name` : `${scopeName} preset name`
 					}
 					className="h-8 min-w-0 flex-1 text-xs"
 					disabled={disabled}
@@ -276,9 +284,9 @@ export function PortraitPresetControls({
 					size="icon"
 					className="size-8"
 					aria-label={
-						isZh ? `保存${scopeName}预设` : `Save ${scopeName} preset`
+						isZh ? `Save ${scopeName} preset` : `Save ${scopeName} preset`
 					}
-					title={isZh ? `保存${scopeName}预设` : `Save ${scopeName} preset`}
+					title={isZh ? `Save ${scopeName} preset` : `Save ${scopeName} preset`}
 					disabled={disabled}
 					onClick={save}
 					onKeyDown={(event) => {

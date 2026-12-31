@@ -2,6 +2,8 @@ import type {
 	Skill,
 	SkillsSyncForClaudeResult,
 	MediaImportOptions,
+	MediaSaveOptions,
+	MediaSaveResult,
 	MediaImportResult,
 } from "../supporting-types";
 
@@ -34,6 +36,7 @@ export interface SkillsAPI {
 export interface MediaImportAPI {
 	mediaImport?: {
 		import: (options: MediaImportOptions) => Promise<MediaImportResult>;
+		save: (options: MediaSaveOptions) => Promise<MediaSaveResult>;
 		validateSymlink: (path: string) => Promise<boolean>;
 		locateOriginal: (mediaPath: string) => Promise<string | null>;
 		relinkMedia: (

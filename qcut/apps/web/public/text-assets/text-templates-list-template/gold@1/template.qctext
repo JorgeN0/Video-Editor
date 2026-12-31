@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15166,
-			"checksumSha256": "1d200e132d5944b18b1320bd06d5eb7436b8b99dc3ca850a06cc6930f8d2e7b6",
+			"byteSize": 15164,
+			"checksumSha256": "531d8e854d66b931d06614cf093007892fcd6dd0c5cad2a1b2c7c2d466f98c85",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-list-template/gold@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6373,
-			"checksumSha256": "6bbb0b5973d7edfd3fc3991b71c123122680e1f5e4d946cb5b1c85e6cec1171d",
+			"byteSize": 6396,
+			"checksumSha256": "3080fc9985d6aa51051e80a112e5f3330c4390ee59885bb34165203dcade87e8",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,33 +50,35 @@
 		},
 		"definition": {
 			"id": "list-template-gold",
-			"name": "列表模板鎏金",
+			"name": "List templatesGilded",
 			"category": "list-template",
 			"groupId": "templates",
 			"variantId": "gold",
-			"content": "第一步",
+			"content": "Step one",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"list-template",
-				"列表模板",
-				"清单",
-				"第一步",
-				"三点总结",
-				"检查清单",
-				"方法列表",
+				"List templates",
+				"List",
+				"Step one",
+				"Three takeaways",
+				"Checklist",
+				"Method list",
 				"list",
+				"列表模板",
 				"步骤",
+				"清单",
 				"gold",
-				"鎏金",
+				"Gilded",
 				"金色",
+				"鎏金",
 				"高级",
 				"luxury",
 				"list-template-gold",
-				"列表模板鎏金",
+				"List templatesGilded",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-list-template-gold",
 				"packageId": "text-templates-list-template",
@@ -107,8 +109,8 @@
 		"template": {
 			"id": "list-template-gold",
 			"type": "text",
-			"name": "列表模板鎏金",
-			"content": "第一步",
+			"name": "List templatesGilded",
+			"content": "Step one",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fef3c7",
@@ -152,34 +154,34 @@
 		},
 		"templatePack": {
 			"id": "pack-list-template-gold",
-			"name": "列表模板鎏金 pack",
+			"name": "List templatesGilded pack",
 			"category": "list-template",
 			"copySlots": [
 				{
-					"defaultContent": "第一步",
+					"defaultContent": "Step one",
 					"elementIndex": 0,
 					"id": "title",
-					"label": "标题"
+					"label": "Title"
 				},
 				{
-					"defaultContent": "01 关键动作",
+					"defaultContent": "01 Key action",
 					"elementIndex": 1,
 					"id": "item-1",
-					"label": "条目 1"
+					"label": "Item 1"
 				},
 				{
-					"defaultContent": "02 避坑提醒",
+					"defaultContent": "02 Pitfall alert",
 					"elementIndex": 2,
 					"id": "item-2",
-					"label": "条目 2"
+					"label": "Item 2"
 				}
 			],
 			"elements": [
 				{
 					"id": "list-template-gold",
 					"type": "text",
-					"name": "列表模板鎏金 Header",
-					"content": "第一步",
+					"name": "List templatesGilded Header",
+					"content": "Step one",
 					"fontSize": 72,
 					"fontFamily": "Arial",
 					"color": "#fef3c7",
@@ -224,8 +226,8 @@
 				{
 					"id": "list-template-gold",
 					"type": "text",
-					"name": "列表模板鎏金 Item 1",
-					"content": "01 关键动作",
+					"name": "List templatesGilded Item 1",
+					"content": "01 Key action",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#fef3c7",
@@ -270,8 +272,8 @@
 				{
 					"id": "list-template-gold",
 					"type": "text",
-					"name": "列表模板鎏金 Item 2",
-					"content": "02 避坑提醒",
+					"name": "List templatesGilded Item 2",
+					"content": "02 Pitfall alert",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#fef3c7",

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 8380,
-			"checksumSha256": "bc822753fa5562c3248feae67a4fa3dadc0bf5d27dd5e77ac74f412b2c5377fd",
+			"byteSize": 8904,
+			"checksumSha256": "f4318e62c5e7921a28e39500b8913a0b40225edbc5a025b63e2879b368938698",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/label@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6271,
-			"checksumSha256": "e005b27ccaef7ba595501b7681beceb95fc7c016e7c829ec0bef129bf437a39e",
+			"byteSize": 6295,
+			"checksumSha256": "4accc400e59c3901535024f29ed4349a8f101de5bdf2f50273c67a7ee2f04b4d",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,34 +44,35 @@
 		},
 		"definition": {
 			"id": "quote-template-label",
-			"name": "引用模板标签",
+			"name": "Quote templatesTag",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "label",
-			"content": "观点引用",
+			"content": "Quoted opinion",
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"label",
+				"Tag",
 				"标签",
 				"贴片",
 				"底板",
 				"badge",
 				"quote-template-label",
-				"引用模板标签",
+				"Quote templatesTag",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-quote-template-label",
 				"packageId": "text-templates-quote-template",
@@ -102,8 +103,8 @@
 		"template": {
 			"id": "quote-template-label",
 			"type": "text",
-			"name": "引用模板标签",
-			"content": "观点引用",
+			"name": "Quote templatesTag",
+			"content": "Quoted opinion",
 			"fontSize": 56,
 			"fontFamily": "Arial",
 			"color": "#431407",
@@ -147,27 +148,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-label",
-			"name": "引用模板标签 pack",
+			"name": "Quote templatesTag pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "观点引用",
+					"defaultContent": "Quoted opinion",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-label",
 					"type": "text",
-					"name": "引用模板标签 Quote Mark",
+					"name": "Quote templatesTag Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -213,8 +214,8 @@
 				{
 					"id": "quote-template-label",
 					"type": "text",
-					"name": "引用模板标签 Quote",
-					"content": "观点引用",
+					"name": "Quote templatesTag Quote",
+					"content": "Quoted opinion",
 					"fontSize": 48,
 					"fontFamily": "Arial",
 					"color": "#431407",
@@ -259,8 +260,8 @@
 				{
 					"id": "quote-template-label",
 					"type": "text",
-					"name": "引用模板标签 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesTag Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

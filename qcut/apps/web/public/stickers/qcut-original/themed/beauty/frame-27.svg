@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="white" stroke-width="34"/><rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="#e76f9a" stroke-width="17"/><path d="M 80 161 V 80 H 161 M 351 80 H 432 V 161 M 432 351 V 432 H 351 M 161 432 H 80 V 351" fill="none" stroke="#5a3448" stroke-width="12" stroke-linecap="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#5a3448" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">显白神器</text>
+		<rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="white" stroke-width="34"/><rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="#e76f9a" stroke-width="17"/><path d="M 80 161 V 80 H 161 M 351 80 H 432 V 161 M 432 351 V 432 H 351 M 161 432 H 80 V 351" fill="none" stroke="#5a3448" stroke-width="12" stroke-linecap="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#5a3448" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="69" font-weight="900">Glow up</text>
 		<path d="M 379 47 H 424 V 93 H 438 V 163 H 365 V 93 H 379 Z" fill="#9b5de5" stroke="white" stroke-width="12" stroke-linejoin="round"/>
 			<path d="M 383 47 L 420 16 V 47 Z" fill="#e76f9a"/>
 		<g fill="#9b5de5" stroke="white" stroke-width="7" stroke-linejoin="round">

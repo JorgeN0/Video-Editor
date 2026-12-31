@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 23840,
-			"checksumSha256": "2f89b9ed765791acabbb3ea7bdc0a105da4bd099ea64246db46aa75b6b268acf",
+			"byteSize": 21708,
+			"checksumSha256": "fc6a3da7b7f91c664fca2408abe09971c30808d081a9207df22aa5afbc01ac2f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-guofeng/warning@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2454,
-			"checksumSha256": "ccddd96de2b589e7842b45a1734e5f04fb27dd78ce57a8595138bad4dd9c0532",
+			"byteSize": 2490,
+			"checksumSha256": "5f33682ddcdd3d83190135c0e9c7f70f9b508524e181e715ed8c261a7a681327",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -51,25 +51,25 @@
 		},
 		"definition": {
 			"id": "guofeng-warning",
-			"name": "国风警示",
+			"name": "Chinese styleWarning",
 			"category": "guofeng",
 			"groupId": "fancy",
 			"variantId": "warning",
-			"content": "国风",
+			"content": "Chinese style",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"guofeng",
-				"国风",
+				"Chinese style",
 				"warning",
+				"Warning",
 				"警示",
 				"醒目",
 				"黄色",
 				"guofeng-warning",
-				"国风警示",
+				"Chinese styleWarning",
 				"fancy"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-guofeng-warning",
 				"packageId": "text-fancy-guofeng",
@@ -102,8 +102,8 @@
 		"template": {
 			"id": "guofeng-warning",
 			"type": "text",
-			"name": "国风警示",
-			"content": "国风",
+			"name": "Chinese styleWarning",
+			"content": "Chinese style",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#fef2f2",

@@ -136,14 +136,14 @@ describe("ensureMainTrack", () => {
 
 describe("getTrackName / createTrack", () => {
 	it("generates correct names for all types", () => {
-		expect(getTrackName("media")).toBe("视频轨道");
-		expect(getTrackName("text")).toBe("文本轨道");
-		expect(getTrackName("audio")).toBe("音频轨道");
-		expect(getTrackName("sticker")).toBe("贴纸轨道");
-		expect(getTrackName("captions")).toBe("字幕轨道");
-		expect(getTrackName("remotion")).toBe("Remotion 轨道");
-		expect(getTrackName("hyperframes")).toBe("HyperFrames 轨道");
-		expect(getTrackName("markdown")).toBe("Markdown 轨道");
+		expect(getTrackName("media")).toBe("Media track");
+		expect(getTrackName("text")).toBe("Text track");
+		expect(getTrackName("audio")).toBe("Audio track");
+		expect(getTrackName("sticker")).toBe("Sticker track");
+		expect(getTrackName("captions")).toBe("Captions track");
+		expect(getTrackName("remotion")).toBe("Remotion track");
+		expect(getTrackName("hyperframes")).toBe("HyperFrames track");
+		expect(getTrackName("markdown")).toBe("Markdown track");
 	});
 
 	it("createTrack produces a valid track", () => {

@@ -17,7 +17,7 @@ const output = path.resolve(
 		"output/playwright/beauty-lab-live-candidate-interactions"
 );
 const RESTART = "live-static-audit-failed-restart-required";
-const CANDIDATE = "新链路（单帧核验）";
+const CANDIDATE = "New pipeline (single-frame verification)";
 
 interface CandidateProvenance {
 	requestId: string;
@@ -56,7 +56,7 @@ async function selectLip({
 	controls: Locator;
 	title: string;
 }) {
-	const group = controls.getByRole("button", { name: "美妆", exact: true });
+	const group = controls.getByRole("button", { name: "Makeup", exact: true });
 	if ((await group.getAttribute("aria-expanded")) === "false")
 		await group.click();
 	const makeup = controls.getByTestId("portrait-section-makeup");
@@ -78,15 +78,15 @@ async function importPortrait({
 	lab: Locator;
 	source: string;
 }) {
-	await lab.getByLabel("实验室图片", { exact: true }).setInputFiles(source);
-	await expect(lab.getByRole("status", { name: "实验室状态" })).toContainText(
+	await lab.getByLabel("Lab image", { exact: true }).setInputFiles(source);
+	await expect(lab.getByRole("status", { name: "Lab status" })).toContainText(
 		path.basename(source)
 	);
 }
 
 async function expectCleared({ lab }: { lab: Locator }) {
 	await expect(
-		lab.getByRole("img", { name: "原生结果", exact: true })
+		lab.getByRole("img", { name: "Native result", exact: true })
 	).toHaveCount(0);
 	await expect(
 		lab.getByRole("img", { name: CANDIDATE, exact: true })
@@ -108,9 +108,11 @@ async function audit({
 	lab: Locator;
 	name: string;
 }): Promise<ComparisonReport> {
-	await lab.getByRole("button", { name: "原生处理", exact: true }).click();
+	await lab
+		.getByRole("button", { name: "Native processing", exact: true })
+		.click();
 	await expect(
-		lab.getByRole("img", { name: "原生结果", exact: true })
+		lab.getByRole("img", { name: "Native result", exact: true })
 	).toBeVisible({ timeout: 60_000 });
 	await lab.getByRole("button", { name: "候选处理", exact: true }).click();
 	const image = lab.getByRole("img", { name: CANDIDATE, exact: true });
@@ -240,7 +242,10 @@ test("Beauty Lab candidate card/person switches, zero restore, cancel and retry"
 
 		await setIntensity({ lab, value: 60 });
 		await lab.getByRole("button", { name: "候选处理", exact: true }).click();
-		const cancel = lab.getByRole("button", { name: "取消核验", exact: true });
+		const cancel = lab.getByRole("button", {
+			name: "Cancel verification",
+			exact: true,
+		});
 		await expect(cancel).toBeVisible({ timeout: 30_000 });
 		await cancel.click();
 		await expect(cancel).toHaveCount(0, { timeout: 120_000 });
@@ -251,9 +256,11 @@ test("Beauty Lab candidate card/person switches, zero restore, cancel and retry"
 		const afterCancel = await candidateStatus({ page });
 		let retry: "clean-retry" | "restart-required";
 		if (afterCancel.available) {
-			await lab.getByRole("button", { name: "原生处理", exact: true }).click();
+			await lab
+				.getByRole("button", { name: "Native processing", exact: true })
+				.click();
 			await expect(
-				lab.getByRole("img", { name: "原生结果", exact: true })
+				lab.getByRole("img", { name: "Native result", exact: true })
 			).toBeVisible({ timeout: 60_000 });
 			await lab.getByRole("button", { name: "候选处理", exact: true }).click();
 			await expect(
@@ -263,7 +270,7 @@ test("Beauty Lab candidate card/person switches, zero restore, cancel and retry"
 		} else {
 			expect(afterCancel.blockers).toContain(RESTART);
 			await expect(
-				lab.getByRole("status", { name: "实验室状态" })
+				lab.getByRole("status", { name: "Lab status" })
 			).toContainText("需重启 Offcut");
 			retry = "restart-required";
 		}

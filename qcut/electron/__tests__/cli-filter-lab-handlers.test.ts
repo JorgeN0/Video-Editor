@@ -63,8 +63,8 @@ describe("handleFilterLabList", () => {
 	it("enriches rows with Jianying categories and titles", async () => {
 		const { resolveCategories, resolveTitles } = createResolvers({
 			catalog: {
-				order: ["夏日", "影视级"],
-				byResourceId: new Map([["710001", ["夏日", "影视级"]]]),
+				order: ["Summer", "影视级"],
+				byResourceId: new Map([["710001", ["Summer", "影视级"]]]),
 			},
 			titles: new Map([["710001/aaa", "蓝调"]]),
 		});
@@ -89,7 +89,7 @@ describe("handleFilterLabList", () => {
 		expect(data.count).toBe(2);
 		const [first, second] = data.luts;
 		expect(first.title).toBe("蓝调");
-		expect(first.categories).toEqual(["夏日", "影视级"]);
+		expect(first.categories).toEqual(["Summer", "影视级"]);
 		expect(first.kind).toBe("colour");
 		// Metadata absent for this LUT: fields are omitted, not null.
 		expect("title" in second).toBe(false);

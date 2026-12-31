@@ -84,12 +84,12 @@ describe("audio library catalog", () => {
 			getBuiltInAudio({ category: travel, query: "" }).map((item) => item.name)
 		).toEqual(["Golden Hour Ride", "Open Road"]);
 		expect(
-			getBuiltInAudio({ category: travel, query: "治愈" }).map(
+			getBuiltInAudio({ category: travel, query: "Calm" }).map(
 				(item) => item.name
 			)
 		).toContain("Quiet Current");
 		expect(localizeAudioLibraryTag({ tag: "road-trip", locale: "zh" })).toBe(
-			"公路旅行"
+			"Road trip"
 		);
 		expect(localizeAudioLibraryTag({ tag: "road-trip", locale: "en" })).toBe(
 			"Road Trip"

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16102,
-			"checksumSha256": "58657e49992a161b590683d7afb226e591ecc307011bb91c067be01dabaac5d3",
+			"byteSize": 13272,
+			"checksumSha256": "67fe845c7ac1199cfab4d88d0a008077fdaf4246e1bad9510cde1902b32bfb88",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/chrome@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2434,
-			"checksumSha256": "675853a5bcb7416ccad05ddd6acb4c6ff04d986323875d12852d67f7192fcf32",
+			"byteSize": 2412,
+			"checksumSha256": "90ea42c3f5f43a72a41eba8d90fb892795ac32aba25eb3b21a6f63539beeaee4",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,7 +50,7 @@
 		},
 		"definition": {
 			"id": "basic-chrome",
-			"name": "基础文本金属",
+			"name": "Basic textMetal",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "chrome",
@@ -58,19 +58,19 @@
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"chrome",
+				"Metal",
 				"金属",
 				"银色",
 				"质感",
 				"metal",
 				"basic-chrome",
-				"基础文本金属",
+				"Basic textMetal",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-chrome",
 				"packageId": "text-new-text-basic",
@@ -101,7 +101,7 @@
 		"template": {
 			"id": "basic-chrome",
 			"type": "text",
-			"name": "基础文本金属",
+			"name": "Basic textMetal",
 			"content": "Default text",
 			"fontSize": 70,
 			"fontFamily": "Arial",

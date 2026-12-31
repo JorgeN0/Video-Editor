@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 21618,
-			"checksumSha256": "22d8f466ea93b62d349f76234031ab7195f2c744aeb867eb26ff8729b4672e07",
+			"byteSize": 20288,
+			"checksumSha256": "68196e7766b5cc76355bdc1a65f1a0c6879bf35ee117aa81fc134197250dbf82",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/glow@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2275,
-			"checksumSha256": "4c83be2d2320f7a61b237621815b73e4b9f874913521bfcbba91fa651d0150aa",
+			"byteSize": 2251,
+			"checksumSha256": "ca3750739f8d3d79fb3664e3346a3c4795a0de656c36007b60d561abc1d7ebad",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,26 @@
 		},
 		"definition": {
 			"id": "title-glow",
-			"name": "标题发光",
+			"name": "TitleGlow",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "glow",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"glow",
+				"Glow",
 				"发光",
 				"霓虹",
 				"夜景",
 				"neon",
 				"title-glow",
-				"标题发光",
+				"TitleGlow",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-glow",
 				"packageId": "text-new-text-title",
@@ -97,8 +97,8 @@
 		"template": {
 			"id": "title-glow",
 			"type": "text",
-			"name": "标题发光",
-			"content": "标题",
+			"name": "TitleGlow",
+			"content": "Title",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",

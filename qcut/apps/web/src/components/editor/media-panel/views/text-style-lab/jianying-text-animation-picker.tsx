@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { useMemo, useState } from "react";
 import {
 	Box,
@@ -21,9 +22,9 @@ import type {
 } from "@/types/electron";
 
 const SLOT_OPTIONS = [
-	{ slot: "entrance", label: "入场", icon: LogIn },
-	{ slot: "exit", label: "出场", icon: LogOut },
-	{ slot: "loop", label: "循环", icon: Repeat2 },
+	{ slot: "entrance", label: "In", icon: LogIn },
+	{ slot: "exit", label: "Out", icon: LogOut },
+	{ slot: "loop", label: "Loop", icon: Repeat2 },
 ] as const satisfies readonly {
 	slot: JianyingTextAnimationSlot;
 	label: string;
@@ -35,7 +36,7 @@ function animationTitle({
 }: {
 	animation: JianyingTextAnimationLabSummary;
 }) {
-	return animation.title ?? `本机动画 ${animation.resourceId.slice(-6)}`;
+	return animation.title ?? `Local animation ${animation.resourceId.slice(-6)}`;
 }
 
 function referencesMatch({
@@ -83,6 +84,7 @@ export function JianyingTextAnimationPicker({
 	const [activeSlot, setActiveSlot] =
 		useState<JianyingTextAnimationSlot>("loop");
 	const [query, setQuery] = useState("");
+	const showName = usePresetName();
 	const counts = useMemo(
 		() =>
 			Object.fromEntries(
@@ -98,12 +100,16 @@ export function JianyingTextAnimationPicker({
 		return animations.filter((animation) => {
 			if (animation.slot !== activeSlot) return false;
 			if (!normalizedQuery) return true;
-			return [animationTitle({ animation }), animation.resourceId]
+			return [
+				animationTitle({ animation }),
+				showName(animationTitle({ animation })),
+				animation.resourceId,
+			]
 				.join(" ")
 				.toLocaleLowerCase()
 				.includes(normalizedQuery);
 		});
-	}, [activeSlot, animations, query]);
+	}, [activeSlot, animations, query, showName]);
 	const selectedReference = selected[activeSlot];
 
 	return (
@@ -112,9 +118,11 @@ export function JianyingTextAnimationPicker({
 			data-testid="jianying-text-animation-picker"
 		>
 			<div className="mb-2 flex items-center justify-between text-[10px] text-muted-foreground">
-				<span>文字动画</span>
-				<span title={`${invalidPackageCount} 个目录包当前不可渲染`}>
-					可渲染 {animations.length} / {catalogCount}
+				<span>Text animation</span>
+				<span
+					title={`${invalidPackageCount} catalog packages cannot currently be rendered`}
+				>
+					Renderable {animations.length} / {catalogCount}
 				</span>
 			</div>
 			<div className="flex items-center gap-2">
@@ -148,9 +156,9 @@ export function JianyingTextAnimationPicker({
 				<label className="relative min-w-0 flex-1">
 					<Search className="-translate-y-1/2 pointer-events-none absolute left-2 top-1/2 size-3 text-muted-foreground" />
 					<Input
-						aria-label="搜索剪映文字动画"
+						aria-label="Search JianYing text animations"
 						className="h-7 bg-black/20 pl-7 text-[11px]"
-						placeholder="搜索动画"
+						placeholder="Search animations"
 						value={query}
 						onChange={(event) => setQuery(event.target.value)}
 					/>
@@ -160,7 +168,7 @@ export function JianyingTextAnimationPicker({
 					variant="text"
 					size="icon"
 					className="size-7"
-					aria-label="刷新本机文字动画缓存"
+					aria-label="Refresh local text animation cache"
 					disabled={checking}
 					onClick={onRefresh}
 					onKeyDown={(event) => {
@@ -179,7 +187,7 @@ export function JianyingTextAnimationPicker({
 					variant="text"
 					size="icon"
 					className="size-7"
-					aria-label={`清除${SLOT_OPTIONS.find(({ slot }) => slot === activeSlot)?.label ?? ""}动画`}
+					aria-label={`Clear ${SLOT_OPTIONS.find(({ slot }) => slot === activeSlot)?.label ?? ""} animation`}
 					disabled={!selectedReference}
 					onClick={() => onChange({ slot: activeSlot })}
 					onKeyDown={(event) => {
@@ -193,19 +201,19 @@ export function JianyingTextAnimationPicker({
 			</div>
 			{error ? (
 				<div className="flex h-20 items-center justify-center text-xs text-amber-300">
-					{error}
+					{showName(error)}
 				</div>
 			) : null}
 			{!error && checking && animations.length === 0 ? (
 				<div className="flex h-20 items-center justify-center text-xs text-muted-foreground">
 					<Loader2 className="mr-2 size-4 animate-spin" />
-					正在读取本机文字动画
+					Reading local text animations
 				</div>
 			) : null}
 			{!error && (!checking || animations.length > 0) ? (
 				<div className="mt-2 grid max-h-36 grid-cols-3 gap-1.5 overflow-y-auto pr-1 lg:grid-cols-4">
 					{visibleAnimations.map((animation) => {
-						const title = animationTitle({ animation });
+						const title = showName(animationTitle({ animation }));
 						const isSelected = referencesMatch({
 							animation,
 							reference: selectedReference,
@@ -214,7 +222,7 @@ export function JianyingTextAnimationPicker({
 							<button
 								key={animation.animationId}
 								type="button"
-								aria-label={`应用${SLOT_OPTIONS.find(({ slot }) => slot === activeSlot)?.label ?? ""}动画 ${title}`}
+								aria-label={`Apply ${SLOT_OPTIONS.find(({ slot }) => slot === activeSlot)?.label ?? ""} animation ${title}`}
 								aria-pressed={isSelected}
 								className={cn(
 									"h-16 min-w-0 rounded-md border bg-[#292929] p-2 text-left",
@@ -250,7 +258,7 @@ export function JianyingTextAnimationPicker({
 									) : null}
 									{animation.capabilities.feedbackComponents ? (
 										<span className="flex items-center gap-0.5">
-											<History aria-hidden="true" className="size-3" /> 反馈
+											<History aria-hidden="true" className="size-3" /> Feedback
 										</span>
 									) : null}
 								</div>

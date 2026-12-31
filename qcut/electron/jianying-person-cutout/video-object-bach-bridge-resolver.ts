@@ -205,7 +205,9 @@ export async function compileVideoObjectBachBridge({
 			{ maxBuffer: 16 * 1024 * 1024 }
 		);
 		if (!(await isValidVideoObjectBachBridge({ filePath: temporaryPath }))) {
-			throw new Error("剪映同图抠像本机桥构建产物无效");
+			throw new Error(
+				"Invalid build output for the local JianYing same-image cutout bridge"
+			);
 		}
 		return await withAtomicPublishLock({
 			lockPath: `${outputPath}.publish-lock`,
@@ -218,7 +220,9 @@ export async function compileVideoObjectBachBridge({
 				await rename(temporaryPath, outputPath);
 				if (!(await isValidVideoObjectBachBridge({ filePath: outputPath }))) {
 					await rm(outputPath, { force: true });
-					throw new Error("剪映同图抠像本机桥发布校验失败");
+					throw new Error(
+						"Publish verification failed for the local JianYing same-image cutout bridge"
+					);
 				}
 				return outputPath;
 			},

@@ -177,7 +177,7 @@ export function getLocalizedTextTemplateCategoryLabel({
 }): string {
 	// Every template is local, so the "downloaded" shelf is shown as extra styles
 	if (category.id === "downloaded") {
-		return locale === "en" ? "More styles" : "更多样式";
+		return locale === "en" ? "More styles" : "More styles";
 	}
 	return locale === "en"
 		? ENGLISH_CATEGORY_LABELS[category.id]

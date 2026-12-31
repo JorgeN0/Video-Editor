@@ -161,7 +161,7 @@ async function resolveAnimation({
 	) {
 		throw new JianyingTextAnimationPackageError({
 			code: "package-invalid",
-			message: `剪映${slot}文字动画引用格式无效。`,
+			message: `Invalid JianYing ${slot} text animation reference format.`,
 			resourceId: animation.resourceId,
 		});
 	}
@@ -180,7 +180,7 @@ async function resolveAnimation({
 			if (!isWithinRoot({ root: resolvedRoot, candidate: packagePath })) {
 				throw new JianyingTextAnimationPackageError({
 					code: "package-invalid",
-					message: `剪映${slot}文字动画路径越过了允许的缓存目录。`,
+					message: `The JianYing ${slot} text animation path goes outside the allowed cache directory.`,
 					resourceId: animation.resourceId,
 				});
 			}
@@ -194,7 +194,7 @@ async function resolveAnimation({
 	if (!packagePath) {
 		throw new JianyingTextAnimationPackageError({
 			code: "dependency-missing",
-			message: `本机缺少剪映${slot}文字动画 ${animation.resourceId}，请先在剪映中预览或下载。`,
+			message: `JianYing ${slot} text animation ${animation.resourceId} is missing on this PC. Preview or download it in JianYing first.`,
 			resourceId: animation.resourceId,
 		});
 	}
@@ -221,7 +221,7 @@ async function resolveAnimation({
 	if (!(isComponentPackage || isAnimationDocumentPackage)) {
 		throw new JianyingTextAnimationPackageError({
 			code: "package-invalid",
-			message: `剪映${slot}文字动画 ${animation.resourceId} 不是可加载的动画包。`,
+			message: `JianYing ${slot} text animation ${animation.resourceId} is not a loadable animation package.`,
 			resourceId: animation.resourceId,
 		});
 	}
@@ -234,7 +234,7 @@ async function resolveAnimation({
 	} catch {
 		throw new JianyingTextAnimationPackageError({
 			code: "package-invalid",
-			message: `剪映${slot}文字动画 ${animation.resourceId} 的组件目录无效。`,
+			message: `The component directory of JianYing ${slot} text animation ${animation.resourceId} is invalid.`,
 			resourceId: animation.resourceId,
 		});
 	}

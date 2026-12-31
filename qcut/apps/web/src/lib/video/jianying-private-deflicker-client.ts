@@ -25,15 +25,17 @@ export async function exportJianyingPrivateDeflicker({
 	sourcePath?: string;
 	strength: number;
 }): Promise<JianyingPrivateDeflickerClientResult> {
-	if (signal?.aborted) throw new DOMException("防闪烁已取消", "AbortError");
+	if (signal?.aborted)
+		throw new DOMException("Deflicker canceled", "AbortError");
 	const api = window.electronAPI?.jianyingBasicVideo;
 	const readFile = window.electronAPI?.readFile;
 	const getPathForFile = window.electronAPI?.getPathForFile;
 	if (!api || !readFile || !getPathForFile) {
-		throw new Error("本机剪映防闪烁需要 Offcut 桌面版");
+		throw new Error("Local JianYing deflicker requires the Offcut desktop app");
 	}
 	const sourcePath = explicitSourcePath ?? getPathForFile(file);
-	if (!sourcePath) throw new Error("无法读取所选视频的本机路径");
+	if (!sourcePath)
+		throw new Error("Could not read the local path of the selected video");
 	const taskId = crypto.randomUUID();
 	const unsubscribeProgress = api.onProgress((update) => {
 		if (update.taskId !== taskId) return;
@@ -47,9 +49,10 @@ export async function exportJianyingPrivateDeflicker({
 		const status = await api.inspect();
 		if (!status.available) throw new Error(status.message);
 		const result = await api.deflicker({ sourcePath, strength, taskId });
-		if (signal?.aborted) throw new DOMException("防闪烁已取消", "AbortError");
+		if (signal?.aborted)
+			throw new DOMException("Deflicker canceled", "AbortError");
 		const bytes = await readFile(result.outputPath);
-		if (!bytes) throw new Error("无法读取本机防闪烁输出");
+		if (!bytes) throw new Error("Could not read the local deflicker output");
 		return {
 			file: new File(
 				[new Uint8Array(bytes)],

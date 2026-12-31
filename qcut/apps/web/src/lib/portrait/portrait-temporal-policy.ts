@@ -8,7 +8,7 @@ export interface PortraitTemporalOptions {
 export class NativePortraitSourceWindowError extends Error {
 	constructor({ cause }: { cause: unknown }) {
 		super(
-			`原生美颜源帧历史渲染失败：${cause instanceof Error ? cause.message : String(cause)}`,
+			`Native face retouch source frame history rendering failed: ${cause instanceof Error ? cause.message : String(cause)}`,
 			{ cause }
 		);
 		this.name = "NativePortraitSourceWindowError";

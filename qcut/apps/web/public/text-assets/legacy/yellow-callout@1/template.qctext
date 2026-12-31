@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20728,
-			"checksumSha256": "b91a5b25df1d6af263ad4e5e617baf7bafd9cedcffc280981a8e130ad2bc3a0d",
+			"byteSize": 14866,
+			"checksumSha256": "0183e7fcf9f064e111d0facded209fc526f5016151a83ddbd69c757520477a52",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/legacy/yellow-callout@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2043,
-			"checksumSha256": "d23a72143c9cdc6baf41ad98f6dbae81588fc9f28e0f152ef0edfea2c1372fe7",
+			"byteSize": 2021,
+			"checksumSha256": "e13a4c68c9b660659a13757b9e3ae4bdc42aed820452190edb73f2c37f6f56ec",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -61,7 +61,6 @@
 				"legacy-yellow-callout"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-legacy-yellow-callout",
 				"packageId": "text-new-text-quote",

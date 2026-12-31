@@ -51,8 +51,8 @@ test("Beauty Lab current-frame ONNX handoff, independent audit, ZIP and stale-re
 		);
 		await page.getByTestId("beauty-lab-open").click();
 		const lab = page.getByTestId("beauty-lab-dialog");
-		await lab.getByLabel("实验室图片", { exact: true }).setInputFiles(source);
-		await expect(lab.getByRole("status", { name: "实验室状态" })).toContainText(
+		await lab.getByLabel("Lab image", { exact: true }).setInputFiles(source);
+		await expect(lab.getByRole("status", { name: "Lab status" })).toContainText(
 			path.basename(source)
 		);
 		const status = await page.evaluate(() =>
@@ -68,10 +68,10 @@ test("Beauty Lab current-frame ONNX handoff, independent audit, ZIP and stale-re
 		const group = controls.getByRole("button", {
 			name:
 				variant === "lip"
-					? "美妆"
+					? "Makeup"
 					: variant === "face-slim"
-						? "脸型"
-						: "五官精修",
+						? "Face shape"
+						: "Facial features",
 			exact: true,
 		});
 		if ((await group.getAttribute("aria-expanded")) === "false")
@@ -93,13 +93,15 @@ test("Beauty Lab current-frame ONNX handoff, independent audit, ZIP and stale-re
 		);
 		await parameter.fill(variant === "eye" ? "40" : "80");
 		await parameter.press("Tab");
-		await lab.getByRole("button", { name: "原生处理", exact: true }).click();
+		await lab
+			.getByRole("button", { name: "Native processing", exact: true })
+			.click();
 		await expect(
-			lab.getByRole("img", { name: "原生结果", exact: true })
+			lab.getByRole("img", { name: "Native result", exact: true })
 		).toBeVisible({ timeout: 60_000 });
 		await lab.getByRole("button", { name: "候选处理", exact: true }).click();
 		const candidateImage = lab.getByRole("img", {
-			name: "新链路（单帧核验）",
+			name: "New pipeline (single-frame verification)",
 			exact: true,
 		});
 		await expect
@@ -184,7 +186,10 @@ test("Beauty Lab current-frame ONNX handoff, independent audit, ZIP and stale-re
 		}
 		await page.setViewportSize({ width: 390, height: 844 });
 		await lab
-			.getByRole("img", { name: "新链路（单帧核验）", exact: true })
+			.getByRole("img", {
+				name: "New pipeline (single-frame verification)",
+				exact: true,
+			})
 			.scrollIntoViewIfNeeded();
 		expect(
 			await lab.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)
@@ -197,7 +202,10 @@ test("Beauty Lab current-frame ONNX handoff, independent audit, ZIP and stale-re
 		await parameter.fill("20");
 		await parameter.press("Tab");
 		await expect(
-			lab.getByRole("img", { name: "新链路（单帧核验）", exact: true })
+			lab.getByRole("img", {
+				name: "New pipeline (single-frame verification)",
+				exact: true,
+			})
 		).toHaveCount(0);
 		const stale = await saveBeautyLabComparison({
 			app,

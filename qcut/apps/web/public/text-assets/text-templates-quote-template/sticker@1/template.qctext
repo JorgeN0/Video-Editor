@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9678,
-			"checksumSha256": "72123326a49f2ccce506b81a921c9a9764b98b40e4d6dd17e712515224014278",
+			"byteSize": 10214,
+			"checksumSha256": "67d67c9eb2b21197515b10bfa50b3b9661da9d26fccf70826dcfb9502f497a73",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/sticker@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6423,
-			"checksumSha256": "de17dfff53de5c9265a35f8d918695f9a1867d539611ee34adea22c99dda4361",
+			"byteSize": 6487,
+			"checksumSha256": "f6f0d0e94774ae1ad1cac83873b6a33ff606f94a4cf27fe61d39a38f4cc9b9c5",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,33 +50,34 @@
 		},
 		"definition": {
 			"id": "quote-template-sticker",
-			"name": "引用模板贴纸",
+			"name": "Quote templatesStickers",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "sticker",
-			"content": "观点引用",
+			"content": "Quoted opinion",
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"sticker",
+				"Stickers",
 				"贴纸",
 				"白边",
 				"可爱",
 				"quote-template-sticker",
-				"引用模板贴纸",
+				"Quote templatesStickers",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-quote-template-sticker",
 				"packageId": "text-templates-quote-template",
@@ -109,8 +110,8 @@
 		"template": {
 			"id": "quote-template-sticker",
 			"type": "text",
-			"name": "引用模板贴纸",
-			"content": "观点引用",
+			"name": "Quote templatesStickers",
+			"content": "Quoted opinion",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#c2410c",
@@ -154,27 +155,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-sticker",
-			"name": "引用模板贴纸 pack",
+			"name": "Quote templatesStickers pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "观点引用",
+					"defaultContent": "Quoted opinion",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-sticker",
 					"type": "text",
-					"name": "引用模板贴纸 Quote Mark",
+					"name": "Quote templatesStickers Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -220,8 +221,8 @@
 				{
 					"id": "quote-template-sticker",
 					"type": "text",
-					"name": "引用模板贴纸 Quote",
-					"content": "观点引用",
+					"name": "Quote templatesStickers Quote",
+					"content": "Quoted opinion",
 					"fontSize": 58,
 					"fontFamily": "Arial",
 					"color": "#c2410c",
@@ -266,8 +267,8 @@
 				{
 					"id": "quote-template-sticker",
 					"type": "text",
-					"name": "引用模板贴纸 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesStickers Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

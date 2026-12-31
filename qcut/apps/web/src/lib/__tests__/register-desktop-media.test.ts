@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { MediaItem } from "@/stores/media/media-store-types";
-import { registerDesktopVideo } from "../media/register-desktop-video";
+import { registerDesktopMedia } from "../media/register-desktop-media";
 
 const mocks = vi.hoisted(() => ({
 	isElectron: true,
 	claudeAvailable: true,
 	info: vi.fn(),
 	importMedia: vi.fn(),
+	saveMedia: vi.fn(),
 }));
 
 vi.mock("@qcut/platform-core", () => ({
@@ -15,7 +16,7 @@ vi.mock("@qcut/platform-core", () => ({
 		...(mocks.claudeAvailable
 			? { claude: { media: { info: mocks.info } } }
 			: {}),
-		mediaImport: { import: mocks.importMedia },
+		mediaImport: { import: mocks.importMedia, save: mocks.saveMedia },
 	}),
 }));
 
@@ -29,6 +30,7 @@ const item: MediaItem = {
 };
 
 beforeEach(() => {
+	mocks.saveMedia.mockReset().mockResolvedValue({ success: true });
 	mocks.isElectron = true;
 	mocks.claudeAvailable = true;
 	mocks.info.mockReset().mockResolvedValue(null);
@@ -40,7 +42,7 @@ beforeEach(() => {
 
 describe("desktop video registration", () => {
 	it("copies the temporary video under the same project/media identity", async () => {
-		const result = await registerDesktopVideo({
+		const result = await registerDesktopMedia({
 			projectId: "project",
 			mediaItem: item,
 		});
@@ -70,7 +72,7 @@ describe("desktop video registration", () => {
 				})
 		);
 		let settled = false;
-		const pending = registerDesktopVideo({
+		const pending = registerDesktopMedia({
 			projectId: "project",
 			mediaItem: item,
 		}).then((value) => {
@@ -89,7 +91,7 @@ describe("desktop video registration", () => {
 	it("fails closed when the media lookup bridge is unavailable", async () => {
 		mocks.claudeAvailable = false;
 		await expect(
-			registerDesktopVideo({ projectId: "project", mediaItem: item })
+			registerDesktopMedia({ projectId: "project", mediaItem: item })
 		).rejects.toThrow("media lookup bridge is unavailable");
 		expect(mocks.info).not.toHaveBeenCalled();
 		expect(mocks.importMedia).not.toHaveBeenCalled();
@@ -98,14 +100,14 @@ describe("desktop video registration", () => {
 	it("does not reimport an already registered target onto itself", async () => {
 		mocks.info.mockResolvedValue({ path: item.localPath });
 		await expect(
-			registerDesktopVideo({ projectId: "project", mediaItem: item })
+			registerDesktopMedia({ projectId: "project", mediaItem: item })
 		).resolves.toBe(item);
 		expect(mocks.importMedia).not.toHaveBeenCalled();
 	});
 
 	it("queries the current project and preserves non-ASCII source paths", async () => {
 		const localPath = "/tmp/中文 口播.mp4";
-		await registerDesktopVideo({
+		await registerDesktopMedia({
 			projectId: "second-project",
 			mediaItem: { ...item, localPath },
 		});
@@ -125,21 +127,21 @@ describe("desktop video registration", () => {
 	])("rejects incomplete imports %j", async (result) => {
 		mocks.importMedia.mockResolvedValue(result);
 		await expect(
-			registerDesktopVideo({ projectId: "project", mediaItem: item })
+			registerDesktopMedia({ projectId: "project", mediaItem: item })
 		).rejects.toThrow();
 	});
 
 	it("propagates IPC failures without pretending the video is registered", async () => {
 		mocks.importMedia.mockRejectedValue(new Error("Permission denied"));
 		await expect(
-			registerDesktopVideo({ projectId: "project", mediaItem: item })
+			registerDesktopMedia({ projectId: "project", mediaItem: item })
 		).rejects.toThrow("Permission denied");
 	});
 
 	it("leaves web imports alone", async () => {
 		mocks.isElectron = false;
 		await expect(
-			registerDesktopVideo({ projectId: "project", mediaItem: item })
+			registerDesktopMedia({ projectId: "project", mediaItem: item })
 		).resolves.toBe(item);
 		expect(mocks.info).not.toHaveBeenCalled();
 		expect(mocks.importMedia).not.toHaveBeenCalled();
@@ -150,8 +152,42 @@ describe("desktop video registration", () => {
 		{ ...item, localPath: undefined },
 	])("preserves imports outside the local-video path", async (mediaItem) => {
 		await expect(
-			registerDesktopVideo({ projectId: "project", mediaItem })
+			registerDesktopMedia({ projectId: "project", mediaItem })
 		).resolves.toBe(mediaItem);
 		expect(mocks.importMedia).not.toHaveBeenCalled();
+	});
+});
+
+describe("desktop copy of sounds and pictures", () => {
+	const recording: MediaItem = {
+		id: "take",
+		name: "Voice-over 1.wav",
+		type: "audio",
+		file: new File(["sound"], "Voice-over 1.wav", { type: "audio/wav" }),
+	};
+	const register = () =>
+		registerDesktopMedia({ projectId: "project", mediaItem: recording });
+
+	it("writes a recording into the project folder", async () => {
+		await expect(register()).resolves.toBe(recording);
+		expect(mocks.saveMedia).toHaveBeenCalledWith({
+			projectId: "project",
+			mediaId: "take",
+			fileName: "Voice-over 1.wav",
+			data: expect.anything(),
+		});
+		const [{ data }] = mocks.saveMedia.mock.calls[0];
+		expect(new TextDecoder().decode(data)).toBe("sound");
+	});
+
+	it("does not write a file the project already has", async () => {
+		mocks.info.mockResolvedValue({ path: "/project/media/imported/take.wav" });
+		await register();
+		expect(mocks.saveMedia).not.toHaveBeenCalled();
+	});
+
+	it("still imports when the copy fails", async () => {
+		mocks.saveMedia.mockResolvedValue({ success: false, error: "disk full" });
+		await expect(register()).resolves.toBe(recording);
 	});
 });

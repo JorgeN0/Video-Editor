@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 10762,
-			"checksumSha256": "d50149feef9d324d292f98e5ffa83b1df565eca0b1a005ec38e45a9948dadc21",
+			"byteSize": 10754,
+			"checksumSha256": "be6d3bbd19526b87a06aa5b8c620d134138a10602703804a3c271ad2a3799792",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-headline-template/glitch@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6574,
-			"checksumSha256": "52c2d867e8c3c6ab415790807cfc6b92a264689f9f050fe08baf43cc16fc9b95",
+			"byteSize": 6649,
+			"checksumSha256": "25d1085f871a7377560709af2a0604c2069043ae2666df06f457940eaff9dd88",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,34 +50,35 @@
 		},
 		"definition": {
 			"id": "headline-template-glitch",
-			"name": "标题模板故障",
+			"name": "Title templatesGlitch",
 			"category": "headline-template",
 			"groupId": "templates",
 			"variantId": "glitch",
-			"content": "结论先说",
+			"content": "Conclusion first",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"headline-template",
-				"标题模板",
-				"标题",
-				"三段式标题",
-				"核心观点",
-				"爆点标题",
-				"结论先说",
+				"Title templates",
+				"Title",
+				"Three-part title",
+				"Core idea",
+				"Viral title",
+				"Conclusion first",
 				"headline",
+				"标题模板",
 				"结构",
 				"开头",
 				"glitch",
+				"Glitch",
 				"故障",
 				"赛博",
 				"抖动",
 				"cyber",
 				"headline-template-glitch",
-				"标题模板故障",
+				"Title templatesGlitch",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-headline-template-glitch",
 				"packageId": "text-templates-headline-template",
@@ -110,8 +111,8 @@
 		"template": {
 			"id": "headline-template-glitch",
 			"type": "text",
-			"name": "标题模板故障",
-			"content": "结论先说",
+			"name": "Title templatesGlitch",
+			"content": "Conclusion first",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",
@@ -155,34 +156,34 @@
 		},
 		"templatePack": {
 			"id": "pack-headline-template-glitch",
-			"name": "标题模板故障 pack",
+			"name": "Title templatesGlitch pack",
 			"category": "headline-template",
 			"copySlots": [
 				{
-					"defaultContent": "本期重点",
+					"defaultContent": "Key points today",
 					"elementIndex": 0,
 					"id": "kicker",
-					"label": "眉标题"
+					"label": "Eyebrow heading"
 				},
 				{
-					"defaultContent": "结论先说",
+					"defaultContent": "Conclusion first",
 					"elementIndex": 1,
 					"id": "headline",
-					"label": "主标题"
+					"label": "Main title"
 				},
 				{
-					"defaultContent": "三句话讲清楚",
+					"defaultContent": "Explained in three lines",
 					"elementIndex": 2,
 					"id": "subhead",
-					"label": "副标题"
+					"label": "Subtitle"
 				}
 			],
 			"elements": [
 				{
 					"id": "headline-template-glitch",
 					"type": "text",
-					"name": "标题模板故障 Kicker",
-					"content": "本期重点",
+					"name": "Title templatesGlitch Kicker",
+					"content": "Key points today",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "#020617",
@@ -227,8 +228,8 @@
 				{
 					"id": "headline-template-glitch",
 					"type": "text",
-					"name": "标题模板故障 Headline",
-					"content": "结论先说",
+					"name": "Title templatesGlitch Headline",
+					"content": "Conclusion first",
 					"fontSize": 68,
 					"fontFamily": "Arial",
 					"color": "#f8fafc",
@@ -273,8 +274,8 @@
 				{
 					"id": "headline-template-glitch",
 					"type": "text",
-					"name": "标题模板故障 Subhead",
-					"content": "三句话讲清楚",
+					"name": "Title templatesGlitch Subhead",
+					"content": "Explained in three lines",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#f8fafc",

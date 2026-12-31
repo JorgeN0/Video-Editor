@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15588,
-			"checksumSha256": "4d9f18a0c67557092e103b5ecb634037e00ee252206eab09e8c880ef07b3fc27",
+			"byteSize": 14478,
+			"checksumSha256": "92ef11844ce8de5e032979a8e56ab7989d437195f33cee0138c6b6cd43c4c40f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-recent/cutout@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2224,
-			"checksumSha256": "9215852e2481cdbdf6554b22fc69b7c8fe9e65fb2bfc2da1cdf5e07422718560",
+			"byteSize": 2189,
+			"checksumSha256": "bfa06b8845763a358a54b362310a487a00a42cf627eae1d1255d9f523e28f6f9",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "recent-cutout",
-			"name": "最近使用剪纸",
+			"name": "RecentPaper cut",
 			"category": "recent",
 			"groupId": "mine",
 			"variantId": "cutout",
-			"content": "最近",
+			"content": "Recent",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"recent",
-				"最近使用",
-				"最近",
+				"Recent",
 				"cutout",
+				"Paper cut",
 				"剪纸",
 				"贴边",
 				"层次",
 				"recent-cutout",
-				"最近使用剪纸",
+				"RecentPaper cut",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-recent-cutout",
 				"packageId": "text-mine-recent",
@@ -91,8 +90,8 @@
 		"template": {
 			"id": "recent-cutout",
 			"type": "text",
-			"name": "最近使用剪纸",
-			"content": "最近",
+			"name": "RecentPaper cut",
+			"content": "Recent",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#cffafe",

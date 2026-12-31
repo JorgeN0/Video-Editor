@@ -75,7 +75,7 @@ export function JianyingLocalTransitionPreview({
 					loop
 					playsInline
 					preload="auto"
-					aria-label={`${localizedName}本机动画预览`}
+					aria-label={`${localizedName} local animation preview`}
 					onLoadedMetadata={(event) => {
 						if (!isPlaying)
 							event.currentTarget.currentTime = preview.result.posterTime;
@@ -88,14 +88,14 @@ export function JianyingLocalTransitionPreview({
 			{preview.status === "loading" ? (
 				<div className="absolute bottom-1.5 left-1.5 flex size-5 items-center justify-center rounded-sm bg-background/80 text-foreground">
 					<LoaderCircleIcon className="size-3 animate-spin">
-						<title>正在生成本机转场预览</title>
+						<title>Generating local transition preview</title>
 					</LoaderCircleIcon>
 				</div>
 			) : null}
 			{preview.status === "error" || videoFailed ? (
 				<div className="absolute bottom-1.5 left-1.5 flex size-5 items-center justify-center rounded-sm bg-background/80 text-muted-foreground">
 					<AlertCircleIcon className="size-3">
-						<title>本机转场预览暂不可用</title>
+						<title>Local transition preview unavailable</title>
 					</AlertCircleIcon>
 				</div>
 			) : null}

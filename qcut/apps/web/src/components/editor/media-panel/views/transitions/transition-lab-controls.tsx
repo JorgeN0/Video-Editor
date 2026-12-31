@@ -27,7 +27,7 @@ export function TransitionLabControls({
 			<div
 				className="grid grid-cols-3 gap-1"
 				role="tablist"
-				aria-label="转场实验室来源"
+				aria-label="Transition Lab source"
 			>
 				{TRANSITION_LAB_SOURCE_OPTIONS.map((option) => (
 					<button
@@ -59,7 +59,9 @@ export function TransitionLabControls({
 						className="min-w-0 flex-1 truncate"
 						title={status?.message ?? error}
 					>
-						{checking ? "正在检查本机剪映资源" : (status?.message ?? error)}
+						{checking
+							? "Checking local JianYing resources"
+							: (status?.message ?? error)}
 					</span>
 					<Button
 						type="button"
@@ -67,8 +69,8 @@ export function TransitionLabControls({
 						size="icon"
 						className="size-6 shrink-0"
 						disabled={checking}
-						title="重新检查本机剪映资源"
-						aria-label="重新检查本机剪映资源"
+						title="Recheck local JianYing resources"
+						aria-label="Recheck local JianYing resources"
 						onClick={onRefresh}
 						onKeyDown={(event) => {
 							if (event.key === "Escape") event.currentTarget.blur();

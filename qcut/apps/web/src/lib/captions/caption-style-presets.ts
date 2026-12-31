@@ -156,9 +156,9 @@ export function captionStyleFromTextTemplate({
 export const CAPTION_STYLE_PRESETS: readonly CaptionStylePreset[] = [
 	{
 		id: "talking-head-bold",
-		name: "口播大字",
-		description: "高对比粗体，适合竖屏口播",
-		platform: "抖音 / Reels",
+		name: "Talking-head bold",
+		description: "High-contrast bold, great for vertical talking-head videos",
+		platform: "TikTok / Reels",
 		textStylePresetId: "subtitle",
 		style: createCaptionStyleFromTextPreset({
 			textStylePresetId: "subtitle",
@@ -171,9 +171,9 @@ export const CAPTION_STYLE_PRESETS: readonly CaptionStylePreset[] = [
 	},
 	{
 		id: "knowledge-highlight",
-		name: "知识高亮",
-		description: "青色关键词风格，适合教程和讲解",
-		platform: "哔哩哔哩 / YouTube",
+		name: "Knowledge highlight",
+		description: "Cyan keyword style, great for tutorials and explainers",
+		platform: "Bilibili / YouTube",
 		textStylePresetId: "cyan-neon",
 		style: createCaptionStyleFromTextPreset({
 			textStylePresetId: "cyan-neon",
@@ -187,9 +187,10 @@ export const CAPTION_STYLE_PRESETS: readonly CaptionStylePreset[] = [
 	},
 	{
 		id: "bilingual-clean",
-		name: "双语干净",
-		description: "更小字号和更低位置，留给双行字幕",
-		platform: "YouTube 短视频",
+		name: "Clean bilingual",
+		description:
+			"Smaller text placed lower, leaving room for two-line captions",
+		platform: "YouTube Shorts",
 		textStylePresetId: "clean-white",
 		style: createCaptionStyleFromTextPreset({
 			textStylePresetId: "clean-white",
@@ -203,9 +204,10 @@ export const CAPTION_STYLE_PRESETS: readonly CaptionStylePreset[] = [
 	},
 	{
 		id: "film-subtitle",
-		name: "电影字幕",
-		description: "无底框，细描边加柔和阴影，适合预告片和剧情片",
-		platform: "电影 / 预告片",
+		name: "Cinematic captions",
+		description:
+			"No background box, thin outline with a soft shadow, great for trailers and dramas",
+		platform: "Film / Trailer",
 		textStylePresetId: "clean-white",
 		style: createCaptionStyleFromTextPreset({
 			textStylePresetId: "clean-white",
@@ -223,9 +225,9 @@ export const CAPTION_STYLE_PRESETS: readonly CaptionStylePreset[] = [
 	},
 	{
 		id: "karaoke-lyrics",
-		name: "歌词卡拉 OK",
-		description: "逐词高亮，适合歌词和节奏字幕",
-		platform: "音乐 / 歌词",
+		name: "Karaoke lyrics",
+		description: "Word-by-word highlight, great for lyrics and rhythm captions",
+		platform: "Music / Lyrics",
 		textStylePresetId: "pink-neon",
 		style: createCaptionStyleFromTextPreset({
 			textStylePresetId: "pink-neon",
@@ -239,9 +241,9 @@ export const CAPTION_STYLE_PRESETS: readonly CaptionStylePreset[] = [
 	},
 	{
 		id: "variety-pop",
-		name: "综艺弹幕感",
-		description: "大描边和亮色，适合反应类短视频",
-		platform: "小红书",
+		name: "Variety pop",
+		description: "Heavy outline and bright colors, great for reaction shorts",
+		platform: "Xiaohongshu",
 		textStylePresetId: "yellow-pop",
 		style: createCaptionStyleFromTextPreset({
 			textStylePresetId: "yellow-pop",

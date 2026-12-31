@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15740,
-			"checksumSha256": "d33c7b21c5d2ad08a873223bd89f3a08a9d1f8780a8da1bb115ee9e1dcfdf3f7",
+			"byteSize": 13876,
+			"checksumSha256": "fc2d20d075fc502a5c6f4186ed77e508f6ae2460d65cf74b4abe185068e67e65",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/shadow@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2187,
-			"checksumSha256": "b5098a8bcd30d4bd6957d6361fc27454ce9427bc25bfd72f70bbf5ef6b0e34ca",
+			"byteSize": 2179,
+			"checksumSha256": "9be8401f9215b284b38f4d2cfc8523a18b56b8cbe89a6c4558db8cceab2b9b06",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "drafts-shadow",
-			"name": "草稿重影",
+			"name": "DraftGhosting",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "shadow",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"shadow",
-				"重影",
+				"Ghosting",
 				"投影",
+				"重影",
 				"立体",
 				"drafts-shadow",
-				"草稿重影",
+				"DraftGhosting",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-shadow",
 				"packageId": "text-mine-drafts",
@@ -90,8 +90,8 @@
 		"template": {
 			"id": "drafts-shadow",
 			"type": "text",
-			"name": "草稿重影",
-			"content": "草稿",
+			"name": "DraftGhosting",
+			"content": "Draft",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fafaf9",

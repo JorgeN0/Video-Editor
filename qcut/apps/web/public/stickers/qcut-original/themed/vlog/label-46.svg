@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#fffbe6" stroke="white" stroke-width="29" stroke-linejoin="round"/><path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#fffbe6" stroke="#26233a" stroke-width="10" stroke-linejoin="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#26233a" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">收工啦</text>
+		<path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#fffbe6" stroke="white" stroke-width="29" stroke-linejoin="round"/><path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#fffbe6" stroke="#26233a" stroke-width="10" stroke-linejoin="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#26233a" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="37" font-weight="900">That&apos;s a wrap</text>
 		<g transform="translate(372 82) rotate(-7)">
 			<rect x="-43" y="-31" width="86" height="62" rx="13" fill="#f4d35e" stroke="white" stroke-width="12"/>
 			<path d="M -10 -17 L 21 0 L -10 17 Z" fill="white"/>

@@ -31,7 +31,6 @@
 			"legacy-subtitle"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-legacy-subtitle-text",
 			"packageId": "text-new-text-caption",

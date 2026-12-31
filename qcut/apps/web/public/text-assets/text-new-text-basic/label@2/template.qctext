@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20728,
-			"checksumSha256": "b91a5b25df1d6af263ad4e5e617baf7bafd9cedcffc280981a8e130ad2bc3a0d",
+			"byteSize": 17178,
+			"checksumSha256": "0f779e1beaedaf0181618fe3b7a187fa2ec08fe4e7da581d204993c76f4b490b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/label@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2389,
-			"checksumSha256": "a71abe03f15eabdf2000142f06786903ec2b606a4d3a827dffec57746d008a9a",
+			"byteSize": 2360,
+			"checksumSha256": "6e5f52f06d9e1231e2bed5e121bae69f7c3a198f7d63aacd95370c5c477faeb4",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,7 +44,7 @@
 		},
 		"definition": {
 			"id": "basic-label",
-			"name": "基础文本标签",
+			"name": "Basic textTag",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "label",
@@ -52,19 +52,19 @@
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"label",
+				"Tag",
 				"标签",
 				"贴片",
 				"底板",
 				"badge",
 				"basic-label",
-				"基础文本标签",
+				"Basic textTag",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-new-text-basic-label",
 				"packageId": "text-new-text-basic",
@@ -96,7 +96,7 @@
 		"template": {
 			"id": "basic-label",
 			"type": "text",
-			"name": "基础文本标签",
+			"name": "Basic textTag",
 			"content": "Default text",
 			"fontSize": 56,
 			"fontFamily": "Arial",

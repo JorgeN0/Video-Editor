@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 10148,
-			"checksumSha256": "d83beb25d3f8fe872a371891c1d862a5d72f2bd815a7409c87360446f7fd3abc",
+			"byteSize": 10042,
+			"checksumSha256": "62611ec92897e5aae41323666cd97d43a330976b630f390e28f1ea88b819bdf9",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/stamp@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6155,
-			"checksumSha256": "15eb742c2c98bcf275464cfa8d4d0e2fe974f29c4b0a3d954dee174a12a54c0a",
+			"byteSize": 6245,
+			"checksumSha256": "1acba6fab2876514a4d7d80bd5475af9bc2a1f218817a44b27fce79d205b7937",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "split-template-stamp",
-			"name": "分屏模板印章",
+			"name": "Split screen templatesStamp",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "stamp",
-			"content": "改版后",
+			"content": "After redesign",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"stamp",
+				"Stamp",
 				"印章",
 				"国风",
 				"红色",
 				"split-template-stamp",
-				"分屏模板印章",
+				"Split screen templatesStamp",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-split-template-stamp",
 				"packageId": "text-templates-split-template",
@@ -99,8 +100,8 @@
 		"template": {
 			"id": "split-template-stamp",
 			"type": "text",
-			"name": "分屏模板印章",
-			"content": "改版后",
+			"name": "Split screen templatesStamp",
+			"content": "After redesign",
 			"fontSize": 60,
 			"fontFamily": "Arial",
 			"color": "#1d4ed8",
@@ -144,28 +145,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-stamp",
-			"name": "分屏模板印章 pack",
+			"name": "Split screen templatesStamp pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-stamp",
 					"type": "text",
-					"name": "分屏模板印章 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesStamp Left Label",
+					"content": "Before",
 					"fontSize": 60,
 					"fontFamily": "Arial",
 					"color": "#1d4ed8",
@@ -210,8 +211,8 @@
 				{
 					"id": "split-template-stamp",
 					"type": "text",
-					"name": "分屏模板印章 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesStamp Right Label",
+					"content": "After",
 					"fontSize": 60,
 					"fontFamily": "Arial",
 					"color": "#38bdf8",
@@ -256,7 +257,7 @@
 				{
 					"id": "split-template-stamp",
 					"type": "text",
-					"name": "分屏模板印章 Center Divider",
+					"name": "Split screen templatesStamp Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",

@@ -272,7 +272,9 @@ describe("JianYing text and caption mapping", () => {
 				animationType: "slide-up",
 				karaokeMode: "word-highlight",
 			} as CaptionElement["style"],
-			words: [{ end: 0.5, id: "word-1", start: 0, text: "字幕", type: "word" }],
+			words: [
+				{ end: 0.5, id: "word-1", start: 0, text: "Captions", type: "word" },
+			],
 		};
 		const result = buildJianyingDraft({
 			draftOutputDirectory: "/exports/caption-warning",

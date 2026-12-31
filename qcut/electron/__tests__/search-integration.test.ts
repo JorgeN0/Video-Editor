@@ -72,10 +72,10 @@ describe("search integration — full pipeline", () => {
 		duration: 180,
 		text: "今天我们来学习人工智能。这是一个非常有趣的话题。",
 		words: [
-			{ text: "今天", start: 0.0, end: 0.5, type: "word" },
+			{ text: "Today", start: 0.0, end: 0.5, type: "word" },
 			{ text: "我们", start: 0.5, end: 0.8, type: "word" },
 			{ text: "来", start: 0.8, end: 1.0, type: "word" },
-			{ text: "学习", start: 1.0, end: 1.5, type: "word" },
+			{ text: "Study", start: 1.0, end: 1.5, type: "word" },
 			{ text: "人工智能", start: 1.5, end: 2.5, type: "word" },
 		],
 		segments: [

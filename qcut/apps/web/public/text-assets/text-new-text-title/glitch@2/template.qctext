@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 17592,
-			"checksumSha256": "01d411ada7461fb0aa6da83103e8091b379eaeb070decb5532a6a4f20556de48",
+			"byteSize": 15442,
+			"checksumSha256": "0ea906a0de5d09e1aec1bd9b71037308929d4b5e90ae8043b6f0bb1edb5c974f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/glitch@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2421,
-			"checksumSha256": "61684884414d8a7f83e9e776be8b465f7d2a23e1cafff5a87c82c0a0f52ba4d4",
+			"byteSize": 2405,
+			"checksumSha256": "dc5f096aff3b360eab7b2f374bae36f8932534f3c5b659d4e1ad49da49d66d65",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,26 @@
 		},
 		"definition": {
 			"id": "title-glitch",
-			"name": "标题故障",
+			"name": "TitleGlitch",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "glitch",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"glitch",
+				"Glitch",
 				"故障",
 				"赛博",
 				"抖动",
 				"cyber",
 				"title-glitch",
-				"标题故障",
+				"TitleGlitch",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-glitch",
 				"packageId": "text-new-text-title",
@@ -102,8 +102,8 @@
 		"template": {
 			"id": "title-glitch",
 			"type": "text",
-			"name": "标题故障",
-			"content": "标题",
+			"name": "TitleGlitch",
+			"content": "Title",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",

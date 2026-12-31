@@ -25,7 +25,7 @@ export async function readJianyingFilterThumbnail({
 }): Promise<JianyingFilterThumbnail> {
 	const image = await readJianyingCachedImage({
 		cacheRoot,
-		label: "剪映滤镜缩略图",
+		label: "JianYing filter thumbnail",
 		source: {
 			cacheKey: [
 				source.resourceId,
@@ -38,7 +38,7 @@ export async function readJianyingFilterThumbnail({
 	});
 	const { mimeType } = image;
 	if (mimeType === "image/gif") {
-		throw new Error("剪映滤镜缩略图格式不受支持");
+		throw new Error("Unsupported JianYing filter thumbnail format");
 	}
 	return { ...image, mimeType };
 }

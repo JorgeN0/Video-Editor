@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 17144,
-			"checksumSha256": "1a19bdb80a38cbf8830d1b4fd3e4471c286a17c8379fcfca61cbed712c8e1542",
+			"byteSize": 14152,
+			"checksumSha256": "6ff432b4fa3868251b414ad8d63bbed46b435964c052796d6ae8f09ce049de03",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/stamp@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2247,
-			"checksumSha256": "af9b54fd7d6013fb3a09ddc69480d3143d813f6e050928b61a10cc3299c24f9b",
+			"byteSize": 2251,
+			"checksumSha256": "6ae8f119c1bff91ce2aa62ce645cf03c8d57eb5ace84cc19474c47594746ba55",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "favorites-stamp",
-			"name": "收藏印章",
+			"name": "FavoritesStamp",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "stamp",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"stamp",
+				"Stamp",
 				"印章",
 				"国风",
 				"红色",
 				"favorites-stamp",
-				"收藏印章",
+				"FavoritesStamp",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-stamp",
 				"packageId": "text-mine-favorites",
@@ -91,8 +91,8 @@
 		"template": {
 			"id": "favorites-stamp",
 			"type": "text",
-			"name": "收藏印章",
-			"content": "收藏",
+			"name": "FavoritesStamp",
+			"content": "Favorites",
 			"fontSize": 60,
 			"fontFamily": "Arial",
 			"color": "#e11d48",

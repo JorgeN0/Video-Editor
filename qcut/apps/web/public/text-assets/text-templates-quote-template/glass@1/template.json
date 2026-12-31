@@ -15,33 +15,34 @@
 	},
 	"definition": {
 		"id": "quote-template-glass",
-		"name": "引用模板玻璃",
+		"name": "Quote templatesGlass",
 		"category": "quote-template",
 		"groupId": "templates",
 		"variantId": "glass",
-		"content": "用户原话",
+		"content": "In the user's words",
 		"stylePresetId": "cyan-neon",
 		"keywords": [
 			"quote-template",
-			"引用模板",
-			"引用",
-			"金句摘录",
-			"用户原话",
-			"一句话总结",
-			"观点引用",
+			"Quote templates",
+			"Quote",
+			"Memorable quote",
+			"In the user's words",
+			"One-line summary",
+			"Quoted opinion",
 			"quote",
+			"引用模板",
 			"金句",
 			"摘录",
 			"glass",
+			"Glass",
 			"玻璃",
 			"透明",
 			"冰感",
 			"quote-template-glass",
-			"引用模板玻璃",
+			"Quote templatesGlass",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-quote-template-glass",
 			"packageId": "text-templates-quote-template",
@@ -71,8 +72,8 @@
 	"template": {
 		"id": "quote-template-glass",
 		"type": "text",
-		"name": "引用模板玻璃",
-		"content": "用户原话",
+		"name": "Quote templatesGlass",
+		"content": "In the user's words",
 		"fontSize": 70,
 		"fontFamily": "Arial",
 		"color": "#ffedd5",
@@ -116,27 +117,27 @@
 	},
 	"templatePack": {
 		"id": "pack-quote-template-glass",
-		"name": "引用模板玻璃 pack",
+		"name": "Quote templatesGlass pack",
 		"category": "quote-template",
 		"copySlots": [
 			{
-				"defaultContent": "用户原话",
+				"defaultContent": "In the user's words",
 				"elementIndex": 1,
 				"id": "quote",
-				"label": "引用正文"
+				"label": "Quote text"
 			},
 			{
-				"defaultContent": "— 观点摘录",
+				"defaultContent": "— Key quotes",
 				"elementIndex": 2,
 				"id": "attribution",
-				"label": "出处"
+				"label": "Source"
 			}
 		],
 		"elements": [
 			{
 				"id": "quote-template-glass",
 				"type": "text",
-				"name": "引用模板玻璃 Quote Mark",
+				"name": "Quote templatesGlass Quote Mark",
 				"content": "“",
 				"fontSize": 92,
 				"fontFamily": "Arial",
@@ -182,8 +183,8 @@
 			{
 				"id": "quote-template-glass",
 				"type": "text",
-				"name": "引用模板玻璃 Quote",
-				"content": "用户原话",
+				"name": "Quote templatesGlass Quote",
+				"content": "In the user's words",
 				"fontSize": 62,
 				"fontFamily": "Arial",
 				"color": "#ffedd5",
@@ -228,8 +229,8 @@
 			{
 				"id": "quote-template-glass",
 				"type": "text",
-				"name": "引用模板玻璃 Attribution",
-				"content": "— 观点摘录",
+				"name": "Quote templatesGlass Attribution",
+				"content": "— Key quotes",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "rgba(255,255,255,0.82)",

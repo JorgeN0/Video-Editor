@@ -21,34 +21,35 @@
 	},
 	"definition": {
 		"id": "talking-head-fire",
-		"name": "口播卡片火焰",
+		"name": "Talking head cardFire",
 		"category": "talking-head",
 		"groupId": "smart-packaging",
 		"variantId": "fire",
-		"content": "三秒讲清",
+		"content": "Explained in 3 seconds",
 		"stylePresetId": "red-label",
 		"keywords": [
 			"talking-head",
-			"口播卡片",
-			"重点",
-			"重点来了",
-			"记住这点",
-			"别划走",
-			"三秒讲清",
+			"Talking head card",
+			"Key point",
+			"Here's the point",
+			"Remember this",
+			"Don't scroll away",
+			"Explained in 3 seconds",
 			"talking head",
 			"口播",
+			"重点",
 			"讲解",
 			"fire",
+			"Fire",
 			"火焰",
 			"热血",
 			"红色",
 			"hot",
 			"talking-head-fire",
-			"口播卡片火焰",
+			"Talking head cardFire",
 			"smart-packaging"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-smart-packaging-talking-head-fire",
 			"packageId": "text-smart-packaging-talking-head",
@@ -74,14 +75,46 @@
 			"glowBlur": 22,
 			"width": 780,
 			"height": 230,
-			"animationType": "scale"
+			"textAnimations": {
+				"schemaVersion": 1,
+				"entrance": {
+					"sourcePreset": {
+						"id": "scale-up",
+						"version": 1
+					},
+					"timing": {
+						"duration": 0.55,
+						"delay": 0,
+						"easing": {
+							"type": "cubicBezier",
+							"x1": 0.25,
+							"y1": 0.46,
+							"x2": 0.45,
+							"y2": 0.94
+						}
+					},
+					"sequence": {
+						"unit": "all",
+						"order": "forward",
+						"staggerRatio": 0,
+						"seed": 831810951
+					},
+					"target": "textAndBackground",
+					"effect": {
+						"kind": "scale",
+						"hiddenScale": 0.5,
+						"overshoot": 0,
+						"fade": true
+					}
+				}
+			}
 		}
 	},
 	"template": {
 		"id": "talking-head-fire",
 		"type": "text",
-		"name": "口播卡片火焰",
-		"content": "三秒讲清",
+		"name": "Talking head cardFire",
+		"content": "Explained in 3 seconds",
 		"fontSize": 76,
 		"fontFamily": "Arial",
 		"color": "#fff7ed",
@@ -114,13 +147,46 @@
 		"glowOpacity": 0.8,
 		"glowBlur": 22,
 		"curve": 0,
-		"animationType": "scale",
+		"animationType": "none",
 		"animationDuration": 0.6,
 		"animationDelay": 0,
 		"blendMode": "normal",
 		"duration": 5,
 		"startTime": 0,
 		"trimStart": 0,
-		"trimEnd": 0
+		"trimEnd": 0,
+		"textAnimations": {
+			"schemaVersion": 1,
+			"entrance": {
+				"sourcePreset": {
+					"id": "scale-up",
+					"version": 1
+				},
+				"timing": {
+					"duration": 0.55,
+					"delay": 0,
+					"easing": {
+						"type": "cubicBezier",
+						"x1": 0.25,
+						"y1": 0.46,
+						"x2": 0.45,
+						"y2": 0.94
+					}
+				},
+				"sequence": {
+					"unit": "all",
+					"order": "forward",
+					"staggerRatio": 0,
+					"seed": 831810951
+				},
+				"target": "textAndBackground",
+				"effect": {
+					"kind": "scale",
+					"hiddenScale": 0.5,
+					"overshoot": 0,
+					"fade": true
+				}
+			}
+		}
 	}
 }

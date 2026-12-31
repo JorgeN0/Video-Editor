@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 8592,
-			"checksumSha256": "ca0b58c9a170f78274eb4268a5e1a63ff2788c931364d6507cdac6d89000738c",
+			"byteSize": 9752,
+			"checksumSha256": "afafade0e2398a07f71134c225bb3e0f7a73c6fd1a358fb177555b233ef22e6f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/pixel@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6248,
-			"checksumSha256": "05c010ffd093e4bc8463683ab70eb18a3f309a3cf44625c3a3104a74ac76189c",
+			"byteSize": 6307,
+			"checksumSha256": "cab1068e25abf0adaea24fe3875feab01bd2ff96afb363985dba3a015505a850",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,34 +44,35 @@
 		},
 		"definition": {
 			"id": "quote-template-pixel",
-			"name": "引用模板像素",
+			"name": "Quote templatesPixel",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "pixel",
-			"content": "用户原话",
+			"content": "In the user's words",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"pixel",
+				"Pixel",
 				"像素",
 				"游戏",
 				"方块",
 				"game",
 				"quote-template-pixel",
-				"引用模板像素",
+				"Quote templatesPixel",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-quote-template-pixel",
 				"packageId": "text-templates-quote-template",
@@ -101,8 +102,8 @@
 		"template": {
 			"id": "quote-template-pixel",
 			"type": "text",
-			"name": "引用模板像素",
-			"content": "用户原话",
+			"name": "Quote templatesPixel",
+			"content": "In the user's words",
 			"fontSize": 64,
 			"fontFamily": "monospace",
 			"color": "#facc15",
@@ -146,27 +147,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-pixel",
-			"name": "引用模板像素 pack",
+			"name": "Quote templatesPixel pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "用户原话",
+					"defaultContent": "In the user's words",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-pixel",
 					"type": "text",
-					"name": "引用模板像素 Quote Mark",
+					"name": "Quote templatesPixel Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "monospace",
@@ -212,8 +213,8 @@
 				{
 					"id": "quote-template-pixel",
 					"type": "text",
-					"name": "引用模板像素 Quote",
-					"content": "用户原话",
+					"name": "Quote templatesPixel Quote",
+					"content": "In the user's words",
 					"fontSize": 56,
 					"fontFamily": "monospace",
 					"color": "#facc15",
@@ -258,8 +259,8 @@
 				{
 					"id": "quote-template-pixel",
 					"type": "text",
-					"name": "引用模板像素 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesPixel Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "monospace",
 					"color": "rgba(255,255,255,0.82)",

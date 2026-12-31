@@ -181,7 +181,9 @@ export async function compileJianyingMotionTrackingBridge({
 		if (
 			!(await isValidJianyingMotionTrackingBridge({ filePath: temporaryPath }))
 		) {
-			throw new Error("本机运动跟踪桥构建产物无效");
+			throw new Error(
+				"Invalid build output for the local motion tracking bridge"
+			);
 		}
 		return await withAtomicPublishLock({
 			lockPath: `${outputPath}.publish-lock`,
@@ -197,7 +199,9 @@ export async function compileJianyingMotionTrackingBridge({
 					!(await isValidJianyingMotionTrackingBridge({ filePath: outputPath }))
 				) {
 					await rm(outputPath, { force: true });
-					throw new Error("本机运动跟踪桥发布校验失败");
+					throw new Error(
+						"The local motion tracking bridge failed release verification"
+					);
 				}
 				return outputPath;
 			},

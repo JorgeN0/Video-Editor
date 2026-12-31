@@ -171,7 +171,7 @@ export async function detectJianyingPortraitFaces({
 }): Promise<PortraitFaceDetection> {
 	const api = window.electronAPI?.jianyingPortraitAdjustment;
 	if (!api?.detect) {
-		throw new Error("本机人脸检测不可用");
+		throw new Error("Local face detection is unavailable");
 	}
 	const result = await api.detect({
 		width: source.width,
@@ -186,7 +186,7 @@ export async function detectJianyingPortraitFaces({
 		personBindings,
 	});
 	if (result.provider !== "jianying-local-swing-v1") {
-		throw new Error("本机人脸检测返回了未知的提供方");
+		throw new Error("Local face detection returned an unknown provider");
 	}
 	return {
 		faces: [...result.faces].sort((left, right) => {

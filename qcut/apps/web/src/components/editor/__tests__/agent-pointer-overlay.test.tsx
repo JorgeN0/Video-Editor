@@ -29,7 +29,7 @@ function pointerState({
 		visible: true,
 		active: true,
 		action: "move",
-		label: "移动光标",
+		label: "Moving cursor",
 		x: 120,
 		y: 240,
 		pressed: false,
@@ -54,7 +54,7 @@ describe("AgentPointerOverlay", () => {
 		act(() => {
 			pointerBridge.emit(
 				pointerState({
-					overrides: { action: "click", label: "点击", pulseId: 1 },
+					overrides: { action: "click", label: "Click", pulseId: 1 },
 				})
 			);
 		});
@@ -64,8 +64,8 @@ describe("AgentPointerOverlay", () => {
 			"true"
 		);
 		expect(screen.getByTestId("agent-pointer-cursor")).toBeInTheDocument();
-		expect(screen.getByText("Agent 后台操作")).toBeInTheDocument();
-		expect(screen.getByText("点击")).toBeInTheDocument();
+		expect(screen.getByText("Agent working in background")).toBeInTheDocument();
+		expect(screen.getByText("Click")).toBeInTheDocument();
 	});
 
 	it("labels explicit foreground input", () => {
@@ -77,7 +77,7 @@ describe("AgentPointerOverlay", () => {
 			);
 		});
 
-		expect(screen.getByText("Agent 正在操作")).toBeInTheDocument();
+		expect(screen.getByText("Agent is working")).toBeInTheDocument();
 	});
 
 	it("draws a drag trail and removes the overlay when hidden", () => {

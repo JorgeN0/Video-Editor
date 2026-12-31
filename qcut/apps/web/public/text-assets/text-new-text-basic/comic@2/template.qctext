@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 19988,
-			"checksumSha256": "5ccd6db2997dafca3d43b678d8d99de5197ae1fc2899d01c08c7854370ff2d13",
+			"byteSize": 16584,
+			"checksumSha256": "ebb2e333bff45663cbf22da09f3e42be79bd575d83c569611638dbbee2e2eb8e",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/comic@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2504,
-			"checksumSha256": "b14b945cded31e44f1081088fb8ee7a6213b7bcb4557663982d18a226ee21097",
+			"byteSize": 2482,
+			"checksumSha256": "7a62a126cf2b56c72239dea74f6a4940ee29d62c62493ccb2175cc38ca2280ae",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -52,7 +52,7 @@
 		},
 		"definition": {
 			"id": "basic-comic",
-			"name": "基础文本漫画",
+			"name": "Basic textComic",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "comic",
@@ -60,19 +60,19 @@
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"comic",
+				"Comic",
 				"漫画",
 				"综艺",
 				"爆炸",
 				"boom",
 				"basic-comic",
-				"基础文本漫画",
+				"Basic textComic",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-comic",
 				"packageId": "text-new-text-basic",
@@ -105,7 +105,7 @@
 		"template": {
 			"id": "basic-comic",
 			"type": "text",
-			"name": "基础文本漫画",
+			"name": "Basic textComic",
 			"content": "Default text",
 			"fontSize": 72,
 			"fontFamily": "Arial",

@@ -44,7 +44,7 @@ export function MediaAutomaticCutoutProperties({
 	const sourceReady = Boolean(projectId && mediaItem && sourceUrl);
 
 	return (
-		<PropertyGroup title="抠像" defaultExpanded>
+		<PropertyGroup title="Cutout" defaultExpanded>
 			{sourceReady && projectId && mediaItem && sourceUrl ? (
 				<LocalPersonCutoutPanel
 					projectId={projectId}
@@ -65,7 +65,7 @@ export function MediaAutomaticCutoutProperties({
 							sourceMediaId,
 							type: "person",
 							source,
-							name: "人物抠像",
+							name: "Portrait cutout",
 							trackingSamples,
 							targetElementId: element.id,
 						})
@@ -74,7 +74,7 @@ export function MediaAutomaticCutoutProperties({
 				/>
 			) : (
 				<p className="py-4 text-center text-xs text-muted-foreground">
-					所选片段的源文件不可用。
+					The source file of the selected clip is unavailable.
 				</p>
 			)}
 		</PropertyGroup>

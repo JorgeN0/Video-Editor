@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 17010,
-			"checksumSha256": "1bd34e9305c048da4554738f422d485e8cb380867d18677875bd7553c1f192a2",
+			"byteSize": 13566,
+			"checksumSha256": "a7072773b0249f3b53129024196bc3f85f62f8a09bc7800657f6db70577c924f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-list-template/outline@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6264,
-			"checksumSha256": "07819ff0533c3976bd1d95fff68080cdfd810f1d7cbe99d79d943bfe1280efb8",
+			"byteSize": 6295,
+			"checksumSha256": "48bf4bd7d887bd1a1bf7e003ce5be79abb0abcaa00957c35452dad59f2915213",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,32 +44,34 @@
 		},
 		"definition": {
 			"id": "list-template-outline",
-			"name": "列表模板描边",
+			"name": "List templatesOutline",
 			"category": "list-template",
 			"groupId": "templates",
 			"variantId": "outline",
-			"content": "方法列表",
+			"content": "Method list",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"list-template",
-				"列表模板",
-				"清单",
-				"第一步",
-				"三点总结",
-				"检查清单",
-				"方法列表",
+				"List templates",
+				"List",
+				"Step one",
+				"Three takeaways",
+				"Checklist",
+				"Method list",
 				"list",
+				"列表模板",
 				"步骤",
+				"清单",
 				"outline",
+				"Outline",
 				"描边",
 				"轮廓",
 				"stroke",
 				"list-template-outline",
-				"列表模板描边",
+				"List templatesOutline",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-list-template-outline",
 				"packageId": "text-templates-list-template",
@@ -97,8 +99,8 @@
 		"template": {
 			"id": "list-template-outline",
 			"type": "text",
-			"name": "列表模板描边",
-			"content": "方法列表",
+			"name": "List templatesOutline",
+			"content": "Method list",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#dcfce7",
@@ -142,34 +144,34 @@
 		},
 		"templatePack": {
 			"id": "pack-list-template-outline",
-			"name": "列表模板描边 pack",
+			"name": "List templatesOutline pack",
 			"category": "list-template",
 			"copySlots": [
 				{
-					"defaultContent": "方法列表",
+					"defaultContent": "Method list",
 					"elementIndex": 0,
 					"id": "title",
-					"label": "标题"
+					"label": "Title"
 				},
 				{
-					"defaultContent": "01 关键动作",
+					"defaultContent": "01 Key action",
 					"elementIndex": 1,
 					"id": "item-1",
-					"label": "条目 1"
+					"label": "Item 1"
 				},
 				{
-					"defaultContent": "02 避坑提醒",
+					"defaultContent": "02 Pitfall alert",
 					"elementIndex": 2,
 					"id": "item-2",
-					"label": "条目 2"
+					"label": "Item 2"
 				}
 			],
 			"elements": [
 				{
 					"id": "list-template-outline",
 					"type": "text",
-					"name": "列表模板描边 Header",
-					"content": "方法列表",
+					"name": "List templatesOutline Header",
+					"content": "Method list",
 					"fontSize": 72,
 					"fontFamily": "Arial",
 					"color": "#dcfce7",
@@ -214,8 +216,8 @@
 				{
 					"id": "list-template-outline",
 					"type": "text",
-					"name": "列表模板描边 Item 1",
-					"content": "01 关键动作",
+					"name": "List templatesOutline Item 1",
+					"content": "01 Key action",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#dcfce7",
@@ -260,8 +262,8 @@
 				{
 					"id": "list-template-outline",
 					"type": "text",
-					"name": "列表模板描边 Item 2",
-					"content": "02 避坑提醒",
+					"name": "List templatesOutline Item 2",
+					"content": "02 Pitfall alert",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#dcfce7",

@@ -16,21 +16,21 @@ import { PropertyItemLabel } from "../property-item";
 
 function trackingStatus(mask: MediaMask) {
 	if (mask.tracking?.status === "processing") {
-		return { label: "跟踪中...", Icon: Loader2, className: "animate-spin" };
+		return { label: "Tracking...", Icon: Loader2, className: "animate-spin" };
 	}
 	if (mask.tracking?.status === "paused") {
-		return { label: "已暂停", Icon: Pause, className: "text-amber-500" };
+		return { label: "Paused", Icon: Pause, className: "text-amber-500" };
 	}
 	if (mask.tracking?.status === "ready") {
 		return {
-			label: "跟踪完成",
+			label: "Tracking complete",
 			Icon: CircleCheck,
 			className: "text-emerald-500",
 		};
 	}
 	if (mask.tracking?.status === "error") {
 		return {
-			label: mask.tracking.error ?? "跟踪失败",
+			label: mask.tracking.error ?? "Tracking failed",
 			Icon: CircleAlert,
 		};
 	}
@@ -63,10 +63,10 @@ export function MediaMaskTrackingControls({
 	const totalFrameCount = mask.tracking?.totalFrames;
 	const trackingSummary = [
 		trackedFrameCount > 0
-			? `已跟踪 ${trackedFrameCount}${totalFrameCount ? `/${totalFrameCount}` : ""} 帧`
+			? `Tracked frames: ${trackedFrameCount}${totalFrameCount ? `/${totalFrameCount}` : ""}`
 			: null,
-		keyframeCount > 0 ? `${keyframeCount} 个关键帧` : null,
-		correctedFrameCount > 0 ? `修正 ${correctedFrameCount} 帧` : null,
+		keyframeCount > 0 ? `Keyframes: ${keyframeCount}` : null,
+		correctedFrameCount > 0 ? `Corrected frames: ${correctedFrameCount}` : null,
 	]
 		.filter(Boolean)
 		.join(" · ");
@@ -79,7 +79,7 @@ export function MediaMaskTrackingControls({
 			data-testid="mask-tracking-controls"
 		>
 			<div className="flex items-center justify-between gap-2">
-				<PropertyItemLabel>跟踪</PropertyItemLabel>
+				<PropertyItemLabel>Tracking</PropertyItemLabel>
 				{status ? (
 					<div className="flex min-w-0 items-center gap-1 text-[10px] text-muted-foreground">
 						<status.Icon className={`size-3 ${status.className ?? ""}`} />
@@ -91,7 +91,7 @@ export function MediaMaskTrackingControls({
 				<div
 					className="h-1 overflow-hidden rounded-full bg-muted"
 					data-testid="mask-tracking-progress"
-					aria-label={`跟踪进度 ${Math.round(progress)}%`}
+					aria-label={`Tracking progress ${Math.round(progress)}%`}
 				>
 					<div
 						className="h-full rounded-full bg-primary transition-[width]"
@@ -101,7 +101,7 @@ export function MediaMaskTrackingControls({
 			) : null}
 			<div className="grid grid-cols-3 gap-1.5">
 				<MaskIconButton
-					label="向前跟踪"
+					label="Track forward"
 					disabled={!onTrack || processing || paused}
 					active={mask.tracking?.direction === "backward"}
 					onClick={() => onTrack?.("backward")}
@@ -109,7 +109,7 @@ export function MediaMaskTrackingControls({
 					<StepBack className="size-4" />
 				</MaskIconButton>
 				<MaskIconButton
-					label="双向跟踪"
+					label="Track both directions"
 					disabled={!onTrack || processing || paused}
 					active={mask.tracking?.direction === "both"}
 					onClick={() => onTrack?.("both")}
@@ -117,7 +117,7 @@ export function MediaMaskTrackingControls({
 					<ArrowLeftRight className="size-4" />
 				</MaskIconButton>
 				<MaskIconButton
-					label="向后跟踪"
+					label="Track forward"
 					disabled={!onTrack || processing || paused}
 					active={mask.tracking?.direction === "forward"}
 					onClick={() => onTrack?.("forward")}
@@ -127,7 +127,7 @@ export function MediaMaskTrackingControls({
 			</div>
 			<div className="grid grid-cols-3 gap-1.5">
 				<MaskIconButton
-					label={paused ? "继续跟踪" : "暂停跟踪"}
+					label={paused ? "Resume tracking" : "Pause tracking"}
 					disabled={paused ? !onResume : !onPause || !processing}
 					onClick={() => {
 						void (paused ? onResume?.() : onPause?.());
@@ -136,14 +136,14 @@ export function MediaMaskTrackingControls({
 					{paused ? <Play className="size-4" /> : <Pause className="size-4" />}
 				</MaskIconButton>
 				<MaskIconButton
-					label="重新分析"
+					label="Analyze again"
 					disabled={!onTrack || processing}
 					onClick={() => onTrack?.(lastDirection)}
 				>
 					<RotateCcw className="size-4" />
 				</MaskIconButton>
 				<MaskIconButton
-					label="修正当前帧"
+					label="Correct current frame"
 					disabled={!onFixFrame || processing}
 					onClick={() => onFixFrame?.()}
 					active={correctedFrameCount > 0}

@@ -82,7 +82,7 @@ function parseFrameRate({ value }: { value: string }): number {
 		denominator <= 0 ||
 		numerator <= 0
 	) {
-		throw new Error(`无法读取视频帧率：${value}`);
+		throw new Error(`Could not read the video frame rate: ${value}`);
 	}
 	return numerator / denominator;
 }
@@ -119,7 +119,9 @@ async function probeVideo({
 		}
 	).streams?.[0];
 	if (!stream?.avg_frame_rate) {
-		throw new Error(`没有可补帧的视频流：${sourcePath}`);
+		throw new Error(
+			`No video stream available for frame interpolation: ${sourcePath}`
+		);
 	}
 	const known = (value: string | undefined) =>
 		value && value !== "unknown" ? value : null;
@@ -220,7 +222,9 @@ export async function prepareNeuralInterpolation({
 	});
 	const sourceFrames = await countFrames({ directory: inputDir });
 	if (sourceFrames < 2) {
-		throw new Error(`神经补帧需要至少两帧，实际解出 ${sourceFrames} 帧`);
+		throw new Error(
+			`Neural frame interpolation needs at least two frames, but frames decoded: ${sourceFrames}`
+		);
 	}
 	onProgress?.(0.25);
 	if (requiredFrames <= sourceFrames) return null;

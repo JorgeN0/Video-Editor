@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16564,
-			"checksumSha256": "910ade871c0844fa38e024de9fa9f53e0660bb52f38e68ac18baf9f16beacbd0",
+			"byteSize": 14784,
+			"checksumSha256": "bea5292f78feb0af9030149c2cc1af5f4425a64e7906f40497948d71dea0d608",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/soft-card@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2384,
-			"checksumSha256": "4aa3c1923eb74d86366fd9da119e5c79d4e9ad4ea141d5132ee65bdb3b36476e",
+			"byteSize": 2334,
+			"checksumSha256": "cc502482f90888d9e0694e50ede6996a3962b0ddc45fb4a56608be61dff88f50",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,27 +44,25 @@
 		},
 		"definition": {
 			"id": "downloaded-soft-card",
-			"name": "已下载柔卡",
+			"name": "Soft card",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "soft-card",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "highlight",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"soft-card",
-				"柔卡",
+				"Soft card",
 				"柔和",
 				"卡片",
 				"清新",
 				"soft",
 				"downloaded-soft-card",
-				"已下载柔卡",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-mine-downloaded-soft-card",
 				"packageId": "text-mine-downloaded",
@@ -95,8 +93,8 @@
 		"template": {
 			"id": "downloaded-soft-card",
 			"type": "text",
-			"name": "已下载柔卡",
-			"content": "已下载",
+			"name": "Soft card",
+			"content": "Downloaded",
 			"fontSize": 60,
 			"fontFamily": "Arial",
 			"color": "#052e16",

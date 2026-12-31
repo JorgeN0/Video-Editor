@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 14874,
-			"checksumSha256": "ecfc0e1acd9932d0e50ed4eac29905cf295d9291c926a39be03a2146894e6766",
+			"byteSize": 12642,
+			"checksumSha256": "ad428bdaa6b9c0007b925303b499d099c86b9fcb099dbf9611ce849f84a03eb7",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-list-template/glass@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6307,
-			"checksumSha256": "5be82f5126d50909bb511e9fb1794d2aa70da721a4cebc9bc7912347afed351a",
+			"byteSize": 6314,
+			"checksumSha256": "4d50d40b08bbaa0a5b9a35a04a3b18d81ee0f9bf44b32a09ac74fdec7cb08759",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,32 +44,34 @@
 		},
 		"definition": {
 			"id": "list-template-glass",
-			"name": "列表模板玻璃",
+			"name": "List templatesGlass",
 			"category": "list-template",
 			"groupId": "templates",
 			"variantId": "glass",
-			"content": "检查清单",
+			"content": "Checklist",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"list-template",
-				"列表模板",
-				"清单",
-				"第一步",
-				"三点总结",
-				"检查清单",
-				"方法列表",
+				"List templates",
+				"List",
+				"Step one",
+				"Three takeaways",
+				"Checklist",
+				"Method list",
 				"list",
+				"列表模板",
 				"步骤",
+				"清单",
 				"glass",
+				"Glass",
 				"玻璃",
 				"透明",
 				"冰感",
 				"list-template-glass",
-				"列表模板玻璃",
+				"List templatesGlass",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-list-template-glass",
 				"packageId": "text-templates-list-template",
@@ -99,8 +101,8 @@
 		"template": {
 			"id": "list-template-glass",
 			"type": "text",
-			"name": "列表模板玻璃",
-			"content": "检查清单",
+			"name": "List templatesGlass",
+			"content": "Checklist",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#dcfce7",
@@ -144,34 +146,34 @@
 		},
 		"templatePack": {
 			"id": "pack-list-template-glass",
-			"name": "列表模板玻璃 pack",
+			"name": "List templatesGlass pack",
 			"category": "list-template",
 			"copySlots": [
 				{
-					"defaultContent": "检查清单",
+					"defaultContent": "Checklist",
 					"elementIndex": 0,
 					"id": "title",
-					"label": "标题"
+					"label": "Title"
 				},
 				{
-					"defaultContent": "01 关键动作",
+					"defaultContent": "01 Key action",
 					"elementIndex": 1,
 					"id": "item-1",
-					"label": "条目 1"
+					"label": "Item 1"
 				},
 				{
-					"defaultContent": "02 避坑提醒",
+					"defaultContent": "02 Pitfall alert",
 					"elementIndex": 2,
 					"id": "item-2",
-					"label": "条目 2"
+					"label": "Item 2"
 				}
 			],
 			"elements": [
 				{
 					"id": "list-template-glass",
 					"type": "text",
-					"name": "列表模板玻璃 Header",
-					"content": "检查清单",
+					"name": "List templatesGlass Header",
+					"content": "Checklist",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#dcfce7",
@@ -216,8 +218,8 @@
 				{
 					"id": "list-template-glass",
 					"type": "text",
-					"name": "列表模板玻璃 Item 1",
-					"content": "01 关键动作",
+					"name": "List templatesGlass Item 1",
+					"content": "01 Key action",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#dcfce7",
@@ -262,8 +264,8 @@
 				{
 					"id": "list-template-glass",
 					"type": "text",
-					"name": "列表模板玻璃 Item 2",
-					"content": "02 避坑提醒",
+					"name": "List templatesGlass Item 2",
+					"content": "02 Pitfall alert",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#dcfce7",

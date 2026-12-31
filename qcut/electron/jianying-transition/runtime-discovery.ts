@@ -234,7 +234,8 @@ async function selectRuntimeRoot({
 	if (usableRoots.length === 0) {
 		return {
 			runtimeRootPath: null,
-			error: "未找到包含完整 Frameworks 和 Lumi 资源的剪映本机运行时。",
+			error:
+				"No local JianYing runtime with complete Frameworks and Lumi resources was found.",
 		};
 	}
 	if (!bridgePath) return { runtimeRootPath: usableRoots[0] ?? null };
@@ -251,7 +252,9 @@ async function selectRuntimeRoot({
 		.join("；");
 	return {
 		runtimeRootPath: null,
-		error: details || "本机剪映运行时与当前 Offcut bridge ABI 不兼容。",
+		error:
+			details ||
+			"The local JianYing runtime is not compatible with the current Offcut bridge ABI.",
 	};
 }
 
@@ -456,7 +459,8 @@ export function buildJianyingRuntimeStatus({
 			runtimeKind: transition.runtimeKind,
 			...(isAiGeneration
 				? {
-						reason: "此效果需要 Offcut AI 首尾帧生成，不使用本机双输入转场桥。",
+						reason:
+							"This effect requires Offcut AI first-and-last-frame generation and does not use the local two-input transition bridge.",
 					}
 				: {}),
 		};
@@ -477,21 +481,22 @@ export function buildJianyingRuntimeStatus({
 		return {
 			...base,
 			state: "unsupported-platform",
-			message: "剪映本机转场运行时目前仅支持 macOS。",
+			message:
+				"The local JianYing transition runtime currently supports only macOS.",
 		};
 	}
 	if (!appBundlePath && !runtimeRootPath) {
 		return {
 			...base,
 			state: "app-missing",
-			message: "未找到可用的剪映专业版安装。",
+			message: "No usable JianYing Pro installation was found.",
 		};
 	}
 	if (!bridgePath) {
 		return {
 			...base,
 			state: "bridge-missing",
-			message: "Offcut 本机转场桥未构建。",
+			message: "Offcut's local transition bridge is not built.",
 		};
 	}
 	if (!runtimeRootPath) {
@@ -499,20 +504,21 @@ export function buildJianyingRuntimeStatus({
 			...base,
 			state: "runtime-incompatible",
 			message:
-				runtimeError || "本机剪映运行时与当前 Offcut bridge ABI 不兼容。",
+				runtimeError ||
+				"The local JianYing runtime is not compatible with the current Offcut bridge ABI.",
 		};
 	}
 	if (availableCount < LOCAL_RENDER_TRANSITIONS.length) {
 		return {
 			...base,
 			state: "packages-missing",
-			message: `本机已找到 ${availableCount}/${LOCAL_RENDER_TRANSITIONS.length} 个可直接渲染的剪映转场包；另有 ${AI_GENERATION_TRANSITIONS.length} 个 AI 一镜到底效果。`,
+			message: `Found ${availableCount}/${LOCAL_RENDER_TRANSITIONS.length} JianYing transition packs on this PC that can be rendered directly, plus ${AI_GENERATION_TRANSITIONS.length} AI one-take effect(s).`,
 		};
 	}
 	return {
 		...base,
 		state: "ready",
-		message: `${availableCount} 个剪映本机转场可用；${AI_GENERATION_TRANSITIONS.length} 个 AI 一镜到底效果需使用首尾帧生成。`,
+		message: `Local JianYing transitions available: ${availableCount}. AI one-take effects that require first-and-last-frame generation: ${AI_GENERATION_TRANSITIONS.length}.`,
 	};
 }
 

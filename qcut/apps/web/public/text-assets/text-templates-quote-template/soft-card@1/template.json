@@ -15,35 +15,35 @@
 	},
 	"definition": {
 		"id": "quote-template-soft-card",
-		"name": "引用模板柔卡",
+		"name": "Quote templatesSoft card",
 		"category": "quote-template",
 		"groupId": "templates",
 		"variantId": "soft-card",
-		"content": "用户原话",
+		"content": "In the user's words",
 		"stylePresetId": "highlight",
 		"keywords": [
 			"quote-template",
-			"引用模板",
-			"引用",
-			"金句摘录",
-			"用户原话",
-			"一句话总结",
-			"观点引用",
+			"Quote templates",
+			"Quote",
+			"Memorable quote",
+			"In the user's words",
+			"One-line summary",
+			"Quoted opinion",
 			"quote",
+			"引用模板",
 			"金句",
 			"摘录",
 			"soft-card",
-			"柔卡",
+			"Soft card",
 			"柔和",
 			"卡片",
 			"清新",
 			"soft",
 			"quote-template-soft-card",
-			"引用模板柔卡",
+			"Quote templatesSoft card",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-templates-quote-template-soft-card",
 			"packageId": "text-templates-quote-template",
@@ -74,8 +74,8 @@
 	"template": {
 		"id": "quote-template-soft-card",
 		"type": "text",
-		"name": "引用模板柔卡",
-		"content": "用户原话",
+		"name": "Quote templatesSoft card",
+		"content": "In the user's words",
 		"fontSize": 60,
 		"fontFamily": "Arial",
 		"color": "#431407",
@@ -119,27 +119,27 @@
 	},
 	"templatePack": {
 		"id": "pack-quote-template-soft-card",
-		"name": "引用模板柔卡 pack",
+		"name": "Quote templatesSoft card pack",
 		"category": "quote-template",
 		"copySlots": [
 			{
-				"defaultContent": "用户原话",
+				"defaultContent": "In the user's words",
 				"elementIndex": 1,
 				"id": "quote",
-				"label": "引用正文"
+				"label": "Quote text"
 			},
 			{
-				"defaultContent": "— 观点摘录",
+				"defaultContent": "— Key quotes",
 				"elementIndex": 2,
 				"id": "attribution",
-				"label": "出处"
+				"label": "Source"
 			}
 		],
 		"elements": [
 			{
 				"id": "quote-template-soft-card",
 				"type": "text",
-				"name": "引用模板柔卡 Quote Mark",
+				"name": "Quote templatesSoft card Quote Mark",
 				"content": "“",
 				"fontSize": 92,
 				"fontFamily": "Arial",
@@ -185,8 +185,8 @@
 			{
 				"id": "quote-template-soft-card",
 				"type": "text",
-				"name": "引用模板柔卡 Quote",
-				"content": "用户原话",
+				"name": "Quote templatesSoft card Quote",
+				"content": "In the user's words",
 				"fontSize": 52,
 				"fontFamily": "Arial",
 				"color": "#431407",
@@ -231,8 +231,8 @@
 			{
 				"id": "quote-template-soft-card",
 				"type": "text",
-				"name": "引用模板柔卡 Attribution",
-				"content": "— 观点摘录",
+				"name": "Quote templatesSoft card Attribution",
+				"content": "— Key quotes",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "rgba(255,255,255,0.82)",

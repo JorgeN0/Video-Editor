@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,7 @@ export function JianyingFilterLabControls({
 	onIntensityChange: ({ value }: { value: number }) => void;
 	onIntensityCommit: () => void;
 }) {
+	const showName = usePresetName();
 	return (
 		<div
 			className="space-y-2 rounded-md border border-border/60 bg-foreground/[0.025] p-2"
@@ -26,18 +28,18 @@ export function JianyingFilterLabControls({
 			<div className="flex items-center gap-2">
 				<span
 					className="min-w-0 flex-1 truncate text-xs font-medium"
-					title={effect.name}
+					title={showName(effect.name)}
 				>
-					{effect.name}
+					{showName(effect.name)}
 				</span>
 				<div
 					className="grid w-[116px] grid-cols-2 rounded-sm bg-foreground/8 p-0.5"
 					role="group"
-					aria-label="原图与滤镜对比"
+					aria-label="Original and filter comparison"
 				>
 					{[
-						{ enabled: false, label: "A 原图" },
-						{ enabled: true, label: "B 滤镜" },
+						{ enabled: false, label: "A Original" },
+						{ enabled: true, label: "B Filter" },
 					].map((option) => (
 						<button
 							key={option.label}
@@ -61,7 +63,7 @@ export function JianyingFilterLabControls({
 			</div>
 			<div className="flex items-center gap-2">
 				<span className="w-8 shrink-0 text-[10px] text-muted-foreground">
-					强度
+					Intensity
 				</span>
 				<Slider
 					className="min-w-0 flex-1"
@@ -70,7 +72,7 @@ export function JianyingFilterLabControls({
 					max={100}
 					step={1}
 					disabled={!effect.enabled}
-					aria-label="剪映滤镜强度"
+					aria-label="JianYing filter strength"
 					onValueChange={([value]) => onIntensityChange({ value })}
 					onValueCommit={onIntensityCommit}
 				/>

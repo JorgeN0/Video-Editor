@@ -1,5 +1,6 @@
 "use client";
 
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { AlertCircle, Loader2 } from "lucide-react";
 import type { StickerReferenceUsageMetadata } from "@/lib/stickers/local-sticker-reference";
 import type { StickerLabCatalog } from "@/lib/stickers/local-sticker-manifest";
@@ -79,6 +80,7 @@ export function LocalStickerReferencePanel({
 	privateCategories?: readonly PrivateStickerCategoryView[];
 	selection?: StickerLabSelection | null;
 }) {
+	const showName = usePresetName();
 	const publicCategories = catalog?.categories ?? [];
 	const resolvedSelection = resolveStickerLabSelection({
 		privateCategories,
@@ -103,7 +105,8 @@ export function LocalStickerReferencePanel({
 					className="mx-2 mt-2 shrink-0 rounded border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[10px] font-medium leading-snug text-amber-100/90"
 					data-testid="sticker-lab-reference-policy"
 				>
-					可导出本地成片 · 原素材及工程包禁止导出、禁止二次分发
+					Local video export allowed · Exporting or redistributing source media
+					and project packages is prohibited
 				</div>
 			) : null}
 			{localReferenceError ? (
@@ -112,14 +115,15 @@ export function LocalStickerReferencePanel({
 					data-testid="sticker-lab-local-reference-error"
 					role="alert"
 				>
-					本地参照库无法读取：{localReferenceError}
+					Could not read the local reference library: {localReferenceError}
 				</div>
 			) : localReferenceWarningCount > 0 ? (
 				<div
 					className="mx-2 mt-2 shrink-0 rounded border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[10px] leading-snug text-amber-200/90"
 					data-testid="sticker-lab-local-reference-warning"
 				>
-					{localReferenceWarningCount} 个本地参照批次或条目未能载入
+					Local reference batches or entries not loaded:{" "}
+					{localReferenceWarningCount}
 				</div>
 			) : null}
 			{/* Public-catalog loading and errors must not mask the private
@@ -130,7 +134,7 @@ export function LocalStickerReferencePanel({
 					data-testid="local-sticker-catalog-loading"
 				>
 					<Loader2 className="size-4 animate-spin" aria-hidden="true" />
-					<span>正在读取贴纸实验目录</span>
+					<span>Reading Sticker Lab catalog</span>
 				</div>
 			) : error && !isPrivateSelection ? (
 				<div
@@ -145,14 +149,14 @@ export function LocalStickerReferencePanel({
 					<div className="flex h-9 shrink-0 items-center justify-between border-b border-border/40 px-3">
 						<div className="flex min-w-0 items-baseline gap-2">
 							<span className="text-[11px] font-medium">
-								{selectedCategory.label}
+								{showName(selectedCategory.label)}
 							</span>
 							<span className="truncate text-[10px] text-muted-foreground">
 								{selectedCategory.sourcePanel}
 							</span>
 						</div>
 						<span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
-							{selectedCategory.items.length} 个贴纸
+							{selectedCategory.items.length} stickers
 						</span>
 					</div>
 					<div className="min-h-0 flex-1 overflow-y-auto p-2">
@@ -172,7 +176,7 @@ export function LocalStickerReferencePanel({
 				</>
 			) : (
 				<div className="flex min-h-0 flex-1 items-center justify-center text-xs text-muted-foreground">
-					暂无实验贴纸
+					No experimental stickers
 				</div>
 			)}
 		</div>

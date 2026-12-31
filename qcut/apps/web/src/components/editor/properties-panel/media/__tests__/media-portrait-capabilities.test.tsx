@@ -106,16 +106,19 @@ function Harness({
 }
 
 function openBody() {
-	fireEvent.mouseDown(screen.getByRole("tab", { name: "美体" }), {
+	fireEvent.mouseDown(screen.getByRole("tab", { name: "Body shaping" }), {
 		button: 0,
 		ctrlKey: false,
 	});
 }
 
 function chooseEngine({ name }: { name: string }) {
-	fireEvent.keyDown(screen.getByRole("combobox", { name: "美颜处理引擎" }), {
-		key: "ArrowDown",
-	});
+	fireEvent.keyDown(
+		screen.getByRole("combobox", { name: "Face retouch processing engine" }),
+		{
+			key: "ArrowDown",
+		}
+	);
 	fireEvent.keyDown(screen.getByRole("option", { name }), { key: "Enter" });
 }
 
@@ -135,15 +138,20 @@ describe("desktop portrait engine capabilities", () => {
 			).toBeNull()
 		);
 		fireEvent.keyDown(
-			screen.getByRole("combobox", { name: "美体视频计算方式" }),
+			screen.getByRole("combobox", {
+				name: "Video body shaping compute method",
+			}),
 			{ key: "ArrowDown" }
 		);
 		expect(
-			screen.getByRole("option", { name: "原生调度 CoreML" })
+			screen.getByRole("option", { name: "Native-scheduled CoreML" })
 		).not.toHaveAttribute("aria-disabled", "true");
-		fireEvent.keyDown(screen.getByRole("option", { name: "原生调度 CoreML" }), {
-			key: "Enter",
-		});
+		fireEvent.keyDown(
+			screen.getByRole("option", { name: "Native-scheduled CoreML" }),
+			{
+				key: "Enter",
+			}
+		);
 		expect(screen.getByTestId("stored-adjustments")).toHaveTextContent(
 			'"bodyVideoProfile":"swing-coreml-v1"'
 		);
@@ -166,24 +174,26 @@ describe("desktop portrait engine capabilities", () => {
 		render(<Harness />);
 		openBody();
 		await waitFor(() =>
-			expect(screen.getByLabelText("长腿数值")).toBeEnabled()
+			expect(screen.getByLabelText("长腿 value")).toBeEnabled()
 		);
-		expect(screen.getByLabelText("瘦腰数值")).toBeDisabled();
+		expect(screen.getByLabelText("瘦腰 value")).toBeDisabled();
 		expect(screen.getByTestId("portrait-body-scope")).toHaveTextContent(
-			"首个检测人物"
+			"first detected person"
 		);
 		expect(screen.getByTestId("portrait-body-scope")).not.toHaveTextContent(
-			"全部人物"
+			"All people"
 		);
-		fireEvent.change(screen.getByLabelText("长腿数值"), {
+		fireEvent.change(screen.getByLabelText("长腿 value"), {
 			target: { value: "40" },
 		});
-		fireEvent.blur(screen.getByLabelText("长腿数值"));
+		fireEvent.blur(screen.getByLabelText("长腿 value"));
 		expect(screen.getByTestId("stored-adjustments")).toHaveTextContent(
 			'"body_adjust_StretchLeg":40'
 		);
-		fireEvent.click(screen.getByRole("button", { name: "手动美体" }));
-		for (const name of ["拉长", "瘦身瘦腿", "放大缩小"])
+		fireEvent.click(
+			screen.getByRole("button", { name: "Manual body shaping" })
+		);
+		for (const name of ["Lengthen", "Slim body and legs", "Pulse scale"])
 			expect(screen.getByRole("button", { name })).toBeEnabled();
 		expect(usePortraitManualBodyStore.getState().active).toBe(true);
 		expect(inspectIndependent).toHaveBeenCalledOnce();
@@ -199,12 +209,14 @@ describe("desktop portrait engine capabilities", () => {
 		render(<Harness />);
 		openBody();
 		await waitFor(() =>
-			expect(screen.getByLabelText("瘦腰数值")).toBeEnabled()
+			expect(screen.getByLabelText("瘦腰 value")).toBeEnabled()
 		);
-		expect(screen.getByLabelText("长腿数值")).toBeDisabled();
-		fireEvent.click(screen.getByRole("button", { name: "手动美体" }));
-		expect(screen.getByRole("button", { name: "拉长" })).toBeDisabled();
-		expect(screen.getByRole("button", { name: "放大缩小" })).toHaveAttribute(
+		expect(screen.getByLabelText("长腿 value")).toBeDisabled();
+		fireEvent.click(
+			screen.getByRole("button", { name: "Manual body shaping" })
+		);
+		expect(screen.getByRole("button", { name: "Lengthen" })).toBeDisabled();
+		expect(screen.getByRole("button", { name: "Pulse scale" })).toHaveAttribute(
 			"aria-pressed",
 			"true"
 		);
@@ -216,11 +228,13 @@ describe("desktop portrait engine capabilities", () => {
 		render(<Harness />);
 		openBody();
 		await waitFor(() =>
-			expect(screen.getByLabelText("长腿数值")).toBeEnabled()
+			expect(screen.getByLabelText("长腿 value")).toBeEnabled()
 		);
-		expect(screen.getByLabelText("瘦腰数值")).toBeDisabled();
-		fireEvent.click(screen.getByRole("button", { name: "手动美体" }));
-		for (const name of ["拉长", "瘦身瘦腿", "放大缩小"])
+		expect(screen.getByLabelText("瘦腰 value")).toBeDisabled();
+		fireEvent.click(
+			screen.getByRole("button", { name: "Manual body shaping" })
+		);
+		for (const name of ["Lengthen", "Slim body and legs", "Pulse scale"])
 			expect(screen.getByRole("button", { name })).toBeDisabled();
 		expect(usePortraitManualBodyStore.getState().active).toBe(false);
 	});
@@ -229,34 +243,34 @@ describe("desktop portrait engine capabilities", () => {
 		render(<Harness engine="native" />);
 		openBody();
 		await waitFor(() =>
-			expect(screen.getByLabelText("瘦腰数值")).toBeEnabled()
+			expect(screen.getByLabelText("瘦腰 value")).toBeEnabled()
 		);
 		expect(inspectIndependent).not.toHaveBeenCalled();
-		fireEvent.change(screen.getByLabelText("瘦腰数值"), {
+		fireEvent.change(screen.getByLabelText("瘦腰 value"), {
 			target: { value: "30" },
 		});
-		fireEvent.blur(screen.getByLabelText("瘦腰数值"));
-		chooseEngine({ name: "自研" });
+		fireEvent.blur(screen.getByLabelText("瘦腰 value"));
+		chooseEngine({ name: "Offcut" });
 		await waitFor(() =>
-			expect(screen.getByLabelText("长腿数值")).toBeEnabled()
+			expect(screen.getByLabelText("长腿 value")).toBeEnabled()
 		);
-		expect(screen.getByLabelText("瘦腰数值")).toBeDisabled();
-		expect(screen.getByLabelText("瘦腰数值")).toHaveValue("30");
+		expect(screen.getByLabelText("瘦腰 value")).toBeDisabled();
+		expect(screen.getByLabelText("瘦腰 value")).toHaveValue("30");
 		expect(screen.getByTestId("portrait-engine-issue")).toHaveTextContent(
 			"瘦腰"
 		);
 		fireEvent.click(
 			within(screen.getByTestId("portrait-section-body")).getByLabelText(
-				"重置本组"
+				"Reset this group"
 			)
 		);
 		expect(screen.queryByTestId("portrait-engine-issue")).toBeNull();
-		chooseEngine({ name: "原生" });
+		chooseEngine({ name: "Native" });
 		await waitFor(() =>
-			expect(screen.getByLabelText("瘦腰数值")).toBeEnabled()
+			expect(screen.getByLabelText("瘦腰 value")).toBeEnabled()
 		);
 		expect(screen.getByTestId("portrait-body-scope")).toHaveTextContent(
-			"全部人物"
+			"All people"
 		);
 	});
 
@@ -273,11 +287,17 @@ describe("desktop portrait engine capabilities", () => {
 				"missing body assets"
 			)
 		);
-		expect(screen.getByLabelText("长腿数值")).toBeDisabled();
-		fireEvent.click(screen.getByRole("button", { name: "手动美体" }));
-		expect(screen.getByRole("button", { name: "拉长" })).toBeDisabled();
+		expect(screen.getByLabelText("长腿 value")).toBeDisabled();
+		fireEvent.click(
+			screen.getByRole("button", { name: "Manual body shaping" })
+		);
+		expect(screen.getByRole("button", { name: "Lengthen" })).toBeDisabled();
 		expect(usePortraitManualBodyStore.getState().active).toBe(false);
-		fireEvent.click(screen.getByRole("switch", { name: "启用自研美颜美体" }));
+		fireEvent.click(
+			screen.getByRole("switch", {
+				name: "Enable Offcut face retouch and body shaping",
+			})
+		);
 		expect(screen.getByTestId("stored-adjustments")).toHaveTextContent(
 			'"enabled":false'
 		);
@@ -296,18 +316,20 @@ describe("desktop portrait engine capabilities", () => {
 				"放大缩小"
 			)
 		);
-		fireEvent.click(screen.getByRole("button", { name: "手动美体" }));
-		expect(screen.getByRole("button", { name: "放大缩小" })).toHaveAttribute(
+		fireEvent.click(
+			screen.getByRole("button", { name: "Manual body shaping" })
+		);
+		expect(screen.getByRole("button", { name: "Pulse scale" })).toHaveAttribute(
 			"aria-pressed",
 			"true"
 		);
 		expect(usePortraitManualBodyStore.getState().active).toBe(false);
-		fireEvent.click(screen.getByRole("button", { name: "重置当前工具" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset current tool" }));
 		expect(screen.queryByTestId("portrait-engine-issue")).toBeNull();
 		expect(screen.getByTestId("stored-adjustments")).not.toHaveTextContent(
 			'"manualBody"'
 		);
-		expect(screen.getByRole("button", { name: "放大缩小" })).toBeDisabled();
+		expect(screen.getByRole("button", { name: "Pulse scale" })).toBeDisabled();
 	});
 
 	it("keeps native package gates and deactivates a manual overlay after switching engines", async () => {
@@ -316,15 +338,17 @@ describe("desktop portrait engine capabilities", () => {
 		openBody();
 		await waitFor(() => expect(inspectNative).toHaveBeenCalledOnce());
 		expect(inspectIndependent).not.toHaveBeenCalled();
-		expect(screen.getByLabelText("长腿数值")).toBeDisabled();
-		chooseEngine({ name: "自研" });
+		expect(screen.getByLabelText("长腿 value")).toBeDisabled();
+		chooseEngine({ name: "Offcut" });
 		await waitFor(() =>
-			expect(screen.getByLabelText("长腿数值")).toBeEnabled()
+			expect(screen.getByLabelText("长腿 value")).toBeEnabled()
 		);
-		fireEvent.click(screen.getByRole("button", { name: "手动美体" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Manual body shaping" })
+		);
 		expect(usePortraitManualBodyStore.getState().active).toBe(true);
-		chooseEngine({ name: "原生" });
-		expect(screen.getByRole("button", { name: "拉长" })).toBeDisabled();
+		chooseEngine({ name: "Native" });
+		expect(screen.getByRole("button", { name: "Lengthen" })).toBeDisabled();
 		expect(usePortraitManualBodyStore.getState().active).toBe(false);
 	});
 });

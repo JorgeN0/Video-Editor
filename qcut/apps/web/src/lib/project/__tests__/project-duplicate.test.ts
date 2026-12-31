@@ -34,22 +34,22 @@ const project = {
 } as unknown as TProject;
 
 describe("duplicateProjectName", () => {
-	it("appends 副本 and numbers further copies", () => {
+	it("appends (copy) and numbers further copies", () => {
 		expect(
 			duplicateProjectName({ name: "门的计划", existingNames: ["门的计划"] })
-		).toBe("门的计划（副本）");
+		).toBe("门的计划 (copy)");
 		expect(
 			duplicateProjectName({
-				name: "门的计划（副本）",
-				existingNames: ["门的计划", "门的计划（副本）"],
+				name: "门的计划 (copy)",
+				existingNames: ["门的计划", "门的计划 (copy)"],
 			})
-		).toBe("门的计划（副本 2）");
+		).toBe("门的计划 (copy 2)");
 		expect(
 			duplicateProjectName({
 				name: "门的计划",
-				existingNames: ["门的计划（副本）", "门的计划（副本 2）"],
+				existingNames: ["门的计划 (copy)", "门的计划 (copy 2)"],
 			})
-		).toBe("门的计划（副本 3）");
+		).toBe("门的计划 (copy 3)");
 	});
 });
 

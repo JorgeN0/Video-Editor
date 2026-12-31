@@ -338,7 +338,8 @@ export function PropertiesPanel() {
 									})()
 								) : (
 									<div className="py-8 text-center text-xs text-muted-foreground">
-										已选择 {resolvedSelections.length} 个不同类型的片段
+										Selected clips of different types:{" "}
+										{resolvedSelections.length}
 									</div>
 								)}
 								{showScreenRecordingPanel ? <ScreenRecordingPanel /> : null}

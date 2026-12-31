@@ -20,7 +20,7 @@ const temporaryDirectories: string[] = [];
 function createOverlay(): JianyingTextOverlay {
 	return {
 		id: "jianying-title",
-		content: "花字",
+		content: "Fancy text",
 		reference: {
 			schemaVersion: 1,
 			source: "jianying-cache",
@@ -89,7 +89,7 @@ describe("Claude export original Jianying text raster pass", () => {
 
 		expect(renderJianyingText).toHaveBeenCalledWith({
 			request: expect.objectContaining({
-				content: "花字",
+				content: "Fancy text",
 				fontSize: 96,
 				canvasWidth: 3840,
 				canvasHeight: 2160,

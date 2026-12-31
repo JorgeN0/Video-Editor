@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 21100,
-			"checksumSha256": "973242f1d0011e2352268c4eab104720a6d8a14f383f0e6862409fd504c3eadf",
+			"byteSize": 17102,
+			"checksumSha256": "c4f4d8be1c77e56ade09d2d14428306bbc6517eb831eeb6a0c5fbcee6a66708a",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/cutout@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2263,
-			"checksumSha256": "fc46232a7865e37ca23d848a9f6af13ed384470c5d12c85014a1dd9ebba482f9",
+			"byteSize": 2257,
+			"checksumSha256": "df3b23d2ad6a2c7ef0cf366f73b2aa28d4b1a2298736b3676d0c9babef9a4ca0",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,7 +44,7 @@
 		},
 		"definition": {
 			"id": "basic-cutout",
-			"name": "基础文本剪纸",
+			"name": "Basic textPaper cut",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "cutout",
@@ -52,18 +52,18 @@
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"cutout",
+				"Paper cut",
 				"剪纸",
 				"贴边",
 				"层次",
 				"basic-cutout",
-				"基础文本剪纸",
+				"Basic textPaper cut",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-cutout",
 				"packageId": "text-new-text-basic",
@@ -91,7 +91,7 @@
 		"template": {
 			"id": "basic-cutout",
 			"type": "text",
-			"name": "基础文本剪纸",
+			"name": "Basic textPaper cut",
 			"content": "Default text",
 			"fontSize": 70,
 			"fontFamily": "Arial",

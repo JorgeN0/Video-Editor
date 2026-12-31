@@ -1,10 +1,4 @@
-import {
-	Brush,
-	Eraser,
-	MousePointer2,
-	Trash2,
-	Undo2,
-} from "lucide-react";
+import { Brush, Eraser, MousePointer2, Trash2, Undo2 } from "lucide-react";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -149,7 +143,7 @@ export function MediaCustomCutoutProperties({
 	};
 	return (
 		<ColorModuleSection
-			title="自定义抠像"
+			title="Custom cutout"
 			enabled={settings.enabled}
 			onEnabledChange={(enabled) => setEnabled({ enabled })}
 			onReset={reset}
@@ -166,19 +160,19 @@ export function MediaCustomCutoutProperties({
 					size="sm"
 					className="justify-start"
 				>
-					<ToggleGroupItem value="foreground" aria-label="保留区域画笔">
+					<ToggleGroupItem value="foreground" aria-label="Keep area brush">
 						<Brush className="size-3.5" />
 					</ToggleGroupItem>
-					<ToggleGroupItem value="background" aria-label="移除区域画笔">
+					<ToggleGroupItem value="background" aria-label="Remove area brush">
 						<Brush className="size-3.5 text-destructive" />
 					</ToggleGroupItem>
-					<ToggleGroupItem value="erase" aria-label="擦除笔画">
+					<ToggleGroupItem value="erase" aria-label="Erase strokes">
 						<Eraser className="size-3.5" />
 					</ToggleGroupItem>
 				</ToggleGroup>
 				<div className="flex items-center">
 					<ColorIconButton
-						label="撤销当前帧的上一笔"
+						label="Undo last stroke on current frame"
 						onClick={() => {
 							const lastIndex = settings.strokes
 								.map((stroke) => stroke.frame)
@@ -197,7 +191,7 @@ export function MediaCustomCutoutProperties({
 						<Undo2 className="size-3.5" />
 					</ColorIconButton>
 					<ColorIconButton
-						label="清空当前帧笔画"
+						label="Clear strokes on current frame"
 						onClick={() =>
 							updateStrokes({
 								strokes: settings.strokes.filter(
@@ -215,7 +209,7 @@ export function MediaCustomCutoutProperties({
 			</div>
 
 			<ColorNumberControl
-				label="画笔大小"
+				label="Brush size"
 				value={brushSize * 100}
 				min={1}
 				max={25}
@@ -227,8 +221,8 @@ export function MediaCustomCutoutProperties({
 			/>
 
 			<div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
-				<span>第 {currentFrame} 帧</span>
-				<span>{correctionFrames.length} 个修正帧</span>
+				<span>Frame {currentFrame}</span>
+				<span>Corrected frames: {correctionFrames.length}</span>
 			</div>
 
 			<Button
@@ -249,7 +243,7 @@ export function MediaCustomCutoutProperties({
 				) : (
 					<Brush className="size-4" />
 				)}
-				{editingThisClip ? "完成绘制" : "在画布上编辑"}
+				{editingThisClip ? "Finish drawing" : "Edit on canvas"}
 			</Button>
 
 			{settings.resultMaskId ? (
@@ -259,10 +253,9 @@ export function MediaCustomCutoutProperties({
 					className="w-full"
 					onClick={removeResult}
 				>
-					<Trash2 className="size-4" /> 移除生成结果
+					<Trash2 className="size-4" /> Remove generated result
 				</Button>
 			) : null}
-
 		</ColorModuleSection>
 	);
 }

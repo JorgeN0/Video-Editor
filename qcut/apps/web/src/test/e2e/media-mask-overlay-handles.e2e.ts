@@ -67,7 +67,7 @@ test.describe("Media mask canvas controls", () => {
 			.click();
 		await properties
 			.getByTestId("media-properties-visual-tabs")
-			.getByRole("tab", { name: "蒙版", exact: true })
+			.getByRole("tab", { name: "Mask", exact: true })
 			.click();
 
 		const maskEditor = properties.getByTestId("media-mask-properties");
@@ -188,8 +188,8 @@ test.describe("Media mask canvas controls", () => {
 		});
 
 		await maskEditor.getByRole("button", { name: "选择镜面蒙版" }).click();
-		await maskEditor.getByText("更多蒙版设置", { exact: true }).click();
-		await maskEditor.getByLabel("反选蒙版").click();
+		await maskEditor.getByText("More mask settings", { exact: true }).click();
+		await maskEditor.getByLabel("Invert mask").click();
 		await expect(overlay.getByTestId("media-mask-mirror-axis")).toBeVisible();
 		await expect(
 			overlay.getByTestId("media-mask-mirror-active-range")

@@ -15,33 +15,34 @@
 	},
 	"definition": {
 		"id": "headline-template-cutout",
-		"name": "标题模板剪纸",
+		"name": "Title templatesPaper cut",
 		"category": "headline-template",
 		"groupId": "templates",
 		"variantId": "cutout",
-		"content": "结论先说",
+		"content": "Conclusion first",
 		"stylePresetId": "blue-outline",
 		"keywords": [
 			"headline-template",
-			"标题模板",
-			"标题",
-			"三段式标题",
-			"核心观点",
-			"爆点标题",
-			"结论先说",
+			"Title templates",
+			"Title",
+			"Three-part title",
+			"Core idea",
+			"Viral title",
+			"Conclusion first",
 			"headline",
+			"标题模板",
 			"结构",
 			"开头",
 			"cutout",
+			"Paper cut",
 			"剪纸",
 			"贴边",
 			"层次",
 			"headline-template-cutout",
-			"标题模板剪纸",
+			"Title templatesPaper cut",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-headline-template-cutout",
 			"packageId": "text-templates-headline-template",
@@ -69,8 +70,8 @@
 	"template": {
 		"id": "headline-template-cutout",
 		"type": "text",
-		"name": "标题模板剪纸",
-		"content": "结论先说",
+		"name": "Title templatesPaper cut",
+		"content": "Conclusion first",
 		"fontSize": 70,
 		"fontFamily": "Arial",
 		"color": "#e2e8f0",
@@ -114,34 +115,34 @@
 	},
 	"templatePack": {
 		"id": "pack-headline-template-cutout",
-		"name": "标题模板剪纸 pack",
+		"name": "Title templatesPaper cut pack",
 		"category": "headline-template",
 		"copySlots": [
 			{
-				"defaultContent": "本期重点",
+				"defaultContent": "Key points today",
 				"elementIndex": 0,
 				"id": "kicker",
-				"label": "眉标题"
+				"label": "Eyebrow heading"
 			},
 			{
-				"defaultContent": "结论先说",
+				"defaultContent": "Conclusion first",
 				"elementIndex": 1,
 				"id": "headline",
-				"label": "主标题"
+				"label": "Main title"
 			},
 			{
-				"defaultContent": "三句话讲清楚",
+				"defaultContent": "Explained in three lines",
 				"elementIndex": 2,
 				"id": "subhead",
-				"label": "副标题"
+				"label": "Subtitle"
 			}
 		],
 		"elements": [
 			{
 				"id": "headline-template-cutout",
 				"type": "text",
-				"name": "标题模板剪纸 Kicker",
-				"content": "本期重点",
+				"name": "Title templatesPaper cut Kicker",
+				"content": "Key points today",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "#020617",
@@ -186,8 +187,8 @@
 			{
 				"id": "headline-template-cutout",
 				"type": "text",
-				"name": "标题模板剪纸 Headline",
-				"content": "结论先说",
+				"name": "Title templatesPaper cut Headline",
+				"content": "Conclusion first",
 				"fontSize": 70,
 				"fontFamily": "Arial",
 				"color": "#e2e8f0",
@@ -232,8 +233,8 @@
 			{
 				"id": "headline-template-cutout",
 				"type": "text",
-				"name": "标题模板剪纸 Subhead",
-				"content": "三句话讲清楚",
+				"name": "Title templatesPaper cut Subhead",
+				"content": "Explained in three lines",
 				"fontSize": 34,
 				"fontFamily": "Arial",
 				"color": "#e2e8f0",

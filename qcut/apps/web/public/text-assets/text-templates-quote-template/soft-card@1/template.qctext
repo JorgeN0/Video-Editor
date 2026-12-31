@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 8946,
-			"checksumSha256": "f07a585a640dd1730a29f978713eec5df997bafff023ac7a25203b4effbc9450",
+			"byteSize": 9750,
+			"checksumSha256": "7bf4dec05fb74359a130604a9259b5fdb114f88a67e6cd6db5d22699ead2640c",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/soft-card@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6336,
-			"checksumSha256": "a44db3f8be66ac3b4a3a874d383afc2c43c77ae63b4f74b981a125f049af3f62",
+			"byteSize": 6415,
+			"checksumSha256": "8269026ae50b7cb47467a30ba907522a43b2c9fbd82bb5051e94ace7940d51c7",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,35 +44,35 @@
 		},
 		"definition": {
 			"id": "quote-template-soft-card",
-			"name": "引用模板柔卡",
+			"name": "Quote templatesSoft card",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "soft-card",
-			"content": "用户原话",
+			"content": "In the user's words",
 			"stylePresetId": "highlight",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"soft-card",
-				"柔卡",
+				"Soft card",
 				"柔和",
 				"卡片",
 				"清新",
 				"soft",
 				"quote-template-soft-card",
-				"引用模板柔卡",
+				"Quote templatesSoft card",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-quote-template-soft-card",
 				"packageId": "text-templates-quote-template",
@@ -103,8 +103,8 @@
 		"template": {
 			"id": "quote-template-soft-card",
 			"type": "text",
-			"name": "引用模板柔卡",
-			"content": "用户原话",
+			"name": "Quote templatesSoft card",
+			"content": "In the user's words",
 			"fontSize": 60,
 			"fontFamily": "Arial",
 			"color": "#431407",
@@ -148,27 +148,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-soft-card",
-			"name": "引用模板柔卡 pack",
+			"name": "Quote templatesSoft card pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "用户原话",
+					"defaultContent": "In the user's words",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-soft-card",
 					"type": "text",
-					"name": "引用模板柔卡 Quote Mark",
+					"name": "Quote templatesSoft card Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -214,8 +214,8 @@
 				{
 					"id": "quote-template-soft-card",
 					"type": "text",
-					"name": "引用模板柔卡 Quote",
-					"content": "用户原话",
+					"name": "Quote templatesSoft card Quote",
+					"content": "In the user's words",
 					"fontSize": 52,
 					"fontFamily": "Arial",
 					"color": "#431407",
@@ -260,8 +260,8 @@
 				{
 					"id": "quote-template-soft-card",
 					"type": "text",
-					"name": "引用模板柔卡 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesSoft card Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

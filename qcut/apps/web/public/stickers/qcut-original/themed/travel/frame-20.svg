@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="white" stroke-width="34"/><rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="#06d6a0" stroke-width="17"/><path d="M 80 161 V 80 H 161 M 351 80 H 432 V 161 M 432 351 V 432 H 351 M 161 432 H 80 V 351" fill="none" stroke="#194d44" stroke-width="12" stroke-linecap="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#194d44" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">山顶视角</text>
+		<rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="white" stroke-width="34"/><rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="#06d6a0" stroke-width="17"/><path d="M 80 161 V 80 H 161 M 351 80 H 432 V 161 M 432 351 V 432 H 351 M 161 432 H 80 V 351" fill="none" stroke="#194d44" stroke-width="12" stroke-linecap="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#194d44" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="43" font-weight="900">Summit view</text>
 		<path d="M 354 79 L 465 38 L 421 142 L 395 103 L 354 79 Z" fill="#06d6a0" stroke="white" stroke-width="12" stroke-linejoin="round"/>
 			<path d="M 395 103 L 421 142" stroke="#194d44" stroke-width="7"/>
 		<g fill="#118ab2" stroke="white" stroke-width="7" stroke-linejoin="round">

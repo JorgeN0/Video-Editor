@@ -143,7 +143,7 @@ export async function exportPersonCutoutVideo({
 		});
 	}
 	throwIfAborted(signal);
-	onProgress?.({ progress: 0, status: "正在读取视频..." });
+	onProgress?.({ progress: 0, status: "Reading video..." });
 
 	const {
 		ALL_FORMATS,
@@ -166,9 +166,9 @@ export async function exportPersonCutoutVideo({
 
 	try {
 		const videoTrack = await input.getPrimaryVideoTrack();
-		if (!videoTrack) throw new Error("所选文件没有视频画面");
+		if (!videoTrack) throw new Error("The selected file has no video picture");
 		if (!(await videoTrack.canDecode())) {
-			throw new Error("这段视频暂时无法在本机解码");
+			throw new Error("This video cannot be decoded on this PC right now");
 		}
 
 		const width = videoTrack.displayWidth;
@@ -204,7 +204,7 @@ export async function exportPersonCutoutVideo({
 			}
 		}
 		if (!codec) {
-			throw new Error("本机暂时无法生成透明视频");
+			throw new Error("This PC cannot generate transparent video right now");
 		}
 
 		const outputCanvas = document.createElement("canvas");
@@ -214,7 +214,7 @@ export async function exportPersonCutoutVideo({
 		sourceCanvas.width = width;
 		sourceCanvas.height = height;
 		const sourceContext = sourceCanvas.getContext("2d");
-		if (!sourceContext) throw new Error("无法准备视频画面");
+		if (!sourceContext) throw new Error("Could not prepare the video frames");
 		const maskCanvas = document.createElement("canvas");
 
 		const target = new BufferTarget();
@@ -284,28 +284,28 @@ export async function exportPersonCutoutVideo({
 			);
 			throw new Error(
 				videoFailure
-					? `透明视频准备失败：${videoFailure.reason}`
-					: "本机暂不支持透明视频"
+					? `Could not prepare transparent video: ${videoFailure.reason}`
+					: "This PC does not support transparent video yet"
 			);
 		}
 
 		conversion.onProgress = (progress) => {
 			onProgress?.({
 				progress: Math.round(Math.min(0.98, progress) * 100),
-				status: `正在抠除背景... ${Math.round(progress * 100)}%`,
+				status: `Removing background... ${Math.round(progress * 100)}%`,
 			});
 		};
 		abortHandler = () => void conversion?.cancel();
 		signal?.addEventListener("abort", abortHandler, { once: true });
 
-		onProgress?.({ progress: 1, status: "正在加载人物抠像..." });
+		onProgress?.({ progress: 1, status: "Loading portrait cutout..." });
 		await conversion.execute();
 		throwIfAborted(signal);
 
 		if (!target.buffer) {
-			throw new Error("透明视频没有生成结果");
+			throw new Error("No transparent video was generated");
 		}
-		onProgress?.({ progress: 100, status: "人物抠像已完成" });
+		onProgress?.({ progress: 100, status: "Portrait cutout complete" });
 
 		return {
 			blob: new Blob([target.buffer], { type: "video/webm" }),

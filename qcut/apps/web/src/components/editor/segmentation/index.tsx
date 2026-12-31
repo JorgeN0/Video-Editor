@@ -40,7 +40,9 @@ export function SegmentationPanel() {
 			<div className="h-full flex flex-col gap-4 p-4">
 				<div className="flex items-center justify-center flex-1">
 					<div className="text-center">
-						<div className="text-red-500 mb-2">素材库加载失败</div>
+						<div className="text-red-500 mb-2">
+							Failed to load media library
+						</div>
 						<div className="text-sm text-muted-foreground">
 							{mediaStoreError.message}
 						</div>
@@ -56,7 +58,7 @@ export function SegmentationPanel() {
 				<div className="flex items-center justify-center flex-1">
 					<div className="flex items-center space-x-2">
 						<Loader2 className="h-4 w-4 animate-spin" />
-						<span>正在加载分割面板...</span>
+						<span>Loading segmentation panel...</span>
 					</div>
 				</div>
 			</div>

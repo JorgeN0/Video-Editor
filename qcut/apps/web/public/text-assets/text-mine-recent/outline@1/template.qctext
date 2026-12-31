@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16836,
-			"checksumSha256": "c23bc751b3f83365b1f8c766f3d485a3bfc5b66f01ca2d47c48a0933ce3c7f7a",
+			"byteSize": 15252,
+			"checksumSha256": "4e45a4cdb61f514394f2f02fe9b586e60e18addd1cfcf812385973d8fa96a80a",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-recent/outline@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2233,
-			"checksumSha256": "7a13fcfaf94b9210f24c3530576a96f77c48899c277f54fa9e492c4c0d70605a",
+			"byteSize": 2190,
+			"checksumSha256": "6ae7390ba67058a46adafc91e2a20631f081fbc4a23e419748ed9500fc7f2ca4",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "recent-outline",
-			"name": "最近使用描边",
+			"name": "RecentOutline",
 			"category": "recent",
 			"groupId": "mine",
 			"variantId": "outline",
-			"content": "最近",
+			"content": "Recent",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"recent",
-				"最近使用",
-				"最近",
+				"Recent",
 				"outline",
+				"Outline",
 				"描边",
 				"轮廓",
 				"stroke",
 				"recent-outline",
-				"最近使用描边",
+				"RecentOutline",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-recent-outline",
 				"packageId": "text-mine-recent",
@@ -91,8 +90,8 @@
 		"template": {
 			"id": "recent-outline",
 			"type": "text",
-			"name": "最近使用描边",
-			"content": "最近",
+			"name": "RecentOutline",
+			"content": "Recent",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#cffafe",

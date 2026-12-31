@@ -114,7 +114,7 @@ export function useAdjustmentLut() {
 
 	const createAdjustment = useCallback(
 		({
-			name = "自定义调节",
+			name = "Custom adjustment",
 			announce = true,
 		}: {
 			name?: string;
@@ -132,10 +132,10 @@ export function useAdjustmentLut() {
 				name,
 			});
 			if (!created.elementId) {
-				toast.error("无法创建调节层");
+				toast.error("Could not create adjustment layer");
 				return null;
 			}
-			if (announce) toast.success("已新建调节层");
+			if (announce) toast.success("Adjustment layer created");
 			return created;
 		},
 		[addElementToTrack, currentTime, getTotalDuration, insertTrackAt, tracks]
@@ -165,7 +165,7 @@ export function useAdjustmentLut() {
 			skinCube,
 			localPortraitResourceId,
 			layerName = `LUT - ${name}`,
-			successMessage = `已应用 ${name}`,
+			successMessage = `Applied ${name}`,
 		}: {
 			name: string;
 			cube: ColorCubeLut;
@@ -220,8 +220,8 @@ export function useAdjustmentLut() {
 	const applyMultiPass = useCallback(
 		({
 			settings: multiPass,
-			layerName = `剪映 Shader - ${multiPass.name}`,
-			successMessage = `已应用 ${multiPass.name} 多 Pass Shader`,
+			layerName = `JianYing Shader - ${multiPass.name}`,
+			successMessage = `Applied ${multiPass.name} multi-pass shader`,
 		}: {
 			settings: ColorMultiPassSettings;
 			layerName?: string;

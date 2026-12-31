@@ -173,7 +173,7 @@ export function CoverTemplateBrowser({
 				<div
 					className="cover-tabs cover-library-source"
 					role="group"
-					aria-label={locale === "zh" ? "模板来源" : "Template source"}
+					aria-label={locale === "zh" ? "Template source" : "Template source"}
 				>
 					<button
 						type="button"
@@ -181,7 +181,7 @@ export function CoverTemplateBrowser({
 						onClick={() => setLibrary("jianying")}
 						onKeyDown={(event) => activateCoverControl({ event })}
 					>
-						{locale === "zh" ? "剪映缓存" : "Jianying cache"}
+						{locale === "zh" ? "JianYing cache" : "Jianying cache"}
 					</button>
 					<button
 						type="button"
@@ -189,7 +189,7 @@ export function CoverTemplateBrowser({
 						onClick={() => setLibrary("qcut")}
 						onKeyDown={(event) => activateCoverControl({ event })}
 					>
-						{locale === "zh" ? "原创" : "Originals"}
+						{locale === "zh" ? "Original" : "Originals"}
 					</button>
 				</div>
 			)}

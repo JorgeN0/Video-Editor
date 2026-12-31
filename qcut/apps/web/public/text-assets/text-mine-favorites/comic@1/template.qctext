@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 22220,
-			"checksumSha256": "adbc374b2746014b72bc2911c268965b93eccd1e3fd1034fe58ef73e40906a0a",
+			"byteSize": 21270,
+			"checksumSha256": "63926a202364d9141eb658094ce8633be0d57424be853f4a2a6e44c7ac732027",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/comic@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2461,
-			"checksumSha256": "7eb37a21a5a07f67234e38a8e4785058331f66bfa0b585312b41e2d5f669a462",
+			"byteSize": 2465,
+			"checksumSha256": "59750bdebf1cc3b8e0019bfff73b7a848f0fc704f7beabdfb75f70d1244c6274",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -52,26 +52,26 @@
 		},
 		"definition": {
 			"id": "favorites-comic",
-			"name": "收藏漫画",
+			"name": "FavoritesComic",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "comic",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"comic",
+				"Comic",
 				"漫画",
 				"综艺",
 				"爆炸",
 				"boom",
 				"favorites-comic",
-				"收藏漫画",
+				"FavoritesComic",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-comic",
 				"packageId": "text-mine-favorites",
@@ -104,8 +104,8 @@
 		"template": {
 			"id": "favorites-comic",
 			"type": "text",
-			"name": "收藏漫画",
-			"content": "收藏",
+			"name": "FavoritesComic",
+			"content": "Favorites",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fff1f2",

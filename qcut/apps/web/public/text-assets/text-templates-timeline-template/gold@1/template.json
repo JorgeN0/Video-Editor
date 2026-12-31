@@ -21,34 +21,35 @@
 	},
 	"definition": {
 		"id": "timeline-template-gold",
-		"name": "时间线模板鎏金",
+		"name": "Timeline templatesGilded",
 		"category": "timeline-template",
 		"groupId": "templates",
 		"variantId": "gold",
-		"content": "明天",
+		"content": "Tomorrow",
 		"stylePresetId": "yellow-callout",
 		"keywords": [
 			"timeline-template",
-			"时间线模板",
-			"阶段",
-			"阶段一",
-			"今天",
-			"明天",
-			"结果",
+			"Timeline templates",
+			"Stage",
+			"Stage one",
+			"Today",
+			"Tomorrow",
+			"Result",
 			"timeline",
 			"时间线",
+			"阶段",
 			"流程",
 			"gold",
-			"鎏金",
+			"Gilded",
 			"金色",
+			"鎏金",
 			"高级",
 			"luxury",
 			"timeline-template-gold",
-			"时间线模板鎏金",
+			"Timeline templatesGilded",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-timeline-template-gold",
 			"packageId": "text-templates-timeline-template",
@@ -79,8 +80,8 @@
 	"template": {
 		"id": "timeline-template-gold",
 		"type": "text",
-		"name": "时间线模板鎏金",
-		"content": "明天",
+		"name": "Timeline templatesGilded",
+		"content": "Tomorrow",
 		"fontSize": 72,
 		"fontFamily": "Arial",
 		"color": "#fef3c7",
@@ -124,34 +125,34 @@
 	},
 	"templatePack": {
 		"id": "pack-timeline-template-gold",
-		"name": "时间线模板鎏金 pack",
+		"name": "Timeline templatesGilded pack",
 		"category": "timeline-template",
 		"copySlots": [
 			{
-				"defaultContent": "阶段 1",
+				"defaultContent": "Stage 1",
 				"elementIndex": 0,
 				"id": "stage-1",
-				"label": "阶段 1"
+				"label": "Stage 1"
 			},
 			{
-				"defaultContent": "明天",
+				"defaultContent": "Tomorrow",
 				"elementIndex": 1,
 				"id": "stage-2",
-				"label": "阶段 2"
+				"label": "Stage 2"
 			},
 			{
-				"defaultContent": "结果",
+				"defaultContent": "Result",
 				"elementIndex": 2,
 				"id": "stage-3",
-				"label": "阶段 3"
+				"label": "Stage 3"
 			}
 		],
 		"elements": [
 			{
 				"id": "timeline-template-gold",
 				"type": "text",
-				"name": "时间线模板鎏金 Stage 1",
-				"content": "阶段 1",
+				"name": "Timeline templatesGilded Stage 1",
+				"content": "Stage 1",
 				"fontSize": 42,
 				"fontFamily": "Arial",
 				"color": "#fef3c7",
@@ -196,8 +197,8 @@
 			{
 				"id": "timeline-template-gold",
 				"type": "text",
-				"name": "时间线模板鎏金 Stage 2",
-				"content": "明天",
+				"name": "Timeline templatesGilded Stage 2",
+				"content": "Tomorrow",
 				"fontSize": 50,
 				"fontFamily": "Arial",
 				"color": "#fef3c7",
@@ -242,8 +243,8 @@
 			{
 				"id": "timeline-template-gold",
 				"type": "text",
-				"name": "时间线模板鎏金 Stage 3",
-				"content": "结果",
+				"name": "Timeline templatesGilded Stage 3",
+				"content": "Result",
 				"fontSize": 42,
 				"fontFamily": "Arial",
 				"color": "#fef3c7",

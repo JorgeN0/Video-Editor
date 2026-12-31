@@ -15,33 +15,34 @@
 	},
 	"definition": {
 		"id": "quote-template-shadow",
-		"name": "引用模板重影",
+		"name": "Quote templatesGhosting",
 		"category": "quote-template",
 		"groupId": "templates",
 		"variantId": "shadow",
-		"content": "一句话总结",
+		"content": "One-line summary",
 		"stylePresetId": "soft-shadow",
 		"keywords": [
 			"quote-template",
-			"引用模板",
-			"引用",
-			"金句摘录",
-			"用户原话",
-			"一句话总结",
-			"观点引用",
+			"Quote templates",
+			"Quote",
+			"Memorable quote",
+			"In the user's words",
+			"One-line summary",
+			"Quoted opinion",
 			"quote",
+			"引用模板",
 			"金句",
 			"摘录",
 			"shadow",
-			"重影",
+			"Ghosting",
 			"投影",
+			"重影",
 			"立体",
 			"quote-template-shadow",
-			"引用模板重影",
+			"Quote templatesGhosting",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-quote-template-shadow",
 			"packageId": "text-templates-quote-template",
@@ -69,8 +70,8 @@
 	"template": {
 		"id": "quote-template-shadow",
 		"type": "text",
-		"name": "引用模板重影",
-		"content": "一句话总结",
+		"name": "Quote templatesGhosting",
+		"content": "One-line summary",
 		"fontSize": 72,
 		"fontFamily": "Arial",
 		"color": "#fff7ed",
@@ -114,27 +115,27 @@
 	},
 	"templatePack": {
 		"id": "pack-quote-template-shadow",
-		"name": "引用模板重影 pack",
+		"name": "Quote templatesGhosting pack",
 		"category": "quote-template",
 		"copySlots": [
 			{
-				"defaultContent": "一句话总结",
+				"defaultContent": "One-line summary",
 				"elementIndex": 1,
 				"id": "quote",
-				"label": "引用正文"
+				"label": "Quote text"
 			},
 			{
-				"defaultContent": "— 观点摘录",
+				"defaultContent": "— Key quotes",
 				"elementIndex": 2,
 				"id": "attribution",
-				"label": "出处"
+				"label": "Source"
 			}
 		],
 		"elements": [
 			{
 				"id": "quote-template-shadow",
 				"type": "text",
-				"name": "引用模板重影 Quote Mark",
+				"name": "Quote templatesGhosting Quote Mark",
 				"content": "“",
 				"fontSize": 92,
 				"fontFamily": "Arial",
@@ -180,8 +181,8 @@
 			{
 				"id": "quote-template-shadow",
 				"type": "text",
-				"name": "引用模板重影 Quote",
-				"content": "一句话总结",
+				"name": "Quote templatesGhosting Quote",
+				"content": "One-line summary",
 				"fontSize": 64,
 				"fontFamily": "Arial",
 				"color": "#fff7ed",
@@ -226,8 +227,8 @@
 			{
 				"id": "quote-template-shadow",
 				"type": "text",
-				"name": "引用模板重影 Attribution",
-				"content": "— 观点摘录",
+				"name": "Quote templatesGhosting Attribution",
+				"content": "— Key quotes",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "rgba(255,255,255,0.82)",

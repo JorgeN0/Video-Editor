@@ -31,7 +31,6 @@
 			"legacy-editorial"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-legacy-editorial-title",
 			"packageId": "text-new-text-title",

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 17514,
-			"checksumSha256": "07b80a26e25e1927153e290d3142f80774f60deee8d4ba78cba4680ac7e29d79",
+			"byteSize": 14390,
+			"checksumSha256": "c195bbf41ef702448d0bae31c7b8a0e7c8620cf372792cde7330b2bafd4da311",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/outline@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2229,
-			"checksumSha256": "d84bc2cd09e2f72c1f735f5fcdc9f1cee25e5fa266da7c0023812937e7f2fdc9",
+			"byteSize": 2241,
+			"checksumSha256": "0efbcec9cf03a544d330867ec13e3751b702cb3932db03214a3c196cd6cc19e3",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "favorites-outline",
-			"name": "收藏描边",
+			"name": "FavoritesOutline",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "outline",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"outline",
+				"Outline",
 				"描边",
 				"轮廓",
 				"stroke",
 				"favorites-outline",
-				"收藏描边",
+				"FavoritesOutline",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-outline",
 				"packageId": "text-mine-favorites",
@@ -90,8 +90,8 @@
 		"template": {
 			"id": "favorites-outline",
 			"type": "text",
-			"name": "收藏描边",
-			"content": "收藏",
+			"name": "FavoritesOutline",
+			"content": "Favorites",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#ffe4e6",

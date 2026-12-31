@@ -38,7 +38,7 @@ function Harness({ ready = true }: { ready?: boolean }) {
 describe("tilt controls", () => {
 	it("uses signed ranges, separate anatomical tabs and independent reset", () => {
 		render(<Harness />);
-		const eye = screen.getByLabelText("眼倾斜数值");
+		const eye = screen.getByLabelText("眼倾斜 value");
 		const slider = screen.getByRole("slider", { name: "眼倾斜" });
 		expect(slider).toHaveAttribute("aria-valuemin", "-100");
 		expect(slider).toHaveAttribute("aria-valuemax", "100");
@@ -46,23 +46,23 @@ describe("tilt controls", () => {
 		fireEvent.blur(eye);
 		expect(eye).toHaveValue("-100");
 		fireEvent.click(screen.getByRole("button", { name: "嘴巴" }));
-		const mouth = screen.getByLabelText("嘴倾斜数值");
+		const mouth = screen.getByLabelText("嘴倾斜 value");
 		fireEvent.change(mouth, { target: { value: "50" } });
 		fireEvent.blur(mouth);
 		expect(
 			JSON.parse(screen.getByTestId("tilt-values").textContent ?? "{}")
 		).toEqual({ face_adjust_EyeTilted: -100, face_adjust_MouthTilted: 50 });
-		fireEvent.click(screen.getByRole("button", { name: "重置嘴倾斜" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset 嘴倾斜" }));
 		expect(
 			JSON.parse(screen.getByTestId("tilt-values").textContent ?? "{}")
 		).toEqual({ face_adjust_EyeTilted: -100, face_adjust_MouthTilted: 0 });
-		fireEvent.click(screen.getByRole("button", { name: "重置本组" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset this group" }));
 		expect(screen.getByTestId("tilt-values")).toHaveTextContent("{}");
 	});
 	it("disables both controls when their shared package is unavailable", () => {
 		render(<Harness ready={false} />);
-		expect(screen.getByLabelText("眼倾斜数值")).toBeDisabled();
+		expect(screen.getByLabelText("眼倾斜 value")).toBeDisabled();
 		fireEvent.click(screen.getByRole("button", { name: "嘴巴" }));
-		expect(screen.getByLabelText("嘴倾斜数值")).toBeDisabled();
+		expect(screen.getByLabelText("嘴倾斜 value")).toBeDisabled();
 	});
 });

@@ -394,7 +394,7 @@ export async function runRealCachedStickerExport({
 		await ensureStickersTabActive(firstPage);
 		const labEntry = firstPage.getByTestId("sticker-reference-lab-entry");
 		await expect(labEntry).toBeVisible({ timeout: 60_000 });
-		await labEntry.getByRole("button", { name: "贴纸实验室" }).click();
+		await labEntry.getByRole("button", { name: "Sticker Lab" }).click();
 		await firstPage
 			.getByTestId(`sticker-lab-category-private-${cacheCase.categoryId}`)
 			.click();
@@ -404,7 +404,7 @@ export async function runRealCachedStickerExport({
 		await referenceItem.scrollIntoViewIfNeeded();
 		await expect(referenceItem).toBeEnabled({ timeout: 30_000 });
 		await expect(referenceItem).toHaveAccessibleName(
-			`添加${cacheCase.displayName}到时间线`
+			`Add ${cacheCase.displayName} to timeline`
 		);
 		const previewImage = referenceItem.getByRole("img", {
 			name: cacheCase.displayName,

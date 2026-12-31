@@ -16,7 +16,7 @@ const BASIC_PROPERTY_GROUPS: Array<{
 	labels?: Partial<Record<ColorKeyframeProperty, string>>;
 }> = [
 	{
-		title: "色彩",
+		title: "Color",
 		properties: [
 			"basic.temperature",
 			"basic.tint",
@@ -25,7 +25,7 @@ const BASIC_PROPERTY_GROUPS: Array<{
 		],
 	},
 	{
-		title: "明度",
+		title: "Lightness",
 		properties: [
 			"basic.exposure",
 			"basic.brightness",
@@ -36,12 +36,12 @@ const BASIC_PROPERTY_GROUPS: Array<{
 			"basic.blacks",
 		],
 		labels: {
-			"basic.whites": "白色",
-			"basic.blacks": "黑色",
+			"basic.whites": "Whites",
+			"basic.blacks": "Blacks",
 		},
 	},
 	{
-		title: "效果",
+		title: "Effects",
 		properties: [
 			"basic.sharpness",
 			"basic.fade",
@@ -49,7 +49,7 @@ const BASIC_PROPERTY_GROUPS: Array<{
 			"basic.vignette",
 		],
 		labels: {
-			"basic.fade": "褪色",
+			"basic.fade": "Fade",
 		},
 	},
 ];
@@ -66,7 +66,7 @@ export function ColorBasicSettings({
 	const { settings, onSettingsChange } = bindings;
 	return (
 		<ColorModuleSection
-			title="调整"
+			title="Adjust"
 			enabled={settings.basic.enabled}
 			onEnabledChange={(enabled) =>
 				onSettingsChange({

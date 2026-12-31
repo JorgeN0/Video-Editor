@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 17488,
-			"checksumSha256": "6c2aa0024e7f575f18c7e8695be761481f7ced7eaf96aba893cdb9782fa0fbc1",
+			"byteSize": 14208,
+			"checksumSha256": "4410b8b8033c4e814a270592a7dfa62c1bdb2e4566f7d5635475b314633b8a27",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/pop@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2278,
-			"checksumSha256": "4954f3b861f18748e4a16550e86511717e56ded8014b287a9a4d7b01e75cd1de",
+			"byteSize": 2322,
+			"checksumSha256": "b984ef4aa5f0cf435c225a04cdf7134851bca4dd537cebef5c1873f74c726d81",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,26 @@
 		},
 		"definition": {
 			"id": "favorites-pop",
-			"name": "收藏弹幕",
+			"name": "FavoritesBullet comments",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "pop",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"pop",
+				"Bullet comments",
 				"弹幕",
 				"综艺",
 				"冲击",
 				"variety",
 				"favorites-pop",
-				"收藏弹幕",
+				"FavoritesBullet comments",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-pop",
 				"packageId": "text-mine-favorites",
@@ -94,8 +94,8 @@
 		"template": {
 			"id": "favorites-pop",
 			"type": "text",
-			"name": "收藏弹幕",
-			"content": "收藏",
+			"name": "FavoritesBullet comments",
+			"content": "Favorites",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fb7185",

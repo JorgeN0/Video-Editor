@@ -93,7 +93,7 @@ describe("Jianying basic video IPC", () => {
 					Promise.resolve().then(() =>
 						getHandler({ channel })(context.iframeEvent, request())
 					)
-				).rejects.toThrow("非主窗口")
+				).rejects.toThrow("rejected a request from a non-main window")
 			)
 		);
 	});

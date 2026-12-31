@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 26896,
-			"checksumSha256": "a0de54c64005b0043c17f8aed24d7b2d875f01f9391485a33bbaf1fbede59305",
+			"byteSize": 23358,
+			"checksumSha256": "90e5e963b1366ba28226e6e7717a26e9facfa5e2a7ca603ea70b6d08512aa611",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/fire@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2426,
-			"checksumSha256": "70b7523ab05c24696fae5b8cb5201ef61bb19f04eb851198547d506ea83f30fb",
+			"byteSize": 3581,
+			"checksumSha256": "b5af4ab37a17e77da04066b16a744038e5cead7ceae937f323e71732e1bd566d",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,7 +50,7 @@
 		},
 		"definition": {
 			"id": "basic-fire",
-			"name": "基础文本火焰",
+			"name": "Basic textFire",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "fire",
@@ -58,19 +58,19 @@
 			"stylePresetId": "red-label",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"fire",
+				"Fire",
 				"火焰",
 				"热血",
 				"红色",
 				"hot",
 				"basic-fire",
-				"基础文本火焰",
+				"Basic textFire",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-fire",
 				"packageId": "text-new-text-basic",
@@ -96,13 +96,45 @@
 				"glowBlur": 22,
 				"width": 780,
 				"height": 230,
-				"animationType": "scale"
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			}
 		},
 		"template": {
 			"id": "basic-fire",
 			"type": "text",
-			"name": "基础文本火焰",
+			"name": "Basic textFire",
 			"content": "Default text",
 			"fontSize": 76,
 			"fontFamily": "Arial",
@@ -136,14 +168,47 @@
 			"glowOpacity": 0.8,
 			"glowBlur": 22,
 			"curve": 0,
-			"animationType": "scale",
+			"animationType": "none",
 			"animationDuration": 0.6,
 			"animationDelay": 0,
 			"blendMode": "normal",
 			"duration": 5,
 			"startTime": 0,
 			"trimStart": 0,
-			"trimEnd": 0
+			"trimEnd": 0,
+			"textAnimations": {
+				"schemaVersion": 1,
+				"entrance": {
+					"sourcePreset": {
+						"id": "scale-up",
+						"version": 1
+					},
+					"timing": {
+						"duration": 0.55,
+						"delay": 0,
+						"easing": {
+							"type": "cubicBezier",
+							"x1": 0.25,
+							"y1": 0.46,
+							"x2": 0.45,
+							"y2": 0.94
+						}
+					},
+					"sequence": {
+						"unit": "all",
+						"order": "forward",
+						"staggerRatio": 0,
+						"seed": 831810951
+					},
+					"target": "textAndBackground",
+					"effect": {
+						"kind": "scale",
+						"hiddenScale": 0.5,
+						"overshoot": 0,
+						"fade": true
+					}
+				}
+			}
 		}
 	}
 }

@@ -137,7 +137,7 @@ async function publishTemplateHost({
 		await copyFile(templatePath, temporaryPath);
 		await chmod(temporaryPath, 0o700);
 		if (!(await isValidJianyingDeflickerHost({ filePath: temporaryPath }))) {
-			throw new Error("随包防闪烁桥无效");
+			throw new Error("The bundled deflicker bridge is invalid");
 		}
 		return await withAtomicPublishLock({
 			lockPath: `${outputPath}.publish-lock`,
@@ -251,7 +251,7 @@ export async function compileJianyingDeflickerHost({
 			}
 		);
 		if (!(await isValidJianyingDeflickerHost({ filePath: temporaryPath }))) {
-			throw new Error("本机防闪烁桥构建产物无效");
+			throw new Error("Invalid build output for the local deflicker bridge");
 		}
 		return await withAtomicPublishLock({
 			lockPath: `${outputPath}.publish-lock`,
@@ -263,7 +263,9 @@ export async function compileJianyingDeflickerHost({
 				await rename(temporaryPath, outputPath);
 				if (!(await isValidJianyingDeflickerHost({ filePath: outputPath }))) {
 					await rm(outputPath, { force: true });
-					throw new Error("本机防闪烁桥发布校验失败");
+					throw new Error(
+						"The local deflicker bridge failed release verification"
+					);
 				}
 				return outputPath;
 			},

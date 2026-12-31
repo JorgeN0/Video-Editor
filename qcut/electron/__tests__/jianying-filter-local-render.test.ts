@@ -32,7 +32,7 @@ describe("Jianying local effect output blending", () => {
 				rendered: new Uint8Array(8),
 				intensity: 50,
 			})
-		).toThrow("错误的像素数量");
+		).toThrow("wrong number of pixels");
 	});
 });
 

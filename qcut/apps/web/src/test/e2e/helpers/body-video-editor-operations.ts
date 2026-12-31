@@ -104,15 +104,15 @@ export async function changeSlimBody({
 	});
 	await page
 		.getByTestId("media-properties")
-		.getByRole("tab", { name: "美颜美体", exact: true })
+		.getByRole("tab", { name: "Retouch", exact: true })
 		.click();
 	await page
 		.getByTestId("jianying-portrait-adjustments")
-		.getByRole("tab", { name: "美体", exact: true })
+		.getByRole("tab", { name: "Body shaping", exact: true })
 		.click();
 	const smartBody = page
 		.getByTestId("portrait-group-smart-body")
-		.getByRole("button", { name: "智能美体", exact: true });
+		.getByRole("button", { name: "Smart body shaping", exact: true });
 	if ((await smartBody.getAttribute("aria-expanded")) === "false")
 		await smartBody.click();
 	const input = page

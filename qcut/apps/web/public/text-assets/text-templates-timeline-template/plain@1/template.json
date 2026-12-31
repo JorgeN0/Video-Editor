@@ -15,34 +15,35 @@
 	},
 	"definition": {
 		"id": "timeline-template-plain",
-		"name": "时间线模板基础",
+		"name": "Timeline templatesBasic",
 		"category": "timeline-template",
 		"groupId": "templates",
 		"variantId": "plain",
-		"content": "阶段一",
+		"content": "Stage one",
 		"stylePresetId": "clean-white",
 		"keywords": [
 			"timeline-template",
-			"时间线模板",
-			"阶段",
-			"阶段一",
-			"今天",
-			"明天",
-			"结果",
+			"Timeline templates",
+			"Stage",
+			"Stage one",
+			"Today",
+			"Tomorrow",
+			"Result",
 			"timeline",
 			"时间线",
+			"阶段",
 			"流程",
 			"plain",
+			"Basic",
 			"基础",
 			"干净",
 			"白色",
 			"clean",
 			"timeline-template-plain",
-			"时间线模板基础",
+			"Timeline templatesBasic",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-templates-timeline-template-plain",
 			"packageId": "text-templates-timeline-template",
@@ -70,8 +71,8 @@
 	"template": {
 		"id": "timeline-template-plain",
 		"type": "text",
-		"name": "时间线模板基础",
-		"content": "阶段一",
+		"name": "Timeline templatesBasic",
+		"content": "Stage one",
 		"fontSize": 64,
 		"fontFamily": "Arial",
 		"color": "#faf5ff",
@@ -115,34 +116,34 @@
 	},
 	"templatePack": {
 		"id": "pack-timeline-template-plain",
-		"name": "时间线模板基础 pack",
+		"name": "Timeline templatesBasic pack",
 		"category": "timeline-template",
 		"copySlots": [
 			{
-				"defaultContent": "阶段 1",
+				"defaultContent": "Stage 1",
 				"elementIndex": 0,
 				"id": "stage-1",
-				"label": "阶段 1"
+				"label": "Stage 1"
 			},
 			{
-				"defaultContent": "阶段一",
+				"defaultContent": "Stage one",
 				"elementIndex": 1,
 				"id": "stage-2",
-				"label": "阶段 2"
+				"label": "Stage 2"
 			},
 			{
-				"defaultContent": "结果",
+				"defaultContent": "Result",
 				"elementIndex": 2,
 				"id": "stage-3",
-				"label": "阶段 3"
+				"label": "Stage 3"
 			}
 		],
 		"elements": [
 			{
 				"id": "timeline-template-plain",
 				"type": "text",
-				"name": "时间线模板基础 Stage 1",
-				"content": "阶段 1",
+				"name": "Timeline templatesBasic Stage 1",
+				"content": "Stage 1",
 				"fontSize": 42,
 				"fontFamily": "Arial",
 				"color": "#faf5ff",
@@ -187,8 +188,8 @@
 			{
 				"id": "timeline-template-plain",
 				"type": "text",
-				"name": "时间线模板基础 Stage 2",
-				"content": "阶段一",
+				"name": "Timeline templatesBasic Stage 2",
+				"content": "Stage one",
 				"fontSize": 50,
 				"fontFamily": "Arial",
 				"color": "#faf5ff",
@@ -233,8 +234,8 @@
 			{
 				"id": "timeline-template-plain",
 				"type": "text",
-				"name": "时间线模板基础 Stage 3",
-				"content": "结果",
+				"name": "Timeline templatesBasic Stage 3",
+				"content": "Result",
 				"fontSize": 42,
 				"fontFamily": "Arial",
 				"color": "#faf5ff",

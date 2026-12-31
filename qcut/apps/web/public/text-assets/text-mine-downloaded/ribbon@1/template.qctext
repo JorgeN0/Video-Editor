@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16474,
-			"checksumSha256": "49b690f4df4c89ac65aee53579e8f1b7523dfc0eabaab77cd456b459d05a66e8",
+			"byteSize": 14800,
+			"checksumSha256": "0f97bbf53b8a3bf9e133e0bd8398f8340466be862f3f158af4fa551306f1e73a",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/ribbon@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2254,
-			"checksumSha256": "96aceafb39c7df6186299e0b927c13f33b013b2e4271bd3b755b750bd424fa40",
+			"byteSize": 2207,
+			"checksumSha256": "e54c5d896bf8dc418a5bb9b1c00ac86cb0be418ee55e6fc599f83108b1f3ee03",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,24 @@
 		},
 		"definition": {
 			"id": "downloaded-ribbon",
-			"name": "已下载飘带",
+			"name": "Ribbon",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "ribbon",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"ribbon",
+				"Ribbon",
 				"飘带",
 				"横幅",
 				"促销",
 				"downloaded-ribbon",
-				"已下载飘带",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-downloaded-ribbon",
 				"packageId": "text-mine-downloaded",
@@ -90,8 +89,8 @@
 		"template": {
 			"id": "downloaded-ribbon",
 			"type": "text",
-			"name": "已下载飘带",
-			"content": "已下载",
+			"name": "Ribbon",
+			"content": "Downloaded",
 			"fontSize": 62,
 			"fontFamily": "Arial",
 			"color": "#f0fdf4",

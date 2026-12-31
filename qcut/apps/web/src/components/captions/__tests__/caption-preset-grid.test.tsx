@@ -20,7 +20,7 @@ describe("CaptionPresetGrid", () => {
 		expect(screen.getAllByRole("button")).toHaveLength(
 			CAPTION_STYLE_PRESETS.length
 		);
-		expect(screen.getAllByText("Aa 字幕")).toHaveLength(
+		expect(screen.getAllByText("Aa Captions")).toHaveLength(
 			CAPTION_STYLE_PRESETS.length
 		);
 	});
@@ -33,7 +33,7 @@ describe("CaptionPresetGrid", () => {
 
 		fireEvent.click(
 			screen.getByRole("button", {
-				name: `应用${preset.name}字幕预设`,
+				name: "应用知识高亮字幕预设",
 			})
 		);
 

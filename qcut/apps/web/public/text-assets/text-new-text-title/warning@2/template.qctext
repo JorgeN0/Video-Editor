@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 21318,
-			"checksumSha256": "9d3b04af57612dc29a938a21b8ca213fe412d9f18ee1c6302df74f0ae76de931",
+			"byteSize": 20858,
+			"checksumSha256": "10b532df908a76cdf4562c7f8fdb8c282f5da4321d50162f2e1f95586e066056",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/warning@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2358,
-			"checksumSha256": "34c928b7ddefb5b960b5407cd366e68dfa27c697cebe27c27a29217cde018f3e",
+			"byteSize": 2346,
+			"checksumSha256": "18cf405c1237632cdd663569b42e4d29f5a734b832d784121a50a20a952f10ec",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "title-warning",
-			"name": "标题警示",
+			"name": "TitleWarning",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "warning",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"warning",
+				"Warning",
 				"警示",
 				"醒目",
 				"黄色",
 				"title-warning",
-				"标题警示",
+				"TitleWarning",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-warning",
 				"packageId": "text-new-text-title",
@@ -95,8 +95,8 @@
 		"template": {
 			"id": "title-warning",
 			"type": "text",
-			"name": "标题警示",
-			"content": "标题",
+			"name": "TitleWarning",
+			"content": "Title",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",

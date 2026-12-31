@@ -1,0 +1,148 @@
+name: Offcut desktop apps
+
+# Builds the app on clean Windows, Mac and Linux machines, installs it and
+# uses it there. Pushing a tag such as v2026.12.31.2 also publishes the
+# Windows installer that was just tested.
+on:
+  workflow_dispatch:
+  push:
+    branches: [offcut]
+    tags: ["v*"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: qcut
+    shell: bash
+
+jobs:
+  desktop:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            runner: windows-latest
+            targets: win32-x64
+          - name: Mac (Apple silicon)
+            runner: macos-latest
+            targets: darwin-arm64
+          - name: Linux
+            runner: ubuntu-24.04
+            targets: linux-x64
+    env:
+      FFMPEG_STAGE_TARGETS: ${{ matrix.targets }}
+      NODE_OPTIONS: --max-old-space-size=4096
+      SMOKE_OUTPUT: ${{ github.workspace }}/smoke
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build
+        run: bun run build && bun run compile-afterpack
+
+      - name: Package for Windows
+        if: runner.os == 'Windows'
+        run: bun run dist:win:unsigned
+
+      # Signed for this machine only: the project has no Apple certificate.
+      - name: Package for Mac
+        if: runner.os == 'macOS'
+        run: >-
+          bun run stage:all-binaries &&
+          bunx electron-builder --mac --publish never --config.mac.identity=-
+          --config.mac.hardenedRuntime=false --config.mac.notarize=false
+
+      - name: Package for Linux
+        if: runner.os == 'Linux'
+        run: >-
+          bun run stage-rife-binaries && bun run stage-local-model-shot &&
+          bunx electron-builder --linux --publish never --config.npmRebuild=true
+
+      - name: Install and use the Windows app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = Get-Item dist-electron/Offcut-Setup-*.exe
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          node scripts/smoke-packaged-app.cjs "$env:LOCALAPPDATA\Programs\Offcut\Offcut.exe"
+          exit $LASTEXITCODE
+
+      - name: Use the Mac app
+        if: runner.os == 'macOS'
+        run: |
+          app="$(ls -d dist-electron/mac*/Offcut.app | head -1)"
+          codesign --verify --deep "$app"
+          node scripts/smoke-packaged-app.cjs "$app/Contents/MacOS/Offcut"
+
+      - name: Install and use the Linux app
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb "$PWD"/dist-electron/*.deb
+          app="$(find /opt/Offcut -maxdepth 1 -type f -iname offcut | head -1)"
+          xvfb-run -a node scripts/smoke-packaged-app.cjs "$app"
+
+      - name: Keep the test pictures and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-${{ runner.os }}
+          path: smoke
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Keep the packaged app
+        uses: actions/upload-artifact@v4
+        with:
+          name: offcut-${{ runner.os }}
+          path: |
+            qcut/dist-electron/Offcut-Setup-*.exe
+            qcut/dist-electron/*.AppImage
+            qcut/dist-electron/*.deb
+            qcut/dist-electron/*-mac.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    name: Publish the Windows installer
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: desktop
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: offcut-Windows
+          path: qcut/release
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cp THIRD-PARTY-NOTICES.md release/
+          (cd release && sha256sum *.exe > SHA256SUMS.txt)
+          sed '1{/^---$/!q};1,/^---$/d' "docs/releases/$TAG.md" > notes.md
+          cat docs/releases/download-notes.md >> notes.md
+          gh release create "$TAG" release/* --title "Offcut ${TAG#v}" --notes-file notes.md --verify-tag

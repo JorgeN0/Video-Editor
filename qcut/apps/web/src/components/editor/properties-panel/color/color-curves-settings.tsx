@@ -48,7 +48,7 @@ export function ColorCurvesSettings({
 		bindings.onCurvePointsChange(shapeProperty, points);
 	return (
 		<ColorModuleSection
-			title="RGB 曲线"
+			title="RGB curves"
 			enabled={settings.curves.enabled}
 			onEnabledChange={(enabled) =>
 				onSettingsChange({

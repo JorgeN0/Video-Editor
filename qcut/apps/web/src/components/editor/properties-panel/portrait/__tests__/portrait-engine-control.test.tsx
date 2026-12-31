@@ -80,9 +80,12 @@ function renderControl({
 }
 
 function chooseEngine({ name }: { name: string }) {
-	fireEvent.keyDown(screen.getByRole("combobox", { name: "美颜处理引擎" }), {
-		key: "ArrowDown",
-	});
+	fireEvent.keyDown(
+		screen.getByRole("combobox", { name: "Face retouch processing engine" }),
+		{
+			key: "ArrowDown",
+		}
+	);
 	fireEvent.keyDown(screen.getByRole("option", { name }), { key: "Enter" });
 }
 
@@ -90,8 +93,8 @@ describe("portrait engine control", () => {
 	it("defaults to native without inspecting the independent engine", () => {
 		renderControl({ adjustments: { enabled: true, values: {} } });
 		expect(
-			screen.getByRole("combobox", { name: "美颜处理引擎" })
-		).toHaveTextContent("原生");
+			screen.getByRole("combobox", { name: "Face retouch processing engine" })
+		).toHaveTextContent("Native");
 		expect(screen.queryByTestId("portrait-engine-note")).toBeNull();
 		expect(inspectIndependent).not.toHaveBeenCalled();
 	});
@@ -100,7 +103,7 @@ describe("portrait engine control", () => {
 		const onChange = renderControl({
 			adjustments: { enabled: true, values: { face_adjust_Whiten: 40 } },
 		});
-		chooseEngine({ name: "自研" });
+		chooseEngine({ name: "Offcut" });
 		expect(onChange).toHaveBeenLastCalledWith({
 			enabled: true,
 			engine: "independent",
@@ -112,7 +115,7 @@ describe("portrait engine control", () => {
 		const onChange = renderControl({
 			adjustments: { enabled: true, engine: "independent", values: {} },
 		});
-		chooseEngine({ name: "原生" });
+		chooseEngine({ name: "Native" });
 		expect(onChange).toHaveBeenLastCalledWith({ enabled: true, values: {} });
 	});
 
@@ -125,20 +128,20 @@ describe("portrait engine control", () => {
 			},
 		});
 		expect(screen.getByTestId("portrait-engine-note")).toHaveTextContent(
-			"首次处理需要初始化"
+			"The first run needs to initialize"
 		);
 		expect(screen.getByTestId("portrait-engine-note")).toHaveTextContent(
-			"导出可保留 1080p 和 4K 横竖屏处理尺寸"
+			"Export can keep 1080p and 4K landscape or portrait processing sizes"
 		);
 		expect(screen.getByTestId("portrait-engine-note")).toHaveTextContent(
-			"暂停预览最长边 1920"
+			"Paused preview is limited to 1920"
 		);
 		expect(screen.getByTestId("portrait-engine-note")).not.toHaveTextContent(
 			"3–12"
 		);
 		await waitFor(() =>
 			expect(screen.getByTestId("portrait-engine-issue")).toHaveTextContent(
-				"自研不支持：亮眼"
+				"Offcut does not support: 亮眼"
 			)
 		);
 	});

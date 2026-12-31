@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 11898,
-			"checksumSha256": "71ce3839ae85b0d0c26722a349758b1bf7d37cf79dd2982ddd5b3a2902ba6f06",
+			"byteSize": 10920,
+			"checksumSha256": "4e6c7f12eba8e8b05b0514cf4d37a3fe6413992c671b5f0a5786376a1ab07d4f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/pixel@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2241,
-			"checksumSha256": "c5e54dfb414b16987dd7611dfc3aa7d0f7a068fe863a068028db86bcae4a815f",
+			"byteSize": 2221,
+			"checksumSha256": "f0ac144292872aafae24ffbe7c539f4b3c70059e6e4695217f48ee3ed20a408f",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,26 @@
 		},
 		"definition": {
 			"id": "drafts-pixel",
-			"name": "草稿像素",
+			"name": "DraftPixel",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "pixel",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"pixel",
+				"Pixel",
 				"像素",
 				"游戏",
 				"方块",
 				"game",
 				"drafts-pixel",
-				"草稿像素",
+				"DraftPixel",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-pixel",
 				"packageId": "text-mine-drafts",
@@ -93,8 +93,8 @@
 		"template": {
 			"id": "drafts-pixel",
 			"type": "text",
-			"name": "草稿像素",
-			"content": "草稿",
+			"name": "DraftPixel",
+			"content": "Draft",
 			"fontSize": 64,
 			"fontFamily": "monospace",
 			"color": "#f43f5e",

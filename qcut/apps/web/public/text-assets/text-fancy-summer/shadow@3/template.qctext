@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20588,
-			"checksumSha256": "4ac2623d3e8adf3b722563d6f894ee5fe5535ab908503b1bc6d05ec01801e9d4",
+			"byteSize": 17198,
+			"checksumSha256": "07c7f22d8605125a69cf78e5efa487db336aac795b04b9d686a35b261ab835df",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-summer/shadow@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2311,
-			"checksumSha256": "e321c74fde99d43982a61e5a400a062abbb36ae7f98480bbe912a3bf85afd294",
+			"byteSize": 2309,
+			"checksumSha256": "d601240eeb199369a51b61d78c7dd86e6d49eb466b7a63e9504b315375edcda2",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -53,25 +53,25 @@
 		},
 		"definition": {
 			"id": "summer-shadow",
-			"name": "夏日重影",
+			"name": "SummerGhosting",
 			"category": "summer",
 			"groupId": "fancy",
 			"variantId": "shadow",
-			"content": "夏日",
+			"content": "Summer",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"summer",
-				"夏日",
+				"Summer",
 				"shadow",
-				"重影",
+				"Ghosting",
 				"投影",
+				"重影",
 				"立体",
 				"summer-shadow",
-				"夏日重影",
+				"SummerGhosting",
 				"fancy"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-summer-shadow",
 				"packageId": "text-fancy-summer",
@@ -99,8 +99,8 @@
 		"template": {
 			"id": "summer-shadow",
 			"type": "text",
-			"name": "夏日重影",
-			"content": "夏日",
+			"name": "SummerGhosting",
+			"content": "Summer",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",

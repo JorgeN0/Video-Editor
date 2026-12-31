@@ -15,33 +15,34 @@
 	},
 	"definition": {
 		"id": "split-template-glass",
-		"name": "分屏模板玻璃",
+		"name": "Split screen templatesGlass",
 		"category": "split-template",
 		"groupId": "templates",
 		"variantId": "glass",
-		"content": "方案 B",
+		"content": "Option B",
 		"stylePresetId": "cyan-neon",
 		"keywords": [
 			"split-template",
-			"分屏模板",
-			"对比",
-			"改版前",
-			"改版后",
-			"方案 A",
-			"方案 B",
+			"Split screen templates",
+			"Compare",
+			"Before redesign",
+			"After redesign",
+			"Option A",
+			"Option B",
 			"split",
+			"对比",
 			"分屏",
 			"前后",
 			"glass",
+			"Glass",
 			"玻璃",
 			"透明",
 			"冰感",
 			"split-template-glass",
-			"分屏模板玻璃",
+			"Split screen templatesGlass",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-split-template-glass",
 			"packageId": "text-templates-split-template",
@@ -71,8 +72,8 @@
 	"template": {
 		"id": "split-template-glass",
 		"type": "text",
-		"name": "分屏模板玻璃",
-		"content": "方案 B",
+		"name": "Split screen templatesGlass",
+		"content": "Option B",
 		"fontSize": 70,
 		"fontFamily": "Arial",
 		"color": "#dbeafe",
@@ -116,28 +117,28 @@
 	},
 	"templatePack": {
 		"id": "pack-split-template-glass",
-		"name": "分屏模板玻璃 pack",
+		"name": "Split screen templatesGlass pack",
 		"category": "split-template",
 		"copySlots": [
 			{
-				"defaultContent": "之前",
+				"defaultContent": "Before",
 				"elementIndex": 0,
 				"id": "left",
-				"label": "左侧文案"
+				"label": "Left text"
 			},
 			{
-				"defaultContent": "之后",
+				"defaultContent": "After",
 				"elementIndex": 1,
 				"id": "right",
-				"label": "右侧文案"
+				"label": "Right text"
 			}
 		],
 		"elements": [
 			{
 				"id": "split-template-glass",
 				"type": "text",
-				"name": "分屏模板玻璃 Left Label",
-				"content": "之前",
+				"name": "Split screen templatesGlass Left Label",
+				"content": "Before",
 				"fontSize": 70,
 				"fontFamily": "Arial",
 				"color": "#dbeafe",
@@ -182,8 +183,8 @@
 			{
 				"id": "split-template-glass",
 				"type": "text",
-				"name": "分屏模板玻璃 Right Label",
-				"content": "之后",
+				"name": "Split screen templatesGlass Right Label",
+				"content": "After",
 				"fontSize": 70,
 				"fontFamily": "Arial",
 				"color": "#f43f5e",
@@ -228,7 +229,7 @@
 			{
 				"id": "split-template-glass",
 				"type": "text",
-				"name": "分屏模板玻璃 Center Divider",
+				"name": "Split screen templatesGlass Center Divider",
 				"content": "VS",
 				"fontSize": 52,
 				"fontFamily": "Arial",

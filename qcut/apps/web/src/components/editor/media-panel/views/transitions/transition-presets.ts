@@ -1,3 +1,4 @@
+import { presetName } from "@/lib/i18n/preset-name";
 import type { ClipTransitionType } from "@/types/timeline";
 import { ADDITIONAL_TRANSITION_PRESETS } from "./transition-additional-presets";
 import { TRANSITION_CATEGORY_EXPANSIONS } from "./transition-category-expansions";
@@ -330,6 +331,7 @@ export function filterTransitionPresets({
 		return [
 			preset.name,
 			preset.localizedName,
+			presetName({ name: preset.name, locale: "en" }),
 			preset.category,
 			preset.type,
 			preset.description,

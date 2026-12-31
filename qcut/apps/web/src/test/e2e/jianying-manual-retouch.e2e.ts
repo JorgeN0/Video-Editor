@@ -214,17 +214,21 @@ test.describe("Jianying manual retouch UI", () => {
 		const clip = await addPortraitToTimeline({ page });
 
 		const properties = page.getByTestId("media-properties");
-		await properties
-			.getByRole("tab", { name: "美颜美体", exact: true })
-			.click();
+		await properties.getByRole("tab", { name: "Retouch", exact: true }).click();
 		const panel = page.getByTestId("jianying-portrait-adjustments");
 		await expect(panel).toBeVisible();
 		await expect(
 			page.getByTestId("jianying-portrait-runtime-status")
-		).toContainText("离线就绪", { timeout: 30_000 });
-		await panel.getByRole("switch", { name: "启用原版美颜美体" }).click();
-		await panel.getByRole("tab", { name: "美颜", exact: true }).click();
-		await panel.getByRole("button", { name: "手动精修", exact: true }).click();
+		).toContainText("Ready offline", { timeout: 30_000 });
+		await panel
+			.getByRole("switch", {
+				name: "Enable original face retouch and body shaping",
+			})
+			.click();
+		await panel.getByRole("tab", { name: "Face retouch", exact: true }).click();
+		await panel
+			.getByRole("button", { name: "Manual retouch", exact: true })
+			.click();
 		const controls = page.getByTestId("portrait-manual-retouch-controls");
 		await expect(controls).toBeVisible();
 		await expect(
@@ -273,7 +277,7 @@ test.describe("Jianying manual retouch UI", () => {
 			animations: "disabled",
 		});
 
-		await controls.getByRole("button", { name: "擦除", exact: true }).click();
+		await controls.getByRole("button", { name: "Erase", exact: true }).click();
 		await drawStroke({ page });
 		await expect(page.getByTestId("portrait-manual-stroke-count")).toHaveText(
 			"2 笔"
@@ -286,11 +290,11 @@ test.describe("Jianying manual retouch UI", () => {
 			animations: "disabled",
 		});
 
-		await controls.getByRole("button", { name: "撤销", exact: true }).click();
+		await controls.getByRole("button", { name: "Undo", exact: true }).click();
 		await expect(page.getByTestId("portrait-manual-stroke-count")).toHaveText(
 			"1 笔"
 		);
-		await controls.getByRole("button", { name: "重做", exact: true }).click();
+		await controls.getByRole("button", { name: "Redo", exact: true }).click();
 		await expect(page.getByTestId("portrait-manual-stroke-count")).toHaveText(
 			"2 笔"
 		);

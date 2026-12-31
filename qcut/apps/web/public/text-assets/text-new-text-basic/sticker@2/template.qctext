@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 14992,
-			"checksumSha256": "e76e0065a259eccd8916ed5a61f1c7243d8649b1ec8840f10abe3c6413b89819",
+			"byteSize": 12430,
+			"checksumSha256": "cde0b2c6938f6c1fbcbcf9f1ce3b07e1839720768c9510e286b113d017edb67f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/sticker@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2489,
-			"checksumSha256": "e9e3d66bb52df05de91711b3b6ea93ddb6ef5f47141f1bed035e45c058164eab",
+			"byteSize": 2480,
+			"checksumSha256": "5c5a0420342689c8f04586b54259bb85cac3cb79d84c1a4a544defe112e2ed9c",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,7 +50,7 @@
 		},
 		"definition": {
 			"id": "basic-sticker",
-			"name": "基础文本贴纸",
+			"name": "Basic textStickers",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "sticker",
@@ -58,18 +58,18 @@
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"sticker",
+				"Stickers",
 				"贴纸",
 				"白边",
 				"可爱",
 				"basic-sticker",
-				"基础文本贴纸",
+				"Basic textStickers",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-new-text-basic-sticker",
 				"packageId": "text-new-text-basic",
@@ -81,7 +81,7 @@
 			"catalogVisible": true,
 			"overrides": {
 				"fontSize": 66,
-				"color": "#111827",
+				"color": "#ffffff",
 				"fontWeight": "bold",
 				"strokeColor": "#ffffff",
 				"strokeWidth": 7,
@@ -102,11 +102,11 @@
 		"template": {
 			"id": "basic-sticker",
 			"type": "text",
-			"name": "基础文本贴纸",
+			"name": "Basic textStickers",
 			"content": "Default text",
 			"fontSize": 66,
 			"fontFamily": "Arial",
-			"color": "#111827",
+			"color": "#ffffff",
 			"backgroundColor": "transparent",
 			"textAlign": "center",
 			"fontWeight": "bold",

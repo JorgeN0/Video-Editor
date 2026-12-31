@@ -21,33 +21,34 @@
 	},
 	"definition": {
 		"id": "headline-template-sticker",
-		"name": "标题模板贴纸",
+		"name": "Title templatesStickers",
 		"category": "headline-template",
 		"groupId": "templates",
 		"variantId": "sticker",
-		"content": "爆点标题",
+		"content": "Viral title",
 		"stylePresetId": "rounded-label",
 		"keywords": [
 			"headline-template",
-			"标题模板",
-			"标题",
-			"三段式标题",
-			"核心观点",
-			"爆点标题",
-			"结论先说",
+			"Title templates",
+			"Title",
+			"Three-part title",
+			"Core idea",
+			"Viral title",
+			"Conclusion first",
 			"headline",
+			"标题模板",
 			"结构",
 			"开头",
 			"sticker",
+			"Stickers",
 			"贴纸",
 			"白边",
 			"可爱",
 			"headline-template-sticker",
-			"标题模板贴纸",
+			"Title templatesStickers",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-templates-headline-template-sticker",
 			"packageId": "text-templates-headline-template",
@@ -80,8 +81,8 @@
 	"template": {
 		"id": "headline-template-sticker",
 		"type": "text",
-		"name": "标题模板贴纸",
-		"content": "爆点标题",
+		"name": "Title templatesStickers",
+		"content": "Viral title",
 		"fontSize": 66,
 		"fontFamily": "Arial",
 		"color": "#0f172a",
@@ -125,34 +126,34 @@
 	},
 	"templatePack": {
 		"id": "pack-headline-template-sticker",
-		"name": "标题模板贴纸 pack",
+		"name": "Title templatesStickers pack",
 		"category": "headline-template",
 		"copySlots": [
 			{
-				"defaultContent": "本期重点",
+				"defaultContent": "Key points today",
 				"elementIndex": 0,
 				"id": "kicker",
-				"label": "眉标题"
+				"label": "Eyebrow heading"
 			},
 			{
-				"defaultContent": "爆点标题",
+				"defaultContent": "Viral title",
 				"elementIndex": 1,
 				"id": "headline",
-				"label": "主标题"
+				"label": "Main title"
 			},
 			{
-				"defaultContent": "三句话讲清楚",
+				"defaultContent": "Explained in three lines",
 				"elementIndex": 2,
 				"id": "subhead",
-				"label": "副标题"
+				"label": "Subtitle"
 			}
 		],
 		"elements": [
 			{
 				"id": "headline-template-sticker",
 				"type": "text",
-				"name": "标题模板贴纸 Kicker",
-				"content": "本期重点",
+				"name": "Title templatesStickers Kicker",
+				"content": "Key points today",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "#020617",
@@ -197,8 +198,8 @@
 			{
 				"id": "headline-template-sticker",
 				"type": "text",
-				"name": "标题模板贴纸 Headline",
-				"content": "爆点标题",
+				"name": "Title templatesStickers Headline",
+				"content": "Viral title",
 				"fontSize": 66,
 				"fontFamily": "Arial",
 				"color": "#0f172a",
@@ -243,8 +244,8 @@
 			{
 				"id": "headline-template-sticker",
 				"type": "text",
-				"name": "标题模板贴纸 Subhead",
-				"content": "三句话讲清楚",
+				"name": "Title templatesStickers Subhead",
+				"content": "Explained in three lines",
 				"fontSize": 34,
 				"fontFamily": "Arial",
 				"color": "#0f172a",

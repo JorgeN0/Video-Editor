@@ -11,25 +11,25 @@ const POINTER_IDLE_DELAY_MS = 900;
 function actionLabel({ action }: { action: AgentPointerAction }): string {
 	switch (action) {
 		case "move":
-			return "移动光标";
+			return "Moving cursor";
 		case "hover":
-			return "悬停查看";
+			return "Hovering";
 		case "press":
-			return "按住鼠标";
+			return "Holding mouse button";
 		case "click":
-			return "点击";
+			return "Click";
 		case "double-click":
-			return "双击";
+			return "Double-click";
 		case "right-click":
-			return "右键点击";
+			return "Right-click";
 		case "drag":
-			return "拖拽";
+			return "Drag";
 		case "scroll":
-			return "滚动";
+			return "Scroll";
 		case "drop-files":
-			return "拖入文件";
+			return "Drag in files";
 		case "idle":
-			return "Agent 已就绪";
+			return "Agent ready";
 		case "hidden":
 			return "";
 	}

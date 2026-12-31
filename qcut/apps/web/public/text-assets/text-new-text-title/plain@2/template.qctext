@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 19168,
-			"checksumSha256": "e88972c15bd967f92c846ecdba5e72261690717a910d05dc9998287987ba208f",
+			"byteSize": 16158,
+			"checksumSha256": "b09f459f1f76d3053604db3894d3e0d4b872f0f99200f69acd7c368a88bb5b19",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/plain@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2212,
-			"checksumSha256": "c72d062133c197599b21ee9284fa87d1de844f07293f74050e20e884ef72e00f",
+			"byteSize": 2193,
+			"checksumSha256": "75fd924acf896a79047e1d862d41ccb19e8f0337f829adbb07774c2eda578f70",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,26 @@
 		},
 		"definition": {
 			"id": "title-plain",
-			"name": "标题基础",
+			"name": "TitleBasic",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "plain",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "clean-white",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"plain",
+				"Basic",
 				"基础",
 				"干净",
 				"白色",
 				"clean",
 				"title-plain",
-				"标题基础",
+				"TitleBasic",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-new-text-title-plain",
 				"packageId": "text-new-text-title",
@@ -91,8 +91,8 @@
 		"template": {
 			"id": "title-plain",
 			"type": "text",
-			"name": "标题基础",
-			"content": "标题",
+			"name": "TitleBasic",
+			"content": "Title",
 			"fontSize": 64,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",

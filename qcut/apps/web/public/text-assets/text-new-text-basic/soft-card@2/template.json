@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-soft-card",
-		"name": "基础文本柔卡",
+		"name": "Basic textSoft card",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "soft-card",
@@ -23,20 +23,19 @@
 		"stylePresetId": "highlight",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"soft-card",
-			"柔卡",
+			"Soft card",
 			"柔和",
 			"卡片",
 			"清新",
 			"soft",
 			"basic-soft-card",
-			"基础文本柔卡",
+			"Basic textSoft card",
 			"new-text"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-new-text-basic-soft-card",
 			"packageId": "text-new-text-basic",
@@ -68,7 +67,7 @@
 	"template": {
 		"id": "basic-soft-card",
 		"type": "text",
-		"name": "基础文本柔卡",
+		"name": "Basic textSoft card",
 		"content": "Default text",
 		"fontSize": 60,
 		"fontFamily": "Arial",

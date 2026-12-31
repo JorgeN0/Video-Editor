@@ -14,7 +14,7 @@ function appendBounded({ current, chunk }: { current: string; chunk: Buffer }) {
 }
 
 export function motionTrackingAbortError() {
-	const error = new Error("运动跟踪已取消");
+	const error = new Error("Motion tracking canceled");
 	error.name = "AbortError";
 	return error;
 }
@@ -86,7 +86,7 @@ export async function runMotionTrackingProcess({
 			if (timedOut) {
 				fail(
 					new Error(
-						`${path.basename(command)} 超过 ${Math.round(timeoutMs / 1000)} 秒未完成`
+						`${path.basename(command)} did not finish within ${Math.round(timeoutMs / 1000)} seconds`
 					)
 				);
 				return;
@@ -98,7 +98,7 @@ export async function runMotionTrackingProcess({
 			if (code === null || !acceptedExitCodes.includes(code)) {
 				fail(
 					new Error(
-						`${path.basename(command)} 失败 (${exitSignal ?? code ?? "unknown"}): ${(stderr || stdout).trim()}`
+						`${path.basename(command)} failed (${exitSignal ?? code ?? "unknown"}): ${(stderr || stdout).trim()}`
 					)
 				);
 				return;

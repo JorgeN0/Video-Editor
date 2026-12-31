@@ -30,8 +30,8 @@
 		<path d="M 181 378 Q 256 452 331 378 Z" fill="#fff1d2" stroke="#674a23" stroke-width="10"/>
 			<path d="M 165 365 H 347" stroke="#f2a93b" stroke-width="14" stroke-linecap="round"/>
 		<g transform="rotate(-4 256 82)">
-		<rect x="170" y="28" width="172" height="78" rx="34" fill="white" stroke="#674a23" stroke-width="9"/>
-		<text x="256" y="80" text-anchor="middle" fill="#f2a93b" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="40" font-weight="800">开饭啦</text>
+		<rect x="108" y="28" width="296" height="78" rx="34" fill="white" stroke="#674a23" stroke-width="9"/>
+		<text x="256" y="80" text-anchor="middle" fill="#f2a93b" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="37" font-weight="800">Time to eat</text>
 	</g>
 	</g>
 </svg>

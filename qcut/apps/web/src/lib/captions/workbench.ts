@@ -80,25 +80,33 @@ export function getQualityFlags({
 	if (confidence < 0.72) {
 		flags.push({
 			id: "low-confidence",
-			label: "低置信度",
+			label: "Low confidence",
 			severity: confidence < 0.5 ? "danger" : "warning",
 		});
 	}
 
 	if (duration < 0.45) {
-		flags.push({ id: "too-short", label: "时长过短", severity: "warning" });
+		flags.push({ id: "too-short", label: "Too short", severity: "warning" });
 	}
 
 	if (charsPerSecond > 12) {
-		flags.push({ id: "too-dense", label: "字数偏密", severity: "warning" });
+		flags.push({
+			id: "too-dense",
+			label: "Text too dense",
+			severity: "warning",
+		});
 	}
 
 	if (trimmedText.length > 42) {
-		flags.push({ id: "too-long", label: "单句偏长", severity: "info" });
+		flags.push({ id: "too-long", label: "Line too long", severity: "info" });
 	}
 
 	if (segment.compression_ratio > 2.6) {
-		flags.push({ id: "repetition", label: "疑似重复", severity: "warning" });
+		flags.push({
+			id: "repetition",
+			label: "Possible duplicate",
+			severity: "warning",
+		});
 	}
 
 	if (
@@ -109,7 +117,11 @@ export function getQualityFlags({
 			trimmedText.toLowerCase().includes(word.toLowerCase())
 		);
 		if (!containsHotWord) {
-			flags.push({ id: "no-hotword", label: "需核对专名", severity: "info" });
+			flags.push({
+				id: "no-hotword",
+				label: "Check proper nouns",
+				severity: "info",
+			});
 		}
 	}
 

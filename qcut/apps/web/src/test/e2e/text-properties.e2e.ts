@@ -4,8 +4,6 @@ test.describe("Text properties", () => {
 	test("edits typography, presets, animation, and keyframes", async ({
 		page,
 	}, testInfo) => {
-		await page.getByTestId("language-selector").click();
-		await page.getByRole("menuitemradio", { name: "English" }).click();
 		await page.getByTestId("new-project-button").click();
 		await page.waitForSelector('[data-testid="timeline-track"]');
 		await ensureTextTabActive(page);

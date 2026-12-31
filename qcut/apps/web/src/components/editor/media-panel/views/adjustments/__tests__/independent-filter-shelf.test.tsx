@@ -47,7 +47,7 @@ describe("Offcut independent shelf", () => {
 			/>
 		);
 		const button = screen.getByRole("button", {
-			name: "应用 迷雾 Offcut Metal",
+			name: "Apply Fog Offcut Metal",
 		});
 		await waitFor(() => expect(button).toBeEnabled());
 		fireEvent.click(button);
@@ -57,9 +57,9 @@ describe("Offcut independent shelf", () => {
 		render(
 			<IndependentFilterShelf onApply={vi.fn()} onApplyMultiPass={vi.fn()} />
 		);
-		await screen.findByText(/LUT 已校验/);
+		await screen.findByText(/LUT verified/);
 		expect(
-			screen.getByRole("button", { name: "应用 迷雾 Offcut Metal" })
+			screen.getByRole("button", { name: "Apply Fog Offcut Metal" })
 		).toBeEnabled();
 	});
 	it("shows a missing-LUT error and can retry", async () => {
@@ -75,11 +75,11 @@ describe("Offcut independent shelf", () => {
 			"Local LUT missing"
 		);
 		fireEvent.click(
-			screen.getByRole("button", { name: "重新检查 Offcut Metal" })
+			screen.getByRole("button", { name: "Check Offcut Metal again" })
 		);
 		await waitFor(() =>
 			expect(
-				screen.getByRole("button", { name: "应用 迷雾 Offcut Metal" })
+				screen.getByRole("button", { name: "Apply Fog Offcut Metal" })
 			).toBeEnabled()
 		);
 	});

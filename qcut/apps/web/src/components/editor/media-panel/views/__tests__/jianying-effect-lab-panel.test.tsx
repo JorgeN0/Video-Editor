@@ -92,8 +92,8 @@ function readyStatus(
 		availableCount: effects.filter((e) => e.supported && e.installed).length,
 		effects,
 		categories: [
-			{ id: "7728", name: "基础", panel: "effects2", categoryIds: ["7728"] },
-			{ id: "7730", name: "动感", panel: "effects2", categoryIds: ["7730"] },
+			{ id: "7728", name: "Basic", panel: "effects2", categoryIds: ["7728"] },
+			{ id: "7730", name: "Dynamic", panel: "effects2", categoryIds: ["7730"] },
 		],
 		message: "已发现本机剪映特效。",
 	};
@@ -209,7 +209,7 @@ describe("JianyingEffectLabPanel", () => {
 		const onApply = vi.fn();
 		render(<LabHarness onApply={onApply} />);
 
-		expect(await screen.findByText(/已装 1/)).toBeInTheDocument();
+		expect(await screen.findByText(/1 installed/)).toBeInTheDocument();
 		fireEvent.click(screen.getByTestId("effect-lab-card-jy-effect-2"));
 
 		await waitFor(() => {
@@ -233,7 +233,7 @@ describe("JianyingEffectLabPanel", () => {
 		render(<LabHarness onApply={onApply} />);
 		const card = () => screen.findByTestId("effect-lab-card-jy-effect-1");
 		fireEvent.click(await card());
-		fireEvent.click(await screen.findByText("重新检测"));
+		fireEvent.click(await screen.findByText("Check again"));
 		expect(onApply).not.toHaveBeenCalled();
 		fireEvent.click(await card());
 		await waitFor(() => expect(onApply).toHaveBeenCalledTimes(1));
@@ -248,7 +248,7 @@ describe("JianyingEffectLabPanel", () => {
 		const onApply = vi.fn();
 		render(<LabHarness onApply={onApply} />);
 		fireEvent.click(await screen.findByTestId("effect-lab-card-jy-effect-1"));
-		await screen.findByText("缓存失败，点击重试");
+		await screen.findByText("Caching failed. Click to retry");
 		expect(onApply).not.toHaveBeenCalled();
 	});
 	it("rechecks a downloaded package before applying it", async () => {
@@ -258,7 +258,8 @@ describe("JianyingEffectLabPanel", () => {
 			installed: true,
 			supported: false,
 			requiresAlgorithm: true,
-			unsupportedReason: "该算法特效尚未通过隔离验证",
+			unsupportedReason:
+				"This algorithm effect has not yet passed isolated verification",
 		});
 		status
 			.mockResolvedValueOnce(readyStatus([pending]))
@@ -320,8 +321,13 @@ describe("JianyingEffectLabPanel", () => {
 		status.mockResolvedValue({
 			...readyStatus([definition({})]),
 			categories: [
-				{ id: "7728", name: "基础", panel: "effects2", categoryIds: ["7728"] },
-				{ id: "9001", name: "热门", panel: "effects2", categoryIds: ["9001"] },
+				{ id: "7728", name: "Basic", panel: "effects2", categoryIds: ["7728"] },
+				{
+					id: "9001",
+					name: "Trending",
+					panel: "effects2",
+					categoryIds: ["9001"],
+				},
 				{ id: "9001", name: "道具", panel: "face-prop", categoryIds: ["9001"] },
 			],
 		});

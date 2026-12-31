@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20960,
-			"checksumSha256": "05062de54b03c1ef806ecfe00704996bfb74de8935069a3aa10fbc618f1c55d7",
+			"byteSize": 17228,
+			"checksumSha256": "1bf03587b0f9e0aa6f433184b738618d20a226167c6615547957498a6d1e9284",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/outline@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2272,
-			"checksumSha256": "ec0fd0b43c67f9e1236d61098b0763082ca21d552c6088556010bf9856342ac9",
+			"byteSize": 2258,
+			"checksumSha256": "9589715ad0cc10c71445865dbb44eccbd7d8e194209060b76362181f79122cd2",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,7 +44,7 @@
 		},
 		"definition": {
 			"id": "basic-outline",
-			"name": "基础文本描边",
+			"name": "Basic textOutline",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "outline",
@@ -52,18 +52,18 @@
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"outline",
+				"Outline",
 				"描边",
 				"轮廓",
 				"stroke",
 				"basic-outline",
-				"基础文本描边",
+				"Basic textOutline",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-outline",
 				"packageId": "text-new-text-basic",
@@ -91,7 +91,7 @@
 		"template": {
 			"id": "basic-outline",
 			"type": "text",
-			"name": "基础文本描边",
+			"name": "Basic textOutline",
 			"content": "Default text",
 			"fontSize": 72,
 			"fontFamily": "Arial",

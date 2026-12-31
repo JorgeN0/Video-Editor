@@ -39,7 +39,7 @@ function parseFrameRate({ value }: { value: unknown }) {
 function positiveNumber({ label, value }: { label: string; value: unknown }) {
 	const parsed = Number(value);
 	if (!Number.isFinite(parsed) || parsed <= 0) {
-		throw new Error(`视频没有有效${label}`);
+		throw new Error(`The video has no valid ${label}`);
 	}
 	return parsed;
 }
@@ -52,7 +52,7 @@ export async function requireDeflickerSourceFile({
 	await access(sourcePath);
 	const metadata = await stat(sourcePath);
 	if (!metadata.isFile() || metadata.size === 0) {
-		throw new Error("防闪烁素材不是可读取的本机视频");
+		throw new Error("The deflicker media is not a readable local video");
 	}
 	return metadata;
 }
@@ -89,10 +89,13 @@ export async function inspectDeflickerVideo({
 		!Number.isSafeInteger(video.width) ||
 		!Number.isSafeInteger(video.height)
 	) {
-		throw new Error("素材没有可处理的视频流");
+		throw new Error("The media has no video stream to process");
 	}
-	const encodedWidth = positiveNumber({ label: "宽度", value: video.width });
-	const encodedHeight = positiveNumber({ label: "高度", value: video.height });
+	const encodedWidth = positiveNumber({ label: "Width", value: video.width });
+	const encodedHeight = positiveNumber({
+		label: "Height",
+		value: video.height,
+	});
 	const dimensions = resolveAutorotatedVideoDimensions({
 		height: encodedHeight,
 		sideDataList: video.side_data_list,
@@ -104,14 +107,16 @@ export async function inspectDeflickerVideo({
 		dimensions.height > MAXIMUM_DIMENSION ||
 		dimensions.width * dimensions.height > MAXIMUM_PIXELS
 	) {
-		throw new Error("防闪烁当前最多处理 8K 且不超过 3500 万像素的画面");
+		throw new Error(
+			"Deflicker currently handles frames up to 8K and no more than 35 million pixels"
+		);
 	}
 	const fps =
 		parseFrameRate({ value: video.avg_frame_rate }) ??
 		parseFrameRate({ value: video.r_frame_rate });
-	if (!fps) throw new Error("视频没有有效帧率");
+	if (!fps) throw new Error("The video has no valid frame rate");
 	const durationSeconds = positiveNumber({
-		label: "时长",
+		label: "Duration",
 		value: value.format?.duration,
 	});
 	return {

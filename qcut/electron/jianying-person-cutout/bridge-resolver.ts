@@ -191,7 +191,9 @@ export async function compileJianyingPersonCutoutBridge({
 	);
 	if (!(await isExecutable({ filePath: stagingPath }))) {
 		await rm(stagingPath, { force: true });
-		throw new Error("精细抠像本机桥构建后不可执行");
+		throw new Error(
+			"The local fine cutout bridge is not executable after building"
+		);
 	}
 	await rename(stagingPath, outputPath);
 	return outputPath;

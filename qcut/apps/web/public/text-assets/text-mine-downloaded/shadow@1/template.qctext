@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16562,
-			"checksumSha256": "3c60b7ca8f71cae12b3f0dc39368381ff5f52d215254c03d7ad74a5bea6c9f15",
+			"byteSize": 14930,
+			"checksumSha256": "d193929dc498907faaf30af6f0c3135c4031a91cf7b8f612b483253ecd7255a7",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/shadow@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2249,
-			"checksumSha256": "d57fac9e9427d87764e83692357a1690860f1b5cbe90dc3f75699367f61e1389",
+			"byteSize": 2208,
+			"checksumSha256": "fd518e1d6f3b3edf277fd2d54beeecaaa6317bdc2dd29812eb3c864c44f00415",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,24 @@
 		},
 		"definition": {
 			"id": "downloaded-shadow",
-			"name": "已下载重影",
+			"name": "Ghosting",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "shadow",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"shadow",
-				"重影",
+				"Ghosting",
 				"投影",
+				"重影",
 				"立体",
 				"downloaded-shadow",
-				"已下载重影",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-downloaded-shadow",
 				"packageId": "text-mine-downloaded",
@@ -90,8 +89,8 @@
 		"template": {
 			"id": "downloaded-shadow",
 			"type": "text",
-			"name": "已下载重影",
-			"content": "已下载",
+			"name": "Ghosting",
+			"content": "Downloaded",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#f0fdf4",

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 14858,
-			"checksumSha256": "eac4bd9b144c93104616ae645370634007834e14fe19e99a76dbc8ef072ab7aa",
+			"byteSize": 11978,
+			"checksumSha256": "fe638b2e4f06a56f5e7a233b2528e74b3ff390cb5a43c99d84869991d2f71e01",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/glitch@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2433,
-			"checksumSha256": "33e8bdf9460d2cad9ef2380313ebd48d2ea82b73f58be446eb86f8760e8c03a9",
+			"byteSize": 2441,
+			"checksumSha256": "33a349d6889646a054571a16aa21369ca46d4dac66edf6c54e48fb20d193d607",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,26 @@
 		},
 		"definition": {
 			"id": "favorites-glitch",
-			"name": "收藏故障",
+			"name": "FavoritesGlitch",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "glitch",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"glitch",
+				"Glitch",
 				"故障",
 				"赛博",
 				"抖动",
 				"cyber",
 				"favorites-glitch",
-				"收藏故障",
+				"FavoritesGlitch",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-glitch",
 				"packageId": "text-mine-favorites",
@@ -102,8 +102,8 @@
 		"template": {
 			"id": "favorites-glitch",
 			"type": "text",
-			"name": "收藏故障",
-			"content": "收藏",
+			"name": "FavoritesGlitch",
+			"content": "Favorites",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#fff1f2",

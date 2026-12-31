@@ -99,7 +99,7 @@ describe("Jianying filter metadata", () => {
 					data: {
 						categories: [
 							{ category_id: 5914475, category_name: "🍉夏日" },
-							{ category_id: 10494, category_name: "人像" },
+							{ category_id: 10494, category_name: "Portrait" },
 							{ category_id: 10496, category_name: "风景" },
 						],
 						category_resources: {
@@ -123,8 +123,8 @@ describe("Jianying filter metadata", () => {
 				JSON.stringify({
 					data: {
 						categories: [
-							{ category_id: 10577, category_name: "热门" },
-							{ category_id: 10578, category_name: "入场" },
+							{ category_id: 10577, category_name: "Trending" },
+							{ category_id: 10578, category_name: "In" },
 						],
 					},
 				})
@@ -168,13 +168,13 @@ describe("Jianying filter metadata", () => {
 				references: [summer, portrait],
 				databaseRoot: root,
 			});
-			expect(catalog.order).toEqual(["🍉夏日", "人像", "风景"]);
+			expect(catalog.order).toEqual(["🍉夏日", "Portrait", "风景"]);
 			expect(
 				findJianyingFilterCategories({ reference: summer, catalog })
 			).toEqual(["🍉夏日", "风景"]);
 			expect(
 				findJianyingFilterCategories({ reference: portrait, catalog })
-			).toEqual(["人像"]);
+			).toEqual(["Portrait"]);
 			// Unrequested resources never enter the catalog.
 			expect(catalog.byResourceId.has("7999999999999999999")).toBe(false);
 		} finally {
@@ -202,7 +202,7 @@ describe("Jianying filter metadata", () => {
 					data: {
 						categories: [
 							{ category_id: 5914475, category_name: "🍉夏日" },
-							{ category_id: 10494, category_name: "人像" },
+							{ category_id: 10494, category_name: "Portrait" },
 							{ category_id: 10502, category_name: "影视级" },
 						],
 						category_resources: {
@@ -253,14 +253,14 @@ describe("Jianying filter metadata", () => {
 				"/artist/v1/panel/get_panel_info_BBB__jianyingpro_0_filter_paid_type",
 				JSON.stringify({
 					data: {
-						categories: [{ category_id: 10577, category_name: "热门" }],
+						categories: [{ category_id: 10577, category_name: "Trending" }],
 						category_resources: {
 							"10577": {
 								effect_item_list: [
 									{
 										common_attr: {
 											id: "7200000000000000001",
-											title: "打字机",
+											title: "Typewriter",
 											effect_type: 12,
 											category_ids: [10577],
 										},

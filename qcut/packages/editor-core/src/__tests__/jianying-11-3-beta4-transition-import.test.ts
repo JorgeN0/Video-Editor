@@ -67,7 +67,7 @@ describe("Jianying 11.3 beta4 seam transition import (L5)", () => {
 			content,
 			effectId: "322577",
 			isOverlap: true,
-			name: "叠化",
+			name: "Dissolve",
 			resourceId: "6724845717472416269",
 		});
 
@@ -91,7 +91,7 @@ describe("Jianying 11.3 beta4 seam transition import (L5)", () => {
 			content,
 			effectId: "321493",
 			isOverlap: true,
-			name: "左移",
+			name: "Slide left",
 			resourceId: "6726711499676455435",
 		});
 
@@ -155,7 +155,7 @@ describe("Jianying 11.3 beta4 seam transition import (L5)", () => {
 			content,
 			effectId: "321493",
 			isOverlap: true,
-			name: "左移",
+			name: "Slide left",
 			resourceId: "6726711499676455435",
 		});
 		// Pull the second segment 1s later so the seam no longer touches.

@@ -99,8 +99,9 @@ export function buildTextStyleLabElement({
 	return {
 		id: `jianying-text-style-lab:${style.styleId}`,
 		type: "text",
-		name: style.title ?? `本机花字 ${style.resourceId.slice(-6)}`,
-		content: content ?? (style.runtimeReference ? "花字" : "花字实验"),
+		name: style.title ?? `Local styled text ${style.resourceId.slice(-6)}`,
+		content:
+			content ?? (style.runtimeReference ? "Fancy text" : "Styled text test"),
 		fontSize: 72,
 		fontFamily: "PingFang SC",
 		textAlign: "center",

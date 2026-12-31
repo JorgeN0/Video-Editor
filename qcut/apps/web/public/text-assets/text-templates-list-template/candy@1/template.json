@@ -21,32 +21,34 @@
 	},
 	"definition": {
 		"id": "list-template-candy",
-		"name": "列表模板糖果",
+		"name": "List templatesCandy",
 		"category": "list-template",
 		"groupId": "templates",
 		"variantId": "candy",
-		"content": "第一步",
+		"content": "Step one",
 		"stylePresetId": "pink-neon",
 		"keywords": [
 			"list-template",
-			"列表模板",
-			"清单",
-			"第一步",
-			"三点总结",
-			"检查清单",
-			"方法列表",
+			"List templates",
+			"List",
+			"Step one",
+			"Three takeaways",
+			"Checklist",
+			"Method list",
 			"list",
+			"列表模板",
 			"步骤",
+			"清单",
 			"candy",
+			"Candy",
 			"糖果",
 			"甜美",
 			"粉色",
 			"list-template-candy",
-			"列表模板糖果",
+			"List templatesCandy",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-list-template-candy",
 			"packageId": "text-templates-list-template",
@@ -76,8 +78,8 @@
 	"template": {
 		"id": "list-template-candy",
 		"type": "text",
-		"name": "列表模板糖果",
-		"content": "第一步",
+		"name": "List templatesCandy",
+		"content": "Step one",
 		"fontSize": 70,
 		"fontFamily": "Arial",
 		"color": "#f0fdf4",
@@ -121,34 +123,34 @@
 	},
 	"templatePack": {
 		"id": "pack-list-template-candy",
-		"name": "列表模板糖果 pack",
+		"name": "List templatesCandy pack",
 		"category": "list-template",
 		"copySlots": [
 			{
-				"defaultContent": "第一步",
+				"defaultContent": "Step one",
 				"elementIndex": 0,
 				"id": "title",
-				"label": "标题"
+				"label": "Title"
 			},
 			{
-				"defaultContent": "01 关键动作",
+				"defaultContent": "01 Key action",
 				"elementIndex": 1,
 				"id": "item-1",
-				"label": "条目 1"
+				"label": "Item 1"
 			},
 			{
-				"defaultContent": "02 避坑提醒",
+				"defaultContent": "02 Pitfall alert",
 				"elementIndex": 2,
 				"id": "item-2",
-				"label": "条目 2"
+				"label": "Item 2"
 			}
 		],
 		"elements": [
 			{
 				"id": "list-template-candy",
 				"type": "text",
-				"name": "列表模板糖果 Header",
-				"content": "第一步",
+				"name": "List templatesCandy Header",
+				"content": "Step one",
 				"fontSize": 70,
 				"fontFamily": "Arial",
 				"color": "#f0fdf4",
@@ -193,8 +195,8 @@
 			{
 				"id": "list-template-candy",
 				"type": "text",
-				"name": "列表模板糖果 Item 1",
-				"content": "01 关键动作",
+				"name": "List templatesCandy Item 1",
+				"content": "01 Key action",
 				"fontSize": 34,
 				"fontFamily": "Arial",
 				"color": "#f0fdf4",
@@ -239,8 +241,8 @@
 			{
 				"id": "list-template-candy",
 				"type": "text",
-				"name": "列表模板糖果 Item 2",
-				"content": "02 避坑提醒",
+				"name": "List templatesCandy Item 2",
+				"content": "02 Pitfall alert",
 				"fontSize": 34,
 				"fontFamily": "Arial",
 				"color": "#f0fdf4",

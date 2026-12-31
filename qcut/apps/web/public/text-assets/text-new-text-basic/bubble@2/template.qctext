@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 21072,
-			"checksumSha256": "8e83a750bfc50f5c5e2a150347dc315db72a620b2120fb6444a449b3b5d388ed",
+			"byteSize": 17076,
+			"checksumSha256": "07fe042e0b8887d492f4e94e451cbc0acd3d659b4397cf0bd2a3cac6e09a77c1",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/bubble@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2384,
-			"checksumSha256": "aa0688905806d2c28a4eca970de687b43f9929e21b63d922e256ce61538121ac",
+			"byteSize": 2367,
+			"checksumSha256": "9c595e6abbe6a017f7dde0c541fd87ab54447bf5e351257f743ebc1274f1b15f",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,7 +44,7 @@
 		},
 		"definition": {
 			"id": "basic-bubble",
-			"name": "基础文本气泡",
+			"name": "Basic textBubble",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "bubble",
@@ -52,18 +52,18 @@
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"bubble",
+				"Bubble",
 				"气泡",
 				"圆润",
 				"可爱",
 				"basic-bubble",
-				"基础文本气泡",
+				"Basic textBubble",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-new-text-basic-bubble",
 				"packageId": "text-new-text-basic",
@@ -75,7 +75,7 @@
 			"catalogVisible": true,
 			"overrides": {
 				"fontSize": 66,
-				"color": "#111827",
+				"color": "#ffffff",
 				"fontWeight": "bold",
 				"strokeColor": "#ffffff",
 				"strokeWidth": 6,
@@ -95,11 +95,11 @@
 		"template": {
 			"id": "basic-bubble",
 			"type": "text",
-			"name": "基础文本气泡",
+			"name": "Basic textBubble",
 			"content": "Default text",
 			"fontSize": 66,
 			"fontFamily": "Arial",
-			"color": "#111827",
+			"color": "#ffffff",
 			"backgroundColor": "transparent",
 			"textAlign": "center",
 			"fontWeight": "bold",

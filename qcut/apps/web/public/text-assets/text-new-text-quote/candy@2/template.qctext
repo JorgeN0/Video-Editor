@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 22860,
-			"checksumSha256": "b0de1eb5a0030b6f8a0b2b2ca07079670d58661356eb5bce81ee9d5fb133c8f6",
+			"byteSize": 23384,
+			"checksumSha256": "d51e2b4970962169a6e95f9182ddd7e0c9d22849bb88985d4fbace58a1f20021",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-quote/candy@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2405,
-			"checksumSha256": "77b5dadb6117b32cca8e59c678c58c8e4cd47f8a0d3c6064318130216c60b837",
+			"byteSize": 2372,
+			"checksumSha256": "7993a4516490a653898b8a62c9b71094bc5c1ec65a0e16b8725e7e930d71dda7",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,25 @@
 		},
 		"definition": {
 			"id": "quote-candy",
-			"name": "引用糖果",
+			"name": "QuoteCandy",
 			"category": "quote",
 			"groupId": "new-text",
 			"variantId": "candy",
-			"content": "金句",
+			"content": "Quote",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"quote",
-				"引用",
-				"金句",
+				"Quote",
 				"candy",
+				"Candy",
 				"糖果",
 				"甜美",
 				"粉色",
 				"quote-candy",
-				"引用糖果",
+				"QuoteCandy",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-quote-candy",
 				"packageId": "text-new-text-quote",
@@ -101,8 +100,8 @@
 		"template": {
 			"id": "quote-candy",
 			"type": "text",
-			"name": "引用糖果",
-			"content": "金句",
+			"name": "QuoteCandy",
+			"content": "Quote",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#fef3c7",

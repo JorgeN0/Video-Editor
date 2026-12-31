@@ -91,10 +91,10 @@ describe("video batch properties", () => {
 		render(<Harness />);
 		expect(
 			screen.getByTestId("video-multi-selection-properties")
-		).toHaveTextContent("2 个视频片段");
+		).toHaveTextContent("2 video clips");
 		expect(screen.getByRole("spinbutton", { name: "位置 X" })).toHaveAttribute(
 			"placeholder",
-			"混合值"
+			"Mixed values"
 		);
 		expect(screen.getByRole("spinbutton", { name: "位置 X" })).toHaveValue(
 			null
@@ -142,7 +142,7 @@ describe("video batch properties", () => {
 
 	it("applies a relative scale once and resets the adjustment field to zero", () => {
 		render(<Harness />);
-		fireEvent.change(screen.getByRole("combobox", { name: "修改方式" }), {
+		fireEvent.change(screen.getByRole("combobox", { name: "Edit mode" }), {
 			target: { value: "adjust" },
 		});
 		const field = screen.getByRole("spinbutton", { name: "水平缩放" });
@@ -166,7 +166,7 @@ describe("video batch properties", () => {
 		render(<Harness />);
 		for (const field of screen.getAllByRole("spinbutton"))
 			expect(field).toBeDisabled();
-		expect(screen.getByRole("status")).toHaveTextContent("锁定轨道");
+		expect(screen.getByRole("status")).toHaveTextContent("locked tracks");
 		expect(useTimelineStore.getState().history).toHaveLength(0);
 	});
 
@@ -174,7 +174,7 @@ describe("video batch properties", () => {
 		usePlaybackStore.setState({ isPlaying: true });
 		render(<Harness />);
 		expect(screen.getByRole("spinbutton", { name: "位置 X" })).toBeDisabled();
-		fireEvent.click(screen.getByRole("button", { name: "暂停后编辑" }));
+		fireEvent.click(screen.getByRole("button", { name: "Pause to edit" }));
 		expect(usePlaybackStore.getState().isPlaying).toBe(false);
 		expect(
 			screen.getByRole("spinbutton", { name: "位置 X" })

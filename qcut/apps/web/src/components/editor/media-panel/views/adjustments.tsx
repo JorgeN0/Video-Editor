@@ -30,10 +30,12 @@ export function AdjustmentsView() {
 				name: parsed.name,
 				cube: parsed.cube,
 				layerName: `LUT - ${parsed.name}`,
-				successMessage: `已导入 ${parsed.name} 到调节层`,
+				successMessage: `Imported ${parsed.name} into the adjustment layer`,
 			});
 		} catch (error) {
-			toast.error(error instanceof Error ? error.message : "无法导入 LUT");
+			toast.error(
+				error instanceof Error ? error.message : "Could not import LUT"
+			);
 		}
 	};
 
@@ -48,7 +50,7 @@ export function AdjustmentsView() {
 					onClick={() => createAdjustment()}
 				>
 					<Plus className="size-3" />
-					新建调节
+					New adjustment
 				</Button>
 				<button
 					type="button"
@@ -60,7 +62,7 @@ export function AdjustmentsView() {
 					)}
 					onClick={() => setActiveShelf("mine")}
 				>
-					<span>我的</span>
+					<span>My library</span>
 					<ChevronDown className="size-3" />
 				</button>
 				<button
@@ -84,16 +86,17 @@ export function AdjustmentsView() {
 							type="button"
 							className="group relative flex h-[88px] w-[88px] flex-col items-center justify-center rounded-md bg-card text-center text-xs font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
 							onClick={() => createAdjustment()}
-							aria-label="添加自定义调节到时间线"
+							aria-label="Add custom adjustment to timeline"
 						>
 							<span className="absolute right-1.5 top-1.5 grid size-4 place-items-center rounded-full bg-primary text-primary-foreground opacity-90 transition-opacity group-hover:opacity-100">
 								<Plus className="size-3" />
 							</span>
 							<Layers className="mb-2 size-4 text-primary" />
-							自定义调节
+							Custom adjustment
 						</button>
 						<div className="flex h-24 items-center justify-center rounded-md border border-dashed border-border/70 px-5 text-center text-xs text-muted-foreground">
-							点击卡片创建调节轨，参数会显示在右侧属性面板。
+							Click a card to create an adjustment track. Its settings appear in
+							the properties panel on the right.
 						</div>
 					</div>
 				) : (
@@ -102,7 +105,7 @@ export function AdjustmentsView() {
 							ref={fileInput}
 							type="file"
 							accept=".cube,.3dl,text/plain"
-							aria-label="选择 LUT 文件"
+							aria-label="Choose LUT file"
 							className="hidden"
 							onChange={(event) => {
 								const file = event.target.files?.[0];
@@ -113,23 +116,23 @@ export function AdjustmentsView() {
 						<button
 							type="button"
 							className="flex h-[134px] w-full flex-col items-center justify-center rounded-md bg-card text-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-							aria-label="导入 LUT"
+							aria-label="Import LUT"
 							onClick={() => fileInput.current?.click()}
 						>
 							<span className="mb-2 flex items-center gap-2 text-sm font-medium">
 								<CirclePlus className="size-4 text-primary" />
-								导入
+								Import
 							</span>
 							<span className="text-xs text-muted-foreground">
-								支持 .cube/.3dl
+								Supports .cube/.3dl
 							</span>
 						</button>
 						<div className="flex items-start gap-2 rounded-md border border-border/60 px-3 py-2 text-xs text-muted-foreground">
 							<FileUp className="mt-0.5 size-3.5 shrink-0" />
 							<span>
 								{target
-									? `将 LUT 应用到：${target.element.name}`
-									: "未选中调节层时，上传会自动创建一条调节轨。"}
+									? `Apply LUT to: ${target.element.name}`
+									: "If no adjustment layer is selected, uploading creates an adjustment track automatically."}
 							</span>
 						</div>
 						<Button
@@ -140,7 +143,7 @@ export function AdjustmentsView() {
 							onClick={() => fileInput.current?.click()}
 						>
 							<Upload className="size-3.5" />
-							选择 LUT 文件
+							Choose LUT file
 						</Button>
 					</div>
 				)}

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16576,
-			"checksumSha256": "53ef3489043d1670c972be84bc419dab655fc01af14f122bf5e2881f757ae407",
+			"byteSize": 14638,
+			"checksumSha256": "e0754871c09b49eaedff29bb9c9b96dd0d7e9cae5e5f0b64e464b7d70697e528",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/glass@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2306,
-			"checksumSha256": "ca11ae68c70c3babef39cff3802d00373f6e8898aae274a3481579f840d581ee",
+			"byteSize": 2256,
+			"checksumSha256": "3beb1e28d9ab99bd4e3f0f7e678195ca0d9eb1bf96880a32e44f996537efddd5",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,24 @@
 		},
 		"definition": {
 			"id": "downloaded-glass",
-			"name": "已下载玻璃",
+			"name": "Glass",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "glass",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"glass",
+				"Glass",
 				"玻璃",
 				"透明",
 				"冰感",
 				"downloaded-glass",
-				"已下载玻璃",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-downloaded-glass",
 				"packageId": "text-mine-downloaded",
@@ -92,8 +91,8 @@
 		"template": {
 			"id": "downloaded-glass",
 			"type": "text",
-			"name": "已下载玻璃",
-			"content": "已下载",
+			"name": "Glass",
+			"content": "Downloaded",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#dcfce7",

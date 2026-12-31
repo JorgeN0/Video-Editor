@@ -18,7 +18,7 @@ export function comparisonImage({
 	height: number;
 }) {
 	if (rgba.length !== width * height * 4)
-		throw new Error("对照图像尺寸不一致。");
+		throw new Error("Comparison images differ in size.");
 	const canvas = createCanvas(width, height);
 	canvas
 		.getContext("2d")
@@ -46,7 +46,7 @@ export function compareRgba({
 		candidate.length % 4 ||
 		candidate.length !== reference.length
 	) {
-		throw new Error("对照需要尺寸相同的 RGBA 图像。");
+		throw new Error("Comparison requires RGBA images of the same size.");
 	}
 	let sum = 0;
 	let squared = 0;

@@ -93,7 +93,7 @@ describe("Jianying filter local provider", () => {
 		const provider = createJianyingFilterLocalProvider();
 		const active = provider.render(request());
 		await expect(provider.render(request({ value: 11 }))).rejects.toThrow(
-			"正在处理另一帧"
+			"processing another frame"
 		);
 		finish?.(result());
 		await expect(active).resolves.toEqual(result());

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20524,
-			"checksumSha256": "e532fdcec4e038df44010e53575af093ba1476c5dbf9a3da6ba20e91f6bddd12",
+			"byteSize": 17076,
+			"checksumSha256": "07fe042e0b8887d492f4e94e451cbc0acd3d659b4397cf0bd2a3cac6e09a77c1",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-summer/bubble@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2432,
-			"checksumSha256": "292fd3422e681a1778f6645d225a76ed4a6c99cb7606adfac855c2ac2444936b",
+			"byteSize": 2423,
+			"checksumSha256": "09a49d3d85afe1ed1a4be15d6cab556481d4e1681f6c7981b12ecf58ef09f755",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -53,25 +53,25 @@
 		},
 		"definition": {
 			"id": "summer-bubble",
-			"name": "夏日气泡",
+			"name": "SummerBubble",
 			"category": "summer",
 			"groupId": "fancy",
 			"variantId": "bubble",
-			"content": "夏日",
+			"content": "Summer",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"summer",
-				"夏日",
+				"Summer",
 				"bubble",
+				"Bubble",
 				"气泡",
 				"圆润",
 				"可爱",
 				"summer-bubble",
-				"夏日气泡",
+				"SummerBubble",
 				"fancy"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-fancy-summer-bubble",
 				"packageId": "text-fancy-summer",
@@ -103,8 +103,8 @@
 		"template": {
 			"id": "summer-bubble",
 			"type": "text",
-			"name": "夏日气泡",
-			"content": "夏日",
+			"name": "SummerBubble",
+			"content": "Summer",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#fb923c",

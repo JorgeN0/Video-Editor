@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9780,
-			"checksumSha256": "18714408b94dccf05898462916b94521cceebe11b0640e2116353e213d22c620",
+			"byteSize": 9678,
+			"checksumSha256": "88eb2c1e4465c5f9541dce73525df087145303f9cb31e7c899c36d61edaab153",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/glass@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6187,
-			"checksumSha256": "304dcb104b05cb25d6a727d0f2f9f65cbc227f6ea8cc818cacaf08e6f2ba4eb3",
+			"byteSize": 6267,
+			"checksumSha256": "53c5d4b7595dd97b157a948bb7432435e2926e9ea93ab3323e18e6638a73662e",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "split-template-glass",
-			"name": "分屏模板玻璃",
+			"name": "Split screen templatesGlass",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "glass",
-			"content": "方案 B",
+			"content": "Option B",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"glass",
+				"Glass",
 				"玻璃",
 				"透明",
 				"冰感",
 				"split-template-glass",
-				"分屏模板玻璃",
+				"Split screen templatesGlass",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-split-template-glass",
 				"packageId": "text-templates-split-template",
@@ -100,8 +101,8 @@
 		"template": {
 			"id": "split-template-glass",
 			"type": "text",
-			"name": "分屏模板玻璃",
-			"content": "方案 B",
+			"name": "Split screen templatesGlass",
+			"content": "Option B",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#dbeafe",
@@ -145,28 +146,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-glass",
-			"name": "分屏模板玻璃 pack",
+			"name": "Split screen templatesGlass pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-glass",
 					"type": "text",
-					"name": "分屏模板玻璃 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesGlass Left Label",
+					"content": "Before",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#dbeafe",
@@ -211,8 +212,8 @@
 				{
 					"id": "split-template-glass",
 					"type": "text",
-					"name": "分屏模板玻璃 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesGlass Right Label",
+					"content": "After",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#f43f5e",
@@ -257,7 +258,7 @@
 				{
 					"id": "split-template-glass",
 					"type": "text",
-					"name": "分屏模板玻璃 Center Divider",
+					"name": "Split screen templatesGlass Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",

@@ -122,7 +122,9 @@ test.describe("Jianying motion tracking private desktop runtime", () => {
 		await seedTrackingMask({ page });
 
 		const properties = page.getByTestId("media-properties");
-		await properties.getByRole("tab", { name: "跟踪", exact: true }).click();
+		await properties
+			.getByRole("tab", { name: "Tracking", exact: true })
+			.click();
 		const panel = page.getByTestId("motion-tracking-panel");
 		await expect(panel).toContainText("Bingo 11.3");
 		await expect(panel).toContainText("私有 oracle 已就绪", {
@@ -134,16 +136,16 @@ test.describe("Jianying motion tracking private desktop runtime", () => {
 		});
 
 		const trackButton = properties.getByRole("button", {
-			name: "双向跟踪",
+			name: "Track both directions",
 			exact: true,
 		});
 		await expect(trackButton).toBeEnabled();
 		await trackButton.click();
-		await expect(properties.getByText("跟踪完成", { exact: true })).toBeVisible(
-			{
-				timeout: 120_000,
-			}
-		);
+		await expect(
+			properties.getByText("Tracking complete", { exact: true })
+		).toBeVisible({
+			timeout: 120_000,
+		});
 
 		const state = await page.evaluate(() => {
 			type Mask = {

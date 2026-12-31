@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 13632,
-			"checksumSha256": "b4439b9136135e551026fc272d636a8443d1f95edaf170074f4985ddc2c6fda6",
+			"byteSize": 11696,
+			"checksumSha256": "7d97240a6574cb3a8a01e047113a7339cb7a1d08aa2a6127eeef14698e7b78f4",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/pixel@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2274,
-			"checksumSha256": "64551a1f714eeea865387fc87457eafad3192028bec636e96335e15216805723",
+			"byteSize": 2278,
+			"checksumSha256": "a057da344b5345a5a07197cc1a9b262a2296a8bc7a9674e3d908f20ce1b54f8a",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,26 @@
 		},
 		"definition": {
 			"id": "favorites-pixel",
-			"name": "收藏像素",
+			"name": "FavoritesPixel",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "pixel",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"pixel",
+				"Pixel",
 				"像素",
 				"游戏",
 				"方块",
 				"game",
 				"favorites-pixel",
-				"收藏像素",
+				"FavoritesPixel",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-pixel",
 				"packageId": "text-mine-favorites",
@@ -93,8 +93,8 @@
 		"template": {
 			"id": "favorites-pixel",
 			"type": "text",
-			"name": "收藏像素",
-			"content": "收藏",
+			"name": "FavoritesPixel",
+			"content": "Favorites",
 			"fontSize": 64,
 			"fontFamily": "monospace",
 			"color": "#fb7185",

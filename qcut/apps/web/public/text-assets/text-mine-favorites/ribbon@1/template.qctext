@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 17600,
-			"checksumSha256": "f02e4b71e188629302d04b545437a8761f9e97b014ff45b7627a4fda338cb4d8",
+			"byteSize": 14120,
+			"checksumSha256": "06beb51b9f966c473a6792c1a22e3c1437163e5c3153286c714fe185a11074d4",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/ribbon@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2225,
-			"checksumSha256": "8aaef0d41b110f88addd6b81a7fc82882e5a1b929c7be463da087a122907b205",
+			"byteSize": 2233,
+			"checksumSha256": "ae17ae2a69d15b6eef8465f3f2deef772bee9d89b150c1584239af7bdc5d6e52",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "favorites-ribbon",
-			"name": "收藏飘带",
+			"name": "FavoritesRibbon",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "ribbon",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"ribbon",
+				"Ribbon",
 				"飘带",
 				"横幅",
 				"促销",
 				"favorites-ribbon",
-				"收藏飘带",
+				"FavoritesRibbon",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-ribbon",
 				"packageId": "text-mine-favorites",
@@ -90,8 +90,8 @@
 		"template": {
 			"id": "favorites-ribbon",
 			"type": "text",
-			"name": "收藏飘带",
-			"content": "收藏",
+			"name": "FavoritesRibbon",
+			"content": "Favorites",
 			"fontSize": 62,
 			"fontFamily": "Arial",
 			"color": "#fff1f2",

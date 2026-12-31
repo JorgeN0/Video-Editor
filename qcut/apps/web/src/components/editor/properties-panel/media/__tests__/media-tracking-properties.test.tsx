@@ -26,7 +26,7 @@ describe("MediaTrackingProperties", () => {
 			/>
 		);
 
-		fireEvent.click(screen.getByRole("button", { name: "创建蒙版" }));
+		fireEvent.click(screen.getByRole("button", { name: "Create mask" }));
 		expect(onOpenMasks).toHaveBeenCalledOnce();
 	});
 
@@ -36,7 +36,7 @@ describe("MediaTrackingProperties", () => {
 				id: "person-mask",
 				type: "person",
 				index: 0,
-				name: "人物",
+				name: "Person",
 			}),
 			tracking: {
 				direction: "forward" as const,
@@ -60,7 +60,9 @@ describe("MediaTrackingProperties", () => {
 			/>
 		);
 
-		fireEvent.click(screen.getByRole("button", { name: "双向跟踪" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Track both directions" })
+		);
 		expect(onTrack).toHaveBeenCalledWith({ mask, direction: "both" });
 		expect(onChange).toHaveBeenCalledWith(
 			[
@@ -113,7 +115,7 @@ describe("MediaTrackingProperties", () => {
 		);
 
 		expect(
-			screen.getByText("已跟踪 18/20 帧 · 2 个关键帧")
+			screen.getByText("Tracked frames: 18/20 · Keyframes: 2")
 		).toBeInTheDocument();
 	});
 
@@ -140,7 +142,7 @@ describe("MediaTrackingProperties", () => {
 					available: true,
 					appVersion: "11.3.0",
 					localOnly: true,
-					message: "剪映 11.3.0 Bingo 私有 oracle 已就绪",
+					message: "The private JianYing 11.3.0 Bingo oracle is ready",
 					offlineReady: true,
 					platformSupported: true,
 					route: "jianying-bingo-object-tracking-11.3.0",
@@ -148,7 +150,9 @@ describe("MediaTrackingProperties", () => {
 			/>
 		);
 
-		fireEvent.click(screen.getByRole("button", { name: "双向跟踪" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Track both directions" })
+		);
 
 		expect(onTrackMotion).toHaveBeenCalledWith({ mask, direction: "both" });
 		expect(onTrack).not.toHaveBeenCalled();
@@ -193,7 +197,9 @@ describe("MediaTrackingProperties", () => {
 		);
 
 		expect(screen.getByText("请先完全退出剪映")).toBeInTheDocument();
-		expect(screen.getByRole("button", { name: "双向跟踪" })).toBeDisabled();
+		expect(
+			screen.getByRole("button", { name: "Track both directions" })
+		).toBeDisabled();
 	});
 
 	it("pauses tracking and writes a correction keyframe from the tracking tab", () => {
@@ -202,7 +208,7 @@ describe("MediaTrackingProperties", () => {
 				id: "person-mask",
 				type: "person",
 				index: 0,
-				name: "人物",
+				name: "Person",
 			}),
 			centerX: 0.25,
 			tracking: {
@@ -224,7 +230,7 @@ describe("MediaTrackingProperties", () => {
 			/>
 		);
 
-		fireEvent.click(screen.getByRole("button", { name: "暂停跟踪" }));
+		fireEvent.click(screen.getByRole("button", { name: "Pause tracking" }));
 		expect(onChange).toHaveBeenLastCalledWith(
 			expect.arrayContaining([
 				expect.objectContaining({
@@ -252,7 +258,9 @@ describe("MediaTrackingProperties", () => {
 				onOpenMasks={vi.fn()}
 			/>
 		);
-		fireEvent.click(screen.getByRole("button", { name: "修正当前帧" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Correct current frame" })
+		);
 		expect(onChange).toHaveBeenLastCalledWith(
 			expect.arrayContaining([
 				expect.objectContaining({
@@ -302,7 +310,7 @@ describe("MediaTrackingProperties", () => {
 			/>
 		);
 
-		fireEvent.click(screen.getByRole("button", { name: "暂停跟踪" }));
+		fireEvent.click(screen.getByRole("button", { name: "Pause tracking" }));
 		expect(cancel).toHaveBeenCalledOnce();
 	});
 
@@ -346,7 +354,7 @@ describe("MediaTrackingProperties", () => {
 			/>
 		);
 
-		fireEvent.click(screen.getByRole("button", { name: "继续跟踪" }));
+		fireEvent.click(screen.getByRole("button", { name: "Resume tracking" }));
 
 		expect(onChange).toHaveBeenCalledWith(
 			[

@@ -135,8 +135,10 @@ describe("Jianying filter lab IPC", () => {
 			resolveTitles: async () =>
 				new Map([[`${reference.resourceId}/${reference.version}`, "高清黑白"]]),
 			resolveCategories: async () => ({
-				order: ["黑白", "高清"],
-				byResourceId: new Map([[reference.resourceId, ["黑白", "高清"]]]),
+				order: ["Black & White", "高清"],
+				byResourceId: new Map([
+					[reference.resourceId, ["Black & White", "高清"]],
+				]),
 			}),
 			resolveKnownFilters: async () => ({ order: [], filters: [] }),
 			inspectPackages: async () =>
@@ -162,13 +164,13 @@ describe("Jianying filter lab IPC", () => {
 			cachedCount: 1,
 			availableCount: 1,
 			categories: [
-				{ name: "黑白", total: 1, cached: 1, available: 1 },
+				{ name: "Black & White", total: 1, cached: 1, available: 1 },
 				{ name: "高清", total: 1, cached: 1, available: 1 },
 			],
 			filters: [
 				{
 					title: "高清黑白",
-					categories: ["黑白", "高清"],
+					categories: ["Black & White", "高清"],
 					implementation: "single-lut",
 					cacheStatus: "cached",
 					available: true,
@@ -240,12 +242,12 @@ describe("Jianying filter lab IPC", () => {
 			filePath: "/private/should-never-leak",
 		};
 		const resolveKnownFilters = vi.fn(async () => ({
-			order: ["🍉夏日", "黑白", "高清"],
+			order: ["🍉夏日", "Black & White", "高清"],
 			filters: [
 				{
 					resourceId: reference.resourceId,
 					title: "高清黑白",
-					categories: ["黑白", "高清"],
+					categories: ["Black & White", "高清"],
 				},
 				uncachedFilter,
 			],
@@ -257,8 +259,10 @@ describe("Jianying filter lab IPC", () => {
 			resolveTitles: async () =>
 				new Map([[`${reference.resourceId}/${reference.version}`, "高清黑白"]]),
 			resolveCategories: async () => ({
-				order: ["黑白", "室内"],
-				byResourceId: new Map([[reference.resourceId, ["黑白", "室内"]]]),
+				order: ["Black & White", "Indoor"],
+				byResourceId: new Map([
+					[reference.resourceId, ["Black & White", "Indoor"]],
+				]),
 			}),
 			resolveKnownFilters,
 			inspectPackages: async () =>
@@ -277,9 +281,9 @@ describe("Jianying filter lab IPC", () => {
 			availableCount: 1,
 			categories: [
 				{ name: "🍉夏日", total: 1, cached: 0, available: 0 },
-				{ name: "黑白", total: 1, cached: 1, available: 1 },
+				{ name: "Black & White", total: 1, cached: 1, available: 1 },
 				{ name: "高清", total: 1, cached: 1, available: 1 },
-				{ name: "室内", total: 0, cached: 0, available: 0 },
+				{ name: "Indoor", total: 0, cached: 0, available: 0 },
 			],
 		});
 		const missing = listed.filters.find(
@@ -347,24 +351,26 @@ describe("Jianying filter lab IPC", () => {
 				new Map([[reference.resourceId, cachedPackage()]]),
 		});
 		const list = getHandler({ channel: JIANYING_FILTER_LAB_LIST_CHANNEL });
-		await expect(list(context.iframeEvent)).rejects.toThrow("非主窗口");
+		await expect(list(context.iframeEvent)).rejects.toThrow(
+			"rejected a request from a non-main window"
+		);
 
 		const load = getHandler({ channel: JIANYING_FILTER_LAB_LOAD_CHANNEL });
 		await expect(
 			load(context.event, { lutId: "unknown/version/filter.cube.vf" })
-		).rejects.toThrow("没有找到");
+		).rejects.toThrow("was not found");
 		await expect(
 			load(context.event, { lutId: "../../private" })
-		).rejects.toThrow("LUT ID 无效");
+		).rejects.toThrow("Invalid Filter Lab LUT ID");
 		const thumbnail = getHandler({
 			channel: JIANYING_FILTER_LAB_THUMBNAIL_CHANNEL,
 		});
 		await expect(
 			thumbnail(context.iframeEvent, { resourceId: reference.resourceId })
-		).rejects.toThrow("非主窗口");
+		).rejects.toThrow("rejected a request from a non-main window");
 		await expect(
 			thumbnail(context.event, { resourceId: "../../private" })
-		).rejects.toThrow("资源 ID 无效");
+		).rejects.toThrow("Invalid Filter Lab resource ID");
 	});
 
 	it("invalidates the catalog and notifies the renderer when Jianying cache changes", async () => {
@@ -446,16 +452,16 @@ describe("Jianying filter lab IPC", () => {
 			filterCacheRoot: "/cache",
 			resolveTitles: async () => new Map(),
 			resolveCategories: async () => ({
-				order: ["黑白"],
+				order: ["Black & White"],
 				byResourceId: new Map(),
 			}),
 			resolveKnownFilters: async () => ({
-				order: ["黑白"],
+				order: ["Black & White"],
 				filters: [
 					{
 						resourceId,
 						title: "黑金",
-						categories: ["黑白"],
+						categories: ["Black & White"],
 						version,
 					},
 				],
@@ -539,16 +545,16 @@ describe("Jianying filter lab IPC", () => {
 			filterCacheRoot: "/cache",
 			resolveTitles: async () => new Map(),
 			resolveCategories: async () => ({
-				order: ["人像"],
+				order: ["Portrait"],
 				byResourceId: new Map(),
 			}),
 			resolveKnownFilters: async () => ({
-				order: ["人像"],
+				order: ["Portrait"],
 				filters: [
 					{
 						resourceId,
-						title: "奥林巴斯",
-						categories: ["人像"],
+						title: "Olympus",
+						categories: ["Portrait"],
 						version,
 					},
 				],
@@ -672,12 +678,12 @@ describe("Jianying filter lab IPC", () => {
 			resolveTitles: async () => new Map(),
 			resolveCategories: async () => ({ order: [], byResourceId: new Map() }),
 			resolveKnownFilters: async () => ({
-				order: ["人像"],
+				order: ["Portrait"],
 				filters: [
 					{
 						resourceId,
-						title: "奥林巴斯",
-						categories: ["人像"],
+						title: "Olympus",
+						categories: ["Portrait"],
 						version,
 					},
 				],
@@ -778,12 +784,12 @@ describe("Jianying filter lab IPC", () => {
 			resolveTitles: async () => new Map(),
 			resolveCategories: async () => ({ order: [], byResourceId: new Map() }),
 			resolveKnownFilters: async () => ({
-				order: ["人像"],
+				order: ["Portrait"],
 				filters: [
 					{
 						resourceId: "portrait-filter",
-						title: "奥林巴斯",
-						categories: ["人像"],
+						title: "Olympus",
+						categories: ["Portrait"],
 					},
 				],
 			}),
@@ -960,16 +966,16 @@ describe("Jianying filter lab IPC", () => {
 			filterCacheRoot: "/cache",
 			resolveTitles: async () => new Map(),
 			resolveCategories: async () => ({
-				order: ["人像"],
+				order: ["Portrait"],
 				byResourceId: new Map(),
 			}),
 			resolveKnownFilters: async () => ({
-				order: ["人像"],
+				order: ["Portrait"],
 				filters: [
 					{
 						resourceId,
-						title: "焕肤",
-						categories: ["人像"],
+						title: "Skin Renewal",
+						categories: ["Portrait"],
 						version,
 					},
 				],
@@ -1081,16 +1087,16 @@ describe("Jianying filter lab IPC", () => {
 			filterCacheRoot: "/cache",
 			resolveTitles: async () => new Map(),
 			resolveCategories: async () => ({
-				order: ["人像"],
+				order: ["Portrait"],
 				byResourceId: new Map(),
 			}),
 			resolveKnownFilters: async () => ({
-				order: ["人像"],
+				order: ["Portrait"],
 				filters: [
 					{
 						resourceId,
 						title,
-						categories: ["人像"],
+						categories: ["Portrait"],
 						version,
 					},
 				],

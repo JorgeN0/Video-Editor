@@ -364,7 +364,7 @@ describe("Timeline Store Operations", () => {
 			{
 				type: "text",
 				name: "Pack Title",
-				content: "标题",
+				content: "Title",
 				duration: 5,
 				startTime: 0,
 				trimStart: 0,
@@ -385,7 +385,7 @@ describe("Timeline Store Operations", () => {
 			{
 				type: "text",
 				name: "Pack Subtitle",
-				content: "副标题",
+				content: "Subtitle",
 				duration: 5,
 				startTime: 0,
 				trimStart: 0,
@@ -411,7 +411,7 @@ describe("Timeline Store Operations", () => {
 				id: "headline-pack",
 				type: "text",
 				name: "Headline pack",
-				content: "标题",
+				content: "Title",
 				textTemplatePack: {
 					id: "pack-headline",
 					name: "Headline pack",

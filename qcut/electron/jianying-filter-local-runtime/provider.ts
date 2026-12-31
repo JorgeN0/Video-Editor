@@ -130,7 +130,7 @@ export function createJianyingFilterLocalProvider(): JianyingFilterLocalProvider
 		const key = renderKey(request);
 		if (activeRender) {
 			if (activeKey === key) return activeRender;
-			throw new Error("剪映本机滤镜正在处理另一帧");
+			throw new Error("The local JianYing filter is processing another frame");
 		}
 		const requestedSessionKey = sessionKey(request);
 		const requestedTimestamp = request.timestampSeconds ?? 0;
@@ -221,7 +221,9 @@ export function createJianyingFilterLocalProvider(): JianyingFilterLocalProvider
 				request: { ...request, mode: "portrait", intensity: 100 },
 			});
 			if (!result.mask) {
-				throw new Error("剪映本机人像滤镜没有返回皮肤分割蒙版");
+				throw new Error(
+					"The local JianYing portrait filter returned no skin segmentation mask"
+				);
 			}
 			return { ...result, mask: result.mask };
 		},

@@ -159,7 +159,7 @@ describe("text template registry", () => {
 
 		expect(recommendedCategory).toMatchObject({
 			groupId: "fancy",
-			label: "推荐",
+			label: "Recommended",
 			virtual: true,
 		});
 		expect(recommendedDefinitions.length).toBeGreaterThanOrEqual(
@@ -191,7 +191,7 @@ describe("text template registry", () => {
 
 		expect(trendingCategory).toMatchObject({
 			groupId: "fancy",
-			label: "实时热门",
+			label: "Trending now",
 			virtual: true,
 		});
 		expect(trendingDefinitions.length).toBeGreaterThanOrEqual(
@@ -291,7 +291,7 @@ describe("text template registry", () => {
 		expect(
 			getTextTemplateDefinitionsByCategory({
 				category: "headline-template",
-			}).some((definition) => definition.keywords.includes("标题模板"))
+			}).some((definition) => definition.keywords.includes("Title templates"))
 		).toBe(true);
 	});
 

@@ -43,7 +43,9 @@ async function collectFileInventory({
 			const metadata = await lstat(path.join(root, relativePath));
 			if (metadata.isDirectory()) return null;
 			if (!metadata.isFile()) {
-				throw new Error(`Offcut 花字备份拒绝非常规文件：${relativePath}`);
+				throw new Error(
+					`Offcut styled text backup rejected an irregular file: ${relativePath}`
+				);
 			}
 			return {
 				relativePath,
@@ -142,7 +144,7 @@ function assertInventoryCopied({
 	);
 	if (missing) {
 		throw new Error(
-			`Offcut 花字备份校验失败：${container}/${missing.relativePath}`
+			`Offcut styled text backup verification failed: ${container}/${missing.relativePath}`
 		);
 	}
 }
@@ -159,7 +161,9 @@ export async function syncPrivateArchiveContainer({
 	source: string;
 }) {
 	if (!(await isPrivateArchiveDirectory({ directory: source }))) {
-		throw new Error(`剪映花字源目录不存在：${container}`);
+		throw new Error(
+			`JianYing styled text source folder does not exist: ${container}`
+		);
 	}
 	const sourceInventory = await collectFileInventory({ include, root: source });
 	await mkdir(destination, { recursive: true });

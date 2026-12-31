@@ -1,3 +1,5 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
+import { useTranslation } from "@/lib/i18n";
 import {
 	assetManifestVersionKey,
 	createInitialAssetRuntimeState,
@@ -113,6 +115,10 @@ function encodeDragPayload({
 }
 
 export function TransitionsView() {
+	const { locale } = useTranslation();
+	const showName = usePresetName();
+	const presetLabel = (preset: TransitionPreset) =>
+		locale === "zh" ? preset.localizedName : showName(preset.name);
 	const [category, setCategory] = useState<TransitionCategory>("all");
 	const [labSource, setLabSource] = useState<TransitionLabSource>("all");
 	const [jianyingGroup, setJianyingGroup] = useState<TransitionLabGroup>("all");
@@ -271,7 +277,9 @@ export function TransitionsView() {
 		}
 		const config = getClipTransitionPresetConfig({ preset });
 		if (!config) {
-			toast.info(`${preset.localizedName} 将在后续转场包中提供。`);
+			toast.info(
+				`${presetLabel(preset)} will be available in a later transition pack.`
+			);
 			return;
 		}
 		const resource = resolvePresetResource({
@@ -286,8 +294,8 @@ export function TransitionsView() {
 				preset.backend === "jianying-local"
 					? (jianyingRuntime.status?.message ??
 							jianyingRuntime.error ??
-							"本机剪映转场资源不可用。")
-					: "请先下载这个转场素材。"
+							"Local JianYing transition resources are unavailable.")
+					: "Download this transition first."
 			);
 			return;
 		}
@@ -311,11 +319,11 @@ export function TransitionsView() {
 			easing: config.easing ?? "easeInOut",
 		});
 		if (!transitionId) {
-			toast.error("这个剪辑点没有足够空间容纳转场。");
+			toast.error("There is not enough room at this cut for a transition.");
 			return;
 		}
 
-		toast.success(`已应用${preset.localizedName}。`);
+		toast.success(`Applied ${presetLabel(preset)}.`);
 	};
 
 	const handleDownload = async ({ preset }: { preset: TransitionPreset }) => {
@@ -326,10 +334,15 @@ export function TransitionsView() {
 					(item) => item.id === preset.id && item.available
 				)
 			) {
-				toast.success(`${preset.localizedName} 已可通过本机剪映引擎使用。`);
+				toast.success(
+					`${presetLabel(preset)} is now available through the local JianYing engine.`
+				);
 				return;
 			}
-			toast.info(status?.message ?? "未找到可用的本机剪映转场资源。");
+			toast.info(
+				status?.message ??
+					"No usable local JianYing transition resources were found."
+			);
 			return;
 		}
 		const resource = resolvePresetResource({
@@ -341,7 +354,7 @@ export function TransitionsView() {
 		});
 		if (resource.asset.delivery !== "remote") return;
 		if (!online) {
-			toast.error("当前处于离线状态，无法下载转场素材。");
+			toast.error("You are offline and cannot download transitions.");
 			return;
 		}
 		if (resource.state.status === "downloading") return;
@@ -378,7 +391,7 @@ export function TransitionsView() {
 					error: "",
 				},
 			});
-			toast.success(`${preset.localizedName} 已可离线使用。`);
+			toast.success(`${presetLabel(preset)} is now available offline.`);
 		} catch (error) {
 			const message = error instanceof Error ? error.message : String(error);
 			updateRuntimeState({
@@ -390,7 +403,7 @@ export function TransitionsView() {
 					error: message,
 				},
 			});
-			toast.error(`转场素材下载失败：${message}`);
+			toast.error(`Could not download transition: ${message}`);
 		}
 	};
 
@@ -445,13 +458,13 @@ export function TransitionsView() {
 						<Input
 							value={query}
 							onChange={(event) => setQuery(event.target.value)}
-							placeholder="搜索转场"
+							placeholder="Search transitions"
 							className="h-8 pl-8 text-xs"
-							aria-label="搜索转场"
+							aria-label="Search transitions"
 						/>
 					</div>
 					<div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
-						<span>{visiblePresets.length} 个转场</span>
+						<span>Transitions: {visiblePresets.length}</span>
 						<span className={cn(canApply && "text-primary")}>
 							{applyState.message}
 						</span>
@@ -476,9 +489,9 @@ export function TransitionsView() {
 						>
 							<div className="mb-1.5 flex items-center gap-1 text-[10px] font-medium text-primary">
 								<SparklesIcon className="h-3 w-3">
-									<title>智能转场推荐</title>
+									<title>Smart transition suggestions</title>
 								</SparklesIcon>
-								<span>智能推荐</span>
+								<span>Smart picks</span>
 							</div>
 							<div className="flex gap-1.5 overflow-x-auto pb-0.5">
 								{recommendations.map((recommendation) => {
@@ -504,8 +517,8 @@ export function TransitionsView() {
 												event.preventDefault();
 												applyRecommendation();
 											}}
-											aria-label={`应用推荐转场 ${preset.localizedName}`}
-											title={`应用 ${preset.localizedName}: ${recommendation.reason}`}
+											aria-label={`Apply recommended transition ${presetLabel(preset)}`}
+											title={`Apply ${presetLabel(preset)}: ${recommendation.reason}`}
 											data-recommendation-score={recommendation.score.toFixed(
 												2
 											)}
@@ -514,7 +527,7 @@ export function TransitionsView() {
 											)}
 										>
 											<span className="block truncate text-[10px] font-medium text-foreground">
-												{preset.localizedName}
+												{presetLabel(preset)}
 											</span>
 											<span className="block truncate text-[9px] text-muted-foreground">
 												{recommendation.reason}
@@ -568,7 +581,7 @@ export function TransitionsView() {
 				) : (
 					<div className="min-h-0 flex-1 p-2">
 						<div className="flex h-full items-center justify-center rounded-md border border-dashed border-border/70 text-center text-xs text-muted-foreground">
-							没有符合条件的转场
+							No matching transitions
 						</div>
 					</div>
 				)}
@@ -588,7 +601,7 @@ export function TransitionsView() {
 							selectedPreset && handleApply({ preset: selectedPreset })
 						}
 					>
-						应用所选转场
+						Apply selected transition
 					</Button>
 				</div>
 			</section>

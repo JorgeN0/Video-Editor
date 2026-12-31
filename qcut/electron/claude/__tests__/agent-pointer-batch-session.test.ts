@@ -170,7 +170,7 @@ describe("batched pointer sessions", () => {
 			.mockResolvedValueOnce(true)
 			.mockResolvedValueOnce(true)
 			.mockResolvedValueOnce(true)
-			.mockResolvedValueOnce("字幕");
+			.mockResolvedValueOnce("Captions");
 		await expect(
 			controller.batch({ steps: [edit, click] })
 		).rejects.toMatchObject({

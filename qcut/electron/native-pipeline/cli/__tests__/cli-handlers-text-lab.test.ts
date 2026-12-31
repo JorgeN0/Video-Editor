@@ -99,7 +99,7 @@ function createCatalog(): Awaited<
 		styles: {
 			count: styles.length,
 			styles,
-			categories: [{ id: "popular", label: "热门", count: 1 }],
+			categories: [{ id: "popular", label: "Trending", count: 1 }],
 			packageCount: 1,
 			invalidPackageCount: 0,
 		},

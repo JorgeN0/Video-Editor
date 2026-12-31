@@ -57,7 +57,7 @@ function requireLocalTransitionSegment({
 }): void {
 	if (transition.runtimeKind === "transition-segment") return;
 	throw new Error(
-		`“${transition.localizedName}”是 AI 首尾帧生成效果，不能通过本机双输入转场桥渲染。`
+		`"${transition.localizedName}" is an AI first-and-last-frame generated effect and cannot be rendered through the local two-input transition bridge.`
 	);
 }
 
@@ -426,7 +426,9 @@ async function applyTimelineTransition({
 	}
 	const packagePath = inspection?.packagePaths.get(transition.id);
 	if (!inspection || !packagePath)
-		throw new Error(`本机尚未缓存剪映转场“${transition.localizedName}”。`);
+		throw new Error(
+			`The JianYing transition "${transition.localizedName}" is not cached on this PC yet.`
+		);
 	const rawInputA = path.join(temporaryDirectory, `timeline-${index}-a.rgba`);
 	const rawInputB = path.join(temporaryDirectory, `timeline-${index}-b.rgba`);
 	const rawOutput = path.join(temporaryDirectory, `timeline-${index}-out.rgba`);
@@ -442,7 +444,7 @@ async function applyTimelineTransition({
 	onProgress({
 		stage: "render",
 		percent,
-		message: `调用剪映本机引擎渲染${transition.localizedName}`,
+		message: `Rendering ${transition.localizedName} with the local JianYing engine`,
 	});
 	try {
 		await renderValidatedRawTransition({
@@ -462,7 +464,7 @@ async function applyTimelineTransition({
 				onProgress({
 					stage: "render",
 					percent,
-					message: `检测到未完成帧，正在第 ${attempt} 次渲染${transition.localizedName}`,
+					message: `Incomplete frames detected, rendering ${transition.localizedName} (attempt ${attempt})`,
 				});
 			},
 		});
@@ -523,13 +525,19 @@ export async function renderJianyingTransition({
 		throw new Error(`Output already exists: ${outputPath}`);
 	}
 
-	onProgress({ stage: "inspect", percent: 5, message: "检查本机剪映运行时" });
+	onProgress({
+		stage: "inspect",
+		percent: 5,
+		message: "Checking the local JianYing runtime",
+	});
 	const inspection = await inspectJianyingTransitionRuntime();
 	if (!inspection.runtimeRootPath) throw new Error(inspection.status.message);
 	if (!inspection.bridgePath) throw new Error(inspection.status.message);
 	const packagePath = inspection.packagePaths.get(transition.id);
 	if (!packagePath) {
-		throw new Error(`本机尚未缓存剪映转场“${transition.localizedName}”。`);
+		throw new Error(
+			`The JianYing transition "${transition.localizedName}" is not cached on this PC yet.`
+		);
 	}
 
 	const sourceDimensions = await probeDimensions({ inputPath: request.inputA });
@@ -568,7 +576,11 @@ export async function renderJianyingTransition({
 	const ffmpegPath = getFFmpegPath();
 
 	try {
-		onProgress({ stage: "decode", percent: 15, message: "解码第一个视频" });
+		onProgress({
+			stage: "decode",
+			percent: 15,
+			message: "Decoding the first video",
+		});
 		await decodeInput({
 			ffmpegPath,
 			inputPath: request.inputA,
@@ -577,7 +589,11 @@ export async function renderJianyingTransition({
 			height,
 			fps,
 		});
-		onProgress({ stage: "decode", percent: 35, message: "解码第二个视频" });
+		onProgress({
+			stage: "decode",
+			percent: 35,
+			message: "Decoding the second video",
+		});
 		await decodeInput({
 			ffmpegPath,
 			inputPath: request.inputB,
@@ -590,7 +606,7 @@ export async function renderJianyingTransition({
 		onProgress({
 			stage: "render",
 			percent: 55,
-			message: `调用剪映本机引擎渲染${transition.localizedName}`,
+			message: `Rendering ${transition.localizedName} with the local JianYing engine`,
 		});
 		const [inputAFrameCount, inputBFrameCount] = await Promise.all([
 			countRawFrames({ rawPath: rawInputA, width, height }),
@@ -613,11 +629,15 @@ export async function renderJianyingTransition({
 				onProgress({
 					stage: "render",
 					percent: 60,
-					message: `检测到未完成帧，正在第 ${attempt} 次渲染${transition.localizedName}`,
+					message: `Incomplete frames detected, rendering ${transition.localizedName} (attempt ${attempt})`,
 				});
 			},
 		});
-		onProgress({ stage: "encode", percent: 85, message: "编码转场视频" });
+		onProgress({
+			stage: "encode",
+			percent: 85,
+			message: "Encoding transition video",
+		});
 		await encodeOutput({
 			ffmpegPath,
 			rawPath: rawOutput,
@@ -629,7 +649,11 @@ export async function renderJianyingTransition({
 		if (!(await isReadableFile({ filePath: outputPath }))) {
 			throw new Error("Encoded transition output is missing.");
 		}
-		onProgress({ stage: "complete", percent: 100, message: "转场渲染完成" });
+		onProgress({
+			stage: "complete",
+			percent: 100,
+			message: "Transition rendering complete",
+		});
 		return {
 			outputPath,
 			presetId: transition.id,
@@ -678,7 +702,11 @@ export async function renderJianyingTimelineTransitions({
 		.map(planCut)
 		.sort((a, b) => a.spec.cutTime - b.spec.cutTime);
 	const native = cuts.filter(({ preset }) => !preset);
-	onProgress({ stage: "inspect", percent: 5, message: "检查转场渲染器" });
+	onProgress({
+		stage: "inspect",
+		percent: 5,
+		message: "Checking the transition renderer",
+	});
 	const inspection = native.length
 		? await inspectJianyingTransitionRuntime()
 		: undefined;
@@ -690,7 +718,7 @@ export async function renderJianyingTimelineTransitions({
 		);
 		if (unavailable)
 			throw new Error(
-				`本机尚未缓存剪映转场“${unavailable.transition.localizedName}”。`
+				`The JianYing transition "${unavailable.transition.localizedName}" is not cached on this PC yet.`
 			);
 	}
 
@@ -750,7 +778,7 @@ export async function renderJianyingTimelineTransitions({
 		onProgress({
 			stage: "decode",
 			percent: 15,
-			message: "解码 Offcut 合成视频",
+			message: "Decoding the Offcut composite video",
 		});
 		await decodeInput({
 			signal,
@@ -784,7 +812,7 @@ export async function renderJianyingTimelineTransitions({
 		onProgress({
 			stage: "encode",
 			percent: 85,
-			message: "编码 Offcut 转场成片",
+			message: "Encoding the final Offcut transition video",
 		});
 		await encodeOutput({
 			signal,
@@ -799,7 +827,11 @@ export async function renderJianyingTimelineTransitions({
 		if (!(await isReadableFile({ filePath: outputPath }))) {
 			throw new Error("Encoded timeline transition output is missing.");
 		}
-		onProgress({ stage: "complete", percent: 100, message: "转场渲染完成" });
+		onProgress({
+			stage: "complete",
+			percent: 100,
+			message: "Transition rendering complete",
+		});
 		return {
 			outputPath,
 			fps,

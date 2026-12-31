@@ -23,34 +23,35 @@
 	},
 	"definition": {
 		"id": "timeline-template-comic",
-		"name": "时间线模板漫画",
+		"name": "Timeline templatesComic",
 		"category": "timeline-template",
 		"groupId": "templates",
 		"variantId": "comic",
-		"content": "阶段一",
+		"content": "Stage one",
 		"stylePresetId": "yellow-pop",
 		"keywords": [
 			"timeline-template",
-			"时间线模板",
-			"阶段",
-			"阶段一",
-			"今天",
-			"明天",
-			"结果",
+			"Timeline templates",
+			"Stage",
+			"Stage one",
+			"Today",
+			"Tomorrow",
+			"Result",
 			"timeline",
 			"时间线",
+			"阶段",
 			"流程",
 			"comic",
+			"Comic",
 			"漫画",
 			"综艺",
 			"爆炸",
 			"boom",
 			"timeline-template-comic",
-			"时间线模板漫画",
+			"Timeline templatesComic",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-timeline-template-comic",
 			"packageId": "text-templates-timeline-template",
@@ -83,8 +84,8 @@
 	"template": {
 		"id": "timeline-template-comic",
 		"type": "text",
-		"name": "时间线模板漫画",
-		"content": "阶段一",
+		"name": "Timeline templatesComic",
+		"content": "Stage one",
 		"fontSize": 72,
 		"fontFamily": "Arial",
 		"color": "#faf5ff",
@@ -128,34 +129,34 @@
 	},
 	"templatePack": {
 		"id": "pack-timeline-template-comic",
-		"name": "时间线模板漫画 pack",
+		"name": "Timeline templatesComic pack",
 		"category": "timeline-template",
 		"copySlots": [
 			{
-				"defaultContent": "阶段 1",
+				"defaultContent": "Stage 1",
 				"elementIndex": 0,
 				"id": "stage-1",
-				"label": "阶段 1"
+				"label": "Stage 1"
 			},
 			{
-				"defaultContent": "阶段一",
+				"defaultContent": "Stage one",
 				"elementIndex": 1,
 				"id": "stage-2",
-				"label": "阶段 2"
+				"label": "Stage 2"
 			},
 			{
-				"defaultContent": "结果",
+				"defaultContent": "Result",
 				"elementIndex": 2,
 				"id": "stage-3",
-				"label": "阶段 3"
+				"label": "Stage 3"
 			}
 		],
 		"elements": [
 			{
 				"id": "timeline-template-comic",
 				"type": "text",
-				"name": "时间线模板漫画 Stage 1",
-				"content": "阶段 1",
+				"name": "Timeline templatesComic Stage 1",
+				"content": "Stage 1",
 				"fontSize": 42,
 				"fontFamily": "Arial",
 				"color": "#faf5ff",
@@ -200,8 +201,8 @@
 			{
 				"id": "timeline-template-comic",
 				"type": "text",
-				"name": "时间线模板漫画 Stage 2",
-				"content": "阶段一",
+				"name": "Timeline templatesComic Stage 2",
+				"content": "Stage one",
 				"fontSize": 50,
 				"fontFamily": "Arial",
 				"color": "#faf5ff",
@@ -246,8 +247,8 @@
 			{
 				"id": "timeline-template-comic",
 				"type": "text",
-				"name": "时间线模板漫画 Stage 3",
-				"content": "结果",
+				"name": "Timeline templatesComic Stage 3",
+				"content": "Result",
 				"fontSize": 42,
 				"fontFamily": "Arial",
 				"color": "#faf5ff",

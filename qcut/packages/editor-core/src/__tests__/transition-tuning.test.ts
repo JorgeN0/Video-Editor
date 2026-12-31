@@ -118,7 +118,7 @@ describe("transition tuning", () => {
 			{
 				defaultValue: 1,
 				kind: "number",
-				label: "拉近强度",
+				label: "Zoom-in strength",
 				max: 2,
 				min: 0.1,
 				property: "intensity",

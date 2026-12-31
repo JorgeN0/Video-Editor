@@ -275,11 +275,11 @@ export async function writeQCutEffectCatalogSnapshot({
 		categories,
 	};
 	if (items.length > MAX_ITEMS || categories.length > MAX_CATEGORIES) {
-		throw new Error("Offcut 特效目录缓存条目超过数量限制。");
+		throw new Error("The Offcut effect catalog cache has too many entries.");
 	}
 	const data = JSON.stringify(snapshot);
 	if (Buffer.byteLength(data) > MAX_CACHE_BYTES) {
-		throw new Error("Offcut 特效目录缓存超过大小限制。");
+		throw new Error("The Offcut effect catalog cache exceeds the size limit.");
 	}
 	await mkdir(path.dirname(cachePath), { recursive: true, mode: 0o700 });
 	const pendingPath = `${cachePath}.${process.pid}.${randomUUID()}.tmp`;

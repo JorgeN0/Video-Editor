@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 13424,
-			"checksumSha256": "b2241358ead02507fb46058790171d47713e5e3dcd866692d7d5706e07bb4054",
+			"byteSize": 10408,
+			"checksumSha256": "dd8c988fa6f36fff80aae3c52e60529db1fadcf62671b07d81ad2e612c1cf3a4",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-list-template/chrome@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6440,
-			"checksumSha256": "ea79ec520918fcd300028c5f3565d23fcc2ecbad88b966072cc32a5c7210788a",
+			"byteSize": 6471,
+			"checksumSha256": "5e143e6c5041122c5f98e2e3d67d96dc41325c5ce3e5339a9d3af8e70f871aab",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,33 +50,35 @@
 		},
 		"definition": {
 			"id": "list-template-chrome",
-			"name": "列表模板金属",
+			"name": "List templatesMetal",
 			"category": "list-template",
 			"groupId": "templates",
 			"variantId": "chrome",
-			"content": "三点总结",
+			"content": "Three takeaways",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"list-template",
-				"列表模板",
-				"清单",
-				"第一步",
-				"三点总结",
-				"检查清单",
-				"方法列表",
+				"List templates",
+				"List",
+				"Step one",
+				"Three takeaways",
+				"Checklist",
+				"Method list",
 				"list",
+				"列表模板",
 				"步骤",
+				"清单",
 				"chrome",
+				"Metal",
 				"金属",
 				"银色",
 				"质感",
 				"metal",
 				"list-template-chrome",
-				"列表模板金属",
+				"List templatesMetal",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-list-template-chrome",
 				"packageId": "text-templates-list-template",
@@ -107,8 +109,8 @@
 		"template": {
 			"id": "list-template-chrome",
 			"type": "text",
-			"name": "列表模板金属",
-			"content": "三点总结",
+			"name": "List templatesMetal",
+			"content": "Three takeaways",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#dcfce7",
@@ -152,34 +154,34 @@
 		},
 		"templatePack": {
 			"id": "pack-list-template-chrome",
-			"name": "列表模板金属 pack",
+			"name": "List templatesMetal pack",
 			"category": "list-template",
 			"copySlots": [
 				{
-					"defaultContent": "三点总结",
+					"defaultContent": "Three takeaways",
 					"elementIndex": 0,
 					"id": "title",
-					"label": "标题"
+					"label": "Title"
 				},
 				{
-					"defaultContent": "01 关键动作",
+					"defaultContent": "01 Key action",
 					"elementIndex": 1,
 					"id": "item-1",
-					"label": "条目 1"
+					"label": "Item 1"
 				},
 				{
-					"defaultContent": "02 避坑提醒",
+					"defaultContent": "02 Pitfall alert",
 					"elementIndex": 2,
 					"id": "item-2",
-					"label": "条目 2"
+					"label": "Item 2"
 				}
 			],
 			"elements": [
 				{
 					"id": "list-template-chrome",
 					"type": "text",
-					"name": "列表模板金属 Header",
-					"content": "三点总结",
+					"name": "List templatesMetal Header",
+					"content": "Three takeaways",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#dcfce7",
@@ -224,8 +226,8 @@
 				{
 					"id": "list-template-chrome",
 					"type": "text",
-					"name": "列表模板金属 Item 1",
-					"content": "01 关键动作",
+					"name": "List templatesMetal Item 1",
+					"content": "01 Key action",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#dcfce7",
@@ -270,8 +272,8 @@
 				{
 					"id": "list-template-chrome",
 					"type": "text",
-					"name": "列表模板金属 Item 2",
-					"content": "02 避坑提醒",
+					"name": "List templatesMetal Item 2",
+					"content": "02 Pitfall alert",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#dcfce7",

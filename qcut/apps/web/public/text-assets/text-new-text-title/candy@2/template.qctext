@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 21662,
-			"checksumSha256": "40bbc26b8010db590a77d94f5775b225183ffe80c76847c22227f7aacb2af3a5",
+			"byteSize": 21260,
+			"checksumSha256": "ddadc9e4cdb1136f3a7e5bc52942794bf332b065e9849529e178cd9c05c48064",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/candy@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2392,
-			"checksumSha256": "9510ca96767bd528f81ddf46ed4c6374eb8ddf727eee3aa7658fb4a5c4f5bb3c",
+			"byteSize": 2372,
+			"checksumSha256": "7f3ac1e793807e7fb114fb6c759688f283134138a9ef42873f51d5fe49374c32",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,25 +50,25 @@
 		},
 		"definition": {
 			"id": "title-candy",
-			"name": "标题糖果",
+			"name": "TitleCandy",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "candy",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"candy",
+				"Candy",
 				"糖果",
 				"甜美",
 				"粉色",
 				"title-candy",
-				"标题糖果",
+				"TitleCandy",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-candy",
 				"packageId": "text-new-text-title",
@@ -100,8 +100,8 @@
 		"template": {
 			"id": "title-candy",
 			"type": "text",
-			"name": "标题糖果",
-			"content": "标题",
+			"name": "TitleCandy",
+			"content": "Title",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",

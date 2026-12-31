@@ -69,9 +69,11 @@ export function ColorLutSettings({
 					cube: parsed.cube,
 				},
 			});
-			toast.success(`已导入 ${parsed.name}`);
+			toast.success(`Imported ${parsed.name}`);
 		} catch (error) {
-			toast.error(error instanceof Error ? error.message : "无法导入 LUT");
+			toast.error(
+				error instanceof Error ? error.message : "Could not import LUT"
+			);
 		}
 	};
 	return (
@@ -112,7 +114,7 @@ export function ColorLutSettings({
 				>
 					<SelectTrigger
 						className="h-8 min-w-0 flex-1 text-xs"
-						aria-label="LUT 预设"
+						aria-label="LUT preset"
 					>
 						<SelectValue />
 					</SelectTrigger>
@@ -143,8 +145,8 @@ export function ColorLutSettings({
 					variant="outline"
 					size="icon"
 					className="size-8"
-					title="导入 LUT"
-					aria-label="导入 LUT"
+					title="Import LUT"
+					aria-label="Import LUT"
 					onClick={() => fileInput.current?.click()}
 					onKeyDown={(event) => {
 						if (event.key === "Enter" || event.key === " ")

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 10470,
-			"checksumSha256": "8465cc9318905b85850b142a2dd44cebe61a5dac5d1d4083ca29f1f4ec1a94af",
+			"byteSize": 11712,
+			"checksumSha256": "a155ea78b6117a9e9e30b532ea5f429b6a6ed3081992223ca6b73972a656bf4a",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-headline-template/glow@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6420,
-			"checksumSha256": "d288293f2aa225291d474fd6f970c3b13eae05c5e52afabef759628307f64427",
+			"byteSize": 6467,
+			"checksumSha256": "79edaef5225ffdf3eea9469ba8365f39076353896c8dc9a11c930da77151e8fe",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,34 +50,35 @@
 		},
 		"definition": {
 			"id": "headline-template-glow",
-			"name": "标题模板发光",
+			"name": "Title templatesGlow",
 			"category": "headline-template",
 			"groupId": "templates",
 			"variantId": "glow",
-			"content": "三段式标题",
+			"content": "Three-part title",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"headline-template",
-				"标题模板",
-				"标题",
-				"三段式标题",
-				"核心观点",
-				"爆点标题",
-				"结论先说",
+				"Title templates",
+				"Title",
+				"Three-part title",
+				"Core idea",
+				"Viral title",
+				"Conclusion first",
 				"headline",
+				"标题模板",
 				"结构",
 				"开头",
 				"glow",
+				"Glow",
 				"发光",
 				"霓虹",
 				"夜景",
 				"neon",
 				"headline-template-glow",
-				"标题模板发光",
+				"Title templatesGlow",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-headline-template-glow",
 				"packageId": "text-templates-headline-template",
@@ -105,8 +106,8 @@
 		"template": {
 			"id": "headline-template-glow",
 			"type": "text",
-			"name": "标题模板发光",
-			"content": "三段式标题",
+			"name": "Title templatesGlow",
+			"content": "Three-part title",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",
@@ -150,34 +151,34 @@
 		},
 		"templatePack": {
 			"id": "pack-headline-template-glow",
-			"name": "标题模板发光 pack",
+			"name": "Title templatesGlow pack",
 			"category": "headline-template",
 			"copySlots": [
 				{
-					"defaultContent": "本期重点",
+					"defaultContent": "Key points today",
 					"elementIndex": 0,
 					"id": "kicker",
-					"label": "眉标题"
+					"label": "Eyebrow heading"
 				},
 				{
-					"defaultContent": "三段式标题",
+					"defaultContent": "Three-part title",
 					"elementIndex": 1,
 					"id": "headline",
-					"label": "主标题"
+					"label": "Main title"
 				},
 				{
-					"defaultContent": "三句话讲清楚",
+					"defaultContent": "Explained in three lines",
 					"elementIndex": 2,
 					"id": "subhead",
-					"label": "副标题"
+					"label": "Subtitle"
 				}
 			],
 			"elements": [
 				{
 					"id": "headline-template-glow",
 					"type": "text",
-					"name": "标题模板发光 Kicker",
-					"content": "本期重点",
+					"name": "Title templatesGlow Kicker",
+					"content": "Key points today",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "#020617",
@@ -222,8 +223,8 @@
 				{
 					"id": "headline-template-glow",
 					"type": "text",
-					"name": "标题模板发光 Headline",
-					"content": "三段式标题",
+					"name": "Title templatesGlow Headline",
+					"content": "Three-part title",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#f8fafc",
@@ -268,8 +269,8 @@
 				{
 					"id": "headline-template-glow",
 					"type": "text",
-					"name": "标题模板发光 Subhead",
-					"content": "三句话讲清楚",
+					"name": "Title templatesGlow Subhead",
+					"content": "Explained in three lines",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#f8fafc",

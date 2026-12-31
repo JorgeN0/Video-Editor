@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9376,
-			"checksumSha256": "a3a5a9363f0d95e8411cd3d0bb31bc3eaec4cac1cf298fcf850f9dd4b8d4c247",
+			"byteSize": 9476,
+			"checksumSha256": "d40a81fee6b28a140355ddcfbd5847aefcd2f04aaa4544085b19813949a79247",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/pixel@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6187,
-			"checksumSha256": "7be0ed11d39367703fb956e471977179e067b7bd761d7c8af8057147aeceb5bc",
+			"byteSize": 6267,
+			"checksumSha256": "452a90301e78fbfc2f2119705c0083c282ca0115fdebc92bdb4bfa82acdcfd35",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,34 +44,35 @@
 		},
 		"definition": {
 			"id": "split-template-pixel",
-			"name": "分屏模板像素",
+			"name": "Split screen templatesPixel",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "pixel",
-			"content": "方案 B",
+			"content": "Option B",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"pixel",
+				"Pixel",
 				"像素",
 				"游戏",
 				"方块",
 				"game",
 				"split-template-pixel",
-				"分屏模板像素",
+				"Split screen templatesPixel",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-split-template-pixel",
 				"packageId": "text-templates-split-template",
@@ -101,8 +102,8 @@
 		"template": {
 			"id": "split-template-pixel",
 			"type": "text",
-			"name": "分屏模板像素",
-			"content": "方案 B",
+			"name": "Split screen templatesPixel",
+			"content": "Option B",
 			"fontSize": 64,
 			"fontFamily": "monospace",
 			"color": "#f43f5e",
@@ -146,28 +147,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-pixel",
-			"name": "分屏模板像素 pack",
+			"name": "Split screen templatesPixel pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-pixel",
 					"type": "text",
-					"name": "分屏模板像素 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesPixel Left Label",
+					"content": "Before",
 					"fontSize": 64,
 					"fontFamily": "monospace",
 					"color": "#f43f5e",
@@ -212,8 +213,8 @@
 				{
 					"id": "split-template-pixel",
 					"type": "text",
-					"name": "分屏模板像素 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesPixel Right Label",
+					"content": "After",
 					"fontSize": 64,
 					"fontFamily": "monospace",
 					"color": "#38bdf8",
@@ -258,7 +259,7 @@
 				{
 					"id": "split-template-pixel",
 					"type": "text",
-					"name": "分屏模板像素 Center Divider",
+					"name": "Split screen templatesPixel Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "monospace",

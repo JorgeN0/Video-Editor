@@ -130,7 +130,7 @@ describe("fitTextElementBoxToContent", () => {
 	it("preserves the native Jianying runtime canvas", () => {
 		const element = createTextElement({
 			overrides: {
-				content: "花字",
+				content: "Fancy text",
 				width: 1024,
 				height: 512,
 				jianyingTextStyle: {

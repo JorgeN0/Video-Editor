@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<g transform="rotate(-7 256 256)"><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="white" stroke-width="28"/><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="#ff6b6b" stroke-width="14" stroke-dasharray="25 13"/><rect x="91" y="162" width="330" height="188" rx="28" fill="#fff2b8" stroke="#3c3151" stroke-width="8"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#3c3151" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">一起互动</text></g>
+		<g transform="rotate(-7 256 256)"><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="white" stroke-width="28"/><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="#ff6b6b" stroke-width="14" stroke-dasharray="25 13"/><rect x="91" y="162" width="330" height="188" rx="28" fill="#fff2b8" stroke="#3c3151" stroke-width="8"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#3c3151" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="73" font-weight="900">Join in</text></g>
 		<path d="M 386 54 L 401 91 L 442 94 L 410 120 L 419 161 L 386 139 L 351 161 L 361 120 L 329 94 L 370 91 Z" fill="#ffcf33" stroke="white" stroke-width="11" stroke-linejoin="round"/>
 		<g fill="#ff6b6b" stroke="white" stroke-width="7" stroke-linejoin="round">
 		<path d="M 78 96 L 88 126 L 119 136 L 88 146 L 78 177 L 68 146 L 37 136 L 68 126 Z"/>

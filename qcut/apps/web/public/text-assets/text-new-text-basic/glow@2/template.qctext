@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 24436,
-			"checksumSha256": "ee5f2b0640109e6390d4011f40a2ec5067650b8cff7f1bafc4bce732dc22a98b",
+			"byteSize": 21324,
+			"checksumSha256": "6d4d4e9f6e62edc4733f85258c84db4e8c496ace033f972291e106d7fa0def76",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/glow@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2330,
-			"checksumSha256": "302e70e79f25b188fe23f3cc927ef50b11a6095de2cfa09407005b6eab680409",
+			"byteSize": 2304,
+			"checksumSha256": "f360fbced34ecce181de02a5e9f25bc8fdf923a872c793b9928314f86c4d2ab5",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,7 +50,7 @@
 		},
 		"definition": {
 			"id": "basic-glow",
-			"name": "基础文本发光",
+			"name": "Basic textGlow",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "glow",
@@ -58,19 +58,19 @@
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"glow",
+				"Glow",
 				"发光",
 				"霓虹",
 				"夜景",
 				"neon",
 				"basic-glow",
-				"基础文本发光",
+				"Basic textGlow",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-glow",
 				"packageId": "text-new-text-basic",
@@ -98,7 +98,7 @@
 		"template": {
 			"id": "basic-glow",
 			"type": "text",
-			"name": "基础文本发光",
+			"name": "Basic textGlow",
 			"content": "Default text",
 			"fontSize": 70,
 			"fontFamily": "Arial",

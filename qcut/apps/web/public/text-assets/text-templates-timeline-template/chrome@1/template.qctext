@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 7032,
-			"checksumSha256": "d902b30787201411bc3d4806b00decdcb6b79012e4f534734b905ea349c8a939",
+			"byteSize": 7298,
+			"checksumSha256": "082d75e7b28c25d1b8394839f5ec761f793bf7d81bd4bbf0524bccde4e6a941f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-timeline-template/chrome@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6485,
-			"checksumSha256": "bad06dfe6a5d96fbd94031927fbc6185d7077c51ad427356c6cfb9e3b09a90a8",
+			"byteSize": 6499,
+			"checksumSha256": "fe376132fb143ea289b692947a7024275b1d73662fbc2abc9be62e89741fef3a",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,34 +50,35 @@
 		},
 		"definition": {
 			"id": "timeline-template-chrome",
-			"name": "时间线模板金属",
+			"name": "Timeline templatesMetal",
 			"category": "timeline-template",
 			"groupId": "templates",
 			"variantId": "chrome",
-			"content": "结果",
+			"content": "Result",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"timeline-template",
-				"时间线模板",
-				"阶段",
-				"阶段一",
-				"今天",
-				"明天",
-				"结果",
+				"Timeline templates",
+				"Stage",
+				"Stage one",
+				"Today",
+				"Tomorrow",
+				"Result",
 				"timeline",
 				"时间线",
+				"阶段",
 				"流程",
 				"chrome",
+				"Metal",
 				"金属",
 				"银色",
 				"质感",
 				"metal",
 				"timeline-template-chrome",
-				"时间线模板金属",
+				"Timeline templatesMetal",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-timeline-template-chrome",
 				"packageId": "text-templates-timeline-template",
@@ -108,8 +109,8 @@
 		"template": {
 			"id": "timeline-template-chrome",
 			"type": "text",
-			"name": "时间线模板金属",
-			"content": "结果",
+			"name": "Timeline templatesMetal",
+			"content": "Result",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#f3e8ff",
@@ -153,34 +154,34 @@
 		},
 		"templatePack": {
 			"id": "pack-timeline-template-chrome",
-			"name": "时间线模板金属 pack",
+			"name": "Timeline templatesMetal pack",
 			"category": "timeline-template",
 			"copySlots": [
 				{
-					"defaultContent": "阶段 1",
+					"defaultContent": "Stage 1",
 					"elementIndex": 0,
 					"id": "stage-1",
-					"label": "阶段 1"
+					"label": "Stage 1"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 1,
 					"id": "stage-2",
-					"label": "阶段 2"
+					"label": "Stage 2"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 2,
 					"id": "stage-3",
-					"label": "阶段 3"
+					"label": "Stage 3"
 				}
 			],
 			"elements": [
 				{
 					"id": "timeline-template-chrome",
 					"type": "text",
-					"name": "时间线模板金属 Stage 1",
-					"content": "阶段 1",
+					"name": "Timeline templatesMetal Stage 1",
+					"content": "Stage 1",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#f3e8ff",
@@ -225,8 +226,8 @@
 				{
 					"id": "timeline-template-chrome",
 					"type": "text",
-					"name": "时间线模板金属 Stage 2",
-					"content": "结果",
+					"name": "Timeline templatesMetal Stage 2",
+					"content": "Result",
 					"fontSize": 50,
 					"fontFamily": "Arial",
 					"color": "#f3e8ff",
@@ -271,8 +272,8 @@
 				{
 					"id": "timeline-template-chrome",
 					"type": "text",
-					"name": "时间线模板金属 Stage 3",
-					"content": "结果",
+					"name": "Timeline templatesMetal Stage 3",
+					"content": "Result",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#f3e8ff",

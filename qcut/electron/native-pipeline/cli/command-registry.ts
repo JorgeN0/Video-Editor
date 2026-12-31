@@ -709,7 +709,7 @@ const CORE_COMMANDS: Record<string, CommandDef> = {
 	"analyze-shots": {
 		name: "analyze-shots",
 		description:
-			"Detect shot boundaries offline with the Jianying 智能镜头分割 model from Offcut's private runtime snapshot",
+			"Detect shot boundaries offline with the Jianying smart shot detection model from Offcut's private runtime snapshot",
 		category: "analysis",
 		flags: [
 			f("--input", "string", "Local source video (required unless --check)", {

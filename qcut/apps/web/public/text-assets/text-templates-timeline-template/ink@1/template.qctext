@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 7264,
-			"checksumSha256": "bac3a3cb269c799e707563f582b9b9e06688bc3f07fd5ccbaca321cb8ba24064",
+			"byteSize": 7550,
+			"checksumSha256": "1b033de5546adc1305290978fc3e8afbbf42c9407ac8ac51e0d2c29e3bd6a15e",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-timeline-template/ink@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6323,
-			"checksumSha256": "2c615566a5f290c679fce981c329293cf1ef192f06e38374f7a6e634a3ab0e1d",
+			"byteSize": 6357,
+			"checksumSha256": "2b181d00bd83afa3a6c744c710d2908bfeebbc7c49463ac2d75a10ed856a974e",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,34 +44,35 @@
 		},
 		"definition": {
 			"id": "timeline-template-ink",
-			"name": "时间线模板水墨",
+			"name": "Timeline templatesInk wash",
 			"category": "timeline-template",
 			"groupId": "templates",
 			"variantId": "ink",
-			"content": "今天",
+			"content": "Today",
 			"stylePresetId": "editorial",
 			"keywords": [
 				"timeline-template",
-				"时间线模板",
-				"阶段",
-				"阶段一",
-				"今天",
-				"明天",
-				"结果",
+				"Timeline templates",
+				"Stage",
+				"Stage one",
+				"Today",
+				"Tomorrow",
+				"Result",
 				"timeline",
 				"时间线",
+				"阶段",
 				"流程",
 				"ink",
+				"Ink wash",
 				"水墨",
 				"国风",
 				"书法",
 				"brush",
 				"timeline-template-ink",
-				"时间线模板水墨",
+				"Timeline templatesInk wash",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-timeline-template-ink",
 				"packageId": "text-templates-timeline-template",
@@ -101,8 +102,8 @@
 		"template": {
 			"id": "timeline-template-ink",
 			"type": "text",
-			"name": "时间线模板水墨",
-			"content": "今天",
+			"name": "Timeline templatesInk wash",
+			"content": "Today",
 			"fontSize": 76,
 			"fontFamily": "serif",
 			"color": "#3b0764",
@@ -146,34 +147,34 @@
 		},
 		"templatePack": {
 			"id": "pack-timeline-template-ink",
-			"name": "时间线模板水墨 pack",
+			"name": "Timeline templatesInk wash pack",
 			"category": "timeline-template",
 			"copySlots": [
 				{
-					"defaultContent": "阶段 1",
+					"defaultContent": "Stage 1",
 					"elementIndex": 0,
 					"id": "stage-1",
-					"label": "阶段 1"
+					"label": "Stage 1"
 				},
 				{
-					"defaultContent": "今天",
+					"defaultContent": "Today",
 					"elementIndex": 1,
 					"id": "stage-2",
-					"label": "阶段 2"
+					"label": "Stage 2"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 2,
 					"id": "stage-3",
-					"label": "阶段 3"
+					"label": "Stage 3"
 				}
 			],
 			"elements": [
 				{
 					"id": "timeline-template-ink",
 					"type": "text",
-					"name": "时间线模板水墨 Stage 1",
-					"content": "阶段 1",
+					"name": "Timeline templatesInk wash Stage 1",
+					"content": "Stage 1",
 					"fontSize": 42,
 					"fontFamily": "serif",
 					"color": "#3b0764",
@@ -218,8 +219,8 @@
 				{
 					"id": "timeline-template-ink",
 					"type": "text",
-					"name": "时间线模板水墨 Stage 2",
-					"content": "今天",
+					"name": "Timeline templatesInk wash Stage 2",
+					"content": "Today",
 					"fontSize": 50,
 					"fontFamily": "serif",
 					"color": "#3b0764",
@@ -264,8 +265,8 @@
 				{
 					"id": "timeline-template-ink",
 					"type": "text",
-					"name": "时间线模板水墨 Stage 3",
-					"content": "结果",
+					"name": "Timeline templatesInk wash Stage 3",
+					"content": "Result",
 					"fontSize": 42,
 					"fontFamily": "serif",
 					"color": "#3b0764",

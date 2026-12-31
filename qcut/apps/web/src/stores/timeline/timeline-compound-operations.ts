@@ -92,7 +92,7 @@ export function createMediaContainer({
 			tracks,
 			container: null,
 			trackId: null,
-			error: "请至少选择两个媒体片段",
+			error: "Select at least two media clips",
 		};
 	}
 	const resolved = resolveMediaSelection({ tracks, selectedElements });
@@ -101,7 +101,7 @@ export function createMediaContainer({
 			tracks,
 			container: null,
 			trackId: null,
-			error: "复合片段和多机位片段只能包含媒体片段",
+			error: "Compound and multicam clips can contain only media clips",
 		};
 	}
 	if (resolved.some(({ element }) => element.compound)) {
@@ -109,7 +109,7 @@ export function createMediaContainer({
 			tracks,
 			container: null,
 			trackId: null,
-			error: "暂不支持嵌套复合片段",
+			error: "Nested compound clips are not supported yet",
 		};
 	}
 
@@ -146,8 +146,8 @@ export function createMediaContainer({
 		id: containerId,
 		name:
 			kind === "multicam"
-				? `多机位（${clips.length} 个机位）`
-				: `复合片段（${clips.length} 个片段）`,
+				? `Multicam (angles: ${clips.length})`
+				: `Compound clip (clips: ${clips.length})`,
 		mediaId: activeClip.element.mediaId,
 		startTime,
 		duration: Math.max(0, endTime - startTime),

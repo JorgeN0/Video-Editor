@@ -162,7 +162,7 @@ describe("Jianying text package resolver", () => {
 				resolveJianyingTextPackage({ reference: createReference() })
 			).rejects.toMatchObject({
 				code: "package-missing",
-				message: expect.stringContaining("自动恢复已关闭"),
+				message: expect.stringContaining("automatic recovery is turned off"),
 			});
 
 			vi.stubEnv("QCUT_JIANYING_TEXT_AUTO_RECOVER", "1");
@@ -170,7 +170,7 @@ describe("Jianying text package resolver", () => {
 				resolveJianyingTextPackage({ reference: createReference() })
 			).rejects.toMatchObject({
 				code: "package-missing",
-				message: expect.stringContaining("没有可恢复记录"),
+				message: expect.stringContaining("no recoverable record"),
 			});
 		} finally {
 			await rm(temporary, { recursive: true, force: true });

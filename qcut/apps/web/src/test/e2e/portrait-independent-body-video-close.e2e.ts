@@ -174,9 +174,12 @@ test("independent body: parameter edits, cold seeks, cancellation and in-flight 
 		if (!projectId) throw new Error("Missing project id");
 		evidence.projectId = projectId;
 		await panel
-			.getByRole("combobox", { name: "美颜处理引擎", exact: true })
+			.getByRole("combobox", {
+				name: "Face retouch processing engine",
+				exact: true,
+			})
 			.click();
-		await page.getByRole("option", { name: "自研", exact: true }).click();
+		await page.getByRole("option", { name: "Offcut", exact: true }).click();
 		await expect(page.getByTestId("portrait-engine-runtime")).toHaveCount(0, {
 			timeout: 120_000,
 		});

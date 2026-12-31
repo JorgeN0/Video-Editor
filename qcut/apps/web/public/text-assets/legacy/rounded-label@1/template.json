@@ -32,7 +32,6 @@
 			"legacy-rounded-label"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-legacy-rounded-label",
 			"packageId": "text-new-text-lower-third",

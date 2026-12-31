@@ -35,7 +35,6 @@ import { ScreenRecordingControl } from "./editor/screen-recording-control";
 import type { KeyboardEvent } from "react";
 import { KeyboardShortcutsMenuItem } from "./keyboard-shortcuts-help";
 import { ScreenshotControl } from "./editor/screenshot-control";
-import { LanguageSelector } from "./language-selector";
 import { useTranslation } from "@/lib/i18n";
 import { ReviewPanelControl } from "./editor/review/review-panel-control";
 import { AssistantConnectControl } from "./assistant-connect-dialog";
@@ -193,7 +192,6 @@ export function EditorHeader() {
 				</span>
 			)}
 			<AutoSaveIndicator className="whitespace-nowrap" />
-			<LanguageSelector />
 			<PanelPresetSelector />
 			<ScreenshotControl compactLabel />
 			<ScreenRecordingControl />

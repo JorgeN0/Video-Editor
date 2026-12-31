@@ -47,7 +47,7 @@ export function createImportMediaColorSettings({
 		lut: {
 			enabled: false,
 			presetId: "none",
-			name: "无",
+			name: "None",
 			intensity: 100,
 			skinProtection: 0,
 		},

@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#defcf2" stroke="white" stroke-width="29" stroke-linejoin="round"/><path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#defcf2" stroke="#194d44" stroke-width="10" stroke-linejoin="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#194d44" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">说走就走</text>
+		<path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#defcf2" stroke="white" stroke-width="29" stroke-linejoin="round"/><path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#defcf2" stroke="#194d44" stroke-width="10" stroke-linejoin="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#194d44" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="68" font-weight="900">Just go</text>
 		<path d="M 354 79 L 465 38 L 421 142 L 395 103 L 354 79 Z" fill="#06d6a0" stroke="white" stroke-width="12" stroke-linejoin="round"/>
 			<path d="M 395 103 L 421 142" stroke="#194d44" stroke-width="7"/>
 		<g fill="#118ab2" stroke="white" stroke-width="7" stroke-linejoin="round">

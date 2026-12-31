@@ -15,34 +15,35 @@
 	},
 	"definition": {
 		"id": "split-template-pop",
-		"name": "分屏模板弹幕",
+		"name": "Split screen templatesBullet comments",
 		"category": "split-template",
 		"groupId": "templates",
 		"variantId": "pop",
-		"content": "方案 A",
+		"content": "Option A",
 		"stylePresetId": "yellow-pop",
 		"keywords": [
 			"split-template",
-			"分屏模板",
-			"对比",
-			"改版前",
-			"改版后",
-			"方案 A",
-			"方案 B",
+			"Split screen templates",
+			"Compare",
+			"Before redesign",
+			"After redesign",
+			"Option A",
+			"Option B",
 			"split",
+			"对比",
 			"分屏",
 			"前后",
 			"pop",
+			"Bullet comments",
 			"弹幕",
 			"综艺",
 			"冲击",
 			"variety",
 			"split-template-pop",
-			"分屏模板弹幕",
+			"Split screen templatesBullet comments",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-split-template-pop",
 			"packageId": "text-templates-split-template",
@@ -73,8 +74,8 @@
 	"template": {
 		"id": "split-template-pop",
 		"type": "text",
-		"name": "分屏模板弹幕",
-		"content": "方案 A",
+		"name": "Split screen templatesBullet comments",
+		"content": "Option A",
 		"fontSize": 72,
 		"fontFamily": "Arial",
 		"color": "#f43f5e",
@@ -118,28 +119,28 @@
 	},
 	"templatePack": {
 		"id": "pack-split-template-pop",
-		"name": "分屏模板弹幕 pack",
+		"name": "Split screen templatesBullet comments pack",
 		"category": "split-template",
 		"copySlots": [
 			{
-				"defaultContent": "之前",
+				"defaultContent": "Before",
 				"elementIndex": 0,
 				"id": "left",
-				"label": "左侧文案"
+				"label": "Left text"
 			},
 			{
-				"defaultContent": "之后",
+				"defaultContent": "After",
 				"elementIndex": 1,
 				"id": "right",
-				"label": "右侧文案"
+				"label": "Right text"
 			}
 		],
 		"elements": [
 			{
 				"id": "split-template-pop",
 				"type": "text",
-				"name": "分屏模板弹幕 Left Label",
-				"content": "之前",
+				"name": "Split screen templatesBullet comments Left Label",
+				"content": "Before",
 				"fontSize": 72,
 				"fontFamily": "Arial",
 				"color": "#f43f5e",
@@ -184,8 +185,8 @@
 			{
 				"id": "split-template-pop",
 				"type": "text",
-				"name": "分屏模板弹幕 Right Label",
-				"content": "之后",
+				"name": "Split screen templatesBullet comments Right Label",
+				"content": "After",
 				"fontSize": 72,
 				"fontFamily": "Arial",
 				"color": "#38bdf8",
@@ -230,7 +231,7 @@
 			{
 				"id": "split-template-pop",
 				"type": "text",
-				"name": "分屏模板弹幕 Center Divider",
+				"name": "Split screen templatesBullet comments Center Divider",
 				"content": "VS",
 				"fontSize": 52,
 				"fontFamily": "Arial",

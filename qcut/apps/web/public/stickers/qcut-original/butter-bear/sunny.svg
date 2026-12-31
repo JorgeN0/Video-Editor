@@ -30,8 +30,8 @@
 		<path d="M 226 300 Q 256 333 286 300" fill="none" stroke="#674a23" stroke-width="11" stroke-linecap="round"/>
 
 		<g transform="rotate(-4 256 82)">
-		<rect x="162" y="28" width="188" height="78" rx="34" fill="white" stroke="#674a23" stroke-width="9"/>
-		<text x="256" y="80" text-anchor="middle" fill="#f2a93b" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="34" font-weight="800">阳光正好</text>
+		<rect x="110" y="28" width="292" height="78" rx="34" fill="white" stroke="#674a23" stroke-width="9"/>
+		<text x="256" y="80" text-anchor="middle" fill="#f2a93b" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="40" font-weight="800">Sunny day</text>
 	</g>
 	</g>
 </svg>

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15236,
-			"checksumSha256": "035c3e628026dda84b9d04bb6e520efc40d698437d371779f1b5e8da4426ff08",
+			"byteSize": 14742,
+			"checksumSha256": "6326624f00ad0313dd577dd990c4e56852eb6e394be478c0eab7d2ba11777de6",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-list-template/sticker@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6475,
-			"checksumSha256": "d8ce0223738dd3a9c8e63da89cdd007963cf6454d45f940c2ea3379e595b11f8",
+			"byteSize": 6515,
+			"checksumSha256": "4b3b941e99c820f06bb02c01cd401165b476bbe424dc6511886423a076f7a223",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,32 +50,34 @@
 		},
 		"definition": {
 			"id": "list-template-sticker",
-			"name": "列表模板贴纸",
+			"name": "List templatesStickers",
 			"category": "list-template",
 			"groupId": "templates",
 			"variantId": "sticker",
-			"content": "第一步",
+			"content": "Step one",
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"list-template",
-				"列表模板",
-				"清单",
-				"第一步",
-				"三点总结",
-				"检查清单",
-				"方法列表",
+				"List templates",
+				"List",
+				"Step one",
+				"Three takeaways",
+				"Checklist",
+				"Method list",
 				"list",
+				"列表模板",
 				"步骤",
+				"清单",
 				"sticker",
+				"Stickers",
 				"贴纸",
 				"白边",
 				"可爱",
 				"list-template-sticker",
-				"列表模板贴纸",
+				"List templatesStickers",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-list-template-sticker",
 				"packageId": "text-templates-list-template",
@@ -108,8 +110,8 @@
 		"template": {
 			"id": "list-template-sticker",
 			"type": "text",
-			"name": "列表模板贴纸",
-			"content": "第一步",
+			"name": "List templatesStickers",
+			"content": "Step one",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#15803d",
@@ -153,34 +155,34 @@
 		},
 		"templatePack": {
 			"id": "pack-list-template-sticker",
-			"name": "列表模板贴纸 pack",
+			"name": "List templatesStickers pack",
 			"category": "list-template",
 			"copySlots": [
 				{
-					"defaultContent": "第一步",
+					"defaultContent": "Step one",
 					"elementIndex": 0,
 					"id": "title",
-					"label": "标题"
+					"label": "Title"
 				},
 				{
-					"defaultContent": "01 关键动作",
+					"defaultContent": "01 Key action",
 					"elementIndex": 1,
 					"id": "item-1",
-					"label": "条目 1"
+					"label": "Item 1"
 				},
 				{
-					"defaultContent": "02 避坑提醒",
+					"defaultContent": "02 Pitfall alert",
 					"elementIndex": 2,
 					"id": "item-2",
-					"label": "条目 2"
+					"label": "Item 2"
 				}
 			],
 			"elements": [
 				{
 					"id": "list-template-sticker",
 					"type": "text",
-					"name": "列表模板贴纸 Header",
-					"content": "第一步",
+					"name": "List templatesStickers Header",
+					"content": "Step one",
 					"fontSize": 66,
 					"fontFamily": "Arial",
 					"color": "#15803d",
@@ -225,8 +227,8 @@
 				{
 					"id": "list-template-sticker",
 					"type": "text",
-					"name": "列表模板贴纸 Item 1",
-					"content": "01 关键动作",
+					"name": "List templatesStickers Item 1",
+					"content": "01 Key action",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#15803d",
@@ -271,8 +273,8 @@
 				{
 					"id": "list-template-sticker",
 					"type": "text",
-					"name": "列表模板贴纸 Item 2",
-					"content": "02 避坑提醒",
+					"name": "List templatesStickers Item 2",
+					"content": "02 Pitfall alert",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#15803d",

@@ -65,9 +65,9 @@ function refreshBeautyWindows() {
 }
 
 async function prepare({ packs, checkOnly, zh }: Request) {
-	const verified = zh ? "本地已验证" : "Verified locally";
-	const installed = zh ? "已安装并验证" : "Installed and verified";
-	const unavailable = zh ? "模型不可用" : "Model unavailable";
+	const verified = zh ? "Verified locally" : "Verified locally";
+	const installed = zh ? "Installed and verified" : "Installed and verified";
+	const unavailable = zh ? "Model unavailable" : "Model unavailable";
 	// Prepare one pack at a time, even when an earlier download failed.
 	return packs.reduce<Promise<Result[]>>(async (prior, { feature, name }) => {
 		const rows = await prior;
@@ -106,7 +106,7 @@ function report({
 	if (failed) {
 		notes.push(
 			zh
-				? "仅使用本机文件。请将 QCUT_MODEL_ARCHIVES 指向包含模型包的文件夹。"
+				? "Use local files only. Point QCUT_MODEL_ARCHIVES to the folder containing the model packages."
 				: "Models come only from files on this computer. Point QCUT_MODEL_ARCHIVES at a folder that has the model packs."
 		);
 	}
@@ -117,14 +117,14 @@ function report({
 		) {
 			notes.push(
 				zh
-					? "当前的自定义运行时或 Python 路径仍然优先。"
+					? "Your current custom runtime or Python path still takes priority."
 					: "Your custom runtime or Python path still takes precedence."
 			);
 		}
 		if (failed) {
 			notes.push(
 				zh
-					? "独立美颜需要 Python 3.12、uv、Bun 和支持 Metal 的 Mac。首次安装还需本机的 Python 依赖包。"
+					? "Standalone face retouch requires Python 3.12, uv, Bun, and a Mac with Metal support. First-time installation also needs the local Python dependency packages."
 					: "Independent Beauty requires Python 3.12, uv, Bun and a Metal-capable Mac. First setup also needs Python packages that are already on this computer."
 			);
 		}
@@ -132,37 +132,37 @@ function report({
 	if (packs.some(({ feature }) => feature === "body-photo")) {
 		notes.push(
 			zh
-				? "照片和视频共用骨架模型。照片需 V3 运行环境，视频需独立美颜运行环境和视频跟踪策略。CoreML 仍需单独配置。"
+				? "Photos and video share the skeleton model. Photos need the V3 runtime environment; video needs the standalone face retouch runtime and a video tracking policy. CoreML still needs separate setup."
 				: "Photos and CPU video share skeleton models. Photos need the V3 body runtime. Video needs the independent beauty runtime and tracking policy. CoreML is configured separately."
 		);
 	}
 	if (packs.some(({ feature }) => feature === "filter-v51")) {
 		notes.push(
 			zh
-				? "v5.1 使用独立美颜运行时和 Core ML。自定义路径或显式指定的滤镜后端仍然优先。"
+				? "v5.1 uses the standalone face retouch runtime and Core ML. Custom paths or an explicitly specified filter backend still take priority."
 				: "v5.1 uses the independent beauty runtime and Core ML. Custom paths and explicit filter backends take precedence."
 		);
 	}
 	if (packs.some(({ feature }) => feature === "filter-v50")) {
 		notes.push(
 			zh
-				? "滤镜 v5.0 需要 Python。显式设置 QCUT_FILTER_SKIN_BACKEND=jianying-local 仍会优先使用剪映。"
+				? "Filter v5.0 requires Python. Explicitly setting QCUT_FILTER_SKIN_BACKEND=jianying-local will still prefer JianYing."
 				: "Filter v5.0 requires Python. QCUT_FILTER_SKIN_BACKEND=jianying-local still takes precedence when set."
 		);
 	}
 	if (verified && !checkOnly) {
 		notes.push(
 			zh
-				? "无需重启 Offcut。若工具仍显示缺少模型，请重新打开该工具。"
+				? "No need to restart Offcut. If a tool still reports a missing model, reopen that tool."
 				: "No restart needed. Reopen the tool if it still reports a missing model."
 		);
 	}
 	const summary = zh
-		? `已验证 ${verified} / ${rows.length} 个模型包`
+		? `Verified ${verified} / ${rows.length} model packages`
 		: `${verified} of ${rows.length} model packs verified`;
 	return {
 		type: failed ? "warning" : "info",
-		title: zh ? "本地模型" : "Local Models",
+		title: zh ? "Local models" : "Local Models",
 		message: rows.length === 1 ? packs[0].name : summary,
 		detail: [rows.map((row) => row.text).join("\n"), ...notes].join("\n\n"),
 	};
@@ -171,14 +171,19 @@ function report({
 export function localModelsMenu(): Electron.MenuItemConstructorOptions {
 	const zh = app.getLocale().startsWith("zh");
 	const packs: Pack[] = [
-		{ feature: "shot-split", name: zh ? "智能分镜" : "Shot Detection" },
+		{
+			feature: "shot-split",
+			name: zh ? "Smart scene split" : "Shot Detection",
+		},
 		{
 			feature: "body-photo",
-			name: zh ? "照片与视频美体" : "Photo and Video Body Shaping",
+			name: zh
+				? "Photo and video body shaping"
+				: "Photo and Video Body Shaping",
 		},
 		{
 			feature: "filter-v50",
-			name: zh ? "滤镜肤区蒙版 v5.0" : "Filter Skin Masks v5.0",
+			name: zh ? "Filter skin area mask v5.0" : "Filter Skin Masks v5.0",
 		},
 	];
 	if (process.platform === "darwin") {
@@ -186,92 +191,108 @@ export function localModelsMenu(): Electron.MenuItemConstructorOptions {
 			{
 				feature: "filter-v51",
 				name: zh
-					? "滤镜肤区蒙版 v5.1（Core ML）"
+					? "Filter skin area mask v5.1 (Core ML)"
 					: "Filter Skin Masks v5.1 (Core ML)",
 			},
 			{
 				feature: "filter-scenes",
-				name: zh ? "滤镜人像抠图与天空分割" : "Portrait and Sky Masks",
+				name: zh
+					? "Filter portrait cutout and sky segmentation"
+					: "Portrait and Sky Masks",
 			},
 			{
 				feature: "effect-face",
-				name: zh ? "特效人脸定位与跟踪" : "Face Tracking for Effects",
+				name: zh
+					? "Effect face localization and tracking"
+					: "Face Tracking for Effects",
 			},
 			{
 				feature: "effect-body",
-				name: zh ? "特效骨骼跟踪与遮挡" : "Body Tracking for Effects",
+				name: zh
+					? "Effect skeleton tracking and occlusion"
+					: "Body Tracking for Effects",
 			},
 			{
 				feature: "effect-focus",
-				name: zh ? "特效跟随运镜" : "Follow Camera for Effects",
+				name: zh ? "Effect follow camera" : "Follow Camera for Effects",
 			},
 			{
 				feature: "effect-detail",
-				name: zh ? "特效视频人脸精修" : "Video Face Refinement for Effects",
+				name: zh
+					? "Effect video face refinement"
+					: "Video Face Refinement for Effects",
 			},
 			{
 				feature: "effect-liquify",
-				name: zh ? "特效人脸形变" : "Face Liquify for Effects",
+				name: zh ? "Effect face warping" : "Face Liquify for Effects",
 			},
 			{
 				feature: "effect-mesh",
-				name: zh ? "特效人脸网格" : "Face Mesh for Effects",
+				name: zh ? "Effect face mesh" : "Face Mesh for Effects",
 			},
 			{
 				feature: "effect-fitting",
-				name: zh ? "特效三维人脸拟合" : "3D Face Fitting for Effects",
+				name: zh ? "Effect 3D face fitting" : "3D Face Fitting for Effects",
 			},
 			{
 				feature: "effect-expression",
-				name: zh ? "特效人脸表情形变" : "Facial Expressions for Effects",
+				name: zh
+					? "Effect facial expression warping"
+					: "Facial Expressions for Effects",
 			},
 			{
 				feature: "effect-dense-fitting",
 				name: zh
-					? "特效高密度三维人脸拟合"
+					? "Effect high-density 3D face fitting"
 					: "Dense 3D Face Fitting for Effects",
 			},
 			{
 				feature: "effect-avatar",
-				name: zh ? "特效三维头像" : "3D Avatars for Effects",
+				name: zh ? "Effect 3D avatar" : "3D Avatars for Effects",
 			},
 			{
 				feature: "effect-head",
-				name: zh ? "特效头部分割" : "Head Segmentation for Effects",
+				name: zh ? "Effect head segmentation" : "Head Segmentation for Effects",
 			},
 			{
 				feature: "effect-depth",
-				name: zh ? "特效场景深度" : "Scene Depth for Effects",
+				name: zh ? "Effect scene depth" : "Scene Depth for Effects",
 			},
 			{
 				feature: "effect-portrait",
 				name: zh
-					? "特效人像分割 v16、人体分区和补光"
+					? "Effect portrait segmentation v16, body parsing, and fill light"
 					: "Portrait Segmentation v16, Parsing and Relighting for Effects",
 			},
 			{
 				feature: "effect-makeup",
-				name: zh ? "特效跟踪妆容" : "Tracked Makeup for Effects",
+				name: zh ? "Effect tracked makeup" : "Tracked Makeup for Effects",
 			},
 			{
 				feature: "effect-baoman",
-				name: zh ? "特效表情贴纸" : "Expression Stickers for Effects",
+				name: zh
+					? "Effect expression stickers"
+					: "Expression Stickers for Effects",
 			},
 			{
 				feature: "effect-cartoon",
-				name: zh ? "特效卡通脸" : "Cartoon Faces for Effects",
+				name: zh ? "Effect cartoon face" : "Cartoon Faces for Effects",
 			},
 			{
 				feature: "effect-aged",
-				name: zh ? "特效年龄变换" : "Age Effects",
+				name: zh ? "Effect age transformation" : "Age Effects",
 			},
 			{
 				feature: "effect-matte",
-				name: zh ? "特效视频人像抠图" : "Video Portrait Masks for Effects",
+				name: zh
+					? "Effect video portrait cutout"
+					: "Video Portrait Masks for Effects",
 			},
 			{
 				feature: "beauty-runtime",
-				name: zh ? "美颜运行时与视频跟踪" : "Beauty Runtime and Tracking",
+				name: zh
+					? "Face retouch runtime and video tracking"
+					: "Beauty Runtime and Tracking",
 			}
 		);
 	}
@@ -309,9 +330,9 @@ export function localModelsMenu(): Electron.MenuItemConstructorOptions {
 				else await dialog.showMessageBox(options);
 			} catch {
 				dialog.showErrorBox(
-					zh ? "本地模型" : "Local Models",
+					zh ? "Local models" : "Local Models",
 					zh
-						? "无法打开模型管理器，请重试。"
+						? "Could not open the model manager. Please try again."
 						: "Could not open the model manager. Please retry."
 				);
 			} finally {
@@ -323,19 +344,19 @@ export function localModelsMenu(): Electron.MenuItemConstructorOptions {
 	}
 
 	return {
-		label: zh ? "本地模型" : "Local Models",
+		label: zh ? "Local models" : "Local Models",
 		submenu: [
 			{
-				label: zh ? "检查本地模型" : "Check Installed Models",
+				label: zh ? "Check local models" : "Check Installed Models",
 				click: action({ selected: packs, checkOnly: true }),
 			},
 			{
-				label: zh ? "安装全部缺失模型" : "Install All Missing Models",
+				label: zh ? "Install all missing models" : "Install All Missing Models",
 				click: action({ selected: packs }),
 			},
 			{ type: "separator" },
 			...packs.map((pack) => ({
-				label: zh ? `安装${pack.name}` : `Install ${pack.name}`,
+				label: zh ? `Install ${pack.name}` : `Install ${pack.name}`,
 				click: action({
 					selected: packs.filter(({ feature }) =>
 						includesModelPack({ selected: pack.feature, feature })

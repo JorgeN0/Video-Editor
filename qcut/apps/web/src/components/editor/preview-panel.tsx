@@ -1406,7 +1406,10 @@ export function PreviewPanel() {
 										aria-hidden="true"
 									/>
 									<div>
-										<p className="font-medium">当前预览未应用美颜和美体</p>
+										<p className="font-medium">
+											Face retouch and body shaping are not applied to the
+											current preview
+										</p>
 										<p className="text-white/85">{faceSelectionWarning}</p>
 									</div>
 								</div>

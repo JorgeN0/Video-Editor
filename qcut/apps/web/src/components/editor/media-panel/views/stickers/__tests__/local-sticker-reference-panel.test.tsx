@@ -230,10 +230,10 @@ describe("LocalStickerReferencePanel", () => {
 			expect(referenceMocks.loadFile).toHaveBeenCalledTimes(4);
 		});
 		expect(
-			screen.getByRole("button", { name: "添加贴纸 popular-1到时间线" })
+			screen.getByRole("button", { name: "Add 贴纸 popular-1 to timeline" })
 		).toBeInTheDocument();
 		expect(
-			screen.queryByRole("button", { name: "添加贴纸 mood-1到时间线" })
+			screen.queryByRole("button", { name: "Add 贴纸 mood-1 to timeline" })
 		).toBeNull();
 
 		rerender(
@@ -251,10 +251,10 @@ describe("LocalStickerReferencePanel", () => {
 			expect(URL.revokeObjectURL).toHaveBeenCalledTimes(4);
 		});
 		expect(
-			screen.queryByRole("button", { name: "添加贴纸 popular-1到时间线" })
+			screen.queryByRole("button", { name: "Add 贴纸 popular-1 to timeline" })
 		).toBeNull();
 		expect(
-			screen.getByRole("button", { name: "添加贴纸 mood-1到时间线" })
+			screen.getByRole("button", { name: "Add 贴纸 mood-1 to timeline" })
 		).toBeInTheDocument();
 
 		unmount();
@@ -307,7 +307,7 @@ describe("LocalStickerReferencePanel", () => {
 		expect(pendingSignals.slice(4).every((signal) => !signal.aborted)).toBe(
 			true
 		);
-		expect(screen.queryByText("实验素材无法载入")).toBeNull();
+		expect(screen.queryByText("Could not load experimental media")).toBeNull();
 
 		unmount();
 		expect(pendingSignals.slice(4).every((signal) => signal.aborted)).toBe(
@@ -332,7 +332,7 @@ describe("LocalStickerReferencePanel", () => {
 		);
 
 		const button = await screen.findByRole("button", {
-			name: "添加贴纸 popular-1到时间线",
+			name: "Add 贴纸 popular-1 to timeline",
 		});
 		await waitFor(() => expect(button).toBeEnabled());
 		expect(button).toHaveAttribute("data-sticker-reference-id", "popular-1");
@@ -373,7 +373,7 @@ describe("LocalStickerReferencePanel", () => {
 			/>
 		);
 		const button = await screen.findByRole("button", {
-			name: "添加贴纸 popular-1到时间线",
+			name: "Add 贴纸 popular-1 to timeline",
 		});
 		await waitFor(() => expect(button).toBeEnabled());
 
@@ -406,13 +406,13 @@ describe("LocalStickerReferencePanel", () => {
 		);
 
 		const button = await screen.findByRole("button", {
-			name: "添加贴纸 popular-1到时间线",
+			name: "Add 贴纸 popular-1 to timeline",
 		});
 		await waitFor(() => expect(button).toBeEnabled());
 		fireEvent.click(button);
 
 		expect(
-			await screen.findByText("无法添加到时间线，请重试")
+			await screen.findByText("Could not add to the timeline. Please try again")
 		).toBeInTheDocument();
 		expect(button).toBeEnabled();
 	});
@@ -442,10 +442,12 @@ describe("LocalStickerReferencePanel", () => {
 			/>
 		);
 		const button = screen.getByRole("button", {
-			name: "添加贴纸 popular-1到时间线",
+			name: "Add 贴纸 popular-1 to timeline",
 		});
 		await waitFor(() => {
-			expect(within(button).getByTitle("实验贴纸无法载入")).toBeInTheDocument();
+			expect(
+				within(button).getByTitle("Could not load experimental sticker")
+			).toBeInTheDocument();
 		});
 
 		const updatedCatalog = structuredClone(initialCatalog);
@@ -464,7 +466,7 @@ describe("LocalStickerReferencePanel", () => {
 
 		await waitFor(() => expect(button).toBeEnabled());
 		expect(
-			within(button).queryByTitle("实验贴纸无法载入")
+			within(button).queryByTitle("Could not load experimental sticker")
 		).not.toBeInTheDocument();
 	});
 
@@ -498,7 +500,7 @@ describe("LocalStickerReferencePanel", () => {
 			/>
 		);
 		const button = screen.getByRole("button", {
-			name: "添加贴纸 popular-1到时间线",
+			name: "Add 贴纸 popular-1 to timeline",
 		});
 		await waitFor(() => expect(button).toBeEnabled());
 
@@ -559,27 +561,29 @@ describe("LocalStickerReferencePanel", () => {
 		);
 
 		const failed = screen.getByRole("button", {
-			name: "添加贴纸 popular-2到时间线",
+			name: "Add 贴纸 popular-2 to timeline",
 		});
 		const healthy = screen.getByRole("button", {
-			name: "添加贴纸 popular-1到时间线",
+			name: "Add 贴纸 popular-1 to timeline",
 		});
 		await waitFor(() => {
 			expect(failed).toBeDisabled();
 			expect(healthy).toBeEnabled();
 		});
-		expect(within(failed).getByTitle("实验贴纸无法载入")).toBeInTheDocument();
+		expect(
+			within(failed).getByTitle("Could not load experimental sticker")
+		).toBeInTheDocument();
 		expect(failed).toHaveAttribute(
 			"aria-describedby",
 			"local-sticker-load-error-popular-2"
 		);
 
 		fireEvent.click(
-			screen.getByRole("button", { name: "重试加载贴纸 popular-2" })
+			screen.getByRole("button", { name: "Retry loading 贴纸 popular-2" })
 		);
 		await waitFor(() => expect(failed).toBeEnabled());
 		expect(
-			screen.queryByRole("button", { name: "重试加载贴纸 popular-2" })
+			screen.queryByRole("button", { name: "Retry loading 贴纸 popular-2" })
 		).toBeNull();
 	});
 
@@ -623,7 +627,7 @@ describe("LocalStickerReferencePanel", () => {
 		);
 
 		const button = screen.getByRole("button", {
-			name: "添加贴纸 popular-1到时间线",
+			name: "Add 贴纸 popular-1 to timeline",
 		});
 		await waitFor(() => expect(button).toBeEnabled());
 		expect(referenceMocks.loadFile).toHaveBeenCalledTimes(2);
@@ -674,7 +678,9 @@ describe("LocalStickerReferencePanel", () => {
 				screen.getAllByTestId("local-sticker-reference-item")
 			).toHaveLength(12)
 		);
-		expect(screen.getByText("剪映贴纸面板 · 3 批本地参照")).toBeInTheDocument();
+		expect(
+			screen.getByText("JianYing sticker panel · local reference batches: 3")
+		).toBeInTheDocument();
 	});
 
 	it("keeps public original stickers visible beside a local reference root error", async () => {
@@ -717,10 +723,10 @@ describe("LocalStickerReferencePanel", () => {
 		expect(
 			screen.getByTestId("sticker-lab-reference-policy")
 		).toHaveTextContent(
-			"可导出本地成片 · 原素材及工程包禁止导出、禁止二次分发"
+			"Local video export allowed · Exporting or redistributing source media and project packages is prohibited"
 		);
 		const button = screen.getByRole("button", {
-			name: "添加本地参照 local-reference-1到时间线",
+			name: "Add 本地参照 local-reference-1 to timeline",
 		});
 		await waitFor(() => expect(button).toBeEnabled());
 		fireEvent.click(button);

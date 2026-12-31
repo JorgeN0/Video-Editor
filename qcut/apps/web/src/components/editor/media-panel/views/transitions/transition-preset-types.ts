@@ -140,6 +140,6 @@ export function defineTransitionPreset({
 		],
 		description:
 			description ??
-			`${preset.localizedName}，浏览器预览与 FFmpeg 导出使用同一参数。`,
+			`${preset.name}. Browser preview and FFmpeg export use the same parameters.`,
 	};
 }

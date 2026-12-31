@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-glass",
-		"name": "基础文本玻璃",
+		"name": "Basic textGlass",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "glass",
@@ -23,18 +23,18 @@
 		"stylePresetId": "cyan-neon",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"glass",
+			"Glass",
 			"玻璃",
 			"透明",
 			"冰感",
 			"basic-glass",
-			"基础文本玻璃",
+			"Basic textGlass",
 			"new-text"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-glass",
 			"packageId": "text-new-text-basic",
@@ -66,7 +66,7 @@
 	"template": {
 		"id": "basic-glass",
 		"type": "text",
-		"name": "基础文本玻璃",
+		"name": "Basic textGlass",
 		"content": "Default text",
 		"fontSize": 70,
 		"fontFamily": "Arial",

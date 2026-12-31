@@ -15,34 +15,35 @@
 	},
 	"definition": {
 		"id": "timeline-template-pixel",
-		"name": "时间线模板像素",
+		"name": "Timeline templatesPixel",
 		"category": "timeline-template",
 		"groupId": "templates",
 		"variantId": "pixel",
-		"content": "阶段一",
+		"content": "Stage one",
 		"stylePresetId": "yellow-pop",
 		"keywords": [
 			"timeline-template",
-			"时间线模板",
-			"阶段",
-			"阶段一",
-			"今天",
-			"明天",
-			"结果",
+			"Timeline templates",
+			"Stage",
+			"Stage one",
+			"Today",
+			"Tomorrow",
+			"Result",
 			"timeline",
 			"时间线",
+			"阶段",
 			"流程",
 			"pixel",
+			"Pixel",
 			"像素",
 			"游戏",
 			"方块",
 			"game",
 			"timeline-template-pixel",
-			"时间线模板像素",
+			"Timeline templatesPixel",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-timeline-template-pixel",
 			"packageId": "text-templates-timeline-template",
@@ -72,8 +73,8 @@
 	"template": {
 		"id": "timeline-template-pixel",
 		"type": "text",
-		"name": "时间线模板像素",
-		"content": "阶段一",
+		"name": "Timeline templatesPixel",
+		"content": "Stage one",
 		"fontSize": 64,
 		"fontFamily": "monospace",
 		"color": "#22c55e",
@@ -117,34 +118,34 @@
 	},
 	"templatePack": {
 		"id": "pack-timeline-template-pixel",
-		"name": "时间线模板像素 pack",
+		"name": "Timeline templatesPixel pack",
 		"category": "timeline-template",
 		"copySlots": [
 			{
-				"defaultContent": "阶段 1",
+				"defaultContent": "Stage 1",
 				"elementIndex": 0,
 				"id": "stage-1",
-				"label": "阶段 1"
+				"label": "Stage 1"
 			},
 			{
-				"defaultContent": "阶段一",
+				"defaultContent": "Stage one",
 				"elementIndex": 1,
 				"id": "stage-2",
-				"label": "阶段 2"
+				"label": "Stage 2"
 			},
 			{
-				"defaultContent": "结果",
+				"defaultContent": "Result",
 				"elementIndex": 2,
 				"id": "stage-3",
-				"label": "阶段 3"
+				"label": "Stage 3"
 			}
 		],
 		"elements": [
 			{
 				"id": "timeline-template-pixel",
 				"type": "text",
-				"name": "时间线模板像素 Stage 1",
-				"content": "阶段 1",
+				"name": "Timeline templatesPixel Stage 1",
+				"content": "Stage 1",
 				"fontSize": 42,
 				"fontFamily": "monospace",
 				"color": "#22c55e",
@@ -189,8 +190,8 @@
 			{
 				"id": "timeline-template-pixel",
 				"type": "text",
-				"name": "时间线模板像素 Stage 2",
-				"content": "阶段一",
+				"name": "Timeline templatesPixel Stage 2",
+				"content": "Stage one",
 				"fontSize": 50,
 				"fontFamily": "monospace",
 				"color": "#22c55e",
@@ -235,8 +236,8 @@
 			{
 				"id": "timeline-template-pixel",
 				"type": "text",
-				"name": "时间线模板像素 Stage 3",
-				"content": "结果",
+				"name": "Timeline templatesPixel Stage 3",
+				"content": "Result",
 				"fontSize": 42,
 				"fontFamily": "monospace",
 				"color": "#22c55e",

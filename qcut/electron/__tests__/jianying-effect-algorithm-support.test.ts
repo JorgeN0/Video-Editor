@@ -401,7 +401,8 @@ describe("effect package algorithm inspection", () => {
 		).toMatchObject({
 			supported: false,
 			requiresAlgorithm: true,
-			unsupportedReason: "远程 AI 写真生成，不属于本机视频特效",
+			unsupportedReason:
+				"Remote AI portrait generation, not a local video effect",
 		});
 	});
 

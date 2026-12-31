@@ -15,7 +15,7 @@ const MAX_LOCAL_SOURCE_KEY_LENGTH = 512;
 
 export function parseFilterLabLoadRequest({ request }: { request: unknown }) {
 	if (!request || typeof request !== "object" || !("lutId" in request)) {
-		throw new Error("滤镜实验室请求缺少 LUT ID");
+		throw new Error("Filter Lab request is missing a LUT ID");
 	}
 	const lutId = request.lutId;
 	if (
@@ -25,7 +25,7 @@ export function parseFilterLabLoadRequest({ request }: { request: unknown }) {
 		lutId.startsWith("/") ||
 		lutId.endsWith("/")
 	) {
-		throw new Error("滤镜实验室 LUT ID 无效");
+		throw new Error("Invalid Filter Lab LUT ID");
 	}
 	return { lutId } satisfies JianyingFilterLabLoadRequest;
 }
@@ -33,11 +33,11 @@ export function parseFilterLabLoadRequest({ request }: { request: unknown }) {
 export function parseFilterLabListRequest({ request }: { request: unknown }) {
 	if (request === undefined) return {} satisfies JianyingFilterLabListRequest;
 	if (!request || typeof request !== "object") {
-		throw new Error("滤镜实验室列表请求无效");
+		throw new Error("Invalid Filter Lab list request");
 	}
 	const refresh = "refresh" in request ? request.refresh : undefined;
 	if (refresh !== undefined && typeof refresh !== "boolean") {
-		throw new Error("滤镜实验室 refresh 参数无效");
+		throw new Error("Invalid Filter Lab refresh parameter");
 	}
 	return refresh === undefined
 		? ({} satisfies JianyingFilterLabListRequest)
@@ -46,11 +46,11 @@ export function parseFilterLabListRequest({ request }: { request: unknown }) {
 
 function parseResourceId({ request }: { request: unknown }) {
 	if (!request || typeof request !== "object" || !("resourceId" in request)) {
-		throw new Error("滤镜实验室请求缺少资源 ID");
+		throw new Error("Filter Lab request is missing a resource ID");
 	}
 	const resourceId = request.resourceId;
 	if (typeof resourceId !== "string" || !RESOURCE_ID_PATTERN.test(resourceId)) {
-		throw new Error("滤镜实验室资源 ID 无效");
+		throw new Error("Invalid Filter Lab resource ID");
 	}
 	return resourceId;
 }
@@ -84,11 +84,11 @@ export function parseFilterLabLocalRuntimeRequest({
 		return {} satisfies JianyingFilterLabLocalRuntimeRequest;
 	}
 	if (!request || typeof request !== "object") {
-		throw new Error("剪映本机滤镜运行时请求无效");
+		throw new Error("Invalid local JianYing filter runtime request");
 	}
 	const refresh = "refresh" in request ? request.refresh : undefined;
 	if (refresh !== undefined && typeof refresh !== "boolean") {
-		throw new Error("剪映本机滤镜 refresh 参数无效");
+		throw new Error("Invalid local JianYing filter refresh parameter");
 	}
 	return refresh === undefined
 		? ({} satisfies JianyingFilterLabLocalRuntimeRequest)
@@ -108,7 +108,7 @@ function parseFilterLabRenderLocalFrameRequest({
 		!("height" in request) ||
 		!("rgba" in request)
 	) {
-		throw new Error("剪映本机滤镜请求不完整");
+		throw new Error("Incomplete local JianYing filter request");
 	}
 	const { width, height, rgba } = request;
 	if (
@@ -122,10 +122,12 @@ function parseFilterLabRenderLocalFrameRequest({
 		height > 4096 ||
 		width * height > MAX_LOCAL_EFFECT_PIXELS
 	) {
-		throw new Error("剪映本机滤镜画面尺寸无效或超过 1080p");
+		throw new Error(
+			"Local JianYing filter frame size is invalid or exceeds 1080p"
+		);
 	}
 	if (!(rgba instanceof Uint8Array) || rgba.length !== width * height * 4) {
-		throw new Error("剪映本机滤镜 RGBA 数据无效");
+		throw new Error("Invalid RGBA data for local JianYing filter");
 	}
 	const sourceKey = "sourceKey" in request ? request.sourceKey : undefined;
 	if (
@@ -135,7 +137,7 @@ function parseFilterLabRenderLocalFrameRequest({
 			sourceKey.length > MAX_LOCAL_SOURCE_KEY_LENGTH ||
 			sourceKey.includes("\0"))
 	) {
-		throw new Error("剪映本机滤镜素材标识无效");
+		throw new Error("Invalid local JianYing filter asset ID");
 	}
 	const timestampSeconds =
 		"timestampSeconds" in request ? request.timestampSeconds : undefined;
@@ -145,7 +147,7 @@ function parseFilterLabRenderLocalFrameRequest({
 			!Number.isFinite(timestampSeconds) ||
 			timestampSeconds < 0)
 	) {
-		throw new Error("剪映本机滤镜时间戳无效");
+		throw new Error("Invalid local JianYing filter timestamp");
 	}
 	return {
 		resourceId,
@@ -174,7 +176,7 @@ export function parseFilterLabRenderLocalEffectRequest({
 }) {
 	const frame = parseFilterLabRenderLocalFrameRequest({ request });
 	if (!request || typeof request !== "object" || !("intensity" in request)) {
-		throw new Error("剪映本机多 Pass 请求缺少强度");
+		throw new Error("Local JianYing multi-pass request is missing strength");
 	}
 	const intensity = request.intensity;
 	if (
@@ -183,7 +185,9 @@ export function parseFilterLabRenderLocalEffectRequest({
 		intensity < 0 ||
 		intensity > 100
 	) {
-		throw new Error("剪映本机多 Pass 强度必须在 0 到 100 之间");
+		throw new Error(
+			"Local JianYing multi-pass strength must be between 0 and 100"
+		);
 	}
 	return {
 		...frame,

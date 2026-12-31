@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { assetManifestIdentity } from "@qcut/editor-core";
@@ -61,6 +62,7 @@ function savedPresetMatchesQuery({
 }
 
 export function FiltersView() {
+	const { locale } = useTranslation();
 	const [mode, setMode] = useState<FilterLibraryMode>("library");
 	const [category, setCategory] = useState<FilterCategoryId>("all");
 	const [query, setQuery] = useState("");
@@ -237,7 +239,7 @@ export function FiltersView() {
 								<Input
 									value={query}
 									onChange={(event) => setQuery(event.target.value)}
-									placeholder="Search filters / 搜索滤镜"
+									placeholder="Search filters"
 									className="h-8 pl-8 text-xs"
 									aria-label="Search filters"
 								/>
@@ -248,7 +250,9 @@ export function FiltersView() {
 							<div className="flex h-9 shrink-0 items-center justify-between border-b border-border/40 px-3 text-[10px] text-muted-foreground">
 								<div className="flex min-w-0 items-center gap-2">
 									<span className="truncate font-medium text-foreground">
-										{activeCategory?.localizedLabel ?? "滤镜"}
+										{(locale === "zh"
+											? activeCategory?.localizedLabel
+											: activeCategory?.label) ?? "Filters"}
 									</span>
 									<span className="tabular-nums">
 										{resultCount + (showNoneCard ? 1 : 0)}
@@ -267,7 +271,7 @@ export function FiltersView() {
 											<FilterCard
 												id={FILTER_NONE_ID}
 												name="None"
-												localizedName="无滤镜"
+												localizedName="No filter"
 												thumbnail="/images/filter-previews/none.webp"
 												selected={activeFilter.presetId === FILTER_NONE_ID}
 												disabled={!hasSelection}
@@ -279,8 +283,9 @@ export function FiltersView() {
 											<FilterCard
 												key={preset.id}
 												id={preset.id}
-												name={preset.name}
-												localizedName={preset.localizedName}
+												name={
+													locale === "zh" ? preset.localizedName : preset.name
+												}
 												thumbnail={preset.thumbnail}
 												selected={activeFilter.presetId === preset.id}
 												disabled={!hasSelection}
@@ -322,10 +327,9 @@ export function FiltersView() {
 								<div className="flex h-full items-center gap-3">
 									<div className="w-[112px] min-w-0">
 										<div className="truncate text-xs font-medium">
-											{activePreset.name}
-										</div>
-										<div className="truncate text-[10px] text-muted-foreground">
-											{activePreset.localizedName}
+											{locale === "zh"
+												? activePreset.localizedName
+												: activePreset.name}
 										</div>
 									</div>
 									<div className="min-w-0 flex-1">

@@ -58,7 +58,7 @@ export function PortraitNumberControl({
 	const zero = Math.min(max, Math.max(min, 0));
 	const percent = ((clampedValue - min) / (max - min)) * 100;
 	const zeroPercent = ((zero - min) / (max - min)) * 100;
-	const resetLabel = locale === "zh" ? `重置${label}` : `Reset ${label}`;
+	const resetLabel = locale === "zh" ? `Reset ${label}` : `Reset ${label}`;
 	return (
 		<div className="grid min-h-8 min-w-0 grid-cols-[minmax(0,5rem)_minmax(2rem,1fr)_3rem_1.5rem] items-center gap-2">
 			<span className="break-words text-[11px] leading-4" title={label}>
@@ -119,7 +119,7 @@ export function PortraitNumberControl({
 			<input
 				type="text"
 				inputMode="decimal"
-				aria-label={locale === "zh" ? `${label}数值` : `${label} value`}
+				aria-label={locale === "zh" ? `${label} value` : `${label} value`}
 				className="h-6 w-full min-w-0 rounded border border-border bg-background px-1 text-center text-[11px] tabular-nums focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed"
 				value={draft}
 				disabled={disabled}

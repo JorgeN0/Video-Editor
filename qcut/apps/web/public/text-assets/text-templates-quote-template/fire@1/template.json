@@ -21,34 +21,35 @@
 	},
 	"definition": {
 		"id": "quote-template-fire",
-		"name": "引用模板火焰",
+		"name": "Quote templatesFire",
 		"category": "quote-template",
 		"groupId": "templates",
 		"variantId": "fire",
-		"content": "一句话总结",
+		"content": "One-line summary",
 		"stylePresetId": "red-label",
 		"keywords": [
 			"quote-template",
-			"引用模板",
-			"引用",
-			"金句摘录",
-			"用户原话",
-			"一句话总结",
-			"观点引用",
+			"Quote templates",
+			"Quote",
+			"Memorable quote",
+			"In the user's words",
+			"One-line summary",
+			"Quoted opinion",
 			"quote",
+			"引用模板",
 			"金句",
 			"摘录",
 			"fire",
+			"Fire",
 			"火焰",
 			"热血",
 			"红色",
 			"hot",
 			"quote-template-fire",
-			"引用模板火焰",
+			"Quote templatesFire",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-quote-template-fire",
 			"packageId": "text-templates-quote-template",
@@ -74,14 +75,46 @@
 			"glowBlur": 22,
 			"width": 780,
 			"height": 230,
-			"animationType": "scale"
+			"textAnimations": {
+				"schemaVersion": 1,
+				"entrance": {
+					"sourcePreset": {
+						"id": "scale-up",
+						"version": 1
+					},
+					"timing": {
+						"duration": 0.55,
+						"delay": 0,
+						"easing": {
+							"type": "cubicBezier",
+							"x1": 0.25,
+							"y1": 0.46,
+							"x2": 0.45,
+							"y2": 0.94
+						}
+					},
+					"sequence": {
+						"unit": "all",
+						"order": "forward",
+						"staggerRatio": 0,
+						"seed": 831810951
+					},
+					"target": "textAndBackground",
+					"effect": {
+						"kind": "scale",
+						"hiddenScale": 0.5,
+						"overshoot": 0,
+						"fade": true
+					}
+				}
+			}
 		}
 	},
 	"template": {
 		"id": "quote-template-fire",
 		"type": "text",
-		"name": "引用模板火焰",
-		"content": "一句话总结",
+		"name": "Quote templatesFire",
+		"content": "One-line summary",
 		"fontSize": 76,
 		"fontFamily": "Arial",
 		"color": "#fff7ed",
@@ -114,38 +147,71 @@
 		"glowOpacity": 0.8,
 		"glowBlur": 22,
 		"curve": 0,
-		"animationType": "scale",
+		"animationType": "none",
 		"animationDuration": 0.6,
 		"animationDelay": 0,
 		"blendMode": "normal",
 		"duration": 5,
 		"startTime": 0,
 		"trimStart": 0,
-		"trimEnd": 0
+		"trimEnd": 0,
+		"textAnimations": {
+			"schemaVersion": 1,
+			"entrance": {
+				"sourcePreset": {
+					"id": "scale-up",
+					"version": 1
+				},
+				"timing": {
+					"duration": 0.55,
+					"delay": 0,
+					"easing": {
+						"type": "cubicBezier",
+						"x1": 0.25,
+						"y1": 0.46,
+						"x2": 0.45,
+						"y2": 0.94
+					}
+				},
+				"sequence": {
+					"unit": "all",
+					"order": "forward",
+					"staggerRatio": 0,
+					"seed": 831810951
+				},
+				"target": "textAndBackground",
+				"effect": {
+					"kind": "scale",
+					"hiddenScale": 0.5,
+					"overshoot": 0,
+					"fade": true
+				}
+			}
+		}
 	},
 	"templatePack": {
 		"id": "pack-quote-template-fire",
-		"name": "引用模板火焰 pack",
+		"name": "Quote templatesFire pack",
 		"category": "quote-template",
 		"copySlots": [
 			{
-				"defaultContent": "一句话总结",
+				"defaultContent": "One-line summary",
 				"elementIndex": 1,
 				"id": "quote",
-				"label": "引用正文"
+				"label": "Quote text"
 			},
 			{
-				"defaultContent": "— 观点摘录",
+				"defaultContent": "— Key quotes",
 				"elementIndex": 2,
 				"id": "attribution",
-				"label": "出处"
+				"label": "Source"
 			}
 		],
 		"elements": [
 			{
 				"id": "quote-template-fire",
 				"type": "text",
-				"name": "引用模板火焰 Quote Mark",
+				"name": "Quote templatesFire Quote Mark",
 				"content": "“",
 				"fontSize": 92,
 				"fontFamily": "Arial",
@@ -179,20 +245,53 @@
 				"glowOpacity": 0.8,
 				"glowBlur": 22,
 				"curve": 0,
-				"animationType": "scale",
+				"animationType": "none",
 				"animationDuration": 0.6,
 				"animationDelay": 0,
 				"blendMode": "normal",
 				"duration": 5,
 				"startTime": 0,
 				"trimStart": 0,
-				"trimEnd": 0
+				"trimEnd": 0,
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			},
 			{
 				"id": "quote-template-fire",
 				"type": "text",
-				"name": "引用模板火焰 Quote",
-				"content": "一句话总结",
+				"name": "Quote templatesFire Quote",
+				"content": "One-line summary",
 				"fontSize": 68,
 				"fontFamily": "Arial",
 				"color": "#fff7ed",
@@ -225,20 +324,53 @@
 				"glowOpacity": 0.8,
 				"glowBlur": 22,
 				"curve": 0,
-				"animationType": "scale",
+				"animationType": "none",
 				"animationDuration": 0.6,
 				"animationDelay": 0,
 				"blendMode": "normal",
 				"duration": 5,
 				"startTime": 0,
 				"trimStart": 0,
-				"trimEnd": 0
+				"trimEnd": 0,
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			},
 			{
 				"id": "quote-template-fire",
 				"type": "text",
-				"name": "引用模板火焰 Attribution",
-				"content": "— 观点摘录",
+				"name": "Quote templatesFire Attribution",
+				"content": "— Key quotes",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "rgba(255,255,255,0.82)",
@@ -271,14 +403,47 @@
 				"glowOpacity": 0.8,
 				"glowBlur": 22,
 				"curve": 0,
-				"animationType": "scale",
+				"animationType": "none",
 				"animationDuration": 0.6,
 				"animationDelay": 0,
 				"blendMode": "normal",
 				"duration": 5,
 				"startTime": 0,
 				"trimStart": 0,
-				"trimEnd": 0
+				"trimEnd": 0,
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			}
 		]
 	}

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 10600,
-			"checksumSha256": "7461cda102ffbe39543cf3aec66cc4a74d47a5e821d48360b9e87782f4a76174",
+			"byteSize": 10380,
+			"checksumSha256": "a52042317e806316addb77e0f607fd7b48b4a5f83bb5737997857d70937e867b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/bubble@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6251,
-			"checksumSha256": "1d5f5fb29b3aae00b13219d1bd9d4aee22eb0cbe2e587ff4025cc540c48a867a",
+			"byteSize": 6352,
+			"checksumSha256": "254db1259fd1cfd9704203278b598d7b2ab3ee37fb45ecf699efbc8bb9ebb4e5",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "split-template-bubble",
-			"name": "分屏模板气泡",
+			"name": "Split screen templatesBubble",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "bubble",
-			"content": "改版前",
+			"content": "Before redesign",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"bubble",
+				"Bubble",
 				"气泡",
 				"圆润",
 				"可爱",
 				"split-template-bubble",
-				"分屏模板气泡",
+				"Split screen templatesBubble",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-split-template-bubble",
 				"packageId": "text-templates-split-template",
@@ -102,8 +103,8 @@
 		"template": {
 			"id": "split-template-bubble",
 			"type": "text",
-			"name": "分屏模板气泡",
-			"content": "改版前",
+			"name": "Split screen templatesBubble",
+			"content": "Before redesign",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#1d4ed8",
@@ -147,28 +148,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-bubble",
-			"name": "分屏模板气泡 pack",
+			"name": "Split screen templatesBubble pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-bubble",
 					"type": "text",
-					"name": "分屏模板气泡 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesBubble Left Label",
+					"content": "Before",
 					"fontSize": 66,
 					"fontFamily": "Arial",
 					"color": "#1d4ed8",
@@ -213,8 +214,8 @@
 				{
 					"id": "split-template-bubble",
 					"type": "text",
-					"name": "分屏模板气泡 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesBubble Right Label",
+					"content": "After",
 					"fontSize": 66,
 					"fontFamily": "Arial",
 					"color": "#38bdf8",
@@ -259,7 +260,7 @@
 				{
 					"id": "split-template-bubble",
 					"type": "text",
-					"name": "分屏模板气泡 Center Divider",
+					"name": "Split screen templatesBubble Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15384,
-			"checksumSha256": "d07372681c98c8b9b2d9b2cd24e0089894bfb2ffcc29c5ee88677ea7eb6fc10a",
+			"byteSize": 14514,
+			"checksumSha256": "641fa979930f127ccbde4c6c43c76ececb8de92ba685b76dec077b8ce8f67b31",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-smart-packaging-info-strip/fire@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2601,
-			"checksumSha256": "0e36614461dff0ec07c938e00324ac0089b9c6d19fcd4ee1e54a72a4d71daf2e",
+			"byteSize": 3764,
+			"checksumSha256": "1371a994f52fa64f6de69393f32a3566154af35fd5e0031df068740df885abf1",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,34 +50,35 @@
 		},
 		"definition": {
 			"id": "info-strip-fire",
-			"name": "信息条火焰",
+			"name": "Info barFire",
 			"category": "info-strip",
 			"groupId": "smart-packaging",
 			"variantId": "fire",
-			"content": "时间",
+			"content": "Time",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"info-strip",
-				"信息条",
-				"地点",
-				"时间",
-				"步骤 01",
-				"资料来源",
+				"Info bar",
+				"Location",
+				"Time",
+				"Step 01",
+				"Source",
 				"info",
 				"strip",
+				"信息条",
 				"说明",
 				"资料",
 				"fire",
+				"Fire",
 				"火焰",
 				"热血",
 				"红色",
 				"hot",
 				"info-strip-fire",
-				"信息条火焰",
+				"Info barFire",
 				"smart-packaging"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-smart-packaging-info-strip-fire",
 				"packageId": "text-smart-packaging-info-strip",
@@ -103,14 +104,46 @@
 				"glowBlur": 22,
 				"width": 780,
 				"height": 230,
-				"animationType": "scale"
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			}
 		},
 		"template": {
 			"id": "info-strip-fire",
 			"type": "text",
-			"name": "信息条火焰",
-			"content": "时间",
+			"name": "Info barFire",
+			"content": "Time",
 			"fontSize": 76,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",
@@ -143,14 +176,47 @@
 			"glowOpacity": 0.8,
 			"glowBlur": 22,
 			"curve": 0,
-			"animationType": "scale",
+			"animationType": "none",
 			"animationDuration": 0.6,
 			"animationDelay": 0,
 			"blendMode": "normal",
 			"duration": 5,
 			"startTime": 0,
 			"trimStart": 0,
-			"trimEnd": 0
+			"trimEnd": 0,
+			"textAnimations": {
+				"schemaVersion": 1,
+				"entrance": {
+					"sourcePreset": {
+						"id": "scale-up",
+						"version": 1
+					},
+					"timing": {
+						"duration": 0.55,
+						"delay": 0,
+						"easing": {
+							"type": "cubicBezier",
+							"x1": 0.25,
+							"y1": 0.46,
+							"x2": 0.45,
+							"y2": 0.94
+						}
+					},
+					"sequence": {
+						"unit": "all",
+						"order": "forward",
+						"staggerRatio": 0,
+						"seed": 831810951
+					},
+					"target": "textAndBackground",
+					"effect": {
+						"kind": "scale",
+						"hiddenScale": 0.5,
+						"overshoot": 0,
+						"fade": true
+					}
+				}
+			}
 		}
 	}
 }

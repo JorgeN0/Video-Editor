@@ -1,3 +1,5 @@
+import { presetName } from "@/lib/i18n/preset-name";
+import { useLocaleStore } from "@/stores/locale-store";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TriangleAlert } from "lucide-react";
 import { resolveTextStyle } from "@/lib/text/text-style";
@@ -69,7 +71,9 @@ function JianyingTextPlaybackLayer({
 	useEffect(() => {
 		const api = window.electronAPI?.jianyingTextRuntime;
 		if (!api) {
-			setError("剪映原版动态花字渲染服务不可用");
+			setError(
+				"The original JianYing animated styled text rendering service is unavailable"
+			);
 			if (!readyLayerRef.current) {
 				setReadyLayer(null);
 				onBoundsChange({ elementId: element.id, snapshot: null });
@@ -89,7 +93,7 @@ function JianyingTextPlaybackLayer({
 			mode: "sequence",
 		});
 		if (!entry) {
-			setError("剪映花字没有可播放的时间范围");
+			setError("JianYing styled text has no playable time range");
 			if (!readyLayerRef.current) {
 				setReadyLayer(null);
 				onBoundsChange({ elementId: element.id, snapshot: null });
@@ -108,7 +112,9 @@ function JianyingTextPlaybackLayer({
 				if (cancelled) return;
 				const validated = validateJianyingTextRenderResult({ entry, result });
 				if (!validated.previewUrl) {
-					throw new Error("剪映花字播放预览没有透明视频缓存");
+					throw new Error(
+						"The JianYing styled text playback preview has no transparent video cache"
+					);
 				}
 				const nextReadyLayer = { entry, result: validated };
 				readyLayerRef.current = nextReadyLayer;
@@ -198,7 +204,10 @@ function JianyingTextPlaybackLayer({
 					top: `${50 + (element.y / canvasHeight) * 100}%`,
 					zIndex,
 				}}
-				title={error}
+				title={presetName({
+					name: error,
+					locale: useLocaleStore.getState().locale,
+				})}
 				data-jianying-text-playback="error"
 				data-element-id={element.id}
 			>
@@ -227,7 +236,7 @@ function JianyingTextPlaybackLayer({
 			muted
 			playsInline
 			preload="auto"
-			aria-label="剪映原版动态花字播放预览"
+			aria-label="Original JianYing animated styled text playback preview"
 			data-jianying-text-playback="ready"
 			data-element-id={element.id}
 			onLoadedData={() => {
@@ -241,7 +250,9 @@ function JianyingTextPlaybackLayer({
 				onBoundsChange({ elementId: element.id, snapshot: null });
 				readyLayerRef.current = null;
 				setReadyLayer(null);
-				setError("剪映花字透明播放缓存无法解码");
+				setError(
+					"Could not decode the JianYing styled text transparent playback cache"
+				);
 			}}
 		/>
 	);

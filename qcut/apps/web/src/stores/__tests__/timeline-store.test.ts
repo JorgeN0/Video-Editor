@@ -138,7 +138,7 @@ describe("TimelineStore", () => {
 		expect(result.current.tracks).toHaveLength(1);
 		expect(result.current.tracks[0].type).toBe("media");
 		expect(result.current.tracks[0].isMain).toBe(true);
-		expect(result.current.tracks[0].name).toBe("主轨道");
+		expect(result.current.tracks[0].name).toBe("Main track");
 		expect(result.current.tracks[0].elements).toEqual([]);
 	});
 
@@ -152,7 +152,7 @@ describe("TimelineStore", () => {
 		expect(result.current.tracks).toHaveLength(2);
 		const textTrack = result.current.tracks.find((t) => t.type === "text");
 		expect(textTrack).toBeDefined();
-		expect(textTrack?.name).toContain("文本");
+		expect(textTrack?.name).toContain("Text");
 	});
 
 	it("adds audio track", () => {
@@ -165,7 +165,7 @@ describe("TimelineStore", () => {
 		expect(result.current.tracks).toHaveLength(2);
 		const audioTrack = result.current.tracks.find((t) => t.type === "audio");
 		expect(audioTrack).toBeDefined();
-		expect(audioTrack?.name).toContain("音频");
+		expect(audioTrack?.name).toContain("Audio");
 	});
 
 	it("persists a custom track height in one undo step", () => {

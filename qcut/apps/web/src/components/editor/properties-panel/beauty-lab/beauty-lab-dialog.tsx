@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import {
 	BeautyLabIndependentActions,
 	BeautyLabIndependentStatus,
@@ -44,14 +45,15 @@ interface BeautyLabProps {
 }
 
 const RESEARCH_CASE_NAMES: Record<string, string> = {
-	temporal: "人脸时序对照",
-	"qcut-export": "Offcut 导出对照",
-	"owned-preprocess": "自有采样对照",
+	temporal: "Face temporal comparison",
+	"qcut-export": "Offcut export comparison",
+	"owned-preprocess": "Offcut sampling comparison",
 };
 
 function BeautyLabWorkspace(props: BeautyLabProps) {
 	const { locale } = useTranslation();
 	const isZh = locale.startsWith("zh");
+	const showName = usePresetName();
 	const lab = useBeautyLab(props);
 	const fileRef = useRef<HTMLInputElement>(null);
 	const [gain, setGain] = useState(8);
@@ -69,33 +71,33 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 		lab.candidateStatus?.scope === "audited-single-static-frame";
 	const candidateReadyLabel = singleFrameAudit
 		? isZh
-			? "新链路：单帧逐次核验 · 仍含原生依赖"
+			? "New pipeline: verified one frame at a time - still has native dependencies"
 			: "Candidate: audited static frames, native dependencies remain"
 		: isZh
-			? "新链路：候选后端就绪"
+			? "New pipeline: candidate backend ready"
 			: "Candidate: backend ready";
 	const restartRequired = lab.candidateStatus?.blockers.includes(
 		"live-static-audit-failed-restart-required"
 	);
 	const candidateStateLabel = lab.candidateJob
 		? isZh
-			? "新链路：上一次核验仍在运行"
+			? "New pipeline: the previous verification is still running"
 			: "Candidate: previous audit still running"
 		: restartRequired
 			? isZh
-				? "新链路：上次核验未能确认清理，需重启 Offcut"
+				? "New pipeline: cleanup after the last verification could not be confirmed. Restart Offcut"
 				: "Candidate: last audit cleanup unverified, restart Offcut"
 			: lab.candidateStatus?.available
 				? candidateReadyLabel
 				: isZh
-					? "混合候选核验：未启用"
+					? "Hybrid candidate verification: off"
 					: "Hybrid audit: unavailable";
 	const liveCandidateLabel = singleFrameAudit
 		? isZh
-			? "新链路（单帧核验）"
+			? "New pipeline (single-frame verification)"
 			: "Candidate (static-frame audit)"
 		: isZh
-			? "新链路（实时候选）"
+			? "New pipeline (live candidate)"
 			: "Candidate (live)";
 	const catalogStatus = beautyLabCatalogStatus({
 		status: lab.status,
@@ -147,14 +149,14 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 					onClick={() => fileRef.current?.click()}
 				>
 					<ImagePlus size={16} />
-					{isZh ? "导入图片" : "Import image"}
+					{isZh ? "Import image" : "Import image"}
 				</Button>
 				<input
 					ref={fileRef}
 					type="file"
 					accept="image/png,image/jpeg,image/webp"
 					className="hidden"
-					aria-label={isZh ? "实验室图片" : "Lab image"}
+					aria-label={isZh ? "Lab image" : "Lab image"}
 					onChange={(event) => {
 						const file = event.target.files?.[0];
 						event.target.value = "";
@@ -169,7 +171,7 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 					onClick={lab.captureFrame}
 				>
 					<Scan size={16} />
-					{isZh ? "当前原始帧" : "Current source frame"}
+					{isZh ? "Current original frame" : "Current source frame"}
 				</Button>
 				<Select
 					value={lab.record?.caseId ?? "live"}
@@ -182,13 +184,13 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 				>
 					<SelectTrigger
 						className="h-8 w-[min(100%,230px)]"
-						aria-label={isZh ? "对照来源" : "Comparison source"}
+						aria-label={isZh ? "Comparison source" : "Comparison source"}
 					>
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent className="z-[1100]">
 						<SelectItem value="live">
-							{isZh ? "当前输入" : "Current input"}
+							{isZh ? "Current input" : "Current input"}
 						</SelectItem>
 						{lab.cases.map((item) => (
 							<SelectItem key={item.id} value={item.id}>
@@ -211,14 +213,14 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 					>
 						<SelectTrigger
 							className="h-8 w-24"
-							aria-label={isZh ? "记录帧" : "Recorded frame"}
+							aria-label={isZh ? "Recorded frame" : "Recorded frame"}
 						>
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent className="z-[1100]">
 							{Array.from({ length: 7 }, (_, index) => (
 								<SelectItem key={index} value={String(index)}>
-									{isZh ? "帧" : "Frame"} {index}
+									{isZh ? "Frame" : "Frame"} {index}
 								</SelectItem>
 							))}
 						</SelectContent>
@@ -229,8 +231,8 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 					size="icon"
 					variant="text"
 					disabled={disabled}
-					title={isZh ? "清空对照" : "Clear comparison"}
-					aria-label={isZh ? "清空对照" : "Clear comparison"}
+					title={isZh ? "Clear comparison" : "Clear comparison"}
+					aria-label={isZh ? "Clear comparison" : "Clear comparison"}
 					onClick={lab.leaveRecord}
 				>
 					<RotateCcw size={16} />
@@ -252,7 +254,7 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 						) : (
 							<Play size={16} />
 						)}
-						{isZh ? "原生处理" : "Render native"}
+						{isZh ? "Native processing" : "Render native"}
 					</Button>
 					<BeautyLabIndependentActions
 						lab={lab.independent}
@@ -284,7 +286,7 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 						) : (
 							<FlaskConical size={16} />
 						)}
-						{isZh ? "混合候选核验" : "Audit hybrid candidate"}
+						{isZh ? "Hybrid candidate verification" : "Audit hybrid candidate"}
 					</Button>
 					{lab.candidateJob && (
 						<Button
@@ -302,10 +304,10 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 							)}
 							{lab.candidateJob.cancelling
 								? isZh
-									? "正在取消…"
+									? "Canceling…"
 									: "Cancelling…"
 								: isZh
-									? "取消核验"
+									? "Cancel verification"
 									: "Cancel audit"}
 						</Button>
 					)}
@@ -314,8 +316,10 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 						size="icon"
 						variant="outline"
 						disabled={disabled || !lab.input}
-						title={isZh ? "导出对照 ZIP" : "Export comparison ZIP"}
-						aria-label={isZh ? "导出对照 ZIP" : "Export comparison ZIP"}
+						title={isZh ? "Export comparison ZIP" : "Export comparison ZIP"}
+						aria-label={
+							isZh ? "Export comparison ZIP" : "Export comparison ZIP"
+						}
 						onClick={() => void download()}
 					>
 						{exporting ? (
@@ -329,25 +333,25 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 			<div
 				className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b px-4 py-2 text-xs text-muted-foreground"
 				role="status"
-				aria-label={isZh ? "实验室状态" : "Lab status"}
+				aria-label={isZh ? "Lab status" : "Lab status"}
 			>
 				<span>
 					{lab.record
 						? isZh
-							? "已验收离线记录 · 参数锁定"
+							? "Accepted offline record - settings locked"
 							: "Verified offline record · parameters locked"
 						: lab.status?.available
 							? isZh
-								? "原生运行时就绪"
+								? "Native runtime ready"
 								: "Native runtime ready"
 							: isZh
-								? "原生运行时未就绪"
+								? "Native runtime not ready"
 								: "Native runtime unavailable"}
 				</span>
 				<span>
 					{lab.record
 						? isZh
-							? "新链路：离线回放，仍含原生依赖"
+							? "New pipeline: offline replay, still has native dependencies"
 							: "Candidate: offline replay, native dependencies remain"
 						: candidateStateLabel}
 				</span>
@@ -367,7 +371,7 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 					<Loader2
 						size={14}
 						className="animate-spin"
-						aria-label={isZh ? "处理中" : "Processing"}
+						aria-label={isZh ? "Running" : "Processing"}
 					/>
 				)}
 			</div>
@@ -376,7 +380,7 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 					role="alert"
 					className="break-words border-b px-4 py-2 text-xs text-destructive"
 				>
-					{lab.error || exportError}
+					{showName(lab.error || exportError || "")}
 				</p>
 			)}
 			<div className="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-[350px_minmax(0,1fr)] lg:overflow-hidden">
@@ -398,15 +402,17 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 				</aside>
 				<section
 					className="min-w-0 space-y-4 p-4 lg:overflow-y-auto"
-					aria-label={isZh ? "美颜对照" : "Beauty comparison"}
+					aria-label={isZh ? "Face retouch comparison" : "Beauty comparison"}
 				>
 					<div className="flex items-center gap-3 text-xs">
 						<label htmlFor="beauty-lab-gain" className="shrink-0">
-							{isZh ? "差分增益" : "Difference gain"}
+							{isZh ? "Difference gain" : "Difference gain"}
 						</label>
 						<Slider
 							id="beauty-lab-gain"
-							aria-label={isZh ? "统一差分增益" : "Shared difference gain"}
+							aria-label={
+								isZh ? "Unified difference gain" : "Shared difference gain"
+							}
 							className="max-w-48"
 							min={1}
 							max={32}
@@ -425,8 +431,8 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 						nativeLabel={
 							isZh
 								? lab.record
-									? "原生基准（记录）"
-									: "原生结果"
+									? "Native baseline (recorded)"
+									: "Native result"
 								: lab.record
 									? "Native baseline (recorded)"
 									: "Native result"
@@ -434,14 +440,14 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 						candidateLabel={
 							showIndependent
 								? isZh
-									? "自研结果"
+									? "Offcut result"
 									: "Independent result"
 								: isZh
 									? lab.record
-										? "新链路（离线回放）"
+										? "New pipeline (offline replay)"
 										: lab.candidateReport
 											? liveCandidateLabel
-											: "自研结果（待处理）"
+											: "Offcut result (pending)"
 									: lab.record
 										? "Candidate (offline replay)"
 										: lab.candidateReport
@@ -458,7 +464,7 @@ function BeautyLabWorkspace(props: BeautyLabProps) {
 export function BeautyLabDialog(props: BeautyLabProps) {
 	const { locale } = useTranslation();
 	const [open, setOpen] = useState(false);
-	const title = locale.startsWith("zh") ? "美颜实验室" : "Beauty Lab";
+	const title = locale.startsWith("zh") ? "Face Retouch Lab" : "Beauty Lab";
 	return (
 		<Dialog open={open} onOpenChange={setOpen}>
 			<DialogTrigger asChild>

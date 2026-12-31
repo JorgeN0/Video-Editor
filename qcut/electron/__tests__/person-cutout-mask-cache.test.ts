@@ -166,7 +166,7 @@ describe("person cutout mask cache", () => {
 				frameCount: 2,
 				identity,
 			})
-		).rejects.toThrow("人物蒙版缓存不完整");
+		).rejects.toThrow("portrait mask cache is incomplete");
 		await discardPersonCutoutMaskCacheBuild({
 			buildDirectory: build.directory,
 		});
@@ -362,7 +362,9 @@ describe("person cutout mask cache", () => {
 				modelRoute: "video-object",
 				pipelineDescriptor: GRU_VISION_PERSON_CUTOUT_PIPELINE,
 			})
-		).rejects.toThrow("人物抠像管线与模型路线不一致");
+		).rejects.toThrow(
+			"The portrait cutout pipeline does not match the model route"
+		);
 	});
 
 	it("shares pre-blend alpha between native and compatible compositors", async () => {

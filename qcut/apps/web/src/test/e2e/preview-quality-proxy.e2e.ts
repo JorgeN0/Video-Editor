@@ -88,7 +88,7 @@ test.describe("Preview quality proxy playback", () => {
 		await expect(page.locator("text=No elements at current time")).toHaveCount(
 			0
 		);
-		await expect(page.getByTestId("preview-quality-button")).toHaveText("自动");
+		await expect(page.getByTestId("preview-quality-button")).toHaveText("Auto");
 		await page.getByTestId("preview-panel").screenshot({
 			path: path.join(outputDirectory, "00-auto-quality-default.png"),
 			animations: "disabled",
@@ -236,7 +236,7 @@ test.describe("Preview quality proxy playback", () => {
 		// the closing menu instead of reopening it.
 		await expect(page.getByRole("menu")).toHaveCount(0);
 		await page.getByTestId("preview-pause-button").click();
-		await expect(page.getByTestId("preview-quality-button")).toHaveText("自动");
+		await expect(page.getByTestId("preview-quality-button")).toHaveText("Auto");
 
 		await page.getByTestId("preview-quality-button").click();
 		await page.getByRole("menuitem").filter({ hasText: "流畅画质" }).click();

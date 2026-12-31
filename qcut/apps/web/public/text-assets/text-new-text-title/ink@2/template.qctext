@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 19964,
-			"checksumSha256": "b85e111d8a8f949b3c2e985ec8ef7ee579b39f18167c1b164fb5b6a80b46204c",
+			"byteSize": 17282,
+			"checksumSha256": "7b12c762e8fccc4281d16c1b5a41f8af28077d343ff1543e0ac8fe75adfe39a4",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/ink@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2244,
-			"checksumSha256": "8516450203c73e4af872cd60e9ef26bfb3b62fa5576390650ec4a6a72f2bd5d6",
+			"byteSize": 2236,
+			"checksumSha256": "10af96299f9185eb0dc2fca33d534115e9bb47e8cf090e1f7612e836d1329425",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,26 @@
 		},
 		"definition": {
 			"id": "title-ink",
-			"name": "标题水墨",
+			"name": "TitleInk wash",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "ink",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "editorial",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"ink",
+				"Ink wash",
 				"水墨",
 				"国风",
 				"书法",
 				"brush",
 				"title-ink",
-				"标题水墨",
+				"TitleInk wash",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-ink",
 				"packageId": "text-new-text-title",
@@ -93,8 +93,8 @@
 		"template": {
 			"id": "title-ink",
 			"type": "text",
-			"name": "标题水墨",
-			"content": "标题",
+			"name": "TitleInk wash",
+			"content": "Title",
 			"fontSize": 76,
 			"fontFamily": "serif",
 			"color": "#0f172a",

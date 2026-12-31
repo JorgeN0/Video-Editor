@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-warning",
-		"name": "基础文本警示",
+		"name": "Basic textWarning",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "warning",
@@ -23,18 +23,18 @@
 		"stylePresetId": "yellow-callout",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"warning",
+			"Warning",
 			"警示",
 			"醒目",
 			"黄色",
 			"basic-warning",
-			"基础文本警示",
+			"Basic textWarning",
 			"new-text"
 		],
 		"premium": false,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-warning",
 			"packageId": "text-new-text-basic",
@@ -67,7 +67,7 @@
 	"template": {
 		"id": "basic-warning",
 		"type": "text",
-		"name": "基础文本警示",
+		"name": "Basic textWarning",
 		"content": "Default text",
 		"fontSize": 68,
 		"fontFamily": "Arial",

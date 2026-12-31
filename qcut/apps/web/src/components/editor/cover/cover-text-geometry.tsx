@@ -27,7 +27,7 @@ export function CoverTextGeometry({
 }) {
 	const { t, locale } = useTranslation();
 	const [open, setOpen] = useState(false);
-	const label = locale === "zh" ? "尺寸与旋转" : "Size and rotation";
+	const label = locale === "zh" ? "Size and rotation" : "Size and rotation";
 	const off = disabled || !layer;
 	return (
 		<Popover open={open && !off} onOpenChange={setOpen}>
@@ -70,7 +70,7 @@ export function CoverTextGeometry({
 									<input
 										key={type}
 										type={type}
-										aria-label={`${fieldLabel}${type === "number" ? (locale === "zh" ? " 数值" : " value") : ""}`}
+										aria-label={`${fieldLabel}${type === "number" ? " value" : ""}`}
 										min={min}
 										max={max}
 										step={1}

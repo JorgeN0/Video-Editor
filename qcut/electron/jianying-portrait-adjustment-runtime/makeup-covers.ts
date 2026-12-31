@@ -11,7 +11,7 @@ async function readCover({
 	try {
 		const image = await readJianyingCachedImage({
 			cacheRoot,
-			label: "剪映美妆封面",
+			label: "JianYing makeup cover",
 			maximumBytes: 768 * 1024,
 			source: {
 				cacheKey: `makeup-cover-v1:${card.resourceId}/${card.version}`,

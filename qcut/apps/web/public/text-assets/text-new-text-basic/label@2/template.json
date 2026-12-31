@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-label",
-		"name": "基础文本标签",
+		"name": "Basic textTag",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "label",
@@ -23,19 +23,19 @@
 		"stylePresetId": "rounded-label",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"label",
+			"Tag",
 			"标签",
 			"贴片",
 			"底板",
 			"badge",
 			"basic-label",
-			"基础文本标签",
+			"Basic textTag",
 			"new-text"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-new-text-basic-label",
 			"packageId": "text-new-text-basic",
@@ -67,7 +67,7 @@
 	"template": {
 		"id": "basic-label",
 		"type": "text",
-		"name": "基础文本标签",
+		"name": "Basic textTag",
 		"content": "Default text",
 		"fontSize": 56,
 		"fontFamily": "Arial",

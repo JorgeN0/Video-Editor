@@ -100,10 +100,14 @@ function isManifestHash({ value }: { value: unknown }) {
 function parseBasicManifest({ value }: { value: unknown }): BasicVideoManifest {
 	const manifest = recordValue({ value });
 	if (!manifest || manifest.version !== EXPECTED_BASIC_VIDEO_VERSION) {
-		throw new Error("本机基础视频模型清单版本不受支持");
+		throw new Error(
+			"Unsupported version of the local base video model manifest"
+		);
 	}
 	if (!Array.isArray(manifest.files)) {
-		throw new Error("本机基础视频模型清单缺少文件列表");
+		throw new Error(
+			"The local base video model manifest is missing the file list"
+		);
 	}
 	const files = manifest.files.map((entry) => {
 		const file = recordValue({ value: entry });
@@ -113,7 +117,9 @@ function parseBasicManifest({ value }: { value: unknown }): BasicVideoManifest {
 			!Number.isSafeInteger(file.bytes) ||
 			!isManifestHash({ value: file.sha256 })
 		) {
-			throw new Error("本机基础视频模型清单包含无效文件");
+			throw new Error(
+				"The local base video model manifest contains invalid files"
+			);
 		}
 		return {
 			bytes: file.bytes as number,
@@ -137,7 +143,7 @@ function parseTransitionManifest({
 		manifest.cloudUpload !== false ||
 		!Array.isArray(manifest.files)
 	) {
-		throw new Error("本机 Lens runtime 清单无效");
+		throw new Error("Invalid local Lens runtime manifest");
 	}
 	const files = manifest.files.map((entry) => {
 		const file = recordValue({ value: entry });
@@ -147,7 +153,7 @@ function parseTransitionManifest({
 			!Number.isSafeInteger(file.bytes) ||
 			!isManifestHash({ value: file.sha256 })
 		) {
-			throw new Error("本机 Lens runtime 清单包含无效文件");
+			throw new Error("The local Lens runtime manifest contains invalid files");
 		}
 		return {
 			bytes: file.bytes as number,
@@ -168,7 +174,7 @@ function requireManifestEntry<Entry extends { bytes: number; sha256: string }>({
 	label: string;
 }) {
 	if (!entry || entry.sha256 !== expectedSha256 || entry.bytes <= 0) {
-		throw new Error(`${label} 不在受支持的本机缓存清单中`);
+		throw new Error(`${label} is not in the supported local cache manifest`);
 	}
 	return entry;
 }
@@ -196,11 +202,11 @@ async function verifyFile({
 }) {
 	const metadata = await stat(filePath);
 	if (!metadata.isFile() || metadata.size !== expectedBytes) {
-		throw new Error(`${label} 文件大小与缓存清单不一致`);
+		throw new Error(`${label} file size does not match the cache manifest`);
 	}
 	const actualSha256 = await sha256File({ filePath });
 	if (actualSha256 !== expectedSha256) {
-		throw new Error(`${label} SHA-256 校验失败`);
+		throw new Error(`${label} SHA-256 verification failed`);
 	}
 }
 
@@ -233,14 +239,14 @@ export async function verifyJianyingBasicVideoRuntime({
 				entry.relativePath === "deflicker/deflicker.bundle/deflicker.metallib"
 		),
 		expectedSha256: EXPECTED_DEFLICKER_MODEL_SHA256,
-		label: "剪映防闪烁模型",
+		label: "JianYing deflicker model",
 	});
 	const lensEntry = requireManifestEntry({
 		entry: transitionManifest.files.find(
 			(entry) => entry.path === "Frameworks/liblens.dylib"
 		),
 		expectedSha256: EXPECTED_LENS_SHA256,
-		label: "剪映 Lens runtime",
+		label: "JianYing Lens runtime",
 	});
 	const dependencyEntries = EXPECTED_FRAMEWORK_DEPENDENCIES.map(
 		(dependency) => ({
@@ -250,7 +256,7 @@ export async function verifyJianyingBasicVideoRuntime({
 					(entry) => entry.path === dependency.path
 				),
 				expectedSha256: dependency.sha256,
-				label: `剪映依赖 ${path.basename(dependency.path)}`,
+				label: `JianYing dependency ${path.basename(dependency.path)}`,
 			}),
 		})
 	);
@@ -264,20 +270,20 @@ export async function verifyJianyingBasicVideoRuntime({
 			expectedBytes: modelEntry.bytes,
 			expectedSha256: EXPECTED_DEFLICKER_MODEL_SHA256,
 			filePath: deflickerModelPath,
-			label: "剪映防闪烁模型",
+			label: "JianYing deflicker model",
 		}),
 		verifyFile({
 			expectedBytes: lensEntry.bytes,
 			expectedSha256: EXPECTED_LENS_SHA256,
 			filePath: lensPath,
-			label: "剪映 Lens runtime",
+			label: "JianYing Lens runtime",
 		}),
 		...dependencyEntries.map(({ dependency, entry }) =>
 			verifyFile({
 				expectedBytes: entry.bytes,
 				expectedSha256: dependency.sha256,
 				filePath: path.join(resolvedLensRoot, dependency.path),
-				label: `剪映依赖 ${path.basename(dependency.path)}`,
+				label: `JianYing dependency ${path.basename(dependency.path)}`,
 			})
 		),
 	]);

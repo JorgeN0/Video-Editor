@@ -269,7 +269,7 @@ test.describe("Offcut local person cutout", () => {
 			await expect(properties).toBeVisible();
 			await properties
 				.getByTestId("media-properties-visual-tabs")
-				.getByRole("tab", { name: "抠像", exact: true })
+				.getByRole("tab", { name: "Cutout", exact: true })
 				.click();
 			await expect(
 				properties.getByTestId("person-cutout-quality-fine")
@@ -280,7 +280,7 @@ test.describe("Offcut local person cutout", () => {
 				.locator("..")
 				.locator("summary")
 				.click();
-			await expect(properties.getByText("精细抠像已就绪")).toBeVisible({
+			await expect(properties.getByText("Fine cutout is ready")).toBeVisible({
 				timeout: 30_000,
 			});
 			await properties.screenshot({
@@ -289,7 +289,7 @@ test.describe("Offcut local person cutout", () => {
 			});
 
 			const startButton = properties.getByRole("button", {
-				name: "开始并应用",
+				name: "Start and apply",
 			});
 			await startButton.click();
 			await expect(properties.getByTestId("person-cutout-result")).toBeVisible({

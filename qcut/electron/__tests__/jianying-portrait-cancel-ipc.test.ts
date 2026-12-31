@@ -109,7 +109,7 @@ describe("native portrait cancellation IPC", () => {
 			{ ...f.event, senderFrame: null },
 		]) {
 			expect(() => f.cancel({ from: from as IpcMainInvokeEvent })).toThrow(
-				"非主窗口"
+				"non-main window"
 			);
 		}
 		expect(f.provider.cancel).toHaveBeenCalledOnce();

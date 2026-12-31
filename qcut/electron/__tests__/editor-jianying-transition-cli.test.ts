@@ -35,7 +35,7 @@ describe("Jianying transition reference CLI", () => {
 			"jianying-transition",
 			"inspect",
 			"--title",
-			"叠化",
+			"Dissolve",
 			"--cache-root",
 			"/local/cache",
 			"--database",
@@ -48,7 +48,7 @@ describe("Jianying transition reference CLI", () => {
 
 		expect(options).toMatchObject({
 			command: "editor:jianying-transition:inspect",
-			title: "叠化",
+			title: "Dissolve",
 			cacheRoot: "/local/cache",
 			databasePaths: ["/local/one.db", "/local/two.db"],
 			draftPaths: ["/local/draft.json"],
@@ -71,13 +71,13 @@ describe("Jianying transition reference CLI", () => {
 	it("passes only allowlisted arguments and labels output as metadata-only", async () => {
 		const runProcess = vi.fn<RunReferenceProcess>(async ({ args }) => ({
 			exitCode: 0,
-			stdout: JSON.stringify({ title: "叠化", uniqueResourceIds: 1 }),
+			stdout: JSON.stringify({ title: "Dissolve", uniqueResourceIds: 1 }),
 			stderr: "",
 		}));
 		const result = await executeJianyingTransitionReference({
 			options: makeOpts({
 				command: "editor:jianying-transition:inspect",
-				title: "叠化",
+				title: "Dissolve",
 				cacheRoot: "/local/cache",
 				databasePaths: ["/local/cache/one.db"],
 				token: "must-not-reach-child",
@@ -95,7 +95,7 @@ describe("Jianying transition reference CLI", () => {
 				localOnly: true,
 				binaryAssetsIncluded: false,
 				bundledReferenceSourceFiles: 1,
-				report: { title: "叠化", uniqueResourceIds: 1 },
+				report: { title: "Dissolve", uniqueResourceIds: 1 },
 			},
 		});
 		const invocation = runProcess.mock.calls[0]?.[0];
@@ -103,7 +103,7 @@ describe("Jianying transition reference CLI", () => {
 			scriptPath,
 			"inspect",
 			"--title",
-			"叠化",
+			"Dissolve",
 			"--cache-root",
 			"/local/cache",
 			"--database",

@@ -15,33 +15,34 @@
 	},
 	"definition": {
 		"id": "headline-template-bubble",
-		"name": "标题模板气泡",
+		"name": "Title templatesBubble",
 		"category": "headline-template",
 		"groupId": "templates",
 		"variantId": "bubble",
-		"content": "核心观点",
+		"content": "Core idea",
 		"stylePresetId": "pink-neon",
 		"keywords": [
 			"headline-template",
-			"标题模板",
-			"标题",
-			"三段式标题",
-			"核心观点",
-			"爆点标题",
-			"结论先说",
+			"Title templates",
+			"Title",
+			"Three-part title",
+			"Core idea",
+			"Viral title",
+			"Conclusion first",
 			"headline",
+			"标题模板",
 			"结构",
 			"开头",
 			"bubble",
+			"Bubble",
 			"气泡",
 			"圆润",
 			"可爱",
 			"headline-template-bubble",
-			"标题模板气泡",
+			"Title templatesBubble",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-templates-headline-template-bubble",
 			"packageId": "text-templates-headline-template",
@@ -73,8 +74,8 @@
 	"template": {
 		"id": "headline-template-bubble",
 		"type": "text",
-		"name": "标题模板气泡",
-		"content": "核心观点",
+		"name": "Title templatesBubble",
+		"content": "Core idea",
 		"fontSize": 66,
 		"fontFamily": "Arial",
 		"color": "#0f172a",
@@ -118,34 +119,34 @@
 	},
 	"templatePack": {
 		"id": "pack-headline-template-bubble",
-		"name": "标题模板气泡 pack",
+		"name": "Title templatesBubble pack",
 		"category": "headline-template",
 		"copySlots": [
 			{
-				"defaultContent": "本期重点",
+				"defaultContent": "Key points today",
 				"elementIndex": 0,
 				"id": "kicker",
-				"label": "眉标题"
+				"label": "Eyebrow heading"
 			},
 			{
-				"defaultContent": "核心观点",
+				"defaultContent": "Core idea",
 				"elementIndex": 1,
 				"id": "headline",
-				"label": "主标题"
+				"label": "Main title"
 			},
 			{
-				"defaultContent": "三句话讲清楚",
+				"defaultContent": "Explained in three lines",
 				"elementIndex": 2,
 				"id": "subhead",
-				"label": "副标题"
+				"label": "Subtitle"
 			}
 		],
 		"elements": [
 			{
 				"id": "headline-template-bubble",
 				"type": "text",
-				"name": "标题模板气泡 Kicker",
-				"content": "本期重点",
+				"name": "Title templatesBubble Kicker",
+				"content": "Key points today",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "#020617",
@@ -190,8 +191,8 @@
 			{
 				"id": "headline-template-bubble",
 				"type": "text",
-				"name": "标题模板气泡 Headline",
-				"content": "核心观点",
+				"name": "Title templatesBubble Headline",
+				"content": "Core idea",
 				"fontSize": 66,
 				"fontFamily": "Arial",
 				"color": "#0f172a",
@@ -236,8 +237,8 @@
 			{
 				"id": "headline-template-bubble",
 				"type": "text",
-				"name": "标题模板气泡 Subhead",
-				"content": "三句话讲清楚",
+				"name": "Title templatesBubble Subhead",
+				"content": "Explained in three lines",
 				"fontSize": 34,
 				"fontFamily": "Arial",
 				"color": "#0f172a",

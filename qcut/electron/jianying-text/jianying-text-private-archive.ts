@@ -314,7 +314,7 @@ export async function ensureQCutJianyingTextPrivateArchive(
 	if (sourcePresent.some((value) => !value)) {
 		if (existing) return existing;
 		throw new Error(
-			"Offcut 尚未建立花字私有备份，且没有找到可导入的剪映花字缓存。"
+			"Offcut has not created a private styled text backup yet, and no JianYing styled text cache was found to import."
 		);
 	}
 	const key = `${archiveRoot}\0${sourceCacheRoot}\0${recoverySourceRoot}\0${projectEvidenceSourceRoot}`;

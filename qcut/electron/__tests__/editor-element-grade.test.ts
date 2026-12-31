@@ -655,7 +655,7 @@ describe("editor element color --lut-file", () => {
 		expect((patches[0].body as { color: { lut: unknown } }).color.lut).toEqual({
 			enabled: false,
 			presetId: "none",
-			name: "无",
+			name: "None",
 			cube: null,
 		});
 	});

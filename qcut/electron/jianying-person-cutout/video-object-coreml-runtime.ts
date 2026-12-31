@@ -256,7 +256,9 @@ export function findPackedCoreMLArchiveOffset({
 }) {
 	const offset = modelContents.indexOf(ZIP_LOCAL_FILE_HEADER);
 	if (offset <= 0) {
-		throw new Error("物体抠像模型不包含可读取的 CoreML 网络");
+		throw new Error(
+			"The object cutout model does not contain a readable CoreML network"
+		);
 	}
 	return offset;
 }
@@ -304,7 +306,9 @@ export function createVideoObjectCoreMLCache({
 		modelSha256: string;
 	}) {
 		if (modelSha256 !== manifest.packedModelSha256) {
-			throw new Error("物体抠像 packed model 与 CoreML 内容清单不匹配");
+			throw new Error(
+				"The object cutout packed model does not match the CoreML content manifest"
+			);
 		}
 		const cacheRoot = coreMLCacheRoot();
 		const cacheDirectory = path.join(cacheRoot, modelSha256);
@@ -361,7 +365,9 @@ export function createVideoObjectCoreMLCache({
 							manifest,
 						}))
 					) {
-						throw new Error("物体抠像 CoreML 网络内容不符合已验证模型");
+						throw new Error(
+							"The object cutout CoreML network content does not match the verified model"
+						);
 					}
 					await writeFile(
 						path.join(temporaryDirectory, COREML_BUNDLE_MANIFEST_FILE_NAME),
@@ -375,7 +381,9 @@ export function createVideoObjectCoreMLCache({
 							manifest,
 						}))
 					) {
-						throw new Error("物体抠像 CoreML 缓存发布校验失败");
+						throw new Error(
+							"Publish verification failed for the object cutout CoreML cache"
+						);
 					}
 					await rm(cacheDirectory, { force: true, recursive: true });
 					await rename(temporaryDirectory, cacheDirectory);

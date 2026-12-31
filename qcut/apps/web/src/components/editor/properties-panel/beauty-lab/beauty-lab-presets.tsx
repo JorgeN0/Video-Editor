@@ -105,7 +105,9 @@ export function BeautyLabPresets({
 			window.dispatchEvent(new Event(LAB_PRESETS_CHANGED_EVENT));
 			return true;
 		} catch {
-			setError(isZh ? "无法保存实验室预设" : "Could not save lab presets");
+			setError(
+				isZh ? "Could not save Lab preset" : "Could not save lab presets"
+			);
 			return false;
 		}
 	};
@@ -125,12 +127,14 @@ export function BeautyLabPresets({
 				name:
 					name?.trim() ||
 					(isZh
-						? `${scope === "face" ? "美颜" : "美体"}预设`
+						? `${scope === "face" ? "Face retouch" : "Body shaping"} preset`
 						: `${scope === "face" ? "Face" : "Body"} preset`),
 			}),
 		});
 		if (!hasPortraitPresetContent({ preset })) {
-			setError(isZh ? "请先调整至少一个参数" : "Adjust a value first");
+			setError(
+				isZh ? "Adjust at least one setting first" : "Adjust a value first"
+			);
 			return;
 		}
 		if (updatePresets({ update: (current) => [preset, ...current] }))
@@ -148,7 +152,9 @@ export function BeautyLabPresets({
 			scope,
 		});
 		if (!hasPortraitPresetContent({ preset: replacement })) {
-			setError(isZh ? "请先调整至少一个参数" : "Adjust a value first");
+			setError(
+				isZh ? "Adjust at least one setting first" : "Adjust a value first"
+			);
 			return;
 		}
 		updatePresets({
@@ -163,7 +169,7 @@ export function BeautyLabPresets({
 	const exportPresets = () => {
 		if (disabled) return;
 		if (scopedPresets.length === 0) {
-			setError(isZh ? "当前没有可导出的预设" : "No presets to export");
+			setError(isZh ? "There is no preset to export" : "No presets to export");
 			return;
 		}
 		let url: string | undefined;
@@ -179,7 +185,9 @@ export function BeautyLabPresets({
 			link.click();
 			setError(null);
 		} catch {
-			setError(isZh ? "无法导出实验室预设" : "Could not export lab presets");
+			setError(
+				isZh ? "Could not export Lab preset" : "Could not export lab presets"
+			);
 		} finally {
 			if (url) URL.revokeObjectURL(url);
 		}
@@ -212,7 +220,7 @@ export function BeautyLabPresets({
 			) {
 				setError(
 					isZh
-						? "预设文件无效、过大或没有当前分组的参数"
+						? "The preset file is invalid, too large, or has no settings for this group"
 						: "Invalid, oversized, or incompatible preset file"
 				);
 			}

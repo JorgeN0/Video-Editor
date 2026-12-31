@@ -16,11 +16,11 @@ export function FilterLabBackends(
 		>
 			<TabsList
 				className="grid w-full shrink-0 grid-cols-3"
-				aria-label="滤镜渲染器"
+				aria-label="Filter renderer"
 			>
-				<TabsTrigger value="jianying">剪映本机</TabsTrigger>
+				<TabsTrigger value="jianying">JianYing local</TabsTrigger>
 				<TabsTrigger value="independent">Offcut Metal</TabsTrigger>
-				<TabsTrigger value="comparison">算法对照</TabsTrigger>
+				<TabsTrigger value="comparison">Algorithm comparison</TabsTrigger>
 			</TabsList>
 			<TabsContent
 				value="jianying"

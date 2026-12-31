@@ -91,7 +91,9 @@ export async function compileJianyingPortraitAdjustmentHost({
 		{ maxBuffer: 32 * 1024 * 1024 }
 	);
 	if (!(await isExecutable({ filePath: outputPath }))) {
-		throw new Error("剪映美颜美体本机宿主构建后不可执行");
+		throw new Error(
+			"The local JianYing face retouch and body shaping host is not executable after building"
+		);
 	}
 	return outputPath;
 }

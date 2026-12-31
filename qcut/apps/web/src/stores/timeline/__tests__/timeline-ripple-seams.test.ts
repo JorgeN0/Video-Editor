@@ -37,7 +37,7 @@ function v17Tracks(): TimelineTrack[] {
 	return [
 		{
 			id: "main",
-			name: "主轨道",
+			name: "Main track",
 			type: "media",
 			isMain: true,
 			elements: [

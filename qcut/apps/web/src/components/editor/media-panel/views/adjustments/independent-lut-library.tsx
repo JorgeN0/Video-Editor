@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { onBeautyRuntimeInstalled } from "@/lib/portrait/independent-runtime-events";
 import { useEffect, useMemo, useState, type ComponentProps } from "react";
 import {
@@ -14,37 +15,37 @@ import { useJianyingFilterThumbnail } from "./use-jianying-filter-thumbnail";
 
 const PAGE_SIZE = 36;
 const RENDERER_LABELS = {
-	"cinematic-soft-glow": "独立 CPU · 待验证",
-	"skin-dual-lut": "双 LUT · 剪映蒙版",
-	fog: "雾化 · 4 Pass",
+	"cinematic-soft-glow": "Standalone CPU - unverified",
+	"skin-dual-lut": "Dual LUT - JianYing mask",
+	fog: "Fog - 4 Pass",
 	lut: "3D LUT",
 	direct: "3DL",
-	sharpen: "锐化 · 2 Pass",
-	vignette: "纹理暗角 · 3 Pass",
-	soften: "柔化 · 2 Pass",
-	"detail-chain": "细节增强 · 3–5 Pass",
-	"tiled-alpha": "LUT · Alpha 混合",
-	spring: "柔光 · 4 Pass",
-	"edge-camera": "边缘与色散 · 7 Pass",
-	"edge-glow": "边缘柔光 · 11 Pass",
-	"edge-soft-light": "边缘柔光 · 12 Pass",
-	"film-soft-light": "胶片柔光 · 17 Pass",
-	"paper-soft-light": "纸纹柔光 · 1 Pass",
-	"steam-sequence": "动态烟雾 · 89 帧",
-	"vinyl-grain": "动态胶片颗粒 · 6 Pass",
-	"portrait-dual-lut": "人像分区调色 · 双 LUT",
-	"paradise-film": "磨砂胶片 · 10 Pass",
-	polarizer: "人像抠图 · 三重 LUT",
-	"vintage-detail": "复古细节增强 · 12 Pass",
-	"atmospheric-blur": "三重高斯柔焦 · 9 Pass",
-	"mask-invariant": "等价双 LUT · 1 Pass",
-	"mask-invariant-sharpen": "等价双 LUT · 2 Pass",
+	sharpen: "Sharpen - 2 Pass",
+	vignette: "Texture vignette - 3 Pass",
+	soften: "Soften - 2 Pass",
+	"detail-chain": "Detail enhance - 3–5 Pass",
+	"tiled-alpha": "LUT - alpha blend",
+	spring: "Soft glow - 4 Pass",
+	"edge-camera": "Edges and chromatic aberration - 7 Pass",
+	"edge-glow": "Edge soft glow - 11 Pass",
+	"edge-soft-light": "Edge soft glow - 12 Pass",
+	"film-soft-light": "Film soft glow - 17 Pass",
+	"paper-soft-light": "Paper texture soft glow - 1 Pass",
+	"steam-sequence": "Animated smoke - 89 frames",
+	"vinyl-grain": "Animated film grain - 6 Pass",
+	"portrait-dual-lut": "Portrait zone grading - dual LUT",
+	"paradise-film": "Matte film - 10 Pass",
+	polarizer: "Portrait cutout - triple LUT",
+	"vintage-detail": "Vintage detail enhance - 12 Pass",
+	"atmospheric-blur": "Triple Gaussian soft focus - 9 Pass",
+	"mask-invariant": "Equivalent dual LUT - 1 Pass",
+	"mask-invariant-sharpen": "Equivalent dual LUT - 2 Pass",
 };
 
 const MASK_LABELS = {
-	"qcut-v50-skin-v1": "双 LUT · ONNX v5.0 试验",
-	"qcut-coreml-skin-v1": "双 LUT · Core ML 试验",
-	"qcut-onnx-skin-v1": "双 LUT · ONNX 试验",
+	"qcut-v50-skin-v1": "Dual LUT - ONNX v5.0 trial",
+	"qcut-coreml-skin-v1": "Dual LUT - Core ML trial",
+	"qcut-onnx-skin-v1": "Dual LUT - ONNX trial",
 	"jianying-local-skin-v1": RENDERER_LABELS["skin-dual-lut"],
 };
 
@@ -59,6 +60,8 @@ function IndependentLutTile({
 	pending: boolean;
 	onApply: (card: JianyingFilterCatalogCard) => void;
 }) {
+	const showName = usePresetName();
+	const title = showName(card.title);
 	const rendererLabel = card.maskProvider
 		? MASK_LABELS[card.maskProvider]
 		: RENDERER_LABELS[card.independentKind ?? "lut"];
@@ -69,7 +72,7 @@ function IndependentLutTile({
 	return (
 		<button
 			type="button"
-			aria-label={`应用 ${card.title} Offcut ${card.independentKind === "cinematic-soft-glow" ? "CPU" : "Metal"}`}
+			aria-label={`Apply ${title} Offcut ${card.independentKind === "cinematic-soft-glow" ? "CPU" : "Metal"}`}
 			disabled={disabled}
 			className="min-w-0 overflow-hidden rounded-md border border-border text-left hover:border-primary disabled:opacity-50"
 			onClick={() => onApply(card)}
@@ -84,7 +87,7 @@ function IndependentLutTile({
 				{thumbnail.state === "ready" ? (
 					<img
 						src={thumbnail.url}
-						alt={card.title}
+						alt={title}
 						className="size-full object-cover"
 					/>
 				) : (
@@ -92,11 +95,11 @@ function IndependentLutTile({
 				)}
 			</div>
 			<div className="h-12 p-2 text-xs">
-				<div className="truncate" title={card.title}>
-					{card.title}
+				<div className="truncate" title={title}>
+					{title}
 				</div>
 				<div className="text-[10px] text-muted-foreground">
-					{pending ? "加载中…" : rendererLabel}
+					{pending ? "Loading…" : rendererLabel}
 				</div>
 			</div>
 		</button>
@@ -118,6 +121,7 @@ export function IndependentLutLibrary({
 	const [category, setCategory] = useState("");
 	const [page, setPage] = useState(0);
 	const [pending, setPending] = useState("");
+	const showName = usePresetName();
 	useEffect(
 		() =>
 			onBeautyRuntimeInstalled({
@@ -164,11 +168,11 @@ export function IndependentLutLibrary({
 			cards.filter(
 				(card) =>
 					(!category || card.categories.includes(category)) &&
-					`${card.title} ${card.resourceId}`
+					`${card.title} ${showName(card.title)} ${card.resourceId}`
 						.toLocaleLowerCase()
 						.includes(query.trim().toLocaleLowerCase())
 			),
-		[cards, category, query]
+		[cards, category, query, showName]
 	);
 	const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
 	const current = Math.min(page, pages - 1);
@@ -203,12 +207,14 @@ export function IndependentLutLibrary({
 		>
 			<div className="flex items-center justify-between text-xs">
 				<span role="status">
-					{loading ? "扫描本地滤镜…" : `本地滤镜 · ${cards.length}`}
+					{loading
+						? "Scanning local filters…"
+						: `Local filters - ${cards.length}`}
 				</span>
 				<button
 					type="button"
-					aria-label="刷新本地 LUT"
-					title="刷新本地 LUT"
+					aria-label="Refresh local LUTs"
+					title="Refresh local LUTs"
 					disabled={loading}
 					className="grid size-7 place-items-center"
 					onClick={() => setAttempt((value) => value + 1)}
@@ -234,8 +240,8 @@ export function IndependentLutLibrary({
 				<Search className="size-3.5 shrink-0" aria-hidden="true" />
 				<input
 					type="search"
-					aria-label="搜索 Offcut 本地 LUT"
-					placeholder="搜索滤镜"
+					aria-label="Search Offcut local LUTs"
+					placeholder="Search filters"
 					value={query}
 					onChange={(event) => {
 						setQuery(event.target.value);
@@ -245,7 +251,7 @@ export function IndependentLutLibrary({
 				/>
 			</div>
 			<select
-				aria-label="Offcut LUT 分类"
+				aria-label="Offcut LUT categories"
 				value={category}
 				onChange={(event) => {
 					setCategory(event.target.value);
@@ -253,21 +259,21 @@ export function IndependentLutLibrary({
 				}}
 				className="h-8 w-full rounded-md border border-border bg-background px-2 text-xs"
 			>
-				<option value="">全部分类</option>
+				<option value="">All categories</option>
 				{categories.map((name) => (
 					<option key={name} value={name}>
-						{name}
+						{showName(name)}
 					</option>
 				))}
 			</select>
 			{error && (
 				<p role="alert" className="break-words text-xs text-destructive">
-					{error}
+					{showName(error)}
 				</p>
 			)}
 			{!loading && !matches.length && (
 				<p className="py-4 text-center text-xs text-muted-foreground">
-					暂无匹配滤镜
+					No matching filters
 				</p>
 			)}
 			<div className="grid grid-cols-3 gap-2">
@@ -286,8 +292,8 @@ export function IndependentLutLibrary({
 			<div className="flex items-center justify-between text-xs">
 				<button
 					type="button"
-					aria-label="上一页 LUT"
-					title="上一页"
+					aria-label="Previous page of LUTs"
+					title="Previous page"
 					disabled={current === 0}
 					className="grid size-8 place-items-center disabled:opacity-30"
 					onClick={() => setPage(current - 1)}
@@ -302,8 +308,8 @@ export function IndependentLutLibrary({
 				</span>
 				<button
 					type="button"
-					aria-label="下一页 LUT"
-					title="下一页"
+					aria-label="Next page of LUTs"
+					title="Next page"
 					disabled={current + 1 >= pages}
 					className="grid size-8 place-items-center disabled:opacity-30"
 					onClick={() => setPage(current + 1)}

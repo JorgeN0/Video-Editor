@@ -105,12 +105,15 @@ export async function prepareIndependentPortraitExport({
 	if (
 		![width, height].every((value) => Number.isSafeInteger(value) && value > 0)
 	)
-		throw new Error("自研美颜导出需要有效的画面尺寸");
+		throw new Error("Offcut face retouch export needs a valid frame size");
 	const inspect = window.electronAPI?.beautyLab?.inspectIndependent;
-	if (!inspect) throw new Error("自研美颜需要 Offcut 桌面版");
+	if (!inspect)
+		throw new Error("Offcut face retouch requires the Offcut desktop app");
 	const status = await inspect();
 	if (!status.available)
-		throw new Error(`自研美颜引擎不可用：${status.message}`);
+		throw new Error(
+			`Offcut face retouch engine unavailable: ${status.message}`
+		);
 	for (const element of elements) {
 		const adjustments =
 			resolveMediaVisualProperties(element).portraitAdjustments;
@@ -126,10 +129,11 @@ export async function prepareIndependentPortraitExport({
 		) {
 			const reason =
 				status.bodyVideo !== true
-					? "当前引擎不支持视频美体序列"
-					: (bodyProfile?.message ?? "请配置 CoreML 视频序列运行环境");
+					? "The current engine does not support video body shaping sequences"
+					: (bodyProfile?.message ??
+						"Set up the CoreML video sequence runtime environment");
 			throw new Error(
-				`片段「${element.name}」的 CoreML 视频美体不可用：${reason}`
+				`CoreML video body shaping is unavailable for clip "${element.name}": ${reason}`
 			);
 		}
 		const processingSize = portraitProcessingSize({
@@ -141,7 +145,7 @@ export async function prepareIndependentPortraitExport({
 		});
 		if (!independentPortraitDimensionsValid(processingSize))
 			throw new Error(
-				`片段「${element.name}」无法使用自研美颜处理当前画面尺寸`
+				`Clip "${element.name}": Offcut face retouch cannot process the current frame size`
 			);
 		const converted = independentPortraitRequest({
 			adjustments,
@@ -149,7 +153,7 @@ export async function prepareIndependentPortraitExport({
 		});
 		if ("issue" in converted)
 			throw new Error(
-				`片段「${element.name}」${independentPortraitIssueMessage({
+				`Clip "${element.name}" ${independentPortraitIssueMessage({
 					issue: converted.issue,
 				})}`
 			);

@@ -53,7 +53,6 @@ import { useAppVersion } from "@/hooks/use-app-version";
 import { useJianyingDraftImport } from "@/hooks/import/use-jianying-draft-import";
 import { useProjectStore } from "@/stores/project-store";
 import type { CanvasSize } from "@/types/editor";
-import { LanguageSelector } from "@/components/language-selector";
 import { useTranslation } from "@/lib/i18n";
 
 export const Route = createLazyFileRoute("/projects")({
@@ -203,7 +202,6 @@ function ProjectsPage() {
 							v{appVersion}
 						</span>
 					)}
-					<LanguageSelector />
 					<div className="block md:hidden">
 						{isSelectionMode ? (
 							<div className="flex items-center gap-2">

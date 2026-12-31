@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 21692,
-			"checksumSha256": "dd3488a5a9c9a1fe6b697843a308b3269c3dc1ec09870b98120a7a9e067df0b5",
+			"byteSize": 20870,
+			"checksumSha256": "c6425755563f712b3d9cf80d7fb35c45434fe21ed892eb46b1751bd19e350a9c",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/comic@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2428,
-			"checksumSha256": "ffe1f6cb6409a6984d5ac91d41abe6a9c498160eb804eb484e0fcc7713e4ebec",
+			"byteSize": 2408,
+			"checksumSha256": "070f66c604953b41cd2a427da7340d385dacbfdd6e46e7e3e4de09cdb0450d41",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -52,26 +52,26 @@
 		},
 		"definition": {
 			"id": "drafts-comic",
-			"name": "草稿漫画",
+			"name": "DraftComic",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "comic",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"comic",
+				"Comic",
 				"漫画",
 				"综艺",
 				"爆炸",
 				"boom",
 				"drafts-comic",
-				"草稿漫画",
+				"DraftComic",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-comic",
 				"packageId": "text-mine-drafts",
@@ -104,8 +104,8 @@
 		"template": {
 			"id": "drafts-comic",
 			"type": "text",
-			"name": "草稿漫画",
-			"content": "草稿",
+			"name": "DraftComic",
+			"content": "Draft",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fafaf9",

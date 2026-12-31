@@ -18,8 +18,8 @@ function fakeCatalog(): JianyingFilterCatalogExport {
 		},
 		{
 			resourceId: "7100000000000000002",
-			title: "美颜",
-			categories: ["人像"],
+			title: "Face retouch",
+			categories: ["Portrait"],
 			requirements: ["face_detect", "skin_seg"],
 			sdkModel: "portrait-filter",
 			implementation: "face-ai" as const,

@@ -1,5 +1,5 @@
 export function createPersonCutoutAbortError() {
-	const error = new Error("人物抠像已取消");
+	const error = new Error("Portrait cutout canceled");
 	error.name = "AbortError";
 	return error;
 }

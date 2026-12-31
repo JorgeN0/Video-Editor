@@ -128,7 +128,9 @@ export async function applyJianyingTimelineEffects({
 
 	const api = window.electronAPI?.jianyingEffects;
 	if (!api) {
-		throw new Error("特效实验室导出仅在 Offcut 桌面版中可用。");
+		throw new Error(
+			"Effect Lab export is only available in the Offcut desktop app."
+		);
 	}
 
 	// Each pass consumes the previous pass's output so stacked effects compose
@@ -136,7 +138,7 @@ export async function applyJianyingTimelineEffects({
 	let currentPath = inputPath;
 	for (const [index, request] of requests.entries()) {
 		if (shouldCancel?.()) {
-			throw new Error("导出已取消。");
+			throw new Error("Export canceled.");
 		}
 		const result = await api.render({
 			...(request.backend ? { backend: request.backend } : {}),
@@ -158,7 +160,7 @@ export async function applyJianyingTimelineEffects({
 					((index + 1) / requests.length) *
 						(EFFECT_PROGRESS_END - EFFECT_PROGRESS_START)
 				),
-			`已用${request.backend === "independent" ? "Offcut 独立引擎" : "本机剪映引擎"}渲染 ${index + 1}/${requests.length} 个特效`
+			`Rendered ${index + 1}/${requests.length} effects with ${request.backend === "independent" ? "Offcut standalone engine" : "local JianYing engine"}`
 		);
 	}
 

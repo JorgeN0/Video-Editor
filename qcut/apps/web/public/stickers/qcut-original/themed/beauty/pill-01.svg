@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<rect x="52" y="166" width="408" height="180" rx="90" fill="#fff0f6" stroke="white" stroke-width="30"/><rect x="52" y="166" width="408" height="180" rx="90" fill="#fff0f6" stroke="#5a3448" stroke-width="12"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#5a3448" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">今日妆容</text>
+		<rect x="52" y="166" width="408" height="180" rx="90" fill="#fff0f6" stroke="white" stroke-width="30"/><rect x="52" y="166" width="408" height="180" rx="90" fill="#fff0f6" stroke="#5a3448" stroke-width="12"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#5a3448" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="46" font-weight="900">Today&apos;s look</text>
 		<path d="M 379 47 H 424 V 93 H 438 V 163 H 365 V 93 H 379 Z" fill="#9b5de5" stroke="white" stroke-width="12" stroke-linejoin="round"/>
 			<path d="M 383 47 L 420 16 V 47 Z" fill="#e76f9a"/>
 		<g fill="#9b5de5" stroke="white" stroke-width="7" stroke-linejoin="round">

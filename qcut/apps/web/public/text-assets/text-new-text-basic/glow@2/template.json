@@ -21,7 +21,7 @@
 	},
 	"definition": {
 		"id": "basic-glow",
-		"name": "基础文本发光",
+		"name": "Basic textGlow",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "glow",
@@ -29,19 +29,19 @@
 		"stylePresetId": "cyan-neon",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"glow",
+			"Glow",
 			"发光",
 			"霓虹",
 			"夜景",
 			"neon",
 			"basic-glow",
-			"基础文本发光",
+			"Basic textGlow",
 			"new-text"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-glow",
 			"packageId": "text-new-text-basic",
@@ -69,7 +69,7 @@
 	"template": {
 		"id": "basic-glow",
 		"type": "text",
-		"name": "基础文本发光",
+		"name": "Basic textGlow",
 		"content": "Default text",
 		"fontSize": 70,
 		"fontFamily": "Arial",

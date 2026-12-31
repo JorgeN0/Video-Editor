@@ -252,7 +252,8 @@ export function resolveEffectSupport({
 		return {
 			supported: false,
 			requiresAlgorithm: true,
-			unsupportedReason: "远程 AI 写真生成，不属于本机视频特效",
+			unsupportedReason:
+				"Remote AI portrait generation, not a local video effect",
 		};
 	}
 
@@ -260,14 +261,15 @@ export function resolveEffectSupport({
 		return {
 			supported: false,
 			requiresAlgorithm: true,
-			unsupportedReason: "特效包算法配置无法安全读取",
+			unsupportedReason:
+				"Could not safely read the effect package's algorithm configuration",
 		};
 	}
 	if (exactVerdict?.ok === false) {
 		return {
 			supported: false,
 			requiresAlgorithm,
-			unsupportedReason: "本机渲染验证未通过",
+			unsupportedReason: "Failed local render verification",
 		};
 	}
 	if (!requiresAlgorithm) return { supported: true, requiresAlgorithm: false };
@@ -290,7 +292,7 @@ export function resolveEffectSupport({
 		requiresAlgorithm: true,
 		unsupportedReason:
 			capabilities.length > 0
-				? `算法能力尚未验证：${capabilities.join("、")}`
-				: "该算法特效尚未通过隔离验证",
+				? `Algorithm capability not yet verified: ${capabilities.join(", ")}`
+				: "This algorithm effect has not yet passed isolated verification",
 	};
 }

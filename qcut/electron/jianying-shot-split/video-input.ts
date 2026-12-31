@@ -40,7 +40,9 @@ export function validateShotSplitSampling({
 	width = SHOT_SPLIT_DEFAULT_SAMPLING.width,
 }: Partial<JianyingShotSplitSampling>): JianyingShotSplitSampling {
 	if (!Number.isFinite(fps) || fps < MIN_FPS || fps > MAX_FPS) {
-		throw new Error(`采样帧率必须在 ${MIN_FPS}–${MAX_FPS} fps 之间`);
+		throw new Error(
+			`The sampling frame rate must be between ${MIN_FPS}–${MAX_FPS} fps`
+		);
 	}
 	for (const dimension of [width, height]) {
 		if (
@@ -49,7 +51,7 @@ export function validateShotSplitSampling({
 			dimension > MAX_DIMENSION
 		) {
 			throw new Error(
-				`采样尺寸必须是 ${MIN_DIMENSION}–${MAX_DIMENSION} 之间的整数`
+				`The sampling size must be an integer between ${MIN_DIMENSION}–${MAX_DIMENSION}`
 			);
 		}
 	}
@@ -64,11 +66,11 @@ export async function requireShotSplitSourceFile({
 	try {
 		await access(sourcePath);
 	} catch {
-		throw new Error(`镜头分割素材不存在: ${sourcePath}`);
+		throw new Error(`Shot split media does not exist: ${sourcePath}`);
 	}
 	const metadata = await stat(sourcePath);
 	if (!metadata.isFile() || metadata.size === 0) {
-		throw new Error("镜头分割素材不是可读取的本机视频");
+		throw new Error("The shot split media is not a readable local video");
 	}
 }
 
@@ -115,7 +117,9 @@ export async function probeShotSplitSource({
 		));
 	} catch (error) {
 		if (signal?.aborted) throw error;
-		throw new Error(`无法读取视频信息: ${probeFailureDetail({ error })}`);
+		throw new Error(
+			`Could not read video info: ${probeFailureDetail({ error })}`
+		);
 	}
 	const value = JSON.parse(stdout) as {
 		format?: { duration?: unknown };
@@ -129,14 +133,14 @@ export async function probeShotSplitSource({
 		(stream.width as number) <= 0 ||
 		(stream.height as number) <= 0
 	) {
-		throw new Error("视频没有可分析的画面流");
+		throw new Error("The video has no picture stream to analyze");
 	}
 	const durationSeconds = Number(value.format?.duration);
 	if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) {
-		throw new Error("无法读取视频时长");
+		throw new Error("Could not read video duration");
 	}
 	if (durationSeconds > MAX_SOURCE_DURATION_SECONDS) {
-		throw new Error("镜头分割单次最多处理 6 小时的视频");
+		throw new Error("Shot split can process up to 6 hours of video at a time");
 	}
 	return {
 		durationSeconds,

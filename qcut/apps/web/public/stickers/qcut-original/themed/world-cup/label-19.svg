@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#e5fff7" stroke="white" stroke-width="29" stroke-linejoin="round"/><path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#e5fff7" stroke="#173b35" stroke-width="10" stroke-linejoin="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#173b35" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">最后一攻</text>
+		<path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#e5fff7" stroke="white" stroke-width="29" stroke-linejoin="round"/><path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#e5fff7" stroke="#173b35" stroke-width="10" stroke-linejoin="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#173b35" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="50" font-weight="900">Final push</text>
 		<g transform="translate(346 62) rotate(198)">
 			<circle cx="48" cy="48" r="42" fill="white" stroke="#173b35" stroke-width="8"/>
 			<path d="M 48 25 L 67 39 L 60 62 H 36 L 29 39 Z M 29 39 L 11 35 M 67 39 L 84 35 M 36 62 L 25 80 M 60 62 L 71 80" fill="#2a9d8f" stroke="#173b35" stroke-width="6" stroke-linejoin="round"/>

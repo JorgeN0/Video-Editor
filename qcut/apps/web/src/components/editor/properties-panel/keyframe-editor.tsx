@@ -94,11 +94,11 @@ export interface KeyframeEditorProps {
 // ============================================================================
 
 const EASING_OPTIONS: { value: EasingType; label: string }[] = [
-	{ value: "linear", label: "线性" },
-	{ value: "easeIn", label: "缓入" },
-	{ value: "easeOut", label: "缓出" },
-	{ value: "easeInOut", label: "缓入缓出" },
-	{ value: "spring", label: "弹簧" },
+	{ value: "linear", label: "Linear" },
+	{ value: "easeIn", label: "Ease in" },
+	{ value: "easeOut", label: "Ease out" },
+	{ value: "easeInOut", label: "Ease in and out" },
+	{ value: "spring", label: "Spring" },
 ];
 
 // ============================================================================
@@ -148,15 +148,15 @@ function KeyframeDiamond({
 							}
 						}}
 						disabled={disabled}
-						aria-label={`第 ${keyframe.frame} 帧关键帧，按 Delete 删除`}
+						aria-label={`Keyframe at frame ${keyframe.frame}, press Delete to remove`}
 					/>
 				</TooltipTrigger>
 				<TooltipContent side="top" className="text-xs">
-					<div>帧 {keyframe.frame}</div>
+					<div>Frame {keyframe.frame}</div>
 					<div className="text-muted-foreground">
-						数值：{String(keyframe.value)}
+						Value: {String(keyframe.value)}
 					</div>
-					<div className="text-muted-foreground">缓动：{keyframe.easing}</div>
+					<div className="text-muted-foreground">Easing: {keyframe.easing}</div>
 				</TooltipContent>
 			</Tooltip>
 		</TooltipProvider>
@@ -234,7 +234,7 @@ function KeyframeEditPanel({
 		<div className="space-y-3 p-1">
 			<div className="grid grid-cols-2 gap-2">
 				<div>
-					<Label className="text-[10px] text-muted-foreground">帧</Label>
+					<Label className="text-[10px] text-muted-foreground">Frame</Label>
 					<Input
 						type="number"
 						value={localFrame}
@@ -246,7 +246,7 @@ function KeyframeEditPanel({
 					/>
 				</div>
 				<div>
-					<Label className="text-[10px] text-muted-foreground">数值</Label>
+					<Label className="text-[10px] text-muted-foreground">Value</Label>
 					{propType === "color" ? (
 						<div className="flex gap-1">
 							<input
@@ -279,7 +279,7 @@ function KeyframeEditPanel({
 			</div>
 
 			<div>
-				<Label className="text-[10px] text-muted-foreground">缓动</Label>
+				<Label className="text-[10px] text-muted-foreground">Easing</Label>
 				<Select
 					value={localEasing}
 					onValueChange={handleEasingChange}
@@ -307,7 +307,7 @@ function KeyframeEditPanel({
 				disabled={disabled}
 			>
 				<Trash2 className="w-3 h-3 mr-1" />
-				删除关键帧
+				Delete keyframe
 			</Button>
 		</div>
 	);
@@ -470,7 +470,7 @@ export function KeyframeEditor({
 					setIsExpanded(!isExpanded);
 				}}
 				aria-expanded={isExpanded}
-				aria-label={`${isExpanded ? "收起" : "展开"}${propLabel}关键帧`}
+				aria-label={`${isExpanded ? "Collapse" : "Expand"} ${propLabel} keyframes`}
 			>
 				<div className="flex items-center gap-2">
 					<ChevronDown
@@ -485,7 +485,7 @@ export function KeyframeEditor({
 						className="text-[10px] text-muted-foreground"
 						data-testid="keyframe-count"
 					>
-						（{keyframes.length} 个关键帧）
+						(keyframes: {keyframes.length})
 					</span>
 				</div>
 				<div className="flex items-center gap-2">
@@ -507,7 +507,7 @@ export function KeyframeEditor({
 									variant="outline"
 									size="icon"
 									className="h-5 w-5"
-									aria-label="在当前帧添加关键帧"
+									aria-label="Add keyframe at current frame"
 									data-testid="keyframe-add-current"
 									onClick={(e) => {
 										e.stopPropagation();
@@ -518,7 +518,7 @@ export function KeyframeEditor({
 									<Plus className="w-3 h-3" />
 								</Button>
 							</TooltipTrigger>
-							<TooltipContent>在当前帧添加关键帧</TooltipContent>
+							<TooltipContent>Add keyframe at current frame</TooltipContent>
 						</Tooltip>
 					</TooltipProvider>
 				</div>
@@ -548,7 +548,7 @@ export function KeyframeEditor({
 						}}
 						role="button"
 						tabIndex={disabled ? -1 : 0}
-						aria-label={`${propLabel}关键帧轨道，按 Enter 或空格在当前帧添加关键帧`}
+						aria-label={`${propLabel} keyframe track, press Enter or Space to add a keyframe at the current frame`}
 					>
 						{/* Playhead */}
 						<div
@@ -636,7 +636,7 @@ export function KeyframeEditor({
 					{/* Empty state */}
 					{keyframes.length === 0 && (
 						<div className="text-center text-[10px] text-muted-foreground py-2">
-							点击轨道或 + 按钮添加关键帧
+							Click the track or the + button to add a keyframe
 						</div>
 					)}
 				</div>

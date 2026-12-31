@@ -87,14 +87,14 @@ describe("Jianying manual retouch", () => {
 			parseJianyingPortraitRenderRequest({
 				request: requestForStrokes([strokes[0], strokes[0]]),
 			})
-		).toThrow("笔画参数无效");
+		).toThrow("stroke parameters");
 		expect(() =>
 			parseJianyingPortraitRenderRequest({
 				request: requestForStrokes([
 					{ ...strokes[0], points: [{ x: -0.1, y: 0.2 }, points[1]] },
 				]),
 			})
-		).toThrow("笔画坐标无效");
+		).toThrow("stroke coordinates");
 		expect(() =>
 			parseJianyingPortraitRenderRequest({
 				request: requestForStrokes([
@@ -104,7 +104,7 @@ describe("Jianying manual retouch", () => {
 					},
 				]),
 			})
-		).toThrow("笔画参数无效");
+		).toThrow("stroke parameters");
 	});
 
 	it("builds one deterministic native stage per manual tool", () => {

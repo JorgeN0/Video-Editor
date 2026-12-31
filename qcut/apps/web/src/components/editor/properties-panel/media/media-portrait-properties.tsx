@@ -1,3 +1,4 @@
+import { presetName } from "@/lib/i18n/preset-name";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { JIANYING_PORTRAIT_ADJUSTMENT_CATALOG } from "../../../../../../../electron/jianying-portrait-adjustment-runtime/catalog";
 import { useIndependentPortraitStatus } from "@/lib/portrait/use-independent-portrait-status";
@@ -145,7 +146,9 @@ export function MediaPortraitProperties({
 			const frame = captureJianyingPortraitDetectionFrame({ elementId });
 			if (!frame) {
 				throw new Error(
-					locale === "zh" ? "预览画面尚未就绪" : "The preview is not ready"
+					locale === "zh"
+						? "The preview is not ready yet"
+						: "The preview is not ready"
 				);
 			}
 			const next = await detectJianyingPortraitFaces({
@@ -172,12 +175,14 @@ export function MediaPortraitProperties({
 			if (rebound !== adjustments) onAdjustmentsChange(rebound);
 			if (next.faces.length === 0) {
 				setDetectionError(
-					locale === "zh" ? "画面中未识别到人脸" : "No faces in this frame"
+					locale === "zh"
+						? "No face detected in the frame"
+						: "No faces in this frame"
 				);
 			} else if (next.unmatchedPersonBindingIds.length > 0) {
 				setDetectionError(
 					locale === "zh"
-						? `有 ${next.unmatchedPersonBindingIds.length} 个已保存人物无法安全匹配，请重新选择`
+						? `Saved people that could not be safely matched: ${next.unmatchedPersonBindingIds.length}. Please select again`
 						: `${next.unmatchedPersonBindingIds.length} saved people could not be matched safely`
 				);
 			}
@@ -361,7 +366,9 @@ export function MediaPortraitProperties({
 		});
 		if (!hasPortraitPresetContent({ preset })) {
 			toast.error(
-				locale === "zh" ? "请先调整至少一个参数" : "Adjust a value first"
+				locale === "zh"
+					? "Adjust at least one setting first"
+					: "Adjust a value first"
 			);
 			return;
 		}
@@ -370,7 +377,7 @@ export function MediaPortraitProperties({
 		setPresets(next);
 		setSelectedPresetId(preset.id);
 		toast.success(
-			locale === "zh" ? `已保存 ${preset.name}` : `Saved ${preset.name}`
+			locale === "zh" ? `Saved ${preset.name}` : `Saved ${preset.name}`
 		);
 	};
 	const applySelectedPreset = () => {
@@ -390,7 +397,7 @@ export function MediaPortraitProperties({
 		}
 		onInteractionEnd();
 		toast.success(
-			locale === "zh" ? `已应用 ${preset.name}` : `Applied ${preset.name}`
+			locale === "zh" ? `Applied ${preset.name}` : `Applied ${preset.name}`
 		);
 	};
 	const renamePresetById = ({ id, name }: { id: string; name: string }) => {
@@ -410,12 +417,14 @@ export function MediaPortraitProperties({
 		});
 		persistPortraitPresets({ presets: next });
 		setPresets(next);
-		toast.success(locale === "zh" ? "已覆盖保存" : "Preset updated");
+		toast.success(locale === "zh" ? "Overwritten and saved" : "Preset updated");
 	};
 	const exportPresets = () => {
 		const scoped = presets.filter((preset) => preset.scope === presetScope);
 		if (scoped.length === 0) {
-			toast.error(locale === "zh" ? "当前没有可导出的预设" : "No presets yet");
+			toast.error(
+				locale === "zh" ? "There is no preset to export" : "No presets yet"
+			);
 			return;
 		}
 		const blob = new Blob([serializePortraitPresets({ presets: scoped })], {
@@ -438,11 +447,16 @@ export function MediaPortraitProperties({
 			setPresets(next);
 			toast.success(
 				locale === "zh"
-					? `已导入 ${imported.length} 个预设`
+					? `Imported presets: ${imported.length}`
 					: `Imported ${imported.length} presets`
 			);
 		} catch (cause) {
-			toast.error(cause instanceof Error ? cause.message : String(cause));
+			toast.error(
+				presetName({
+					name: cause instanceof Error ? cause.message : String(cause),
+					locale,
+				})
+			);
 		}
 	};
 	const deleteSelectedPreset = () => {
@@ -489,7 +503,7 @@ export function MediaPortraitProperties({
 				)}
 				<div className="flex items-center justify-between">
 					<PropertyItemLabel>
-						{locale === "zh" ? "美颜美体" : "Portrait and body"}
+						{locale === "zh" ? "Retouch" : "Portrait and body"}
 					</PropertyItemLabel>
 					<Switch
 						checked={adjustments.enabled}
@@ -497,10 +511,10 @@ export function MediaPortraitProperties({
 						aria-label={
 							independentEngine
 								? locale === "zh"
-									? "启用自研美颜美体"
+									? "Enable Offcut face retouch and body shaping"
 									: "Enable independent portrait retouch"
 								: locale === "zh"
-									? "启用原版美颜美体"
+									? "Enable original face retouch and body shaping"
 									: "Enable native portrait retouch"
 						}
 						onCheckedChange={(enabled) =>
@@ -539,16 +553,16 @@ export function MediaPortraitProperties({
 				>
 					<TabsList className="grid h-8 w-full grid-cols-4 gap-0.5 rounded-sm p-0.5">
 						<TabsTrigger value="face" className="px-1 text-[10px]">
-							{locale === "zh" ? "美颜" : "Retouch"}
+							{locale === "zh" ? "Face retouch" : "Retouch"}
 						</TabsTrigger>
 						<TabsTrigger value="body" className="px-1 text-[10px]">
-							{locale === "zh" ? "美体" : "Body"}
+							{locale === "zh" ? "Body shaping" : "Body"}
 						</TabsTrigger>
 						<TabsTrigger value="face-presets" className="px-1 text-[10px]">
-							{locale === "zh" ? "美颜预设" : "Face presets"}
+							{locale === "zh" ? "Face retouch presets" : "Face presets"}
 						</TabsTrigger>
 						<TabsTrigger value="body-presets" className="px-1 text-[10px]">
-							{locale === "zh" ? "美体预设" : "Body presets"}
+							{locale === "zh" ? "Body shaping presets" : "Body presets"}
 						</TabsTrigger>
 					</TabsList>
 					<TabsContent value="face" className="mt-4 space-y-4">
@@ -568,7 +582,7 @@ export function MediaPortraitProperties({
 						<div className="border-t border-border/70">
 							<PortraitCollapsibleGroup
 								active={faceSectionActivity.skin}
-								label={locale === "zh" ? "皮肤管理" : "Skin management"}
+								label={locale === "zh" ? "Skin care" : "Skin management"}
 								open={openFaceSections.skin}
 								onOpenChange={(open) =>
 									setFaceSectionOpen({ open, section: "skin" })
@@ -605,7 +619,7 @@ export function MediaPortraitProperties({
 							</PortraitCollapsibleGroup>
 							<PortraitCollapsibleGroup
 								active={faceSectionActivity["face-shape"]}
-								label={locale === "zh" ? "脸型" : "Face shape"}
+								label={locale === "zh" ? "Face shape" : "Face shape"}
 								open={openFaceSections["face-shape"]}
 								onOpenChange={(open) =>
 									setFaceSectionOpen({ open, section: "face-shape" })
@@ -616,7 +630,9 @@ export function MediaPortraitProperties({
 							</PortraitCollapsibleGroup>
 							<PortraitCollapsibleGroup
 								active={faceSectionActivity.features}
-								label={locale === "zh" ? "五官精修" : "Feature refinement"}
+								label={
+									locale === "zh" ? "Facial features" : "Feature refinement"
+								}
 								open={openFaceSections.features}
 								onOpenChange={(open) =>
 									setFaceSectionOpen({ open, section: "features" })
@@ -627,7 +643,7 @@ export function MediaPortraitProperties({
 							</PortraitCollapsibleGroup>
 							<PortraitCollapsibleGroup
 								active={faceSectionActivity.makeup}
-								label={locale === "zh" ? "美妆" : "Makeup"}
+								label={locale === "zh" ? "Makeup" : "Makeup"}
 								open={openFaceSections.makeup}
 								onOpenChange={(open) =>
 									setFaceSectionOpen({ open, section: "makeup" })
@@ -646,7 +662,7 @@ export function MediaPortraitProperties({
 							</PortraitCollapsibleGroup>
 							<PortraitCollapsibleGroup
 								active={faceSectionActivity.manual}
-								label={locale === "zh" ? "手动精修" : "Manual retouch"}
+								label={locale === "zh" ? "Manual retouch" : "Manual retouch"}
 								open={openFaceSections.manual}
 								onOpenChange={(open) =>
 									setFaceSectionOpen({ open, section: "manual" })
@@ -672,22 +688,22 @@ export function MediaPortraitProperties({
 							data-testid="portrait-body-scope"
 						>
 							<span className="text-muted-foreground">
-								{locale === "zh" ? "作用范围" : "Scope"}
+								{locale === "zh" ? "Scope" : "Scope"}
 							</span>
 							<span className="font-medium">
 								{independentEngine
 									? locale === "zh"
-										? "智能：首个检测人物；手动：指定区域"
+										? "Smart: first detected person; Manual: chosen area"
 										: "Smart: first detected person; manual: selected region"
 									: locale === "zh"
-										? "全部人物"
+										? "All people"
 										: "All people"}
 							</span>
 						</div>
 						<div className="border-t border-border/70">
 							<PortraitCollapsibleGroup
 								active={bodySectionActivity.smart}
-								label={locale === "zh" ? "智能美体" : "Smart body"}
+								label={locale === "zh" ? "Smart body shaping" : "Smart body"}
 								open={openBodySections.smart}
 								onOpenChange={(open) =>
 									setBodySectionOpen({ open, section: "smart" })
@@ -698,7 +714,7 @@ export function MediaPortraitProperties({
 							</PortraitCollapsibleGroup>
 							<PortraitCollapsibleGroup
 								active={bodySectionActivity.manual}
-								label={locale === "zh" ? "手动美体" : "Manual body"}
+								label={locale === "zh" ? "Manual body shaping" : "Manual body"}
 								open={openBodySections.manual}
 								onOpenChange={(open) =>
 									setBodySectionOpen({ open, section: "manual" })

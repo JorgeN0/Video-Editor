@@ -17,7 +17,7 @@ function tracks(): TimelineTrack[] {
 	return [
 		{
 			id: "fx",
-			name: "特效轨道",
+			name: "Effects track",
 			type: "effect",
 			elements: [
 				{
@@ -34,7 +34,7 @@ function tracks(): TimelineTrack[] {
 		},
 		{
 			id: "main",
-			name: "主轨道",
+			name: "Main track",
 			type: "media",
 			isMain: true,
 			elements: [

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9092,
-			"checksumSha256": "2829f7bde04750e76d7348c130971653da0aad9b2e2364281e3ed901b1b4d117",
+			"byteSize": 9800,
+			"checksumSha256": "573a2597658567b30572e21f6b5b56a36e002aea265a58ce48d1c1011779aaed",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-headline-template/label@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6431,
-			"checksumSha256": "53dff778e74f67ce5c93c05c78042ffec4fe293b505bec3ec1ac80a50b5defa6",
+			"byteSize": 6463,
+			"checksumSha256": "5e5f1e5757f9b0b7c375aa167d8d78386b32dd7365d7d69235235e1f0947c504",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,34 +44,35 @@
 		},
 		"definition": {
 			"id": "headline-template-label",
-			"name": "标题模板标签",
+			"name": "Title templatesTag",
 			"category": "headline-template",
 			"groupId": "templates",
 			"variantId": "label",
-			"content": "爆点标题",
+			"content": "Viral title",
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"headline-template",
-				"标题模板",
-				"标题",
-				"三段式标题",
-				"核心观点",
-				"爆点标题",
-				"结论先说",
+				"Title templates",
+				"Title",
+				"Three-part title",
+				"Core idea",
+				"Viral title",
+				"Conclusion first",
 				"headline",
+				"标题模板",
 				"结构",
 				"开头",
 				"label",
+				"Tag",
 				"标签",
 				"贴片",
 				"底板",
 				"badge",
 				"headline-template-label",
-				"标题模板标签",
+				"Title templatesTag",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-headline-template-label",
 				"packageId": "text-templates-headline-template",
@@ -102,8 +103,8 @@
 		"template": {
 			"id": "headline-template-label",
 			"type": "text",
-			"name": "标题模板标签",
-			"content": "爆点标题",
+			"name": "Title templatesTag",
+			"content": "Viral title",
 			"fontSize": 56,
 			"fontFamily": "Arial",
 			"color": "#020617",
@@ -147,34 +148,34 @@
 		},
 		"templatePack": {
 			"id": "pack-headline-template-label",
-			"name": "标题模板标签 pack",
+			"name": "Title templatesTag pack",
 			"category": "headline-template",
 			"copySlots": [
 				{
-					"defaultContent": "本期重点",
+					"defaultContent": "Key points today",
 					"elementIndex": 0,
 					"id": "kicker",
-					"label": "眉标题"
+					"label": "Eyebrow heading"
 				},
 				{
-					"defaultContent": "爆点标题",
+					"defaultContent": "Viral title",
 					"elementIndex": 1,
 					"id": "headline",
-					"label": "主标题"
+					"label": "Main title"
 				},
 				{
-					"defaultContent": "三句话讲清楚",
+					"defaultContent": "Explained in three lines",
 					"elementIndex": 2,
 					"id": "subhead",
-					"label": "副标题"
+					"label": "Subtitle"
 				}
 			],
 			"elements": [
 				{
 					"id": "headline-template-label",
 					"type": "text",
-					"name": "标题模板标签 Kicker",
-					"content": "本期重点",
+					"name": "Title templatesTag Kicker",
+					"content": "Key points today",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "#020617",
@@ -219,8 +220,8 @@
 				{
 					"id": "headline-template-label",
 					"type": "text",
-					"name": "标题模板标签 Headline",
-					"content": "爆点标题",
+					"name": "Title templatesTag Headline",
+					"content": "Viral title",
 					"fontSize": 56,
 					"fontFamily": "Arial",
 					"color": "#020617",
@@ -265,8 +266,8 @@
 				{
 					"id": "headline-template-label",
 					"type": "text",
-					"name": "标题模板标签 Subhead",
-					"content": "三句话讲清楚",
+					"name": "Title templatesTag Subhead",
+					"content": "Explained in three lines",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#020617",

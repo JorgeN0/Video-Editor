@@ -72,7 +72,7 @@ describe("Claude caption export", () => {
 		const tracks: TimelineTrack[] = [
 			{
 				id: "captions",
-				name: "字幕",
+				name: "Captions",
 				type: "captions",
 				elements: [
 					{

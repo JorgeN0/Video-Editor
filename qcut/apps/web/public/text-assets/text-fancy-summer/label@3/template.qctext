@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20552,
-			"checksumSha256": "e8502caa469d0f268196f3fc39bd8f416fb4a2fcee81cfa099a933e5d128563e",
+			"byteSize": 17178,
+			"checksumSha256": "0f779e1beaedaf0181618fe3b7a187fa2ec08fe4e7da581d204993c76f4b490b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-summer/label@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2437,
-			"checksumSha256": "d5bd5f58fec2ebd9d882fc500a8b5a48118c7112ad1da9a97a8ccee40281cb2f",
+			"byteSize": 2416,
+			"checksumSha256": "f9cee5dea0a47be4b402fed03c18bfca42c41727646ac540779607b4d8657411",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -53,26 +53,26 @@
 		},
 		"definition": {
 			"id": "summer-label",
-			"name": "夏日标签",
+			"name": "SummerTag",
 			"category": "summer",
 			"groupId": "fancy",
 			"variantId": "label",
-			"content": "夏日",
+			"content": "Summer",
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"summer",
-				"夏日",
+				"Summer",
 				"label",
+				"Tag",
 				"标签",
 				"贴片",
 				"底板",
 				"badge",
 				"summer-label",
-				"夏日标签",
+				"SummerTag",
 				"fancy"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-fancy-summer-label",
 				"packageId": "text-fancy-summer",
@@ -104,8 +104,8 @@
 		"template": {
 			"id": "summer-label",
 			"type": "text",
-			"name": "夏日标签",
-			"content": "夏日",
+			"name": "SummerTag",
+			"content": "Summer",
 			"fontSize": 56,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",

@@ -149,10 +149,10 @@ export function BeautyLabControls({
 	};
 	const detectLabel = detecting
 		? isZh
-			? "识别中"
+			? "Detecting"
 			: "Detecting faces"
 		: isZh
-			? "识别人脸"
+			? "Detect faces"
 			: "Detect faces";
 
 	return (
@@ -171,7 +171,7 @@ export function BeautyLabControls({
 			>
 				<TabsList
 					className="grid h-10 w-full min-w-0 grid-cols-4 gap-0.5 rounded-sm p-0.5"
-					aria-label={isZh ? "美颜实验室分组" : "Beauty Lab sections"}
+					aria-label={isZh ? "Face retouch Lab groups" : "Beauty Lab sections"}
 				>
 					{LAB_TABS.map((tab) => (
 						<TabsTrigger
@@ -186,7 +186,9 @@ export function BeautyLabControls({
 				</TabsList>
 				{status === null ? (
 					<p role="status" className="py-3 text-xs text-muted-foreground">
-						{isZh ? "正在加载美颜控件" : "Loading portrait controls"}
+						{isZh
+							? "Loading face retouch controls"
+							: "Loading portrait controls"}
 					</p>
 				) : null}
 				{status !== null &&
@@ -209,20 +211,20 @@ export function BeautyLabControls({
 						>
 							<SelectTrigger
 								className="h-8 min-w-0 flex-1 text-xs"
-								aria-label={isZh ? "人脸选择" : "Face target"}
+								aria-label={isZh ? "Face selection" : "Face target"}
 							>
 								<SelectValue />
 							</SelectTrigger>
 							<SelectContent className="z-[1100]">
 								<SelectItem value="all">
-									{isZh ? "全部人脸" : "All faces"}
+									{isZh ? "All faces" : "All faces"}
 								</SelectItem>
 								{selectableFaces.map((face, index) => (
 									<SelectItem
 										key={face.personBindingId}
 										value={`person-${face.personBindingId}`}
 									>
-										{`${isZh ? "人脸" : "Face"} ${index + 1}`}
+										{`${isZh ? "Face" : "Face"} ${index + 1}`}
 									</SelectItem>
 								))}
 							</SelectContent>
@@ -279,7 +281,7 @@ export function BeautyLabControls({
 							))}
 							<PortraitCollapsibleGroup
 								active={Object.keys(scopedAdjustments.makeup ?? {}).length > 0}
-								label={isZh ? "美妆" : "Makeup"}
+								label={isZh ? "Makeup" : "Makeup"}
 								open={openGroups.makeup}
 								onOpenChange={(open) => {
 									commitFocusedControl();
@@ -310,11 +312,11 @@ export function BeautyLabControls({
 					{status !== null ? (
 						<>
 							<p className="pb-2 text-[11px] text-muted-foreground">
-								{isZh ? "全部人物" : "All people"}
+								{isZh ? "All people" : "All people"}
 							</p>
 							<PortraitCollapsibleGroup
 								active={sectionActive({ section: "body" })}
-								label={isZh ? "智能美体" : "Smart body"}
+								label={isZh ? "Smart body shaping" : "Smart body"}
 								open={openGroups.body}
 								onOpenChange={(open) => {
 									commitFocusedControl();

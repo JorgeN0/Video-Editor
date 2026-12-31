@@ -51,11 +51,11 @@ describe("generated mask attachment", () => {
 				sourceMediaId: "person-alpha",
 				type: "person",
 				source: "qcut-person-matting",
-				name: "人物抠像",
+				name: "Portrait cutout",
 			})
 		).toBe(false);
 		expect(toastInfo).toHaveBeenCalledWith(
-			"人物抠像结果已添加到素材库，但尚未选择时间线片段"
+			"The person cutout result was added to the media library, but no timeline clip is selected"
 		);
 	});
 
@@ -162,7 +162,7 @@ describe("generated mask attachment", () => {
 				sourceMediaId: "person-alpha",
 				type: "person",
 				source,
-				name: "人物抠像",
+				name: "Portrait cutout",
 			})
 		).toBe(true);
 		expect(useMaskEditorStore.getState()).toMatchObject({

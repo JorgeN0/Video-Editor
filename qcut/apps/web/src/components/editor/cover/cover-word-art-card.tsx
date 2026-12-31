@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { ImageOff } from "lucide-react";
 import type { JianyingTextStyleLabStyleSummary } from "@/types/electron";
 import { useStyleCover } from "../media-panel/views/text-style-lab/jianying-text-style-lab";
@@ -17,17 +18,18 @@ export function CoverWordArtCard({
 	onApply: () => void;
 }) {
 	const cover = useStyleCover({ style });
-	const title = style.title ?? style.resourceId;
+	const showName = usePresetName();
+	const title = showName(style.title ?? style.resourceId);
 	const mode = style.runtimeReference
 		? zh
-			? "本机原版渲染"
+			? "Local original rendering"
 			: "Native runtime"
 		: style.approximation
 			? zh
-				? "静态近似"
+				? "Static approximation"
 				: "Static approximation"
 			: zh
-				? "仅参考"
+				? "Reference only"
 				: "Preview only";
 	return (
 		<button

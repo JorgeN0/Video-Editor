@@ -48,7 +48,7 @@ const CONTROLS = [
 	["SlimArm", "瘦手臂"],
 	["OrthoShoulder", "直角肩"],
 	["WidenShoulderTest", "宽肩"],
-	["SlimBody", "瘦身"],
+	["SlimBody", "Slim body"],
 	["SlimWaist", "瘦腰"],
 	["StretchLeg", "长腿"],
 	["SlimBreast", "胸型"],
@@ -70,7 +70,7 @@ async function setNumber({
 	label: string;
 	value: number;
 }) {
-	const input = container.getByLabel(`${label}数值`, { exact: true });
+	const input = container.getByLabel(`${label} value`, { exact: true });
 	await expect(input).toBeEnabled();
 	await input.fill(String(value));
 	await input.press("Tab");
@@ -171,16 +171,20 @@ test("ten independent smart body sliders and manual tools reach 1080p preview an
 	);
 	await page
 		.getByTestId("media-properties")
-		.getByRole("tab", { name: "美颜美体", exact: true })
+		.getByRole("tab", { name: "Retouch", exact: true })
 		.click();
 	const panel = page.getByTestId("jianying-portrait-adjustments");
-	await panel.getByRole("combobox", { name: "美颜处理引擎" }).click();
-	await page.getByRole("option", { name: "自研", exact: true }).click();
-	const toggle = panel.getByRole("switch", { name: "启用自研美颜美体" });
+	await panel
+		.getByRole("combobox", { name: "Face retouch processing engine" })
+		.click();
+	await page.getByRole("option", { name: "Offcut", exact: true }).click();
+	const toggle = panel.getByRole("switch", {
+		name: "Enable Offcut face retouch and body shaping",
+	});
 	await expect(toggle).toBeEnabled({ timeout: 60_000 });
 	if ((await toggle.getAttribute("aria-checked")) !== "true")
 		await toggle.click();
-	await panel.getByRole("tab", { name: "美体", exact: true }).click();
+	await panel.getByRole("tab", { name: "Body shaping", exact: true }).click();
 	await expect(panel.getByTestId("portrait-body-scope")).toContainText(
 		"首个检测人物"
 	);
@@ -204,19 +208,25 @@ test("ten independent smart body sliders and manual tools reach 1080p preview an
 		path: path.join(output, "01-smart-controls.png"),
 		animations: "disabled",
 	});
-	await panel.getByRole("button", { name: "手动美体", exact: true }).click();
+	await panel
+		.getByRole("button", { name: "Manual body shaping", exact: true })
+		.click();
 	const manual = panel.getByTestId("portrait-manual-body-controls");
-	await setNumber({ container: manual, label: "强度", value: 12 });
-	await manual.getByRole("button", { name: "瘦身瘦腿", exact: true }).click();
-	await setNumber({ container: manual, label: "强度", value: 16 });
-	await manual.getByRole("button", { name: "放大缩小", exact: true }).click();
+	await setNumber({ container: manual, label: "Intensity", value: 12 });
+	await manual
+		.getByRole("button", { name: "Slim body and legs", exact: true })
+		.click();
+	await setNumber({ container: manual, label: "Intensity", value: 16 });
+	await manual
+		.getByRole("button", { name: "Pulse scale", exact: true })
+		.click();
 	const canvas = page
 		.locator(`[data-preview-element-id="${elementId}"]`)
 		.getByTestId("color-preview-canvas");
 	const before = Number(
 		(await canvas.getAttribute("data-rendered-frame-count")) ?? 0
 	);
-	await setNumber({ container: manual, label: "强度", value: 8 });
+	await setNumber({ container: manual, label: "Intensity", value: 8 });
 	const adjustments = await readBodyPortraitAdjustments({ page, elementId });
 	expect(adjustments).toMatchObject({
 		enabled: true,

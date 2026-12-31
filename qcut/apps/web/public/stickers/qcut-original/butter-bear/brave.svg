@@ -31,8 +31,8 @@
 			<path d="M 256 314 L 341 344 V 390 C 341 437 304 465 256 481 C 208 465 171 437 171 390 V 344 Z" fill="#f2a93b" stroke="#674a23" stroke-width="10" stroke-linejoin="round"/>
 			<path d="M 256 347 V 446 M 206 389 H 306" stroke="white" stroke-width="12" stroke-linecap="round"/>
 		<g transform="rotate(-4 256 82)">
-		<rect x="162" y="28" width="188" height="78" rx="34" fill="white" stroke="#674a23" stroke-width="9"/>
-		<text x="256" y="80" text-anchor="middle" fill="#f2a93b" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="34" font-weight="800">勇敢一点</text>
+		<rect x="128.5" y="28" width="255" height="78" rx="34" fill="white" stroke="#674a23" stroke-width="9"/>
+		<text x="256" y="80" text-anchor="middle" fill="#f2a93b" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="40" font-weight="800">Be brave</text>
 	</g>
 	</g>
 </svg>

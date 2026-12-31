@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<g transform="rotate(-7 256 256)"><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="white" stroke-width="28"/><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="#f4a261" stroke-width="14" stroke-dasharray="25 13"/><rect x="91" y="162" width="330" height="188" rx="28" fill="#e5fff7" stroke="#173b35" stroke-width="8"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#173b35" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">熬夜也值</text></g>
+		<g transform="rotate(-7 256 256)"><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="white" stroke-width="28"/><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="#f4a261" stroke-width="14" stroke-dasharray="25 13"/><rect x="91" y="162" width="330" height="188" rx="28" fill="#e5fff7" stroke="#173b35" stroke-width="8"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#173b35" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="30" font-weight="900">Worth staying up</text></g>
 		<g transform="translate(74 62) rotate(473)">
 			<circle cx="48" cy="48" r="42" fill="white" stroke="#173b35" stroke-width="8"/>
 			<path d="M 48 25 L 67 39 L 60 62 H 36 L 29 39 Z M 29 39 L 11 35 M 67 39 L 84 35 M 36 62 L 25 80 M 60 62 L 71 80" fill="#2a9d8f" stroke="#173b35" stroke-width="6" stroke-linejoin="round"/>

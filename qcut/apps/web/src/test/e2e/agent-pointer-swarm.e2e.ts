@@ -105,7 +105,7 @@ test("named pointers move together and independently edit the timeline", async (
 	const drag = await cli(
 		"editor:pointer:drag",
 		"--pointer-id",
-		"素材",
+		"Media",
 		"--from-x",
 		String(from.x),
 		"--from-y",
@@ -124,7 +124,7 @@ test("named pointers move together and independently edit the timeline", async (
 	const afterDrop = await readTimeline(page);
 	expect(afterDrop.mediaElements).toBe(1);
 	expect(editorData(drag)).toMatchObject({
-		pointerId: "素材",
+		pointerId: "Media",
 		dnd: { intercepted: true, backend: "cdp-dispatch-drag-event" },
 	});
 	await expect.poll(positions).toEqual({ ...destinations, "素材": to });

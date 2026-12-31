@@ -102,7 +102,7 @@ export class ExportEngineMuxer extends ExportEngine {
 				!isJianyingTimelineRendererAvailable()
 			) {
 				throw new Error(
-					"本机剪映转场需要 Offcut 桌面版的剪映引擎；当前环境无法渲染这些转场，已中止导出以避免静默硬切。"
+					"Local JianYing transitions need the JianYing engine in the Offcut desktop app. They cannot be rendered in this environment, so export was stopped to avoid silent hard cuts."
 				);
 			}
 
@@ -291,7 +291,7 @@ export class ExportEngineMuxer extends ExportEngine {
 				progressCallback?.(
 					progress,
 					independentPortrait.clips > 0
-						? `Encoding frame ${frame + 1}/${totalFrames} · 自研美颜逐帧处理，已缓存的帧直接复用`
+						? `Encoding frame ${frame + 1}/${totalFrames} - Offcut face retouch processes frame by frame and reuses cached frames`
 						: `Encoding frame ${frame + 1}/${totalFrames}`
 				);
 				reportExportFrameProgress({
@@ -328,7 +328,10 @@ export class ExportEngineMuxer extends ExportEngine {
 				if (this.isExportCancelled()) {
 					throw new Error("Export cancelled by user");
 				}
-				progressCallback?.(97, "正在用本机剪映引擎渲染转场…");
+				progressCallback?.(
+					97,
+					"Rendering transitions with the local JianYing engine…"
+				);
 				blob = await exportProfiler.time("jianying-transition-pass", () =>
 					applyJianyingTransitionsToRenderedVideo({
 						blob,

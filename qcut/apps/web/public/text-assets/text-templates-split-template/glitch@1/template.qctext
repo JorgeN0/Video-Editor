@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 10796,
-			"checksumSha256": "f22274b9908be0dc3a0b7c69160efe13513d8829a89a4b2aa3c01f90a7bbf676",
+			"byteSize": 9214,
+			"checksumSha256": "8bd6e46c147c68b9233a8535f109140b72152e0bfb449bba8087312bd0027880",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/glitch@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6356,
-			"checksumSha256": "2c66d8159a1fcd836074b8651e1f8481e6c85f6d1a545bd3597c62f514040a8e",
+			"byteSize": 6444,
+			"checksumSha256": "9254aee71642a6b2f91e7ded9e49e3478822f28a246ed119e462af97a69f5b19",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,34 +50,35 @@
 		},
 		"definition": {
 			"id": "split-template-glitch",
-			"name": "分屏模板故障",
+			"name": "Split screen templatesGlitch",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "glitch",
-			"content": "方案 A",
+			"content": "Option A",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"glitch",
+				"Glitch",
 				"故障",
 				"赛博",
 				"抖动",
 				"cyber",
 				"split-template-glitch",
-				"分屏模板故障",
+				"Split screen templatesGlitch",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-split-template-glitch",
 				"packageId": "text-templates-split-template",
@@ -110,8 +111,8 @@
 		"template": {
 			"id": "split-template-glitch",
 			"type": "text",
-			"name": "分屏模板故障",
-			"content": "方案 A",
+			"name": "Split screen templatesGlitch",
+			"content": "Option A",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#eff6ff",
@@ -155,28 +156,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-glitch",
-			"name": "分屏模板故障 pack",
+			"name": "Split screen templatesGlitch pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-glitch",
 					"type": "text",
-					"name": "分屏模板故障 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesGlitch Left Label",
+					"content": "Before",
 					"fontSize": 68,
 					"fontFamily": "Arial",
 					"color": "#eff6ff",
@@ -221,8 +222,8 @@
 				{
 					"id": "split-template-glitch",
 					"type": "text",
-					"name": "分屏模板故障 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesGlitch Right Label",
+					"content": "After",
 					"fontSize": 68,
 					"fontFamily": "Arial",
 					"color": "#fb7185",
@@ -267,7 +268,7 @@
 				{
 					"id": "split-template-glitch",
 					"type": "text",
-					"name": "分屏模板故障 Center Divider",
+					"name": "Split screen templatesGlitch Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",

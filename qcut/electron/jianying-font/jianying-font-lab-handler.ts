@@ -53,18 +53,18 @@ function assertTrustedMainFrame({
 		event.senderFrame === null ||
 		event.senderFrame !== mainWindow.webContents.mainFrame
 	) {
-		throw new Error("字体实验室拒绝了非主窗口请求");
+		throw new Error("Font Lab rejected a request from a non-main window");
 	}
 }
 
 function parseListRequest({ request }: { request: unknown }) {
 	if (request === undefined) return {} satisfies JianyingFontLabListRequest;
 	if (!request || typeof request !== "object") {
-		throw new Error("字体实验室列表请求无效");
+		throw new Error("Invalid Font Lab list request");
 	}
 	const refresh = "refresh" in request ? request.refresh : undefined;
 	if (refresh !== undefined && typeof refresh !== "boolean") {
-		throw new Error("字体实验室 refresh 参数无效");
+		throw new Error("Invalid Font Lab refresh parameter");
 	}
 	return refresh === undefined
 		? ({} satisfies JianyingFontLabListRequest)
@@ -73,11 +73,11 @@ function parseListRequest({ request }: { request: unknown }) {
 
 function parseFontIdRequest({ request }: { request: unknown }) {
 	if (!request || typeof request !== "object" || !("fontId" in request)) {
-		throw new Error("字体实验室请求缺少字体 ID");
+		throw new Error("Font Lab request is missing a font ID");
 	}
 	const fontId = request.fontId;
 	if (typeof fontId !== "string" || !isValidJianyingFontId({ fontId })) {
-		throw new Error("字体实验室字体 ID 无效");
+		throw new Error("Invalid Font Lab font ID");
 	}
 	return fontId;
 }
@@ -85,7 +85,7 @@ function parseFontIdRequest({ request }: { request: unknown }) {
 function parseInspectRequest({ request }: { request: unknown }) {
 	const fontId = parseFontIdRequest({ request });
 	if (!(request && typeof request === "object" && "text" in request)) {
-		throw new Error("字体实验室检查请求缺少文字");
+		throw new Error("Font Lab check request is missing text");
 	}
 	const text = request.text;
 	if (
@@ -93,7 +93,7 @@ function parseInspectRequest({ request }: { request: unknown }) {
 		text.length === 0 ||
 		text.length > MAXIMUM_INSPECTION_TEXT_LENGTH
 	) {
-		throw new Error("字体实验室检查文字长度无效");
+		throw new Error("Invalid text length for Font Lab check");
 	}
 	return { fontId, text } satisfies JianyingFontLabInspectRequest;
 }
@@ -108,7 +108,8 @@ function requireCatalogEntry({
 	const entry = catalog.entries.find(
 		(candidate) => candidate.fontId === fontId
 	);
-	if (!entry) throw new Error("本机剪映缓存中没有找到该字体");
+	if (!entry)
+		throw new Error("This font was not found in the local JianYing cache");
 	return entry;
 }
 

@@ -21,7 +21,7 @@
 	},
 	"definition": {
 		"id": "basic-sticker",
-		"name": "基础文本贴纸",
+		"name": "Basic textStickers",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "sticker",
@@ -29,18 +29,18 @@
 		"stylePresetId": "rounded-label",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"sticker",
+			"Stickers",
 			"贴纸",
 			"白边",
 			"可爱",
 			"basic-sticker",
-			"基础文本贴纸",
+			"Basic textStickers",
 			"new-text"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-new-text-basic-sticker",
 			"packageId": "text-new-text-basic",
@@ -52,7 +52,7 @@
 		"catalogVisible": true,
 		"overrides": {
 			"fontSize": 66,
-			"color": "#111827",
+			"color": "#ffffff",
 			"fontWeight": "bold",
 			"strokeColor": "#ffffff",
 			"strokeWidth": 7,
@@ -73,11 +73,11 @@
 	"template": {
 		"id": "basic-sticker",
 		"type": "text",
-		"name": "基础文本贴纸",
+		"name": "Basic textStickers",
 		"content": "Default text",
 		"fontSize": 66,
 		"fontFamily": "Arial",
-		"color": "#111827",
+		"color": "#ffffff",
 		"backgroundColor": "transparent",
 		"textAlign": "center",
 		"fontWeight": "bold",

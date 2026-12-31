@@ -39,7 +39,7 @@ export async function independentEditorStatus(): Promise<JianyingEffectRuntimeSt
 		availableCount,
 		effects,
 		categories,
-		message: `Offcut 独立渲染 · ${availableCount} 款可用`,
+		message: `Offcut standalone rendering - ${availableCount} available`,
 	};
 }
 

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20728,
-			"checksumSha256": "b91a5b25df1d6af263ad4e5e617baf7bafd9cedcffc280981a8e130ad2bc3a0d",
+			"byteSize": 17178,
+			"checksumSha256": "0f779e1beaedaf0181618fe3b7a187fa2ec08fe4e7da581d204993c76f4b490b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/soft-card@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2433,
-			"checksumSha256": "4baca472cccec6da978a143f97d7c59799ec858aa464a0b9c77ad7c0d0cdcf42",
+			"byteSize": 2415,
+			"checksumSha256": "96e7c60a9aca7bc8954e78deb1c5d8d7dedd19b2173508de9d79fcb2fe29e7db",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,7 +44,7 @@
 		},
 		"definition": {
 			"id": "basic-soft-card",
-			"name": "基础文本柔卡",
+			"name": "Basic textSoft card",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "soft-card",
@@ -52,20 +52,19 @@
 			"stylePresetId": "highlight",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"soft-card",
-				"柔卡",
+				"Soft card",
 				"柔和",
 				"卡片",
 				"清新",
 				"soft",
 				"basic-soft-card",
-				"基础文本柔卡",
+				"Basic textSoft card",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-new-text-basic-soft-card",
 				"packageId": "text-new-text-basic",
@@ -97,7 +96,7 @@
 		"template": {
 			"id": "basic-soft-card",
 			"type": "text",
-			"name": "基础文本柔卡",
+			"name": "Basic textSoft card",
 			"content": "Default text",
 			"fontSize": 60,
 			"fontFamily": "Arial",

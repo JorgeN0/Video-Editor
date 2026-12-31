@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
 import type { AppLocale } from "@/lib/i18n/translations";
 
 interface LocaleState {
@@ -7,29 +6,14 @@ interface LocaleState {
 	setLocale: ({ locale }: { locale: AppLocale }) => void;
 }
 
-/** Follows the computer's language until the user picks one in the app. */
-export function getStartingLocale({
-	language = navigator.language,
-}: {
-	language?: string;
-} = {}): AppLocale {
-	return language?.toLowerCase().startsWith("zh") ? "zh" : "en";
+/** The app is in English on every computer; only tests set another language. */
+export const useLocaleStore = create<LocaleState>()((set) => ({
+	locale: "en",
+	setLocale: ({ locale }) => set({ locale }),
+}));
+
+// Expose for E2E fixtures, which pin the UI language per test. The desktop
+// process reads preset names through this store too, and has no window.
+if (typeof window !== "undefined") {
+	(window as any).__localeStore = useLocaleStore;
 }
-
-export const useLocaleStore = create<LocaleState>()(
-	persist(
-		(set) => ({
-			locale: getStartingLocale(),
-			setLocale: ({ locale }) => set({ locale }),
-		}),
-		{
-			name: "qcut-interface-language",
-			storage: createJSONStorage(() => localStorage),
-			partialize: ({ locale }) => ({ locale }),
-			version: 1,
-		}
-	)
-);
-
-// Expose for E2E fixtures, which pin the UI language per test.
-(window as any).__localeStore = useLocaleStore;

@@ -14,7 +14,7 @@ import {
 import type { ColorSettingsEditorBindings } from "./color-properties-types";
 
 const COLOR_SPACES: Array<{ value: ColorSpace; label: string }> = [
-	{ value: "auto", label: "自动" },
+	{ value: "auto", label: "Auto" },
 	{ value: "srgb", label: "sRGB" },
 	{ value: "rec709", label: "Rec.709" },
 	{ value: "display-p3", label: "Display P3" },
@@ -66,7 +66,7 @@ export function ColorManagementSettingsPanel({
 		onSettingsChange({ ...settings, management });
 	return (
 		<ColorModuleSection
-			title="色彩管理"
+			title="Color management"
 			enabled={settings.management.enabled}
 			onEnabledChange={(enabled) => update({ ...settings.management, enabled })}
 			onReset={() =>
@@ -78,7 +78,7 @@ export function ColorManagementSettingsPanel({
 			testId="color-module-management"
 		>
 			<SelectRow
-				label="输入色彩空间"
+				label="Input color space"
 				value={settings.management.inputSpace}
 				options={COLOR_SPACES}
 				onChange={(inputSpace) =>
@@ -89,7 +89,7 @@ export function ColorManagementSettingsPanel({
 				}
 			/>
 			<SelectRow
-				label="工作色彩空间"
+				label="Working color space"
 				value={settings.management.workingSpace}
 				options={[
 					{ value: "rec709-linear", label: "Rec.709 Linear" },
@@ -103,7 +103,7 @@ export function ColorManagementSettingsPanel({
 				}
 			/>
 			<SelectRow
-				label="输出色彩空间"
+				label="Output color space"
 				value={settings.management.outputSpace}
 				options={COLOR_SPACES.filter(
 					(space) => !["auto", "logc3", "slog3", "vlog"].includes(space.value)
@@ -116,10 +116,10 @@ export function ColorManagementSettingsPanel({
 				}
 			/>
 			<SelectRow
-				label="色调映射"
+				label="Tone mapping"
 				value={settings.management.toneMapping}
 				options={[
-					{ value: "none", label: "无" },
+					{ value: "none", label: "None" },
 					{ value: "aces", label: "ACES" },
 					{ value: "hable", label: "Hable" },
 					{ value: "reinhard", label: "Reinhard" },
@@ -132,7 +132,7 @@ export function ColorManagementSettingsPanel({
 				}
 			/>
 			<ColorNumberControl
-				label="峰值亮度"
+				label="Peak brightness"
 				value={settings.management.peakNits}
 				min={100}
 				max={4000}

@@ -182,6 +182,6 @@ describe("Jianying motion tracking client", () => {
 				sourcePath: "/tmp/source.mp4",
 				taskId: "task",
 			})
-		).toThrow("暂不支持带定格");
+		).toThrow("does not support clips with freeze frames");
 	});
 });

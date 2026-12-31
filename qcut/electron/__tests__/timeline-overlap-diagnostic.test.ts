@@ -35,7 +35,7 @@ function timelineWith({
 }): ClaudeTimeline {
 	return {
 		tracks: [
-			{ id: "track-1", index: 0, name: "主轨道", type: "media", elements },
+			{ id: "track-1", index: 0, name: "Main track", type: "media", elements },
 		],
 	} as unknown as ClaudeTimeline;
 }
@@ -63,7 +63,7 @@ describe("findTimelineOverlaps", () => {
 		expect(overlaps).toHaveLength(1);
 		expect(overlaps[0]).toMatchObject({
 			trackId: "track-1",
-			trackName: "主轨道",
+			trackName: "Main track",
 			elementName: "clip-b.mp4",
 			overlapsElementName: "clip-a.mp4",
 			overlapSeconds: 6,

@@ -21,33 +21,34 @@
 	},
 	"definition": {
 		"id": "quote-template-sticker",
-		"name": "引用模板贴纸",
+		"name": "Quote templatesStickers",
 		"category": "quote-template",
 		"groupId": "templates",
 		"variantId": "sticker",
-		"content": "观点引用",
+		"content": "Quoted opinion",
 		"stylePresetId": "rounded-label",
 		"keywords": [
 			"quote-template",
-			"引用模板",
-			"引用",
-			"金句摘录",
-			"用户原话",
-			"一句话总结",
-			"观点引用",
+			"Quote templates",
+			"Quote",
+			"Memorable quote",
+			"In the user's words",
+			"One-line summary",
+			"Quoted opinion",
 			"quote",
+			"引用模板",
 			"金句",
 			"摘录",
 			"sticker",
+			"Stickers",
 			"贴纸",
 			"白边",
 			"可爱",
 			"quote-template-sticker",
-			"引用模板贴纸",
+			"Quote templatesStickers",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-templates-quote-template-sticker",
 			"packageId": "text-templates-quote-template",
@@ -80,8 +81,8 @@
 	"template": {
 		"id": "quote-template-sticker",
 		"type": "text",
-		"name": "引用模板贴纸",
-		"content": "观点引用",
+		"name": "Quote templatesStickers",
+		"content": "Quoted opinion",
 		"fontSize": 66,
 		"fontFamily": "Arial",
 		"color": "#c2410c",
@@ -125,27 +126,27 @@
 	},
 	"templatePack": {
 		"id": "pack-quote-template-sticker",
-		"name": "引用模板贴纸 pack",
+		"name": "Quote templatesStickers pack",
 		"category": "quote-template",
 		"copySlots": [
 			{
-				"defaultContent": "观点引用",
+				"defaultContent": "Quoted opinion",
 				"elementIndex": 1,
 				"id": "quote",
-				"label": "引用正文"
+				"label": "Quote text"
 			},
 			{
-				"defaultContent": "— 观点摘录",
+				"defaultContent": "— Key quotes",
 				"elementIndex": 2,
 				"id": "attribution",
-				"label": "出处"
+				"label": "Source"
 			}
 		],
 		"elements": [
 			{
 				"id": "quote-template-sticker",
 				"type": "text",
-				"name": "引用模板贴纸 Quote Mark",
+				"name": "Quote templatesStickers Quote Mark",
 				"content": "“",
 				"fontSize": 92,
 				"fontFamily": "Arial",
@@ -191,8 +192,8 @@
 			{
 				"id": "quote-template-sticker",
 				"type": "text",
-				"name": "引用模板贴纸 Quote",
-				"content": "观点引用",
+				"name": "Quote templatesStickers Quote",
+				"content": "Quoted opinion",
 				"fontSize": 58,
 				"fontFamily": "Arial",
 				"color": "#c2410c",
@@ -237,8 +238,8 @@
 			{
 				"id": "quote-template-sticker",
 				"type": "text",
-				"name": "引用模板贴纸 Attribution",
-				"content": "— 观点摘录",
+				"name": "Quote templatesStickers Attribution",
+				"content": "— Key quotes",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "rgba(255,255,255,0.82)",

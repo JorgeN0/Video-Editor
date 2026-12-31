@@ -26,13 +26,13 @@ export async function applyBodyVideoMatrixControls({
 	});
 	await page
 		.getByTestId("media-properties")
-		.getByRole("tab", { name: "美颜美体", exact: true })
+		.getByRole("tab", { name: "Retouch", exact: true })
 		.click();
 	const panel = page.getByTestId("jianying-portrait-adjustments");
-	await panel.getByRole("tab", { name: "美体", exact: true }).click();
+	await panel.getByRole("tab", { name: "Body shaping", exact: true }).click();
 	const smart = panel
 		.getByTestId("portrait-group-smart-body")
-		.getByRole("button", { name: "智能美体", exact: true });
+		.getByRole("button", { name: "Smart body shaping", exact: true });
 	if ((await smart.getAttribute("aria-expanded")) === "false")
 		await smart.click();
 	await BODY_VIDEO_MATRIX_CONTROLS.filter(
@@ -41,14 +41,17 @@ export async function applyBodyVideoMatrixControls({
 		await previous;
 		const input = panel
 			.getByTestId("portrait-section-body")
-			.getByLabel(`${label}数值`, { exact: true });
+			.getByLabel(`${label} value`, { exact: true });
 		await expect(input).toBeEnabled();
 		await input.fill(String(entry.values[key]));
 		await input.press("Tab");
 		await expect(input).toHaveValue(String(entry.values[key]));
 	}, Promise.resolve());
 	if (entry.manualTool) {
-		const toggle = panel.getByRole("button", { name: "手动美体", exact: true });
+		const toggle = panel.getByRole("button", {
+			name: "Manual body shaping",
+			exact: true,
+		});
 		if ((await toggle.getAttribute("aria-expanded")) === "false")
 			await toggle.click();
 		const manual = panel.getByTestId("portrait-manual-body-controls");

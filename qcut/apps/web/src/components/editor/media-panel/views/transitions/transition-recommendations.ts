@@ -86,7 +86,7 @@ function scorePreset({
 }): RecommendationSignal {
 	const signals: RecommendationSignal[] = [
 		{
-			reason: "通用自然衔接",
+			reason: "Versatile natural blend",
 			score:
 				preset.id === "dissolve" ? 2 : isContinuityPreset({ preset }) ? 1 : 0,
 		},
@@ -100,7 +100,7 @@ function scorePreset({
 					: preset.category === "split"
 						? 3
 						: 1;
-		signals.push({ reason: "贴合强节拍", score: beatScore });
+		signals.push({ reason: "Fits a strong beat", score: beatScore });
 	}
 	if (pace <= 1.5) {
 		const paceScore =
@@ -109,31 +109,31 @@ function scorePreset({
 				: preset.category === "glitch" || preset.category === "split"
 					? 4
 					: 0;
-		signals.push({ reason: "适合快切节奏", score: paceScore });
+		signals.push({ reason: "Suits fast-cut pacing", score: paceScore });
 	}
 	if (pace >= 5) {
 		signals.push({
-			reason: "适合舒缓镜头",
+			reason: "Suits calm shots",
 			score: isGentlePreset({ preset }) ? 5 : 0,
 		});
 	}
 	if (MOTION_PATTERN.test(combinedName)) {
 		signals.push({
-			reason: "匹配运动方向",
+			reason: "Matches motion direction",
 			score:
 				preset.category === "camera" || preset.category === "split" ? 6 : 0,
 		});
 	}
 	if (TECHNOLOGY_PATTERN.test(combinedName)) {
 		signals.push({
-			reason: "匹配科技画面",
+			reason: "Matches tech visuals",
 			score:
 				preset.category === "glitch" ? 7 : preset.category === "mg" ? 3 : 0,
 		});
 	}
 	if (LIGHT_PATTERN.test(combinedName)) {
 		signals.push({
-			reason: "匹配明暗变化",
+			reason: "Matches light changes",
 			score: scoreLightOrContinuity({
 				continuityScore: 2,
 				lightScore: 7,
@@ -143,7 +143,7 @@ function scorePreset({
 	}
 	if (DIALOGUE_PATTERN.test(combinedName)) {
 		signals.push({
-			reason: "保持人物叙事连续",
+			reason: "Keeps the person's story continuous",
 			score: scoreContinuityOrBlur({
 				blurScore: 2,
 				continuityScore: 7,
@@ -153,7 +153,7 @@ function scorePreset({
 	}
 	if (visualSignals && visualSignals.brightnessDelta >= 0.28) {
 		signals.push({
-			reason: "匹配真实明暗变化",
+			reason: "Matches real light changes",
 			score: scoreLightOrContinuity({
 				continuityScore: 1,
 				lightScore: 10,
@@ -163,7 +163,7 @@ function scorePreset({
 	}
 	if (visualSignals && visualSignals.colorDistance >= 0.35) {
 		signals.push({
-			reason: "缓和镜头色差",
+			reason: "Softens color differences between shots",
 			score: scoreContinuityOrBlur({
 				blurScore: 4,
 				continuityScore: 6,
@@ -173,13 +173,13 @@ function scorePreset({
 	}
 	if (visualSignals && visualSignals.visualSimilarity >= 0.88) {
 		signals.push({
-			reason: "保持相近镜头连续",
+			reason: "Keeps similar shots continuous",
 			score: isContinuityPreset({ preset }) ? 5 : 0,
 		});
 	}
 	if (visualSignals && visualSignals.meanSaturation >= 0.55) {
 		signals.push({
-			reason: "匹配高饱和画面",
+			reason: "Matches highly saturated visuals",
 			score:
 				preset.category === "light" || preset.category === "glitch" ? 3 : 0,
 		});

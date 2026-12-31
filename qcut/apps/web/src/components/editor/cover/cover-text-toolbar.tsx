@@ -191,11 +191,11 @@ export function CoverTextToolbar({
 			{native && (
 				<div className="cover-native-frame">
 					<span>
-						{locale === "zh" ? "本机原版花字" : "Native word art"} ·{" "}
-						{native.packageKind}
+						{locale === "zh" ? "Local original styled text" : "Native word art"}{" "}
+						· {native.packageKind}
 					</span>
 					<label>
-						{locale === "zh" ? "取帧 (秒)" : "Frame (s)"}
+						{locale === "zh" ? "Grab frame (sec)" : "Frame (s)"}
 						<input
 							type="number"
 							min={0}
@@ -220,7 +220,11 @@ export function CoverTextToolbar({
 					</label>
 					<CoverTool
 						icon={Eraser}
-						label={locale === "zh" ? "移除原生花字" : "Remove native word art"}
+						label={
+							locale === "zh"
+								? "Remove native styled text"
+								: "Remove native word art"
+						}
 						disabled={off}
 						onClick={() =>
 							onChange({

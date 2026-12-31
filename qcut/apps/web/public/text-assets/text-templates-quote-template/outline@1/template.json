@@ -15,33 +15,34 @@
 	},
 	"definition": {
 		"id": "quote-template-outline",
-		"name": "引用模板描边",
+		"name": "Quote templatesOutline",
 		"category": "quote-template",
 		"groupId": "templates",
 		"variantId": "outline",
-		"content": "一句话总结",
+		"content": "One-line summary",
 		"stylePresetId": "blue-outline",
 		"keywords": [
 			"quote-template",
-			"引用模板",
-			"引用",
-			"金句摘录",
-			"用户原话",
-			"一句话总结",
-			"观点引用",
+			"Quote templates",
+			"Quote",
+			"Memorable quote",
+			"In the user's words",
+			"One-line summary",
+			"Quoted opinion",
 			"quote",
+			"引用模板",
 			"金句",
 			"摘录",
 			"outline",
+			"Outline",
 			"描边",
 			"轮廓",
 			"stroke",
 			"quote-template-outline",
-			"引用模板描边",
+			"Quote templatesOutline",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-quote-template-outline",
 			"packageId": "text-templates-quote-template",
@@ -69,8 +70,8 @@
 	"template": {
 		"id": "quote-template-outline",
 		"type": "text",
-		"name": "引用模板描边",
-		"content": "一句话总结",
+		"name": "Quote templatesOutline",
+		"content": "One-line summary",
 		"fontSize": 72,
 		"fontFamily": "Arial",
 		"color": "#ffedd5",
@@ -114,27 +115,27 @@
 	},
 	"templatePack": {
 		"id": "pack-quote-template-outline",
-		"name": "引用模板描边 pack",
+		"name": "Quote templatesOutline pack",
 		"category": "quote-template",
 		"copySlots": [
 			{
-				"defaultContent": "一句话总结",
+				"defaultContent": "One-line summary",
 				"elementIndex": 1,
 				"id": "quote",
-				"label": "引用正文"
+				"label": "Quote text"
 			},
 			{
-				"defaultContent": "— 观点摘录",
+				"defaultContent": "— Key quotes",
 				"elementIndex": 2,
 				"id": "attribution",
-				"label": "出处"
+				"label": "Source"
 			}
 		],
 		"elements": [
 			{
 				"id": "quote-template-outline",
 				"type": "text",
-				"name": "引用模板描边 Quote Mark",
+				"name": "Quote templatesOutline Quote Mark",
 				"content": "“",
 				"fontSize": 92,
 				"fontFamily": "Arial",
@@ -180,8 +181,8 @@
 			{
 				"id": "quote-template-outline",
 				"type": "text",
-				"name": "引用模板描边 Quote",
-				"content": "一句话总结",
+				"name": "Quote templatesOutline Quote",
+				"content": "One-line summary",
 				"fontSize": 64,
 				"fontFamily": "Arial",
 				"color": "#ffedd5",
@@ -226,8 +227,8 @@
 			{
 				"id": "quote-template-outline",
 				"type": "text",
-				"name": "引用模板描边 Attribution",
-				"content": "— 观点摘录",
+				"name": "Quote templatesOutline Attribution",
+				"content": "— Key quotes",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "rgba(255,255,255,0.82)",

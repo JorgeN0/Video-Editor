@@ -16,7 +16,7 @@ function installElectronAPI({
 	const inspect = vi.fn().mockResolvedValue({
 		available,
 		blendImplementation: "TEMattingBlendEffectV2-compatible",
-		message: available ? "精细抠像已就绪" : "精细抠像不可用",
+		message: available ? "Fine cutout is ready" : "精细抠像不可用",
 		nativeMetalCanaryEnabled: true,
 		offlineReady: available,
 		pipelineId: "qcut-gru-vision-fusion-v1",
@@ -111,7 +111,7 @@ describe("exportJianyingPersonCutout", () => {
 		});
 		expect(progress).toHaveBeenLastCalledWith({
 			progress: 100,
-			status: "人物抠像已完成",
+			status: "Portrait cutout complete",
 		});
 		expect(api.unsubscribeProgress).toHaveBeenCalledOnce();
 	});

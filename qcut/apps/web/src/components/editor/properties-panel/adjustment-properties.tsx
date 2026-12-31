@@ -241,9 +241,9 @@ export function AdjustmentProperties({
 		try {
 			persistColorPresets({ presets: next });
 			setPresets(next);
-			toast.success("调色预设已保存");
+			toast.success("Color grading preset saved");
 		} catch {
-			toast.error("无法保存调色预设");
+			toast.error("Could not save color grading preset");
 		}
 	};
 
@@ -257,7 +257,8 @@ export function AdjustmentProperties({
 		onCurvePointsChange: updateCurvePoints,
 		onToggleCurveKeyframe: toggleCurveKeyframe,
 		onSeekFrame: (frame) => seek(element.startTime + frame / fps),
-		onApplyAll: () => toast.info("调节层已作用于下方轨道"),
+		onApplyAll: () =>
+			toast.info("The adjustment layer now applies to the tracks below"),
 		onSavePreset: saveColorPreset,
 		onInteractionStart: beginInteraction,
 		onInteractionEnd: endInteraction,
@@ -267,7 +268,7 @@ export function AdjustmentProperties({
 		const mask = createMediaMask({
 			id,
 			index: masks.length,
-			name: `调色蒙版 ${masks.length + 1}`,
+			name: `Color mask ${masks.length + 1}`,
 			type: "ellipse",
 		});
 		const nextSettings = {
@@ -295,26 +296,26 @@ export function AdjustmentProperties({
 			<Tabs value={activeColorTab} onValueChange={setActiveColorTab}>
 				<TabsList className="grid h-8 w-full grid-cols-5 gap-0.5 rounded-sm p-0.5">
 					<TabsTrigger value="basic" className="px-1 text-xs">
-						基础
+						Basic
 					</TabsTrigger>
 					<TabsTrigger value="hsl" className="px-1 text-xs">
 						HSL
 					</TabsTrigger>
 					<TabsTrigger value="curves" className="px-1 text-xs">
-						曲线
+						Curves
 					</TabsTrigger>
 					<TabsTrigger value="wheels" className="px-1 text-xs">
-						色轮
+						Color wheels
 					</TabsTrigger>
 					<TabsTrigger value="mask" className="px-1 text-xs">
-						蒙版
+						Mask
 					</TabsTrigger>
 				</TabsList>
 
 				<div className="my-3 flex items-center justify-between gap-3 border-b border-border/70 pb-3">
-					<span className="text-xs font-medium">调节</span>
+					<span className="text-xs font-medium">Adjust</span>
 					<Switch
-						aria-label="启用调节"
+						aria-label="Enable adjustment"
 						checked={settings.enabled}
 						onCheckedChange={(enabled) =>
 							persistSettings({ next: { ...settings, enabled } })

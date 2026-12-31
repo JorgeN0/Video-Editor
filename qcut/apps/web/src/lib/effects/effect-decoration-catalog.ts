@@ -211,7 +211,7 @@ export const DECORATION_EFFECT_CATALOG = [
 		id: "basic-film-end",
 		name: "The End",
 		localizedName: "全剧终",
-		description: "Cinematic letterbox with a fading 全剧终 title.",
+		description: 'Cinematic letterbox with a fading "The End" title.',
 		localizedDescription: "电影黑边配合渐显的“全剧终”字样。",
 		category: "basic",
 		icon: "TE",

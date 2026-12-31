@@ -41,8 +41,8 @@ test("Beauty Lab ZIP replaces stale comparison evidence", async () => {
 		});
 		await page.getByTestId("beauty-lab-open").click();
 		const lab = page.getByTestId("beauty-lab-dialog");
-		await lab.getByLabel("实验室图片", { exact: true }).setInputFiles(source);
-		await expect(lab.getByRole("status", { name: "实验室状态" })).toContainText(
+		await lab.getByLabel("Lab image", { exact: true }).setInputFiles(source);
+		await expect(lab.getByRole("status", { name: "Lab status" })).toContainText(
 			path.basename(source)
 		);
 		const destination = path.join(output, "stale-comparison.zip");
@@ -151,19 +151,24 @@ test("Beauty Lab real native render, verified replay, controls, ZIP and responsi
 		const lab = page.getByTestId("beauty-lab-dialog");
 		await expect(lab).toBeVisible();
 		await assertLabUnoccluded({ page });
-		await expect(lab.getByRole("status", { name: "实验室状态" })).toContainText(
-			"原生运行时就绪"
+		await expect(lab.getByRole("status", { name: "Lab status" })).toContainText(
+			"Native runtime ready"
 		);
-		await lab.getByRole("button", { name: "当前原始帧", exact: true }).click();
+		await lab
+			.getByRole("button", { name: "Current original frame", exact: true })
+			.click();
 		await expect(
-			lab.getByRole("img", { name: "原图", exact: true })
+			lab.getByRole("img", { name: "Original", exact: true })
 		).toBeVisible();
-		await lab.getByLabel("实验室图片", { exact: true }).setInputFiles(source);
-		await expect(lab.getByRole("status", { name: "实验室状态" })).toContainText(
+		await lab.getByLabel("Lab image", { exact: true }).setInputFiles(source);
+		await expect(lab.getByRole("status", { name: "Lab status" })).toContainText(
 			path.basename(source)
 		);
 		await expect(
-			lab.getByRole("button", { name: "混合候选核验", exact: true })
+			lab.getByRole("button", {
+				name: "Hybrid candidate verification",
+				exact: true,
+			})
 		).toBeDisabled();
 		const candidateCapability = await page.evaluate(async () => {
 			const api = window.electronAPI?.beautyLab;
@@ -201,7 +206,7 @@ test("Beauty Lab real native render, verified replay, controls, ZIP and responsi
 		);
 		const controls = lab.getByTestId("beauty-lab-controls");
 		await controls
-			.getByRole("button", { name: "五官精修", exact: true })
+			.getByRole("button", { name: "Facial features", exact: true })
 			.click();
 		await controls.getByRole("button", { name: "精修", exact: true }).click();
 		const eye = lab.getByLabel("眼睛大小（精修）数值", { exact: true });
@@ -209,21 +214,23 @@ test("Beauty Lab real native render, verified replay, controls, ZIP and responsi
 		await eye.press("Tab");
 		await expect(eye).toHaveValue("40");
 		await controls
-			.getByRole("button", { name: "识别人脸", exact: true })
+			.getByRole("button", { name: "Detect faces", exact: true })
 			.click();
 		await expect(
-			controls.getByRole("button", { name: "识别人脸", exact: true })
+			controls.getByRole("button", { name: "Detect faces", exact: true })
 		).toBeEnabled({ timeout: 30_000 });
-		await controls.getByLabel("人脸选择", { exact: true }).click();
+		await controls.getByLabel("Face selection", { exact: true }).click();
 		await expect(
 			page.getByRole("option", { name: "人脸 1", exact: true })
 		).toBeVisible();
-		await page.getByRole("option", { name: "全部人脸", exact: true }).click();
-		await lab.getByRole("button", { name: "原生处理", exact: true }).click();
+		await page.getByRole("option", { name: "All faces", exact: true }).click();
+		await lab
+			.getByRole("button", { name: "Native processing", exact: true })
+			.click();
 		await expect(
-			lab.getByRole("img", { name: "原生结果", exact: true })
+			lab.getByRole("img", { name: "Native result", exact: true })
 		).toBeVisible({ timeout: 60_000 });
-		const liveOriginal = await canvasPixels({ page, label: "原图" });
+		const liveOriginal = await canvasPixels({ page, label: "Original" });
 		expect(liveOriginal.bright).toBeGreaterThan(10_000);
 		await expect
 			.poll(
@@ -231,8 +238,8 @@ test("Beauty Lab real native render, verified replay, controls, ZIP and responsi
 					(await canvasPixels({ page, label: "原图 → 原生结果" })).bright
 			)
 			.toBeGreaterThan(100);
-		await expect(lab.getByRole("status", { name: "实验室状态" })).toContainText(
-			"混合候选核验：未启用"
+		await expect(lab.getByRole("status", { name: "Lab status" })).toContainText(
+			"Hybrid candidate verification: off"
 		);
 		await page.screenshot({
 			path: path.join(output, "01-native-eyes-desktop.png"),
@@ -262,22 +269,26 @@ test("Beauty Lab real native render, verified replay, controls, ZIP and responsi
 		await eye.fill("30");
 		await eye.press("Tab");
 		await expect(
-			lab.getByRole("img", { name: "原生结果", exact: true })
+			lab.getByRole("img", { name: "Native result", exact: true })
 		).toHaveCount(0);
 		await controls
-			.getByRole("button", { name: "五官精修", exact: true })
+			.getByRole("button", { name: "Facial features", exact: true })
 			.click();
-		await controls.getByRole("button", { name: "美妆", exact: true }).click();
+		await controls.getByRole("button", { name: "Makeup", exact: true }).click();
 		await page.screenshot({
 			path: path.join(output, "02-makeup-desktop.png"),
 			animations: "disabled",
 		});
-		await controls.getByRole("tab", { name: "美体", exact: true }).click();
+		await controls
+			.getByRole("tab", { name: "Body shaping", exact: true })
+			.click();
 		await page.screenshot({
 			path: path.join(output, "03-body-desktop.png"),
 			animations: "disabled",
 		});
-		await controls.getByRole("tab", { name: "美颜预设", exact: true }).click();
+		await controls
+			.getByRole("tab", { name: "Face retouch presets", exact: true })
+			.click();
 		await controls
 			.getByRole("button", { name: "保存美颜预设", exact: true })
 			.click();
@@ -288,12 +299,15 @@ test("Beauty Lab real native render, verified replay, controls, ZIP and responsi
 						.length
 			)
 		).toBe(1);
-		await lab.getByLabel("对照来源", { exact: true }).click();
+		await lab.getByLabel("Comparison source", { exact: true }).click();
 		await page
-			.getByRole("option", { name: "人脸时序对照", exact: true })
+			.getByRole("option", { name: "Face temporal comparison", exact: true })
 			.click();
 		await expect(
-			lab.getByRole("img", { name: "新链路（离线回放）", exact: true })
+			lab.getByRole("img", {
+				name: "New pipeline (offline replay)",
+				exact: true,
+			})
 		).toBeVisible({ timeout: 30_000 });
 		await expect
 			.poll(
@@ -313,9 +327,11 @@ test("Beauty Lab real native render, verified replay, controls, ZIP and responsi
 						.bright
 			)
 			.toBeGreaterThan(10_000);
-		await controls.getByRole("tab", { name: "美颜", exact: true }).click();
 		await controls
-			.getByRole("button", { name: "五官精修", exact: true })
+			.getByRole("tab", { name: "Face retouch", exact: true })
+			.click();
+		await controls
+			.getByRole("button", { name: "Facial features", exact: true })
 			.click();
 		await controls.getByRole("button", { name: "精修", exact: true }).click();
 		await expect(
@@ -349,16 +365,16 @@ test("Beauty Lab real native render, verified replay, controls, ZIP and responsi
 			width: recordReport.width,
 			height: recordReport.height,
 		});
-		await lab.getByLabel("记录帧", { exact: true }).click();
+		await lab.getByLabel("Recorded frame", { exact: true }).click();
 		await page.getByRole("option", { name: "帧 3", exact: true }).click();
-		await expect(lab.getByRole("status", { name: "实验室状态" })).toContainText(
+		await expect(lab.getByRole("status", { name: "Lab status" })).toContainText(
 			"temporal:3"
 		);
-		await lab.getByLabel("对照来源", { exact: true }).click();
+		await lab.getByLabel("Comparison source", { exact: true }).click();
 		await page
-			.getByRole("option", { name: "Offcut 导出对照", exact: true })
+			.getByRole("option", { name: "Offcut export comparison", exact: true })
 			.click();
-		await expect(lab.getByRole("status", { name: "实验室状态" })).toContainText(
+		await expect(lab.getByRole("status", { name: "Lab status" })).toContainText(
 			"qcut-export:0"
 		);
 		await page.screenshot({
@@ -379,7 +395,7 @@ test("Beauty Lab real native render, verified replay, controls, ZIP and responsi
 		expect(bounds.width).toBeLessThanOrEqual(390);
 		expect(bounds.scrollWidth).toBeLessThanOrEqual(bounds.clientWidth + 1);
 		await lab
-			.getByRole("img", { name: "新链路（离线回放）", exact: true })
+			.getByRole("img", { name: "New pipeline (offline replay)", exact: true })
 			.scrollIntoViewIfNeeded();
 		await page.screenshot({
 			path: path.join(output, "07-mobile-results.png"),

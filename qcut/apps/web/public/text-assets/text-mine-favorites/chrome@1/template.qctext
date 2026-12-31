@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 11208,
-			"checksumSha256": "65158dc5f038438662c64f3b8ef1cb2837577b3b51200db4d795d2b1d56d172f",
+			"byteSize": 9010,
+			"checksumSha256": "5c30f27a8fe444b84f0fb0ed8c7243070fed4ba65d3f33e2ef58062e8dafb03d",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/chrome@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2391,
-			"checksumSha256": "7ddffe5f78270118fcaa6dfc9e5eb52a027eebb0f5d70612c831bba163f054b3",
+			"byteSize": 2395,
+			"checksumSha256": "d5990c43ad41f5d774aa9020f3bf8620bdf5b019ac5f85cdcfce9f85f6f5719c",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,26 @@
 		},
 		"definition": {
 			"id": "favorites-chrome",
-			"name": "收藏金属",
+			"name": "FavoritesMetal",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "chrome",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"chrome",
+				"Metal",
 				"金属",
 				"银色",
 				"质感",
 				"metal",
 				"favorites-chrome",
-				"收藏金属",
+				"FavoritesMetal",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-chrome",
 				"packageId": "text-mine-favorites",
@@ -100,8 +100,8 @@
 		"template": {
 			"id": "favorites-chrome",
 			"type": "text",
-			"name": "收藏金属",
-			"content": "收藏",
+			"name": "FavoritesMetal",
+			"content": "Favorites",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#ffe4e6",

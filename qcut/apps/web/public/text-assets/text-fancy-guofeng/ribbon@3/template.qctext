@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20552,
-			"checksumSha256": "e8502caa469d0f268196f3fc39bd8f416fb4a2fcee81cfa099a933e5d128563e",
+			"byteSize": 17178,
+			"checksumSha256": "0f779e1beaedaf0181618fe3b7a187fa2ec08fe4e7da581d204993c76f4b490b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-guofeng/ribbon@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2370,
-			"checksumSha256": "12aa6daa0ce41fae2be572a242427e0f1eafa60cd3fc8ffcf775cbd7463cff8d",
+			"byteSize": 2402,
+			"checksumSha256": "7e4da291d0ccdc7f769a2b089bbc79d0ba702cc2ec3a893cdf7e02bdbfcbc72f",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -51,25 +51,25 @@
 		},
 		"definition": {
 			"id": "guofeng-ribbon",
-			"name": "国风飘带",
+			"name": "Chinese styleRibbon",
 			"category": "guofeng",
 			"groupId": "fancy",
 			"variantId": "ribbon",
-			"content": "国风",
+			"content": "Chinese style",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"guofeng",
-				"国风",
+				"Chinese style",
 				"ribbon",
+				"Ribbon",
 				"飘带",
 				"横幅",
 				"促销",
 				"guofeng-ribbon",
-				"国风飘带",
+				"Chinese styleRibbon",
 				"fancy"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-guofeng-ribbon",
 				"packageId": "text-fancy-guofeng",
@@ -99,8 +99,8 @@
 		"template": {
 			"id": "guofeng-ribbon",
 			"type": "text",
-			"name": "国风飘带",
-			"content": "国风",
+			"name": "Chinese styleRibbon",
+			"content": "Chinese style",
 			"fontSize": 62,
 			"fontFamily": "Arial",
 			"color": "#fef2f2",

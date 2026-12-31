@@ -219,7 +219,7 @@ describe("Jianying text animation lab catalog", () => {
 							category_ids: [2067],
 							id: DURATION_FALLBACK_RESOURCE_ID,
 							md5: DURATION_FALLBACK_HASH,
-							title: "淡出",
+							title: "Fade out",
 						},
 						text_animation: { animation_type: "out" },
 					},
@@ -253,7 +253,7 @@ describe("Jianying text animation lab catalog", () => {
 					duration: 0.75,
 				},
 				{
-					title: "淡出",
+					title: "Fade out",
 					slot: "exit",
 					duration: 0.5,
 				},

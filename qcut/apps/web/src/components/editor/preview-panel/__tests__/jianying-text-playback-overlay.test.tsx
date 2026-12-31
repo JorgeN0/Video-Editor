@@ -128,7 +128,9 @@ describe("Jianying text playback overlay", () => {
 			/>
 		);
 
-		const video = await screen.findByLabelText("剪映原版动态花字播放预览");
+		const video = await screen.findByLabelText(
+			"Original JianYing animated styled text playback preview"
+		);
 		expect(renderText).toHaveBeenCalledTimes(1);
 		expect(renderText).toHaveBeenCalledWith(
 			expect.objectContaining({
@@ -238,7 +240,9 @@ describe("Jianying text playback overlay", () => {
 			/>
 		);
 
-		const video = await screen.findByLabelText("剪映原版动态花字播放预览");
+		const video = await screen.findByLabelText(
+			"Original JianYing animated styled text playback preview"
+		);
 		fireEvent.loadedData(video);
 		expect(renderText).toHaveBeenCalledTimes(1);
 		expect(play).not.toHaveBeenCalled();
@@ -282,7 +286,7 @@ describe("Jianying text playback overlay", () => {
 			/>
 		);
 		const video = (await screen.findByLabelText(
-			"剪映原版动态花字播放预览"
+			"Original JianYing animated styled text playback preview"
 		)) as HTMLVideoElement;
 		fireEvent.loadedData(video);
 		video.currentTime = 2.9;
@@ -325,7 +329,9 @@ describe("Jianying text playback overlay", () => {
 				onBoundsChange={onBoundsChange}
 			/>
 		);
-		const video = await screen.findByLabelText("剪映原版动态花字播放预览");
+		const video = await screen.findByLabelText(
+			"Original JianYing animated styled text playback preview"
+		);
 
 		view.rerender(
 			<JianyingTextPlaybackOverlay
@@ -394,7 +400,9 @@ describe("Jianying text playback overlay", () => {
 				onBoundsChange={onBoundsChange}
 			/>
 		);
-		const video = await screen.findByLabelText("剪映原版动态花字播放预览");
+		const video = await screen.findByLabelText(
+			"Original JianYing animated styled text playback preview"
+		);
 		fireEvent.loadedData(video);
 		onStatusChange.mockClear();
 		onBoundsChange.mockClear();
@@ -429,7 +437,11 @@ describe("Jianying text playback overlay", () => {
 		);
 
 		await waitFor(() => expect(renderText).toHaveBeenCalledTimes(2));
-		expect(screen.getByLabelText("剪映原版动态花字播放预览")).toBe(video);
+		expect(
+			screen.getByLabelText(
+				"Original JianYing animated styled text playback preview"
+			)
+		).toBe(video);
 		expect(video.getAttribute("src")).toContain("a".repeat(64));
 		expect(video.style.transform).toBe("rotate(30deg) scale(2, 2)");
 		expect(onBoundsChange).not.toHaveBeenCalled();

@@ -134,7 +134,7 @@ test.describe("Filter library", () => {
 			animations: "disabled",
 		});
 
-		const labMode = sidebar.getByRole("button", { name: "滤镜实验室" });
+		const labMode = sidebar.getByRole("button", { name: "Filter Lab" });
 		await labMode.click();
 		await expect(labMode).toHaveAttribute("aria-expanded", "true");
 		await expect(
@@ -268,7 +268,7 @@ test.describe("Filter library", () => {
 		});
 
 		await filters.getByRole("button", { name: "Filter library" }).click();
-		await filters.getByLabel("Search filters").fill("黑白");
+		await filters.getByLabel("Search filters").fill("Black & White");
 		await expect(filters.getByTestId("filter-card-neutral-mono")).toBeVisible();
 		await expect(filters.getByTestId("filter-card-hard-mono")).toBeVisible();
 		await expect(filters.getByTestId("filter-card-silver-mist")).toBeVisible();
@@ -276,7 +276,7 @@ test.describe("Filter library", () => {
 			filters.getByTestId("filter-card-documentary-mono")
 		).toBeVisible();
 		await expect(filters.locator('[data-testid^="filter-card-"]')).toHaveCount(
-			searchMatchCount("黑白")
+			searchMatchCount("Black & White")
 		);
 		await filters.screenshot({
 			path: path.join(outputDirectory, "03-bilingual-search.png"),

@@ -52,7 +52,7 @@ function setup({
 		/>
 	);
 	fireEvent.click(
-		screen.getByRole("button", { name: locale === "zh" ? "美妆" : "Makeup" })
+		screen.getByRole("button", { name: locale === "zh" ? "Makeup" : "Makeup" })
 	);
 	return { ...view, onChange, onDetect };
 }
@@ -85,7 +85,7 @@ describe("Beauty Lab read-only makeup navigation", () => {
 			expect(none).toBeDisabled();
 			fireEvent.click(none);
 			const input = section.getByLabelText(
-				locale === "zh" ? "程度数值" : "Intensity value"
+				locale === "zh" ? "Amount value" : "Intensity value"
 			);
 			expect(input).toBeDisabled();
 			expect(input).toHaveValue(category === "lip" ? "35" : "0");
@@ -93,7 +93,7 @@ describe("Beauty Lab read-only makeup navigation", () => {
 			fireEvent.blur(input);
 			expect(
 				section.getByRole("button", {
-					name: locale === "zh" ? "重置程度" : "Reset Intensity",
+					name: locale === "zh" ? "Reset Amount" : "Reset Intensity",
 				})
 			).toBeDisabled();
 		}

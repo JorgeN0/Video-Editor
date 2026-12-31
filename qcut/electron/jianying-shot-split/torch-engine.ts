@@ -51,11 +51,11 @@ const LAYER_TABLE_RELATIVE_PATHS = {
 const PROGRESS_LINE =
 	/^\[progress\] (decoded (\d+) frames|loading models|features (\d+)\/(\d+)|windows (\d+)\/(\d+))$/;
 const TORCH_MISSING_MESSAGE =
-	"PyTorch 镜头分割引擎不可用：需要带 torch 的 python3（或设置 QCUT_JIANYING_SHOT_SPLIT_PYTHON）";
+	"PyTorch shot split engine unavailable: python3 with torch is required (or set QCUT_JIANYING_SHOT_SPLIT_PYTHON)";
 const LAYER_TABLES_MISSING_MESSAGE =
-	"PyTorch 镜头分割引擎不可用：缺少 weight-dump 导出的层表（.local/jianying-shot-split/params2 或 QCUT_JIANYING_SHOT_SPLIT_LAYER_TABLES）";
+	"PyTorch shot split engine unavailable: the layer tables exported by weight-dump are missing (.local/jianying-shot-split/params2 or QCUT_JIANYING_SHOT_SPLIT_LAYER_TABLES)";
 const DETECTOR_MISSING_MESSAGE =
-	"PyTorch 镜头分割引擎不可用：找不到 research/jianying-shot-split-probe/detect_cuts_torch.py";
+	"PyTorch shot split engine unavailable: research/jianying-shot-split-probe/detect_cuts_torch.py not found";
 
 export interface TorchDetectorOutput {
 	cutFrames: number[];
@@ -134,7 +134,7 @@ export async function inspectTorchEngine(): Promise<JianyingShotSplitTorchStatus
 	if (!probe) return { available: false, message: TORCH_MISSING_MESSAGE };
 	return {
 		available: true,
-		message: `PyTorch ${probe.torchVersion} 复现引擎已就绪`,
+		message: `PyTorch ${probe.torchVersion} reimplementation engine is ready`,
 		python: pythonInterpreter(),
 		torchVersion: probe.torchVersion,
 	};
@@ -147,22 +147,25 @@ export function parseTorchProgressLine({
 }): TorchProgress | null {
 	const match = line.trim().match(PROGRESS_LINE);
 	if (!match) return null;
-	if (match[2]) return { fraction: 0.15, status: `已解码 ${match[2]} 帧` };
+	if (match[2]) return { fraction: 0.15, status: `Decoded ${match[2]} frames` };
 	if (match[1] === "loading models")
-		return { fraction: 0.2, status: "正在装载 PyTorch 复现模型" };
+		return {
+			fraction: 0.2,
+			status: "Loading the PyTorch reimplementation model",
+		};
 	if (match[3]) {
 		const done = Number(match[3]);
 		const total = Number(match[4]);
 		return {
 			fraction: 0.2 + 0.6 * (total ? done / total : 0),
-			status: `已提取特征 ${done}/${total} 帧`,
+			status: `Extracted features for ${done}/${total} frames`,
 		};
 	}
 	const done = Number(match[5]);
 	const total = Number(match[6]);
 	return {
 		fraction: 0.8 + 0.2 * (total ? done / total : 0),
-		status: `已评估 ${done}/${total} 个窗口`,
+		status: `Evaluated ${done}/${total} windows`,
 	};
 }
 
@@ -184,21 +187,30 @@ export function parseTorchDetectorOutput({
 		.map((candidate) => candidate.trim())
 		.filter((candidate) => candidate.startsWith("{"))
 		.at(-1);
-	if (!line) throw new Error("PyTorch 镜头分割引擎没有返回 JSON 结果");
+	if (!line)
+		throw new Error(
+			"The PyTorch shot split engine did not return a JSON result"
+		);
 	let value: Record<string, unknown>;
 	try {
 		value = JSON.parse(line) as Record<string, unknown>;
 	} catch {
-		throw new Error("PyTorch 镜头分割引擎返回的 JSON 无法解析");
+		throw new Error(
+			"Could not parse the JSON returned by the PyTorch shot split engine"
+		);
 	}
 	if (value.engine !== "torch" || !isFrameList(value.cut_frames)) {
-		throw new Error("PyTorch 镜头分割引擎返回了无效的切点");
+		throw new Error(
+			"The PyTorch shot split engine returned invalid cut points"
+		);
 	}
 	if (
 		!Number.isSafeInteger(value.frame_count) ||
 		(value.frame_count as number) < 0
 	) {
-		throw new Error("PyTorch 镜头分割引擎返回了无效的帧数");
+		throw new Error(
+			"The PyTorch shot split engine returned an invalid frame count"
+		);
 	}
 	const scores = Array.isArray(value.scores)
 		? (value.scores as unknown[]).filter(
@@ -338,7 +350,7 @@ export async function runTorchDetector({
 		if (signal?.aborted) throw shotSplitAbortError();
 		if (timedOut) {
 			throw new Error(
-				`PyTorch 镜头分割超过 ${Math.round(timeoutMs / 1000)} 秒未完成`
+				`PyTorch shot split did not finish within ${Math.round(timeoutMs / 1000)} seconds`
 			);
 		}
 		if (exit.code !== 0) {
@@ -348,7 +360,7 @@ export async function runTorchDetector({
 				.filter((line) => line && !line.startsWith("[progress]"))
 				.at(-1);
 			throw new Error(
-				`PyTorch 镜头分割引擎退出码 ${exit.code ?? exit.signal}${detail ? `: ${detail}` : ""}`
+				`PyTorch shot split engine exit code ${exit.code ?? exit.signal}${detail ? `: ${detail}` : ""}`
 			);
 		}
 		return parseTorchDetectorOutput({ stdout });

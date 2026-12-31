@@ -144,7 +144,7 @@ const localFilterSummary: JianyingFilterLabFilterSummary = {
 	resourceId: localLutSummary.resourceId,
 	title: "高清黑白",
 	version: localLutSummary.version,
-	categories: ["黑白"],
+	categories: ["Black & White"],
 	cacheStatus: "cached",
 	implementation: "single-lut",
 	available: true,
@@ -174,7 +174,7 @@ function installFilterLabApi({
 		cachedCount: 1,
 		availableCount: 1,
 		filters: [localFilterSummary],
-		categories: [{ name: "黑白", total: 1, cached: 1, available: 1 }],
+		categories: [{ name: "Black & White", total: 1, cached: 1, available: 1 }],
 	}));
 	const load = vi.fn(async () => loadedLocalLut);
 	const thumbnail = vi.fn();
@@ -204,12 +204,12 @@ describe("AdjustmentsView", () => {
 		installTimelineState();
 		render(<AdjustmentsView />);
 
-		expect(screen.getByText("新建调节")).toBeInTheDocument();
-		expect(screen.getByText("我的")).toBeInTheDocument();
+		expect(screen.getByText("New adjustment")).toBeInTheDocument();
+		expect(screen.getByText("My library")).toBeInTheDocument();
 		expect(screen.getByText("LUT")).toBeInTheDocument();
 		// The lab moved to the 滤镜 panel; adjustments must not offer it twice.
-		expect(screen.queryByText("滤镜实验室")).not.toBeInTheDocument();
-		expect(screen.getByText("自定义调节")).toBeInTheDocument();
+		expect(screen.queryByText("Filter Lab")).not.toBeInTheDocument();
+		expect(screen.getByText("Custom adjustment")).toBeInTheDocument();
 		expect(
 			screen.queryByTestId("color-properties-panel")
 		).not.toBeInTheDocument();
@@ -219,7 +219,7 @@ describe("AdjustmentsView", () => {
 		const timeline = installTimelineState();
 		render(<AdjustmentsView />);
 
-		fireEvent.click(screen.getByText("新建调节"));
+		fireEvent.click(screen.getByText("New adjustment"));
 
 		// Above the topmost media track (index 1 in the fixture), never appended.
 		expect(timeline.insertTrackAt).toHaveBeenCalledWith("adjustment", 1);
@@ -227,13 +227,13 @@ describe("AdjustmentsView", () => {
 			"adjustment-track",
 			expect.objectContaining({
 				type: "adjustment",
-				name: "自定义调节",
+				name: "Custom adjustment",
 				startTime: 2,
 				duration: 10,
 			}),
 			{ pushHistory: false, selectElement: true }
 		);
-		expect(toast.success).toHaveBeenCalledWith("已新建调节层");
+		expect(toast.success).toHaveBeenCalledWith("Adjustment layer created");
 	});
 
 	it("imports a LUT onto the selected adjustment layer", async () => {
@@ -241,7 +241,7 @@ describe("AdjustmentsView", () => {
 		render(<AdjustmentsView />);
 
 		fireEvent.click(screen.getByText("LUT"));
-		fireEvent.change(screen.getByLabelText("选择 LUT 文件"), {
+		fireEvent.change(screen.getByLabelText("Choose LUT file"), {
 			target: {
 				files: [new File([cubeLut], "panel.cube", { type: "text/plain" })],
 			},
@@ -263,7 +263,9 @@ describe("AdjustmentsView", () => {
 				true
 			);
 		});
-		expect(toast.success).toHaveBeenCalledWith("已导入 Panel LUT 到调节层");
+		expect(toast.success).toHaveBeenCalledWith(
+			"Imported Panel LUT into the adjustment layer"
+		);
 	});
 
 	it("creates an adjustment layer before importing a LUT when none is selected", async () => {
@@ -271,7 +273,7 @@ describe("AdjustmentsView", () => {
 		render(<AdjustmentsView />);
 
 		fireEvent.click(screen.getByText("LUT"));
-		fireEvent.change(screen.getByLabelText("选择 LUT 文件"), {
+		fireEvent.change(screen.getByLabelText("Choose LUT file"), {
 			target: {
 				files: [new File([cubeLut], "panel.cube", { type: "text/plain" })],
 			},
@@ -306,7 +308,7 @@ describe("AdjustmentsView", () => {
 
 		await screen.findByText("高清黑白");
 		expect(api.list).toHaveBeenCalledOnce();
-		fireEvent.click(screen.getByRole("button", { name: "应用 高清黑白" }));
+		fireEvent.click(screen.getByRole("button", { name: "Apply 高清黑白" }));
 
 		await waitFor(() => {
 			expect(api.load).toHaveBeenCalledWith({ lutId: localLutSummary.lutId });
@@ -325,7 +327,9 @@ describe("AdjustmentsView", () => {
 				true
 			);
 		});
-		expect(toast.success).toHaveBeenCalledWith("已应用 高清黑白 到调节层");
+		expect(toast.success).toHaveBeenCalledWith(
+			"Applied 高清黑白 to the adjustment layer"
+		);
 	});
 
 	it("previews the active LUT against the original and updates its intensity", async () => {
@@ -333,15 +337,15 @@ describe("AdjustmentsView", () => {
 		render(<JianyingFilterLabShelf />);
 
 		await screen.findByTestId("jianying-filter-lab-controls");
-		expect(screen.getByRole("button", { name: "B 滤镜" })).toHaveAttribute(
+		expect(screen.getByRole("button", { name: "B Filter" })).toHaveAttribute(
 			"aria-pressed",
 			"true"
 		);
 		expect(
-			screen.getByRole("slider", { name: "剪映滤镜强度" })
+			screen.getByRole("slider", { name: "JianYing filter strength" })
 		).toHaveAttribute("aria-valuenow", "100");
 
-		fireEvent.click(screen.getByRole("button", { name: "A 原图" }));
+		fireEvent.click(screen.getByRole("button", { name: "A Original" }));
 		expect(timeline.updateAdjustmentElement).toHaveBeenLastCalledWith(
 			"adjustment-track",
 			"adjustment-1",
@@ -357,9 +361,12 @@ describe("AdjustmentsView", () => {
 		);
 
 		timeline.updateAdjustmentElement.mockClear();
-		fireEvent.keyDown(screen.getByRole("slider", { name: "剪映滤镜强度" }), {
-			key: "ArrowLeft",
-		});
+		fireEvent.keyDown(
+			screen.getByRole("slider", { name: "JianYing filter strength" }),
+			{
+				key: "ArrowLeft",
+			}
+		);
 		expect(timeline.updateAdjustmentElement).toHaveBeenCalledWith(
 			"adjustment-track",
 			"adjustment-1",
@@ -378,7 +385,9 @@ describe("AdjustmentsView", () => {
 		render(<JianyingFilterLabShelf />);
 
 		expect(
-			await screen.findByText("滤镜实验室仅在 Offcut 桌面版中可用")
+			await screen.findByText(
+				"Filter Lab is only available in the Offcut desktop app"
+			)
 		).toBeInTheDocument();
 	});
 });

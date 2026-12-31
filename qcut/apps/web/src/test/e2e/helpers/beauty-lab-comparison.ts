@@ -22,7 +22,7 @@ export async function saveBeautyLabComparison({
 	}, destination);
 	await page
 		.getByTestId("beauty-lab-dialog")
-		.getByRole("button", { name: "导出对照 ZIP", exact: true })
+		.getByRole("button", { name: "Export comparison ZIP", exact: true })
 		.click();
 	let result: JSZip | undefined;
 	await expect

@@ -25,7 +25,10 @@ export async function loadJianyingFilterLabRenderer({
 	resourceId: string;
 }): Promise<JianyingFilterLabLoadRendererResult> {
 	const recipe = await loadRecipe({ renderer, cacheRoot });
-	if (!recipe) throw new Error("本机剪映 Shader 资源无法读取或已经变化");
+	if (!recipe)
+		throw new Error(
+			"The local JianYing shader resource cannot be read or has changed"
+		);
 	const nativeSupported = supportsJianyingNativeMultiPass({
 		resourceId,
 		version: renderer.version,

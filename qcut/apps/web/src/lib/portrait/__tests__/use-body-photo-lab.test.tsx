@@ -52,9 +52,15 @@ afterEach(() => Reflect.deleteProperty(window, "electronAPI"));
 describe("photo body launcher", () => {
 	it("disables photo actions outside Desktop", () => {
 		render(<BeautyLabBodyPhoto locale="zh" disabled={false} />);
-		expect(screen.getByText("请在 Offcut 桌面版中打开。")).toBeVisible();
-		expect(screen.getByRole("button", { name: "打开照片美体" })).toBeDisabled();
-		expect(screen.getByRole("button", { name: "选择本地资源" })).toBeDisabled();
+		expect(
+			screen.getByText("Open this in the Offcut desktop app.")
+		).toBeVisible();
+		expect(
+			screen.getByRole("button", { name: "Open photo body shaping" })
+		).toBeDisabled();
+		expect(
+			screen.getByRole("button", { name: "Choose local resources" })
+		).toBeDisabled();
 	});
 
 	it("requires verified resources before opening and supports selection cancellation", async () => {

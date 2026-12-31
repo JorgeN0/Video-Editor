@@ -737,7 +737,7 @@ describe("independent body video frame driver", () => {
 				adjustments,
 				createDecoder,
 			})
-		).rejects.toThrow("无法重建");
+		).rejects.toThrow("Could not rebuild");
 		render.mockImplementation(
 			async (request: BeautyLabIndependentSequenceFrameRequest) => ({
 				status: "replay",
@@ -753,7 +753,7 @@ describe("independent body video frame driver", () => {
 				adjustments,
 				createDecoder,
 			})
-		).rejects.toThrow("重放起点");
+		).rejects.toThrow("replay start point");
 	});
 
 	it.each([
@@ -814,7 +814,7 @@ describe("independent body video frame driver", () => {
 				adjustments,
 				createDecoder,
 			})
-		).rejects.toThrow("不匹配");
+		).rejects.toThrow("mismatched");
 	});
 
 	it("rechecks an unavailable policy immediately after installation", async () => {

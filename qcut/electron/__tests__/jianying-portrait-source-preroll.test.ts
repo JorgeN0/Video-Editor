@@ -460,6 +460,6 @@ describe("portrait fresh tracking for still photos", () => {
 			parseJianyingPortraitRenderRequest({
 				request: { ...still({ forehead: 25 }), freshTracking: "yes" },
 			})
-		).toThrow("跟踪重置");
+		).toThrow("tracking reset");
 	});
 });

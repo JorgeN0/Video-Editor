@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-pixel",
-		"name": "基础文本像素",
+		"name": "Basic textPixel",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "pixel",
@@ -23,19 +23,19 @@
 		"stylePresetId": "yellow-pop",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"pixel",
+			"Pixel",
 			"像素",
 			"游戏",
 			"方块",
 			"game",
 			"basic-pixel",
-			"基础文本像素",
+			"Basic textPixel",
 			"new-text"
 		],
 		"premium": false,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-pixel",
 			"packageId": "text-new-text-basic",
@@ -65,7 +65,7 @@
 	"template": {
 		"id": "basic-pixel",
 		"type": "text",
-		"name": "基础文本像素",
+		"name": "Basic textPixel",
 		"content": "Default text",
 		"fontSize": 64,
 		"fontFamily": "monospace",

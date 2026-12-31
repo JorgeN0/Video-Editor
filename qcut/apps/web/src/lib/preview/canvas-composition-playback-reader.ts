@@ -32,7 +32,7 @@ export function createCanvasPlaybackReader({
 	const frameBytes = width * height * 4;
 	const capacity = Math.min(maxFrames, Math.floor(maxBytes / frameBytes));
 	if (!Number.isInteger(frames) || frames < 1 || capacity < 1)
-		throw new Error("预览画面超过解码缓存容量");
+		throw new Error("Preview frame exceeds the decode cache capacity");
 	const bitmaps = new Map<number, ImageBitmap>();
 	const listeners = new Set<() => void>();
 	const controller = new AbortController();
@@ -80,7 +80,7 @@ export function createCanvasPlaybackReader({
 			}
 			if (bitmap.width !== width || bitmap.height !== height) {
 				bitmap.close();
-				throw new Error("预览缓存画面尺寸不匹配");
+				throw new Error("Preview cache frame size does not match");
 			}
 			release();
 			bitmaps.set(frame, bitmap);

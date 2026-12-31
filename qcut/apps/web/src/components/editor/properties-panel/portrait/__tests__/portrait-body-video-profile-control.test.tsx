@@ -25,7 +25,7 @@ const legacy: MediaPortraitAdjustments = {
 
 function choose({ name }: { name: string }) {
 	fireEvent.keyDown(
-		screen.getByRole("combobox", { name: "美体视频计算方式" }),
+		screen.getByRole("combobox", { name: "Video body shaping compute method" }),
 		{ key: "ArrowDown" }
 	);
 	fireEvent.keyDown(screen.getByRole("option", { name }), { key: "Enter" });
@@ -71,8 +71,8 @@ describe("body video profile selection", () => {
 	});
 	it("saves CoreML, restores it after reopening and removes the field when CPU is selected", () => {
 		const view = render(<SavedProjectHarness saved={JSON.stringify(legacy)} />);
-		expect(screen.getByRole("combobox")).toHaveTextContent("CPU 稳定");
-		choose({ name: "原生调度 CoreML" });
+		expect(screen.getByRole("combobox")).toHaveTextContent("CPU stable");
+		choose({ name: "Native-scheduled CoreML" });
 		const saved = screen.getByTestId("saved-project").textContent ?? "{}";
 		expect(JSON.parse(saved)).toEqual({
 			...legacy,
@@ -80,25 +80,27 @@ describe("body video profile selection", () => {
 		});
 		view.unmount();
 		render(<SavedProjectHarness saved={saved} />);
-		expect(screen.getByRole("combobox")).toHaveTextContent("原生调度 CoreML");
-		choose({ name: "CPU 稳定" });
+		expect(screen.getByRole("combobox")).toHaveTextContent(
+			"Native-scheduled CoreML"
+		);
+		choose({ name: "CPU stable" });
 		expect(
 			JSON.parse(screen.getByTestId("saved-project").textContent ?? "{}")
 		).toEqual(legacy);
 	});
 
 	it.each([
-		{ status: null, error: null, reason: "正在检查" },
+		{ status: null, error: null, reason: "Checking CoreML…" },
 		{ status: ready, error: "Inspection failed", reason: "Inspection failed" },
 		{
 			status: { ...ready, bodyVideoProfiles: undefined },
 			error: null,
-			reason: "CoreML 加速为可选项",
+			reason: "CoreML acceleration is optional",
 		},
 		{
 			status: { ...ready, bodyVideo: false },
 			error: null,
-			reason: "不支持视频",
+			reason: "does not support video",
 		},
 		{
 			status: { ...ready, available: false, message: "Runtime unavailable" },
@@ -116,7 +118,7 @@ describe("body video profile selection", () => {
 				},
 			},
 			error: null,
-			reason: "正在使用 CPU",
+			reason: "Using CPU",
 		},
 	])("blocks unconfigured profiles: $reason", ({ status, error, reason }) => {
 		const onChange = vi.fn();
@@ -133,14 +135,16 @@ describe("body video profile selection", () => {
 			screen.getByTestId("portrait-body-video-profile-status")
 		).toHaveTextContent(reason);
 		fireEvent.keyDown(screen.getByRole("combobox"), { key: "ArrowDown" });
-		const option = screen.getByRole("option", { name: "原生调度 CoreML" });
+		const option = screen.getByRole("option", {
+			name: "Native-scheduled CoreML",
+		});
 		expect(option).toHaveAttribute("aria-disabled", "true");
 		fireEvent.keyDown(option, { key: "Enter" });
 		expect(onChange).not.toHaveBeenCalled();
 	});
 
 	it.each([
-		{ locale: "zh", text: "正在使用 CPU。CoreML 加速为可选项。" },
+		{ locale: "zh", text: "Using CPU. CoreML acceleration is optional." },
 		{ locale: "en", text: "Using CPU. CoreML acceleration is optional." },
 	])("shows a neutral optional acceleration hint for a working CPU configuration in $locale", ({
 		locale,
@@ -186,11 +190,15 @@ describe("body video profile selection", () => {
 				onChange={onChange}
 			/>
 		);
-		expect(screen.getByRole("combobox")).toHaveTextContent("原生调度 CoreML");
+		expect(screen.getByRole("combobox")).toHaveTextContent(
+			"Native-scheduled CoreML"
+		);
 		expect(screen.getByRole("alert")).toHaveTextContent("Requires macOS arm64");
-		expect(screen.getByRole("alert")).toHaveTextContent("选择保持不变");
+		expect(screen.getByRole("alert")).toHaveTextContent(
+			"Your saved CoreML choice is unchanged"
+		);
 		expect(onChange).not.toHaveBeenCalled();
-		choose({ name: "CPU 稳定" });
+		choose({ name: "CPU stable" });
 		expect(onChange).toHaveBeenCalledExactlyOnceWith(legacy);
 	});
 });

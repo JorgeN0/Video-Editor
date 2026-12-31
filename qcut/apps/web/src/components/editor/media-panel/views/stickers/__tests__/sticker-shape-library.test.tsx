@@ -14,16 +14,16 @@ describe("StickerShapeLibrary", () => {
 			SHAPE_STICKERS.length
 		);
 		for (const label of [
-			"正方形",
-			"圆形",
-			"三角形",
-			"平行四边形",
-			"梯形",
-			"直线",
-			"箭头",
+			"Square",
+			"Circle",
+			"Triangle",
+			"Parallelogram",
+			"Trapezoid",
+			"Line",
+			"Arrow",
 		]) {
 			expect(
-				screen.getByRole("button", { name: `添加${label}到时间线` })
+				screen.getByRole("button", { name: `Add ${label} to timeline` })
 			).toBeInTheDocument();
 		}
 	});
@@ -32,7 +32,9 @@ describe("StickerShapeLibrary", () => {
 		const onSelect = vi.fn(async (_: { file: File }) => {});
 		render(<StickerShapeLibrary onSelect={onSelect} />);
 
-		fireEvent.click(screen.getByRole("button", { name: "添加箭头到时间线" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Add Arrow to timeline" })
+		);
 
 		await waitFor(() => expect(onSelect).toHaveBeenCalledTimes(1));
 		const file = onSelect.mock.calls[0]?.[0].file;
@@ -60,11 +62,13 @@ describe("StickerShapeLibrary", () => {
 			.mockRejectedValueOnce(new Error("timeline unavailable"));
 		render(<StickerShapeLibrary onSelect={onSelect} />);
 
-		const button = screen.getByRole("button", { name: "添加圆形到时间线" });
+		const button = screen.getByRole("button", {
+			name: "Add Circle to timeline",
+		});
 		fireEvent.click(button);
 
 		expect(
-			await screen.findByText("无法添加到时间线，请重试")
+			await screen.findByText("Could not add to the timeline. Please try again")
 		).toBeInTheDocument();
 		expect(button).toBeEnabled();
 

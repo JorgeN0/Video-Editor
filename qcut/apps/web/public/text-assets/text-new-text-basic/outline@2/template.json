@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-outline",
-		"name": "基础文本描边",
+		"name": "Basic textOutline",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "outline",
@@ -23,18 +23,18 @@
 		"stylePresetId": "blue-outline",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"outline",
+			"Outline",
 			"描边",
 			"轮廓",
 			"stroke",
 			"basic-outline",
-			"基础文本描边",
+			"Basic textOutline",
 			"new-text"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-outline",
 			"packageId": "text-new-text-basic",
@@ -62,7 +62,7 @@
 	"template": {
 		"id": "basic-outline",
 		"type": "text",
-		"name": "基础文本描边",
+		"name": "Basic textOutline",
 		"content": "Default text",
 		"fontSize": 72,
 		"fontFamily": "Arial",

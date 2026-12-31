@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20728,
-			"checksumSha256": "b91a5b25df1d6af263ad4e5e617baf7bafd9cedcffc280981a8e130ad2bc3a0d",
+			"byteSize": 17178,
+			"checksumSha256": "0f779e1beaedaf0181618fe3b7a187fa2ec08fe4e7da581d204993c76f4b490b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/pop@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2321,
-			"checksumSha256": "4d48d0a7f74d88a78238d6cb8ca2084f9a95647a9cfbf99b9a452f23705d82fe",
+			"byteSize": 2339,
+			"checksumSha256": "8a5c61d72ea437c1e5933d2510e6fbd562e1b877f2ea190fa44cc870aab6287d",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,7 +44,7 @@
 		},
 		"definition": {
 			"id": "basic-pop",
-			"name": "基础文本弹幕",
+			"name": "Basic textBullet comments",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "pop",
@@ -52,19 +52,19 @@
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"pop",
+				"Bullet comments",
 				"弹幕",
 				"综艺",
 				"冲击",
 				"variety",
 				"basic-pop",
-				"基础文本弹幕",
+				"Basic textBullet comments",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-pop",
 				"packageId": "text-new-text-basic",
@@ -95,7 +95,7 @@
 		"template": {
 			"id": "basic-pop",
 			"type": "text",
-			"name": "基础文本弹幕",
+			"name": "Basic textBullet comments",
 			"content": "Default text",
 			"fontSize": 72,
 			"fontFamily": "Arial",

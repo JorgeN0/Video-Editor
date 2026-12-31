@@ -67,20 +67,22 @@ describe("canonical nose and brow layout", () => {
 			["柳叶眉", "0", "100"],
 			["剑眉", "0", "100"],
 		]);
-		const field = screen.getByLabelText("剑眉数值");
+		const field = screen.getByLabelText("剑眉 value");
 		fireEvent.change(field, { target: { value: "150" } });
 		fireEvent.blur(field);
 		expect(field).toHaveValue("100");
-		fireEvent.click(screen.getByRole("button", { name: "重置剑眉" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset 剑眉" }));
 		expect(field).toHaveValue("0");
 		fireEvent.click(screen.getByRole("button", { name: "精修" }));
-		expect(screen.getByLabelText("眉毛大小数值")).toHaveValue("25");
-		expect(screen.getByLabelText("鼻子大小（2D 基础）数值")).toHaveValue("12");
+		expect(screen.getByLabelText("眉毛大小 value")).toHaveValue("25");
+		expect(screen.getByLabelText("鼻子大小（2D 基础） value")).toHaveValue(
+			"12"
+		);
 	});
 	it("disables only missing packages", () => {
 		render(<Harness missing="nose-upturned" />);
 		fireEvent.click(screen.getByRole("button", { name: "鼻子" }));
-		expect(screen.getByLabelText("小翘鼻数值")).toBeDisabled();
-		expect(screen.getByLabelText("立体鼻数值")).not.toBeDisabled();
+		expect(screen.getByLabelText("小翘鼻 value")).toBeDisabled();
+		expect(screen.getByLabelText("立体鼻 value")).not.toBeDisabled();
 	});
 });

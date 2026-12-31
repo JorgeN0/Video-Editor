@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 14826,
-			"checksumSha256": "181f8c89fad2857e2d21dcd40512935c64d38dbc8cd76691e0f79259b61a0302",
+			"byteSize": 13454,
+			"checksumSha256": "3939e367a8cee182de0556daadec5b1ce78a196b5076570820f15ee932a0f983",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-recent/warning@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2368,
-			"checksumSha256": "5baec5c0d85b8d11a85ef32c6677979b82f7e6791fe51a1947d58fea38af7980",
+			"byteSize": 2325,
+			"checksumSha256": "8975652355a2f831bca498379d16876fd255d04db8182f2032b964ce89dbe5e9",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "recent-warning",
-			"name": "最近使用警示",
+			"name": "RecentWarning",
 			"category": "recent",
 			"groupId": "mine",
 			"variantId": "warning",
-			"content": "最近",
+			"content": "Recent",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"recent",
-				"最近使用",
-				"最近",
+				"Recent",
 				"warning",
+				"Warning",
 				"警示",
 				"醒目",
 				"黄色",
 				"recent-warning",
-				"最近使用警示",
+				"RecentWarning",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-recent-warning",
 				"packageId": "text-mine-recent",
@@ -96,8 +95,8 @@
 		"template": {
 			"id": "recent-warning",
 			"type": "text",
-			"name": "最近使用警示",
-			"content": "最近",
+			"name": "RecentWarning",
+			"content": "Recent",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#164e63",

@@ -318,7 +318,7 @@ export function ShaderTimelineTransitionOverlay({
 			width={canvasSize.width}
 			height={canvasSize.height}
 			className="pointer-events-none absolute inset-0 z-[36] size-full object-fill"
-			aria-label="Shader 转场预览"
+			aria-label="Shader transition preview"
 			data-testid="shader-timeline-transition-preview"
 			data-transition-id={pair.transition.id}
 		/>

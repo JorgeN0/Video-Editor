@@ -52,17 +52,17 @@ export async function selectCoreMLBodyProfile({
 	});
 	await page
 		.getByTestId("media-properties")
-		.getByRole("tab", { name: "美颜美体", exact: true })
+		.getByRole("tab", { name: "Retouch", exact: true })
 		.click();
 	const selector = page.getByTestId("portrait-body-video-profile-select");
 	await expect(selector).toBeVisible();
 	await expect(selector).toBeEnabled();
 	await selector.click();
 	await page
-		.getByRole("option", { name: "原生调度 CoreML", exact: true })
+		.getByRole("option", { name: "Native-scheduled CoreML", exact: true })
 		.click();
 	await assertSavedCoreMLBodyProfile({ page });
-	await expect(selector).toContainText("原生调度 CoreML");
+	await expect(selector).toContainText("Native-scheduled CoreML");
 	await mkdir(path.dirname(output), { recursive: true });
 	await page.screenshot({ path: output });
 	return {

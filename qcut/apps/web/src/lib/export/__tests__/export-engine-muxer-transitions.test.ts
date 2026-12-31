@@ -269,7 +269,7 @@ describe("ExportEngineMuxer clip transitions", () => {
 	});
 
 	it.each([
-		{ installed: false, renderer: "本机剪映引擎" },
+		{ installed: false, renderer: "local JianYing engine" },
 		{ installed: true, renderer: "Offcut C++" },
 	])("reports $renderer for tunnel seams after muxing", async ({
 		installed,
@@ -314,7 +314,7 @@ describe("ExportEngineMuxer clip transitions", () => {
 		);
 		expect(mocks.cleanupExportSession).toHaveBeenCalledWith("session-1");
 		expect(blob.size).toBe(8);
-		expect(statuses).toContain(`已用${renderer}渲染 1 个转场`);
+		expect(statuses).toContain(`Rendered 1 transition(s) with ${renderer}`);
 		expect(statuses.at(-1)).toBe("Export complete!");
 	});
 
@@ -350,7 +350,7 @@ describe("ExportEngineMuxer clip transitions", () => {
 		});
 
 		await expect(engine.export()).rejects.toThrow(
-			"本机剪映转场需要 Offcut 桌面版"
+			"Local JianYing transitions need the JianYing engine in the Offcut desktop app"
 		);
 		expect(mocks.start).not.toHaveBeenCalled();
 	});

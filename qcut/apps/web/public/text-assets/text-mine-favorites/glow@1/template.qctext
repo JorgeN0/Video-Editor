@@ -11,8 +11,8 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16676,
-			"checksumSha256": "b0b756b43c2ce5a80efb6e77ddcacd13dd7b36def66acac63f9fa71bf215841e",
+			"byteSize": 13708,
+			"checksumSha256": "40b3769583b12bb9b4dff49ae092a0791005d7aadbee51dd9e713f2e4a76af45",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
@@ -20,7 +20,7 @@
 		},
 		{
 			"byteSize": 2287,
-			"checksumSha256": "89febdca080a8dc692130d86ca94a50321c6f9562f6372100eb6c239e9b70626",
+			"checksumSha256": "9ee381809830d1ef6a4bd069b437095db4cf2bca13ba460f6f0b3be1974649e8",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,26 @@
 		},
 		"definition": {
 			"id": "favorites-glow",
-			"name": "收藏发光",
+			"name": "FavoritesGlow",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "glow",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"glow",
+				"Glow",
 				"发光",
 				"霓虹",
 				"夜景",
 				"neon",
 				"favorites-glow",
-				"收藏发光",
+				"FavoritesGlow",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-glow",
 				"packageId": "text-mine-favorites",
@@ -97,8 +97,8 @@
 		"template": {
 			"id": "favorites-glow",
 			"type": "text",
-			"name": "收藏发光",
-			"content": "收藏",
+			"name": "FavoritesGlow",
+			"content": "Favorites",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#fff1f2",

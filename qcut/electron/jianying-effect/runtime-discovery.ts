@@ -24,19 +24,19 @@ function describe({
 }): string {
 	switch (state) {
 		case "ready":
-			return `已发现 ${availableCount} 个可用的本机剪映特效。`;
+			return `Found ${availableCount} available local JianYing effects.`;
 		case "unsupported-platform":
-			return "本机剪映特效仅支持 macOS。";
+			return "Local JianYing effects are supported only on macOS.";
 		case "app-missing":
-			return "未检测到剪映专业版，无法使用本机特效渲染。";
+			return "JianYing Pro was not detected, so local effect rendering is unavailable.";
 		case "bridge-missing":
-			return "剪映运行时桥接未编译，无法渲染本机特效。";
+			return "The JianYing runtime bridge is not compiled, so local effects cannot be rendered.";
 		case "runtime-incompatible":
-			return "本机剪映版本与已验证的运行时不一致。";
+			return "The local JianYing version does not match the verified runtime.";
 		case "packages-missing":
-			return "尚未发现任何特效目录：请在剪映中打开一次特效面板后重试。";
+			return "No effect folders found yet. Open the effects panel once in JianYing, then try again.";
 		default:
-			return "读取本机剪映特效时出错。";
+			return "Error reading local JianYing effects.";
 	}
 }
 

@@ -148,7 +148,7 @@ export function TransitionSidebar({
 						active={effectCategoryActive}
 						controls="transition-effect-categories"
 						expanded={effectsExpanded}
-						label="转场效果"
+						label="Transitions"
 						onToggle={toggleEffects}
 					/>
 					{effectsExpanded ? (
@@ -174,7 +174,7 @@ export function TransitionSidebar({
 						active={category === "lab"}
 						controls="transition-lab-categories"
 						expanded={labExpanded}
-						label="转场实验室"
+						label="Transition Lab"
 						onToggle={toggleLab}
 					/>
 					{labExpanded ? (
@@ -199,7 +199,7 @@ export function TransitionSidebar({
 												? "bg-primary/15 font-medium text-primary"
 												: "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
 										)}
-										aria-label={`${group.label} ${count} 个转场`}
+										aria-label={`${group.label}, transitions: ${count}`}
 										aria-pressed={active}
 										onClick={() => onSelectLabGroup({ group: group.id })}
 										onKeyDown={(event) => {

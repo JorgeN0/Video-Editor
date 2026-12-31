@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 17876,
-			"checksumSha256": "4442e2ca8ad161e9d21d5b29b7317477aa6970c65aedf04ab5fb50e637706bd1",
+			"byteSize": 14652,
+			"checksumSha256": "a843abe758617b866f2b32e0480d9184eac54798a70e14b72437e906b100ddba",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/plain@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2224,
-			"checksumSha256": "156a6bdd181c6e7496d63b38e4dd429c370e09ba3e9342f11210e5518b41c3f1",
+			"byteSize": 2229,
+			"checksumSha256": "a1d365df1f70ce17b7954c007d990bed4d864a5c43afa4d28c1b5993980323ed",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,26 @@
 		},
 		"definition": {
 			"id": "favorites-plain",
-			"name": "收藏基础",
+			"name": "FavoritesBasic",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "plain",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "clean-white",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"plain",
+				"Basic",
 				"基础",
 				"干净",
 				"白色",
 				"clean",
 				"favorites-plain",
-				"收藏基础",
+				"FavoritesBasic",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-mine-favorites-plain",
 				"packageId": "text-mine-favorites",
@@ -91,8 +91,8 @@
 		"template": {
 			"id": "favorites-plain",
 			"type": "text",
-			"name": "收藏基础",
-			"content": "收藏",
+			"name": "FavoritesBasic",
+			"content": "Favorites",
 			"fontSize": 64,
 			"fontFamily": "Arial",
 			"color": "#fff1f2",

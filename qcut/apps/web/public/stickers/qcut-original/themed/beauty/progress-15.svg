@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<rect x="44" y="178" width="424" height="156" rx="39" fill="#5a3448" stroke="white" stroke-width="28"/><rect x="74" y="285" width="364" height="22" rx="11" fill="white" opacity="0.35"/><rect x="74" y="285" width="302" height="22" rx="11" fill="#e76f9a"/><text x="256" y="235" text-anchor="middle" dominant-baseline="middle" fill="white" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">口红试色</text>
+		<rect x="44" y="178" width="424" height="156" rx="39" fill="#5a3448" stroke="white" stroke-width="28"/><rect x="74" y="285" width="364" height="22" rx="11" fill="white" opacity="0.35"/><rect x="74" y="285" width="302" height="22" rx="11" fill="#e76f9a"/><text x="256" y="235" text-anchor="middle" dominant-baseline="middle" fill="white" stroke="white" stroke-width="0" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="39" font-weight="900">Lipstick swatch</text>
 		<path d="M 379 47 H 424 V 93 H 438 V 163 H 365 V 93 H 379 Z" fill="#9b5de5" stroke="white" stroke-width="12" stroke-linejoin="round"/>
 			<path d="M 383 47 L 420 16 V 47 Z" fill="#e76f9a"/>
 		<g fill="#9b5de5" stroke="white" stroke-width="7" stroke-linejoin="round">

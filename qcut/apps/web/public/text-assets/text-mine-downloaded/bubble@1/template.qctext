@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16576,
-			"checksumSha256": "370e617d7901cffc4d3bf1da2f5982d706b21d782b4492bd22e1db40d55875b9",
+			"byteSize": 14916,
+			"checksumSha256": "b32c95dad84d14de768061e71c15938258ed2779b8898693b06d3a3193b88b78",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/bubble@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2364,
-			"checksumSha256": "110b3fd7d6127480943f8ed3f188fa247122d1f193be1ba15417880f0bc484a7",
+			"byteSize": 2318,
+			"checksumSha256": "7bb081a6875d5c0dc9fce0c81a44e66de5661b81168a282c4baf19261753a523",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,24 @@
 		},
 		"definition": {
 			"id": "downloaded-bubble",
-			"name": "已下载气泡",
+			"name": "Bubble",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "bubble",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"bubble",
+				"Bubble",
 				"气泡",
 				"圆润",
 				"可爱",
 				"downloaded-bubble",
-				"已下载气泡",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-mine-downloaded-bubble",
 				"packageId": "text-mine-downloaded",
@@ -94,8 +93,8 @@
 		"template": {
 			"id": "downloaded-bubble",
 			"type": "text",
-			"name": "已下载气泡",
-			"content": "已下载",
+			"name": "Bubble",
+			"content": "Downloaded",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#16a34a",

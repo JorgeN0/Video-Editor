@@ -76,7 +76,7 @@ function setClip(mediaId: string, trackType: "media" | "audio" = "media") {
 	const tracks: TimelineTrack[] = [
 		{
 			id: "main",
-			name: "主轨道",
+			name: "Main track",
 			type: trackType,
 			isMain: trackType === "media",
 			elements: [

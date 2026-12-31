@@ -34,7 +34,7 @@ function shotFile(): string {
 function timelineWith(clip: Record<string, unknown>) {
 	return {
 		name: "v21",
-		tracks: [{ id: "main", index: 0, name: "主轨道", elements: [clip] }],
+		tracks: [{ id: "main", index: 0, name: "Main track", elements: [clip] }],
 	};
 }
 

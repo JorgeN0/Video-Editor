@@ -34,7 +34,7 @@ export function useJianyingFilterLab() {
 			setState({
 				checking: false,
 				...EMPTY_CATALOG,
-				error: "滤镜实验室仅在 Offcut 桌面版中可用",
+				error: "Filter Lab is only available in the Offcut desktop app",
 			});
 			return null;
 		}

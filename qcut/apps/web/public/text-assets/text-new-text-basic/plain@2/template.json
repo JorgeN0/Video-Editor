@@ -23,9 +23,10 @@
 		"stylePresetId": "clean-white",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"plain",
+			"Basic",
 			"基础",
 			"干净",
 			"白色",
@@ -34,7 +35,6 @@
 			"new-text"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-new-text-basic-plain",
 			"packageId": "text-new-text-basic",

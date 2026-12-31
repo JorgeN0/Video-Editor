@@ -3,7 +3,7 @@
 		{
 			"id": "onnx-7007044b29",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "7007044b29d878b7c7c011e4e429aebaaabb0cc172dcc6c15d8e9e074497c145",
@@ -16,7 +16,7 @@
 		{
 			"id": "onnx-cf82aec718",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "cf82aec718a91a2b179d32907c668a3e861f4e8ba8cc5a228752a0cc3d1eec03",
@@ -29,7 +29,7 @@
 		{
 			"id": "onnx-993a1a5c9b",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "993a1a5c9b891619256d0076c0bc1bf14f0e044061048994c98edac10b37f966",
@@ -42,7 +42,7 @@
 		{
 			"id": "onnx-ed0d641a25",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "ed0d641a25f8e1df9e60b07ddfdbd23688241e356a3c87c5e101961a4ef7ec87",
@@ -55,7 +55,7 @@
 		{
 			"id": "onnx-c006aea752",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "c006aea752611ad5985e66a52b5712d5596f77f26fa997c0787c425fa4530f83",
@@ -68,7 +68,7 @@
 		{
 			"id": "onnx-aeaed9cb06",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "aeaed9cb0652191b30b7dac99020343ba73cf0ad3d88b5b2410ecac4260bae93",
@@ -81,7 +81,7 @@
 		{
 			"id": "onnx-080f744b00",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "080f744b00b45a30f43218f4ff38d6b683fba659208fbfd8e1b6a8e83b620fad",
@@ -94,7 +94,7 @@
 		{
 			"id": "onnx-5da876d5d3",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "5da876d5d305e79bfd8e17052f0c653cf67bae01d5b8ca126166133a566703fa",
@@ -107,7 +107,7 @@
 		{
 			"id": "onnx-5f0d053c80",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "5f0d053c80d2e17f97cc78dc1e2efd81ae4225096671c9f1998a90f31e329595",
@@ -120,7 +120,7 @@
 		{
 			"id": "onnx-55eaf35738",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "55eaf35738c8864366f6de9fdafe42e3bd65a6b2b2072b21a7a345ca92c320c8",
@@ -133,7 +133,7 @@
 		{
 			"id": "onnx-44863c7c09",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "44863c7c094a3be4a94362f2af1a26f79c6ad8d11f60bebaebcf92d579e657ad",
@@ -146,7 +146,7 @@
 		{
 			"id": "onnx-91fce59389",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "91fce59389c6ea2f8b66660ce35f95819772e7e188b8083f048157630c8b925e",
@@ -159,7 +159,7 @@
 		{
 			"id": "onnx-a2e8dace0c",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "a2e8dace0cc71fc31490f8622b9741fcad45266da2db9ca11436b1df5336f7a1",
@@ -172,7 +172,7 @@
 		{
 			"id": "onnx-c5a48afced",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "c5a48afced404c066cc98b3879e27f75ba3cb1e848da2beb4a73f6fade6f2a52",
@@ -185,7 +185,7 @@
 		{
 			"id": "onnx-d4605399c4",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "d4605399c43d507d10d5af64b79459649e9c034ce07d37674bdaa7996e0de144",
@@ -198,7 +198,7 @@
 		{
 			"id": "onnx-8b2f282c17",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "8b2f282c172b5bbab09d03e48e035f3de65273119ee6fbc974ba4f81fd45e7b3",
@@ -211,7 +211,7 @@
 		{
 			"id": "onnx-ab9dd00637",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "ab9dd00637c5c2fce86df3c49a4e1053cdec2796301a518177feb71064cd23ad",
@@ -224,7 +224,7 @@
 		{
 			"id": "onnx-f8b146d295",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "f8b146d29597fb64856e5d5c22993ac05a877882b8a37537066170bf7023ec7b",
@@ -237,7 +237,7 @@
 		{
 			"id": "onnx-df4515aaaa",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "df4515aaaa26a0bf88ec671df793cf6bc22dd1cf15941c14ee754a6e11874ce3",
@@ -250,7 +250,7 @@
 		{
 			"id": "onnx-7c3d21bfb1",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "7c3d21bfb1e8c4ade449fc9f7c8b24110093fa51271c9af916866260fe55b17d",
@@ -263,7 +263,7 @@
 		{
 			"id": "onnx-5decceedc9",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "5decceedc9608cd0e47e139a8a206c312f45ba948a0d20179942aeefeb7f687c",
@@ -276,7 +276,7 @@
 		{
 			"id": "onnx-3dde44de1e",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "3dde44de1ec6bd42e6b13c5d19355b8027b9286bfd824cb4b4bb7ba568ec47e1",
@@ -289,7 +289,7 @@
 		{
 			"id": "onnx-b4a37198b9",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "b4a37198b9b9b209464dfaa5ea8ce22e6f1907e2982c36025228fffb7e855421",
@@ -302,7 +302,7 @@
 		{
 			"id": "onnx-f0364e34ee",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "f0364e34eebfea8668645089e04c6c09f54e86f31c1ba944181d06f5c114a80f",
@@ -315,7 +315,7 @@
 		{
 			"id": "onnx-56907e3aea",
 			"format": "onnx",
-			"label": "人体骨架粗定位",
+			"label": "Coarse Body Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "56907e3aea226e93063de3f3de890280fd58908fe7800bdac148bc9017436cb0",
@@ -328,7 +328,7 @@
 		{
 			"id": "onnx-37e8fb436f",
 			"format": "onnx",
-			"label": "单人姿态细化 R2",
+			"label": "Single-Person Pose Refinement R2",
 			"group": "body",
 			"status": "validated",
 			"sha256": "37e8fb436f82ad688f4508f678ddf86da675c0f0749c65fa97685f78fad07a52",
@@ -341,7 +341,7 @@
 		{
 			"id": "onnx-227622a7c4",
 			"format": "onnx",
-			"label": "单人骨架精定位",
+			"label": "Fine Single-Person Skeleton Localization",
 			"group": "body",
 			"status": "portable",
 			"sha256": "227622a7c475cbddceceb21d9da3ce20fab3060788965dadd196c72366c1b07d",
@@ -354,7 +354,7 @@
 		{
 			"id": "onnx-77bff92e55",
 			"format": "onnx",
-			"label": "单人姿态细化 初版",
+			"label": "Single-Person Pose Refinement, First Version",
 			"group": "body",
 			"status": "experimental",
 			"sha256": "77bff92e5560d6b194207fa8147f18147dc1a69cabed43faf6054a5a72437bb9",
@@ -367,7 +367,7 @@
 		{
 			"id": "pt2-6a941dbcb5",
 			"format": "pt2",
-			"label": "人脸对齐 120 五个预测头",
+			"label": "Face Alignment 120 Five Prediction Heads",
 			"group": "export",
 			"status": "experimental",
 			"sha256": "aa9c11bc51cda9b44a0afd33c6f482cfc5e832cf5fc3c7770640dd06c1cb2c8b",
@@ -380,7 +380,7 @@
 		{
 			"id": "pt2-94752ca796",
 			"format": "pt2",
-			"label": "人脸对齐 120 五个预测头",
+			"label": "Face Alignment 120 Five Prediction Heads",
 			"group": "export",
 			"status": "experimental",
 			"sha256": "c3b74ee26fa841d3fe4e1d9184d54390bf16aed3b5bb12f9c3b3f52ecfe8c28e",
@@ -393,7 +393,7 @@
 		{
 			"id": "pt2-d2b845b743",
 			"format": "pt2",
-			"label": "人脸对齐 120 五个预测头",
+			"label": "Face Alignment 120 Five Prediction Heads",
 			"group": "export",
 			"status": "experimental",
 			"sha256": "82b4d53ce9a57a3bc27d711794bfd3f7ee500414f67bb1dbd0f1ae1c1f530cee",
@@ -406,7 +406,7 @@
 		{
 			"id": "pt2-17feeebef9",
 			"format": "pt2",
-			"label": "人脸对齐 120 骨干",
+			"label": "Face Alignment 120 Backbone",
 			"group": "export",
 			"status": "experimental",
 			"sha256": "84ac61714db7ca746d873aef13e6fefa0830560f09404531bba5c00e7ec7ea50",
@@ -419,7 +419,7 @@
 		{
 			"id": "pt2-4ad6dceaf9",
 			"format": "pt2",
-			"label": "人脸对齐 120 骨干",
+			"label": "Face Alignment 120 Backbone",
 			"group": "export",
 			"status": "experimental",
 			"sha256": "bb25332563b40b9f9d7e162bc2c2ea69d77eff87f72f16ed3a639cc9549a245e",
@@ -432,7 +432,7 @@
 		{
 			"id": "pt2-af6fa81478",
 			"format": "pt2",
-			"label": "人脸对齐 160 五个预测头",
+			"label": "Face Alignment 160 Five Prediction Heads",
 			"group": "export",
 			"status": "experimental",
 			"sha256": "abe526200746361011c81d2612a33354c17f19b19b394d50f4d8a15ca073fcba",
@@ -445,7 +445,7 @@
 		{
 			"id": "pt2-8cf1ad1dee",
 			"format": "pt2",
-			"label": "人脸对齐 160 五个预测头",
+			"label": "Face Alignment 160 Five Prediction Heads",
 			"group": "export",
 			"status": "experimental",
 			"sha256": "afc502395f06f52fb4773ff6a86f45698ef09c9f60ab5da632dd446e59c96025",
@@ -458,7 +458,7 @@
 		{
 			"id": "pt2-6566208b9d",
 			"format": "pt2",
-			"label": "人脸对齐 160 五个预测头",
+			"label": "Face Alignment 160 Five Prediction Heads",
 			"group": "export",
 			"status": "experimental",
 			"sha256": "d89c995c2a65901461ea08ef931308dd190841b7214e7e4d1fcef2c24013c91b",
@@ -471,7 +471,7 @@
 		{
 			"id": "pt2-aa179337e1",
 			"format": "pt2",
-			"label": "人脸对齐 160 骨干",
+			"label": "Face Alignment 160 Backbone",
 			"group": "export",
 			"status": "experimental",
 			"sha256": "859b5af88385ca771f5ffb89468ff536b9caf4b662cde16d552a69d26b3f611b",
@@ -484,7 +484,7 @@
 		{
 			"id": "pt2-70fa732a11",
 			"format": "pt2",
-			"label": "人脸检测 320×320",
+			"label": "Face Detection 320×320",
 			"group": "export",
 			"status": "experimental",
 			"sha256": "a9fe9d8ccda82b67333af2e27d6b62d488c134678665007abde953e859e04013",
@@ -497,7 +497,7 @@
 		{
 			"id": "pt2-c97896cb85",
 			"format": "pt2",
-			"label": "人脸检测 320×576",
+			"label": "Face Detection 320×576",
 			"group": "export",
 			"status": "experimental",
 			"sha256": "310bb80199880b2cf1e286f46f9043021f18b9ed148f37be49b8c86b9e20756a",
@@ -510,7 +510,7 @@
 		{
 			"id": "onnx-45e3499295",
 			"format": "onnx",
-			"label": "人脸 106 点初始化",
+			"label": "Face 106-Point Initialization",
 			"group": "face",
 			"status": "portable",
 			"sha256": "45e3499295914247ab3a74fc080cf82c9cdecc82592224580a775838a5410174",
@@ -523,7 +523,7 @@
 		{
 			"id": "onnx-26b5c79a46",
 			"format": "onnx",
-			"label": "人脸 106 点精定位与跟踪",
+			"label": "Face 106-Point Refinement and Tracking",
 			"group": "face",
 			"status": "portable",
 			"sha256": "26b5c79a46478896bb91d9693dd114c2374d7b64b0e0b64245f77cf6289d5364",
@@ -536,7 +536,7 @@
 		{
 			"id": "onnx-8b4b5f2bb0",
 			"format": "onnx",
-			"label": "人脸拟合 106→221 点",
+			"label": "Face Fitting 106→221 Points",
 			"group": "face",
 			"status": "validated",
 			"sha256": "8b4b5f2bb0bca0163b5cc74a799ed7932448f0cea0017db5a935f1acb2c48bcf",
@@ -549,7 +549,7 @@
 		{
 			"id": "onnx-4733751ec4",
 			"format": "onnx",
-			"label": "动态尺寸人脸检测",
+			"label": "Dynamic-Size Face Detection",
 			"group": "face",
 			"status": "portable",
 			"sha256": "4733751ec48c8dc5f8ca3fe3fbbfaa87c7f1393be5fba1d02320e4e71faa749a",
@@ -562,7 +562,7 @@
 		{
 			"id": "onnx-665d7d9beb",
 			"format": "onnx",
-			"label": "单眼虹膜 20 点定位",
+			"label": "Single-Eye Iris 20-Point Localization",
 			"group": "face",
 			"status": "portable",
 			"sha256": "665d7d9beb664594ced038cc68d04f03b7687aa58aa782715176724d62a80b3c",
@@ -575,7 +575,7 @@
 		{
 			"id": "onnx-eb807d7567",
 			"format": "onnx",
-			"label": "面部 240 点精细定位",
+			"label": "Fine Face 240-Point Localization",
 			"group": "face",
 			"status": "portable",
 			"sha256": "eb807d75672d09ce3566ebd6397ae3004d6a7ea5796584cc1352fd5a72a95956",
@@ -588,7 +588,7 @@
 		{
 			"id": "onnx-931b95bbb4",
 			"format": "onnx",
-			"label": "人脸对齐 120 五个预测头",
+			"label": "Face Alignment 120 Five Prediction Heads",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "931b95bbb4b0f57d2a7c47f1a308baab676fd5f708d8715aeb679f61b3a2e398",
@@ -601,7 +601,7 @@
 		{
 			"id": "onnx-253c53f118",
 			"format": "onnx",
-			"label": "人脸对齐 120 逐层诊断",
+			"label": "Face Alignment 120 Layer Diagnostics",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "253c53f118e0492d33dad8281f0658d0c05baeade0f1783b52d27510f06fd74c",
@@ -614,7 +614,7 @@
 		{
 			"id": "onnx-a721391db1",
 			"format": "onnx",
-			"label": "人脸对齐 120 逐层诊断",
+			"label": "Face Alignment 120 Layer Diagnostics",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "a721391db12d0ed1dbceb9c89b0556371847d832700bbfe7e0f5f5f32ffd3140",
@@ -627,7 +627,7 @@
 		{
 			"id": "onnx-fec16cb674",
 			"format": "onnx",
-			"label": "人脸对齐 120 骨干",
+			"label": "Face Alignment 120 Backbone",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "fec16cb6747e6325129c181082379aac54a73f5af149a219e2c2b5d2e71a7cec",
@@ -640,7 +640,7 @@
 		{
 			"id": "onnx-baa2134726",
 			"format": "onnx",
-			"label": "人脸对齐 120 骨干逐层诊断",
+			"label": "Face Alignment 120 Backbone Layer Diagnostics",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "baa21347260c78735200e3a13242ab5e8ad92988c22655b7026771a51713af88",
@@ -653,7 +653,7 @@
 		{
 			"id": "onnx-a328dd27b7",
 			"format": "onnx",
-			"label": "人脸对齐 160 五个预测头",
+			"label": "Face Alignment 160 Five Prediction Heads",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "a328dd27b7ec2bbe23f1f0ce74b0d0b1eca2d1b14e2593336ec41a891c1ff740",
@@ -666,7 +666,7 @@
 		{
 			"id": "onnx-f400fd0ef8",
 			"format": "onnx",
-			"label": "人脸对齐 160 逐层诊断",
+			"label": "Face Alignment 160 Layer Diagnostics",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "f400fd0ef865f73ad22bb5c81b150480f731d3ac9b41703519eca3bd6e912892",
@@ -679,7 +679,7 @@
 		{
 			"id": "onnx-7b5b8ecf6d",
 			"format": "onnx",
-			"label": "人脸对齐 160 逐层诊断",
+			"label": "Face Alignment 160 Layer Diagnostics",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "7b5b8ecf6dd7d57f2d20350694ff125efc15bc079ab924d661171183b7a4e833",
@@ -692,7 +692,7 @@
 		{
 			"id": "onnx-609cd5c58d",
 			"format": "onnx",
-			"label": "人脸对齐 160 骨干",
+			"label": "Face Alignment 160 Backbone",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "609cd5c58d3bdd5329749f3c377b241b00f5602b32cdb9bb3623ae1970095707",
@@ -705,7 +705,7 @@
 		{
 			"id": "onnx-1ec46d31dd",
 			"format": "onnx",
-			"label": "人脸对齐 160 骨干逐层诊断",
+			"label": "Face Alignment 160 Backbone Layer Diagnostics",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "1ec46d31dd1e30b44b43c761dfb076ca2376a1259ae60fe47fbbb93b63734550",
@@ -718,7 +718,7 @@
 		{
 			"id": "onnx-79650e2b4f",
 			"format": "onnx",
-			"label": "人脸拟合四维输入版",
+			"label": "Face Fitting, 4D Input Version",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "79650e2b4fcc5410182ffaf48c1bcd209f8a1931d0a6f74b53c8bba8ad0938f2",
@@ -731,7 +731,7 @@
 		{
 			"id": "onnx-c43dfa89e2",
 			"format": "onnx",
-			"label": "人脸检测 320×320",
+			"label": "Face Detection 320×320",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "c43dfa89e2ffea786cc65bc9d2e63a89c6182b03abb3ac4fca7a0de29ac8dd6e",
@@ -744,7 +744,7 @@
 		{
 			"id": "onnx-902ad532a7",
 			"format": "onnx",
-			"label": "人脸检测 320×320 逐层诊断",
+			"label": "Face Detection 320×320 Layer Diagnostics",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "902ad532a7cf171f1f07cab11b86d6d0a7d67a8f9fbd120f288eebe1d04c6992",
@@ -757,7 +757,7 @@
 		{
 			"id": "onnx-a733af3c60",
 			"format": "onnx",
-			"label": "人脸检测 320×576",
+			"label": "Face Detection 320×576",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "a733af3c6036b9635fde394dc34528686e5400a7497d4a9656b39a0a5e20b38a",
@@ -770,7 +770,7 @@
 		{
 			"id": "onnx-356b9ba6ce",
 			"format": "onnx",
-			"label": "人脸检测 320×576 逐层诊断",
+			"label": "Face Detection 320×576 Layer Diagnostics",
 			"group": "face",
 			"status": "experimental",
 			"sha256": "356b9ba6ce824a9e6f51dd343f388ffd75a972e4aa2979245ddbe9777b80a276",
@@ -783,7 +783,7 @@
 		{
 			"id": "pt-e42f31bd9f",
 			"format": "pt",
-			"label": "106 点人脸拟合",
+			"label": "106-Point Face Fitting",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "e42f31bd9fc511d3a1326cd6fd4a0894bcae752e7f48db46bd8216e067657023",
@@ -796,7 +796,7 @@
 		{
 			"id": "pt-821242daff",
 			"format": "pt",
-			"label": "73 类图像分类",
+			"label": "73-Class Image Classification",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "821242daffa3aee05935c3896602f9d314c3643dee2d48638582a15b66a9197a",
@@ -809,7 +809,7 @@
 		{
 			"id": "pt-d271bfe65a",
 			"format": "pt",
-			"label": "73 类图像分类 · 早期版",
+			"label": "73-Class Image Classification - Early",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "d271bfe65af12970df534eeea5ab9ecc18137daa722bd4ec6a1a615fc6fee58f",
@@ -822,7 +822,7 @@
 		{
 			"id": "pt-c72ce729fc",
 			"format": "pt",
-			"label": "CLIP 图像特征 · 2M",
+			"label": "CLIP Image Features - 2M",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "c72ce729fc62c3ddd8782248ceb26a51ba10d14902fb4a5ed3cd36017631af13",
@@ -835,7 +835,7 @@
 		{
 			"id": "pt-378b85b2ea",
 			"format": "pt",
-			"label": "CLIP 图像特征 · 30M",
+			"label": "CLIP Image Features - 30M",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "378b85b2eac815c8ca09b6086e3dc61833a63bc227d99be8b0d9bbd96d6bac19",
@@ -848,7 +848,7 @@
 		{
 			"id": "pt-8ebbc40d75",
 			"format": "pt",
-			"label": "GRU 人像抠像 · 有序 CPU v3",
+			"label": "GRU Portrait Cutout - Ordered CPU v3",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "c126a47ea7596bf632f128e461c8141bc570b7de3692836d30b062e520130a4e",
@@ -861,7 +861,7 @@
 		{
 			"id": "pt-98da44a79d",
 			"format": "pt",
-			"label": "七帧镜头切分",
+			"label": "Seven-Frame Shot Splitting",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "98da44a79ddbeeb25ea73a087074fc10bc81d12c7c109c6920f12cd317acdaf2",
@@ -874,7 +874,7 @@
 		{
 			"id": "pt-b2ffee0253",
 			"format": "pt",
-			"label": "三输入视频降噪",
+			"label": "Three-Input Video Denoising",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "b2ffee025387b62ee3bf79e79b2650710d6ed3226f8b515e623c3360031118a6",
@@ -887,7 +887,7 @@
 		{
 			"id": "pt-ef40685f90",
 			"format": "pt",
-			"label": "人体骨架特征",
+			"label": "Body Skeleton Features",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "ef40685f90a685c86d4167e972d2758722f76a9f48ad83911579426745afce7b",
@@ -900,7 +900,7 @@
 		{
 			"id": "pt-84436c390d",
 			"format": "pt",
-			"label": "六类人物分割",
+			"label": "Six-Class Person Segmentation",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "84436c390db53727660fe3e8d308337e0357e9bc2bf5042abcf180556e8f75f7",
@@ -913,7 +913,7 @@
 		{
 			"id": "pt-76b64723c1",
 			"format": "pt",
-			"label": "文字区域检测",
+			"label": "Text Region Detection",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "76b64723c18ce40589f23eea7df68ad6d111dbaab4ee2cad5d6da6fc420e1bd4",
@@ -926,7 +926,7 @@
 		{
 			"id": "pt-f1904bebb8",
 			"format": "pt",
-			"label": "文字行识别 · v2",
+			"label": "Text Line Recognition - v2",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "f1904bebb8b7b63c24dead1ad9ee83ee7e829355039e24268ec7e453cd42022e",
@@ -939,7 +939,7 @@
 		{
 			"id": "pt-74a35a9cbd",
 			"format": "pt",
-			"label": "文字行识别 · v4",
+			"label": "Text Line Recognition - v4",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "74a35a9cbde6bdcdb0f8dacdebf85071ac4927f03aafb7bea44f0e18845534ff",
@@ -952,7 +952,7 @@
 		{
 			"id": "pt-a4a881d5d8",
 			"format": "pt",
-			"label": "斑痘修饰 · 有序计算版",
+			"label": "Blemish Retouch - Ordered Compute",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "a4a881d5d841dc97c51bd8a562752af0e1d55e24d37b663c5c0b83bf85ea642a",
@@ -965,7 +965,7 @@
 		{
 			"id": "pt-9141ea615a",
 			"format": "pt",
-			"label": "旧版十一帧镜头切分",
+			"label": "Legacy Eleven-Frame Shot Splitting",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "9141ea615a32abd33f769d0bb52a6bf24848b3582c908f99cfe6a259292975e7",
@@ -978,7 +978,7 @@
 		{
 			"id": "pt-10e6ef54b2",
 			"format": "pt",
-			"label": "显著主体抠图",
+			"label": "Salient Subject Cutout",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "10e6ef54b2cc0e5acedb34019c047315cfa0301e4e415981d672c45c6edf8a80",
@@ -991,7 +991,7 @@
 		{
 			"id": "pt-7517a12462",
 			"format": "pt",
-			"label": "条件匀肤 · 固定运算版",
+			"label": "Conditional Skin Evening - Fixed Ops",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "7517a124620cbe73c6fbcd80fad64036097bea61b64174b5f9c7f3151818bced",
@@ -1004,7 +1004,7 @@
 		{
 			"id": "pt-1a6c00934d",
 			"format": "pt",
-			"label": "皮肤区域分割",
+			"label": "Skin Region Segmentation",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "1a6c00934d06a310508a4054ccf9a127f0be897987b5da5ae619817b1a8c3827",
@@ -1017,7 +1017,7 @@
 		{
 			"id": "pt-13bd606350",
 			"format": "pt",
-			"label": "目标追踪四子网",
+			"label": "Object Tracking Four Subnets",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "13bd6063507b1435e684d142681d3a7d4784ed15e769902cfa6aaa5d6e245ea2",
@@ -1030,7 +1030,7 @@
 		{
 			"id": "pt-8f28958144",
 			"format": "pt",
-			"label": "舞蹈画面评分",
+			"label": "Dance Frame Scoring",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "8f289581445dd1ba7ab349a702ef0d7171d3d7d1e3141f690450dd7b4402b28c",
@@ -1043,7 +1043,7 @@
 		{
 			"id": "pt-5b6d452559",
 			"format": "pt",
-			"label": "舞蹈画面评分 · 早期版",
+			"label": "Dance Frame Scoring - Early",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "5b6d452559220d2a551ed83a682d79e948b14d0a2eade4e852c535d0a1ce1d3a",
@@ -1056,7 +1056,7 @@
 		{
 			"id": "pt-6399394b0e",
 			"format": "pt",
-			"label": "表面法线估计",
+			"label": "Surface Normal Estimation",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "6399394b0e80742e6c03ae34c613c2df5333d5703176b70a5cd2f4b6aacf3418",
@@ -1069,7 +1069,7 @@
 		{
 			"id": "pt-8a41d3110a",
 			"format": "pt",
-			"label": "视频目标掩膜传播",
+			"label": "Video Object Mask Propagation",
 			"group": "pytorch",
 			"status": "validated",
 			"sha256": "8a41d3110aecd7f35fe1abddcee7df0dd163d09a06c968b5e42aa4c9f8cccd73",
@@ -1082,7 +1082,7 @@
 		{
 			"id": "pt-b9a3cce8f1",
 			"format": "pt",
-			"label": "GRU 人像抠像 · CPU v2 R4",
+			"label": "GRU Portrait Cutout - CPU v2 R4",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "ad6774e850abe024aea0a72773f76708b84a8a40b17f50277d05205fba0e07d2",
@@ -1095,7 +1095,7 @@
 		{
 			"id": "pt-cccc2a87c4",
 			"format": "pt",
-			"label": "GRU 人像抠像 · CPU v2 R6",
+			"label": "GRU Portrait Cutout - CPU v2 R6",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "943e81614639b38ee05c5060012974d1bba480452734ee60b6e2f14ebcbc5a21",
@@ -1108,7 +1108,7 @@
 		{
 			"id": "pt-1fdad2190f",
 			"format": "pt",
-			"label": "GRU 人像抠像 · CPU v2 R7",
+			"label": "GRU Portrait Cutout - CPU v2 R7",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "871264c5640f9554f52ff308e57cfbc12737d6be48c6f29ba380e4b051df5fea",
@@ -1121,7 +1121,7 @@
 		{
 			"id": "pt-f99a232883",
 			"format": "pt",
-			"label": "GRU 人像抠像 · CPU 初版",
+			"label": "GRU Portrait Cutout - First CPU Version",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "3f9fcf510685536e06df72f208205b542c91caa50ea755ffba41a504f1428aec",
@@ -1134,7 +1134,7 @@
 		{
 			"id": "pt-dcdbab4041",
 			"format": "pt",
-			"label": "GRU 人像抠像 · 初始导出",
+			"label": "GRU Portrait Cutout - Initial Export",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "dcdbab40414f93d7764faaaad8f3f1aac179cf040dfcf54829b9be71e055fa50",
@@ -1147,7 +1147,7 @@
 		{
 			"id": "pt-78be6afb48",
 			"format": "pt",
-			"label": "GRU 人像抠像 · 初版候选",
+			"label": "GRU Portrait Cutout - First Candidate",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "995d238552fa2a3b66d9a3ab26840abd07e65436c1689e5555ff091899ef4e9c",
@@ -1160,7 +1160,7 @@
 		{
 			"id": "pt-931acb180d",
 			"format": "pt",
-			"label": "三输入降噪 · 64 像素试验版",
+			"label": "Three-Input Denoise - 64-Pixel Trial",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "931acb180d1bb8f2fbfd276b97ae003059412aae20904ff58ae4782a3e6a7430",
@@ -1173,7 +1173,7 @@
 		{
 			"id": "pt-974e40fdde",
 			"format": "pt",
-			"label": "文字区域检测 · 早期版",
+			"label": "Text Region Detection - Early",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "974e40fdde563a3de91f0f482fd5c0d599665739550dd4fd181939d2edf1b7ab",
@@ -1186,7 +1186,7 @@
 		{
 			"id": "pt-0cbb2e35ac",
 			"format": "pt",
-			"label": "文字行识别 · v1",
+			"label": "Text Line Recognition - v1",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "0cbb2e35ac3c65108e36af9b7aaae4cd10088c7c4d4de1da89556f56748003f1",
@@ -1199,7 +1199,7 @@
 		{
 			"id": "pt-33df6aca84",
 			"format": "pt",
-			"label": "文字行识别 · v3",
+			"label": "Text Line Recognition - v3",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "33df6aca84ff8f23182457af5a465c9f7f8f326c70bade7d3c6194048112e27a",
@@ -1212,7 +1212,7 @@
 		{
 			"id": "pt-c00ca1fad6",
 			"format": "pt",
-			"label": "斑痘修饰 · 第五阶段诊断版",
+			"label": "Blemish Retouch - Stage 5 Diagnostic",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "c00ca1fad6e5fbe59596bba0cfe0a3d2e15ac3ecd8d6feeed40d7d34da8eb932",
@@ -1225,7 +1225,7 @@
 		{
 			"id": "pt-44545204f3",
 			"format": "pt",
-			"label": "斑痘修饰 · 第四阶段候选",
+			"label": "Blemish Retouch - Stage 4 Candidate",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "44545204f303a346f07b40dda11f798ab14d3393a5837f4df8edfbf96554e1ff",
@@ -1238,7 +1238,7 @@
 		{
 			"id": "pt-828d21e48c",
 			"format": "pt",
-			"label": "显著主体抠图 · 初版",
+			"label": "Salient Subject Cutout - First Version",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "828d21e48c80b2853a4f64cca682be2ccc8051fbc5f5e597d129d51e54cb2ae4",
@@ -1251,7 +1251,7 @@
 		{
 			"id": "pt-d18f8cc0fd",
 			"format": "pt",
-			"label": "条件匀肤 · 初版",
+			"label": "Conditional Skin Evening - First Version",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "d18f8cc0fd46bc4e9490f448f8a6dde08f64afc1edeb69b323435df9f0d9c8a1",
@@ -1264,7 +1264,7 @@
 		{
 			"id": "pt-026d89cd20",
 			"format": "pt",
-			"label": "条件匀肤 · 有序卷积试验版",
+			"label": "Conditional Skin Evening - Ordered Conv Trial",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "026d89cd207803c2f3f7dcf79b9886b441d4058a254c4a83f741582fb1d5fa8d",
@@ -1277,7 +1277,7 @@
 		{
 			"id": "pt-bffd64859b",
 			"format": "pt",
-			"label": "表面法线估计 · 初版",
+			"label": "Surface Normal Estimation - First Version",
 			"group": "pytorch",
 			"status": "experimental",
 			"sha256": "bffd64859b8c70c035e8808236b82c581f3771507adb90eadf7cda9d5aefa149",
@@ -1290,7 +1290,7 @@
 		{
 			"id": "onnx-2f31d79c49",
 			"format": "onnx",
-			"label": "v5.0 横屏滤镜肤区分割",
+			"label": "v5.0 Landscape Filter Skin Segmentation",
 			"group": "skin",
 			"status": "calibrated",
 			"sha256": "2f31d79c49100fbc5e35609a891c8959f1ba8d6265b72fe68be93effca0be383",
@@ -1301,7 +1301,7 @@
 		{
 			"id": "onnx-f3e1f52f38",
 			"format": "onnx",
-			"label": "v5.0 竖屏滤镜肤区分割",
+			"label": "v5.0 Portrait-Orientation Filter Skin Segmentation",
 			"group": "skin",
 			"status": "calibrated",
 			"sha256": "f3e1f52f38fee9d567bf1f34aeb1c73bc4e2423070b525937c3bc5449c6c507d",
@@ -1312,7 +1312,7 @@
 		{
 			"id": "onnx-cef47e7fba",
 			"format": "onnx",
-			"label": "整数肤区分割",
+			"label": "Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "cef47e7fba5edc8afb0780177e1271d6e725e264cff788599a9ee2206b499457",
@@ -1325,7 +1325,7 @@
 		{
 			"id": "onnx-3630081f7b",
 			"format": "onnx",
-			"label": "整数肤区分割",
+			"label": "Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "3630081f7bedab245d3f3b8fbd6c19108dc900735a980bca2541a7cdc1c42765",
@@ -1338,7 +1338,7 @@
 		{
 			"id": "onnx-5ae1ee6c1d",
 			"format": "onnx",
-			"label": "整数肤区分割",
+			"label": "Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "5ae1ee6c1daff7f9646d69719db4cbc936e2c06140ef73e17ab0aac360d92471",
@@ -1351,7 +1351,7 @@
 		{
 			"id": "onnx-035c68972f",
 			"format": "onnx",
-			"label": "整数肤区分割",
+			"label": "Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "035c68972f7358f91554f957c623621b703b79c3e01e3d7bdf504b046639c425",
@@ -1364,7 +1364,7 @@
 		{
 			"id": "onnx-16b80e9f44",
 			"format": "onnx",
-			"label": "整数肤区分割",
+			"label": "Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "16b80e9f444dc85f3987e495146ae36fbafb8bf5254882e8001feed2dbf3a6b9",
@@ -1377,7 +1377,7 @@
 		{
 			"id": "onnx-74b48d9cf3",
 			"format": "onnx",
-			"label": "整数肤区分割",
+			"label": "Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "74b48d9cf3fd0af7f535221c1bcbef892bf5dccc32fe28788e138a1cd6f50589",
@@ -1390,7 +1390,7 @@
 		{
 			"id": "onnx-72b9ca7246",
 			"format": "onnx",
-			"label": "整数肤区分割",
+			"label": "Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "72b9ca7246061c474dcb85aa937a9294eec5441832ff97561e9877c6f337f0db",
@@ -1403,7 +1403,7 @@
 		{
 			"id": "onnx-efffce57ac",
 			"format": "onnx",
-			"label": "斑痘处理研究网络",
+			"label": "Blemish Processing Research Network",
 			"group": "skin",
 			"status": "validated",
 			"sha256": "efffce57ac86b20486db3449594bd627882ffe6704a00171967914c5b26e9f71",
@@ -1416,7 +1416,7 @@
 		{
 			"id": "onnx-b7e5af5323",
 			"format": "onnx",
-			"label": "浮点肤区分割",
+			"label": "Floating-Point Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "b7e5af532338819f98c10b6e79ae42fb425d5c6b58b161f6be02ba57a2af13f2",
@@ -1429,7 +1429,7 @@
 		{
 			"id": "onnx-910a1511e8",
 			"format": "onnx",
-			"label": "滤镜专用整数肤区分割",
+			"label": "Filter-Only Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "910a1511e82ca510340330fcc794c0636c6f71a2539ce30d272d53eb59911fe2",
@@ -1442,7 +1442,7 @@
 		{
 			"id": "onnx-7e45b15e34",
 			"format": "onnx",
-			"label": "滤镜专用整数肤区分割",
+			"label": "Filter-Only Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "7e45b15e347582362c9f46a0feabb7836fc9213e3b7880b6f4acb90a0b9a0d57",
@@ -1455,7 +1455,7 @@
 		{
 			"id": "onnx-86b6a8f0b4",
 			"format": "onnx",
-			"label": "滤镜专用整数肤区分割",
+			"label": "Filter-Only Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "86b6a8f0b41a53c83dab9242526afa836679a4a9d634706f261cf1a0f2f12125",
@@ -1468,7 +1468,7 @@
 		{
 			"id": "onnx-b9c1345f30",
 			"format": "onnx",
-			"label": "滤镜专用整数肤区分割",
+			"label": "Filter-Only Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "b9c1345f303b00e9daa516a7d446ed7492f506b097d074ac45901ea0f4483941",
@@ -1481,7 +1481,7 @@
 		{
 			"id": "onnx-4ff92073c7",
 			"format": "onnx",
-			"label": "滤镜专用整数肤区分割",
+			"label": "Filter-Only Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "4ff92073c74321df469c2fe79fd63b54731f083727ad8256507b9cfcb17e2972",
@@ -1494,7 +1494,7 @@
 		{
 			"id": "onnx-b0b63c237a",
 			"format": "onnx",
-			"label": "滤镜专用整数肤区分割",
+			"label": "Filter-Only Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "b0b63c237a5b746c28e563c128e2eeffbf09a72264c4b942de7746412b2bdd6d",
@@ -1507,7 +1507,7 @@
 		{
 			"id": "onnx-d89ea1b619",
 			"format": "onnx",
-			"label": "滤镜专用整数肤区分割",
+			"label": "Filter-Only Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "d89ea1b6191acb521e881764b387bb4c48d2c59435bc68b5cdb090399851531c",
@@ -1520,7 +1520,7 @@
 		{
 			"id": "onnx-1f07d9ce5b",
 			"format": "onnx",
-			"label": "滤镜专用整数肤区分割",
+			"label": "Filter-Only Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "1f07d9ce5bd4195896628aa5debdb56290325468e0c6acad2515529ef7ad8f1a",
@@ -1533,7 +1533,7 @@
 		{
 			"id": "onnx-a1f1b3639c",
 			"format": "onnx",
-			"label": "滤镜专用整数肤区分割",
+			"label": "Filter-Only Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "a1f1b3639caff7f3bdbaef279957b735cfe15c67ba358b5538fd2597a7993094",
@@ -1546,7 +1546,7 @@
 		{
 			"id": "onnx-08e832d8e2",
 			"format": "onnx",
-			"label": "滤镜专用整数肤区分割",
+			"label": "Filter-Only Integer Skin Segmentation",
 			"group": "skin",
 			"status": "portable",
 			"sha256": "08e832d8e2caeb0c4d79a7c47d17258174986a1a02db4c9a7f549cf0951ddc78",
@@ -1559,7 +1559,7 @@
 		{
 			"id": "onnx-2c822af8f6",
 			"format": "onnx",
-			"label": "动态尺寸肤区分割诊断",
+			"label": "Dynamic-Size Skin Segmentation Diagnostics",
 			"group": "skin",
 			"status": "experimental",
 			"sha256": "2c822af8f66423f3e34d222ce8311e7c592262a08bce5111ab1f8748ae027bb5",
@@ -1572,7 +1572,7 @@
 		{
 			"id": "onnx-35f601d1c3",
 			"format": "onnx",
-			"label": "匀肤、丰盈与轮廓平滑实验模型",
+			"label": "Skin Evening, Plumping, and Contour Smoothing (Experimental)",
 			"group": "skin",
 			"status": "experimental",
 			"sha256": "35f601d1c3545c5286de9f2ad287d42f4b4215452f3710c91aacbd32d1d44298",
@@ -1585,7 +1585,7 @@
 		{
 			"id": "onnx-2a355cdb64",
 			"format": "onnx",
-			"label": "皮肤区域分割",
+			"label": "Skin Region Segmentation",
 			"group": "skin",
 			"status": "experimental",
 			"sha256": "2a355cdb64966fc79e4363246b4696e5ff99711b3d05feb4443743346ece2b0e",
@@ -1598,7 +1598,7 @@
 		{
 			"id": "onnx-dc106cbe94",
 			"format": "onnx",
-			"label": "重打光区域分割",
+			"label": "Relighting Region Segmentation",
 			"group": "skin",
 			"status": "experimental",
 			"sha256": "dc106cbe94552ae6b178ad48640c5162a0fbd7a10fa7189f0ce424ee6d93633c",
@@ -1611,7 +1611,7 @@
 		{
 			"id": "onnx-c0f4c70974",
 			"format": "onnx",
-			"label": "六类人像分割 R2",
+			"label": "Six-Class Portrait Segmentation R2",
 			"group": "video",
 			"status": "validated",
 			"sha256": "c0f4c7097406b53ee65a0606bb069d01cb290274dac2c2fb5d4f2582d9d17b4a",
@@ -1624,7 +1624,7 @@
 		{
 			"id": "onnx-cc23282639",
 			"format": "onnx",
-			"label": "单目标跟踪搜索",
+			"label": "Single-Object Tracking Search",
 			"group": "video",
 			"status": "validated",
 			"sha256": "cc232826398ad7421469b90f15e04ff126ef001c799d8d855531d58548d208c5",
@@ -1637,7 +1637,7 @@
 		{
 			"id": "onnx-c74917f8ce",
 			"format": "onnx",
-			"label": "单目标跟踪模板",
+			"label": "Single-Object Tracking Template",
 			"group": "video",
 			"status": "validated",
 			"sha256": "c74917f8cec03fc2fa7495282c3c29ff6ba663983f9fe89ad51f0d1f3b870a95",
@@ -1650,7 +1650,7 @@
 		{
 			"id": "onnx-1d653893b4",
 			"format": "onnx",
-			"label": "单目标跟踪预测头",
+			"label": "Single-Object Tracking Prediction Head",
 			"group": "video",
 			"status": "validated",
 			"sha256": "1d653893b4aa2954e90af423cf72369ea8dc1a99dbedd9185e3a43d34970d6d2",
@@ -1663,7 +1663,7 @@
 		{
 			"id": "onnx-ade9622918",
 			"format": "onnx",
-			"label": "单目标跟踪骨干",
+			"label": "Single-Object Tracking Backbone",
 			"group": "video",
 			"status": "validated",
 			"sha256": "ade9622918770f3150adcadd84ab0b770e4a56b1a78cefd9ab7458d85018b460",
@@ -1676,7 +1676,7 @@
 		{
 			"id": "onnx-3efb0fcb26",
 			"format": "onnx",
-			"label": "显著主体抠图",
+			"label": "Salient Subject Cutout",
 			"group": "video",
 			"status": "portable",
 			"sha256": "3efb0fcb26c8324091df2ca3761906894d1e790b097741a2c97d78301e329c32",
@@ -1689,7 +1689,7 @@
 		{
 			"id": "onnx-29015803f6",
 			"format": "onnx",
-			"label": "视频目标蒙版传播 R2",
+			"label": "Video Object Mask Propagation R2",
 			"group": "video",
 			"status": "validated",
 			"sha256": "29015803f6dcee7a757223d02b33075a7b4980cde2a3d623354059732fd6b9ba",
@@ -1702,7 +1702,7 @@
 		{
 			"id": "onnx-4cd3200cfa",
 			"format": "onnx",
-			"label": "六类人像分割 初版",
+			"label": "Six-Class Portrait Segmentation, First Version",
 			"group": "video",
 			"status": "experimental",
 			"sha256": "4cd3200cfa6b51d439d4472963a5ed15dda130552fddef7cc154f3fe793ee5f2",
@@ -1715,7 +1715,7 @@
 		{
 			"id": "onnx-9ae521e617",
 			"format": "onnx",
-			"label": "视频抠像双通道分割",
+			"label": "Video Cutout Dual-Channel Segmentation",
 			"group": "video",
 			"status": "experimental",
 			"sha256": "9ae521e617c72b2f28ffca88ae2a39ff411783971652ead7f3883507f79ff60d",
@@ -1728,7 +1728,7 @@
 		{
 			"id": "onnx-9bdbc13fa1",
 			"format": "onnx",
-			"label": "视频目标蒙版传播 初版",
+			"label": "Video Object Mask Propagation, First Version",
 			"group": "video",
 			"status": "experimental",
 			"sha256": "9bdbc13fa15809e258af076769e97ffd08e711724b924654111de1f3b3b857f0",
@@ -1741,7 +1741,7 @@
 		{
 			"id": "onnx-333dcb5dfb",
 			"format": "onnx",
-			"label": "C73 多标签分类",
+			"label": "C73 Multi-Label Classification",
 			"group": "vision",
 			"status": "validated",
 			"sha256": "333dcb5dfbbae1351d838fe58856d5782debc5d5943013990ed2974dfec9644d",
@@ -1754,7 +1754,7 @@
 		{
 			"id": "onnx-fb098255c8",
 			"format": "onnx",
-			"label": "CLIP 2M 图像编码器",
+			"label": "CLIP 2M Image Encoder",
 			"group": "vision",
 			"status": "validated",
 			"sha256": "fb098255c8f7d2d52dcb058f3f3d1260d17daf2d84f0203600acec999dc44ab5",
@@ -1767,7 +1767,7 @@
 		{
 			"id": "onnx-c1f355c4e9",
 			"format": "onnx",
-			"label": "CLIP 30M 图像编码器",
+			"label": "CLIP 30M Image Encoder",
 			"group": "vision",
 			"status": "validated",
 			"sha256": "c1f355c4e94b9bd7a6e301c9028c69a6d9771c928d08e8bf5b3ab3684beb1281",
@@ -1780,7 +1780,7 @@
 		{
 			"id": "onnx-6cb814bb30",
 			"format": "onnx",
-			"label": "七帧镜头切分",
+			"label": "Seven-Frame Shot Splitting",
 			"group": "vision",
 			"status": "validated",
 			"sha256": "6cb814bb30d7dcaf12af5de4a8d09506bca52731e2523862e22c26a364400a96",
@@ -1793,7 +1793,7 @@
 		{
 			"id": "onnx-e2c64ad9cf",
 			"format": "onnx",
-			"label": "三输入降噪",
+			"label": "Three-Input Denoising",
 			"group": "vision",
 			"status": "validated",
 			"sha256": "e2c64ad9cfebb65b6e85023bbc4d9df7b89b0e9f5db1fcd65fe6bf85a1cfba75",
@@ -1806,7 +1806,7 @@
 		{
 			"id": "onnx-2e6fd4a414",
 			"format": "onnx",
-			"label": "文字区域检测",
+			"label": "Text Region Detection",
 			"group": "vision",
 			"status": "validated",
 			"sha256": "2e6fd4a41485daa2e45bdddb8a4cbd22979fa089cde7189ac59d5c61735a0e21",
@@ -1819,7 +1819,7 @@
 		{
 			"id": "onnx-ddda8bc843",
 			"format": "onnx",
-			"label": "文字行识别 v4",
+			"label": "Text Line Recognition v4",
 			"group": "vision",
 			"status": "validated",
 			"sha256": "ddda8bc84346e8474fafca1c4a423a5bc7f60693a31b277cad85d6d59c999812",
@@ -1832,7 +1832,7 @@
 		{
 			"id": "onnx-0b57e11290",
 			"format": "onnx",
-			"label": "旧版镜头切分",
+			"label": "Legacy Shot Splitting",
 			"group": "vision",
 			"status": "validated",
 			"sha256": "0b57e1129071d64d9bf8b87dc843638527eae28648fdb4ec2aad3799f1fabd85",
@@ -1845,7 +1845,7 @@
 		{
 			"id": "onnx-527f68b056",
 			"format": "onnx",
-			"label": "画面法线估计",
+			"label": "Frame Normal Estimation",
 			"group": "vision",
 			"status": "validated",
 			"sha256": "527f68b0562c77706c91427603d000062bb8d19e91fde57f2cc3f7bbee917fa1",
@@ -1858,7 +1858,7 @@
 		{
 			"id": "onnx-b0d7ba8467",
 			"format": "onnx",
-			"label": "舞蹈检测",
+			"label": "Dance Detection",
 			"group": "vision",
 			"status": "validated",
 			"sha256": "b0d7ba84673d973cc34fab7cd392e40737bfd0bb3d1e77c78d93f51dd084d51c",
@@ -1871,7 +1871,7 @@
 		{
 			"id": "onnx-1aeb567d9d",
 			"format": "onnx",
-			"label": "滤镜人像抠图 v15",
+			"label": "Filter Portrait Cutout v15",
 			"group": "vision",
 			"status": "experimental",
 			"sha256": "1aeb567d9d42a363fcc37ecb34c0f9f49aaf453c3f5d7e251bea9f87a3c017be",
@@ -1882,7 +1882,7 @@
 		{
 			"id": "onnx-ab9c34c64c",
 			"format": "onnx",
-			"label": "天空分割 SkySeg",
+			"label": "Sky Segmentation SkySeg",
 			"group": "vision",
 			"status": "experimental",
 			"sha256": "ab9c34c64c3d821220a2886a4a06da4642ffa14d5b30e8d5339056a089aa1d39",
@@ -1893,7 +1893,7 @@
 		{
 			"id": "onnx-0fdc623755",
 			"format": "onnx",
-			"label": "特效人脸检测 SSD",
+			"label": "Effect Face Detection SSD",
 			"group": "effect-face",
 			"status": "validated",
 			"sha256": "0fdc623755dc1baea95fa2a5fafbc24c15ef4ed5d5bb91ecf6c1ada8578b3eb9",
@@ -1904,7 +1904,7 @@
 		{
 			"id": "onnx-4c669603bd",
 			"format": "onnx",
-			"label": "特效人脸初始化 120",
+			"label": "Effect Face Initialization 120",
 			"group": "effect-face",
 			"status": "validated",
 			"sha256": "4c669603bd84ed82ea7c93c527099a68b7b19e134f3ea03f6f9f428a36d6c259",
@@ -1915,7 +1915,7 @@
 		{
 			"id": "onnx-a031baf8a3",
 			"format": "onnx",
-			"label": "特效人脸跟踪 120",
+			"label": "Effect Face Tracking 120",
 			"group": "effect-face",
 			"status": "validated",
 			"sha256": "a031baf8a3d518d270061b62c6dddca370db6e1ad051d3a6fd4e1dbd2c3fae5b",
@@ -1926,7 +1926,7 @@
 		{
 			"id": "onnx-9bc304c0b6",
 			"format": "onnx",
-			"label": "特效局部人脸 120",
+			"label": "Effect Local Face 120",
 			"group": "effect-face",
 			"status": "validated",
 			"sha256": "9bc304c0b66218a5cdbe7dbfaee6f92f4052314183d85208c2bd4f191f593a48",
@@ -1937,7 +1937,7 @@
 		{
 			"id": "onnx-8d9f88403e",
 			"format": "onnx",
-			"label": "特效骨骼多人检测",
+			"label": "Effect Skeleton Multi-Person Detection",
 			"group": "effect-body",
 			"status": "validated",
 			"sha256": "8d9f88403ef1caf1d7cc8ac41bd4711667592ff7ab5600bc416c694c657b1474",
@@ -1948,7 +1948,7 @@
 		{
 			"id": "onnx-968103b313",
 			"format": "onnx",
-			"label": "特效骨骼关节精修",
+			"label": "Effect Skeleton Joint Refinement",
 			"group": "effect-body",
 			"status": "validated",
 			"sha256": "968103b31368330784fb391aba73a01aa5838670ca25e15509b1261756bf73aa",
@@ -1959,7 +1959,7 @@
 		{
 			"id": "onnx-16a0cbac12",
 			"format": "onnx",
-			"label": "特效跟随运镜人脸检测",
+			"label": "Effect Camera-Follow Face Detection",
 			"group": "effect-focus",
 			"status": "validated",
 			"sha256": "16a0cbac12e47b95d7ed245af17ced3d26d701ca8aaaafc0fb5e772e28d99bbc",
@@ -1970,7 +1970,7 @@
 		{
 			"id": "onnx-5585b4a5f8",
 			"format": "onnx",
-			"label": "特效视频人脸精修",
+			"label": "Effect Video Face Refinement",
 			"group": "effect-detail",
 			"status": "validated",
 			"sha256": "5585b4a5f8b7f8e6358ad1a5ef92d0d3cdda67d8603475bb7dd529c3646f8b3f",
@@ -1981,7 +1981,7 @@
 		{
 			"id": "onnx-5d3fc34a4e",
 			"format": "onnx",
-			"label": "特效三维头像表情驱动",
+			"label": "Effect 3D Avatar Expression Driver",
 			"group": "effect-avatar",
 			"status": "validated",
 			"sha256": "5d3fc34a4e4106dc3702a7625a95735970ca5183c283dd09945ad373fe3332ed",
@@ -1992,7 +1992,7 @@
 		{
 			"id": "onnx-318c297a64",
 			"format": "onnx",
-			"label": "特效头部分割",
+			"label": "Effect Head Segmentation",
 			"group": "effect-head",
 			"status": "validated",
 			"sha256": "318c297a64714dc04e6756b5ed95918e58e3a7a8bc3f0b5cb6fb87ff6c503ebc",

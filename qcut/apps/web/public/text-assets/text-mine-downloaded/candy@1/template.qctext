@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 12856,
-			"checksumSha256": "aff0d52e5ba5221e0ffd62628aefd7a40b5d137775a2dd7d1241220d19d4b400",
+			"byteSize": 10276,
+			"checksumSha256": "015a3ad86cb8e0d1f0bb6ecad6004d0f146200483dd5053d39214aa3b9ea6117",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/candy@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2373,
-			"checksumSha256": "530fe7221db834c6d8906efbdda278e1538779e81d6ad280f4a9594cd36f5d3f",
+			"byteSize": 2323,
+			"checksumSha256": "bf4d851ce7fee5bf0a71972dfd261625705d0ac0c8280e14d4c9530586b18c85",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,25 +50,24 @@
 		},
 		"definition": {
 			"id": "downloaded-candy",
-			"name": "已下载糖果",
+			"name": "Candy",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "candy",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"candy",
+				"Candy",
 				"糖果",
 				"甜美",
 				"粉色",
 				"downloaded-candy",
-				"已下载糖果",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-downloaded-candy",
 				"packageId": "text-mine-downloaded",
@@ -98,8 +97,8 @@
 		"template": {
 			"id": "downloaded-candy",
 			"type": "text",
-			"name": "已下载糖果",
-			"content": "已下载",
+			"name": "Candy",
+			"content": "Downloaded",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#f0fdf4",

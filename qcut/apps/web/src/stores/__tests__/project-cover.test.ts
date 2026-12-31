@@ -181,7 +181,7 @@ describe("project cover publication", () => {
 		);
 	});
 
-	it("copies the project's contents before listing the copy, named 原名（副本）", async () => {
+	it("copies the project's contents before listing the copy, named Name (copy)", async () => {
 		storage.loadProject.mockResolvedValue({
 			...project,
 			name: "门的计划",
@@ -196,7 +196,7 @@ describe("project cover publication", () => {
 			duplicate.copyProjectContents.mock.invocationCallOrder[0]
 		).toBeLessThan(storage.saveProject.mock.invocationCallOrder[0]);
 		const saved = storage.saveProject.mock.calls[0][0].project;
-		expect(saved.name).toBe("门的计划（副本）");
+		expect(saved.name).toBe("门的计划 (copy)");
 		expect(saved.id).not.toBe("p1");
 		// Two projects cannot own one draft binding.
 		expect(saved.draftInterop).toBeUndefined();

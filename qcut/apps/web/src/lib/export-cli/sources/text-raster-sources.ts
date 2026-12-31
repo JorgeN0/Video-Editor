@@ -430,7 +430,9 @@ async function renderJianyingTextRasterJob({
 	const reference = job.element.jianyingTextStyle;
 	const api = window.electronAPI?.jianyingTextRuntime;
 	if (!reference || !api) {
-		throw new Error("剪映原版动态花字渲染仅在 Offcut 桌面版中可用");
+		throw new Error(
+			"Original JianYing animated styled text rendering is available only in Offcut desktop"
+		);
 	}
 	const requestId = `export:${sanitizeSequenceElementId({ elementId: sessionId })}:${sanitizeSequenceElementId({ elementId: job.element.id })}`;
 	let cancellationSent = false;
@@ -466,7 +468,9 @@ async function renderJianyingTextRasterJob({
 			result.packageHash !== reference.packageHash ||
 			result.frameCount !== job.frameCount
 		) {
-			throw new Error("剪映花字渲染结果与时间线请求不匹配");
+			throw new Error(
+				"The JianYing styled text render result does not match the timeline request"
+			);
 		}
 		if (shouldCancel?.()) throw new Error("Export cancelled by user");
 		return {

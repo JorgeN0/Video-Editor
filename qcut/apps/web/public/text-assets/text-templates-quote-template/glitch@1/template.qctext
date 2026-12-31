@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9916,
-			"checksumSha256": "2920f9bf14b6b343407016d0cf97b5cd8ddfad81fe06a085c1a31c48cc3ef231",
+			"byteSize": 9526,
+			"checksumSha256": "d2f0d23b457d742927bcff48addc3b46db4365a7f88e527126b2500f5c0661e9",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/glitch@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6417,
-			"checksumSha256": "c4f1880199c9d523b7ed4dd805c87b7e920cfdc3d7c799ce933c06c2a3c49052",
+			"byteSize": 6468,
+			"checksumSha256": "30cb97dd6a40a781b6f98ee055ffea5729d62c0e2fd79877ffd8f544ff13d3fc",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,34 +50,35 @@
 		},
 		"definition": {
 			"id": "quote-template-glitch",
-			"name": "引用模板故障",
+			"name": "Quote templatesGlitch",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "glitch",
-			"content": "金句摘录",
+			"content": "Memorable quote",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"glitch",
+				"Glitch",
 				"故障",
 				"赛博",
 				"抖动",
 				"cyber",
 				"quote-template-glitch",
-				"引用模板故障",
+				"Quote templatesGlitch",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-quote-template-glitch",
 				"packageId": "text-templates-quote-template",
@@ -110,8 +111,8 @@
 		"template": {
 			"id": "quote-template-glitch",
 			"type": "text",
-			"name": "引用模板故障",
-			"content": "金句摘录",
+			"name": "Quote templatesGlitch",
+			"content": "Memorable quote",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",
@@ -155,27 +156,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-glitch",
-			"name": "引用模板故障 pack",
+			"name": "Quote templatesGlitch pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "金句摘录",
+					"defaultContent": "Memorable quote",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-glitch",
 					"type": "text",
-					"name": "引用模板故障 Quote Mark",
+					"name": "Quote templatesGlitch Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -221,8 +222,8 @@
 				{
 					"id": "quote-template-glitch",
 					"type": "text",
-					"name": "引用模板故障 Quote",
-					"content": "金句摘录",
+					"name": "Quote templatesGlitch Quote",
+					"content": "Memorable quote",
 					"fontSize": 60,
 					"fontFamily": "Arial",
 					"color": "#fff7ed",
@@ -267,8 +268,8 @@
 				{
 					"id": "quote-template-glitch",
 					"type": "text",
-					"name": "引用模板故障 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesGlitch Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

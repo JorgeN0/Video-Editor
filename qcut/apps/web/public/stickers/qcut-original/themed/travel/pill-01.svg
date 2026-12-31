@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<rect x="52" y="166" width="408" height="180" rx="90" fill="#defcf2" stroke="white" stroke-width="30"/><rect x="52" y="166" width="408" height="180" rx="90" fill="#defcf2" stroke="#194d44" stroke-width="12"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#194d44" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">出发去旅行</text>
+		<rect x="52" y="166" width="408" height="180" rx="90" fill="#defcf2" stroke="white" stroke-width="30"/><rect x="52" y="166" width="408" height="180" rx="90" fill="#defcf2" stroke="#194d44" stroke-width="12"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#194d44" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="51" font-weight="900">Let&apos;s travel</text>
 		<path d="M 354 79 L 465 38 L 421 142 L 395 103 L 354 79 Z" fill="#06d6a0" stroke="white" stroke-width="12" stroke-linejoin="round"/>
 			<path d="M 395 103 L 421 142" stroke="#194d44" stroke-width="7"/>
 		<g fill="#118ab2" stroke="white" stroke-width="7" stroke-linejoin="round">

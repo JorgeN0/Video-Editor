@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15736,
-			"checksumSha256": "9da1b3b8ccfc50c78d1a6dfacfc08b6638bf5c19399313724d03d940980f21e9",
+			"byteSize": 18822,
+			"checksumSha256": "c46926c1daf978d5f52c49f5be7adc5f3af1544299a10c61f5511fbe74b7eafd",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/legacy/social-hook@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2149,
-			"checksumSha256": "1572ac2fc0595f6a56eda680483fc64652d1e762668de21838f2d3a8760635bc",
+			"byteSize": 2127,
+			"checksumSha256": "310de48b6e3742d6e2c8bf2bf28d48819df3d10593206e841c78663bcb7e4f89",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -63,7 +63,6 @@
 				"legacy-social-hook"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-legacy-social-hook",
 				"packageId": "text-smart-packaging-talking-head",

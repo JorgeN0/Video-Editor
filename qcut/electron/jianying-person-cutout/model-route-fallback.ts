@@ -39,7 +39,7 @@ export async function executePersonCutoutRouteWithFallback<
 		runtime: Runtime;
 	}> => {
 		const runtime = orderedRuntimes[index];
-		if (!runtime) throw new Error("人物抠像运行时链为空");
+		if (!runtime) throw new Error("The portrait cutout runtime chain is empty");
 		try {
 			return {
 				didFallback: index > 0,

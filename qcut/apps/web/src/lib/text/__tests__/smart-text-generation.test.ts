@@ -219,8 +219,8 @@ describe("smart text generation", () => {
 			maxSuggestions: 3,
 		}).map((suggestion) => suggestion.content);
 
-		expect(keyPointContents[0]).toBe("重点：核心方法能提升 30% 效率");
-		expect(keyPointContents).toContain("重点：关键步骤先搭好结构");
+		expect(keyPointContents[0]).toBe("Key point: 核心方法能提升 30% 效率");
+		expect(keyPointContents).toContain("Key point: 关键步骤先搭好结构");
 		expect(
 			generateSmartTextSuggestions({
 				categoryId: "chapter",
@@ -228,7 +228,7 @@ describe("smart text generation", () => {
 				transcriptions,
 				maxSuggestions: 2,
 			})[0]?.content
-		).toMatch(/^第 1 章：/);
+		).toMatch(/^Chapter 1: /);
 		expect(
 			generateSmartTextSuggestions({
 				categoryId: "summary",
@@ -236,7 +236,7 @@ describe("smart text generation", () => {
 				transcriptions,
 				maxSuggestions: 1,
 			})[0]?.content
-		).toContain("核心：");
+		).toContain("Core: ");
 		expect(
 			generateSmartTextSuggestions({
 				categoryId: "rewrite",
@@ -244,6 +244,6 @@ describe("smart text generation", () => {
 				transcriptions,
 				maxSuggestions: 1,
 			})[0]?.content
-		).toMatch(/^先看结论：/);
+		).toMatch(/^The takeaway: /);
 	});
 });

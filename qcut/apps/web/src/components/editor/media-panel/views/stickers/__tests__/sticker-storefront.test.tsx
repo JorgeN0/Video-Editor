@@ -39,10 +39,12 @@ describe("StickerStorefront", () => {
 		expect(screen.getAllByTestId(/^sticker-pack-(?!grid-)/)).toHaveLength(4);
 		const motionPack = screen.getByTestId("sticker-pack-qcut-motion-emphasis");
 		expect(within(motionPack).getAllByTestId("sticker-item")).toHaveLength(12);
-		expect(within(motionPack).getByText("动态强调贴纸")).toBeInTheDocument();
+		expect(within(motionPack).getByText("Motion Emphasis")).toBeInTheDocument();
 
 		fireEvent.click(
-			within(motionPack).getByRole("button", { name: "Add the pack to use 注意脉冲" })
+			within(motionPack).getByRole("button", {
+				name: "Add the pack to use Attention Pulse",
+			})
 		);
 		expect(onSelect).not.toHaveBeenCalled();
 	});
@@ -52,7 +54,9 @@ describe("StickerStorefront", () => {
 		render(<StickerStorefront onDownload={vi.fn()} onSelect={onSelect} />);
 		const motionPack = screen.getByTestId("sticker-pack-qcut-motion-emphasis");
 
-		fireEvent.click(within(motionPack).getByRole("button", { name: "下载" }));
+		fireEvent.click(
+			within(motionPack).getByRole("button", { name: "Download" })
+		);
 		expect(
 			useStickerPackStore.getState().isInstalled({
 				packId: "qcut-motion-emphasis",
@@ -62,15 +66,15 @@ describe("StickerStorefront", () => {
 
 		fireEvent.click(
 			within(motionPack).getByRole("button", {
-				name: "注意脉冲 (qcut-motion-emphasis)",
+				name: "Attention Pulse (qcut-motion-emphasis)",
 			})
 		);
 		expect(onSelect).toHaveBeenCalledWith(
 			"qcut-motion-emphasis:attention-pulse",
-			"注意脉冲"
+			"Attention Pulse"
 		);
 
-		fireEvent.click(within(motionPack).getByRole("button", { name: "移除" }));
+		fireEvent.click(within(motionPack).getByRole("button", { name: "Remove" }));
 		expect(
 			useStickerPackStore.getState().isInstalled({
 				packId: "qcut-motion-emphasis",

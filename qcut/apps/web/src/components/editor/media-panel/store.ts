@@ -49,7 +49,7 @@ export type Tab =
 export const tabs: { [key in Tab]: { icon: LucideIcon; label: string } } = {
 	media: {
 		icon: VideoIcon,
-		label: "素材",
+		label: "Media",
 	},
 	"nano-edit": {
 		icon: PaletteIcon,
@@ -57,23 +57,23 @@ export const tabs: { [key in Tab]: { icon: LucideIcon; label: string } } = {
 	},
 	text: {
 		icon: TypeIcon,
-		label: "文本",
+		label: "Text",
 	},
 	audio: {
 		icon: AudioLinesIcon,
-		label: "音频",
+		label: "Audio",
 	},
 	mixer: {
 		icon: SlidersVerticalIcon,
-		label: "混音台",
+		label: "Mixer",
 	},
 	captions: {
 		icon: CaptionsIcon,
-		label: "字幕",
+		label: "Captions",
 	},
 	stickers: {
 		icon: StickerIcon,
-		label: "贴纸",
+		label: "Stickers",
 	},
 	remotion: {
 		icon: Layers,
@@ -98,15 +98,15 @@ export const tabs: { [key in Tab]: { icon: LucideIcon; label: string } } = {
 	// WIP panels below
 	filters: {
 		icon: BlendIcon,
-		label: "滤镜",
+		label: "Filters",
 	},
 	adjustments: {
 		icon: SlidersHorizontalIcon,
-		label: "调节",
+		label: "Adjust",
 	},
 	templates: {
 		icon: LayoutTemplateIcon,
-		label: "模板",
+		label: "Templates",
 	},
 	segmentation: {
 		icon: ScissorsIcon,
@@ -114,11 +114,11 @@ export const tabs: { [key in Tab]: { icon: LucideIcon; label: string } } = {
 	},
 	effects: {
 		icon: SparklesIcon,
-		label: "特效",
+		label: "Effects",
 	},
 	transitions: {
 		icon: ArrowLeftRightIcon,
-		label: "转场",
+		label: "Transitions",
 	},
 	search: {
 		icon: SearchIcon,

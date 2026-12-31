@@ -1,5 +1,7 @@
 "use client";
 
+import { presetName } from "@/lib/i18n/preset-name";
+import { useLocaleStore } from "@/stores/locale-store";
 import { useEffect, useId, useMemo } from "react";
 import { AudioPlayer } from "@/components/ui/audio-player";
 import { VideoPlayer } from "@/components/ui/video-player";
@@ -1519,7 +1521,7 @@ export function PreviewElementRenderer({
 							}}
 							tabIndex={0}
 							role="button"
-							aria-label={`Sticker: ${element.name}`}
+							aria-label={`Sticker: ${presetName({ name: element.name, locale: useLocaleStore.getState().locale })}`}
 							style={{
 								left: `${50 + ((displayX + effectMotion.offsetX + transitionPresentation.offsetX) / canvasSize.width) * 100}%`,
 								top: `${50 + ((displayY + effectMotion.offsetY + transitionPresentation.offsetY) / canvasSize.height) * 100}%`,

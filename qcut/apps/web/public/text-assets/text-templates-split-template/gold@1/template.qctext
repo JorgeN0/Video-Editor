@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 10440,
-			"checksumSha256": "fe41cee1336975d4dbd7861ecb66625b0754b89090911bea864c351b126c2c87",
+			"byteSize": 10380,
+			"checksumSha256": "a5c8025c76099347dc74066248a29f7a8b2746062b6b6d3927d6845a24e75fa8",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/gold@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6267,
-			"checksumSha256": "d4f23ee3fe103320ba7d250fae39ef6b8005303e4a2ff0866ecc85f4842d18a7",
+			"byteSize": 6365,
+			"checksumSha256": "4e1f1b7553df60e2987007f5a398b7196450e4031d20f65d51a72ce967f24371",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,34 +50,35 @@
 		},
 		"definition": {
 			"id": "split-template-gold",
-			"name": "分屏模板鎏金",
+			"name": "Split screen templatesGilded",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "gold",
-			"content": "改版后",
+			"content": "After redesign",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"gold",
-				"鎏金",
+				"Gilded",
 				"金色",
+				"鎏金",
 				"高级",
 				"luxury",
 				"split-template-gold",
-				"分屏模板鎏金",
+				"Split screen templatesGilded",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-split-template-gold",
 				"packageId": "text-templates-split-template",
@@ -108,8 +109,8 @@
 		"template": {
 			"id": "split-template-gold",
 			"type": "text",
-			"name": "分屏模板鎏金",
-			"content": "改版后",
+			"name": "Split screen templatesGilded",
+			"content": "After redesign",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fef3c7",
@@ -153,28 +154,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-gold",
-			"name": "分屏模板鎏金 pack",
+			"name": "Split screen templatesGilded pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-gold",
 					"type": "text",
-					"name": "分屏模板鎏金 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesGilded Left Label",
+					"content": "Before",
 					"fontSize": 72,
 					"fontFamily": "Arial",
 					"color": "#fef3c7",
@@ -219,8 +220,8 @@
 				{
 					"id": "split-template-gold",
 					"type": "text",
-					"name": "分屏模板鎏金 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesGilded Right Label",
+					"content": "After",
 					"fontSize": 72,
 					"fontFamily": "Arial",
 					"color": "#facc15",
@@ -265,7 +266,7 @@
 				{
 					"id": "split-template-gold",
 					"type": "text",
-					"name": "分屏模板鎏金 Center Divider",
+					"name": "Split screen templatesGilded Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",

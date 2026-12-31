@@ -125,7 +125,9 @@ function assertTrustedMainFrame({
 		event.senderFrame === null ||
 		event.senderFrame !== mainWindow.webContents.mainFrame
 	) {
-		throw new Error("花字实验室拒绝了非主窗口请求");
+		throw new Error(
+			"Styled Text Lab rejected a request from a non-main window"
+		);
 	}
 }
 
@@ -134,11 +136,11 @@ function parseListRequest({ request }: { request: unknown }) {
 		return {} satisfies JianyingTextStyleLabListRequest;
 	}
 	if (!request || typeof request !== "object") {
-		throw new Error("花字实验室列表请求无效");
+		throw new Error("Invalid Styled Text Lab list request");
 	}
 	const refresh = "refresh" in request ? request.refresh : undefined;
 	if (refresh !== undefined && typeof refresh !== "boolean") {
-		throw new Error("花字实验室 refresh 参数无效");
+		throw new Error("Invalid Styled Text Lab refresh parameter");
 	}
 	return refresh === undefined
 		? ({} satisfies JianyingTextStyleLabListRequest)
@@ -147,11 +149,11 @@ function parseListRequest({ request }: { request: unknown }) {
 
 function parseCoverRequest({ request }: { request: unknown }) {
 	if (!request || typeof request !== "object" || !("styleId" in request)) {
-		throw new Error("花字实验室请求缺少样式 ID");
+		throw new Error("Styled Text Lab request is missing a style ID");
 	}
 	const styleId = request.styleId;
 	if (typeof styleId !== "string" || !isValidJianyingTextStyleId({ styleId })) {
-		throw new Error("花字实验室样式 ID 无效");
+		throw new Error("Invalid Styled Text Lab style ID");
 	}
 	return { styleId } satisfies JianyingTextStyleLabCoverRequest;
 }
@@ -166,7 +168,10 @@ function requireCatalogEntry({
 	const entry = catalog.entries.find(
 		(candidate) => candidate.styleId === styleId
 	);
-	if (!entry) throw new Error("Offcut 私有备份中没有找到该花字样式");
+	if (!entry)
+		throw new Error(
+			"This styled text style was not found in the Offcut private backup"
+		);
 	return entry;
 }
 
@@ -434,7 +439,8 @@ export function setupJianyingTextStyleLabIPC({
 			const { catalog } = await readCatalog({ refresh: false });
 			const entry = requireCatalogEntry({ catalog, styleId });
 			const cover = await selectCover({ entry });
-			if (!cover) throw new Error("本机花字缓存没有缩略图");
+			if (!cover)
+				throw new Error("The local styled text cache has no thumbnail");
 			return {
 				styleId,
 				mimeType: cover.mimeType,

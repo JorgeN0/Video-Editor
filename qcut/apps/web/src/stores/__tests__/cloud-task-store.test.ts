@@ -115,7 +115,7 @@ describe("cloud task store", () => {
 		const canceledTask = useCloudTaskStore.getState().tasks[0];
 		expect(canceledTask).toMatchObject({
 			status: "canceled",
-			message: "已取消",
+			message: "Canceled",
 			progress: 0,
 		});
 		expect(canceledTask.output).toBeUndefined();

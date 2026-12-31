@@ -96,13 +96,13 @@ describe("addAdjustmentLayer", () => {
 		addAdjustmentLayer({
 			timeline: timelineApi,
 			currentTime: 10,
-			name: "自定义调节",
+			name: "Custom adjustment",
 		});
 
 		expect(timelineApi.addElementToTrack).toHaveBeenCalledWith(
 			"adjustment-track",
 			expect.objectContaining({
-				name: "自定义调节",
+				name: "Custom adjustment",
 				startTime: 10,
 				duration: 5,
 			}),

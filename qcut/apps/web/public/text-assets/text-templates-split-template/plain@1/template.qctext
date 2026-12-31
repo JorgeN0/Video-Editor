@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9478,
-			"checksumSha256": "d1bbe37167cc5a2f71e3769cf3663f00fb238f538bdafde8e94ce4489487dc1e",
+			"byteSize": 9424,
+			"checksumSha256": "ce57448166f02506d757a588b0419300b458d339fa29b23440bb168e019b1167",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/plain@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6134,
-			"checksumSha256": "0f06c42d2918aa3b6d1d593abf2b9b5436e059f133ebf44c95c929da22fbf18b",
+			"byteSize": 6215,
+			"checksumSha256": "7ec5b914179fbe6624120da19d98d6e13788a70a10aab765dcb7488b293ce712",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,34 +44,35 @@
 		},
 		"definition": {
 			"id": "split-template-plain",
-			"name": "分屏模板基础",
+			"name": "Split screen templatesBasic",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "plain",
-			"content": "方案 B",
+			"content": "Option B",
 			"stylePresetId": "clean-white",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"plain",
+				"Basic",
 				"基础",
 				"干净",
 				"白色",
 				"clean",
 				"split-template-plain",
-				"分屏模板基础",
+				"Split screen templatesBasic",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-split-template-plain",
 				"packageId": "text-templates-split-template",
@@ -99,8 +100,8 @@
 		"template": {
 			"id": "split-template-plain",
 			"type": "text",
-			"name": "分屏模板基础",
-			"content": "方案 B",
+			"name": "Split screen templatesBasic",
+			"content": "Option B",
 			"fontSize": 64,
 			"fontFamily": "Arial",
 			"color": "#eff6ff",
@@ -144,28 +145,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-plain",
-			"name": "分屏模板基础 pack",
+			"name": "Split screen templatesBasic pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-plain",
 					"type": "text",
-					"name": "分屏模板基础 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesBasic Left Label",
+					"content": "Before",
 					"fontSize": 64,
 					"fontFamily": "Arial",
 					"color": "#eff6ff",
@@ -210,8 +211,8 @@
 				{
 					"id": "split-template-plain",
 					"type": "text",
-					"name": "分屏模板基础 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesBasic Right Label",
+					"content": "After",
 					"fontSize": 64,
 					"fontFamily": "Arial",
 					"color": "#38bdf8",
@@ -256,7 +257,7 @@
 				{
 					"id": "split-template-plain",
 					"type": "text",
-					"name": "分屏模板基础 Center Divider",
+					"name": "Split screen templatesBasic Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",

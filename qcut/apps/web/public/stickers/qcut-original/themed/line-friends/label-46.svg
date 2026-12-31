@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#ffffff" stroke="white" stroke-width="29" stroke-linejoin="round"/><path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#ffffff" stroke="#30343f" stroke-width="10" stroke-linejoin="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#30343f" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">一起走</text>
+		<path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#ffffff" stroke="white" stroke-width="29" stroke-linejoin="round"/><path d="M 49 174 L 92 112 H 419 L 463 174 L 429 256 L 463 338 L 419 400 H 92 L 49 338 L 83 256 Z" fill="#ffffff" stroke="#30343f" stroke-width="10" stroke-linejoin="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#30343f" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="39" font-weight="900">Walk with me</text>
 		<g transform="translate(65 54)" fill="white" stroke="#30343f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
 			<path d="M 24 45 Q 3 21 14 4 Q 36 4 45 27 Q 70 14 95 27 Q 104 4 126 4 Q 137 21 116 45 Q 131 72 116 102 Q 93 128 70 117 Q 47 128 24 102 Q 9 72 24 45 Z"/>
 			<circle cx="50" cy="66" r="4" fill="#30343f"/><circle cx="90" cy="66" r="4" fill="#30343f"/>

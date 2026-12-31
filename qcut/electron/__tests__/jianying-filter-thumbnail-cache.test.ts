@@ -50,7 +50,7 @@ describe("Jianying filter thumbnail cache", () => {
 				},
 				cacheRoot: await createCacheRoot(),
 			})
-		).rejects.toThrow("没有可用来源");
+		).rejects.toThrow("has no available source");
 	});
 
 	it("rejects bytes that are not a supported image", async () => {
@@ -63,6 +63,6 @@ describe("Jianying filter thumbnail cache", () => {
 				source: { resourceId: "filter-1", sourcePath },
 				cacheRoot,
 			})
-		).rejects.toThrow("格式不受支持");
+		).rejects.toThrow("Unsupported JianYing filter thumbnail format");
 	});
 });

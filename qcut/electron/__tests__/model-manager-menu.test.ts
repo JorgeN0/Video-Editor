@@ -40,7 +40,7 @@ function menu({ locale = "en-US" } = {}) {
 		mock.install.mock.calls[0][0];
 	const section = template.find(
 		({ label }) =>
-			label === (locale.startsWith("zh") ? "本地模型" : "Local Models")
+			label === (locale.startsWith("zh") ? "Local models" : "Local Models")
 	);
 	if (!Array.isArray(section?.submenu))
 		throw new Error("Missing Local Models menu");
@@ -407,19 +407,23 @@ describe("Local Models menu", () => {
 	});
 
 	it("offers the same skeleton pack for photo and video in Chinese", async () => {
-		await menu({ locale: "zh-CN" }).click("安装照片与视频美体");
+		await menu({ locale: "zh-CN" }).click(
+			"Install Photo and video body shaping"
+		);
 		expect(mock.ensure.mock.calls).toEqual([
 			[{ feature: "body-photo", checkOnly: false }],
 		]);
 		const dialog = mock.show.mock.calls[0][1];
-		expect(dialog.detail).toContain("视频跟踪策略");
+		expect(dialog.detail).toContain("video tracking policy");
 		expect(dialog.detail).toContain("CoreML");
 	});
 
 	it.skipIf(!mac)(
 		"installs runtime and skeleton together, then refreshes open editors",
 		async () => {
-			await menu({ locale: "zh-CN" }).click("安装美颜运行时与视频跟踪");
+			await menu({ locale: "zh-CN" }).click(
+				"Install Face retouch runtime and video tracking"
+			);
 			expect(mock.runtime).toHaveBeenCalledWith(
 				expect.objectContaining({
 					includeSkeleton: true,
@@ -457,9 +461,9 @@ describe("Local Models menu", () => {
 		mock.ensure
 			.mockReturnValueOnce(pending)
 			.mockRejectedValueOnce(new Error("Access denied"));
-		const installing = click("安装全部缺失模型");
+		const installing = click("Install all missing models");
 		await vi.waitFor(() => expect(mock.ensure).toHaveBeenCalledTimes(1));
-		await click("安装智能分镜");
+		await click("Install Smart scene split");
 		expect(items.filter((i) => i.click).every((i) => !i.enabled)).toBe(true);
 		expect(mock.ensure).toHaveBeenCalledTimes(1);
 		finish();
@@ -496,8 +500,10 @@ describe("Local Models menu", () => {
 		expect(items.filter((i) => i.click).every((i) => i.enabled)).toBe(true);
 		expect(mock.progress.mock.calls).toEqual([[2], [-1]]);
 		const options = mock.show.mock.calls[0][1];
-		expect(options.detail).toContain("智能分镜 — 本地已验证");
-		expect(options.detail).toContain("照片与视频美体 — Access denied");
+		expect(options.detail).toContain("Smart scene split — Verified locally");
+		expect(options.detail).toContain(
+			"Photo and video body shaping — Access denied"
+		);
 		expect(options.detail).toContain("QCUT_MODEL_ARCHIVES");
 		expect(options.message).toContain(mac ? "23 / 24" : "2 / 3");
 	});

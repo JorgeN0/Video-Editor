@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#f1ffd8" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#f1ffd8" stroke="#2f3e22" stroke-width="11" stroke-linejoin="round"/><text x="256" y="236" text-anchor="middle" dominant-baseline="middle" fill="#2f3e22" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">贴纸时间</text>
+		<path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#f1ffd8" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#f1ffd8" stroke="#2f3e22" stroke-width="11" stroke-linejoin="round"/><text x="256" y="236" text-anchor="middle" dominant-baseline="middle" fill="#2f3e22" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="48" font-weight="900">Sticker time</text>
 		<path d="M 386 54 L 401 91 L 442 94 L 410 120 L 419 161 L 386 139 L 351 161 L 361 120 L 329 94 L 370 91 Z" fill="#8ac926" stroke="white" stroke-width="11" stroke-linejoin="round"/>
 		<g fill="#ffca3a" stroke="white" stroke-width="7" stroke-linejoin="round">
 		<path d="M 78 96 L 88 126 L 119 136 L 88 146 L 78 177 L 68 146 L 37 136 L 68 126 Z"/>

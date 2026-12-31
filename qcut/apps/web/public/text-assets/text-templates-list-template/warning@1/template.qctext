@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15216,
-			"checksumSha256": "97a609d771c475b8ae781a5e7217371c7a4dba757dcf4b31baf78872309caa2e",
+			"byteSize": 12420,
+			"checksumSha256": "f00b3fa7d45286494e4f7143561b0a529bcc91e8317ad305dc9db33c65829764",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-list-template/warning@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6393,
-			"checksumSha256": "d0674f09d584a1ece8ccc0e08e2472c8ab5c89a27b6c9ec311fc118589bcfdcf",
+			"byteSize": 6440,
+			"checksumSha256": "cf1b1314b5d227bcb13aaa24855e6e54be8c78bf19d3b0bf254f360f436f1082",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,32 +44,34 @@
 		},
 		"definition": {
 			"id": "list-template-warning",
-			"name": "列表模板警示",
+			"name": "List templatesWarning",
 			"category": "list-template",
 			"groupId": "templates",
 			"variantId": "warning",
-			"content": "三点总结",
+			"content": "Three takeaways",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"list-template",
-				"列表模板",
-				"清单",
-				"第一步",
-				"三点总结",
-				"检查清单",
-				"方法列表",
+				"List templates",
+				"List",
+				"Step one",
+				"Three takeaways",
+				"Checklist",
+				"Method list",
 				"list",
+				"列表模板",
 				"步骤",
+				"清单",
 				"warning",
+				"Warning",
 				"警示",
 				"醒目",
 				"黄色",
 				"list-template-warning",
-				"列表模板警示",
+				"List templatesWarning",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-list-template-warning",
 				"packageId": "text-templates-list-template",
@@ -102,8 +104,8 @@
 		"template": {
 			"id": "list-template-warning",
 			"type": "text",
-			"name": "列表模板警示",
-			"content": "三点总结",
+			"name": "List templatesWarning",
+			"content": "Three takeaways",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#052e16",
@@ -147,34 +149,34 @@
 		},
 		"templatePack": {
 			"id": "pack-list-template-warning",
-			"name": "列表模板警示 pack",
+			"name": "List templatesWarning pack",
 			"category": "list-template",
 			"copySlots": [
 				{
-					"defaultContent": "三点总结",
+					"defaultContent": "Three takeaways",
 					"elementIndex": 0,
 					"id": "title",
-					"label": "标题"
+					"label": "Title"
 				},
 				{
-					"defaultContent": "01 关键动作",
+					"defaultContent": "01 Key action",
 					"elementIndex": 1,
 					"id": "item-1",
-					"label": "条目 1"
+					"label": "Item 1"
 				},
 				{
-					"defaultContent": "02 避坑提醒",
+					"defaultContent": "02 Pitfall alert",
 					"elementIndex": 2,
 					"id": "item-2",
-					"label": "条目 2"
+					"label": "Item 2"
 				}
 			],
 			"elements": [
 				{
 					"id": "list-template-warning",
 					"type": "text",
-					"name": "列表模板警示 Header",
-					"content": "三点总结",
+					"name": "List templatesWarning Header",
+					"content": "Three takeaways",
 					"fontSize": 68,
 					"fontFamily": "Arial",
 					"color": "#052e16",
@@ -219,8 +221,8 @@
 				{
 					"id": "list-template-warning",
 					"type": "text",
-					"name": "列表模板警示 Item 1",
-					"content": "01 关键动作",
+					"name": "List templatesWarning Item 1",
+					"content": "01 Key action",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#052e16",
@@ -265,8 +267,8 @@
 				{
 					"id": "list-template-warning",
 					"type": "text",
-					"name": "列表模板警示 Item 2",
-					"content": "02 避坑提醒",
+					"name": "List templatesWarning Item 2",
+					"content": "02 Pitfall alert",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#052e16",

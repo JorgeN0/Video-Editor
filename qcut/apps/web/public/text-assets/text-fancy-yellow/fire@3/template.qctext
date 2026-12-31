@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 26024,
-			"checksumSha256": "f7efb7586354c477fba6d8553e4fc88099cdacbbfa0e8e0595f5dafec84f5f17",
+			"byteSize": 23358,
+			"checksumSha256": "90e5e963b1366ba28226e6e7717a26e9facfa5e2a7ca603ea70b6d08512aa611",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-yellow/fire@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2486,
-			"checksumSha256": "6679d4f8fdfddf709328a43cc72502235f5c14d7c1473ce9bf3a84d47e1ba12d",
+			"byteSize": 3661,
+			"checksumSha256": "b43f11d5f53e80971a53789410181f1aca2a1d998d9ada55bff6a4ecf2a4f720",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -58,27 +58,27 @@
 		},
 		"definition": {
 			"id": "yellow-fire",
-			"name": "黄色火焰",
+			"name": "YellowFire",
 			"category": "yellow",
 			"groupId": "fancy",
 			"variantId": "fire",
-			"content": "花字",
+			"content": "Fancy text",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"yellow",
-				"黄色",
-				"花字",
+				"Yellow",
+				"Fancy text",
 				"fire",
+				"Fire",
 				"火焰",
 				"热血",
 				"红色",
 				"hot",
 				"yellow-fire",
-				"黄色火焰",
+				"YellowFire",
 				"fancy"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-yellow-fire",
 				"packageId": "text-fancy-yellow",
@@ -104,14 +104,46 @@
 				"glowBlur": 22,
 				"width": 780,
 				"height": 230,
-				"animationType": "scale"
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			}
 		},
 		"template": {
 			"id": "yellow-fire",
 			"type": "text",
-			"name": "黄色火焰",
-			"content": "花字",
+			"name": "YellowFire",
+			"content": "Fancy text",
 			"fontSize": 76,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",
@@ -144,14 +176,47 @@
 			"glowOpacity": 0.8,
 			"glowBlur": 22,
 			"curve": 0,
-			"animationType": "scale",
+			"animationType": "none",
 			"animationDuration": 0.6,
 			"animationDelay": 0,
 			"blendMode": "normal",
 			"duration": 5,
 			"startTime": 0,
 			"trimStart": 0,
-			"trimEnd": 0
+			"trimEnd": 0,
+			"textAnimations": {
+				"schemaVersion": 1,
+				"entrance": {
+					"sourcePreset": {
+						"id": "scale-up",
+						"version": 1
+					},
+					"timing": {
+						"duration": 0.55,
+						"delay": 0,
+						"easing": {
+							"type": "cubicBezier",
+							"x1": 0.25,
+							"y1": 0.46,
+							"x2": 0.45,
+							"y2": 0.94
+						}
+					},
+					"sequence": {
+						"unit": "all",
+						"order": "forward",
+						"staggerRatio": 0,
+						"seed": 831810951
+					},
+					"target": "textAndBackground",
+					"effect": {
+						"kind": "scale",
+						"hiddenScale": 0.5,
+						"overshoot": 0,
+						"fade": true
+					}
+				}
+			}
 		}
 	}
 }

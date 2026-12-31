@@ -63,27 +63,29 @@ export function FilterComparisonLab() {
 	return (
 		<section
 			className="space-y-3 p-2"
-			aria-label="滤镜算法对照"
+			aria-label="Filter algorithm comparison"
 			data-testid="filter-comparison-lab"
 		>
 			<div className="space-y-1">
-				<h3 className="text-sm font-medium">迷雾 · 算法对照</h3>
+				<h3 className="text-sm font-medium">Fog - Algorithm comparison</h3>
 				<p className="text-xs text-muted-foreground">
-					同一图片和强度，比较 Offcut Metal 与独立
-					C++。图片在本机处理，不修改时间线。
+					Compare Offcut Metal and standalone C++ with the same image and
+					strength. The image is processed on this PC and the timeline is not
+					changed.
 				</p>
 			</div>
 			{!supported && (
 				<p role="alert" className="text-xs">
-					请在支持算法对照的 Offcut macOS 桌面版中打开。
+					Open this in an Offcut macOS desktop app that supports algorithm
+					comparison.
 				</p>
 			)}
 			<label className="block space-y-1 text-xs">
-				<span>选择图片</span>
+				<span>Choose image</span>
 				<input
 					type="file"
 					accept="image/png,image/jpeg,image/webp"
-					aria-label="选择对照图片"
+					aria-label="Choose comparison image"
 					disabled={busy}
 					className="block w-full text-xs"
 					onChange={(event) => {
@@ -96,7 +98,7 @@ export function FilterComparisonLab() {
 			<div className="flex items-center gap-2 text-xs">
 				<span className="min-w-0 flex-1 break-words">
 					{input.name} · {input.width} × {input.height}
-					{input.resized ? "（已等比缩小）" : ""}
+					{input.resized ? "(scaled down proportionally)" : ""}
 				</span>
 				<Button
 					type="button"
@@ -112,18 +114,19 @@ export function FilterComparisonLab() {
 						if (event.key === "Escape") event.currentTarget.blur();
 					}}
 				>
-					使用测试图
+					Use test image
 				</Button>
 			</div>
 			<p className="text-xs text-muted-foreground">
-				支持不透明 SDR 图片，长边最多 640
-				像素；较大图片自动等比缩小。需要本机已缓存的迷雾 LUT。
+				Supports opaque SDR images up to 640 pixels on the long side. Larger
+				images are scaled down proportionally. Requires the Fog LUT cached on
+				this PC.
 			</p>
 			<label className="block space-y-1 text-xs">
-				<span>强度 {intensity}%</span>
+				<span>Strength {intensity}%</span>
 				<input
 					type="range"
-					aria-label="对照强度"
+					aria-label="Comparison strength"
 					min={0}
 					max={100}
 					step={1}
@@ -145,7 +148,7 @@ export function FilterComparisonLab() {
 					if (event.key === "Escape") event.currentTarget.blur();
 				}}
 			>
-				{busy ? "正在处理…" : "运行同图对照"}
+				{busy ? "Processing…" : "Run same-image comparison"}
 			</Button>
 			{error && (
 				<p role="alert" className="break-words text-xs text-destructive">

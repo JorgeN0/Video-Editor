@@ -45,7 +45,9 @@ function eligibleBindingGeometry({
 		rect.x + rect.width > 1 ||
 		rect.y + rect.height > 1
 	) {
-		throw new Error("剪映美颜美体人物绑定格式无效");
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping person binding format"
+		);
 	}
 	const anchorFrame = binding.anchor.frameNumber;
 	if (
@@ -76,7 +78,9 @@ export function bindDetectedPortraitFaces({
 	const seen = new Set<string>();
 	const eligibleBindings = bindings.flatMap((binding, index) => {
 		if (seen.has(binding.personBindingId)) {
-			throw new Error("剪映美颜美体人物绑定格式无效");
+			throw new Error(
+				"Invalid JianYing face retouch and body shaping person binding format"
+			);
 		}
 		seen.add(binding.personBindingId);
 		const geometry = eligibleBindingGeometry({

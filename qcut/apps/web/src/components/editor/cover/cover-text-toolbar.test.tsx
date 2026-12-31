@@ -61,13 +61,13 @@ describe("cover native text toolbar", () => {
 				onOrder={vi.fn()}
 			/>
 		);
-		expect(screen.queryByLabelText("editor.cover.textWidth 数值")).toBeNull();
+		expect(screen.queryByLabelText("editor.cover.textWidth value")).toBeNull();
 		fireEvent.keyDown(screen.getByTestId("cover-geometry"), { key: "Enter" });
-		fireEvent.change(screen.getByLabelText("editor.cover.textWidth 数值"), {
+		fireEvent.change(screen.getByLabelText("editor.cover.textWidth value"), {
 			target: { value: "120" },
 		});
 		expect(onChange).toHaveBeenLastCalledWith({ width: 1 });
-		fireEvent.change(screen.getByLabelText("editor.cover.textHeight 数值"), {
+		fireEvent.change(screen.getByLabelText("editor.cover.textHeight value"), {
 			target: { value: "0" },
 		});
 		expect(onChange).toHaveBeenLastCalledWith({ height: 0.05 });
@@ -76,16 +76,16 @@ describe("cover native text toolbar", () => {
 			{ target: { value: "35" } }
 		);
 		expect(onChange).toHaveBeenLastCalledWith({ height: 0.35 });
-		fireEvent.change(screen.getByLabelText("editor.cover.rotation 数值"), {
+		fireEvent.change(screen.getByLabelText("editor.cover.rotation value"), {
 			target: { value: "270" },
 		});
 		expect(onChange).toHaveBeenLastCalledWith({ rotation: 180 });
-		fireEvent.change(screen.getByLabelText("editor.cover.rotation 数值"), {
+		fireEvent.change(screen.getByLabelText("editor.cover.rotation value"), {
 			target: { value: "-270" },
 		});
 		expect(onChange).toHaveBeenLastCalledWith({ rotation: -180 });
 		onChange.mockClear();
-		fireEvent.change(screen.getByLabelText("editor.cover.rotation 数值"), {
+		fireEvent.change(screen.getByLabelText("editor.cover.rotation value"), {
 			target: { value: "" },
 		});
 		expect(onChange).not.toHaveBeenCalled();
@@ -99,21 +99,21 @@ describe("cover native text toolbar", () => {
 		};
 		const view = render(<CoverTextToolbar {...props} layer={layer} />);
 		fireEvent.click(screen.getByTestId("cover-geometry"));
-		expect(screen.getByLabelText("editor.cover.rotation 数值")).toBeDefined();
+		expect(screen.getByLabelText("editor.cover.rotation value")).toBeDefined();
 		view.rerender(
 			<CoverTextToolbar {...props} layer={{ ...layer, id: "two" }} />
 		);
-		expect(screen.queryByLabelText("editor.cover.rotation 数值")).toBeNull();
+		expect(screen.queryByLabelText("editor.cover.rotation value")).toBeNull();
 		fireEvent.click(screen.getByTestId("cover-geometry"));
 		view.rerender(
 			<CoverTextToolbar {...props} layer={{ ...layer, id: "two" }} disabled />
 		);
-		expect(screen.queryByLabelText("editor.cover.rotation 数值")).toBeNull();
+		expect(screen.queryByLabelText("editor.cover.rotation value")).toBeNull();
 		expect(screen.getByTestId("cover-geometry")).toBeDisabled();
 		view.rerender(
 			<CoverTextToolbar {...props} layer={{ ...layer, id: "two" }} />
 		);
-		expect(screen.queryByLabelText("editor.cover.rotation 数值")).toBeNull();
+		expect(screen.queryByLabelText("editor.cover.rotation value")).toBeNull();
 		view.rerender(<CoverTextToolbar {...props} />);
 		expect(screen.getByTestId("cover-geometry")).toBeDisabled();
 	});
@@ -134,11 +134,11 @@ describe("cover native text toolbar", () => {
 			</Dialog>
 		);
 		fireEvent.click(screen.getByTestId("cover-geometry"));
-		fireEvent.keyDown(screen.getByLabelText("editor.cover.rotation 数值"), {
+		fireEvent.keyDown(screen.getByLabelText("editor.cover.rotation value"), {
 			key: "Escape",
 		});
 		await waitFor(() =>
-			expect(screen.queryByLabelText("editor.cover.rotation 数值")).toBeNull()
+			expect(screen.queryByLabelText("editor.cover.rotation value")).toBeNull()
 		);
 		expect(onOpenChange).not.toHaveBeenCalled();
 		expect(screen.getByRole("dialog", { name: "Cover" })).toBeDefined();
@@ -207,11 +207,13 @@ describe("cover native text toolbar", () => {
 			screen.getByRole("button", { name: "editor.cover.bold" })
 		).toBeDisabled();
 		expect(screen.getByLabelText("editor.cover.textContent")).toBeEnabled();
-		fireEvent.change(screen.getByLabelText("取帧 (秒)"), {
+		fireEvent.change(screen.getByLabelText("Grab frame (sec)"), {
 			target: { value: "2.1" },
 		});
 		expect(onChange).toHaveBeenLastCalledWith({ nativeFrameTime: 2.1 });
-		fireEvent.click(screen.getByRole("button", { name: "移除原生花字" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Remove native styled text" })
+		);
 		expect(onChange).toHaveBeenLastCalledWith({
 			jianyingTextStyle: undefined,
 			nativeFrameTime: undefined,

@@ -68,7 +68,7 @@ export function resolveJianyingStudioScriptRoot({
 		}
 	}
 	throw new Error(
-		"剪映文字运行时缺少 SegmentJS，无法渲染 StudioAnim 文字动画。"
+		"The JianYing text runtime is missing SegmentJS and cannot render StudioAnim text animation."
 	);
 }
 
@@ -125,14 +125,18 @@ export function buildJianyingStudioAnimationEnvironment({
 	if (anims.length === 0) return {};
 	if (packageKind !== "TextStyle") {
 		throw new Error(
-			`${packageKind} 与外接 StudioAnim 的组合暂未支持，请改用 TextStyle 花字。`
+			`Combining ${packageKind} with an external StudioAnim is not supported yet. Use TextStyle styled text instead.`
 		);
 	}
 	if (!resourceId) {
-		throw new Error("TextStyle 缺少资源 ID，无法组合 StudioAnim 文字动画。");
+		throw new Error(
+			"TextStyle is missing a resource ID, so StudioAnim text animation cannot be combined."
+		);
 	}
 	if (!(Number.isFinite(fontSize) && fontSize > 0)) {
-		throw new Error("TextStyle 字号无效，无法组合 StudioAnim 文字动画。");
+		throw new Error(
+			"TextStyle has an invalid font size, so StudioAnim text animation cannot be combined."
+		);
 	}
 	const segmentJsPath =
 		studioScriptRoot ?? resolveJianyingStudioScriptRoot({ runtimeRoot });

@@ -67,7 +67,7 @@ describe("shot-split runtime manifest", () => {
 			parseShotSplitRuntimeManifest({
 				value: { ...manifestFixture(), purpose: "something-else" },
 			})
-		).toThrow("清单格式不受支持");
+		).toThrow("Unsupported format of the private shot split runtime manifest");
 		expect(() =>
 			parseShotSplitRuntimeManifest({
 				value: {
@@ -75,7 +75,7 @@ describe("shot-split runtime manifest", () => {
 					app: { bundleId: EXPECTED_JIANYING_BUNDLE_ID, version: "11.4.0" },
 				},
 			})
-		).toThrow("需要剪映 11.3.0");
+		).toThrow("requires a JianYing 11.3.0");
 		expect(() =>
 			parseShotSplitRuntimeManifest({
 				value: {
@@ -101,13 +101,13 @@ describe("shot-split runtime manifest", () => {
 					],
 				},
 			})
-		).toThrow("文件列表无效");
+		).toThrow("Invalid file list");
 	});
 
 	it("rejects a structurally valid manifest whose file set is not the pinned one", () => {
 		expect(() =>
 			parseShotSplitRuntimeManifest({ value: manifestFixture() })
-		).toThrow("文件集与已验证快照不符");
+		).toThrow("file set does not match the verified snapshot");
 	});
 });
 
@@ -119,13 +119,17 @@ describe("shot-split sampling", () => {
 			width: 320,
 		});
 		expect(validateShotSplitSampling({ fps: 12 })).toMatchObject({ fps: 12 });
-		expect(() => validateShotSplitSampling({ fps: 0 })).toThrow("采样帧率");
-		expect(() => validateShotSplitSampling({ fps: Number.NaN })).toThrow(
-			"采样帧率"
+		expect(() => validateShotSplitSampling({ fps: 0 })).toThrow(
+			"sampling frame rate"
 		);
-		expect(() => validateShotSplitSampling({ width: 8 })).toThrow("采样尺寸");
+		expect(() => validateShotSplitSampling({ fps: Number.NaN })).toThrow(
+			"sampling frame rate"
+		);
+		expect(() => validateShotSplitSampling({ width: 8 })).toThrow(
+			"sampling size"
+		);
 		expect(() => validateShotSplitSampling({ height: 100.5 })).toThrow(
-			"采样尺寸"
+			"sampling size"
 		);
 	});
 
@@ -179,7 +183,7 @@ describe("shot-split sampling", () => {
 	it("names a missing source file and keeps only ffprobe's last stderr line", async () => {
 		await expect(
 			requireShotSplitSourceFile({ sourcePath: "/nonexistent/clip.mp4" })
-		).rejects.toThrow("镜头分割素材不存在: /nonexistent/clip.mp4");
+		).rejects.toThrow("Shot split media does not exist: /nonexistent/clip.mp4");
 		const failure = Object.assign(new Error("Command failed: ffprobe …"), {
 			stderr: "[mov @ 0x1] moov atom not found\nclip.mp4: Invalid data found\n",
 		});

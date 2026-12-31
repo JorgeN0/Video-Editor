@@ -79,7 +79,7 @@ export function PortraitFaceOverlay() {
 							height: `${face.rect.height * 100}%`,
 						}}
 						aria-pressed={selected}
-						aria-label={`${isZh ? "人脸" : "Face"} ${index + 1}`}
+						aria-label={`${isZh ? "Face" : "Face"} ${index + 1}`}
 						data-testid={`portrait-face-${face.personBindingId}`}
 						data-face-id={face.faceId}
 						data-freid-track-id={face.freidTrackId}
@@ -107,8 +107,8 @@ export function PortraitFaceOverlay() {
 									: "bg-black/60 text-white"
 							)}
 						>
-							{`${isZh ? "人脸" : "Face"} ${index + 1}`}
-							{inert ? (isZh ? "（不生效）" : " (inert)") : ""}
+							{`${isZh ? "Face" : "Face"} ${index + 1}`}
+							{inert ? (isZh ? "(no effect)" : " (inert)") : ""}
 						</span>
 					</button>
 				);
@@ -119,7 +119,9 @@ export function PortraitFaceOverlay() {
 					data-testid="portrait-manual-retouch-overlay"
 					data-manual-retouch-mode={manualMode}
 					role="application"
-					aria-label={isZh ? "手动美颜画布" : "Manual retouch canvas"}
+					aria-label={
+						isZh ? "Manual face retouch canvas" : "Manual retouch canvas"
+					}
 					onPointerEnter={(event) =>
 						setCursor(
 							pointForEvent({

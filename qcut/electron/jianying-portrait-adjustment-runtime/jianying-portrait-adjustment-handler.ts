@@ -38,7 +38,9 @@ function assertTrustedMainFrame({
 		event.senderFrame === null ||
 		event.senderFrame !== mainWindow.webContents.mainFrame
 	) {
-		throw new Error("剪映美颜美体拒绝了非主窗口请求");
+		throw new Error(
+			"JianYing face retouch and body shaping rejected a request from a non-main window"
+		);
 	}
 }
 

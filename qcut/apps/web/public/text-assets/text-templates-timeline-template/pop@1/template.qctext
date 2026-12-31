@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 8830,
-			"checksumSha256": "784a686fc2c141fdc9060c26eda36d24767c0eb360ef3e87c97e669c1d3c1311",
+			"byteSize": 8884,
+			"checksumSha256": "33b44d84b16cff40b27c24771b90ef56aad8edad2108409be87d6eb86fd6f195",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-timeline-template/pop@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6360,
-			"checksumSha256": "3ed12419e94384d6302017369d6aab29762be333a796dda3097ba2c223cbe7ea",
+			"byteSize": 6454,
+			"checksumSha256": "25f152a084013cfb9fe2d928a75575016ec99f70e6f2e26f91d717de02005471",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,34 +44,35 @@
 		},
 		"definition": {
 			"id": "timeline-template-pop",
-			"name": "时间线模板弹幕",
+			"name": "Timeline templatesBullet comments",
 			"category": "timeline-template",
 			"groupId": "templates",
 			"variantId": "pop",
-			"content": "结果",
+			"content": "Result",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"timeline-template",
-				"时间线模板",
-				"阶段",
-				"阶段一",
-				"今天",
-				"明天",
-				"结果",
+				"Timeline templates",
+				"Stage",
+				"Stage one",
+				"Today",
+				"Tomorrow",
+				"Result",
 				"timeline",
 				"时间线",
+				"阶段",
 				"流程",
 				"pop",
+				"Bullet comments",
 				"弹幕",
 				"综艺",
 				"冲击",
 				"variety",
 				"timeline-template-pop",
-				"时间线模板弹幕",
+				"Timeline templatesBullet comments",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-timeline-template-pop",
 				"packageId": "text-templates-timeline-template",
@@ -102,8 +103,8 @@
 		"template": {
 			"id": "timeline-template-pop",
 			"type": "text",
-			"name": "时间线模板弹幕",
-			"content": "结果",
+			"name": "Timeline templatesBullet comments",
+			"content": "Result",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#22c55e",
@@ -147,34 +148,34 @@
 		},
 		"templatePack": {
 			"id": "pack-timeline-template-pop",
-			"name": "时间线模板弹幕 pack",
+			"name": "Timeline templatesBullet comments pack",
 			"category": "timeline-template",
 			"copySlots": [
 				{
-					"defaultContent": "阶段 1",
+					"defaultContent": "Stage 1",
 					"elementIndex": 0,
 					"id": "stage-1",
-					"label": "阶段 1"
+					"label": "Stage 1"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 1,
 					"id": "stage-2",
-					"label": "阶段 2"
+					"label": "Stage 2"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 2,
 					"id": "stage-3",
-					"label": "阶段 3"
+					"label": "Stage 3"
 				}
 			],
 			"elements": [
 				{
 					"id": "timeline-template-pop",
 					"type": "text",
-					"name": "时间线模板弹幕 Stage 1",
-					"content": "阶段 1",
+					"name": "Timeline templatesBullet comments Stage 1",
+					"content": "Stage 1",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#22c55e",
@@ -219,8 +220,8 @@
 				{
 					"id": "timeline-template-pop",
 					"type": "text",
-					"name": "时间线模板弹幕 Stage 2",
-					"content": "结果",
+					"name": "Timeline templatesBullet comments Stage 2",
+					"content": "Result",
 					"fontSize": 50,
 					"fontFamily": "Arial",
 					"color": "#22c55e",
@@ -265,8 +266,8 @@
 				{
 					"id": "timeline-template-pop",
 					"type": "text",
-					"name": "时间线模板弹幕 Stage 3",
-					"content": "结果",
+					"name": "Timeline templatesBullet comments Stage 3",
+					"content": "Result",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#22c55e",

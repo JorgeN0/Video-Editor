@@ -32,8 +32,8 @@
 			<rect x="165" y="334" width="182" height="112" rx="15" fill="#dce9f5" stroke="#57392d" stroke-width="10"/>
 			<circle cx="256" cy="385" r="19" fill="#b77846"/><path d="M 142 454 H 370" stroke="#57392d" stroke-width="12" stroke-linecap="round"/>
 		<g transform="rotate(-4 256 82)">
-		<rect x="170" y="28" width="172" height="78" rx="34" fill="white" stroke="#57392d" stroke-width="9"/>
-		<text x="256" y="80" text-anchor="middle" fill="#b77846" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="40" font-weight="800">忙碌中</text>
+		<rect x="173" y="28" width="166" height="78" rx="34" fill="white" stroke="#57392d" stroke-width="9"/>
+		<text x="256" y="80" text-anchor="middle" fill="#b77846" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="40" font-weight="800">Busy</text>
 	</g>
 	</g>
 </svg>

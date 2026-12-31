@@ -29,14 +29,14 @@ const ACTIVE_PHASES = new Set<CutoutTaskPhase>([
 ]);
 
 const PHASE_LABELS: Record<Exclude<CutoutTaskPhase, "idle">, string> = {
-	uploading: "上传中",
-	queued: "等待中",
-	processing: "处理中",
-	downloading: "下载中",
-	analyzing: "分析中",
-	completed: "已完成",
-	canceled: "已取消",
-	error: "失败",
+	uploading: "Uploading",
+	queued: "Queued",
+	processing: "Running",
+	downloading: "Downloading",
+	analyzing: "Analyzing",
+	completed: "Complete",
+	canceled: "Canceled",
+	error: "Failed",
 };
 
 export function isActiveCutoutPhase({
@@ -95,7 +95,7 @@ export function CutoutTaskStatus({
 					<span>{PHASE_LABELS[phase]}</span>
 				</div>
 				<span className="shrink-0 text-muted-foreground">
-					{Math.max(0, Math.floor(elapsedTime))} 秒
+					{Math.max(0, Math.floor(elapsedTime))} sec
 				</span>
 			</div>
 
@@ -120,7 +120,7 @@ export function CutoutTaskStatus({
 					onClick={onCancel}
 				>
 					<SquareIcon className="size-3" />
-					取消
+					Cancel
 				</Button>
 			) : null}
 			{(phase === "error" || phase === "canceled") && onRetry ? (
@@ -132,7 +132,7 @@ export function CutoutTaskStatus({
 					onClick={onRetry}
 				>
 					<RotateCcwIcon className="size-3.5" />
-					重试
+					Retry
 				</Button>
 			) : null}
 		</div>

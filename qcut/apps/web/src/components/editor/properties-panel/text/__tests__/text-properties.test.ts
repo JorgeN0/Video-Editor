@@ -87,10 +87,10 @@ describe("text group content editing", () => {
 	it("distributes pasted lines from the active slot", () => {
 		expect(
 			updateTextGroupSlotContents({
-				contents: ["标题", "副标题", "角标"],
+				contents: ["Title", "Subtitle", "Corner badge"],
 				startIndex: 1,
 				value: "新副标题\n新角标\n忽略这一行",
 			})
-		).toEqual(["标题", "新副标题", "新角标"]);
+		).toEqual(["Title", "新副标题", "新角标"]);
 	});
 });

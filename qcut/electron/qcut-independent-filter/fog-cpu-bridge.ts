@@ -68,7 +68,9 @@ async function executable({ path }: { path: string }) {
 
 async function resolveHost() {
 	if (process.platform !== "darwin")
-		throw new Error("滤镜对照目前需要 macOS 的 Offcut Metal 渲染器。");
+		throw new Error(
+			"Filter comparison currently requires the macOS Offcut Metal renderer."
+		);
 	const resources = (process as NodeJS.Process & { resourcesPath?: string })
 		.resourcesPath;
 	if (resources) {
@@ -80,7 +82,10 @@ async function resolveHost() {
 		resolve(__dirname, "../.."),
 		resolve(__dirname, "../../.."),
 	].find((directory) => existsSync(join(directory, FOG_SOURCE, "main.cpp")));
-	if (!root) throw new Error("未安装迷雾 C++ 对照程序，请重新构建 Offcut。");
+	if (!root)
+		throw new Error(
+			"The Fog C++ comparison program is not installed. Rebuild Offcut."
+		);
 	const files = [
 		...FOG_UNITS.map((name) => `${FOG_SOURCE}/${name}.cpp`),
 		...["blur", "composite", "pipeline"].map(

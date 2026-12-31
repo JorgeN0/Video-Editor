@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 18948,
-			"checksumSha256": "bd923fd6e7603f6c23c5c421e83dc19d2651decebbf54c8f9b5c2bd9014293ae",
+			"byteSize": 15236,
+			"checksumSha256": "c458820b2db5d047229db2ec6273d75c0f252618fee1894e2d177ca60376fe6f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-guofeng/red-burst@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2690,
-			"checksumSha256": "5753da86a71017d80f7d4749e8335b77955bb8f9b2250f601629878887e313ea",
+			"byteSize": 3902,
+			"checksumSha256": "218023562d14f08a2eed6bbd06141ea0ad7a550f911bc792603809290e68a231",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -58,28 +58,27 @@
 		},
 		"definition": {
 			"id": "guofeng-red-burst",
-			"name": "国风爆红",
+			"name": "Chinese styleViral red",
 			"category": "guofeng",
 			"groupId": "fancy",
 			"variantId": "red-burst",
-			"content": "国风",
+			"content": "Chinese style",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"guofeng",
-				"国风",
+				"Chinese style",
 				"red-burst",
-				"爆红",
+				"Viral red",
 				"红色",
 				"爆款",
 				"放射",
 				"burst",
 				"red",
 				"guofeng-red-burst",
-				"国风爆红",
+				"Chinese styleViral red",
 				"fancy"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-guofeng-red-burst",
 				"packageId": "text-fancy-guofeng",
@@ -109,14 +108,46 @@
 				"glowBlur": 16,
 				"width": 740,
 				"height": 220,
-				"animationType": "scale"
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			}
 		},
 		"template": {
 			"id": "guofeng-red-burst",
 			"type": "text",
-			"name": "国风爆红",
-			"content": "国风",
+			"name": "Chinese styleViral red",
+			"content": "Chinese style",
 			"fontSize": 74,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",
@@ -149,14 +180,47 @@
 			"glowOpacity": 0.65,
 			"glowBlur": 16,
 			"curve": 0,
-			"animationType": "scale",
+			"animationType": "none",
 			"animationDuration": 0.6,
 			"animationDelay": 0,
 			"blendMode": "normal",
 			"duration": 5,
 			"startTime": 0,
 			"trimStart": 0,
-			"trimEnd": 0
+			"trimEnd": 0,
+			"textAnimations": {
+				"schemaVersion": 1,
+				"entrance": {
+					"sourcePreset": {
+						"id": "scale-up",
+						"version": 1
+					},
+					"timing": {
+						"duration": 0.55,
+						"delay": 0,
+						"easing": {
+							"type": "cubicBezier",
+							"x1": 0.25,
+							"y1": 0.46,
+							"x2": 0.45,
+							"y2": 0.94
+						}
+					},
+					"sequence": {
+						"unit": "all",
+						"order": "forward",
+						"staggerRatio": 0,
+						"seed": 831810951
+					},
+					"target": "textAndBackground",
+					"effect": {
+						"kind": "scale",
+						"hiddenScale": 0.5,
+						"overshoot": 0,
+						"fade": true
+					}
+				}
+			}
 		}
 	}
 }

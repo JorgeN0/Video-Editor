@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 7224,
-			"checksumSha256": "1d3825efc6010abac83c2202fd09696c00c89d1e92b2e19c4511550a52c8e12b",
+			"byteSize": 7340,
+			"checksumSha256": "8627af707184dc04009e4eb2f23a518cd03fee2993998435d801dfb074becf75",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/chrome@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6320,
-			"checksumSha256": "c00803c2fafe16a97d730f3428558f323c60a0180243571b2e4a0d5f88a373e1",
+			"byteSize": 6400,
+			"checksumSha256": "325e426466d30d075647ef796340820b333780e506d91d777a94fc5edc72bd6f",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,34 +50,35 @@
 		},
 		"definition": {
 			"id": "split-template-chrome",
-			"name": "分屏模板金属",
+			"name": "Split screen templatesMetal",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "chrome",
-			"content": "方案 A",
+			"content": "Option A",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"chrome",
+				"Metal",
 				"金属",
 				"银色",
 				"质感",
 				"metal",
 				"split-template-chrome",
-				"分屏模板金属",
+				"Split screen templatesMetal",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-split-template-chrome",
 				"packageId": "text-templates-split-template",
@@ -108,8 +109,8 @@
 		"template": {
 			"id": "split-template-chrome",
 			"type": "text",
-			"name": "分屏模板金属",
-			"content": "方案 A",
+			"name": "Split screen templatesMetal",
+			"content": "Option A",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#dbeafe",
@@ -153,28 +154,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-chrome",
-			"name": "分屏模板金属 pack",
+			"name": "Split screen templatesMetal pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-chrome",
 					"type": "text",
-					"name": "分屏模板金属 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesMetal Left Label",
+					"content": "Before",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#dbeafe",
@@ -219,8 +220,8 @@
 				{
 					"id": "split-template-chrome",
 					"type": "text",
-					"name": "分屏模板金属 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesMetal Right Label",
+					"content": "After",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#1d4ed8",
@@ -265,7 +266,7 @@
 				{
 					"id": "split-template-chrome",
 					"type": "text",
-					"name": "分屏模板金属 Center Divider",
+					"name": "Split screen templatesMetal Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",

@@ -190,6 +190,18 @@ export interface MediaImportOptions {
 	preferSymlink?: boolean;
 }
 
+export interface MediaSaveOptions {
+	projectId: string;
+	mediaId: string;
+	/** Only the extension is used. */
+	fileName: string;
+	data: Uint8Array;
+}
+
+export type MediaSaveResult =
+	| { success: true; targetPath: string }
+	| { success: false; error: string };
+
 /** Result of a media import operation */
 export interface MediaImportResult {
 	success: boolean;

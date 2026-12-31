@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<g transform="rotate(-7 256 256)"><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="white" stroke-width="28"/><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="#118ab2" stroke-width="14" stroke-dasharray="25 13"/><rect x="91" y="162" width="330" height="188" rx="28" fill="#defcf2" stroke="#194d44" stroke-width="8"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#194d44" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">周末出逃</text></g>
+		<g transform="rotate(-7 256 256)"><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="white" stroke-width="28"/><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="#118ab2" stroke-width="14" stroke-dasharray="25 13"/><rect x="91" y="162" width="330" height="188" rx="28" fill="#defcf2" stroke="#194d44" stroke-width="8"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#194d44" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="30" font-weight="900">Weekend escape</text></g>
 		<path d="M 354 79 L 465 38 L 421 142 L 395 103 L 354 79 Z" fill="#06d6a0" stroke="white" stroke-width="12" stroke-linejoin="round"/>
 			<path d="M 395 103 L 421 142" stroke="#194d44" stroke-width="7"/>
 		<g fill="#118ab2" stroke="white" stroke-width="7" stroke-linejoin="round">

@@ -18,7 +18,7 @@ async function ensureStickerLabOpen({ page }: { page: Page }): Promise<void> {
 	await ensureStickersTabActive(page);
 	const entry = page.getByTestId("sticker-reference-lab-entry");
 	await expect(entry).toBeVisible({ timeout: 60_000 });
-	const button = entry.getByRole("button", { name: "贴纸实验室" });
+	const button = entry.getByRole("button", { name: "Sticker Lab" });
 	const active = (await button.getAttribute("aria-pressed")) === "true";
 	const expanded = (await button.getAttribute("aria-expanded")) === "true";
 	if (!(active && expanded)) await button.click();
@@ -76,7 +76,7 @@ export async function addStickerLabUiBatch({
 			await referenceItem.scrollIntoViewIfNeeded();
 			await expect(referenceItem).toBeEnabled({ timeout: 30_000 });
 			await expect(referenceItem).toHaveAccessibleName(
-				`添加${sample.displayName}到时间线`
+				`Add ${sample.displayName} to timeline`
 			);
 			await assertPreviewDecoded({ page, sample });
 			const before = await readRestrictedState({ page });

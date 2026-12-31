@@ -60,19 +60,19 @@ const GROUPS = {
 } as const;
 
 const FIELD_LABELS = {
-	strokeWidth: ["粗细", "Width"],
-	strokeOpacity: ["不透明度", "Opacity"],
-	shadowOpacity: ["不透明度", "Opacity"],
-	shadowBlur: ["模糊", "Blur"],
-	shadowOffsetX: ["水平偏移", "Horizontal offset"],
-	shadowOffsetY: ["垂直偏移", "Vertical offset"],
-	backgroundOpacity: ["不透明度", "Opacity"],
-	backgroundRadius: ["圆角", "Corner radius"],
-	backgroundPadding: ["内边距", "Padding"],
-	glowOpacity: ["不透明度", "Opacity"],
-	glowBlur: ["范围", "Spread"],
-	letterSpacing: ["字间距", "Letter spacing"],
-	lineHeight: ["行距", "Line height"],
+	strokeWidth: ["Thickness", "Width"],
+	strokeOpacity: ["Opacity", "Opacity"],
+	shadowOpacity: ["Opacity", "Opacity"],
+	shadowBlur: ["Blur", "Blur"],
+	shadowOffsetX: ["Horizontal offset", "Horizontal offset"],
+	shadowOffsetY: ["Vertical offset", "Vertical offset"],
+	backgroundOpacity: ["Opacity", "Opacity"],
+	backgroundRadius: ["Corner radius", "Corner radius"],
+	backgroundPadding: ["Padding", "Padding"],
+	glowOpacity: ["Opacity", "Opacity"],
+	glowBlur: ["Range", "Spread"],
+	letterSpacing: ["Character spacing", "Letter spacing"],
+	lineHeight: ["Line spacing", "Line height"],
 } as const;
 
 function StylePopover({
@@ -135,7 +135,7 @@ function StylePopover({
 							<input
 								type="checkbox"
 								checked={enabled}
-								aria-label={`${zh ? "启用" : "Enable "}${label}`}
+								aria-label={`Enable ${label}`}
 								onChange={(event) => {
 									if (group === "glow")
 										changeStyle({
@@ -144,17 +144,17 @@ function StylePopover({
 									else onChange({ [group]: event.target.checked });
 								}}
 							/>
-							{zh ? "启用" : "Enabled"}
+							{zh ? "Enable" : "Enabled"}
 						</label>
 					)}
 				</header>
 				<fieldset disabled={!enabled || disabled}>
 					{config.color && (
 						<label className="cover-style-field">
-							<span>{zh ? "颜色" : "Color"}</span>
+							<span>{zh ? "Color" : "Color"}</span>
 							<input
 								type="color"
-								aria-label={`${label} ${zh ? "颜色" : "Color"}`}
+								aria-label={`${label} ${zh ? "Color" : "Color"}`}
 								value={style[config.color]}
 								onChange={(event) => {
 									if (config.color)
@@ -188,7 +188,7 @@ function StylePopover({
 								/>
 								<input
 									type="number"
-									aria-label={`${label} ${fieldLabel} ${zh ? "数值" : "value"}`}
+									aria-label={`${label} ${fieldLabel} ${zh ? "Value" : "value"}`}
 									min={min}
 									max={max}
 									step={step}
@@ -208,7 +208,7 @@ function StylePopover({
 					})}
 					{group === "layout" && (
 						<label className="cover-style-field">
-							<span>{zh ? "垂直对齐" : "Vertical align"}</span>
+							<span>{zh ? "Vertical alignment" : "Vertical align"}</span>
 							<select
 								value={style.verticalAlign}
 								onChange={(event) =>
@@ -220,9 +220,9 @@ function StylePopover({
 									})
 								}
 							>
-								<option value="top">{zh ? "顶部" : "Top"}</option>
-								<option value="middle">{zh ? "居中" : "Middle"}</option>
-								<option value="bottom">{zh ? "底部" : "Bottom"}</option>
+								<option value="top">{zh ? "Top" : "Top"}</option>
+								<option value="middle">{zh ? "Align center" : "Middle"}</option>
+								<option value="bottom">{zh ? "Bottom" : "Bottom"}</option>
 							</select>
 						</label>
 					)}

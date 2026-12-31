@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { useEffect, useState } from "react";
 import type {
 	FilterComparisonImage,
@@ -5,11 +6,11 @@ import type {
 } from "@/types/electron";
 
 const STAGE_LABELS: Record<string, string> = {
-	"00-input": "输入",
-	"01-blur-x": "横向模糊",
-	"02-blur-y": "纵向模糊",
-	"03-fog": "迷雾合成",
-	"04-lut": "LUT 调色",
+	"00-input": "Input",
+	"01-blur-x": "Horizontal blur",
+	"02-blur-y": "Vertical blur",
+	"03-fog": "Fog composite",
+	"04-lut": "LUT color grading",
 };
 
 function ComparisonPicture({
@@ -38,6 +39,7 @@ export function FilterComparisonResults({
 	result: FilterComparisonResult;
 	inputName: string;
 }) {
+	const showName = usePresetName();
 	const [stage, setStage] = useState("04-lut");
 	const selected = result.referenceStages.find(({ name }) => name === stage);
 	const [report, setReport] = useState("");
@@ -53,46 +55,53 @@ export function FilterComparisonResults({
 	return (
 		<div className="space-y-3" data-testid="filter-comparison-results">
 			<p className="text-xs" role="status">
-				对照完成 · {result.width} × {result.height} · 强度 {result.intensity}%
+				Comparison complete - {result.width} × {result.height} - strength{" "}
+				{result.intensity}%
 			</p>
 			<div className="grid grid-cols-2 gap-2">
-				<ComparisonPicture image={result.candidate} label="Offcut Metal 输出" />
-				<ComparisonPicture image={result.reference} label="独立 C++ 参考输出" />
-				<ComparisonPicture image={result.input} label="共同输入" />
+				<ComparisonPicture
+					image={result.candidate}
+					label="Offcut Metal output"
+				/>
+				<ComparisonPicture
+					image={result.reference}
+					label="Standalone C++ reference output"
+				/>
+				<ComparisonPicture image={result.input} label="Shared input" />
 				<ComparisonPicture
 					image={result.difference}
-					label={`RGB 绝对差异 ×${result.differenceGain}`}
+					label={`RGB absolute difference ×${result.differenceGain}`}
 				/>
 			</div>
-			<dl className="grid grid-cols-2 gap-1 text-xs" aria-label="像素误差">
-				<dt>RGB 平均绝对误差</dt>
+			<dl className="grid grid-cols-2 gap-1 text-xs" aria-label="Pixel error">
+				<dt>RGB mean absolute error</dt>
 				<dd>{result.metrics.rgbMae.toFixed(4)}</dd>
-				<dt>RGB 均方根误差</dt>
+				<dt>RGB root mean square error</dt>
 				<dd>{result.metrics.rgbRmse.toFixed(4)}</dd>
-				<dt>RGB 最大误差</dt>
+				<dt>RGB maximum error</dt>
 				<dd>{result.metrics.rgbMax}</dd>
-				<dt>Alpha 最大误差</dt>
+				<dt>Alpha maximum error</dt>
 				<dd>{result.metrics.alphaMax}</dd>
-				<dt>不同像素</dt>
+				<dt>Different pixels</dt>
 				<dd>
 					{result.metrics.changedPixels} / {result.metrics.pixelCount}
 				</dd>
 			</dl>
 			<p className="text-xs text-muted-foreground">
-				误差单位为 0–255 色阶。这里比较 Offcut
-				的两种实现，不代表与剪映画面一致。
+				Errors are in 0–255 levels. This compares two Offcut implementations and
+				does not mean the output matches JianYing.
 			</p>
 			<label className="block space-y-1 text-xs">
-				<span>C++ 计算阶段</span>
+				<span>C++ compute stages</span>
 				<select
-					aria-label="C++ 计算阶段"
+					aria-label="C++ compute stages"
 					value={stage}
 					onChange={(event) => setStage(event.target.value)}
 					className="w-full rounded border border-border bg-background p-1"
 				>
 					{result.referenceStages.map(({ name }) => (
 						<option key={name} value={name}>
-							{STAGE_LABELS[name] ?? name}
+							{STAGE_LABELS[name] ?? showName(name)}
 						</option>
 					))}
 				</select>
@@ -100,18 +109,19 @@ export function FilterComparisonResults({
 			{selected && (
 				<ComparisonPicture
 					image={selected}
-					label={`C++：${STAGE_LABELS[selected.name] ?? selected.name}`}
+					label={`C++: ${STAGE_LABELS[selected.name] ?? showName(selected.name)}`}
 				/>
 			)}
 			<p className="text-xs text-muted-foreground">
-				阶段图仅来自 C++；当前没有采集 Metal 中间阶段。
+				Stage images come from C++ only. Intermediate Metal stages are not
+				currently captured.
 			</p>
 			<a
 				className="inline-block rounded border border-border px-3 py-1.5 text-xs underline"
 				download="qcut-fog-comparison.json"
 				href={report}
 			>
-				下载对照报告（含图片）
+				Download comparison report (with images)
 			</a>
 		</div>
 	);

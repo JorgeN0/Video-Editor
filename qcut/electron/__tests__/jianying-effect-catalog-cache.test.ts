@@ -54,7 +54,7 @@ function catalogItem({
 
 function category({
 	id = "5913856",
-	name = "运镜",
+	name = "Camera moves",
 }: {
 	id?: string;
 	name?: string;
@@ -110,7 +110,7 @@ describe("Offcut effect catalog cache", () => {
 				schemaVersion: 1,
 				updatedAt: "2026-08-22T00:00:00.000Z",
 				items: [cachedItem, retainedItem],
-				categories: [category(), category({ id: "7728", name: "基础" })],
+				categories: [category(), category({ id: "7728", name: "Basic" })],
 			},
 			liveItems: [liveItem],
 			liveCategories: [category({ name: "运镜新版" })],
@@ -123,7 +123,7 @@ describe("Offcut effect catalog cache", () => {
 		expect(merged.items).toContainEqual(retainedItem);
 		expect(merged.categories.map(({ name }) => name)).toEqual([
 			"运镜新版",
-			"基础",
+			"Basic",
 		]);
 	});
 });

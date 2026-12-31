@@ -123,9 +123,9 @@ describe("video clip context menu", () => {
 		expect(actions.smartShotSplit).toHaveBeenCalledWith("auto");
 
 		fireEvent.contextMenu(screen.getByTestId("clip"));
-		const trigger = (await screen.findByText("指定镜头分割引擎")).closest(
-			"[role=menuitem]"
-		) as HTMLElement;
+		const trigger = (
+			await screen.findByText("Choose shot split engine")
+		).closest("[role=menuitem]") as HTMLElement;
 		fireEvent.keyDown(trigger, { key: "ArrowRight" });
 		fireEvent.click(await screen.findByTestId("onnx-shot-split-menu-item"));
 		expect(actions.smartShotSplit).toHaveBeenLastCalledWith("onnx");
@@ -135,9 +135,9 @@ describe("video clip context menu", () => {
 	it("supports keyboard activation of an engine in the submenu", async () => {
 		const actions = createActions();
 		renderMenu({ actions });
-		const trigger = (await screen.findByText("指定镜头分割引擎")).closest(
-			"[role=menuitem]"
-		) as HTMLElement;
+		const trigger = (
+			await screen.findByText("Choose shot split engine")
+		).closest("[role=menuitem]") as HTMLElement;
 		fireEvent.keyDown(trigger, { key: "ArrowRight" });
 		const item = await screen.findByTestId("jianying-shot-split-menu-item");
 		item.focus();

@@ -21,34 +21,35 @@
 	},
 	"definition": {
 		"id": "timeline-template-glow",
-		"name": "时间线模板发光",
+		"name": "Timeline templatesGlow",
 		"category": "timeline-template",
 		"groupId": "templates",
 		"variantId": "glow",
-		"content": "阶段一",
+		"content": "Stage one",
 		"stylePresetId": "cyan-neon",
 		"keywords": [
 			"timeline-template",
-			"时间线模板",
-			"阶段",
-			"阶段一",
-			"今天",
-			"明天",
-			"结果",
+			"Timeline templates",
+			"Stage",
+			"Stage one",
+			"Today",
+			"Tomorrow",
+			"Result",
 			"timeline",
 			"时间线",
+			"阶段",
 			"流程",
 			"glow",
+			"Glow",
 			"发光",
 			"霓虹",
 			"夜景",
 			"neon",
 			"timeline-template-glow",
-			"时间线模板发光",
+			"Timeline templatesGlow",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-timeline-template-glow",
 			"packageId": "text-templates-timeline-template",
@@ -76,8 +77,8 @@
 	"template": {
 		"id": "timeline-template-glow",
 		"type": "text",
-		"name": "时间线模板发光",
-		"content": "阶段一",
+		"name": "Timeline templatesGlow",
+		"content": "Stage one",
 		"fontSize": 70,
 		"fontFamily": "Arial",
 		"color": "#faf5ff",
@@ -121,34 +122,34 @@
 	},
 	"templatePack": {
 		"id": "pack-timeline-template-glow",
-		"name": "时间线模板发光 pack",
+		"name": "Timeline templatesGlow pack",
 		"category": "timeline-template",
 		"copySlots": [
 			{
-				"defaultContent": "阶段 1",
+				"defaultContent": "Stage 1",
 				"elementIndex": 0,
 				"id": "stage-1",
-				"label": "阶段 1"
+				"label": "Stage 1"
 			},
 			{
-				"defaultContent": "阶段一",
+				"defaultContent": "Stage one",
 				"elementIndex": 1,
 				"id": "stage-2",
-				"label": "阶段 2"
+				"label": "Stage 2"
 			},
 			{
-				"defaultContent": "结果",
+				"defaultContent": "Result",
 				"elementIndex": 2,
 				"id": "stage-3",
-				"label": "阶段 3"
+				"label": "Stage 3"
 			}
 		],
 		"elements": [
 			{
 				"id": "timeline-template-glow",
 				"type": "text",
-				"name": "时间线模板发光 Stage 1",
-				"content": "阶段 1",
+				"name": "Timeline templatesGlow Stage 1",
+				"content": "Stage 1",
 				"fontSize": 42,
 				"fontFamily": "Arial",
 				"color": "#faf5ff",
@@ -193,8 +194,8 @@
 			{
 				"id": "timeline-template-glow",
 				"type": "text",
-				"name": "时间线模板发光 Stage 2",
-				"content": "阶段一",
+				"name": "Timeline templatesGlow Stage 2",
+				"content": "Stage one",
 				"fontSize": 50,
 				"fontFamily": "Arial",
 				"color": "#faf5ff",
@@ -239,8 +240,8 @@
 			{
 				"id": "timeline-template-glow",
 				"type": "text",
-				"name": "时间线模板发光 Stage 3",
-				"content": "结果",
+				"name": "Timeline templatesGlow Stage 3",
+				"content": "Result",
 				"fontSize": 42,
 				"fontFamily": "Arial",
 				"color": "#faf5ff",

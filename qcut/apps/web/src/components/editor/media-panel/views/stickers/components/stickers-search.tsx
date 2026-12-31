@@ -40,7 +40,7 @@ export function StickersSearch({
 					}}
 				>
 					<Store className="size-3.5" aria-hidden="true" />
-					<span>商店</span>
+					<span>Store</span>
 				</Button>
 				<div className="relative min-w-0 flex-1">
 					<Search
@@ -48,10 +48,10 @@ export function StickersSearch({
 						aria-hidden="true"
 					/>
 					<Input
-						placeholder="搜索贴纸 / Search stickers"
+						placeholder="Search stickers"
 						value={searchQuery}
 						onChange={(event) => onSearchChange(event.target.value)}
-						aria-label="搜索贴纸 / Search stickers"
+						aria-label="Search stickers"
 						className="h-9 pl-10 pr-10"
 					/>
 					{searchQuery && (

@@ -25,7 +25,7 @@ function basicGradeBindings() {
 	};
 }
 
-const applyAll = { name: "应用调色到全部片段" };
+const applyAll = { name: "Apply grading to all clips" };
 
 describe("ColorWheelSettingsPanel", () => {
 	it("applies a basic grade while wheels are disabled and keyframes are collapsed", () => {
@@ -33,7 +33,7 @@ describe("ColorWheelSettingsPanel", () => {
 		render(<ColorWheelSettingsPanel bindings={bindings} showApplyAll />);
 
 		expect(
-			screen.getByRole("checkbox", { name: "启用色轮" })
+			screen.getByRole("checkbox", { name: "Enable Color wheels" })
 		).not.toBeChecked();
 		const button = screen.getByRole("button", applyAll);
 		expect(screen.getByTestId("color-module-wheels")).not.toContainElement(

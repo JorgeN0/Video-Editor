@@ -34,7 +34,7 @@ function Harness({
 }
 
 function input() {
-	return screen.getByLabelText("鼻高低数值");
+	return screen.getByLabelText("鼻高低 value");
 }
 
 describe("portrait numeric controls", () => {
@@ -87,7 +87,7 @@ describe("portrait numeric controls", () => {
 		const start = vi.fn();
 		const end = vi.fn();
 		render(<Harness initial={25} start={start} end={end} />);
-		fireEvent.click(screen.getByRole("button", { name: "重置鼻高低" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset 鼻高低" }));
 		expect(input()).toHaveValue("0");
 		expect(screen.getByRole("button")).toBeDisabled();
 		expect(start).toHaveBeenCalledTimes(1);

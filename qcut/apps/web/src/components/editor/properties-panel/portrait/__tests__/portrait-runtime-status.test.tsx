@@ -24,8 +24,8 @@ describe("portrait runtime status", () => {
 				onRefresh={vi.fn()}
 			/>
 		);
-		expect(screen.getByText("本地美颜")).toBeVisible();
-		expect(screen.getByText("离线就绪")).toBeVisible();
+		expect(screen.getByText("Local face retouch")).toBeVisible();
+		expect(screen.getByText("Ready offline")).toBeVisible();
 		expect(screen.queryByText(ready.message)).not.toBeInTheDocument();
 		expect(screen.getByTitle(ready.message)).toBeInTheDocument();
 	});
@@ -44,7 +44,7 @@ describe("portrait runtime status", () => {
 			/>
 		);
 		expect(screen.getByText(status.message)).toBeVisible();
-		expect(screen.queryByText("离线就绪")).not.toBeInTheDocument();
+		expect(screen.queryByText("Ready offline")).not.toBeInTheDocument();
 	});
 	it("shows an unavailable reason", () => {
 		const status = {
@@ -72,9 +72,9 @@ describe("portrait runtime status", () => {
 				onRefresh={vi.fn()}
 			/>
 		);
-		expect(screen.getByText("正在检查运行时...")).toBeVisible();
+		expect(screen.getByText("Checking runtime...")).toBeVisible();
 		expect(
-			screen.getByRole("button", { name: "重新检查运行时" })
+			screen.getByRole("button", { name: "Recheck runtime" })
 		).toBeDisabled();
 	});
 });

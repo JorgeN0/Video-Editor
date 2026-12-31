@@ -59,7 +59,7 @@ export function createLocalBridgeStickerCatalog({
 		categories: [
 			{
 				id: "hot",
-				label: "热门",
+				label: "Trending",
 				sourcePanel: "剪映贴纸面板 / 热门",
 				items: [createLocalBridgeStickerReference({ batchId, id, rootPath })],
 			},
@@ -139,7 +139,7 @@ export function createLocalStickerCatalog(): LocalStickerCatalog {
 	return {
 		version: 1,
 		categories: [
-			createLocalStickerCategory({ id: "popular", label: "热门" }),
+			createLocalStickerCategory({ id: "popular", label: "Trending" }),
 			createLocalStickerCategory({ id: "mood", label: "情绪", itemCount: 5 }),
 		],
 	};
@@ -205,7 +205,7 @@ export function createRemoteStickerCatalog(): RemoteStickerCatalog {
 		categories: [
 			{
 				id: "popular",
-				label: "热门",
+				label: "Trending",
 				sourcePanel: "贴纸库 / 热门",
 				items: [
 					createRemoteStickerReference({ id: "popular-1" }),

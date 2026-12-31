@@ -49,30 +49,38 @@ describe("MediaMaskOverlay", () => {
 			/>
 		);
 
-		expect(screen.getByRole("button", { name: "移动主体" })).toBeVisible();
-		expect(screen.getByRole("button", { name: "旋转主体" })).toBeVisible();
+		expect(screen.getByRole("button", { name: "Move 主体" })).toBeVisible();
+		expect(screen.getByRole("button", { name: "Rotate 主体" })).toBeVisible();
 		expect(
-			screen.getByRole("button", { name: "左上角缩放主体" })
+			screen.getByRole("button", { name: "Scale from top left 主体" })
 		).toBeVisible();
-		expect(screen.getByRole("button", { name: "顶部缩放主体" })).toBeVisible();
 		expect(
-			screen.getByRole("button", { name: "右上角缩放主体" })
+			screen.getByRole("button", { name: "Scale from top 主体" })
 		).toBeVisible();
-		expect(screen.getByRole("button", { name: "右侧缩放主体" })).toBeVisible();
 		expect(
-			screen.getByRole("button", { name: "右下角缩放主体" })
+			screen.getByRole("button", { name: "Scale from top right 主体" })
 		).toBeVisible();
-		expect(screen.getByRole("button", { name: "底部缩放主体" })).toBeVisible();
 		expect(
-			screen.getByRole("button", { name: "左下角缩放主体" })
+			screen.getByRole("button", { name: "Scale from right 主体" })
 		).toBeVisible();
-		expect(screen.getByRole("button", { name: "左侧缩放主体" })).toBeVisible();
+		expect(
+			screen.getByRole("button", { name: "Scale from bottom right 主体" })
+		).toBeVisible();
+		expect(
+			screen.getByRole("button", { name: "Scale from bottom 主体" })
+		).toBeVisible();
+		expect(
+			screen.getByRole("button", { name: "Scale from bottom left 主体" })
+		).toBeVisible();
+		expect(
+			screen.getByRole("button", { name: "Scale from left 主体" })
+		).toBeVisible();
 		expect(screen.getByTestId("media-mask-feather-outline")).toBeVisible();
 		expect(
 			screen
 				.getByTestId("media-mask-roundness-handle")
 				.querySelector("svg > title")
-		).toHaveTextContent("调整圆角");
+		).toHaveTextContent("Adjust corner radius");
 	});
 
 	it("shows feather range handles instead of resize handles for linear masks", () => {
@@ -86,13 +94,15 @@ describe("MediaMaskOverlay", () => {
 			/>
 		);
 
-		expect(screen.queryByRole("button", { name: /缩放主体/ })).toBeNull();
+		expect(
+			screen.queryByRole("button", { name: /Scale from .*主体/ })
+		).toBeNull();
 		expect(screen.getByTestId("media-mask-feather-outline")).toBeVisible();
 		expect(
-			screen.getByRole("button", { name: "上羽化范围主体" })
+			screen.getByRole("button", { name: "Top feather range 主体" })
 		).toBeVisible();
 		expect(
-			screen.getByRole("button", { name: "下羽化范围主体" })
+			screen.getByRole("button", { name: "Bottom feather range 主体" })
 		).toBeVisible();
 	});
 
@@ -142,10 +152,20 @@ describe("MediaMaskOverlay", () => {
 		expect(screen.getByTestId("media-mask-mirror-mode-right")).toBeVisible();
 		expect(screen.getByTestId("media-mask-mirror-range-left")).toBeVisible();
 		expect(screen.getByTestId("media-mask-mirror-range-right")).toBeVisible();
-		expect(screen.getByRole("button", { name: "左侧缩放主体" })).toBeVisible();
-		expect(screen.getByRole("button", { name: "右侧缩放主体" })).toBeVisible();
-		expect(screen.queryByRole("button", { name: "左上角缩放主体" })).toBeNull();
-		expect(screen.queryByRole("button", { name: "顶部缩放主体" })).toBeNull();
-		expect(screen.queryByRole("button", { name: "右下角缩放主体" })).toBeNull();
+		expect(
+			screen.getByRole("button", { name: "Scale from left 主体" })
+		).toBeVisible();
+		expect(
+			screen.getByRole("button", { name: "Scale from right 主体" })
+		).toBeVisible();
+		expect(
+			screen.queryByRole("button", { name: "Scale from top left 主体" })
+		).toBeNull();
+		expect(
+			screen.queryByRole("button", { name: "Scale from top 主体" })
+		).toBeNull();
+		expect(
+			screen.queryByRole("button", { name: "Scale from bottom right 主体" })
+		).toBeNull();
 	});
 });

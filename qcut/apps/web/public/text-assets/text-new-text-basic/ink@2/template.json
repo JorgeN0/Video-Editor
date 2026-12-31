@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-ink",
-		"name": "基础文本水墨",
+		"name": "Basic textInk wash",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "ink",
@@ -23,19 +23,19 @@
 		"stylePresetId": "editorial",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"ink",
+			"Ink wash",
 			"水墨",
 			"国风",
 			"书法",
 			"brush",
 			"basic-ink",
-			"基础文本水墨",
+			"Basic textInk wash",
 			"new-text"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-ink",
 			"packageId": "text-new-text-basic",
@@ -65,7 +65,7 @@
 	"template": {
 		"id": "basic-ink",
 		"type": "text",
-		"name": "基础文本水墨",
+		"name": "Basic textInk wash",
 		"content": "Default text",
 		"fontSize": 76,
 		"fontFamily": "serif",

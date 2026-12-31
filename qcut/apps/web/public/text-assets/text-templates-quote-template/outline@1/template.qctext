@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9380,
-			"checksumSha256": "af05376f879f9e285016427abe864ae1de4929c41d7ad773c67a21d25be0a0dd",
+			"byteSize": 9882,
+			"checksumSha256": "2bb6e87fd512c6fc2f4f9d8f5dccd63ed7aa75451245281306aebd52fbf1df19",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/outline@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6217,
-			"checksumSha256": "2b85db9fc210b85d4385a9f8a984a28742ed1596e55bf3893ed37c237ca10ad9",
+			"byteSize": 6268,
+			"checksumSha256": "560472830d22b2cf4e09dde585e20b4e31788f7a245dc93ee8dd6a6c50b6bc87",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "quote-template-outline",
-			"name": "引用模板描边",
+			"name": "Quote templatesOutline",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "outline",
-			"content": "一句话总结",
+			"content": "One-line summary",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"outline",
+				"Outline",
 				"描边",
 				"轮廓",
 				"stroke",
 				"quote-template-outline",
-				"引用模板描边",
+				"Quote templatesOutline",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-quote-template-outline",
 				"packageId": "text-templates-quote-template",
@@ -98,8 +99,8 @@
 		"template": {
 			"id": "quote-template-outline",
 			"type": "text",
-			"name": "引用模板描边",
-			"content": "一句话总结",
+			"name": "Quote templatesOutline",
+			"content": "One-line summary",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#ffedd5",
@@ -143,27 +144,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-outline",
-			"name": "引用模板描边 pack",
+			"name": "Quote templatesOutline pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "一句话总结",
+					"defaultContent": "One-line summary",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-outline",
 					"type": "text",
-					"name": "引用模板描边 Quote Mark",
+					"name": "Quote templatesOutline Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -209,8 +210,8 @@
 				{
 					"id": "quote-template-outline",
 					"type": "text",
-					"name": "引用模板描边 Quote",
-					"content": "一句话总结",
+					"name": "Quote templatesOutline Quote",
+					"content": "One-line summary",
 					"fontSize": 64,
 					"fontFamily": "Arial",
 					"color": "#ffedd5",
@@ -255,8 +256,8 @@
 				{
 					"id": "quote-template-outline",
 					"type": "text",
-					"name": "引用模板描边 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesOutline Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

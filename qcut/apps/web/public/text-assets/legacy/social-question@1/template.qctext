@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 12732,
-			"checksumSha256": "822aea2d150e1e69dd0ee0acc2230583287ab8fbbba64a58682a0fd9864ed3cb",
+			"byteSize": 19902,
+			"checksumSha256": "5e8d2a09ca052240a2bef219821318ad21d6c652ffb9c64dcb2eb7014b16b068",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/legacy/social-question@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2145,
-			"checksumSha256": "6a49dbb094c88de353f982da5f4c1289b499d99f722849d85393fa034efac762",
+			"byteSize": 2123,
+			"checksumSha256": "7f5fa224c250367a97daa1939b54e15d748e13bea9c0fbe5015d1531bbf6d1bb",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -62,7 +62,6 @@
 				"legacy-social-question"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-legacy-social-question",
 				"packageId": "text-smart-packaging-talking-head",

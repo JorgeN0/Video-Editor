@@ -246,6 +246,7 @@ function createElectronAPI({
 					"/Documents/Offcut/Projects/project-1/media/imported/export-grant.mov",
 			})),
 			locateOriginal: vi.fn(async () => null),
+			save: vi.fn(),
 			relinkMedia: vi.fn(async () => ({
 				fileSize: 10,
 				importMethod: "copy" as const,

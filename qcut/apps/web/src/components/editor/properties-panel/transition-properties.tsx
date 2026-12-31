@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { useEffect, useMemo, useState } from "react";
 import { Trash2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -32,10 +33,10 @@ import {
 
 const DIRECTIONS: ClipTransitionDirection[] = ["left", "right", "up", "down"];
 const DIRECTION_LABELS: Record<ClipTransitionDirection, string> = {
-	left: "向左",
-	right: "向右",
-	up: "向上",
-	down: "向下",
+	left: "Left",
+	right: "Right",
+	up: "Up",
+	down: "Down",
 };
 
 function clampDuration({
@@ -78,6 +79,7 @@ export function TransitionProperties({
 		getElementDuration: ({ element }) =>
 			getTimelineElementDuration({ element }),
 	});
+	const showName = usePresetName();
 	const preset = getTransitionPresetById({ presetId: transition.presetId });
 	const supportsDirection =
 		transition.type === "slide" ||
@@ -110,18 +112,18 @@ export function TransitionProperties({
 
 	return (
 		<div className="space-y-4 p-5">
-			<PropertyGroup title="转场" defaultExpanded={true}>
+			<PropertyGroup title="Transitions" defaultExpanded={true}>
 				<div className="space-y-4">
 					<PropertyItem>
-						<PropertyItemLabel>预设</PropertyItemLabel>
+						<PropertyItemLabel>Presets</PropertyItemLabel>
 						<span className="text-xs text-muted-foreground">
-							{preset?.name ?? transition.presetId}
+							{showName(preset?.name ?? transition.presetId)}
 						</span>
 					</PropertyItem>
 
 					<PropertyItem direction="column">
 						<div className="flex w-full items-center justify-between">
-							<PropertyItemLabel>时长</PropertyItemLabel>
+							<PropertyItemLabel>Duration</PropertyItemLabel>
 							<Input
 								type="number"
 								min={CLIP_TRANSITION_MIN_DURATION_SECONDS}
@@ -141,7 +143,7 @@ export function TransitionProperties({
 									}
 								}}
 								className="h-7 w-20 text-right text-xs"
-								aria-label="转场时长（秒）"
+								aria-label="Transition duration (seconds)"
 							/>
 						</div>
 						<Slider
@@ -151,13 +153,13 @@ export function TransitionProperties({
 							value={[duration]}
 							onValueChange={([value]) => setDuration(value)}
 							onValueCommit={([value]) => commitDuration({ value })}
-							aria-label="转场时长"
+							aria-label="Transition duration"
 						/>
 					</PropertyItem>
 
 					{supportsDirection ? (
 						<PropertyItem>
-							<PropertyItemLabel>方向</PropertyItemLabel>
+							<PropertyItemLabel>Direction</PropertyItemLabel>
 							<Select
 								value={transition.direction ?? "left"}
 								onValueChange={(value: ClipTransitionDirection) =>
@@ -171,7 +173,7 @@ export function TransitionProperties({
 							>
 								<SelectTrigger
 									className="h-8 w-32 text-xs"
-									aria-label="转场方向"
+									aria-label="Transition direction"
 								>
 									<SelectValue />
 								</SelectTrigger>
@@ -187,7 +189,7 @@ export function TransitionProperties({
 					) : null}
 
 					<PropertyItem>
-						<PropertyItemLabel>缓动</PropertyItemLabel>
+						<PropertyItemLabel>Easing</PropertyItemLabel>
 						<Select
 							value={transition.easing}
 							onValueChange={(value: ClipTransitionEasing) =>
@@ -199,19 +201,24 @@ export function TransitionProperties({
 								})
 							}
 						>
-							<SelectTrigger className="h-8 w-32 text-xs" aria-label="转场缓动">
+							<SelectTrigger
+								className="h-8 w-32 text-xs"
+								aria-label="Transition easing"
+							>
 								<SelectValue />
 							</SelectTrigger>
 							<SelectContent>
-								<SelectItem value="linear">线性</SelectItem>
-								<SelectItem value="easeInOut">缓入缓出</SelectItem>
-								<SelectItem value="easeInOutQuint">五次缓入缓出</SelectItem>
+								<SelectItem value="linear">Linear</SelectItem>
+								<SelectItem value="easeInOut">Ease in and out</SelectItem>
+								<SelectItem value="easeInOutQuint">
+									Quintic ease in and out
+								</SelectItem>
 							</SelectContent>
 						</Select>
 					</PropertyItem>
 
 					<PropertyItem>
-						<PropertyItemLabel>音频</PropertyItemLabel>
+						<PropertyItemLabel>Audio</PropertyItemLabel>
 						<Select
 							value={hasAudioCrossfade ? "equal-power" : "cut"}
 							onValueChange={(value: "cut" | "equal-power") =>
@@ -224,12 +231,17 @@ export function TransitionProperties({
 								})
 							}
 						>
-							<SelectTrigger className="h-8 w-32 text-xs" aria-label="转场音频">
+							<SelectTrigger
+								className="h-8 w-32 text-xs"
+								aria-label="Transition audio"
+							>
 								<SelectValue />
 							</SelectTrigger>
 							<SelectContent>
-								<SelectItem value="cut">直接切换</SelectItem>
-								<SelectItem value="equal-power">等功率交叉淡化</SelectItem>
+								<SelectItem value="cut">Hard cut</SelectItem>
+								<SelectItem value="equal-power">
+									Equal-power crossfade
+								</SelectItem>
 							</SelectContent>
 						</Select>
 					</PropertyItem>
@@ -248,7 +260,7 @@ export function TransitionProperties({
 						}}
 					>
 						<Trash2Icon className="h-4 w-4" />
-						删除转场
+						Delete transition
 					</Button>
 				</div>
 			</PropertyGroup>

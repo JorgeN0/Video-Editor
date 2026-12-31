@@ -94,6 +94,15 @@ export interface PlatformSkillsAPI {
 // ---------------------------------------------------------------------------
 
 export interface PlatformMediaImportAPI {
+	/** Write media that only exists in the editor into the project folder. */
+	save(options: {
+		projectId: string;
+		mediaId: string;
+		fileName: string;
+		data: Uint8Array;
+	}): Promise<
+		{ success: true; targetPath: string } | { success: false; error: string }
+	>;
 	import(
 		options:
 			| {

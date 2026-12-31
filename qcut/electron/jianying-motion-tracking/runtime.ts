@@ -54,41 +54,41 @@ function requireFiniteNumber({
 	value: number;
 }) {
 	if (!Number.isFinite(value) || value < minimum || value > maximum) {
-		throw new Error(`${label} 超出允许范围`);
+		throw new Error(`${label} is out of the allowed range`);
 	}
 	return value;
 }
 
 function validateRect({ rect }: { rect: JianyingMotionTrackingRect }) {
 	if (!rect || typeof rect !== "object") {
-		throw new Error("运动跟踪任务缺少初始框");
+		throw new Error("The motion tracking task is missing an initial box");
 	}
 	const left = requireFiniteNumber({
-		label: "初始框 left",
+		label: "Initial box left",
 		maximum: 1,
 		minimum: 0,
 		value: rect.left,
 	});
 	const top = requireFiniteNumber({
-		label: "初始框 top",
+		label: "Initial box top",
 		maximum: 1,
 		minimum: 0,
 		value: rect.top,
 	});
 	const right = requireFiniteNumber({
-		label: "初始框 right",
+		label: "Initial box right",
 		maximum: 1,
 		minimum: 0,
 		value: rect.right,
 	});
 	const bottom = requireFiniteNumber({
-		label: "初始框 bottom",
+		label: "Initial box bottom",
 		maximum: 1,
 		minimum: 0,
 		value: rect.bottom,
 	});
 	if (left >= right || top >= bottom) {
-		throw new Error("初始框必须具有正面积");
+		throw new Error("The initial box must have a positive area");
 	}
 	return { bottom, left, right, top };
 }
@@ -105,35 +105,35 @@ function validateRequest({
 		!request.taskId.trim() ||
 		request.taskId.length > 200
 	) {
-		throw new Error("运动跟踪任务缺少有效 taskId");
+		throw new Error("The motion tracking task is missing a valid taskId");
 	}
 	if (
 		typeof request.sourcePath !== "string" ||
 		!path.isAbsolute(request.sourcePath)
 	) {
-		throw new Error("运动跟踪素材必须使用绝对路径");
+		throw new Error("Motion tracking media must use an absolute path");
 	}
 	if (
 		request.direction !== "backward" &&
 		request.direction !== "both" &&
 		request.direction !== "forward"
 	) {
-		throw new Error("运动跟踪方向无效");
+		throw new Error("Invalid motion tracking direction");
 	}
 	const rangeStartTimeSeconds = requireFiniteNumber({
-		label: "跟踪起点",
+		label: "Tracking start",
 		maximum: 24 * 60 * 60,
 		minimum: 0,
 		value: request.rangeStartTimeSeconds,
 	});
 	const rangeEndTimeSeconds = requireFiniteNumber({
-		label: "跟踪终点",
+		label: "Tracking end",
 		maximum: 24 * 60 * 60,
 		minimum: 0,
 		value: request.rangeEndTimeSeconds,
 	});
 	const anchorTimeSeconds = requireFiniteNumber({
-		label: "跟踪锚点",
+		label: "Tracking anchor",
 		maximum: 24 * 60 * 60,
 		minimum: 0,
 		value: request.anchorTimeSeconds,
@@ -143,7 +143,7 @@ function validateRequest({
 		anchorTimeSeconds < rangeStartTimeSeconds ||
 		anchorTimeSeconds > rangeEndTimeSeconds
 	) {
-		throw new Error("运动跟踪时间范围无效");
+		throw new Error("Invalid motion tracking time range");
 	}
 	return {
 		...request,
@@ -166,7 +166,9 @@ async function jianyingProcesses() {
 
 async function requireJianyingStopped() {
 	if ((await jianyingProcesses()).length > 0) {
-		throw new Error("请先完全退出剪映，再运行本机 Bingo 运动跟踪");
+		throw new Error(
+			"Quit JianYing completely before running local Bingo motion tracking"
+		);
 	}
 }
 
@@ -183,7 +185,7 @@ export async function inspectJianyingMotionTracking(): Promise<JianyingMotionTra
 	if (!platformSupported) {
 		return {
 			...base,
-			message: "本机 Bingo 运动跟踪仅支持 Apple Silicon macOS",
+			message: "Local Bingo motion tracking supports only Apple Silicon macOS",
 		};
 	}
 	const selectedRuntimeRoot = runtimeRoot();
@@ -201,7 +203,8 @@ export async function inspectJianyingMotionTracking(): Promise<JianyingMotionTra
 				appVersion: manifest.app.version,
 				coreSha256: manifest.core.sha256,
 				coreUuid: manifest.core.uuid,
-				message: "私有 runtime 已缓存，但本机桥不可用",
+				message:
+					"The private runtime is cached, but the local bridge is unavailable",
 				runtimeRoot: selectedRuntimeRoot,
 			};
 		}
@@ -213,8 +216,8 @@ export async function inspectJianyingMotionTracking(): Promise<JianyingMotionTra
 			coreSha256: manifest.core.sha256,
 			coreUuid: manifest.core.uuid,
 			message: running
-				? "私有 runtime 已就绪；退出剪映后可以跟踪"
-				: "剪映 11.3.0 Bingo 私有 oracle 已就绪",
+				? "The private runtime is ready. You can track after quitting JianYing"
+				: "The private JianYing 11.3.0 Bingo oracle is ready",
 			offlineReady: true,
 			runtimeRoot: selectedRuntimeRoot,
 		};
@@ -222,7 +225,9 @@ export async function inspectJianyingMotionTracking(): Promise<JianyingMotionTra
 		return {
 			...base,
 			message:
-				error instanceof Error ? error.message : "无法校验本机运动跟踪 runtime",
+				error instanceof Error
+					? error.message
+					: "Could not verify the local motion tracking runtime",
 			runtimeRoot: selectedRuntimeRoot,
 		};
 	}
@@ -244,7 +249,11 @@ export async function trackWithJianyingMotionRuntime({
 		status,
 	}: Omit<JianyingMotionTrackingProgress, "taskId">) =>
 		onProgress?.({ progress, stage, status });
-	report({ progress: 2, stage: "verify", status: "正在校验私有 runtime" });
+	report({
+		progress: 2,
+		stage: "verify",
+		status: "Verifying the private runtime",
+	});
 	await Promise.all([
 		requireMotionTrackingSourceFile({ sourcePath: request.sourcePath }),
 		requireJianyingStopped(),
@@ -254,7 +263,11 @@ export async function trackWithJianyingMotionRuntime({
 		snapshotPath: selectedRuntimeRoot,
 	});
 	if (signal?.aborted) throw motionTrackingAbortError();
-	report({ progress: 12, stage: "prepare", status: "正在准备本机跟踪桥" });
+	report({
+		progress: 12,
+		stage: "prepare",
+		status: "Preparing the local tracking bridge",
+	});
 	const [bridgePath, ffprobePath] = await Promise.all([
 		resolveJianyingMotionTrackingBridge({
 			runtimeRoot: selectedRuntimeRoot,
@@ -262,7 +275,8 @@ export async function trackWithJianyingMotionRuntime({
 		}),
 		getFFprobePath(),
 	]);
-	if (!bridgePath) throw new Error("本机运动跟踪桥不可用");
+	if (!bridgePath)
+		throw new Error("The local motion tracking bridge is unavailable");
 	const metadata = await inspectMotionTrackingVideo({
 		ffprobePath,
 		signal,
@@ -282,7 +296,11 @@ export async function trackWithJianyingMotionRuntime({
 	try {
 		const rawPath = path.join(workDirectory, "frames.rgb24");
 		const nativeOutputPath = path.join(workDirectory, "track.json");
-		report({ progress: 20, stage: "decode", status: "正在解码可见片段" });
+		report({
+			progress: 20,
+			stage: "decode",
+			status: "Decoding the visible clip",
+		});
 		await runMotionTrackingProcess({
 			command: getFFmpegPath(),
 			args: buildRgbDecodeArguments({
@@ -298,7 +316,7 @@ export async function trackWithJianyingMotionRuntime({
 		const rawMetadata = await stat(rawPath);
 		const frameBytes = dimensions.width * dimensions.height * 3;
 		if (rawMetadata.size === 0 || rawMetadata.size % frameBytes !== 0) {
-			throw new Error("解码结果包含不完整视频帧");
+			throw new Error("The decoded result contains incomplete video frames");
 		}
 		const frameCount = rawMetadata.size / frameBytes;
 		const anchorFrame = anchorFrameIndex({
@@ -307,7 +325,7 @@ export async function trackWithJianyingMotionRuntime({
 			frameCount,
 			rangeStartTimeSeconds: request.rangeStartTimeSeconds,
 		});
-		report({ progress: 48, stage: "track", status: "正在运行 Bingo 跟踪" });
+		report({ progress: 48, stage: "track", status: "Running Bingo tracking" });
 		await runMotionTrackingProcess({
 			command: "/usr/bin/sandbox-exec",
 			args: [
@@ -329,7 +347,11 @@ export async function trackWithJianyingMotionRuntime({
 			],
 			signal,
 		});
-		report({ progress: 94, stage: "publish", status: "正在整理逐帧轨迹" });
+		report({
+			progress: 94,
+			stage: "publish",
+			status: "Organizing the per-frame trajectory",
+		});
 		const nativeResult = validateNativeTrackingResult({
 			anchorFrame,
 			direction: request.direction,
@@ -340,7 +362,11 @@ export async function trackWithJianyingMotionRuntime({
 			width: dimensions.width,
 		});
 		const rangeOffsetUs = Math.round(request.rangeStartTimeSeconds * 1_000_000);
-		report({ progress: 100, stage: "publish", status: "运动跟踪完成" });
+		report({
+			progress: 100,
+			stage: "publish",
+			status: "Motion tracking complete",
+		});
 		return {
 			...nativeResult,
 			direction: request.direction,

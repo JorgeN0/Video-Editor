@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 21756,
-			"checksumSha256": "780458ba5029c64f6639d3016bb1fb3aefaff37470590b60cfe5a0257e4a1f22",
+			"byteSize": 21880,
+			"checksumSha256": "8b79a093f4cd2c3de41e23bbe14a0571212ae53d7f57bf7326e0a14216cc8e1b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/gold@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2411,
-			"checksumSha256": "4c8906392660b23fe07a0caaed3824ef6a357f3bbcbe70f1442d078668971d41",
+			"byteSize": 2393,
+			"checksumSha256": "b852d66b6dc08677eb54b2ec8f2fc6dc9bb68ecc7a50b5a4261836110764bb96",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,7 +50,7 @@
 		},
 		"definition": {
 			"id": "basic-gold",
-			"name": "基础文本鎏金",
+			"name": "Basic textGilded",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "gold",
@@ -58,19 +58,19 @@
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"gold",
-				"鎏金",
+				"Gilded",
 				"金色",
+				"鎏金",
 				"高级",
 				"luxury",
 				"basic-gold",
-				"基础文本鎏金",
+				"Basic textGilded",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-gold",
 				"packageId": "text-new-text-basic",
@@ -101,7 +101,7 @@
 		"template": {
 			"id": "basic-gold",
 			"type": "text",
-			"name": "基础文本鎏金",
+			"name": "Basic textGilded",
 			"content": "Default text",
 			"fontSize": 72,
 			"fontFamily": "Arial",

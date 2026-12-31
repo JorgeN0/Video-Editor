@@ -49,10 +49,8 @@ export function buildPrivateStickerCategoryViews({
 		}
 	}
 
-	return [...categoriesById.values()].map(
-		({ category, localBatchCount }) => ({
-			...category,
-			sourcePanel: `剪映贴纸面板 · ${localBatchCount} 批本地参照`,
-		})
-	);
+	return [...categoriesById.values()].map(({ category, localBatchCount }) => ({
+		...category,
+		sourcePanel: `JianYing sticker panel · local reference batches: ${localBatchCount}`,
+	}));
 }

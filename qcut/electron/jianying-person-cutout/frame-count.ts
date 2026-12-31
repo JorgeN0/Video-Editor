@@ -31,7 +31,7 @@ export function resolvePersonCutoutFrameCountExpectation({
 	}
 	const estimated = Math.round(duration * frameRate);
 	if (!Number.isSafeInteger(estimated) || estimated <= 0) {
-		throw new Error("无法读取视频帧数");
+		throw new Error("Could not read the video frame count");
 	}
 	return { count: estimated, source: "estimated", tolerance: 1 };
 }
@@ -48,7 +48,7 @@ export function validatePersonCutoutAlphaFrameCount({
 	const difference = Math.abs(actualFrameCount - expectation.count);
 	if (!isValidActual || difference > expectation.tolerance) {
 		throw new Error(
-			`人物蒙版帧数不完整（源视频 ${expectation.count} 帧，蒙版 ${actualFrameCount} 帧）`
+			`The person mask is missing frames (source video: ${expectation.count}, mask: ${actualFrameCount})`
 		);
 	}
 }

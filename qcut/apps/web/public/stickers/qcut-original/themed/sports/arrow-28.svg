@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<path d="M 51 188 H 302 V 105 L 466 256 L 302 407 V 324 H 51 Z" fill="#ff4d6d" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 51 188 H 302 V 105 L 466 256 L 302 407 V 324 H 51 Z" fill="#ff4d6d" stroke="#073b4c" stroke-width="10" stroke-linejoin="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="white" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">能量满格</text>
+		<path d="M 51 188 H 302 V 105 L 466 256 L 302 407 V 324 H 51 Z" fill="#ff4d6d" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 51 188 H 302 V 105 L 466 256 L 302 407 V 324 H 51 Z" fill="#ff4d6d" stroke="#073b4c" stroke-width="10" stroke-linejoin="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="white" stroke="white" stroke-width="0" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="54" font-weight="900">Full power</text>
 		<g transform="translate(74 62) rotate(297)">
 			<circle cx="48" cy="48" r="42" fill="white" stroke="#073b4c" stroke-width="8"/>
 			<path d="M 48 25 L 67 39 L 60 62 H 36 L 29 39 Z M 29 39 L 11 35 M 67 39 L 84 35 M 36 62 L 25 80 M 60 62 L 71 80" fill="#00b4d8" stroke="#073b4c" stroke-width="6" stroke-linejoin="round"/>

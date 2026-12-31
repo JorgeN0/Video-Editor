@@ -84,7 +84,7 @@ export async function resolveSoftGlowLut() {
 	const packagePath = available.find((value) => value !== undefined);
 	if (!packagePath)
 		throw new Error(
-			"电影柔光需要本机缓存中的指定版本 LUT。没有自动下载或替代滤镜。"
+			"Cinematic soft glow requires a specific LUT version in the local cache. No automatic download or substitute filter was used."
 		);
 	return loadSoftGlowLut({ packagePath });
 }

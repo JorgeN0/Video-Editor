@@ -102,7 +102,7 @@ function createCaptionElement(): CaptionElement {
 			textAlign: "center",
 			underline: false,
 		},
-		text: "字幕",
+		text: "Captions",
 		trimEnd: 0,
 		trimStart: 0,
 		type: "captions",

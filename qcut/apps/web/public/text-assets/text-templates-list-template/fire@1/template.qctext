@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 17284,
-			"checksumSha256": "60c4f804e580a53c402f79890b72388ef522a4da1abf5e88f317ec5f540999a0",
+			"byteSize": 13998,
+			"checksumSha256": "e003a51aca81434187b93615d08c79366564fea4efde87b34316c8eb102aa973",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-list-template/fire@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6406,
-			"checksumSha256": "f1a7896c8800aa21d21458f465af5d9cdbc9e49c8e1e18b86f6a2a32617bb7e1",
+			"byteSize": 9556,
+			"checksumSha256": "76f5decb15d62cedb79c8d88de4cf521707eef5c7f605cc415ddbc8653531a94",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,33 +50,35 @@
 		},
 		"definition": {
 			"id": "list-template-fire",
-			"name": "列表模板火焰",
+			"name": "List templatesFire",
 			"category": "list-template",
 			"groupId": "templates",
 			"variantId": "fire",
-			"content": "方法列表",
+			"content": "Method list",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"list-template",
-				"列表模板",
-				"清单",
-				"第一步",
-				"三点总结",
-				"检查清单",
-				"方法列表",
+				"List templates",
+				"List",
+				"Step one",
+				"Three takeaways",
+				"Checklist",
+				"Method list",
 				"list",
+				"列表模板",
 				"步骤",
+				"清单",
 				"fire",
+				"Fire",
 				"火焰",
 				"热血",
 				"红色",
 				"hot",
 				"list-template-fire",
-				"列表模板火焰",
+				"List templatesFire",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-list-template-fire",
 				"packageId": "text-templates-list-template",
@@ -102,14 +104,46 @@
 				"glowBlur": 22,
 				"width": 780,
 				"height": 230,
-				"animationType": "scale"
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			}
 		},
 		"template": {
 			"id": "list-template-fire",
 			"type": "text",
-			"name": "列表模板火焰",
-			"content": "方法列表",
+			"name": "List templatesFire",
+			"content": "Method list",
 			"fontSize": 76,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",
@@ -142,45 +176,78 @@
 			"glowOpacity": 0.8,
 			"glowBlur": 22,
 			"curve": 0,
-			"animationType": "scale",
+			"animationType": "none",
 			"animationDuration": 0.6,
 			"animationDelay": 0,
 			"blendMode": "normal",
 			"duration": 5,
 			"startTime": 0,
 			"trimStart": 0,
-			"trimEnd": 0
+			"trimEnd": 0,
+			"textAnimations": {
+				"schemaVersion": 1,
+				"entrance": {
+					"sourcePreset": {
+						"id": "scale-up",
+						"version": 1
+					},
+					"timing": {
+						"duration": 0.55,
+						"delay": 0,
+						"easing": {
+							"type": "cubicBezier",
+							"x1": 0.25,
+							"y1": 0.46,
+							"x2": 0.45,
+							"y2": 0.94
+						}
+					},
+					"sequence": {
+						"unit": "all",
+						"order": "forward",
+						"staggerRatio": 0,
+						"seed": 831810951
+					},
+					"target": "textAndBackground",
+					"effect": {
+						"kind": "scale",
+						"hiddenScale": 0.5,
+						"overshoot": 0,
+						"fade": true
+					}
+				}
+			}
 		},
 		"templatePack": {
 			"id": "pack-list-template-fire",
-			"name": "列表模板火焰 pack",
+			"name": "List templatesFire pack",
 			"category": "list-template",
 			"copySlots": [
 				{
-					"defaultContent": "方法列表",
+					"defaultContent": "Method list",
 					"elementIndex": 0,
 					"id": "title",
-					"label": "标题"
+					"label": "Title"
 				},
 				{
-					"defaultContent": "01 关键动作",
+					"defaultContent": "01 Key action",
 					"elementIndex": 1,
 					"id": "item-1",
-					"label": "条目 1"
+					"label": "Item 1"
 				},
 				{
-					"defaultContent": "02 避坑提醒",
+					"defaultContent": "02 Pitfall alert",
 					"elementIndex": 2,
 					"id": "item-2",
-					"label": "条目 2"
+					"label": "Item 2"
 				}
 			],
 			"elements": [
 				{
 					"id": "list-template-fire",
 					"type": "text",
-					"name": "列表模板火焰 Header",
-					"content": "方法列表",
+					"name": "List templatesFire Header",
+					"content": "Method list",
 					"fontSize": 76,
 					"fontFamily": "Arial",
 					"color": "#fff7ed",
@@ -213,20 +280,53 @@
 					"glowOpacity": 0.8,
 					"glowBlur": 22,
 					"curve": 0,
-					"animationType": "scale",
+					"animationType": "none",
 					"animationDuration": 0.6,
 					"animationDelay": 0,
 					"blendMode": "normal",
 					"duration": 5,
 					"startTime": 0,
 					"trimStart": 0,
-					"trimEnd": 0
+					"trimEnd": 0,
+					"textAnimations": {
+						"schemaVersion": 1,
+						"entrance": {
+							"sourcePreset": {
+								"id": "scale-up",
+								"version": 1
+							},
+							"timing": {
+								"duration": 0.55,
+								"delay": 0,
+								"easing": {
+									"type": "cubicBezier",
+									"x1": 0.25,
+									"y1": 0.46,
+									"x2": 0.45,
+									"y2": 0.94
+								}
+							},
+							"sequence": {
+								"unit": "all",
+								"order": "forward",
+								"staggerRatio": 0,
+								"seed": 831810951
+							},
+							"target": "textAndBackground",
+							"effect": {
+								"kind": "scale",
+								"hiddenScale": 0.5,
+								"overshoot": 0,
+								"fade": true
+							}
+						}
+					}
 				},
 				{
 					"id": "list-template-fire",
 					"type": "text",
-					"name": "列表模板火焰 Item 1",
-					"content": "01 关键动作",
+					"name": "List templatesFire Item 1",
+					"content": "01 Key action",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#fff7ed",
@@ -259,20 +359,53 @@
 					"glowOpacity": 0.8,
 					"glowBlur": 22,
 					"curve": 0,
-					"animationType": "scale",
+					"animationType": "none",
 					"animationDuration": 0.6,
 					"animationDelay": 0,
 					"blendMode": "normal",
 					"duration": 5,
 					"startTime": 0,
 					"trimStart": 0,
-					"trimEnd": 0
+					"trimEnd": 0,
+					"textAnimations": {
+						"schemaVersion": 1,
+						"entrance": {
+							"sourcePreset": {
+								"id": "scale-up",
+								"version": 1
+							},
+							"timing": {
+								"duration": 0.55,
+								"delay": 0,
+								"easing": {
+									"type": "cubicBezier",
+									"x1": 0.25,
+									"y1": 0.46,
+									"x2": 0.45,
+									"y2": 0.94
+								}
+							},
+							"sequence": {
+								"unit": "all",
+								"order": "forward",
+								"staggerRatio": 0,
+								"seed": 831810951
+							},
+							"target": "textAndBackground",
+							"effect": {
+								"kind": "scale",
+								"hiddenScale": 0.5,
+								"overshoot": 0,
+								"fade": true
+							}
+						}
+					}
 				},
 				{
 					"id": "list-template-fire",
 					"type": "text",
-					"name": "列表模板火焰 Item 2",
-					"content": "02 避坑提醒",
+					"name": "List templatesFire Item 2",
+					"content": "02 Pitfall alert",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#fff7ed",
@@ -305,14 +438,47 @@
 					"glowOpacity": 0.8,
 					"glowBlur": 22,
 					"curve": 0,
-					"animationType": "scale",
+					"animationType": "none",
 					"animationDuration": 0.6,
 					"animationDelay": 0,
 					"blendMode": "normal",
 					"duration": 5,
 					"startTime": 0,
 					"trimStart": 0,
-					"trimEnd": 0
+					"trimEnd": 0,
+					"textAnimations": {
+						"schemaVersion": 1,
+						"entrance": {
+							"sourcePreset": {
+								"id": "scale-up",
+								"version": 1
+							},
+							"timing": {
+								"duration": 0.55,
+								"delay": 0,
+								"easing": {
+									"type": "cubicBezier",
+									"x1": 0.25,
+									"y1": 0.46,
+									"x2": 0.45,
+									"y2": 0.94
+								}
+							},
+							"sequence": {
+								"unit": "all",
+								"order": "forward",
+								"staggerRatio": 0,
+								"seed": 831810951
+							},
+							"target": "textAndBackground",
+							"effect": {
+								"kind": "scale",
+								"hiddenScale": 0.5,
+								"overshoot": 0,
+								"fade": true
+							}
+						}
+					}
 				}
 			]
 		}

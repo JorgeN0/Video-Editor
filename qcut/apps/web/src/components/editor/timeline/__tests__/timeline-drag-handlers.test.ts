@@ -289,12 +289,12 @@ describe("useDragHandlers", () => {
 			id: "headline-template",
 			type: "text",
 			name: "Headline pack",
-			content: "主标题",
+			content: "Main title",
 			textTemplate: {
 				id: "headline-template",
 				type: "text",
 				name: "Headline pack",
-				content: "主标题",
+				content: "Main title",
 			},
 			textTemplatePack: {
 				id: "pack-headline-template",
@@ -302,15 +302,15 @@ describe("useDragHandlers", () => {
 				category: "headline-template",
 				copySlots: [
 					{
-						defaultContent: "主标题",
+						defaultContent: "Main title",
 						elementIndex: 0,
 						id: "headline",
-						label: "主标题",
+						label: "Main title",
 					},
 				],
 				elements: [
 					{
-						content: "主标题",
+						content: "Main title",
 						duration: 5,
 						id: "headline-element",
 						name: "Headline",
@@ -320,7 +320,7 @@ describe("useDragHandlers", () => {
 						type: "text",
 					},
 					{
-						content: "副标题",
+						content: "Subtitle",
 						duration: 5,
 						id: "subhead-element",
 						name: "Subhead",

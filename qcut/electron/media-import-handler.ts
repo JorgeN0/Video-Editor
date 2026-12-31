@@ -20,6 +20,18 @@ interface MediaImportOptions {
 	preferSymlink?: boolean;
 }
 
+interface MediaSaveOptions {
+	projectId: string;
+	mediaId: string;
+	/** Only the extension is used. */
+	fileName: string;
+	data: Uint8Array;
+}
+
+type MediaSaveResult =
+	| { success: true; targetPath: string }
+	| { success: false; error: string };
+
 /**
  * Result of a media import operation.
  */
@@ -319,6 +331,38 @@ async function importMedia(
 }
 
 /**
+ * Write media that only exists in the editor, such as a recording, into the
+ * project folder under its media id.
+ */
+async function saveMedia({
+	projectId,
+	mediaId,
+	fileName,
+	data,
+}: MediaSaveOptions): Promise<MediaSaveResult> {
+	const mediaDir = getProjectMediaPath(sanitizePathSegment(projectId));
+	const id = sanitizePathSegment(mediaId);
+	const extension = getExtension(fileName);
+	if (!sanitizePathSegment(projectId) || !id || !extension) {
+		return { success: false, error: "Invalid project, media id or file name" };
+	}
+	const targetPath = path.join(mediaDir, `${id}${extension}`);
+	if (!isPathWithinBase(targetPath, mediaDir)) {
+		return { success: false, error: "The media id leaves the project folder" };
+	}
+	try {
+		await fs.mkdir(mediaDir, { recursive: true });
+		await fs.writeFile(targetPath, data);
+		return { success: true, targetPath };
+	} catch (error: unknown) {
+		return {
+			success: false,
+			error: error instanceof Error ? error.message : String(error),
+		};
+	}
+}
+
+/**
  * Validate whether a symlink at the given path is valid (target exists).
  */
 async function validateSymlink(symlinkPath: string): Promise<boolean> {
@@ -473,6 +517,13 @@ export function setupMediaImportIPC(): void {
 		"media-import:import",
 		async (_, options: MediaImportOptions): Promise<MediaImportResult> => {
 			return importMedia(options);
+		}
+	);
+
+	ipcMain.handle(
+		"media-import:save",
+		async (_, options: MediaSaveOptions): Promise<MediaSaveResult> => {
+			return saveMedia(options);
 		}
 	);
 

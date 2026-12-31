@@ -386,7 +386,7 @@ async function setValue({
 	label: string;
 	value: number;
 }) {
-	const input = panel.getByLabel(`${label}数值`, { exact: true });
+	const input = panel.getByLabel(`${label} value`, { exact: true });
 	await input.fill(String(value));
 	await input.press("Tab");
 	await expect(input).toHaveValue(String(value));
@@ -402,9 +402,9 @@ async function reopenSkinControls({
 }) {
 	await page
 		.getByTestId("media-properties")
-		.getByRole("tab", { name: "美颜美体", exact: true })
+		.getByRole("tab", { name: "Retouch", exact: true })
 		.click();
-	const group = panel.getByRole("button", { name: "皮肤管理", exact: true });
+	const group = panel.getByRole("button", { name: "Skin care", exact: true });
 	if ((await group.getAttribute("aria-expanded")) !== "true")
 		await group.click();
 	await expect(group).toHaveAttribute("aria-expanded", "true");
@@ -537,9 +537,12 @@ test("resident independent portrait engine: vertical HD preview, identical cache
 			canvasSize: { width: 1080, height: 1920 },
 		});
 		await panel
-			.getByRole("combobox", { name: "美颜处理引擎", exact: true })
+			.getByRole("combobox", {
+				name: "Face retouch processing engine",
+				exact: true,
+			})
 			.click();
-		await page.getByRole("option", { name: "自研", exact: true }).click();
+		await page.getByRole("option", { name: "Offcut", exact: true }).click();
 		await expect(page.getByTestId("portrait-engine-note")).toContainText(
 			"首次处理需要初始化"
 		);
@@ -547,7 +550,7 @@ test("resident independent portrait engine: vertical HD preview, identical cache
 			timeout: 120_000,
 		});
 
-		await panel.getByRole("button", { name: "皮肤管理", exact: true }).click();
+		await panel.getByRole("button", { name: "Skin care", exact: true }).click();
 		await setValue({ panel, label: "磨皮", value: 40 });
 		await setValue({ panel, label: "美白", value: 45 });
 		await expect(page.getByTestId("portrait-engine-issue")).toHaveCount(0);

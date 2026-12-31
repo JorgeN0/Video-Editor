@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 19338,
-			"checksumSha256": "920b53fc0f4367577ee2c3a9351afd66a944fe97fb660101a34404dfbe97a8b0",
+			"byteSize": 15824,
+			"checksumSha256": "11807b19386f6c6bfb0deae63848c5fa4945ccaed377d0def14e8a37e1698522",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/glitch@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2476,
-			"checksumSha256": "3a827a7ca5f4077df0645646885d79ed0a79b2557035c56436a66b3dc89cfadf",
+			"byteSize": 2458,
+			"checksumSha256": "2a4dfa65d675e5d56d93b108eeffa77d1fc888e6a3dc204494e91d70920b244a",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,7 +50,7 @@
 		},
 		"definition": {
 			"id": "basic-glitch",
-			"name": "基础文本故障",
+			"name": "Basic textGlitch",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "glitch",
@@ -58,19 +58,19 @@
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"glitch",
+				"Glitch",
 				"故障",
 				"赛博",
 				"抖动",
 				"cyber",
 				"basic-glitch",
-				"基础文本故障",
+				"Basic textGlitch",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-glitch",
 				"packageId": "text-new-text-basic",
@@ -103,7 +103,7 @@
 		"template": {
 			"id": "basic-glitch",
 			"type": "text",
-			"name": "基础文本故障",
+			"name": "Basic textGlitch",
 			"content": "Default text",
 			"fontSize": 68,
 			"fontFamily": "Arial",

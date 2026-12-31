@@ -15,34 +15,35 @@
 	},
 	"definition": {
 		"id": "split-template-ink",
-		"name": "分屏模板水墨",
+		"name": "Split screen templatesInk wash",
 		"category": "split-template",
 		"groupId": "templates",
 		"variantId": "ink",
-		"content": "改版前",
+		"content": "Before redesign",
 		"stylePresetId": "editorial",
 		"keywords": [
 			"split-template",
-			"分屏模板",
-			"对比",
-			"改版前",
-			"改版后",
-			"方案 A",
-			"方案 B",
+			"Split screen templates",
+			"Compare",
+			"Before redesign",
+			"After redesign",
+			"Option A",
+			"Option B",
 			"split",
+			"对比",
 			"分屏",
 			"前后",
 			"ink",
+			"Ink wash",
 			"水墨",
 			"国风",
 			"书法",
 			"brush",
 			"split-template-ink",
-			"分屏模板水墨",
+			"Split screen templatesInk wash",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-split-template-ink",
 			"packageId": "text-templates-split-template",
@@ -72,8 +73,8 @@
 	"template": {
 		"id": "split-template-ink",
 		"type": "text",
-		"name": "分屏模板水墨",
-		"content": "改版前",
+		"name": "Split screen templatesInk wash",
+		"content": "Before redesign",
 		"fontSize": 76,
 		"fontFamily": "serif",
 		"color": "#172554",
@@ -117,28 +118,28 @@
 	},
 	"templatePack": {
 		"id": "pack-split-template-ink",
-		"name": "分屏模板水墨 pack",
+		"name": "Split screen templatesInk wash pack",
 		"category": "split-template",
 		"copySlots": [
 			{
-				"defaultContent": "之前",
+				"defaultContent": "Before",
 				"elementIndex": 0,
 				"id": "left",
-				"label": "左侧文案"
+				"label": "Left text"
 			},
 			{
-				"defaultContent": "之后",
+				"defaultContent": "After",
 				"elementIndex": 1,
 				"id": "right",
-				"label": "右侧文案"
+				"label": "Right text"
 			}
 		],
 		"elements": [
 			{
 				"id": "split-template-ink",
 				"type": "text",
-				"name": "分屏模板水墨 Left Label",
-				"content": "之前",
+				"name": "Split screen templatesInk wash Left Label",
+				"content": "Before",
 				"fontSize": 76,
 				"fontFamily": "serif",
 				"color": "#172554",
@@ -183,8 +184,8 @@
 			{
 				"id": "split-template-ink",
 				"type": "text",
-				"name": "分屏模板水墨 Right Label",
-				"content": "之后",
+				"name": "Split screen templatesInk wash Right Label",
+				"content": "After",
 				"fontSize": 76,
 				"fontFamily": "serif",
 				"color": "#38bdf8",
@@ -229,7 +230,7 @@
 			{
 				"id": "split-template-ink",
 				"type": "text",
-				"name": "分屏模板水墨 Center Divider",
+				"name": "Split screen templatesInk wash Center Divider",
 				"content": "VS",
 				"fontSize": 52,
 				"fontFamily": "serif",

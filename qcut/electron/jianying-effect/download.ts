@@ -27,17 +27,19 @@ async function installPackage({
 }): Promise<JianyingEffectDownloadResult> {
 	const item = await findJianyingEffectCatalogItem({ effectId });
 	if (!item) {
-		throw new Error(`未找到剪映特效目录条目：${effectId}`);
+		throw new Error(`JianYing effect catalog entry not found: ${effectId}`);
 	}
 	const managedRoot = qcutManagedEffectPackageRoot();
 	if (!managedRoot) {
-		throw new Error("特效包缓存仅在 Offcut 桌面版中可用。");
+		throw new Error(
+			"Effect package caching is only available in the Offcut desktop app."
+		);
 	}
 	if (!EFFECT_ID_PATTERN.test(item.effectId)) {
-		throw new Error(`特效编号无效：${item.effectId}`);
+		throw new Error(`Invalid effect ID: ${item.effectId}`);
 	}
 	if (!PACKAGE_HASH_PATTERN.test(item.md5)) {
-		throw new Error(`特效包校验值无效：${item.md5}`);
+		throw new Error(`Invalid effect package checksum: ${item.md5}`);
 	}
 	// Digest comparison, cache lookups, and paths all expect lowercase hex.
 	const packageHash = item.md5.toLowerCase();
@@ -62,7 +64,9 @@ async function installPackage({
 		packageHash,
 	});
 	if (!localSource) {
-		throw new Error(`本机没有找到该特效包：${item.title}`);
+		throw new Error(
+			`This effect package was not found on this PC: ${item.title}`
+		);
 	}
 	const packagePath = await cacheQCutEffectPackage({
 		effectId: item.effectId,

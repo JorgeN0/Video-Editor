@@ -355,7 +355,7 @@ export async function selectStickerLabCard({
 }): Promise<void> {
 	const labEntry = page.getByTestId("sticker-reference-lab-entry");
 	await expect(labEntry).toBeVisible();
-	await labEntry.getByRole("button", { name: "贴纸实验室" }).click();
+	await labEntry.getByRole("button", { name: "Sticker Lab" }).click();
 	const category = page.getByTestId(
 		`sticker-lab-category-private-${runtimeCase.categoryId}`
 	);
@@ -370,7 +370,7 @@ export async function selectStickerLabCard({
 	);
 	await expect(referenceItem).toBeEnabled({ timeout: 30_000 });
 	await expect(referenceItem).toHaveAccessibleName(
-		`添加${runtimeCase.displayName}到时间线`
+		`Add ${runtimeCase.displayName} to timeline`
 	);
 	const previewImage = referenceItem.getByRole("img", {
 		name: runtimeCase.displayName,

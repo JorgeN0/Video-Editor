@@ -1,3 +1,5 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
+import { useTranslation } from "@/lib/i18n";
 import {
 	ChevronDown,
 	Clock,
@@ -47,8 +49,8 @@ interface StickerSidebarProps {
 }
 
 const AUXILIARY_MODE_ITEMS = [
-	{ id: "favorites", label: "收藏", icon: Heart },
-	{ id: "recent", label: "最近", icon: Clock },
+	{ id: "favorites", label: "Favorites", icon: Heart },
+	{ id: "recent", label: "Recent", icon: Clock },
 ] as const;
 
 function navigationButtonClass({ active }: { active: boolean }): string {
@@ -105,13 +107,15 @@ function CategoryButton({
 	selectedCategory: StickerCategoryId;
 	onSelectCategory: ({ category }: { category: StickerCategoryId }) => void;
 }) {
+	const { locale } = useTranslation();
+	const label = locale === "zh" ? category.localizedLabel : category.label;
 	const active = mode === "library" && selectedCategory === category.id;
 	return (
 		<button
 			type="button"
 			className={navigationButtonClass({ active })}
 			aria-pressed={active}
-			aria-label={`${category.localizedLabel} / ${category.label}`}
+			aria-label={label}
 			data-testid={`sticker-category-${category.id}`}
 			onClick={() => onSelectCategory({ category: category.id })}
 			onKeyDown={(event) => {
@@ -125,7 +129,7 @@ function CategoryButton({
 			<span className="w-4 shrink-0 text-center text-sm" aria-hidden="true">
 				{category.emoji}
 			</span>
-			<span className="whitespace-nowrap">{category.localizedLabel}</span>
+			<span className="whitespace-nowrap">{label}</span>
 		</button>
 	);
 }
@@ -159,6 +163,7 @@ function LabSection({
 	testId: string;
 	onSelectCategory: ({ selection }: { selection: StickerLabSelection }) => void;
 }) {
+	const showName = usePresetName();
 	const [expanded, setExpanded] = useState(true);
 	const activeGroup =
 		mode === "reference-lab" && selection?.catalogKey === catalogKey;
@@ -215,7 +220,7 @@ function LabSection({
 					/>
 				) : (
 					<span className="shrink-0 text-[9px] text-muted-foreground">
-						暂无
+						None yet
 					</span>
 				)}
 			</button>
@@ -234,7 +239,7 @@ function LabSection({
 								type="button"
 								className={navigationButtonClass({ active })}
 								aria-pressed={active}
-								aria-label={`${category.label}，${category.count} 个贴纸`}
+								aria-label={`${showName(category.label)}, stickers: ${category.count}`}
 								data-testid={`sticker-lab-category-${catalogKey}-${category.id}`}
 								onClick={() =>
 									onSelectCategory({
@@ -254,7 +259,7 @@ function LabSection({
 									{/* Narrow rail: the Offcut prefix is implied by the section
 									    header, so drop it from the visible label only. Not
 									    anchored — manifest labels lead with an emoji. */}
-									{category.label.replace(/Offcut\s*/, "")}
+									{showName(category.label).replace(/Offcut\s*/, "")}
 								</span>
 							</button>
 						);
@@ -327,7 +332,7 @@ export function StickerSidebar({
 					}}
 				>
 					<Library className="size-3.5" aria-hidden="true" />
-					<span className="min-w-0 flex-1">贴纸库</span>
+					<span className="min-w-0 flex-1">Sticker library</span>
 					<ChevronDown
 						className={cn(
 							"size-3 shrink-0 transition-transform",
@@ -367,7 +372,7 @@ export function StickerSidebar({
 						catalogKey="public"
 						categories={referenceLab.publicCategories}
 						icon={Palette}
-						label="原创"
+						label="Original"
 						mode={mode}
 						selection={referenceLab.selection}
 						testId="sticker-lab-original-entry"
@@ -377,9 +382,9 @@ export function StickerSidebar({
 						catalogKey="private"
 						categories={referenceLab.privateCategories}
 						icon={FlaskConical}
-						label="贴纸实验室"
+						label="Sticker Lab"
 						mode={mode}
-						notice="可导出本地成片 · 原素材及工程包禁止导出、禁止二次分发"
+						notice="Local video export allowed · Exporting or redistributing source media and project packages is prohibited"
 						selection={referenceLab.selection}
 						showWhenEmpty
 						testId="sticker-reference-lab-entry"
@@ -394,7 +399,7 @@ export function StickerSidebar({
 				<ModeButton
 					icon={Shapes}
 					id="shapes"
-					label="图形库"
+					label="Shape library"
 					mode={mode}
 					onSelectMode={onSelectMode}
 				/>

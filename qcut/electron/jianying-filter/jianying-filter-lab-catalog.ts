@@ -366,7 +366,7 @@ export function mergeKnownFiltersWithReferences({
 			resourceId: reference.resourceId,
 			title:
 				fallbackTitles.get(reference.resourceId) ??
-				`滤镜 ${reference.resourceId.slice(-6)}`,
+				`Filter ${reference.resourceId.slice(-6)}`,
 			categories: fallbackCategories.get(reference.resourceId) ?? [],
 			version: reference.version,
 		});

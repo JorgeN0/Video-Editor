@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { useEffect, useState, type ComponentProps } from "react";
 import { Cpu, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ export function IndependentFilterShelf({
 		useState<JianyingFilterLabLoadRendererResult>();
 	const [error, setError] = useState("");
 	const [attempt, setAttempt] = useState(0);
+	const showName = usePresetName();
 	const thumbnail = useJianyingFilterThumbnail({
 		resourceId: "7160594413847203085",
 		hasThumbnail: true,
@@ -30,7 +32,7 @@ export function IndependentFilterShelf({
 		setError("");
 		const api = window.electronAPI?.qcutIndependentFilter;
 		if (!api) {
-			setError("Offcut Metal 不可用：需要 macOS 桌面版。");
+			setError("Offcut Metal unavailable: the macOS desktop app is required.");
 			return;
 		}
 		api
@@ -53,17 +55,17 @@ export function IndependentFilterShelf({
 			<div className="flex items-center justify-between gap-2 text-xs">
 				<span role="status">
 					{error
-						? "不可用"
+						? "Unavailable"
 						: settings
-							? "本地 LUT 已校验 · Metal 已就绪"
-							: "正在检查本地渲染器…"}
+							? "Local LUT verified - Metal ready"
+							: "Checking local renderer…"}
 				</span>
 				<Button
 					type="button"
 					size="icon"
 					variant="text"
-					title="重新检查 Offcut Metal"
-					aria-label="重新检查 Offcut Metal"
+					title="Check Offcut Metal again"
+					aria-label="Check Offcut Metal again"
 					onClick={() => setAttempt((value) => value + 1)}
 					onKeyDown={(event) => {
 						if (event.key === "Escape") event.currentTarget.blur();
@@ -74,7 +76,7 @@ export function IndependentFilterShelf({
 			</div>
 			{error && (
 				<p role="alert" className="break-words text-xs text-destructive">
-					{error}
+					{showName(error)}
 				</p>
 			)}
 			{active &&
@@ -91,7 +93,7 @@ export function IndependentFilterShelf({
 			<div className="grid grid-cols-3 gap-2">
 				<button
 					type="button"
-					aria-label="应用 迷雾 Offcut Metal"
+					aria-label="Apply Fog Offcut Metal"
 					disabled={!settings || !onApplyMultiPass}
 					className="min-w-0 rounded-md border border-border text-left disabled:opacity-50 hover:border-primary focus-visible:outline focus-visible:outline-primary"
 					onClick={() => {
@@ -109,7 +111,7 @@ export function IndependentFilterShelf({
 						{thumbnail.state === "ready" ? (
 							<img
 								src={thumbnail.url}
-								alt="迷雾滤镜缩略图"
+								alt="Fog filter thumbnail"
 								className="size-full object-cover"
 							/>
 						) : (
@@ -117,7 +119,7 @@ export function IndependentFilterShelf({
 						)}
 					</div>
 					<div className="space-y-0.5 p-2 text-xs">
-						<div>迷雾 / Fog</div>
+						<div>Fog</div>
 						<div className="text-muted-foreground">Offcut Metal</div>
 					</div>
 				</button>

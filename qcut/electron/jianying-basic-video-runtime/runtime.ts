@@ -31,20 +31,20 @@ function validateRequest({ request }: { request: JianyingDeflickerRequest }) {
 		!request.taskId.trim() ||
 		request.taskId.length > 200
 	) {
-		throw new Error("防闪烁任务缺少有效 taskId");
+		throw new Error("The deflicker task is missing a valid taskId");
 	}
 	if (
 		typeof request.sourcePath !== "string" ||
 		!path.isAbsolute(request.sourcePath)
 	) {
-		throw new Error("防闪烁素材必须使用绝对路径");
+		throw new Error("Deflicker media must use an absolute path");
 	}
 	if (
 		!Number.isInteger(request.strength) ||
 		request.strength < 1 ||
 		request.strength > 100
 	) {
-		throw new Error("防闪烁强度必须是 1 到 100 的整数");
+		throw new Error("Deflicker strength must be an integer from 1 to 100");
 	}
 	return request;
 }
@@ -136,7 +136,7 @@ export async function inspectJianyingBasicVideo(): Promise<JianyingBasicVideoSta
 	if (!platformSupported) {
 		return {
 			...base,
-			message: "本机剪映防闪烁仅支持 Apple Silicon macOS",
+			message: "Local JianYing deflicker supports only Apple Silicon macOS",
 		};
 	}
 	try {
@@ -151,7 +151,8 @@ export async function inspectJianyingBasicVideo(): Promise<JianyingBasicVideoSta
 				appVersion: assets.appVersion,
 				deflickerModelSha256: assets.deflickerModelSha256,
 				lensSha256: assets.lensSha256,
-				message: "本机剪映缓存已校验，但防闪烁桥不可用",
+				message:
+					"The local JianYing cache is verified, but the deflicker bridge is unavailable",
 			};
 		}
 		return {
@@ -160,14 +161,16 @@ export async function inspectJianyingBasicVideo(): Promise<JianyingBasicVideoSta
 			available: true,
 			deflickerModelSha256: assets.deflickerModelSha256,
 			lensSha256: assets.lensSha256,
-			message: "剪映 11.3.0 防闪烁本机缓存已就绪",
+			message: "The local JianYing 11.3.0 deflicker cache is ready",
 			offlineReady: true,
 		};
 	} catch (error) {
 		return {
 			...base,
 			message:
-				error instanceof Error ? error.message : "无法校验本机剪映防闪烁缓存",
+				error instanceof Error
+					? error.message
+					: "Could not verify the local JianYing deflicker cache",
 		};
 	}
 }
@@ -188,17 +191,25 @@ export async function deflickerWithJianyingRuntime({
 		status,
 	}: Omit<JianyingBasicVideoProgress, "taskId">) =>
 		onProgress?.({ progress, stage, status });
-	report({ progress: 2, stage: "verify", status: "正在校验本机剪映缓存" });
+	report({
+		progress: 2,
+		stage: "verify",
+		status: "Verifying the local JianYing cache",
+	});
 	const sourceMetadata = await requireDeflickerSourceFile({
 		sourcePath: request.sourcePath,
 	});
 	const assets = await verifyJianyingBasicVideoRuntime();
 	if (signal?.aborted) {
-		const error = new Error("防闪烁任务已取消");
+		const error = new Error("Deflicker task canceled");
 		error.name = "AbortError";
 		throw error;
 	}
-	report({ progress: 12, stage: "prepare", status: "正在准备隔离运行时" });
+	report({
+		progress: 12,
+		stage: "prepare",
+		status: "Preparing the isolated runtime",
+	});
 	const [hostPath, ffprobePath] = await Promise.all([
 		resolveJianyingDeflickerHost({
 			frameworkDirectory: assets.frameworkDirectory,
@@ -206,7 +217,8 @@ export async function deflickerWithJianyingRuntime({
 		}),
 		getFFprobePath(),
 	]);
-	if (!hostPath) throw new Error("本机剪映防闪烁桥不可用");
+	if (!hostPath)
+		throw new Error("The local JianYing deflicker bridge is unavailable");
 	const metadata = await inspectDeflickerVideo({
 		ffprobePath,
 		signal,
@@ -230,9 +242,13 @@ export async function deflickerWithJianyingRuntime({
 				sourcePath: outputPath,
 			});
 			if (!outputMatchesSource({ output: cachedMetadata, source: metadata })) {
-				throw new Error("缓存媒体规格与原片不一致");
+				throw new Error("Cached media specs do not match the original");
 			}
-			report({ progress: 100, stage: "publish", status: "已复用本机处理缓存" });
+			report({
+				progress: 100,
+				stage: "publish",
+				status: "Reused the local processing cache",
+			});
 			return resultFromMetadata({
 				assets,
 				cacheHit: true,
@@ -252,7 +268,11 @@ export async function deflickerWithJianyingRuntime({
 		`${cacheKey}.${process.pid}.${randomUUID()}.partial.mp4`
 	);
 	try {
-		report({ progress: 20, stage: "decode", status: "正在解码原始画面" });
+		report({
+			progress: 20,
+			stage: "decode",
+			status: "Decoding the source frames",
+		});
 		const pipeline = await runDeflickerPipeline({
 			ffmpegPath: getFFmpegPath(),
 			frameworkDirectory: assets.frameworkDirectory,
@@ -265,7 +285,7 @@ export async function deflickerWithJianyingRuntime({
 				report({
 					progress: Math.round(25 + fraction * 65),
 					stage: "process",
-					status: `正在处理第 ${processedFrames} 帧`,
+					status: `Processing frame ${processedFrames}`,
 				});
 			},
 			outputPath: temporaryPath,
@@ -273,9 +293,13 @@ export async function deflickerWithJianyingRuntime({
 			sourcePath: request.sourcePath,
 			strength: request.strength,
 		});
-		report({ progress: 94, stage: "encode", status: "正在校验高清输出" });
+		report({
+			progress: 94,
+			stage: "encode",
+			status: "Verifying the HD output",
+		});
 		if (!(await isValidCachedOutput({ outputPath: temporaryPath }))) {
-			throw new Error("防闪烁输出文件无效");
+			throw new Error("Invalid deflicker output file");
 		}
 		const outputMetadata = await inspectDeflickerVideo({
 			ffprobePath,
@@ -283,11 +307,15 @@ export async function deflickerWithJianyingRuntime({
 			sourcePath: temporaryPath,
 		});
 		if (!outputMatchesSource({ output: outputMetadata, source: metadata })) {
-			throw new Error("防闪烁输出媒体规格与原片不一致");
+			throw new Error("Deflicker output media specs do not match the original");
 		}
 		await rm(outputPath, { force: true });
 		await rename(temporaryPath, outputPath);
-		report({ progress: 100, stage: "publish", status: "本机防闪烁处理完成" });
+		report({
+			progress: 100,
+			stage: "publish",
+			status: "Local deflicker complete",
+		});
 		return resultFromMetadata({
 			assets,
 			cacheHit: false,

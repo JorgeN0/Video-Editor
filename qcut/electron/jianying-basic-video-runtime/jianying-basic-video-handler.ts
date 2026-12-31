@@ -32,7 +32,9 @@ function assertTrustedMainFrame({
 		event.senderFrame === null ||
 		event.senderFrame !== mainWindow.webContents.mainFrame
 	) {
-		throw new Error("本机基础视频实验室拒绝了非主窗口请求");
+		throw new Error(
+			"The local basic video Lab rejected a request from a non-main window"
+		);
 	}
 }
 
@@ -54,10 +56,10 @@ export function setupJianyingBasicVideoIPC({
 		async (event, request: JianyingDeflickerRequest) => {
 			assertTrustedMainFrame({ event, mainWindow: getMainWindow() });
 			if (!request?.taskId || activeTasks.has(request.taskId)) {
-				throw new Error("防闪烁任务无效或已在运行");
+				throw new Error("The deflicker task is invalid or already running");
 			}
 			if (activeTasks.size > 0) {
-				throw new Error("已有本机基础视频任务正在运行");
+				throw new Error("A local basic video task is already running");
 			}
 			const controller = new AbortController();
 			const abortOnSenderDestroyed = () => controller.abort();

@@ -21,7 +21,7 @@
 	},
 	"definition": {
 		"id": "basic-gold",
-		"name": "基础文本鎏金",
+		"name": "Basic textGilded",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "gold",
@@ -29,19 +29,19 @@
 		"stylePresetId": "yellow-callout",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"gold",
-			"鎏金",
+			"Gilded",
 			"金色",
+			"鎏金",
 			"高级",
 			"luxury",
 			"basic-gold",
-			"基础文本鎏金",
+			"Basic textGilded",
 			"new-text"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-gold",
 			"packageId": "text-new-text-basic",
@@ -72,7 +72,7 @@
 	"template": {
 		"id": "basic-gold",
 		"type": "text",
-		"name": "基础文本鎏金",
+		"name": "Basic textGilded",
 		"content": "Default text",
 		"fontSize": 72,
 		"fontFamily": "Arial",

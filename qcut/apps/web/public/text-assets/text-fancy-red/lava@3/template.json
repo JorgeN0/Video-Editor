@@ -30,26 +30,27 @@
 	},
 	"definition": {
 		"id": "red-lava",
-		"name": "红色熔岩",
+		"name": "RedLava",
 		"category": "red",
 		"groupId": "fancy",
 		"variantId": "lava",
-		"content": "花字",
+		"content": "Fancy text",
 		"stylePresetId": "red-label",
 		"keywords": [
 			"red",
-			"红色",
-			"花字",
+			"Red",
+			"Fancy text",
 			"lava",
-			"熔岩",
+			"Lava",
+			"红色",
 			"火焰",
+			"熔岩",
 			"hot",
 			"red-lava",
-			"红色熔岩",
+			"RedLava",
 			"fancy"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-fancy-red-lava",
 			"packageId": "text-fancy-red",
@@ -75,14 +76,46 @@
 			"glowBlur": 20,
 			"width": 780,
 			"height": 230,
-			"animationType": "scale"
+			"textAnimations": {
+				"schemaVersion": 1,
+				"entrance": {
+					"sourcePreset": {
+						"id": "scale-up",
+						"version": 1
+					},
+					"timing": {
+						"duration": 0.55,
+						"delay": 0,
+						"easing": {
+							"type": "cubicBezier",
+							"x1": 0.25,
+							"y1": 0.46,
+							"x2": 0.45,
+							"y2": 0.94
+						}
+					},
+					"sequence": {
+						"unit": "all",
+						"order": "forward",
+						"staggerRatio": 0,
+						"seed": 831810951
+					},
+					"target": "textAndBackground",
+					"effect": {
+						"kind": "scale",
+						"hiddenScale": 0.5,
+						"overshoot": 0,
+						"fade": true
+					}
+				}
+			}
 		}
 	},
 	"template": {
 		"id": "red-lava",
 		"type": "text",
-		"name": "红色熔岩",
-		"content": "花字",
+		"name": "RedLava",
+		"content": "Fancy text",
 		"fontSize": 76,
 		"fontFamily": "Arial",
 		"color": "#fef3c7",
@@ -115,13 +148,46 @@
 		"glowOpacity": 0.85,
 		"glowBlur": 20,
 		"curve": 0,
-		"animationType": "scale",
+		"animationType": "none",
 		"animationDuration": 0.6,
 		"animationDelay": 0,
 		"blendMode": "normal",
 		"duration": 5,
 		"startTime": 0,
 		"trimStart": 0,
-		"trimEnd": 0
+		"trimEnd": 0,
+		"textAnimations": {
+			"schemaVersion": 1,
+			"entrance": {
+				"sourcePreset": {
+					"id": "scale-up",
+					"version": 1
+				},
+				"timing": {
+					"duration": 0.55,
+					"delay": 0,
+					"easing": {
+						"type": "cubicBezier",
+						"x1": 0.25,
+						"y1": 0.46,
+						"x2": 0.45,
+						"y2": 0.94
+					}
+				},
+				"sequence": {
+					"unit": "all",
+					"order": "forward",
+					"staggerRatio": 0,
+					"seed": 831810951
+				},
+				"target": "textAndBackground",
+				"effect": {
+					"kind": "scale",
+					"hiddenScale": 0.5,
+					"overshoot": 0,
+					"fade": true
+				}
+			}
+		}
 	}
 }

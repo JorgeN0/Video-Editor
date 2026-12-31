@@ -185,7 +185,7 @@ describe("independent canvas effects", () => {
 		independentFrame.mockResolvedValueOnce(new Uint8Array(2));
 		await expect(
 			applyIndependentCanvasEffects({ context, currentTime: 1.25 })
-		).rejects.toThrow("尺寸");
+		).rejects.toThrow("wrong size");
 		independentFrame.mockImplementationOnce(async () => {
 			controller.abort();
 			return new Uint8Array(4);
@@ -200,6 +200,6 @@ describe("independent canvas effects", () => {
 		vi.stubGlobal("electronAPI", undefined);
 		await expect(
 			applyIndependentCanvasEffects({ context, currentTime: 1.25 })
-		).rejects.toThrow("桌面版");
+		).rejects.toThrow("desktop app");
 	});
 });

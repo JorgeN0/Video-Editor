@@ -443,7 +443,7 @@ async function setAdjustment({
 	label: string;
 	value: number;
 }) {
-	const input = page.getByLabel(`${label}数值`, { exact: true });
+	const input = page.getByLabel(`${label} value`, { exact: true });
 	await input.fill(String(value));
 	await input.press("Tab");
 }
@@ -493,16 +493,20 @@ test.describe("Jianying binary portrait adjustment", () => {
 		await addImportedPortraitToTimeline({ page });
 
 		const properties = page.getByTestId("media-properties");
-		await properties
-			.getByRole("tab", { name: "美颜美体", exact: true })
-			.click();
+		await properties.getByRole("tab", { name: "Retouch", exact: true }).click();
 		const panel = page.getByTestId("jianying-portrait-adjustments");
 		await expect(panel).toBeVisible();
 		await expect(
 			page.getByTestId("jianying-portrait-runtime-status")
 		).toContainText("就绪", { timeout: 30_000 });
 
-		const labels = ["皮肤管理", "脸型", "五官精修", "美妆", "手动精修"];
+		const labels = [
+			"Skin care",
+			"Face shape",
+			"Facial features",
+			"Makeup",
+			"Manual retouch",
+		];
 		for (const label of labels) {
 			await expect(
 				panel.getByRole("button", { name: label, exact: true })
@@ -513,18 +517,18 @@ test.describe("Jianying binary portrait adjustment", () => {
 			animations: "disabled",
 		});
 
-		await openPortraitGroup({ panel, label: "皮肤管理" });
-		await openPortraitGroup({ panel, label: "五官精修" });
+		await openPortraitGroup({ panel, label: "Skin care" });
+		await openPortraitGroup({ panel, label: "Facial features" });
 		await expect(page.getByTestId("portrait-section-skin")).toBeVisible();
 		await expect(page.getByTestId("portrait-section-features")).toBeVisible();
 
-		await panel.getByRole("button", { name: "皮肤管理", exact: true }).click();
+		await panel.getByRole("button", { name: "Skin care", exact: true }).click();
 		await expect(
-			panel.getByRole("button", { name: "皮肤管理", exact: true })
+			panel.getByRole("button", { name: "Skin care", exact: true })
 		).toHaveAttribute("aria-expanded", "false");
 		await expect(page.getByTestId("portrait-section-skin")).not.toBeVisible();
 		await expect(
-			panel.getByRole("button", { name: "五官精修", exact: true })
+			panel.getByRole("button", { name: "Facial features", exact: true })
 		).toHaveAttribute("aria-expanded", "true");
 		await page.screenshot({
 			path: path.join(outputDirectory, "01b-independent-expanded-group.png"),
@@ -545,9 +549,7 @@ test.describe("Jianying binary portrait adjustment", () => {
 
 		const properties = page.getByTestId("media-properties");
 		await expect(properties).toBeVisible();
-		await properties
-			.getByRole("tab", { name: "美颜美体", exact: true })
-			.click();
+		await properties.getByRole("tab", { name: "Retouch", exact: true }).click();
 		const panel = page.getByTestId("jianying-portrait-adjustments");
 		await expect(panel).toBeVisible();
 		await expect(
@@ -558,9 +560,19 @@ test.describe("Jianying binary portrait adjustment", () => {
 			animations: "disabled",
 		});
 
-		await panel.getByRole("switch", { name: "启用原版美颜美体" }).click();
-		await panel.getByRole("tab", { name: "美颜", exact: true }).click();
-		for (const label of ["皮肤管理", "脸型", "五官精修", "美妆", "手动精修"]) {
+		await panel
+			.getByRole("switch", {
+				name: "Enable original face retouch and body shaping",
+			})
+			.click();
+		await panel.getByRole("tab", { name: "Face retouch", exact: true }).click();
+		for (const label of [
+			"Skin care",
+			"Face shape",
+			"Facial features",
+			"Makeup",
+			"Manual retouch",
+		]) {
 			await expect(
 				panel.getByRole("button", { name: label, exact: true })
 			).toHaveAttribute("aria-expanded", "false");
@@ -569,7 +581,7 @@ test.describe("Jianying binary portrait adjustment", () => {
 			path: path.join(outputDirectory, "01a-collapsible-groups.png"),
 			animations: "disabled",
 		});
-		await openPortraitGroup({ panel, label: "皮肤管理" });
+		await openPortraitGroup({ panel, label: "Skin care" });
 		await expect(page.getByTestId("portrait-section-skin")).toBeVisible();
 		await setAdjustment({ page, label: "磨皮", value: 65 });
 		await setAdjustment({ page, label: "肤色", value: 1 });
@@ -591,7 +603,7 @@ test.describe("Jianying binary portrait adjustment", () => {
 			path: path.join(outputDirectory, "02-skin-tone-live-preview.png"),
 			animations: "disabled",
 		});
-		await openPortraitGroup({ panel, label: "脸型" });
+		await openPortraitGroup({ panel, label: "Face shape" });
 		await expect(page.getByTestId("portrait-section-face-shape")).toBeVisible();
 		await setAdjustment({ page, label: "瘦脸", value: 1 });
 		await expect
@@ -612,7 +624,7 @@ test.describe("Jianying binary portrait adjustment", () => {
 			animations: "disabled",
 		});
 
-		await openPortraitGroup({ panel, label: "五官精修" });
+		await openPortraitGroup({ panel, label: "Facial features" });
 		await expect(page.getByTestId("portrait-section-features")).toBeVisible();
 		await setAdjustment({ page, label: "大眼", value: 100 });
 		await selectFeatureCategory({ page, name: "鼻子" });
@@ -642,12 +654,12 @@ test.describe("Jianying binary portrait adjustment", () => {
 			animations: "disabled",
 		});
 
-		await openPortraitGroup({ panel, label: "美妆" });
+		await openPortraitGroup({ panel, label: "Makeup" });
 		await expect(page.getByTestId("portrait-section-makeup")).toBeVisible();
 		await page.getByRole("button", { name: "口红", exact: true }).click();
 		await page.getByRole("button", { name: "柔和粉", exact: true }).click();
 		await page.getByRole("button", { name: "美瞳", exact: true }).click();
-		await page.getByRole("button", { name: "原生", exact: true }).click();
+		await page.getByRole("button", { name: "Native", exact: true }).click();
 		const makeupHash = await waitForCanvasChange({
 			page,
 			previousHash: featureHash.hash,
@@ -657,21 +669,25 @@ test.describe("Jianying binary portrait adjustment", () => {
 			animations: "disabled",
 		});
 
-		await panel.getByRole("tab", { name: "美颜预设", exact: true }).click();
+		await panel
+			.getByRole("tab", { name: "Face retouch presets", exact: true })
+			.click();
 		await page.getByLabel("美颜预设名称").fill("E2E 五官预设");
 		await page.getByRole("button", { name: "保存美颜预设" }).click();
 		await expect(
-			page.getByRole("combobox", { name: "美颜预设", exact: true })
+			page.getByRole("combobox", { name: "Face retouch presets", exact: true })
 		).toContainText("E2E 五官预设");
-		await panel.getByRole("tab", { name: "美颜", exact: true }).click();
-		await openPortraitGroup({ panel, label: "五官精修" });
+		await panel.getByRole("tab", { name: "Face retouch", exact: true }).click();
+		await openPortraitGroup({ panel, label: "Facial features" });
 		await selectFeatureCategory({ page, name: "精修" });
 		await setAdjustment({ page, label: "亮眼", value: 0 });
-		await panel.getByRole("tab", { name: "美颜预设", exact: true }).click();
+		await panel
+			.getByRole("tab", { name: "Face retouch presets", exact: true })
+			.click();
 		await page.getByRole("button", { name: "应用美颜预设" }).click();
 		await waitForCanvasHash({ page, expectedHash: makeupHash.hash });
 
-		await panel.getByRole("tab", { name: "美体", exact: true }).click();
+		await panel.getByRole("tab", { name: "Body shaping", exact: true }).click();
 		await expect(page.getByTestId("portrait-section-body")).toBeVisible();
 		await setAdjustment({ page, label: "天鹅颈", value: 100 });
 		const swanNeckHash = await waitForCanvasChange({
@@ -683,7 +699,7 @@ test.describe("Jianying binary portrait adjustment", () => {
 			animations: "disabled",
 		});
 		await setAdjustment({ page, label: "小头", value: 70 });
-		await setAdjustment({ page, label: "瘦身", value: 80 });
+		await setAdjustment({ page, label: "Slim body", value: 80 });
 		await setAdjustment({ page, label: "瘦腰", value: 80 });
 		await setAdjustment({ page, label: "长腿", value: 70 });
 		const bodyHash = await waitForCanvasChange({
@@ -793,17 +809,19 @@ test.describe("Jianying binary portrait adjustment", () => {
 		const clip = await addImportedPortraitToTimeline({ page });
 
 		const properties = page.getByTestId("media-properties");
-		await properties
-			.getByRole("tab", { name: "美颜美体", exact: true })
-			.click();
+		await properties.getByRole("tab", { name: "Retouch", exact: true }).click();
 		const panel = page.getByTestId("jianying-portrait-adjustments");
 		await expect(panel).toBeVisible();
 		await expect(
 			page.getByTestId("jianying-portrait-runtime-status")
 		).toContainText("就绪", { timeout: 30_000 });
-		await panel.getByRole("switch", { name: "启用原版美颜美体" }).click();
-		await panel.getByRole("tab", { name: "美颜", exact: true }).click();
-		await openPortraitGroup({ panel, label: "皮肤管理" });
+		await panel
+			.getByRole("switch", {
+				name: "Enable original face retouch and body shaping",
+			})
+			.click();
+		await panel.getByRole("tab", { name: "Face retouch", exact: true }).click();
+		await openPortraitGroup({ panel, label: "Skin care" });
 		await expect(page.getByTestId("portrait-section-skin")).toBeVisible();
 		await expect
 			.poll(async () => (await canvasHalfHashes({ page })).visible, {
@@ -859,22 +877,24 @@ test.describe("Jianying binary portrait adjustment", () => {
 		const clip = await addImportedPortraitToTimeline({ page });
 
 		const properties = page.getByTestId("media-properties");
-		await properties
-			.getByRole("tab", { name: "美颜美体", exact: true })
-			.click();
+		await properties.getByRole("tab", { name: "Retouch", exact: true }).click();
 		const panel = page.getByTestId("jianying-portrait-adjustments");
 		await expect(panel).toBeVisible();
 		await expect(
 			page.getByTestId("jianying-portrait-runtime-status")
 		).toContainText("就绪", { timeout: 30_000 });
-		await panel.getByRole("switch", { name: "启用原版美颜美体" }).click();
+		await panel
+			.getByRole("switch", {
+				name: "Enable original face retouch and body shaping",
+			})
+			.click();
 		await expect
 			.poll(async () => (await canvasHalfHashes({ page })).visible, {
 				timeout: 30_000,
 			})
 			.toBeGreaterThan(10_000);
 
-		await page.getByRole("button", { name: "识别", exact: true }).click();
+		await page.getByRole("button", { name: "Detect", exact: true }).click();
 		const overlay = page.getByTestId("portrait-face-overlay");
 		await expect(overlay).toBeVisible({ timeout: 30_000 });
 		await expect(overlay.getByRole("button")).toHaveCount(2);
@@ -921,7 +941,7 @@ test.describe("Jianying binary portrait adjustment", () => {
 			name: "人脸 1",
 			exact: true,
 		});
-		await openPortraitGroup({ panel, label: "脸型" });
+		await openPortraitGroup({ panel, label: "Face shape" });
 		await setAdjustment({ page, label: "瘦脸", value: 1 });
 		await expect
 			.poll(async () => (await canvasHash({ page })).opaque, {
@@ -954,7 +974,7 @@ test.describe("Jianying binary portrait adjustment", () => {
 			animations: "disabled",
 		});
 
-		await openPortraitGroup({ panel, label: "美妆" });
+		await openPortraitGroup({ panel, label: "Makeup" });
 		await page.getByRole("button", { name: "口红", exact: true }).click();
 		await page.getByRole("button", { name: "柔和粉", exact: true }).click();
 		await waitForCanvasChange({
@@ -989,7 +1009,7 @@ test.describe("Jianying binary portrait adjustment", () => {
 		expect(selectedChangedPixels).toBeGreaterThan(otherChangedPixels);
 
 		const makeupHash = await canvasHash({ page });
-		await openPortraitGroup({ panel, label: "脸型" });
+		await openPortraitGroup({ panel, label: "Face shape" });
 		await setAdjustment({ page, label: "瘦脸", value: 90 });
 		await waitForPortraitCanvasChange({
 			page,
@@ -1012,7 +1032,7 @@ test.describe("Jianying binary portrait adjustment", () => {
 		if (!selectedPersonBindingId) {
 			throw new Error("Selected project person binding was not persisted");
 		}
-		await page.getByRole("button", { name: "识别", exact: true }).click();
+		await page.getByRole("button", { name: "Detect", exact: true }).click();
 		await expect(overlay.getByRole("button")).toHaveCount(2);
 		const rematchedFace = overlay.locator(
 			`[data-person-binding-id="${selectedPersonBindingId}"]`
@@ -1038,9 +1058,9 @@ test.describe("Jianying binary portrait adjustment", () => {
 			animations: "disabled",
 		});
 
-		await panel.getByRole("tab", { name: "美体", exact: true }).click();
+		await panel.getByRole("tab", { name: "Body shaping", exact: true }).click();
 		await expect(page.getByTestId("portrait-body-scope")).toContainText(
-			"全部人物"
+			"All people"
 		);
 		const beforeBodyHash = await canvasHash({ page });
 		await setAdjustment({ page, label: "瘦腰", value: 70 });

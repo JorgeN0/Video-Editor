@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "@/lib/i18n";
 import { Heart } from "lucide-react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { hasStickerAsset } from "@/lib/assets/qcut-asset-manifest";
@@ -17,6 +18,7 @@ export function StickersFavorites({
 	onDownload,
 	onSelect,
 }: StickersFavoritesProps) {
+	const { locale } = useTranslation();
 	const favorites = useAssetLibraryStore((state) => state.favorites);
 	const stickerIds = Object.keys(favorites)
 		.filter((identity) => identity.startsWith("sticker:"))
@@ -55,7 +57,11 @@ export function StickersFavorites({
 						<StickerItem
 							key={iconId}
 							icon={icon}
-							name={catalogItem?.localizedName ?? icon}
+							name={
+								(locale === "zh"
+									? catalogItem?.localizedName
+									: catalogItem?.name) ?? icon
+							}
 							collection={collection}
 							layout="catalog"
 							onDownload={onDownload}

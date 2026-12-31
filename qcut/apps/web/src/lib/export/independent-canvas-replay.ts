@@ -85,7 +85,9 @@ export async function replayCanvasHistory({
 		desynchronized: false,
 	});
 	if (!ctx || !("getImageData" in ctx))
-		throw new Error("无法创建独立特效的历史帧画布。");
+		throw new Error(
+			"Could not create a history frame canvas for the standalone effect."
+		);
 	const sequentialVideo = context.sequentialVideo
 		? new (
 				await import("./export-sequential-video-source")

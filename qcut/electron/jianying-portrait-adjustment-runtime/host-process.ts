@@ -228,14 +228,16 @@ export async function startJianyingPortraitHostProcess(
 		stderrTail = `${stderrTail}${chunk}`.slice(-STDERR_TAIL_LIMIT);
 	});
 	child.on("error", (cause) => {
-		failHost({ message: `剪映美颜美体宿主启动失败: ${cause.message}` });
+		failHost({
+			message: `The JianYing face retouch and body shaping host failed to start: ${cause.message}`,
+		});
 	});
 	child.on("exit", (code, signal) => {
 		exited = true;
 		resolveExit?.();
 		if (isDisposed) return;
 		failHost({
-			message: `剪映美颜美体宿主意外退出 (${signal ?? code ?? "unknown"})`,
+			message: `The JianYing face retouch and body shaping host exited unexpectedly (${signal ?? code ?? "unknown"})`,
 		});
 	});
 
@@ -259,12 +261,19 @@ export async function startJianyingPortraitHostProcess(
 			return;
 		}
 		render.reject(
-			new Error(fields.slice(3).join("\t") || "剪映美颜美体渲染失败")
+			new Error(
+				fields.slice(3).join("\t") ||
+					"JianYing face retouch and body shaping rendering failed"
+			)
 		);
 	});
 
 	const readyTimeout = setTimeout(() => {
-		ready.reject(new Error("剪映美颜美体宿主初始化超时"));
+		ready.reject(
+			new Error(
+				"JianYing face retouch and body shaping host initialization timed out"
+			)
+		);
 		child.kill();
 	}, HOST_READY_TIMEOUT_MS);
 	try {
@@ -293,10 +302,14 @@ export async function startJianyingPortraitHostProcess(
 		timeoutMessage: string;
 	}) => {
 		if (isDisposed || exited || !child.stdin.writable) {
-			throw new Error("剪映美颜美体宿主不可用");
+			throw new Error(
+				"The JianYing face retouch and body shaping host is unavailable"
+			);
 		}
 		if (pending.has(requestId)) {
-			throw new Error("剪映美颜美体请求 ID 重复");
+			throw new Error(
+				"Duplicate JianYing face retouch and body shaping request ID"
+			);
 		}
 		return new Promise<string>((resolve, reject) => {
 			const timeout = setTimeout(() => {
@@ -322,26 +335,33 @@ export async function startJianyingPortraitHostProcess(
 			submit({
 				requestId: command.requestId,
 				encoded: encodeJianyingPortraitHostDetectCommand(command),
-				timeoutMessage: "剪映美颜美体人脸检测超时",
+				timeoutMessage:
+					"JianYing face retouch and body shaping face detection timed out",
 			}),
 		render: async (command) => {
 			await submit({
 				requestId: command.requestId,
 				encoded: encodeJianyingPortraitHostRenderCommand(command),
-				timeoutMessage: "剪映美颜美体单帧渲染超时",
+				timeoutMessage:
+					"JianYing face retouch and body shaping single-frame rendering timed out",
 			});
 		},
 		stroke: async (command) => {
 			await submit({
 				requestId: command.requestId,
 				encoded: encodeJianyingPortraitHostStrokeCommand(command),
-				timeoutMessage: "剪映手动美颜笔画处理超时",
+				timeoutMessage:
+					"JianYing manual face retouch stroke processing timed out",
 			});
 		},
 		dispose: async () => {
 			if (isDisposed) return exitPromise;
 			isDisposed = true;
-			rejectPending({ error: new Error("剪映美颜美体宿主已关闭") });
+			rejectPending({
+				error: new Error(
+					"The JianYing face retouch and body shaping host has closed"
+				),
+			});
 			if (!exited && child.stdin.writable) child.stdin.end("exit\n");
 			const terminate = setTimeout(() => child.kill(), 1000);
 			const forceKill = setTimeout(() => child.kill("SIGKILL"), 3000);

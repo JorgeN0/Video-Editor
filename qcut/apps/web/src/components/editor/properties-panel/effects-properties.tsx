@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { useCallback } from "react";
 import { useEffectsStore } from "@/stores/ai/effects-store";
 import { Slider } from "@/components/ui/slider";
@@ -99,25 +100,25 @@ const PARAMETER_LABELS: Partial<Record<keyof EffectParameters, string>> = {
 
 /** Chinese labels for the package slider keys Jianying effects declare. */
 const JIANYING_ADJUST_LABELS: Record<string, string> = {
-	effects_adjust_speed: "速度",
-	effects_adjust_intensity: "强度",
-	effects_adjust_luminance: "亮度",
-	effects_adjust_blur: "模糊",
-	effects_adjust_background_animation: "背景动画",
-	effects_adjust_filter: "滤镜",
-	effects_adjust_size: "大小",
-	effects_adjust_color: "颜色",
-	effects_adjust_range: "范围",
-	effects_adjust_distortion: "扭曲",
-	effects_adjust_number: "数量",
-	effects_adjust_rotate: "旋转",
-	effects_adjust_texture: "纹理",
-	effects_adjust_noise: "噪点",
-	effects_adjust_sharpen: "锐化",
-	effects_adjust_horizontal_shift: "水平偏移",
-	effects_adjust_vertical_shift: "垂直偏移",
-	effects_adjust_horizontal_chromatic: "水平色散",
-	effects_adjust_vertical_chromatic: "垂直色散",
+	effects_adjust_speed: "Speed",
+	effects_adjust_intensity: "Intensity",
+	effects_adjust_luminance: "Brightness",
+	effects_adjust_blur: "Blur",
+	effects_adjust_background_animation: "Background animation",
+	effects_adjust_filter: "Filters",
+	effects_adjust_size: "Size",
+	effects_adjust_color: "Color",
+	effects_adjust_range: "Range",
+	effects_adjust_distortion: "Distortion",
+	effects_adjust_number: "Amount",
+	effects_adjust_rotate: "Rotation",
+	effects_adjust_texture: "Texture",
+	effects_adjust_noise: "Noise",
+	effects_adjust_sharpen: "Sharpen",
+	effects_adjust_horizontal_shift: "Horizontal offset",
+	effects_adjust_vertical_shift: "Vertical offset",
+	effects_adjust_horizontal_chromatic: "Horizontal chromatic aberration",
+	effects_adjust_vertical_chromatic: "Vertical chromatic aberration",
 };
 
 function jianyingAdjustLabel(key: string): string {
@@ -129,6 +130,7 @@ interface EffectsPropertiesProps {
 }
 
 export function EffectsProperties({ elementId }: EffectsPropertiesProps) {
+	const showName = usePresetName();
 	const {
 		updateEffectParameters,
 		updateEffectAdjustValue,
@@ -371,20 +373,20 @@ export function EffectsProperties({ elementId }: EffectsPropertiesProps) {
 	return (
 		<div className="space-y-4">
 			{effects.map((effect) => (
-				<PropertyGroup key={effect.id} title={effect.name}>
+				<PropertyGroup key={effect.id} title={showName(effect.name)}>
 					{/* Effect Controls */}
 					<div className="flex items-center justify-between mb-4">
 						<Switch
 							checked={effect.enabled}
 							onCheckedChange={() => toggleEffect(elementId, effect.id)}
-							aria-label={`Toggle ${effect.name} effect`}
+							aria-label={`Toggle ${showName(effect.name)} effect`}
 						/>
 						<div className="flex gap-2">
 							<Button
 								type="button"
 								variant="text"
 								size="icon"
-								aria-label={`Duplicate ${effect.name} effect`}
+								aria-label={`Duplicate ${showName(effect.name)} effect`}
 								onClick={() => duplicateEffect(elementId, effect.id)}
 							>
 								<Copy
@@ -397,7 +399,7 @@ export function EffectsProperties({ elementId }: EffectsPropertiesProps) {
 								type="button"
 								variant="text"
 								size="icon"
-								aria-label={`Remove ${effect.name} effect`}
+								aria-label={`Remove ${showName(effect.name)} effect`}
 								onClick={() => removeEffect(elementId, effect.id)}
 							>
 								<Trash2

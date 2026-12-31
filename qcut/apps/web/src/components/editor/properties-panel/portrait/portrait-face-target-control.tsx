@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import {
 	Select,
 	SelectContent,
@@ -38,6 +39,7 @@ export function PortraitFaceTargetControl({
 	onDetect: () => void;
 }) {
 	const isZh = locale === "zh";
+	const showName = usePresetName();
 	const value =
 		scope.mode === "all" ? "all" : `person-${scope.personBindingId}`;
 	const configuredBindingIds = new Set(
@@ -73,23 +75,23 @@ export function PortraitFaceTargetControl({
 				>
 					<SelectTrigger
 						className="h-8 w-full text-xs"
-						aria-label={isZh ? "人脸选择" : "Face target"}
+						aria-label={isZh ? "Face selection" : "Face target"}
 					>
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
 						<SelectItem value="all">
-							{isZh ? "全部人脸" : "All faces"}
+							{isZh ? "All faces" : "All faces"}
 						</SelectItem>
 						{detected.map((face, index) => (
 							<SelectItem
 								key={face.personBindingId}
 								value={`person-${face.personBindingId}`}
 							>
-								{`${isZh ? "人脸" : "Face"} ${index + 1}`}
+								{`${isZh ? "Face" : "Face"} ${index + 1}`}
 								{index >= appliedLimit
 									? isZh
-										? "（不生效）"
+										? "(no effect)"
 										: " (inert)"
 									: ""}
 								{configuredBindingIds.has(face.personBindingId) ? " ●" : ""}
@@ -102,18 +104,22 @@ export function PortraitFaceTargetControl({
 					className="h-8 shrink-0 rounded border px-2 text-xs disabled:opacity-50"
 					onClick={onDetect}
 					disabled={disabled || detecting}
-					title={isZh ? "识别画面中的人脸" : "Detect faces in the frame"}
+					title={
+						isZh ? "Detect faces in the frame" : "Detect faces in the frame"
+					}
 				>
-					{detecting ? (isZh ? "识别中" : "…") : isZh ? "识别" : "Detect"}
+					{detecting ? (isZh ? "Detecting" : "…") : isZh ? "Detect" : "Detect"}
 				</button>
 			</div>
 			{detectionError ? (
-				<p className="text-[10px] text-muted-foreground">{detectionError}</p>
+				<p className="text-[10px] text-muted-foreground">
+					{showName(detectionError)}
+				</p>
 			) : null}
 			{detected.length > appliedLimit ? (
 				<p className="text-[10px] text-muted-foreground">
 					{isZh
-						? `本机运行时同时最多对 ${appliedLimit} 张人脸生效`
+						? `Maximum faces the local runtime can affect at once: ${appliedLimit}`
 						: `The runtime applies effects to at most ${appliedLimit} faces`}
 				</p>
 			) : null}

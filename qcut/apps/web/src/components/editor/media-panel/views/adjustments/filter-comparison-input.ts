@@ -20,7 +20,7 @@ export function comparisonTestImage(): ComparisonInput {
 			rgba[offset + 3] = 255;
 		}
 	}
-	return { name: "Offcut 测试图", width, height, rgba, resized: false };
+	return { name: "Offcut test image", width, height, rgba, resized: false };
 }
 
 export async function readComparisonImage({
@@ -35,12 +35,14 @@ export async function readComparisonImage({
 	if (
 		![maxEdge, maxPixels].every((value) => Number.isInteger(value) && value > 0)
 	)
-		throw new RangeError("图片处理尺寸限制必须为正整数。");
+		throw new RangeError(
+			"The image processing size limit must be a positive integer."
+		);
 	if (
 		!["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
 		file.size > 20 * 1024 * 1024
 	) {
-		throw new Error("请选择 20 MB 以内的 PNG、JPEG 或 WebP 图片。");
+		throw new Error("Choose a PNG, JPEG or WebP image of 20 MB or less.");
 	}
 	const bitmap = await createImageBitmap(file);
 	try {
@@ -49,7 +51,9 @@ export async function readComparisonImage({
 			!bitmap.height ||
 			bitmap.width * bitmap.height > 40_000_000
 		) {
-			throw new Error("图片尺寸无效或超过 4000 万像素。");
+			throw new Error(
+				"The image size is invalid or exceeds 40 million pixels."
+			);
 		}
 		const ratio = Math.min(
 			1,
@@ -69,13 +73,13 @@ export async function readComparisonImage({
 		canvas.width = width;
 		canvas.height = height;
 		const context = canvas.getContext("2d", { colorSpace: "srgb" });
-		if (!context) throw new Error("无法读取图片像素。");
+		if (!context) throw new Error("Could not read image pixels.");
 		context.drawImage(bitmap, 0, 0, width, height);
 		const rgba = new Uint8Array(context.getImageData(0, 0, width, height).data);
 		for (let i = 3; i < rgba.length; i += 4) {
 			if (rgba[i] !== 255)
 				throw new Error(
-					"本轮对照需要不透明图片，请选择 JPEG 或不含透明区域的图片。"
+					"This comparison needs an opaque image. Choose a JPEG or an image with no transparent areas."
 				);
 		}
 		return {

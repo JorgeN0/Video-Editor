@@ -236,7 +236,7 @@ describe("composition playback bitmap reader", () => {
 	});
 
 	it("refuses a budget smaller than one frame", () => {
-		expect(() => fixture({ capacity: 0.5 })).toThrow("缓存容量");
+		expect(() => fixture({ capacity: 0.5 })).toThrow("decode cache capacity");
 	});
 	it.each([
 		{ width: 0 },

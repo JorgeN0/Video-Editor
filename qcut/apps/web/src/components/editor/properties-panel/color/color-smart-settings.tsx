@@ -44,7 +44,8 @@ export function ColorSmartSettingsPanel({
 			},
 		});
 	const finishWithError = (error: unknown) => {
-		const message = error instanceof Error ? error.message : "色彩分析失败";
+		const message =
+			error instanceof Error ? error.message : "Color analysis failed";
 		onSettingsChange({
 			...settings,
 			smart: { ...settings.smart, status: "error", error: message },
@@ -52,7 +53,7 @@ export function ColorSmartSettingsPanel({
 		toast.error(message);
 	};
 	const currentStatistics = async () => {
-		if (!mediaItem) throw new Error("媒体源不可用");
+		if (!mediaItem) throw new Error("Media source unavailable");
 		return analyzeColorFrame({
 			imageData: await captureMediaColorFrame({ mediaItem, sourceTime }),
 		});
@@ -103,7 +104,7 @@ export function ColorSmartSettingsPanel({
 	};
 	return (
 		<ColorModuleSection
-			title="智能校正"
+			title="Smart correction"
 			enabled={settings.smart.enabled}
 			onEnabledChange={(enabled) =>
 				onSettingsChange({
@@ -138,8 +139,8 @@ export function ColorSmartSettingsPanel({
 						<LoaderCircle className="size-3.5 animate-spin" />
 					) : (
 						<WandSparkles className="size-3.5" />
-					)}
-					自动校色
+					)}{" "}
+					auto color correction
 				</Button>
 				<input
 					ref={referenceInput}
@@ -164,7 +165,7 @@ export function ColorSmartSettingsPanel({
 					}}
 				>
 					<ImagePlus className="size-3.5" />
-					参考图匹配
+					Match reference image
 				</Button>
 			</div>
 			{settings.smart.referenceName ? (
@@ -173,7 +174,7 @@ export function ColorSmartSettingsPanel({
 				</p>
 			) : null}
 			<ColorToggleRow
-				label="自动白平衡"
+				label="Auto white balance"
 				checked={settings.smart.autoWhiteBalance}
 				onCheckedChange={(autoWhiteBalance) =>
 					onSettingsChange({
@@ -183,7 +184,7 @@ export function ColorSmartSettingsPanel({
 				}
 			/>
 			<ColorToggleRow
-				label="自动影调"
+				label="Auto tone"
 				checked={settings.smart.autoTone}
 				onCheckedChange={(autoTone) =>
 					onSettingsChange({

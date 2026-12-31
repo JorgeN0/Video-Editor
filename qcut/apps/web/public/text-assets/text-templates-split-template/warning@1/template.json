@@ -15,33 +15,34 @@
 	},
 	"definition": {
 		"id": "split-template-warning",
-		"name": "分屏模板警示",
+		"name": "Split screen templatesWarning",
 		"category": "split-template",
 		"groupId": "templates",
 		"variantId": "warning",
-		"content": "方案 A",
+		"content": "Option A",
 		"stylePresetId": "yellow-callout",
 		"keywords": [
 			"split-template",
-			"分屏模板",
-			"对比",
-			"改版前",
-			"改版后",
-			"方案 A",
-			"方案 B",
+			"Split screen templates",
+			"Compare",
+			"Before redesign",
+			"After redesign",
+			"Option A",
+			"Option B",
 			"split",
+			"对比",
 			"分屏",
 			"前后",
 			"warning",
+			"Warning",
 			"警示",
 			"醒目",
 			"黄色",
 			"split-template-warning",
-			"分屏模板警示",
+			"Split screen templatesWarning",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-split-template-warning",
 			"packageId": "text-templates-split-template",
@@ -74,8 +75,8 @@
 	"template": {
 		"id": "split-template-warning",
 		"type": "text",
-		"name": "分屏模板警示",
-		"content": "方案 A",
+		"name": "Split screen templatesWarning",
+		"content": "Option A",
 		"fontSize": 68,
 		"fontFamily": "Arial",
 		"color": "#172554",
@@ -119,28 +120,28 @@
 	},
 	"templatePack": {
 		"id": "pack-split-template-warning",
-		"name": "分屏模板警示 pack",
+		"name": "Split screen templatesWarning pack",
 		"category": "split-template",
 		"copySlots": [
 			{
-				"defaultContent": "之前",
+				"defaultContent": "Before",
 				"elementIndex": 0,
 				"id": "left",
-				"label": "左侧文案"
+				"label": "Left text"
 			},
 			{
-				"defaultContent": "之后",
+				"defaultContent": "After",
 				"elementIndex": 1,
 				"id": "right",
-				"label": "右侧文案"
+				"label": "Right text"
 			}
 		],
 		"elements": [
 			{
 				"id": "split-template-warning",
 				"type": "text",
-				"name": "分屏模板警示 Left Label",
-				"content": "之前",
+				"name": "Split screen templatesWarning Left Label",
+				"content": "Before",
 				"fontSize": 68,
 				"fontFamily": "Arial",
 				"color": "#172554",
@@ -185,8 +186,8 @@
 			{
 				"id": "split-template-warning",
 				"type": "text",
-				"name": "分屏模板警示 Right Label",
-				"content": "之后",
+				"name": "Split screen templatesWarning Right Label",
+				"content": "After",
 				"fontSize": 68,
 				"fontFamily": "Arial",
 				"color": "#38bdf8",
@@ -231,7 +232,7 @@
 			{
 				"id": "split-template-warning",
 				"type": "text",
-				"name": "分屏模板警示 Center Divider",
+				"name": "Split screen templatesWarning Center Divider",
 				"content": "VS",
 				"fontSize": 52,
 				"fontFamily": "Arial",

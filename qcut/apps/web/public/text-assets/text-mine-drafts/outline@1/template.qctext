@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15760,
-			"checksumSha256": "e2e36c86899c7c1d65ec9b708c2364b1172a69b1e2d18f6913427e1a3d09283c",
+			"byteSize": 13782,
+			"checksumSha256": "f6dfea3b75e3a369979a8f803431d88d8b5ac51bee8b2258ecfa94e229af78cc",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/outline@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2196,
-			"checksumSha256": "ab7a56da43a719383a4c1e7feb1e59fe9dbe99636b508481062f36617636a7b6",
+			"byteSize": 2184,
+			"checksumSha256": "9feb2ec1f5401fe736d6f5f1fcc6254982baba1c2d899d8a75cb35bb20695bd1",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "drafts-outline",
-			"name": "草稿描边",
+			"name": "DraftOutline",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "outline",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"outline",
+				"Outline",
 				"描边",
 				"轮廓",
 				"stroke",
 				"drafts-outline",
-				"草稿描边",
+				"DraftOutline",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-outline",
 				"packageId": "text-mine-drafts",
@@ -90,8 +90,8 @@
 		"template": {
 			"id": "drafts-outline",
 			"type": "text",
-			"name": "草稿描边",
-			"content": "草稿",
+			"name": "DraftOutline",
+			"content": "Draft",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#e7e5e4",

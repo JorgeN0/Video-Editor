@@ -248,9 +248,12 @@ describe("TransitionsView", () => {
 	it("filters cards by search query", () => {
 		render(<TransitionsView />);
 
-		fireEvent.change(screen.getByRole("textbox", { name: "搜索转场" }), {
-			target: { value: "bright" },
-		});
+		fireEvent.change(
+			screen.getByRole("textbox", { name: "Search transitions" }),
+			{
+				target: { value: "bright" },
+			}
+		);
 
 		expect(
 			screen.getByTestId("transition-card-fade-to-white")
@@ -263,7 +266,7 @@ describe("TransitionsView", () => {
 	it("switches categories", () => {
 		render(<TransitionsView />);
 
-		selectCategory({ name: "模糊" });
+		selectCategory({ name: "Blur" });
 
 		expect(
 			screen.getByTestId("transition-card-soft-zoom-blur")
@@ -278,9 +281,9 @@ describe("TransitionsView", () => {
 		previewFixtures.realPresetIds.add("lab-page-curl");
 		render(<TransitionsView />);
 
-		selectCategory({ name: "转场实验室" });
+		selectCategory({ name: "Transition Lab" });
 
-		expect(screen.getByText("649 个转场")).toBeVisible();
+		expect(screen.getByText("Transitions: 649")).toBeVisible();
 		expect(screen.getByTestId("transition-card-lab-page-curl")).toBeVisible();
 		expect(
 			screen.getByTestId("transition-lab-canvas-lab-page-curl")
@@ -290,10 +293,13 @@ describe("TransitionsView", () => {
 	it("applies a Transition Lab recipe through the normal timeline contract", () => {
 		selectAdjacentClips();
 		render(<TransitionsView />);
-		fireEvent.change(screen.getByRole("textbox", { name: "搜索转场" }), {
-			target: { value: "cube" },
-		});
-		selectCategory({ name: "转场实验室" });
+		fireEvent.change(
+			screen.getByRole("textbox", { name: "Search transitions" }),
+			{
+				target: { value: "cube" },
+			}
+		);
+		selectCategory({ name: "Transition Lab" });
 		fireEvent.doubleClick(
 			screen.getByTestId("transition-card-lab-cube-rotate")
 		);
@@ -315,23 +321,23 @@ describe("TransitionsView", () => {
 		render(<TransitionsView />);
 
 		for (const [category, presetId, expectedCount] of [
-			["叠化", "filmic-dissolve", 20],
-			["自然", "sunrise-fade", 20],
-			["幻灯片", "album-slide-left", 29],
-			["分割", "split-signal", 28],
-			["模糊", "horizontal-smear", 22],
-			["运镜", "crash-zoom", 29],
-			["拍摄", "exposure-pop", 20],
-			["扭曲", "digital-twist", 20],
-			["光效", "prism-flare", 22],
-			["故障", "data-mosh", 21],
-			["综艺", "sticker-swipe", 20],
-			["MG 动画", "kinetic-jump", 25],
-			["互动 emoji", "love-flash", 20],
+			["Dissolve", "filmic-dissolve", 20],
+			["Nature", "sunrise-fade", 20],
+			["Slideshow", "album-slide-left", 29],
+			["Split", "split-signal", 28],
+			["Blur", "horizontal-smear", 22],
+			["Camera moves", "crash-zoom", 29],
+			["Shooting", "exposure-pop", 20],
+			["Distortion", "digital-twist", 20],
+			["Light effects", "prism-flare", 22],
+			["Glitch", "data-mosh", 21],
+			["Variety", "sticker-swipe", 20],
+			["MG animation", "kinetic-jump", 25],
+			["Interactive emoji", "love-flash", 20],
 		] as const) {
 			selectCategory({ name: category });
 			expect(screen.getByTestId(`transition-card-${presetId}`)).toBeVisible();
-			expect(screen.getByText(`${expectedCount} 个转场`)).toBeVisible();
+			expect(screen.getByText(`Transitions: ${expectedCount}`)).toBeVisible();
 		}
 	});
 
@@ -349,7 +355,7 @@ describe("TransitionsView", () => {
 				screen.queryByTestId("transition-card-jianying-local-3d-space")
 			).not.toBeInTheDocument();
 
-			selectCategory({ name: "转场实验室" });
+			selectCategory({ name: "Transition Lab" });
 
 			expect(
 				await screen.findByText(
@@ -359,19 +365,19 @@ describe("TransitionsView", () => {
 			expect(
 				screen.getByTestId("transition-card-jianying-local-3d-space")
 			).toBeVisible();
-			expect(screen.getByText("649 个转场")).toBeVisible();
+			expect(screen.getByText("Transitions: 649")).toBeVisible();
 			const sources = within(
-				screen.getByRole("tablist", { name: "转场实验室来源" })
+				screen.getByRole("tablist", { name: "Transition Lab source" })
 			);
-			expect(sources.getByRole("tab", { name: /全部\s+649/ })).toBeVisible();
+			expect(sources.getByRole("tab", { name: /All\s+649/ })).toBeVisible();
 			expect(
 				sources.getByRole("tab", { name: /Offcut Shader\s+6/ })
 			).toBeVisible();
 			expect(
-				sources.getByRole("tab", { name: /开源 Shader\s+123/ })
+				sources.getByRole("tab", { name: /Open-source shaders\s+123/ })
 			).toBeVisible();
 			expect(
-				sources.getByRole("tab", { name: /本机剪映\s+520/ })
+				sources.getByRole("tab", { name: /Local JianYing\s+520/ })
 			).toBeVisible();
 			expect(
 				screen.getByTestId("transition-card-lab-clean-dissolve")
@@ -389,25 +395,33 @@ describe("TransitionsView", () => {
 			await act(async () => {
 				render(<TransitionsView />);
 			});
-			fireEvent.change(screen.getByRole("textbox", { name: "搜索转场" }), {
-				target: { value: "heart" },
-			});
-			selectCategory({ name: "转场实验室" });
+			fireEvent.change(
+				screen.getByRole("textbox", { name: "Search transitions" }),
+				{
+					target: { value: "heart" },
+				}
+			);
+			selectCategory({ name: "Transition Lab" });
 			const sources = within(
-				screen.getByRole("tablist", { name: "转场实验室来源" })
+				screen.getByRole("tablist", { name: "Transition Lab source" })
 			);
 
-			fireEvent.click(sources.getByRole("tab", { name: /本机剪映\s+520/ }));
+			fireEvent.click(
+				sources.getByRole("tab", { name: /Local JianYing\s+520/ })
+			);
 			fireEvent.click(
 				within(screen.getByTestId("transition-lab-categories")).getByRole(
 					"button",
-					{ name: /幻灯片\s+40 个转场/ }
+					{ name: /Slideshow, transitions: 40/ }
 				)
 			);
-			fireEvent.change(screen.getByRole("textbox", { name: "搜索转场" }), {
-				target: { value: "" },
-			});
-			expect(screen.getByText("40 个转场")).toBeVisible();
+			fireEvent.change(
+				screen.getByRole("textbox", { name: "Search transitions" }),
+				{
+					target: { value: "" },
+				}
+			);
+			expect(screen.getByText("Transitions: 40")).toBeVisible();
 			expect(
 				screen.getByTestId("transition-card-jianying-local-heart")
 			).toBeVisible();
@@ -418,7 +432,7 @@ describe("TransitionsView", () => {
 			fireEvent.click(
 				within(
 					screen.getByTestId("transition-card-jianying-local-heart")
-				).getByRole("button", { name: "应用爱心" })
+				).getByRole("button", { name: "Apply Heart Mask" })
 			);
 			const transition = useTimelineStore
 				.getState()
@@ -442,20 +456,26 @@ describe("TransitionsView", () => {
 	it("shows the empty state when no presets match the search", () => {
 		render(<TransitionsView />);
 
-		fireEvent.change(screen.getByRole("textbox", { name: "搜索转场" }), {
-			target: { value: "zzzz-no-match" },
-		});
+		fireEvent.change(
+			screen.getByRole("textbox", { name: "Search transitions" }),
+			{
+				target: { value: "zzzz-no-match" },
+			}
+		);
 
-		expect(screen.getByText("没有符合条件的转场")).toBeInTheDocument();
-		expect(screen.getByText("0 个转场")).toBeInTheDocument();
+		expect(screen.getByText("No matching transitions")).toBeInTheDocument();
+		expect(screen.getByText("Transitions: 0")).toBeInTheDocument();
 	});
 
 	it("falls back selection to the first visible preset when filtered out", () => {
 		render(<TransitionsView />);
 
-		fireEvent.change(screen.getByRole("textbox", { name: "搜索转场" }), {
-			target: { value: "bright" },
-		});
+		fireEvent.change(
+			screen.getByRole("textbox", { name: "Search transitions" }),
+			{
+				target: { value: "bright" },
+			}
+		);
 
 		expect(screen.getByTestId("transition-card-fade-to-white")).toHaveAttribute(
 			"aria-pressed",
@@ -481,8 +501,10 @@ describe("TransitionsView", () => {
 	it("persists transition favorites in the shared asset library", () => {
 		render(<TransitionsView />);
 		const dissolve = screen.getByTestId("transition-card-dissolve");
-		fireEvent.click(within(dissolve).getByRole("button", { name: "收藏" }));
-		fireEvent.click(screen.getByText("收藏").closest("button")!);
+		fireEvent.click(
+			within(dissolve).getByRole("button", { name: "Favorites" })
+		);
+		fireEvent.click(screen.getByText("Favorites").closest("button")!);
 
 		expect(screen.getByTestId("transition-card-dissolve")).toBeInTheDocument();
 		expect(
@@ -502,14 +524,19 @@ describe("TransitionsView", () => {
 		);
 		vi.stubGlobal("fetch", mockFetch);
 		render(<TransitionsView />);
-		fireEvent.change(screen.getByRole("textbox", { name: "搜索转场" }), {
-			target: { value: "Speed Trail" },
-		});
+		fireEvent.change(
+			screen.getByRole("textbox", { name: "Search transitions" }),
+			{
+				target: { value: "Speed Trail" },
+			}
+		);
 
 		const card = screen.getByTestId("transition-card-speed-trail");
 		expect(card).toHaveAttribute("draggable", "false");
 		fireEvent.click(
-			within(card).getByRole("button", { name: "下载转场素材: 高速轨迹" })
+			within(card).getByRole("button", {
+				name: "Download transition assets: Speed Trail",
+			})
 		);
 
 		await waitFor(() => expect(card).toHaveAttribute("draggable", "true"));
@@ -527,9 +554,11 @@ describe("TransitionsView", () => {
 	it("disables the apply button without a valid selection", () => {
 		render(<TransitionsView />);
 
-		expect(screen.getByRole("button", { name: "应用所选转场" })).toBeDisabled();
 		expect(
-			screen.getByText("请选择两段相邻的视频片段来添加转场。")
+			screen.getByRole("button", { name: "Apply selected transition" })
+		).toBeDisabled();
+		expect(
+			screen.getByText("Select two adjacent video clips to add a transition.")
 		).toBeInTheDocument();
 	});
 
@@ -538,10 +567,12 @@ describe("TransitionsView", () => {
 		render(<TransitionsView />);
 
 		expect(
-			screen.getByText("可在 Clip A 与 Clip B 之间添加转场。")
+			screen.getByText("You can add a transition between Clip A and Clip B.")
 		).toBeInTheDocument();
 
-		fireEvent.click(screen.getByRole("button", { name: "应用所选转场" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Apply selected transition" })
+		);
 
 		const track = useTimelineStore
 			.getState()
@@ -556,7 +587,7 @@ describe("TransitionsView", () => {
 				easing: "linear",
 			}),
 		]);
-		expect(toast.success).toHaveBeenCalledWith("已应用叠化。");
+		expect(toast.success).toHaveBeenCalledWith("Applied Dissolve.");
 	});
 
 	it("disables transition application when either selected clip is an image", () => {
@@ -569,15 +600,21 @@ describe("TransitionsView", () => {
 		});
 		render(<TransitionsView />);
 
-		expect(screen.getByRole("button", { name: "应用所选转场" })).toBeDisabled();
-		expect(screen.getByText("转场需要两段视频片段。")).toBeInTheDocument();
+		expect(
+			screen.getByRole("button", { name: "Apply selected transition" })
+		).toBeDisabled();
+		expect(
+			screen.getByText("A transition requires two video clips.")
+		).toBeInTheDocument();
 	});
 
 	it("applies a preset from the card apply button", () => {
 		selectAdjacentClips();
 		render(<TransitionsView />);
 
-		fireEvent.click(screen.getByRole("button", { name: "应用黑场过渡" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Apply Fade Through Black" })
+		);
 
 		const track = useTimelineStore
 			.getState()
@@ -588,7 +625,7 @@ describe("TransitionsView", () => {
 				type: "fade-black",
 			}),
 		]);
-		expect(toast.success).toHaveBeenCalledWith("已应用黑场过渡。");
+		expect(toast.success).toHaveBeenCalledWith("Applied Fade Through Black.");
 	});
 
 	it("double-clicks a ready card to replace the transition at the seam", () => {
@@ -617,7 +654,9 @@ describe("TransitionsView", () => {
 
 		try {
 			render(<TransitionsView />);
-			fireEvent.click(screen.getByRole("button", { name: "应用所选转场" }));
+			fireEvent.click(
+				screen.getByRole("button", { name: "Apply selected transition" })
+			);
 
 			expect(addTransition).toHaveBeenCalledWith({
 				trackId: "track-1",
@@ -635,7 +674,7 @@ describe("TransitionsView", () => {
 				easing: "linear",
 			});
 			expect(toast.error).toHaveBeenCalledWith(
-				"这个剪辑点没有足够空间容纳转场。"
+				"There is not enough room at this cut for a transition."
 			);
 			expect(toast.success).not.toHaveBeenCalled();
 		} finally {

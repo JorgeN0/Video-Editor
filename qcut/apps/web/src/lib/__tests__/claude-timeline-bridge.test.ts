@@ -1013,7 +1013,7 @@ describe("setupClaudeTimelineBridge - add element", () => {
 		storeMocks.timelineStoreState.tracks = [
 			{
 				id: "adjustment-track",
-				name: "调整轨道",
+				name: "Adjustment track",
 				type: "adjustment",
 				elements: [],
 			},
@@ -1785,7 +1785,7 @@ describe("setupClaudeTimelineBridge - batch add elements", () => {
 	it("stores a bilingual caption's second line and its look", async () => {
 		storeMocks.timelineStoreState.tracks.push({
 			id: "track-duo",
-			name: "字幕",
+			name: "Captions",
 			type: "captions",
 			elements: [],
 		});

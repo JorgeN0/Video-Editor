@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16390,
-			"checksumSha256": "4d080dc09d92603bdb2962d4b700eb47944eddf92e624d1ebd3ff342cb66ebf5",
+			"byteSize": 14348,
+			"checksumSha256": "546a25e0c0581da77ee191b312b7d89dce73fd7c412301150e924d649fcad504",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-list-template/glow@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6310,
-			"checksumSha256": "ae67d97c5991ab5028c07c72959c5dd479084671bee85d379e5c00434fd718d4",
+			"byteSize": 6309,
+			"checksumSha256": "a632dcfd20de37d7ca8d0316b0d921bcb93096c09d0d940c58d1c263b07ec946",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,33 +50,35 @@
 		},
 		"definition": {
 			"id": "list-template-glow",
-			"name": "列表模板发光",
+			"name": "List templatesGlow",
 			"category": "list-template",
 			"groupId": "templates",
 			"variantId": "glow",
-			"content": "检查清单",
+			"content": "Checklist",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"list-template",
-				"列表模板",
-				"清单",
-				"第一步",
-				"三点总结",
-				"检查清单",
-				"方法列表",
+				"List templates",
+				"List",
+				"Step one",
+				"Three takeaways",
+				"Checklist",
+				"Method list",
 				"list",
+				"列表模板",
 				"步骤",
+				"清单",
 				"glow",
+				"Glow",
 				"发光",
 				"霓虹",
 				"夜景",
 				"neon",
 				"list-template-glow",
-				"列表模板发光",
+				"List templatesGlow",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-list-template-glow",
 				"packageId": "text-templates-list-template",
@@ -104,8 +106,8 @@
 		"template": {
 			"id": "list-template-glow",
 			"type": "text",
-			"name": "列表模板发光",
-			"content": "检查清单",
+			"name": "List templatesGlow",
+			"content": "Checklist",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#f0fdf4",
@@ -149,34 +151,34 @@
 		},
 		"templatePack": {
 			"id": "pack-list-template-glow",
-			"name": "列表模板发光 pack",
+			"name": "List templatesGlow pack",
 			"category": "list-template",
 			"copySlots": [
 				{
-					"defaultContent": "检查清单",
+					"defaultContent": "Checklist",
 					"elementIndex": 0,
 					"id": "title",
-					"label": "标题"
+					"label": "Title"
 				},
 				{
-					"defaultContent": "01 关键动作",
+					"defaultContent": "01 Key action",
 					"elementIndex": 1,
 					"id": "item-1",
-					"label": "条目 1"
+					"label": "Item 1"
 				},
 				{
-					"defaultContent": "02 避坑提醒",
+					"defaultContent": "02 Pitfall alert",
 					"elementIndex": 2,
 					"id": "item-2",
-					"label": "条目 2"
+					"label": "Item 2"
 				}
 			],
 			"elements": [
 				{
 					"id": "list-template-glow",
 					"type": "text",
-					"name": "列表模板发光 Header",
-					"content": "检查清单",
+					"name": "List templatesGlow Header",
+					"content": "Checklist",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#f0fdf4",
@@ -221,8 +223,8 @@
 				{
 					"id": "list-template-glow",
 					"type": "text",
-					"name": "列表模板发光 Item 1",
-					"content": "01 关键动作",
+					"name": "List templatesGlow Item 1",
+					"content": "01 Key action",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#f0fdf4",
@@ -267,8 +269,8 @@
 				{
 					"id": "list-template-glow",
 					"type": "text",
-					"name": "列表模板发光 Item 2",
-					"content": "02 避坑提醒",
+					"name": "List templatesGlow Item 2",
+					"content": "02 Pitfall alert",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#f0fdf4",

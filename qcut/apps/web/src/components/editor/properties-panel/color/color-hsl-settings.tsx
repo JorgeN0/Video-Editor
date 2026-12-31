@@ -41,7 +41,7 @@ export function ColorHslSettings({
 	const { settings, onSettingsChange } = bindings;
 	return (
 		<ColorModuleSection
-			title="HSL 二级调色"
+			title="HSL secondary grading"
 			enabled={settings.hsl.enabled}
 			onEnabledChange={(enabled) =>
 				onSettingsChange({

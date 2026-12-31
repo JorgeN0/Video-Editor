@@ -21,34 +21,35 @@
 	},
 	"definition": {
 		"id": "timeline-template-fire",
-		"name": "时间线模板火焰",
+		"name": "Timeline templatesFire",
 		"category": "timeline-template",
 		"groupId": "templates",
 		"variantId": "fire",
-		"content": "今天",
+		"content": "Today",
 		"stylePresetId": "red-label",
 		"keywords": [
 			"timeline-template",
-			"时间线模板",
-			"阶段",
-			"阶段一",
-			"今天",
-			"明天",
-			"结果",
+			"Timeline templates",
+			"Stage",
+			"Stage one",
+			"Today",
+			"Tomorrow",
+			"Result",
 			"timeline",
 			"时间线",
+			"阶段",
 			"流程",
 			"fire",
+			"Fire",
 			"火焰",
 			"热血",
 			"红色",
 			"hot",
 			"timeline-template-fire",
-			"时间线模板火焰",
+			"Timeline templatesFire",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-timeline-template-fire",
 			"packageId": "text-templates-timeline-template",
@@ -74,14 +75,46 @@
 			"glowBlur": 22,
 			"width": 780,
 			"height": 230,
-			"animationType": "scale"
+			"textAnimations": {
+				"schemaVersion": 1,
+				"entrance": {
+					"sourcePreset": {
+						"id": "scale-up",
+						"version": 1
+					},
+					"timing": {
+						"duration": 0.55,
+						"delay": 0,
+						"easing": {
+							"type": "cubicBezier",
+							"x1": 0.25,
+							"y1": 0.46,
+							"x2": 0.45,
+							"y2": 0.94
+						}
+					},
+					"sequence": {
+						"unit": "all",
+						"order": "forward",
+						"staggerRatio": 0,
+						"seed": 831810951
+					},
+					"target": "textAndBackground",
+					"effect": {
+						"kind": "scale",
+						"hiddenScale": 0.5,
+						"overshoot": 0,
+						"fade": true
+					}
+				}
+			}
 		}
 	},
 	"template": {
 		"id": "timeline-template-fire",
 		"type": "text",
-		"name": "时间线模板火焰",
-		"content": "今天",
+		"name": "Timeline templatesFire",
+		"content": "Today",
 		"fontSize": 76,
 		"fontFamily": "Arial",
 		"color": "#fff7ed",
@@ -114,45 +147,78 @@
 		"glowOpacity": 0.8,
 		"glowBlur": 22,
 		"curve": 0,
-		"animationType": "scale",
+		"animationType": "none",
 		"animationDuration": 0.6,
 		"animationDelay": 0,
 		"blendMode": "normal",
 		"duration": 5,
 		"startTime": 0,
 		"trimStart": 0,
-		"trimEnd": 0
+		"trimEnd": 0,
+		"textAnimations": {
+			"schemaVersion": 1,
+			"entrance": {
+				"sourcePreset": {
+					"id": "scale-up",
+					"version": 1
+				},
+				"timing": {
+					"duration": 0.55,
+					"delay": 0,
+					"easing": {
+						"type": "cubicBezier",
+						"x1": 0.25,
+						"y1": 0.46,
+						"x2": 0.45,
+						"y2": 0.94
+					}
+				},
+				"sequence": {
+					"unit": "all",
+					"order": "forward",
+					"staggerRatio": 0,
+					"seed": 831810951
+				},
+				"target": "textAndBackground",
+				"effect": {
+					"kind": "scale",
+					"hiddenScale": 0.5,
+					"overshoot": 0,
+					"fade": true
+				}
+			}
+		}
 	},
 	"templatePack": {
 		"id": "pack-timeline-template-fire",
-		"name": "时间线模板火焰 pack",
+		"name": "Timeline templatesFire pack",
 		"category": "timeline-template",
 		"copySlots": [
 			{
-				"defaultContent": "阶段 1",
+				"defaultContent": "Stage 1",
 				"elementIndex": 0,
 				"id": "stage-1",
-				"label": "阶段 1"
+				"label": "Stage 1"
 			},
 			{
-				"defaultContent": "今天",
+				"defaultContent": "Today",
 				"elementIndex": 1,
 				"id": "stage-2",
-				"label": "阶段 2"
+				"label": "Stage 2"
 			},
 			{
-				"defaultContent": "结果",
+				"defaultContent": "Result",
 				"elementIndex": 2,
 				"id": "stage-3",
-				"label": "阶段 3"
+				"label": "Stage 3"
 			}
 		],
 		"elements": [
 			{
 				"id": "timeline-template-fire",
 				"type": "text",
-				"name": "时间线模板火焰 Stage 1",
-				"content": "阶段 1",
+				"name": "Timeline templatesFire Stage 1",
+				"content": "Stage 1",
 				"fontSize": 42,
 				"fontFamily": "Arial",
 				"color": "#fff7ed",
@@ -185,20 +251,53 @@
 				"glowOpacity": 0.8,
 				"glowBlur": 22,
 				"curve": 0,
-				"animationType": "scale",
+				"animationType": "none",
 				"animationDuration": 0.6,
 				"animationDelay": 0,
 				"blendMode": "normal",
 				"duration": 5,
 				"startTime": 0,
 				"trimStart": 0,
-				"trimEnd": 0
+				"trimEnd": 0,
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			},
 			{
 				"id": "timeline-template-fire",
 				"type": "text",
-				"name": "时间线模板火焰 Stage 2",
-				"content": "今天",
+				"name": "Timeline templatesFire Stage 2",
+				"content": "Today",
 				"fontSize": 50,
 				"fontFamily": "Arial",
 				"color": "#fff7ed",
@@ -231,20 +330,53 @@
 				"glowOpacity": 0.8,
 				"glowBlur": 22,
 				"curve": 0,
-				"animationType": "scale",
+				"animationType": "none",
 				"animationDuration": 0.6,
 				"animationDelay": 0,
 				"blendMode": "normal",
 				"duration": 5,
 				"startTime": 0,
 				"trimStart": 0,
-				"trimEnd": 0
+				"trimEnd": 0,
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			},
 			{
 				"id": "timeline-template-fire",
 				"type": "text",
-				"name": "时间线模板火焰 Stage 3",
-				"content": "结果",
+				"name": "Timeline templatesFire Stage 3",
+				"content": "Result",
 				"fontSize": 42,
 				"fontFamily": "Arial",
 				"color": "#fff7ed",
@@ -277,14 +409,47 @@
 				"glowOpacity": 0.8,
 				"glowBlur": 22,
 				"curve": 0,
-				"animationType": "scale",
+				"animationType": "none",
 				"animationDuration": 0.6,
 				"animationDelay": 0,
 				"blendMode": "normal",
 				"duration": 5,
 				"startTime": 0,
 				"trimStart": 0,
-				"trimEnd": 0
+				"trimEnd": 0,
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			}
 		]
 	}

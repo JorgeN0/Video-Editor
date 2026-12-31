@@ -126,7 +126,7 @@ describe("Jianying generated text style covers", () => {
 		expect(render).toHaveBeenCalledOnce();
 		expect(render).toHaveBeenCalledWith({
 			request: expect.objectContaining({
-				content: "花字",
+				content: "Fancy text",
 				frameCount: 3,
 				fps: 1,
 			}),

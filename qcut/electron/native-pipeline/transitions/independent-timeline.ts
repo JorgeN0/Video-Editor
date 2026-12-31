@@ -58,7 +58,11 @@ export async function renderIndependentTimeline({
 }) {
 	const { binary } = await prepareIndependentRuntime({ signal });
 	const settings = { width, height, fps, ffmpegPath };
-	onProgress({ stage: "decode", percent: 15, message: "解码 Offcut 合成视频" });
+	onProgress({
+		stage: "decode",
+		percent: 15,
+		message: "Decoding the Offcut composite video",
+	});
 	const { frameCount } = await publishTransition({
 		outputPath,
 		overwrite,
@@ -86,11 +90,15 @@ export async function renderIndependentTimeline({
 					onProgress({
 						stage: "encode",
 						percent: 85,
-						message: "完成 Offcut 转场编码",
+						message: "Finishing Offcut transition encoding",
 					}),
 			}),
 	});
-	onProgress({ stage: "complete", percent: 100, message: "转场渲染完成" });
+	onProgress({
+		stage: "complete",
+		percent: 100,
+		message: "Transition rendering complete",
+	});
 	return {
 		outputPath,
 		fps,

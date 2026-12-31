@@ -53,7 +53,7 @@ async function setAudioNumber({
 	label: string;
 	value: number;
 }) {
-	const input = page.getByLabel(`${label}数值`);
+	const input = page.getByLabel(`${label} value`);
 	await input.fill(String(value));
 	await input.press("Tab");
 }
@@ -177,7 +177,7 @@ test.describe("Professional audio properties", () => {
 			)
 			.toBe(false);
 
-		await setAudioNumber({ page, label: "音量", value: 6 });
+		await setAudioNumber({ page, label: "Volume", value: 6 });
 		await panel.getByLabel("添加音量关键帧").click();
 		await page.evaluate(() => {
 			const timeline = (window as any).__timelineStore.getState();
@@ -186,7 +186,7 @@ test.describe("Professional audio properties", () => {
 				.find((candidate: any) => candidate.type === "media");
 			(window as any).__playbackStore.getState().seek(element.startTime + 1);
 		});
-		await setAudioNumber({ page, label: "音量", value: -6 });
+		await setAudioNumber({ page, label: "Volume", value: -6 });
 		await expect(panel.getByLabel("上一个音量关键帧")).toBeEnabled();
 		await panel.getByLabel("上一个音量关键帧").click();
 
@@ -232,10 +232,10 @@ test.describe("Professional audio properties", () => {
 			.getByTestId("audio-module-voice-enhance")
 			.locator("summary")
 			.click();
-		await setAudioNumber({ page, label: "清晰度", value: 35 });
+		await setAudioNumber({ page, label: "Clarity", value: 35 });
 		await panel.getByLabel("启用变调").click();
 		await panel.getByTestId("audio-module-pitch").locator("summary").click();
-		await setAudioNumber({ page, label: "音调", value: 3 });
+		await setAudioNumber({ page, label: "Pitch", value: 3 });
 		await page.mouse.move(4, 4);
 		await page.evaluate(() => {
 			if (document.activeElement instanceof HTMLElement) {
@@ -260,7 +260,7 @@ test.describe("Professional audio properties", () => {
 		await panel.getByRole("tab", { name: "声音效果" }).click();
 		await expect(panel.getByTestId("audio-preset-controls")).toBeVisible();
 		await panel.getByLabel("启用均衡器").click();
-		await setAudioNumber({ page, label: "低频", value: 4 });
+		await setAudioNumber({ page, label: "Low", value: 4 });
 		await panel.getByLabel("启用压缩器").click();
 		await panel.getByLabel("启用限制器").click();
 		await panel.screenshot({
@@ -446,7 +446,7 @@ test.describe("Professional audio properties", () => {
 		const panel = page.getByTestId("audio-properties-panel");
 		await panel.getByLabel("启用变调").click();
 		await panel.getByTestId("audio-module-pitch").locator("summary").click();
-		await setAudioNumber({ page, label: "音调", value: 7 });
+		await setAudioNumber({ page, label: "Pitch", value: 7 });
 		await expect(panel.getByLabel("保留共振峰")).toBeChecked();
 		await electronApp.evaluate(async ({ dialog }) => {
 			dialog.showSaveDialog = async () => ({

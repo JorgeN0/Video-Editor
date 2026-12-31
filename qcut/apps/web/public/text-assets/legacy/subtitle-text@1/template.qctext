@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 19316,
-			"checksumSha256": "be4d3ab84b0fc24efc91ba9c61ebdb3dd53164039079fa2503d0bdd505840357",
+			"byteSize": 18580,
+			"checksumSha256": "c9ec8cda7346b538436699cd61e175a221f85a3454aad9c1ad99167d610c1435",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/legacy/subtitle-text@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 1966,
-			"checksumSha256": "b6e49ef0ed6db3ad79ceb083a9f2bd89b8740724068a119cb7fd239610e7a03f",
+			"byteSize": 1944,
+			"checksumSha256": "967d1376ece97076007df03717a5d6b3ed2247ba032eb5a095e27adb0ee55128",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -60,7 +60,6 @@
 				"legacy-subtitle"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-legacy-subtitle-text",
 				"packageId": "text-new-text-caption",

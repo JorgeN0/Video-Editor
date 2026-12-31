@@ -200,7 +200,7 @@ function assertTrustedMainFrame({
 		event.senderFrame === null ||
 		event.senderFrame !== mainWindow.webContents.mainFrame
 	) {
-		throw new Error("滤镜实验室拒绝了非主窗口请求");
+		throw new Error("Filter Lab rejected a request from a non-main window");
 	}
 }
 
@@ -570,7 +570,9 @@ export function setupJianyingFilterLabIPC(
 				parsed.resourceId
 			)?.nativeSwingRenderer;
 			if (!swingRenderer) {
-				throw new Error("该滤镜不是可用的本机 Shader、双 LUT 或面部区域滤镜");
+				throw new Error(
+					"This filter is not an available local shader, dual-LUT, or face-region filter"
+				);
 			}
 			return swingProvider.renderEffect({
 				...parsed,
@@ -607,7 +609,9 @@ export function setupJianyingFilterLabIPC(
 					renderer: tiledRenderer.background,
 				});
 			} else {
-				throw new Error("该滤镜不是可用的本机双 LUT 人像滤镜");
+				throw new Error(
+					"This filter is not an available local dual-LUT portrait filter"
+				);
 			}
 			return localProvider.render({
 				...parsed,
@@ -626,7 +630,8 @@ export function setupJianyingFilterLabIPC(
 			const { resourceId } = parseFilterLabThumbnailRequest({ request });
 			const catalog = await readCatalog({ refresh: false });
 			const source = catalog.thumbnailSources.get(resourceId);
-			if (!source) throw new Error("该剪映滤镜没有可用缩略图");
+			if (!source)
+				throw new Error("This JianYing filter has no available thumbnail");
 			let pending = thumbnailPromises.get(resourceId);
 			if (!pending) {
 				pending = readThumbnail({
@@ -653,7 +658,7 @@ export function setupJianyingFilterLabIPC(
 				catalog.references.find((candidate) => candidate.lutId === lutId) ??
 				catalog.tiledReferences.get(lutId);
 			if (!reference) {
-				throw new Error("本机剪映缓存中没有找到该 LUT");
+				throw new Error("This LUT was not found in the local JianYing cache");
 			}
 			const entry = catalog.tiledReferences.has(lutId)
 				? await loadTiledCube({ filePath: reference.filePath }).then((cube) =>
@@ -666,7 +671,8 @@ export function setupJianyingFilterLabIPC(
 							: null
 					)
 				: await loadReference({ reference });
-			if (!entry) throw new Error("本机剪映 LUT 无法读取或已经变化");
+			if (!entry)
+				throw new Error("The local JianYing LUT cannot be read or has changed");
 			return serializeLoadedLut({
 				entry,
 				titles: catalog.titles,
@@ -697,7 +703,9 @@ export function setupJianyingFilterLabIPC(
 				});
 			}
 			if (!renderer || !filter?.renderer) {
-				throw new Error("该剪映 Shader 尚无可用的多 Pass 渲染器");
+				throw new Error(
+					"No multi-pass renderer is available yet for this JianYing shader"
+				);
 			}
 			return loadJianyingFilterLabRenderer({
 				cacheRoot: cacheRootForRenderer({ renderer }),

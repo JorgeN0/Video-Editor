@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 8582,
-			"checksumSha256": "d81d453a613f58e57fb510bcc2916115256c3ebd28f812b1f29f19c1767a16f2",
+			"byteSize": 9308,
+			"checksumSha256": "062f2d8cd685a03b4b04193b566de16ab7b80d4a83ce056d51e824e549ad9813",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-headline-template/candy@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6467,
-			"checksumSha256": "44ebd92542f45ef62d44fa282708245e3d90ec7a336614a4dd18b6a74d681b1a",
+			"byteSize": 6514,
+			"checksumSha256": "64319d0f289cdd28e9b350789fd4a958c08d4a67cc21e0254341d2a4fec87872",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,33 +50,34 @@
 		},
 		"definition": {
 			"id": "headline-template-candy",
-			"name": "标题模板糖果",
+			"name": "Title templatesCandy",
 			"category": "headline-template",
 			"groupId": "templates",
 			"variantId": "candy",
-			"content": "爆点标题",
+			"content": "Viral title",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"headline-template",
-				"标题模板",
-				"标题",
-				"三段式标题",
-				"核心观点",
-				"爆点标题",
-				"结论先说",
+				"Title templates",
+				"Title",
+				"Three-part title",
+				"Core idea",
+				"Viral title",
+				"Conclusion first",
 				"headline",
+				"标题模板",
 				"结构",
 				"开头",
 				"candy",
+				"Candy",
 				"糖果",
 				"甜美",
 				"粉色",
 				"headline-template-candy",
-				"标题模板糖果",
+				"Title templatesCandy",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-headline-template-candy",
 				"packageId": "text-templates-headline-template",
@@ -106,8 +107,8 @@
 		"template": {
 			"id": "headline-template-candy",
 			"type": "text",
-			"name": "标题模板糖果",
-			"content": "爆点标题",
+			"name": "Title templatesCandy",
+			"content": "Viral title",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",
@@ -151,34 +152,34 @@
 		},
 		"templatePack": {
 			"id": "pack-headline-template-candy",
-			"name": "标题模板糖果 pack",
+			"name": "Title templatesCandy pack",
 			"category": "headline-template",
 			"copySlots": [
 				{
-					"defaultContent": "本期重点",
+					"defaultContent": "Key points today",
 					"elementIndex": 0,
 					"id": "kicker",
-					"label": "眉标题"
+					"label": "Eyebrow heading"
 				},
 				{
-					"defaultContent": "爆点标题",
+					"defaultContent": "Viral title",
 					"elementIndex": 1,
 					"id": "headline",
-					"label": "主标题"
+					"label": "Main title"
 				},
 				{
-					"defaultContent": "三句话讲清楚",
+					"defaultContent": "Explained in three lines",
 					"elementIndex": 2,
 					"id": "subhead",
-					"label": "副标题"
+					"label": "Subtitle"
 				}
 			],
 			"elements": [
 				{
 					"id": "headline-template-candy",
 					"type": "text",
-					"name": "标题模板糖果 Kicker",
-					"content": "本期重点",
+					"name": "Title templatesCandy Kicker",
+					"content": "Key points today",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "#020617",
@@ -223,8 +224,8 @@
 				{
 					"id": "headline-template-candy",
 					"type": "text",
-					"name": "标题模板糖果 Headline",
-					"content": "爆点标题",
+					"name": "Title templatesCandy Headline",
+					"content": "Viral title",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#f8fafc",
@@ -269,8 +270,8 @@
 				{
 					"id": "headline-template-candy",
 					"type": "text",
-					"name": "标题模板糖果 Subhead",
-					"content": "三句话讲清楚",
+					"name": "Title templatesCandy Subhead",
+					"content": "Explained in three lines",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#f8fafc",

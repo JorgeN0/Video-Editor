@@ -15,33 +15,35 @@
 	},
 	"definition": {
 		"id": "list-template-pop",
-		"name": "列表模板弹幕",
+		"name": "List templatesBullet comments",
 		"category": "list-template",
 		"groupId": "templates",
 		"variantId": "pop",
-		"content": "三点总结",
+		"content": "Three takeaways",
 		"stylePresetId": "yellow-pop",
 		"keywords": [
 			"list-template",
-			"列表模板",
-			"清单",
-			"第一步",
-			"三点总结",
-			"检查清单",
-			"方法列表",
+			"List templates",
+			"List",
+			"Step one",
+			"Three takeaways",
+			"Checklist",
+			"Method list",
 			"list",
+			"列表模板",
 			"步骤",
+			"清单",
 			"pop",
+			"Bullet comments",
 			"弹幕",
 			"综艺",
 			"冲击",
 			"variety",
 			"list-template-pop",
-			"列表模板弹幕",
+			"List templatesBullet comments",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-list-template-pop",
 			"packageId": "text-templates-list-template",
@@ -72,8 +74,8 @@
 	"template": {
 		"id": "list-template-pop",
 		"type": "text",
-		"name": "列表模板弹幕",
-		"content": "三点总结",
+		"name": "List templatesBullet comments",
+		"content": "Three takeaways",
 		"fontSize": 72,
 		"fontFamily": "Arial",
 		"color": "#2563eb",
@@ -117,34 +119,34 @@
 	},
 	"templatePack": {
 		"id": "pack-list-template-pop",
-		"name": "列表模板弹幕 pack",
+		"name": "List templatesBullet comments pack",
 		"category": "list-template",
 		"copySlots": [
 			{
-				"defaultContent": "三点总结",
+				"defaultContent": "Three takeaways",
 				"elementIndex": 0,
 				"id": "title",
-				"label": "标题"
+				"label": "Title"
 			},
 			{
-				"defaultContent": "01 关键动作",
+				"defaultContent": "01 Key action",
 				"elementIndex": 1,
 				"id": "item-1",
-				"label": "条目 1"
+				"label": "Item 1"
 			},
 			{
-				"defaultContent": "02 避坑提醒",
+				"defaultContent": "02 Pitfall alert",
 				"elementIndex": 2,
 				"id": "item-2",
-				"label": "条目 2"
+				"label": "Item 2"
 			}
 		],
 		"elements": [
 			{
 				"id": "list-template-pop",
 				"type": "text",
-				"name": "列表模板弹幕 Header",
-				"content": "三点总结",
+				"name": "List templatesBullet comments Header",
+				"content": "Three takeaways",
 				"fontSize": 72,
 				"fontFamily": "Arial",
 				"color": "#2563eb",
@@ -189,8 +191,8 @@
 			{
 				"id": "list-template-pop",
 				"type": "text",
-				"name": "列表模板弹幕 Item 1",
-				"content": "01 关键动作",
+				"name": "List templatesBullet comments Item 1",
+				"content": "01 Key action",
 				"fontSize": 34,
 				"fontFamily": "Arial",
 				"color": "#2563eb",
@@ -235,8 +237,8 @@
 			{
 				"id": "list-template-pop",
 				"type": "text",
-				"name": "列表模板弹幕 Item 2",
-				"content": "02 避坑提醒",
+				"name": "List templatesBullet comments Item 2",
+				"content": "02 Pitfall alert",
 				"fontSize": 34,
 				"fontFamily": "Arial",
 				"color": "#2563eb",

@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import {
 	Layers3,
 	LoaderCircle,
@@ -37,6 +38,8 @@ export function JianyingFilterLabTile({
 		filter: JianyingFilterLabFilterSummary;
 	}) => void;
 }) {
+	const showName = usePresetName();
+	const title = showName(filter.title);
 	const thumbnail = useJianyingFilterThumbnail({
 		resourceId: filter.resourceId,
 		hasThumbnail: filter.hasThumbnail,
@@ -55,8 +58,8 @@ export function JianyingFilterLabTile({
 				disabled={loading}
 				aria-label={
 					filter.available
-						? `应用 ${filter.title}`
-						: `${cacheLabel({ filter })}滤镜 ${filter.title}`
+						? `Apply ${title}`
+						: `${cacheLabel({ filter })} filter ${title}`
 				}
 				onClick={() => onApply({ filter })}
 				onKeyDown={(event) => {
@@ -91,7 +94,7 @@ export function JianyingFilterLabTile({
 					)}
 				</div>
 				<span className="block min-w-0 truncate text-[11px] font-medium leading-tight">
-					{filter.title}
+					{title}
 				</span>
 				<span className="flex min-w-0 items-center gap-1 text-[9px] text-muted-foreground">
 					<span className="shrink-0 rounded-sm bg-foreground/8 px-1">
@@ -112,9 +115,11 @@ export function JianyingFilterLabTile({
 					favorite && "text-amber-500 opacity-100"
 				)}
 				aria-label={
-					favorite ? `取消收藏 ${filter.title}` : `收藏 ${filter.title}`
+					favorite
+						? `Remove ${title} from favorites`
+						: `Add ${title} to favorites`
 				}
-				title={favorite ? "取消收藏" : "收藏"}
+				title={favorite ? "Remove from favorites" : "Favorites"}
 				onClick={() => onToggleFavorite({ filter })}
 				onKeyDown={(event) => {
 					if (event.key === "Escape") event.currentTarget.blur();

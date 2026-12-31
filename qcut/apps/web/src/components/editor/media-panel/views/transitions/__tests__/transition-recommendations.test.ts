@@ -41,7 +41,7 @@ describe("transition recommendations", () => {
 		);
 
 		expect(["flash", "whip", "shake"]).toContain(topPresets[0]?.type);
-		expect(result[0].reason).toBe("贴合强节拍");
+		expect(result[0].reason).toBe("Fits a strong beat");
 		expect(result[0].duration).toBe(0.35);
 	});
 
@@ -122,7 +122,7 @@ describe("transition recommendations", () => {
 			transitionPresets.find((preset) => preset.id === result[0].presetId)
 				?.category
 		).toBe("light");
-		expect(result[0].reason).toBe("匹配真实明暗变化");
+		expect(result[0].reason).toBe("Matches real light changes");
 	});
 
 	it("keeps dissolve continuity scoring after moving it into its own category", () => {

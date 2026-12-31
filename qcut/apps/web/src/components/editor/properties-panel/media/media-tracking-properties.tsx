@@ -123,7 +123,7 @@ export function MediaTrackingProperties({
 		? {
 				Icon: Loader2,
 				className: "animate-spin",
-				label: "正在检查本机运行时",
+				label: "Checking local runtime",
 			}
 		: motionTrackingStatus?.offlineReady
 			? {
@@ -138,11 +138,11 @@ export function MediaTrackingProperties({
 					className: "text-muted-foreground",
 					label:
 						motionTrackingStatus?.message ??
-						"仅桌面版可调用仓库外的本机研究运行时",
+						"Only the desktop app can call local research runtimes outside the repository",
 				};
 
 	return (
-		<PropertyGroup title="跟踪" defaultExpanded>
+		<PropertyGroup title="Tracking" defaultExpanded>
 			<div
 				className="space-y-3 border-b border-border/70 pb-3"
 				data-testid="motion-tracking-panel"
@@ -150,7 +150,7 @@ export function MediaTrackingProperties({
 				<div
 					className="grid grid-cols-2 gap-1.5"
 					role="group"
-					aria-label="跟踪模式"
+					aria-label="Tracking mode"
 				>
 					<Button
 						type="button"
@@ -160,7 +160,7 @@ export function MediaTrackingProperties({
 						aria-pressed="true"
 					>
 						<ScanSearch className="size-3.5" />
-						运动跟踪
+						Motion tracking
 					</Button>
 					<Button
 						type="button"
@@ -168,10 +168,10 @@ export function MediaTrackingProperties({
 						size="sm"
 						className="h-8 text-xs"
 						disabled
-						title="平面跟踪需要独立的四点单应性求解器"
+						title="Planar tracking requires a separate four-point homography solver"
 					>
 						<Grid2X2 className="size-3.5" />
-						平面跟踪
+						Planar tracking
 					</Button>
 				</div>
 				<Select
@@ -180,16 +180,16 @@ export function MediaTrackingProperties({
 				>
 					<SelectTrigger
 						className="h-8 text-xs"
-						aria-label="运动跟踪求解器"
+						aria-label="Motion tracking solver"
 						data-testid="motion-tracking-solver"
 					>
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
 						<SelectItem value="jianying-bingo">
-							本机研究运行时 · Bingo 11.3
+							Local research runtime · Bingo 11.3
 						</SelectItem>
-						<SelectItem value="qcut-mask">Offcut 蒙版分割</SelectItem>
+						<SelectItem value="qcut-mask">Offcut mask segmentation</SelectItem>
 					</SelectContent>
 				</Select>
 				{solver === "jianying-bingo" ? (
@@ -210,19 +210,23 @@ export function MediaTrackingProperties({
 								disabled={motionTrackingStatusLoading}
 							>
 								<RefreshCw className="size-3" />
-								刷新
+								Refresh
 							</Button>
 						) : null}
 					</div>
 				) : (
 					<p className="text-[10px] leading-4 text-muted-foreground">
-						人物蒙版使用本机分割；其他蒙版仅支持本机研究运行时。
+						Person masks use local segmentation; other masks only support the
+						local research runtime.
 					</p>
 				)}
 			</div>
 			{masks.length === 0 ? (
 				<div className="space-y-3 py-2 text-xs text-muted-foreground">
-					<p>先创建人物、物体或几何蒙版，再选择跟踪方向。</p>
+					<p>
+						Create a person, object, or shape mask first, then choose a tracking
+						direction.
+					</p>
 					<Button
 						type="button"
 						variant="outline"
@@ -236,7 +240,7 @@ export function MediaTrackingProperties({
 						}}
 					>
 						<Plus className="size-3.5" />
-						创建蒙版
+						Create mask
 					</Button>
 				</div>
 			) : (
@@ -245,10 +249,10 @@ export function MediaTrackingProperties({
 						<div key={mask.id ?? `${mask.type}-${index}`} className="py-3">
 							<div className="mb-2 flex items-center justify-between gap-2">
 								<span className="truncate text-xs font-medium">
-									{mask.name || `蒙版 ${index + 1}`}
+									{mask.name || `Mask ${index + 1}`}
 								</span>
 								<span className="shrink-0 text-[10px] text-muted-foreground">
-									{correctionCount({ mask })} 个修正帧
+									Corrected frames: {correctionCount({ mask })}
 								</span>
 							</div>
 							{solver === "qcut-mask" && mask.type !== "person" ? null : (

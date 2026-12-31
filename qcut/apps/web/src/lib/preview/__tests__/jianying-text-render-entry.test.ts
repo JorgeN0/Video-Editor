@@ -11,7 +11,7 @@ function element(): TextElement {
 		id: "text",
 		type: "text",
 		name: "Text",
-		content: "花字",
+		content: "Fancy text",
 		startTime: 1,
 		duration: 3,
 		trimStart: 0.2,

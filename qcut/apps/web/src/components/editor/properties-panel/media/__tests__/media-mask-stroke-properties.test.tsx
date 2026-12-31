@@ -14,19 +14,19 @@ describe("MediaMaskStrokeProperties", () => {
 		);
 
 		for (const label of [
-			"无",
-			"单层",
-			"发光",
-			"偏移",
-			"三层",
-			"手绘",
-			"虚线",
+			"None",
+			"Single layer",
+			"Glow",
+			"Offset",
+			"Triple layer",
+			"Hand-drawn",
+			"Dashed",
 		]) {
 			expect(
-				screen.getByRole("button", { name: `${label}描边` })
+				screen.getByRole("button", { name: `${label} outline` })
 			).toBeVisible();
 		}
-		fireEvent.click(screen.getByRole("button", { name: "发光描边" }));
+		fireEvent.click(screen.getByRole("button", { name: "Glow outline" }));
 		expect(onChange).toHaveBeenLastCalledWith(
 			expect.objectContaining({ style: "glow", width: 4, glow: 12 }),
 			true
@@ -52,7 +52,7 @@ describe("MediaMaskStrokeProperties", () => {
 			/>
 		);
 
-		fireEvent.change(screen.getByLabelText("水平偏移数值"), {
+		fireEvent.change(screen.getByLabelText("Horizontal offset value"), {
 			target: { value: "14" },
 		});
 		expect(onChange).toHaveBeenLastCalledWith(

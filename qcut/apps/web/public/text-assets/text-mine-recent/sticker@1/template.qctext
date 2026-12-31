@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 17324,
-			"checksumSha256": "9fec425777d4e4042167ee1b28fc464a74c19ca70980bbe319be5b2fbafed11f",
+			"byteSize": 15602,
+			"checksumSha256": "0e7532e5404745f6d18cdf1f14e6a077dd6ed693c346dd2a7d887d1cb6cc77eb",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-recent/sticker@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2448,
-			"checksumSha256": "f0f2c1326d47352fde53053d3517ca83b8205e2e9f042dc8d65cf86843b8d963",
+			"byteSize": 2410,
+			"checksumSha256": "b272d9938cc660985f7a2b9fa90bce54d448de5986b0b79ea437365f1c0df847",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,25 @@
 		},
 		"definition": {
 			"id": "recent-sticker",
-			"name": "最近使用贴纸",
+			"name": "RecentStickers",
 			"category": "recent",
 			"groupId": "mine",
 			"variantId": "sticker",
-			"content": "最近",
+			"content": "Recent",
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"recent",
-				"最近使用",
-				"最近",
+				"Recent",
 				"sticker",
+				"Stickers",
 				"贴纸",
 				"白边",
 				"可爱",
 				"recent-sticker",
-				"最近使用贴纸",
+				"RecentStickers",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-mine-recent-sticker",
 				"packageId": "text-mine-recent",
@@ -102,8 +101,8 @@
 		"template": {
 			"id": "recent-sticker",
 			"type": "text",
-			"name": "最近使用贴纸",
-			"content": "最近",
+			"name": "RecentStickers",
+			"content": "Recent",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#0891b2",

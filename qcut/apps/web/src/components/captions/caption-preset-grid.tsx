@@ -92,7 +92,7 @@ export function CaptionPresetGrid({
 											: undefined,
 								}}
 							>
-								Aa 字幕
+								Aa Captions
 							</span>
 						</span>
 						<span className="block min-w-0 px-2 py-1.5">

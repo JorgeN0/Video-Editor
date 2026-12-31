@@ -140,7 +140,7 @@ function timelineWith({
 			{ index: 0, name: "动效 · 震屏", type: "media", elements: [overlay] },
 			{
 				index: 1,
-				name: "主轨道",
+				name: "Main track",
 				type: "media",
 				elements: [
 					clip({ id: "main-1", sourceId: "media_here", startTime: 0 }),

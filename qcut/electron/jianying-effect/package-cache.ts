@@ -42,7 +42,7 @@ async function clonePackageEntry({
 }): Promise<void> {
 	const metadata = await lstat(sourcePath);
 	if (metadata.isSymbolicLink()) {
-		throw new Error("特效包包含不允许的符号链接。");
+		throw new Error("The effect package contains a disallowed symbolic link.");
 	}
 	if (metadata.isDirectory()) {
 		await mkdir(destinationPath, { recursive: true });
@@ -65,12 +65,12 @@ async function clonePackageEntry({
 		return;
 	}
 	if (!metadata.isFile()) {
-		throw new Error("特效包包含不支持的文件类型。");
+		throw new Error("The effect package contains an unsupported file type.");
 	}
 	budget.files += 1;
 	budget.bytes += metadata.size;
 	if (budget.files > MAX_PACKAGE_FILES || budget.bytes > MAX_PACKAGE_BYTES) {
-		throw new Error("特效包超过 Offcut 本机缓存限制。");
+		throw new Error("The effect package exceeds the Offcut local cache limit.");
 	}
 	await copyFile(sourcePath, destinationPath, constants.COPYFILE_FICLONE);
 }
@@ -87,20 +87,22 @@ async function cachePackage({
 	managedRoot: string;
 }): Promise<string> {
 	if (!EFFECT_ID_PATTERN.test(effectId)) {
-		throw new Error(`特效编号无效：${effectId}`);
+		throw new Error(`Invalid effect ID: ${effectId}`);
 	}
 	if (!PACKAGE_HASH_PATTERN.test(packageHash)) {
-		throw new Error(`特效包校验值无效：${packageHash}`);
+		throw new Error(`Invalid effect package checksum: ${packageHash}`);
 	}
 	const finalPath = path.join(managedRoot, effectId, packageHash.toLowerCase());
 	if (await isReadyQCutEffectPackage({ packagePath: finalPath })) {
 		return finalPath;
 	}
 	if (!(await isReadyQCutEffectPackage({ packagePath: sourcePath }))) {
-		throw new Error("本机特效包不完整，无法保存到 Offcut 缓存。");
+		throw new Error(
+			"The local effect package is incomplete and cannot be saved to the Offcut cache."
+		);
 	}
 	if (path.resolve(sourcePath) === path.resolve(finalPath)) {
-		throw new Error("Offcut 特效缓存目录不完整。");
+		throw new Error("The Offcut effect cache folder is incomplete.");
 	}
 
 	await mkdir(path.dirname(finalPath), { recursive: true, mode: 0o700 });
@@ -112,7 +114,7 @@ async function cachePackage({
 			budget: { files: 0, bytes: 0 },
 		});
 		if (!(await isReadyQCutEffectPackage({ packagePath: pendingPath }))) {
-			throw new Error("Offcut 特效缓存写入不完整。");
+			throw new Error("The Offcut effect cache write was incomplete.");
 		}
 		if (await isReadyQCutEffectPackage({ packagePath: finalPath })) {
 			return finalPath;

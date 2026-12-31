@@ -11,7 +11,7 @@ export function createProcessInactivityWatchdog({
 	timeoutMs: number;
 }): ProcessInactivityWatchdog {
 	if (!Number.isSafeInteger(timeoutMs) || timeoutMs <= 0) {
-		throw new Error("进程无响应超时时间无效");
+		throw new Error("Invalid process unresponsive timeout");
 	}
 	let timer: ReturnType<typeof setTimeout> | null = null;
 	const clear = () => {

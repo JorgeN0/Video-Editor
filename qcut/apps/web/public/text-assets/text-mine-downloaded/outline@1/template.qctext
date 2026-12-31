@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16586,
-			"checksumSha256": "e6927cdaf1e55ac8f20cd03279d8443be73e514fc8b9614809c274ec2963fd35",
+			"byteSize": 14920,
+			"checksumSha256": "bf4f6e897b4b788fb8ac346a86aab7a122a9a93174878213ae6434a7a55b9128",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/outline@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2258,
-			"checksumSha256": "0592f8dbb12ac8d9e16d2b8c42d4bb52fdbd3b38a3326b23bf029beb60b96a04",
+			"byteSize": 2214,
+			"checksumSha256": "47e4ebfaf59705414940bcf5658c8a6d5aa1b27a164c1b5c32451fa39abe8496",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,24 @@
 		},
 		"definition": {
 			"id": "downloaded-outline",
-			"name": "已下载描边",
+			"name": "Outline",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "outline",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"outline",
+				"Outline",
 				"描边",
 				"轮廓",
 				"stroke",
 				"downloaded-outline",
-				"已下载描边",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-downloaded-outline",
 				"packageId": "text-mine-downloaded",
@@ -90,8 +89,8 @@
 		"template": {
 			"id": "downloaded-outline",
 			"type": "text",
-			"name": "已下载描边",
-			"content": "已下载",
+			"name": "Outline",
+			"content": "Downloaded",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#dcfce7",

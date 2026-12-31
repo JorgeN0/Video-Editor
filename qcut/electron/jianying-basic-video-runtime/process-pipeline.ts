@@ -15,7 +15,7 @@ interface DeflickerPipelineResult {
 }
 
 function abortError() {
-	const error = new Error("防闪烁任务已取消");
+	const error = new Error("Deflicker task canceled");
 	error.name = "AbortError";
 	return error;
 }
@@ -28,7 +28,8 @@ function stderrCollector({
 	onText?: (text: string) => void;
 }) {
 	let stderr = "";
-	if (!child.stderr) throw new Error("子进程没有可读取的错误流");
+	if (!child.stderr)
+		throw new Error("The child process has no readable error stream");
 	child.stderr.setEncoding("utf8");
 	child.stderr.on("data", (text: string) => {
 		stderr = (stderr + text).slice(-STDERR_LIMIT);
@@ -51,7 +52,7 @@ function waitForExit({
 		child.once("error", (error) => {
 			if (settled) return;
 			settled = true;
-			reject(new Error(`${label}无法启动: ${error.message}`));
+			reject(new Error(`${label} could not start: ${error.message}`));
 		});
 		child.once("close", (code, signal) => {
 			if (settled) return;
@@ -63,7 +64,7 @@ function waitForExit({
 			const detail = getStderr().trim().split("\n").slice(-8).join("\n");
 			reject(
 				new Error(
-					`${label}失败 (${signal ?? code ?? "unknown"})${detail ? `: ${detail}` : ""}`
+					`${label} failed (${signal ?? code ?? "unknown"})${detail ? `: ${detail}` : ""}`
 				)
 			);
 		});
@@ -74,7 +75,8 @@ function parseNativeResult({ stderr }: { stderr: string }) {
 	const match = stderr.match(
 		/QCUT\tRESULT\troute=qcut-jianying-private-deflicker-v2\tframes=(\d+)\tchangedBytes=(\d+)/
 	);
-	if (!match) throw new Error("本机防闪烁桥没有返回可验证结果");
+	if (!match)
+		throw new Error("The local deflicker bridge returned no verifiable result");
 	const frameCount = Number(match[1]);
 	const changedBytes = Number(match[2]);
 	if (
@@ -83,7 +85,7 @@ function parseNativeResult({ stderr }: { stderr: string }) {
 		!Number.isSafeInteger(changedBytes) ||
 		changedBytes < 0
 	) {
-		throw new Error("本机防闪烁桥返回了无效统计");
+		throw new Error("The local deflicker bridge returned invalid statistics");
 	}
 	return { changedBytes, frameCount };
 }
@@ -254,17 +256,17 @@ export async function runDeflickerPipeline({
 			waitForExit({
 				child: decoder,
 				getStderr: decoderStderr,
-				label: "视频解码",
+				label: "Video decoding",
 			}),
 			waitForExit({
 				child: host,
 				getStderr: hostStderr,
-				label: "本机防闪烁",
+				label: "Local deflicker",
 			}),
 			waitForExit({
 				child: encoder,
 				getStderr: encoderStderr,
-				label: "视频编码",
+				label: "Video encoding",
 			}),
 		]);
 		if (signal?.aborted) throw abortError();

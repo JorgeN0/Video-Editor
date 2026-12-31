@@ -282,7 +282,7 @@ export function ColorPropertiesPanel({
 			sourceId: element.id,
 		});
 		if (targets.length === 0) {
-			toast.info("没有其他可调色的视频或图片片段");
+			toast.info("No other video or image clips can be color graded");
 			return;
 		}
 		pushHistory();
@@ -298,7 +298,7 @@ export function ColorPropertiesPanel({
 				false
 			);
 		}
-		toast.success(`已将调色应用到 ${targets.length} 个片段`);
+		toast.success(`Color grading applied to ${targets.length} clip(s)`);
 	};
 	const saveColorPreset = (name?: string) => {
 		const preset = createColorPreset({ settings, name });
@@ -307,9 +307,9 @@ export function ColorPropertiesPanel({
 			persistColorPresets({ presets: next });
 			setPresets(next);
 			setSelectedPresetId(preset.id);
-			toast.success("调色预设已保存");
+			toast.success("Color grading preset saved");
 		} catch {
-			toast.error("无法保存调色预设");
+			toast.error("Could not save color grading preset");
 		}
 	};
 	const applySelectedPreset = () => {
@@ -323,7 +323,7 @@ export function ColorPropertiesPanel({
 		persistSettings({
 			next: copyGradeToClip({ source: normalized, target: settings }),
 		});
-		toast.success(`已应用 ${preset.name}`);
+		toast.success(`Applied ${preset.name}`);
 	};
 	const deleteSelectedPreset = () => {
 		if (!selectedPresetId) return;
@@ -332,9 +332,9 @@ export function ColorPropertiesPanel({
 			persistColorPresets({ presets: next });
 			setPresets(next);
 			setSelectedPresetId(undefined);
-			toast.success("调色预设已删除");
+			toast.success("Color grading preset deleted");
 		} catch {
-			toast.error("无法删除调色预设");
+			toast.error("Could not delete color grading preset");
 		}
 	};
 	const bindings: ColorSettingsEditorBindings = {
@@ -357,7 +357,7 @@ export function ColorPropertiesPanel({
 		const mask = {
 			...structuredClone(DEFAULT_MEDIA_MASK),
 			id,
-			name: `调色蒙版 ${masks.length + 1}`,
+			name: `Color mask ${masks.length + 1}`,
 			type: "ellipse" as const,
 			width: 0.65,
 			height: 0.65,
@@ -397,28 +397,28 @@ export function ColorPropertiesPanel({
 			<Tabs value={activeColorTab} onValueChange={setActiveColorTab}>
 				<TabsList className="grid h-8 w-full grid-cols-5 gap-0.5 rounded-sm p-0.5">
 					<TabsTrigger value="basic" className="px-1 text-xs">
-						基础
+						Basic
 					</TabsTrigger>
 					<TabsTrigger value="hsl" className="px-1 text-xs">
 						HSL
 					</TabsTrigger>
 					<TabsTrigger value="curves" className="px-1 text-xs">
-						曲线
+						Curves
 					</TabsTrigger>
 					<TabsTrigger value="wheels" className="px-1 text-xs">
-						色轮
+						Color wheels
 					</TabsTrigger>
 					<TabsTrigger value="mask" className="px-1 text-xs">
-						蒙版
+						Mask
 					</TabsTrigger>
 				</TabsList>
 
 				{activeColorTab === "mask" ? null : (
 					<>
 						<div className="my-3 flex items-center justify-between gap-3 border-b border-border/70 pb-3">
-							<span className="text-xs font-medium">调色管线</span>
+							<span className="text-xs font-medium">Color pipeline</span>
 							<Switch
-								aria-label="启用调色管线"
+								aria-label="Enable color pipeline"
 								checked={settings.enabled}
 								onCheckedChange={(enabled) =>
 									persistSettings({ next: { ...settings, enabled } })
@@ -456,7 +456,7 @@ export function ColorPropertiesPanel({
 						<ColorManagementSettingsPanel bindings={bindings} />
 						<details className="mt-4 border-t border-border/70 pt-3">
 							<summary className="cursor-pointer select-none text-xs text-muted-foreground">
-								示波器
+								Scopes
 							</summary>
 							<div className="mt-3">
 								<ColorScopesPanel
@@ -490,7 +490,7 @@ export function ColorPropertiesPanel({
 						/>
 						<details className="mt-4 border-t border-border/70 pt-3">
 							<summary className="cursor-pointer select-none text-xs text-muted-foreground">
-								调色作用范围
+								Color grading scope
 							</summary>
 							<div className="mt-3">
 								<ColorMaskSettings

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15710,
-			"checksumSha256": "7eef97a7b14887ee1f1e52aaa64c3ca05a780faa1693f09fa7cb0ead045185fb",
+			"byteSize": 12860,
+			"checksumSha256": "58467effd526ce1d211394c36ccb9eb352bd80a6faf5b3f2b99d97934feb8d63",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-list-template/ribbon@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6250,
-			"checksumSha256": "ebd5a357b2ce6b0fabd5c2a26606c4ae418b3483b9c179222f2c5f4b59f633a4",
+			"byteSize": 6273,
+			"checksumSha256": "90b9c221527d560ea623f98dd753fd8dea23467e312aedf5f5076ecbddf6f803",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,32 +44,34 @@
 		},
 		"definition": {
 			"id": "list-template-ribbon",
-			"name": "列表模板飘带",
+			"name": "List templatesRibbon",
 			"category": "list-template",
 			"groupId": "templates",
 			"variantId": "ribbon",
-			"content": "方法列表",
+			"content": "Method list",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"list-template",
-				"列表模板",
-				"清单",
-				"第一步",
-				"三点总结",
-				"检查清单",
-				"方法列表",
+				"List templates",
+				"List",
+				"Step one",
+				"Three takeaways",
+				"Checklist",
+				"Method list",
 				"list",
+				"列表模板",
 				"步骤",
+				"清单",
 				"ribbon",
+				"Ribbon",
 				"飘带",
 				"横幅",
 				"促销",
 				"list-template-ribbon",
-				"列表模板飘带",
+				"List templatesRibbon",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-list-template-ribbon",
 				"packageId": "text-templates-list-template",
@@ -97,8 +99,8 @@
 		"template": {
 			"id": "list-template-ribbon",
 			"type": "text",
-			"name": "列表模板飘带",
-			"content": "方法列表",
+			"name": "List templatesRibbon",
+			"content": "Method list",
 			"fontSize": 62,
 			"fontFamily": "Arial",
 			"color": "#f0fdf4",
@@ -142,34 +144,34 @@
 		},
 		"templatePack": {
 			"id": "pack-list-template-ribbon",
-			"name": "列表模板飘带 pack",
+			"name": "List templatesRibbon pack",
 			"category": "list-template",
 			"copySlots": [
 				{
-					"defaultContent": "方法列表",
+					"defaultContent": "Method list",
 					"elementIndex": 0,
 					"id": "title",
-					"label": "标题"
+					"label": "Title"
 				},
 				{
-					"defaultContent": "01 关键动作",
+					"defaultContent": "01 Key action",
 					"elementIndex": 1,
 					"id": "item-1",
-					"label": "条目 1"
+					"label": "Item 1"
 				},
 				{
-					"defaultContent": "02 避坑提醒",
+					"defaultContent": "02 Pitfall alert",
 					"elementIndex": 2,
 					"id": "item-2",
-					"label": "条目 2"
+					"label": "Item 2"
 				}
 			],
 			"elements": [
 				{
 					"id": "list-template-ribbon",
 					"type": "text",
-					"name": "列表模板飘带 Header",
-					"content": "方法列表",
+					"name": "List templatesRibbon Header",
+					"content": "Method list",
 					"fontSize": 62,
 					"fontFamily": "Arial",
 					"color": "#f0fdf4",
@@ -214,8 +216,8 @@
 				{
 					"id": "list-template-ribbon",
 					"type": "text",
-					"name": "列表模板飘带 Item 1",
-					"content": "01 关键动作",
+					"name": "List templatesRibbon Item 1",
+					"content": "01 Key action",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#f0fdf4",
@@ -260,8 +262,8 @@
 				{
 					"id": "list-template-ribbon",
 					"type": "text",
-					"name": "列表模板飘带 Item 2",
-					"content": "02 避坑提醒",
+					"name": "List templatesRibbon Item 2",
+					"content": "02 Pitfall alert",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#f0fdf4",

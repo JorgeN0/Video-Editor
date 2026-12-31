@@ -140,7 +140,7 @@ describe("verified native CapCut transition mapping", () => {
 					/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 				),
 				is_overlap: true,
-				name: "叠化",
+				name: "Dissolve",
 				platform: "all",
 				resource_id: JIANYING_NATIVE_DISSOLVE_METADATA.resourceId,
 				type: "transition",

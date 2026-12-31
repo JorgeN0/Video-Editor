@@ -24,7 +24,9 @@ export function setupJianyingPersonCutoutIPC() {
 		JIANYING_PERSON_CUTOUT_RENDER_CHANNEL,
 		async (event, request: JianyingPersonCutoutRenderRequest) => {
 			if (!request.taskId || activeTasks.has(request.taskId)) {
-				throw new Error("人物抠像任务无效或已在运行");
+				throw new Error(
+					"The portrait cutout task is invalid or already running"
+				);
 			}
 			const controller = new AbortController();
 			activeTasks.set(request.taskId, controller);

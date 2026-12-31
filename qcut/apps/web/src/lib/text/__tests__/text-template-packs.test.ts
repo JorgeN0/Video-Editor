@@ -59,22 +59,22 @@ describe("text template packs", () => {
 		expect(pack?.elements[1].content).toBe(definition.content);
 		expect(pack?.copySlots).toEqual([
 			{
-				defaultContent: "本期重点",
+				defaultContent: "Key points today",
 				elementIndex: 0,
 				id: "kicker",
-				label: "眉标题",
+				label: "Eyebrow heading",
 			},
 			{
 				defaultContent: definition.content,
 				elementIndex: 1,
 				id: "headline",
-				label: "主标题",
+				label: "Main title",
 			},
 			{
-				defaultContent: "三句话讲清楚",
+				defaultContent: "Explained in three lines",
 				elementIndex: 2,
 				id: "subhead",
-				label: "副标题",
+				label: "Subtitle",
 			},
 		]);
 	});
@@ -122,14 +122,14 @@ describe("text template packs", () => {
 			"“"
 		);
 		expect(splitPack?.elements.map((element) => element.content)).toEqual([
-			"之前",
-			"之后",
+			"Before",
+			"After",
 			"VS",
 		]);
 		expect(timelinePack?.elements.map((element) => element.content)).toEqual([
-			"阶段 1",
+			"Stage 1",
 			getFirstDefinition({ category: "timeline-template" }).content,
-			"结果",
+			"Result",
 		]);
 	});
 
@@ -162,18 +162,18 @@ describe("text template packs", () => {
 		if (!splitPack) throw new Error("Expected split pack");
 
 		const updatedPack = applyTextTemplatePackCopy({
-			contents: ["改版前", "   "],
+			contents: ["Before redesign", "   "],
 			pack: splitPack,
 		});
 
 		expect(updatedPack.elements.map((element) => element.content)).toEqual([
-			"改版前",
-			"之后",
+			"Before redesign",
+			"After",
 			"VS",
 		]);
 		expect(updatedPack.copySlots.map((slot) => slot.defaultContent)).toEqual([
-			"改版前",
-			"之后",
+			"Before redesign",
+			"After",
 		]);
 	});
 });

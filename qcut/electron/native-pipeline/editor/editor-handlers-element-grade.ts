@@ -296,7 +296,7 @@ async function lutPatch({
 			throw new FlagError("Give --lut-file or --lut-clear, not both");
 		}
 		// `cube: null` drops the stored cube; a disabled LUT alone would keep it.
-		return { enabled: false, presetId: "none", name: "无", cube: null };
+		return { enabled: false, presetId: "none", name: "None", cube: null };
 	}
 	if (!opts.lutFile) {
 		if (opts.lutName !== undefined) {

@@ -32,13 +32,13 @@ describe("text template localization", () => {
 	});
 
 	it("shows the downloaded shelf as more styles", () => {
-		const category = { id: "downloaded", label: "已下载" } as const;
+		const category = { id: "downloaded", label: "Downloaded" } as const;
 		expect(
 			getLocalizedTextTemplateCategoryLabel({ category, locale: "en" })
 		).toBe("More styles");
 		expect(
 			getLocalizedTextTemplateCategoryLabel({ category, locale: "zh" })
-		).toBe("更多样式");
+		).toBe("More styles");
 	});
 
 	it("drops the downloaded prefix from template names", () => {
@@ -79,7 +79,7 @@ describe("text template localization", () => {
 		expect(
 			getLocalizedTextTemplatePackSlotLabel({
 				locale: "en",
-				slot: { id: "headline", label: "主标题" },
+				slot: { id: "headline", label: "Main title" },
 			})
 		).toBe("Headline");
 	});

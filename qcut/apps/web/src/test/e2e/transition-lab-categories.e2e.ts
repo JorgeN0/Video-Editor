@@ -4,19 +4,19 @@ import type { Locator } from "@playwright/test";
 import { createTestProject, expect, test } from "./helpers/electron-helpers";
 
 const categories = [
-	{ label: "叠化", count: 40 },
-	{ label: "分割", count: 40 },
-	{ label: "故障", count: 40 },
-	{ label: "光效", count: 40 },
-	{ label: "互动 emoji", count: 40 },
-	{ label: "幻灯片", count: 40 },
-	{ label: "模糊", count: 40 },
-	{ label: "扭曲", count: 40 },
-	{ label: "拍摄", count: 40 },
-	{ label: "运镜", count: 40 },
-	{ label: "自然", count: 40 },
-	{ label: "综艺", count: 40 },
-	{ label: "MG 动画", count: 40 },
+	{ label: "Dissolve", count: 40 },
+	{ label: "Split", count: 40 },
+	{ label: "Glitch", count: 40 },
+	{ label: "Light effects", count: 40 },
+	{ label: "Interactive emoji", count: 40 },
+	{ label: "Slideshow", count: 40 },
+	{ label: "Blur", count: 40 },
+	{ label: "Distortion", count: 40 },
+	{ label: "Shooting", count: 40 },
+	{ label: "Camera moves", count: 40 },
+	{ label: "Nature", count: 40 },
+	{ label: "Variety", count: 40 },
+	{ label: "MG animation", count: 40 },
 ] as const;
 
 async function assertCategory({
@@ -46,11 +46,11 @@ test("indexes 520 local Jianying transitions with real lazy previews", async ({
 	await expect(view).toBeVisible();
 	const sidebar = view.getByTestId("transition-sidebar");
 	const effectsToggle = sidebar.getByRole("button", {
-		name: "转场效果",
+		name: "Transitions",
 		exact: true,
 	});
 	const labButton = sidebar.getByRole("button", {
-		name: "转场实验室",
+		name: "Transition Lab",
 		exact: true,
 	});
 	const screenshotDirectory = path.resolve(
@@ -66,7 +66,7 @@ test("indexes 520 local Jianying transitions with real lazy previews", async ({
 	await effectsToggle.click();
 	await expect(effectsToggle).toHaveAttribute("aria-expanded", "false");
 	await expect(
-		sidebar.getByRole("button", { name: "热门", exact: true })
+		sidebar.getByRole("button", { name: "Trending", exact: true })
 	).toHaveCount(0);
 	await expect(labButton).toBeVisible();
 	await page.screenshot({
@@ -92,7 +92,7 @@ test("indexes 520 local Jianying transitions with real lazy previews", async ({
 	await assertCategory({ sidebar, index: 0 });
 
 	await sidebar.getByRole("button", { name: /运镜\s+40 个转场/ }).click();
-	const search = view.getByRole("textbox", { name: "搜索转场" });
+	const search = view.getByRole("textbox", { name: "Search transitions" });
 	await search.fill("7049979667406656014");
 	await expect(
 		view.getByTestId("transition-card-jianying-local-3d-space")

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20728,
-			"checksumSha256": "b91a5b25df1d6af263ad4e5e617baf7bafd9cedcffc280981a8e130ad2bc3a0d",
+			"byteSize": 25354,
+			"checksumSha256": "defa1f057ac6560abf184da3a400d64332ed6fe768d793612c0b3085874001da",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/legacy/dark-bubble@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2015,
-			"checksumSha256": "bd380ccf95e21d0f7c376b3e4f9f47b4945789663e68332145cf6a39fdb868a6",
+			"byteSize": 1993,
+			"checksumSha256": "c6526e138458d5f3b26bfbb66aeaba166f2b0a10295bf51be1c32e9a51c143e1",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -61,7 +61,6 @@
 				"legacy-dark-bubble"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-legacy-dark-bubble",
 				"packageId": "text-new-text-lower-third",

@@ -65,7 +65,7 @@ function patchCurrentMask({
 }
 
 function errorMessage({ error }: { error: unknown }) {
-	if (!(error instanceof Error)) return "本机运动跟踪失败";
+	if (!(error instanceof Error)) return "Local motion tracking failed";
 	return error.message
 		.replace(/^Error invoking remote method '[^']+':\s*/u, "")
 		.replace(/^Error:\s*/u, "");
@@ -122,8 +122,9 @@ export async function runJianyingMotionTracking({
 	});
 	try {
 		const target = currentTarget({ elementId, maskId, trackId });
-		if (!target) throw new Error("跟踪蒙版已不存在");
-		if (!sourcePath) throw new Error("找不到视频的本机路径");
+		if (!target) throw new Error("The tracked mask no longer exists");
+		if (!sourcePath)
+			throw new Error("Could not find the local path of the video");
 		const trackedMask = await trackMediaMaskWithJianying({
 			api,
 			currentFrame,

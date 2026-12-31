@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-cutout",
-		"name": "基础文本剪纸",
+		"name": "Basic textPaper cut",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "cutout",
@@ -23,18 +23,18 @@
 		"stylePresetId": "blue-outline",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"cutout",
+			"Paper cut",
 			"剪纸",
 			"贴边",
 			"层次",
 			"basic-cutout",
-			"基础文本剪纸",
+			"Basic textPaper cut",
 			"new-text"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-cutout",
 			"packageId": "text-new-text-basic",
@@ -62,7 +62,7 @@
 	"template": {
 		"id": "basic-cutout",
 		"type": "text",
-		"name": "基础文本剪纸",
+		"name": "Basic textPaper cut",
 		"content": "Default text",
 		"fontSize": 70,
 		"fontFamily": "Arial",

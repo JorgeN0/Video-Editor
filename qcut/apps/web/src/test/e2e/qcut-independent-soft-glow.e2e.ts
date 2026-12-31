@@ -124,7 +124,7 @@ test.describe("Independent C++ cinematic soft glow", () => {
 			await clip.click();
 			await page.getByTestId("filters-panel-tab").click();
 			await page
-				.getByRole("button", { name: "滤镜实验室", exact: true })
+				.getByRole("button", { name: "Filter Lab", exact: true })
 				.click();
 			await page
 				.getByRole("tab", { name: "Offcut Metal", exact: true })
@@ -166,7 +166,7 @@ test.describe("Independent C++ cinematic soft glow", () => {
 				)
 			).toBe(true);
 			await library
-				.getByRole("button", { name: "A 原图", exact: true })
+				.getByRole("button", { name: "A Original", exact: true })
 				.click();
 			await expect
 				.poll(() => readEffect({ page }))
@@ -184,7 +184,7 @@ test.describe("Independent C++ cinematic soft glow", () => {
 				.toBe(paintedZero.inputSha256);
 			await setPhase({ app, phase: "restored-0" });
 			await library
-				.getByRole("button", { name: "B 滤镜", exact: true })
+				.getByRole("button", { name: "B Filter", exact: true })
 				.click();
 			await expectCpuPreview({ page, intensity: 0 });
 			const paintedRestored = await expectPaintedCpu({

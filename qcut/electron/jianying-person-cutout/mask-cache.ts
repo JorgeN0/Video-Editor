@@ -161,7 +161,9 @@ export async function createPersonCutoutCacheIdentity({
 		pipelineDescriptor ??
 		defaultPersonCutoutPipelineDescriptor({ modelRoute: resolvedModelRoute });
 	if (resolvedPipelineDescriptor.modelRoute !== resolvedModelRoute) {
-		throw new Error("人物抠像管线与模型路线不一致");
+		throw new Error(
+			"The portrait cutout pipeline does not match the model route"
+		);
 	}
 	return {
 		blendImplementation,
@@ -335,7 +337,7 @@ export async function commitPersonCutoutMaskCache({
 	const alphaPath = path.join(buildDirectory, "alpha.gray");
 	const alphaStat = await stat(alphaPath);
 	if (frameCount <= 0 || alphaStat.size !== alphaBytes) {
-		throw new Error("人物蒙版缓存不完整，已停止导出");
+		throw new Error("The portrait mask cache is incomplete. Export stopped");
 	}
 	const manifest: PersonCutoutMaskCacheManifest = {
 		alphaBytes,

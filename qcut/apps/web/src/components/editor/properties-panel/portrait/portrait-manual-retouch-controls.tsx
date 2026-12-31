@@ -166,10 +166,10 @@ export function PortraitManualRetouchControls({
 					const label =
 						candidate === "smooth"
 							? isZh
-								? "手动磨皮"
+								? "Manual skin smoothing"
 								: "Manual smooth"
 							: isZh
-								? "手动祛痘"
+								? "Manual blemish removal"
 								: "Blemish repair";
 					return (
 						<Button
@@ -195,56 +195,56 @@ export function PortraitManualRetouchControls({
 					<RetouchIconButton
 						active={mode === "paint"}
 						disabled={controlsDisabled}
-						label={isZh ? "画笔" : "Brush"}
+						label={isZh ? "Brush" : "Brush"}
 						onClick={() => setMode({ mode: "paint" })}
 					>
 						<Brush className="size-4">
-							<title>{isZh ? "画笔" : "Brush"}</title>
+							<title>{isZh ? "Brush" : "Brush"}</title>
 						</Brush>
 					</RetouchIconButton>
 					<RetouchIconButton
 						active={mode === "erase"}
 						disabled={controlsDisabled}
-						label={isZh ? "擦除" : "Erase"}
+						label={isZh ? "Erase" : "Erase"}
 						onClick={() => setMode({ mode: "erase" })}
 					>
 						<Eraser className="size-4">
-							<title>{isZh ? "擦除" : "Erase"}</title>
+							<title>{isZh ? "Erase" : "Erase"}</title>
 						</Eraser>
 					</RetouchIconButton>
 				</div>
 				<div className="flex items-center gap-1">
 					<RetouchIconButton
 						disabled={disabled || strokes.length === 0}
-						label={isZh ? "撤销" : "Undo"}
+						label={isZh ? "Undo" : "Undo"}
 						onClick={undo}
 					>
 						<Undo2 className="size-4">
-							<title>{isZh ? "撤销" : "Undo"}</title>
+							<title>{isZh ? "Undo" : "Undo"}</title>
 						</Undo2>
 					</RetouchIconButton>
 					<RetouchIconButton
 						disabled={disabled || redoStrokes.length === 0}
-						label={isZh ? "重做" : "Redo"}
+						label={isZh ? "Redo" : "Redo"}
 						onClick={redo}
 					>
 						<Redo2 className="size-4">
-							<title>{isZh ? "重做" : "Redo"}</title>
+							<title>{isZh ? "Redo" : "Redo"}</title>
 						</Redo2>
 					</RetouchIconButton>
 					<RetouchIconButton
 						disabled={disabled || strokes.length === 0}
-						label={isZh ? "清空" : "Clear"}
+						label={isZh ? "Clear" : "Clear"}
 						onClick={clear}
 					>
 						<RotateCcw className="size-4">
-							<title>{isZh ? "清空" : "Clear"}</title>
+							<title>{isZh ? "Clear" : "Clear"}</title>
 						</RotateCcw>
 					</RetouchIconButton>
 				</div>
 			</div>
 			<NumberControl
-				label={isZh ? "大小" : "Size"}
+				label={isZh ? "Size" : "Size"}
 				value={size}
 				min={1}
 				max={100}
@@ -254,7 +254,7 @@ export function PortraitManualRetouchControls({
 				onInteractionEnd={onInteractionEnd}
 			/>
 			<NumberControl
-				label={isZh ? "强度" : "Intensity"}
+				label={isZh ? "Intensity" : "Intensity"}
 				value={intensity}
 				min={0}
 				max={100}
@@ -266,18 +266,18 @@ export function PortraitManualRetouchControls({
 			<div className="flex items-center justify-between border-t border-border/70 pt-3 text-[10px] text-muted-foreground">
 				<span className="inline-flex items-center gap-1">
 					<Database className="size-3">
-						<title>{isZh ? "本机缓存" : "Local cache"}</title>
+						<title>{isZh ? "Local cache" : "Local cache"}</title>
 					</Database>
-					{isZh ? "本机缓存" : "Local cache"}
+					{isZh ? "Local cache" : "Local cache"}
 				</span>
 				<span data-testid="portrait-manual-stroke-count">
-					{isZh ? `${strokes.length} 笔` : `${strokes.length} strokes`}
+					{isZh ? `Strokes: ${strokes.length}` : `${strokes.length} strokes`}
 				</span>
 			</div>
 			{toolReady ? null : (
 				<p className="text-[10px] text-muted-foreground">
 					{isZh
-						? "该原版效果包尚未进入本机私有库"
+						? "This original effect package is not in the local private library yet"
 						: "This native package is not cached locally"}
 				</p>
 			)}

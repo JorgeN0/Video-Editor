@@ -25,7 +25,7 @@ const BETA4_TRANSITION_PRESETS: Readonly<
 	Record<string, { name: string; preset: InteropTransitionPreset }>
 > = {
 	"6726711499676455435": {
-		name: "左移",
+		name: "Slide left",
 		preset: {
 			presetId: "move-left",
 			clipType: "push",
@@ -34,7 +34,7 @@ const BETA4_TRANSITION_PRESETS: Readonly<
 		},
 	},
 	"6726711296063967748": {
-		name: "右移",
+		name: "Slide right",
 		preset: {
 			presetId: "move-right",
 			clipType: "push",
@@ -43,7 +43,7 @@ const BETA4_TRANSITION_PRESETS: Readonly<
 		},
 	},
 	"6747979085894390279": {
-		name: "翻页",
+		name: "Page turn",
 		preset: {
 			presetId: "page-flip",
 			clipType: "page-flip",
@@ -53,7 +53,7 @@ const BETA4_TRANSITION_PRESETS: Readonly<
 		},
 	},
 	"7316901787762430491": {
-		name: "横移模糊",
+		name: "Horizontal motion blur",
 		preset: {
 			presetId: "horizontal-motion-blur",
 			clipType: "motion-blur",
@@ -63,7 +63,7 @@ const BETA4_TRANSITION_PRESETS: Readonly<
 		},
 	},
 	"6724239388189921806": {
-		name: "闪黑",
+		name: "Flash to black",
 		preset: {
 			presetId: "fade-black",
 			clipType: "fade-black",
@@ -71,7 +71,7 @@ const BETA4_TRANSITION_PRESETS: Readonly<
 		},
 	},
 	"6724845376098013708": {
-		name: "闪白",
+		name: "Flash to white",
 		preset: {
 			presetId: "fade-white",
 			clipType: "fade-white",

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 11800,
-			"checksumSha256": "cc9a6e02761e5919127189b7d3ead1238cbfc6e23266a4ade3f876f782e3485f",
+			"byteSize": 11624,
+			"checksumSha256": "9da65d8955d6d8cc517913921ea3110f77ff5951639d7bcbb2042c2a09cb6df2",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/fire@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6288,
-			"checksumSha256": "0f67c5c15e18f60369c49d82d89369725a9563c22da50038e8c65520ab553503",
+			"byteSize": 9515,
+			"checksumSha256": "03b0264e61ef24a91da04b0b32561a6d34b8164258f0a53ad41bf2b985be23e4",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,34 +50,35 @@
 		},
 		"definition": {
 			"id": "split-template-fire",
-			"name": "分屏模板火焰",
+			"name": "Split screen templatesFire",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "fire",
-			"content": "改版前",
+			"content": "Before redesign",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"fire",
+				"Fire",
 				"火焰",
 				"热血",
 				"红色",
 				"hot",
 				"split-template-fire",
-				"分屏模板火焰",
+				"Split screen templatesFire",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-split-template-fire",
 				"packageId": "text-templates-split-template",
@@ -103,14 +104,46 @@
 				"glowBlur": 22,
 				"width": 780,
 				"height": 230,
-				"animationType": "scale"
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			}
 		},
 		"template": {
 			"id": "split-template-fire",
 			"type": "text",
-			"name": "分屏模板火焰",
-			"content": "改版前",
+			"name": "Split screen templatesFire",
+			"content": "Before redesign",
 			"fontSize": 76,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",
@@ -143,39 +176,72 @@
 			"glowOpacity": 0.8,
 			"glowBlur": 22,
 			"curve": 0,
-			"animationType": "scale",
+			"animationType": "none",
 			"animationDuration": 0.6,
 			"animationDelay": 0,
 			"blendMode": "normal",
 			"duration": 5,
 			"startTime": 0,
 			"trimStart": 0,
-			"trimEnd": 0
+			"trimEnd": 0,
+			"textAnimations": {
+				"schemaVersion": 1,
+				"entrance": {
+					"sourcePreset": {
+						"id": "scale-up",
+						"version": 1
+					},
+					"timing": {
+						"duration": 0.55,
+						"delay": 0,
+						"easing": {
+							"type": "cubicBezier",
+							"x1": 0.25,
+							"y1": 0.46,
+							"x2": 0.45,
+							"y2": 0.94
+						}
+					},
+					"sequence": {
+						"unit": "all",
+						"order": "forward",
+						"staggerRatio": 0,
+						"seed": 831810951
+					},
+					"target": "textAndBackground",
+					"effect": {
+						"kind": "scale",
+						"hiddenScale": 0.5,
+						"overshoot": 0,
+						"fade": true
+					}
+				}
+			}
 		},
 		"templatePack": {
 			"id": "pack-split-template-fire",
-			"name": "分屏模板火焰 pack",
+			"name": "Split screen templatesFire pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-fire",
 					"type": "text",
-					"name": "分屏模板火焰 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesFire Left Label",
+					"content": "Before",
 					"fontSize": 76,
 					"fontFamily": "Arial",
 					"color": "#fff7ed",
@@ -208,20 +274,53 @@
 					"glowOpacity": 0.8,
 					"glowBlur": 22,
 					"curve": 0,
-					"animationType": "scale",
+					"animationType": "none",
 					"animationDuration": 0.6,
 					"animationDelay": 0,
 					"blendMode": "normal",
 					"duration": 5,
 					"startTime": 0,
 					"trimStart": 0,
-					"trimEnd": 0
+					"trimEnd": 0,
+					"textAnimations": {
+						"schemaVersion": 1,
+						"entrance": {
+							"sourcePreset": {
+								"id": "scale-up",
+								"version": 1
+							},
+							"timing": {
+								"duration": 0.55,
+								"delay": 0,
+								"easing": {
+									"type": "cubicBezier",
+									"x1": 0.25,
+									"y1": 0.46,
+									"x2": 0.45,
+									"y2": 0.94
+								}
+							},
+							"sequence": {
+								"unit": "all",
+								"order": "forward",
+								"staggerRatio": 0,
+								"seed": 831810951
+							},
+							"target": "textAndBackground",
+							"effect": {
+								"kind": "scale",
+								"hiddenScale": 0.5,
+								"overshoot": 0,
+								"fade": true
+							}
+						}
+					}
 				},
 				{
 					"id": "split-template-fire",
 					"type": "text",
-					"name": "分屏模板火焰 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesFire Right Label",
+					"content": "After",
 					"fontSize": 76,
 					"fontFamily": "Arial",
 					"color": "#fb923c",
@@ -254,19 +353,52 @@
 					"glowOpacity": 0.8,
 					"glowBlur": 22,
 					"curve": 0,
-					"animationType": "scale",
+					"animationType": "none",
 					"animationDuration": 0.6,
 					"animationDelay": 0,
 					"blendMode": "normal",
 					"duration": 5,
 					"startTime": 0,
 					"trimStart": 0,
-					"trimEnd": 0
+					"trimEnd": 0,
+					"textAnimations": {
+						"schemaVersion": 1,
+						"entrance": {
+							"sourcePreset": {
+								"id": "scale-up",
+								"version": 1
+							},
+							"timing": {
+								"duration": 0.55,
+								"delay": 0,
+								"easing": {
+									"type": "cubicBezier",
+									"x1": 0.25,
+									"y1": 0.46,
+									"x2": 0.45,
+									"y2": 0.94
+								}
+							},
+							"sequence": {
+								"unit": "all",
+								"order": "forward",
+								"staggerRatio": 0,
+								"seed": 831810951
+							},
+							"target": "textAndBackground",
+							"effect": {
+								"kind": "scale",
+								"hiddenScale": 0.5,
+								"overshoot": 0,
+								"fade": true
+							}
+						}
+					}
 				},
 				{
 					"id": "split-template-fire",
 					"type": "text",
-					"name": "分屏模板火焰 Center Divider",
+					"name": "Split screen templatesFire Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",
@@ -300,14 +432,47 @@
 					"glowOpacity": 0.8,
 					"glowBlur": 22,
 					"curve": 0,
-					"animationType": "scale",
+					"animationType": "none",
 					"animationDuration": 0.6,
 					"animationDelay": 0,
 					"blendMode": "normal",
 					"duration": 5,
 					"startTime": 0,
 					"trimStart": 0,
-					"trimEnd": 0
+					"trimEnd": 0,
+					"textAnimations": {
+						"schemaVersion": 1,
+						"entrance": {
+							"sourcePreset": {
+								"id": "scale-up",
+								"version": 1
+							},
+							"timing": {
+								"duration": 0.55,
+								"delay": 0,
+								"easing": {
+									"type": "cubicBezier",
+									"x1": 0.25,
+									"y1": 0.46,
+									"x2": 0.45,
+									"y2": 0.94
+								}
+							},
+							"sequence": {
+								"unit": "all",
+								"order": "forward",
+								"staggerRatio": 0,
+								"seed": 831810951
+							},
+							"target": "textAndBackground",
+							"effect": {
+								"kind": "scale",
+								"hiddenScale": 0.5,
+								"overshoot": 0,
+								"fade": true
+							}
+						}
+					}
 				}
 			]
 		}

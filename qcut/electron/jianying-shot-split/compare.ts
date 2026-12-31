@@ -22,7 +22,9 @@ export function compareShotSplitResults({
 	torch: JianyingShotSplitResult;
 }): JianyingShotSplitComparison {
 	if (!Number.isSafeInteger(toleranceFrames) || toleranceFrames < 0) {
-		throw new Error("镜头分割对比容差必须是非负整数");
+		throw new Error(
+			"Shot detection comparison tolerance must be a non-negative integer"
+		);
 	}
 	const remaining = [...torch.cutFrames].sort(
 		(first, second) => first - second

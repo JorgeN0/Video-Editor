@@ -85,7 +85,7 @@ export function PortraitAdjustmentSection({
 	const visibleControls = controls.filter(
 		(control) => categoryForControl({ control }) === selectedCategory
 	);
-	const resetLabel = locale === "zh" ? "重置本组" : "Reset group";
+	const resetLabel = locale === "zh" ? "Reset this group" : "Reset group";
 	const editingDisabled = disabled || readOnly;
 	const reset = () => {
 		if (editingDisabled) return;
@@ -110,7 +110,7 @@ export function PortraitAdjustmentSection({
 				{categories.length > 1 ? (
 					<div
 						className="flex min-w-0 flex-wrap gap-1"
-						aria-label={locale === "zh" ? "五官分组" : "Feature group"}
+						aria-label={locale === "zh" ? "Feature groups" : "Feature group"}
 					>
 						{categories.map((category) => (
 							<Button

@@ -31,7 +31,10 @@ function prepareLayer({ context }: { context: RenderContext }) {
 			...COMPOSITION_CANVAS_CONTEXT_SETTINGS,
 			alpha: true,
 		});
-		if (!layer) throw new Error("无法创建独立特效的片段画布。");
+		if (!layer)
+			throw new Error(
+				"Could not create a clip canvas for the standalone effect."
+			);
 		ctx = layer;
 		scratchLayers.set(source, ctx);
 	} else {

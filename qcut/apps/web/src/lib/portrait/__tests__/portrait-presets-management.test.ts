@@ -87,16 +87,16 @@ describe("portrait preset management", () => {
 
 	it("rejects files that are not supported preset exports", () => {
 		expect(() => parsePortraitPresetExport({ value: null })).toThrow(
-			"格式无效"
+			"Invalid preset file format"
 		);
 		expect(() =>
 			parsePortraitPresetExport({ value: { kind: "something-else" } })
-		).toThrow("不是 Offcut");
+		).toThrow("not an Offcut");
 		expect(() =>
 			parsePortraitPresetExport({
 				value: { kind: "qcut-portrait-presets", version: 999, presets: [] },
 			})
-		).toThrow("版本不受支持");
+		).toThrow("Unsupported preset file version");
 		expect(() =>
 			parsePortraitPresetExport({
 				value: {
@@ -105,6 +105,6 @@ describe("portrait preset management", () => {
 					presets: [{ bogus: true }],
 				},
 			})
-		).toThrow("没有可用的预设");
+		).toThrow("no usable presets");
 	});
 });

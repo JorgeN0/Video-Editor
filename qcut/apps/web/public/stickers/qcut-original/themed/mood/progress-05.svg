@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<rect x="44" y="178" width="424" height="156" rx="39" fill="#4a2b45" stroke="white" stroke-width="28"/><rect x="74" y="285" width="364" height="22" rx="11" fill="white" opacity="0.35"/><rect x="74" y="285" width="302" height="22" rx="11" fill="#ff5d8f"/><text x="256" y="235" text-anchor="middle" dominant-baseline="middle" fill="white" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">震惊</text>
+		<rect x="44" y="178" width="424" height="156" rx="39" fill="#4a2b45" stroke="white" stroke-width="28"/><rect x="74" y="285" width="364" height="22" rx="11" fill="white" opacity="0.35"/><rect x="74" y="285" width="302" height="22" rx="11" fill="#ff5d8f"/><text x="256" y="235" text-anchor="middle" dominant-baseline="middle" fill="white" stroke="white" stroke-width="0" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="73" font-weight="900">Shocked</text>
 		<path d="M 397 82 C 369 55 339 90 397 132 C 455 90 425 55 397 82 Z" fill="#8f7cff" stroke="white" stroke-width="11"/>
 		<g fill="#8f7cff" stroke="white" stroke-width="7" stroke-linejoin="round">
 		<path d="M 78 96 L 88 126 L 119 136 L 88 146 L 78 177 L 68 146 L 37 136 L 68 126 Z"/>

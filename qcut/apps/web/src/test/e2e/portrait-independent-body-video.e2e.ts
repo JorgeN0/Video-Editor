@@ -79,9 +79,12 @@ test("independent smart body follows a video clip's history in preview, export a
 			)
 		).toBe(FPS);
 		await panel
-			.getByRole("combobox", { name: "美颜处理引擎", exact: true })
+			.getByRole("combobox", {
+				name: "Face retouch processing engine",
+				exact: true,
+			})
 			.click();
-		await page.getByRole("option", { name: "自研", exact: true }).click();
+		await page.getByRole("option", { name: "Offcut", exact: true }).click();
 		await expect(page.getByTestId("portrait-engine-runtime")).toHaveCount(0, {
 			timeout: 120_000,
 		});

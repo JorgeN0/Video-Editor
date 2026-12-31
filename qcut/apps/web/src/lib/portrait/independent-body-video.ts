@@ -278,13 +278,18 @@ export function createIndependentBodyVideoDecoder({
 			"independent-body-video",
 			{ signal }
 		);
-		if (!source) throw new Error("自研美体视频需要可顺序解码的本地视频素材");
+		if (!source)
+			throw new Error(
+				"Offcut body shaping video needs local video media that can be decoded sequentially"
+			);
 		const decoded = await source.frameAt(
 			independentBodyVideoSourceTime({ clip, frame })
 		);
 		signal?.throwIfAborted();
 		if (!decoded || decoded.canvas.width <= 0 || decoded.canvas.height <= 0)
-			throw new Error(`自研美体视频在第 ${frame} 帧没有解出画面`);
+			throw new Error(
+				`Offcut body shaping video got no decoded picture at frame ${frame}`
+			);
 		canvas ??= document.createElement("canvas");
 		if (canvas.width !== width) canvas.width = width;
 		if (canvas.height !== height) canvas.height = height;
@@ -330,7 +335,9 @@ export async function renderIndependentBodyVideoFrame({
 	signal?.throwIfAborted();
 	const api = window.electronAPI?.beautyLab;
 	if (!api?.renderIndependentSequenceFrame)
-		throw new Error("自研美体视频需要 Offcut 桌面版");
+		throw new Error(
+			"Offcut body shaping video requires the Offcut desktop app"
+		);
 	const render = api.renderIndependentSequenceFrame;
 	const renderAdjustments = structuredClone(adjustments);
 	const identity = await independentBodyVideoClipIdentity({
@@ -360,7 +367,9 @@ export async function renderIndependentBodyVideoFrame({
 				sourceClock &&
 				(!Number.isFinite(sourceTimestampSeconds) || sourceTimestampSeconds < 0)
 			)
-				throw new Error("自研美体视频没有有效的源帧时间戳");
+				throw new Error(
+					"Offcut body shaping video has no valid source frame timestamps"
+				);
 			const requestId = `body-video-${crypto.randomUUID()}`;
 			// Cancelling drops the frame while it still waits in the engine queue; a
 			// frame already running completes and is cached, so no history is lost.
@@ -385,7 +394,7 @@ export async function renderIndependentBodyVideoFrame({
 				});
 				signal?.throwIfAborted();
 				if (result.requestId !== requestId)
-					throw new Error("自研美颜返回了不匹配的画面");
+					throw new Error("Offcut face retouch returned a mismatched frame");
 				return result;
 			} finally {
 				signal?.removeEventListener("abort", cancel);
@@ -396,10 +405,15 @@ export async function renderIndependentBodyVideoFrame({
 		// checkpoint failed to restore and an earlier one answers) names a new
 		// start: a few rebuilds are reasonable, an endless chase is not.
 		for (let attempt = 0; result.status === "replay"; attempt++) {
-			if (attempt === 3) throw new Error("自研美体视频的历史状态无法重建");
+			if (attempt === 3)
+				throw new Error(
+					"Could not rebuild the history state for Offcut body shaping video"
+				);
 			const from = result.from;
 			if (!Number.isInteger(from) || from < 0 || from > frame)
-				throw new Error("自研美体视频返回了无效的重放起点");
+				throw new Error(
+					"Offcut body shaping video returned an invalid replay start point"
+				);
 			let gap: BeautyLabIndependentSequenceFrameResult | undefined;
 			for (let index = from; index < frame && !gap; index++) {
 				const replayed = await submit({ index, replay: true });
@@ -412,7 +426,7 @@ export async function renderIndependentBodyVideoFrame({
 			result.height !== height ||
 			result.rgba.byteLength !== width * height * 4
 		)
-			throw new Error("自研美颜返回了不匹配的画面");
+			throw new Error("Offcut face retouch returned a mismatched frame");
 		return result.rgba;
 	} finally {
 		await decoder.dispose();

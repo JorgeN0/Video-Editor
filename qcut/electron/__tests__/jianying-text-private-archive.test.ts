@@ -258,6 +258,6 @@ describe("Offcut Jianying text private archive", () => {
 				archiveRoot,
 				sourceCacheRoot: join(workspace, "missing-jianying"),
 			})
-		).rejects.toThrow("尚未建立花字私有备份");
+		).rejects.toThrow("has not created a private styled text backup");
 	});
 });

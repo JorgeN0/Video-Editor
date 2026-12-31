@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 14814,
-			"checksumSha256": "9abca75d75765500e14596a7520a6432f90016291080efada042cf57139a649b",
+			"byteSize": 12922,
+			"checksumSha256": "17eaebeaf45a306af74c2e9803325964de0356e75746a26796e9eb64e8d50780",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/bubble@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2302,
-			"checksumSha256": "161ba7d27cf5f7435a4191d5beffa7164762eee9cc1daa8e75ec16b4b41a4c93",
+			"byteSize": 2287,
+			"checksumSha256": "6cd235a2fa30d1b81b2995d84e0869c7b5395e3e5633f8a0fa315b6480332c5c",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "drafts-bubble",
-			"name": "草稿气泡",
+			"name": "DraftBubble",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "bubble",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"bubble",
+				"Bubble",
 				"气泡",
 				"圆润",
 				"可爱",
 				"drafts-bubble",
-				"草稿气泡",
+				"DraftBubble",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-mine-drafts-bubble",
 				"packageId": "text-mine-drafts",
@@ -94,8 +94,8 @@
 		"template": {
 			"id": "drafts-bubble",
 			"type": "text",
-			"name": "草稿气泡",
-			"content": "草稿",
+			"name": "DraftBubble",
+			"content": "Draft",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#78716c",

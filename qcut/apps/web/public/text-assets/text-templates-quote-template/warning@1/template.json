@@ -15,33 +15,34 @@
 	},
 	"definition": {
 		"id": "quote-template-warning",
-		"name": "引用模板警示",
+		"name": "Quote templatesWarning",
 		"category": "quote-template",
 		"groupId": "templates",
 		"variantId": "warning",
-		"content": "金句摘录",
+		"content": "Memorable quote",
 		"stylePresetId": "yellow-callout",
 		"keywords": [
 			"quote-template",
-			"引用模板",
-			"引用",
-			"金句摘录",
-			"用户原话",
-			"一句话总结",
-			"观点引用",
+			"Quote templates",
+			"Quote",
+			"Memorable quote",
+			"In the user's words",
+			"One-line summary",
+			"Quoted opinion",
 			"quote",
+			"引用模板",
 			"金句",
 			"摘录",
 			"warning",
+			"Warning",
 			"警示",
 			"醒目",
 			"黄色",
 			"quote-template-warning",
-			"引用模板警示",
+			"Quote templatesWarning",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-quote-template-warning",
 			"packageId": "text-templates-quote-template",
@@ -74,8 +75,8 @@
 	"template": {
 		"id": "quote-template-warning",
 		"type": "text",
-		"name": "引用模板警示",
-		"content": "金句摘录",
+		"name": "Quote templatesWarning",
+		"content": "Memorable quote",
 		"fontSize": 68,
 		"fontFamily": "Arial",
 		"color": "#431407",
@@ -119,27 +120,27 @@
 	},
 	"templatePack": {
 		"id": "pack-quote-template-warning",
-		"name": "引用模板警示 pack",
+		"name": "Quote templatesWarning pack",
 		"category": "quote-template",
 		"copySlots": [
 			{
-				"defaultContent": "金句摘录",
+				"defaultContent": "Memorable quote",
 				"elementIndex": 1,
 				"id": "quote",
-				"label": "引用正文"
+				"label": "Quote text"
 			},
 			{
-				"defaultContent": "— 观点摘录",
+				"defaultContent": "— Key quotes",
 				"elementIndex": 2,
 				"id": "attribution",
-				"label": "出处"
+				"label": "Source"
 			}
 		],
 		"elements": [
 			{
 				"id": "quote-template-warning",
 				"type": "text",
-				"name": "引用模板警示 Quote Mark",
+				"name": "Quote templatesWarning Quote Mark",
 				"content": "“",
 				"fontSize": 92,
 				"fontFamily": "Arial",
@@ -185,8 +186,8 @@
 			{
 				"id": "quote-template-warning",
 				"type": "text",
-				"name": "引用模板警示 Quote",
-				"content": "金句摘录",
+				"name": "Quote templatesWarning Quote",
+				"content": "Memorable quote",
 				"fontSize": 60,
 				"fontFamily": "Arial",
 				"color": "#431407",
@@ -231,8 +232,8 @@
 			{
 				"id": "quote-template-warning",
 				"type": "text",
-				"name": "引用模板警示 Attribution",
-				"content": "— 观点摘录",
+				"name": "Quote templatesWarning Attribution",
+				"content": "— Key quotes",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "rgba(255,255,255,0.82)",

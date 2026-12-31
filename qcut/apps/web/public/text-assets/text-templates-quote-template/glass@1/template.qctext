@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 8548,
-			"checksumSha256": "c35e9340947a01c9d8ca29f85d1f474848420a13e5b6c3d48f93ed9d6144513b",
+			"byteSize": 9412,
+			"checksumSha256": "bd436f1defbf31040746877df696a07bce942e7ec129c6c59e466dfc8802d687",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/glass@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6248,
-			"checksumSha256": "e8947aa40afbf1c56bb433c2aa459f9d936acc523bc94c8dba8ba47b31021cf7",
+			"byteSize": 6307,
+			"checksumSha256": "a00c801f931a6881f5ba232a5c1173f2aa912ff0f2efbb79e6078d3d82a8ab33",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "quote-template-glass",
-			"name": "引用模板玻璃",
+			"name": "Quote templatesGlass",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "glass",
-			"content": "用户原话",
+			"content": "In the user's words",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"glass",
+				"Glass",
 				"玻璃",
 				"透明",
 				"冰感",
 				"quote-template-glass",
-				"引用模板玻璃",
+				"Quote templatesGlass",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-quote-template-glass",
 				"packageId": "text-templates-quote-template",
@@ -100,8 +101,8 @@
 		"template": {
 			"id": "quote-template-glass",
 			"type": "text",
-			"name": "引用模板玻璃",
-			"content": "用户原话",
+			"name": "Quote templatesGlass",
+			"content": "In the user's words",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#ffedd5",
@@ -145,27 +146,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-glass",
-			"name": "引用模板玻璃 pack",
+			"name": "Quote templatesGlass pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "用户原话",
+					"defaultContent": "In the user's words",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-glass",
 					"type": "text",
-					"name": "引用模板玻璃 Quote Mark",
+					"name": "Quote templatesGlass Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -211,8 +212,8 @@
 				{
 					"id": "quote-template-glass",
 					"type": "text",
-					"name": "引用模板玻璃 Quote",
-					"content": "用户原话",
+					"name": "Quote templatesGlass Quote",
+					"content": "In the user's words",
 					"fontSize": 62,
 					"fontFamily": "Arial",
 					"color": "#ffedd5",
@@ -257,8 +258,8 @@
 				{
 					"id": "quote-template-glass",
 					"type": "text",
-					"name": "引用模板玻璃 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesGlass Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

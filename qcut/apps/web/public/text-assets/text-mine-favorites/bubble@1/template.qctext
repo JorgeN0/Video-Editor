@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16416,
-			"checksumSha256": "a8c4c7bccc4bb9782beaffd24bf1e9cc57d7b25b7269d5fe0c78186db7963038",
+			"byteSize": 13254,
+			"checksumSha256": "e8a5a23213f81b50934493daa83a3cc6c7eabe2082479b21950ea8209411726b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/bubble@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2335,
-			"checksumSha256": "c2950a46e958277d03d34cc61022b941074159706eb83b174b035bd4214327ea",
+			"byteSize": 2344,
+			"checksumSha256": "963e9523dd8205897181f1a491fd090092641f0794107c49689fb3b0640f60e8",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "favorites-bubble",
-			"name": "收藏气泡",
+			"name": "FavoritesBubble",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "bubble",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"bubble",
+				"Bubble",
 				"气泡",
 				"圆润",
 				"可爱",
 				"favorites-bubble",
-				"收藏气泡",
+				"FavoritesBubble",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-mine-favorites-bubble",
 				"packageId": "text-mine-favorites",
@@ -94,8 +94,8 @@
 		"template": {
 			"id": "favorites-bubble",
 			"type": "text",
-			"name": "收藏气泡",
-			"content": "收藏",
+			"name": "FavoritesBubble",
+			"content": "Favorites",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#e11d48",

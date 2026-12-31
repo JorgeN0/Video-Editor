@@ -42,9 +42,9 @@ test.describe("P2 content ecosystem", () => {
 		const textPanel = page.getByTestId("text-panel");
 		await expect(textPanel).toBeVisible();
 		// Templates sit in a category rail; 口播卡片像素 is a free yellow-pop card.
-		await textPanel.getByRole("button", { name: "智能包装" }).click();
+		await textPanel.getByRole("button", { name: "Smart styling" }).click();
 		await textPanel
-			.getByRole("button", { name: "口播卡片", exact: true })
+			.getByRole("button", { name: "Talking head card", exact: true })
 			.click();
 		const socialHookTemplate = textPanel.getByRole("button", {
 			name: "添加文字模板 口播卡片像素",
@@ -89,7 +89,7 @@ test.describe("P2 content ecosystem", () => {
 		// Transition whooshes live in the collapsed 音效库 group.
 		await audioLibrary.getByRole("button", { name: "音效库" }).click();
 		await expect(
-			audioLibrary.getByRole("button", { name: "转场", exact: true })
+			audioLibrary.getByRole("button", { name: "Transitions", exact: true })
 		).toBeVisible();
 	});
 });

@@ -31,7 +31,8 @@ export interface JianyingPersonCutoutClientResult
 }
 
 function throwIfAborted({ signal }: { signal?: AbortSignal }) {
-	if (signal?.aborted) throw new DOMException("人物抠像已取消", "AbortError");
+	if (signal?.aborted)
+		throw new DOMException("Portrait cutout canceled", "AbortError");
 }
 
 export async function exportJianyingPersonCutout({
@@ -52,10 +53,10 @@ export async function exportJianyingPersonCutout({
 	const readFile = window.electronAPI?.readFile;
 	const getPathForFile = window.electronAPI?.getPathForFile;
 	if (!api || !readFile || !getPathForFile) {
-		throw new Error("精细抠像需要 Offcut 桌面版");
+		throw new Error("Fine cutout requires the Offcut desktop app");
 	}
 	const sourcePath = explicitSourcePath ?? getPathForFile(file);
-	if (!sourcePath) throw new Error("无法读取所选视频");
+	if (!sourcePath) throw new Error("Could not read the selected video");
 	const taskId = crypto.randomUUID();
 	const unsubscribeProgress = api.onProgress((update) => {
 		if (update.taskId !== taskId) return;
@@ -65,24 +66,27 @@ export async function exportJianyingPersonCutout({
 		void api.cancel({ taskId });
 	};
 	signal?.addEventListener("abort", cancel, { once: true });
-	onProgress?.({ progress: 3, status: "正在加载精细抠像..." });
+	onProgress?.({ progress: 3, status: "Loading fine cutout..." });
 	try {
 		const runtime = await api.inspect();
 		if (!runtime.available) throw new Error(runtime.message);
 		throwIfAborted({ signal });
-		onProgress?.({ progress: 8, status: "正在精细抠除背景..." });
+		onProgress?.({
+			progress: 8,
+			status: "Removing background with fine cutout...",
+		});
 		const result = await api.render({ sourcePath, settings, taskId });
 		if (!result) {
 			throwIfAborted({ signal });
-			throw new Error("人物抠像未返回结果");
+			throw new Error("Portrait cutout returned no result");
 		}
 		try {
 			throwIfAborted({ signal });
-			onProgress?.({ progress: 94, status: "正在准备抠像结果..." });
+			onProgress?.({ progress: 94, status: "Preparing cutout result..." });
 			const bytes = await readFile(result.outputPath);
-			if (!bytes) throw new Error("无法读取精细抠像结果");
+			if (!bytes) throw new Error("Could not read the fine cutout result");
 			throwIfAborted({ signal });
-			onProgress?.({ progress: 100, status: "人物抠像已完成" });
+			onProgress?.({ progress: 100, status: "Portrait cutout complete" });
 			return {
 				blendImplementation: result.blendImplementation,
 				didModelRouteFallback: result.didModelRouteFallback,

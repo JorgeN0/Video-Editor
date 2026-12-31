@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 17286,
-			"checksumSha256": "418b3c705bf8e365ba5336ba23845a6b0f0d511623feca0b07ec9c1369939fa1",
+			"byteSize": 15528,
+			"checksumSha256": "a2d9e3b6802d04584fd92aa434881192078b43fe834b3a35af33a40314379291",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/sticker@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2473,
-			"checksumSha256": "70222ea95ea74eb82d7ec4a1cac5e3e9fb42b36a739568a6a32aff794cb14604",
+			"byteSize": 2433,
+			"checksumSha256": "fe2a9b23f3eef40c86852dfd7bc2e0b79cf1c8dd51279589de0c6f486eb5d314",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,25 +50,24 @@
 		},
 		"definition": {
 			"id": "downloaded-sticker",
-			"name": "已下载贴纸",
+			"name": "Stickers",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "sticker",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"sticker",
+				"Stickers",
 				"贴纸",
 				"白边",
 				"可爱",
 				"downloaded-sticker",
-				"已下载贴纸",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-mine-downloaded-sticker",
 				"packageId": "text-mine-downloaded",
@@ -101,8 +100,8 @@
 		"template": {
 			"id": "downloaded-sticker",
 			"type": "text",
-			"name": "已下载贴纸",
-			"content": "已下载",
+			"name": "Stickers",
+			"content": "Downloaded",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#16a34a",

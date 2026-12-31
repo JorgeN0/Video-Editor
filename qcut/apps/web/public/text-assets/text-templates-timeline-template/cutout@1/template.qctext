@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9256,
-			"checksumSha256": "8850e4ff259e8a136176fda9966caee4af95a22dd8647433b25748802caa291b",
+			"byteSize": 9518,
+			"checksumSha256": "e2190eccc861a95bfe6e4dca86125f06689ef1ada828a098328f6392c77cab63",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-timeline-template/cutout@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6296,
-			"checksumSha256": "bbad9aad54ef3c35a11983e3df34c35cee7460130d8c7cdbdd2f6d159faecd83",
+			"byteSize": 6342,
+			"checksumSha256": "4e85d0e0aa1877aa6b0f52b40363a1a7faa8dc390107c23599efc9071f7f3da7",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "timeline-template-cutout",
-			"name": "时间线模板剪纸",
+			"name": "Timeline templatesPaper cut",
 			"category": "timeline-template",
 			"groupId": "templates",
 			"variantId": "cutout",
-			"content": "结果",
+			"content": "Result",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"timeline-template",
-				"时间线模板",
-				"阶段",
-				"阶段一",
-				"今天",
-				"明天",
-				"结果",
+				"Timeline templates",
+				"Stage",
+				"Stage one",
+				"Today",
+				"Tomorrow",
+				"Result",
 				"timeline",
 				"时间线",
+				"阶段",
 				"流程",
 				"cutout",
+				"Paper cut",
 				"剪纸",
 				"贴边",
 				"层次",
 				"timeline-template-cutout",
-				"时间线模板剪纸",
+				"Timeline templatesPaper cut",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-timeline-template-cutout",
 				"packageId": "text-templates-timeline-template",
@@ -98,8 +99,8 @@
 		"template": {
 			"id": "timeline-template-cutout",
 			"type": "text",
-			"name": "时间线模板剪纸",
-			"content": "结果",
+			"name": "Timeline templatesPaper cut",
+			"content": "Result",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#f3e8ff",
@@ -143,34 +144,34 @@
 		},
 		"templatePack": {
 			"id": "pack-timeline-template-cutout",
-			"name": "时间线模板剪纸 pack",
+			"name": "Timeline templatesPaper cut pack",
 			"category": "timeline-template",
 			"copySlots": [
 				{
-					"defaultContent": "阶段 1",
+					"defaultContent": "Stage 1",
 					"elementIndex": 0,
 					"id": "stage-1",
-					"label": "阶段 1"
+					"label": "Stage 1"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 1,
 					"id": "stage-2",
-					"label": "阶段 2"
+					"label": "Stage 2"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 2,
 					"id": "stage-3",
-					"label": "阶段 3"
+					"label": "Stage 3"
 				}
 			],
 			"elements": [
 				{
 					"id": "timeline-template-cutout",
 					"type": "text",
-					"name": "时间线模板剪纸 Stage 1",
-					"content": "阶段 1",
+					"name": "Timeline templatesPaper cut Stage 1",
+					"content": "Stage 1",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#f3e8ff",
@@ -215,8 +216,8 @@
 				{
 					"id": "timeline-template-cutout",
 					"type": "text",
-					"name": "时间线模板剪纸 Stage 2",
-					"content": "结果",
+					"name": "Timeline templatesPaper cut Stage 2",
+					"content": "Result",
 					"fontSize": 50,
 					"fontFamily": "Arial",
 					"color": "#f3e8ff",
@@ -261,8 +262,8 @@
 				{
 					"id": "timeline-template-cutout",
 					"type": "text",
-					"name": "时间线模板剪纸 Stage 3",
-					"content": "结果",
+					"name": "Timeline templatesPaper cut Stage 3",
+					"content": "Result",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#f3e8ff",

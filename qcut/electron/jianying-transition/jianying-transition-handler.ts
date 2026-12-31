@@ -25,7 +25,8 @@ import {
 	registerJianyingTimelinePreviewSource,
 } from "./preview-source-authorization.js";
 
-const PREVIEW_ERROR_MESSAGE = "转场预览生成失败，请检查本机渲染器和输入素材。";
+const PREVIEW_ERROR_MESSAGE =
+	"Could not generate the transition preview. Check the local renderer and input media.";
 
 export function setupJianyingTransitionIPC(): void {
 	ipcMain.on(

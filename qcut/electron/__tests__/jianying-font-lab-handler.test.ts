@@ -161,20 +161,22 @@ describe("Jianying font lab IPC", () => {
 			readFontBytes: async () => Buffer.from("font"),
 		});
 		const list = getHandler({ channel: JIANYING_FONT_LAB_LIST_CHANNEL });
-		await expect(list(context.iframeEvent)).rejects.toThrow("非主窗口");
+		await expect(list(context.iframeEvent)).rejects.toThrow(
+			"rejected a request from a non-main window"
+		);
 
 		const load = getHandler({ channel: JIANYING_FONT_LAB_LOAD_CHANNEL });
 		await expect(
 			load(context.event, { fontId: "../../private" })
-		).rejects.toThrow("ID 无效");
+		).rejects.toThrow("Invalid Font Lab font ID");
 		await expect(
 			load(context.event, { fontId: `sha256:${"b".repeat(64)}` })
-		).rejects.toThrow("没有找到");
+		).rejects.toThrow("was not found");
 
 		const inspect = getHandler({ channel: JIANYING_FONT_LAB_INSPECT_CHANNEL });
 		await expect(
 			inspect(context.event, { fontId: FONT_ID, text: "" })
-		).rejects.toThrow("长度无效");
+		).rejects.toThrow("Invalid text length");
 	});
 
 	it("rebuilds the catalog only when refresh is requested", async () => {

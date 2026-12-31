@@ -372,7 +372,8 @@ export async function readVerifiedJianyingFontBytes({
 		})
 	);
 	const bytes = attempts.find((candidate) => candidate !== null);
-	if (!bytes) throw new Error("本机剪映字体缓存已经变化或消失");
+	if (!bytes)
+		throw new Error("The local JianYing font cache has changed or disappeared");
 	// Retain original bytes before browser compatibility rewrites change their digest.
 	await retainPrivateJianyingFont({ ...identity, bytes });
 	return makeJianyingFontBrowserCompatible({ bytes });

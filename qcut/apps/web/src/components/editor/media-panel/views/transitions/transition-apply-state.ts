@@ -57,7 +57,7 @@ export function getTransitionApplyState({
 	if (selectedElements.length !== 2) {
 		return {
 			status: "disabled",
-			message: "请选择两段相邻的视频片段来添加转场。",
+			message: "Select two adjacent video clips to add a transition.",
 		};
 	}
 
@@ -69,7 +69,7 @@ export function getTransitionApplyState({
 	if (selectedMediaElements.length !== 2) {
 		return {
 			status: "disabled",
-			message: "转场只能添加在两段视频之间。",
+			message: "Transitions can only be added between two videos.",
 		};
 	}
 
@@ -77,7 +77,7 @@ export function getTransitionApplyState({
 	if (first.track.id !== second.track.id) {
 		return {
 			status: "disabled",
-			message: "请选择同一视频轨道上的两段相邻片段。",
+			message: "Select two adjacent clips on the same video track.",
 		};
 	}
 
@@ -94,7 +94,7 @@ export function getTransitionApplyState({
 	) {
 		return {
 			status: "disabled",
-			message: "转场需要两段视频片段。",
+			message: "A transition requires two video clips.",
 		};
 	}
 	const resolved = resolveClipTransition({
@@ -115,7 +115,8 @@ export function getTransitionApplyState({
 	if (!resolved) {
 		return {
 			status: "disabled",
-			message: "所选片段需要在同一个剪辑点首尾相接。",
+			message:
+				"The selected clips need to meet end to end at the same edit point.",
 		};
 	}
 
@@ -127,6 +128,6 @@ export function getTransitionApplyState({
 		fromMediaId: from.element.mediaId,
 		toMediaId: to.element.mediaId,
 		maxDuration: resolved.maxDuration,
-		message: `可在 ${from.element.name} 与 ${to.element.name} 之间添加转场。`,
+		message: `You can add a transition between ${from.element.name} and ${to.element.name}.`,
 	};
 }

@@ -15,33 +15,35 @@
 	},
 	"definition": {
 		"id": "list-template-label",
-		"name": "列表模板标签",
+		"name": "List templatesTag",
 		"category": "list-template",
 		"groupId": "templates",
 		"variantId": "label",
-		"content": "第一步",
+		"content": "Step one",
 		"stylePresetId": "rounded-label",
 		"keywords": [
 			"list-template",
-			"列表模板",
-			"清单",
-			"第一步",
-			"三点总结",
-			"检查清单",
-			"方法列表",
+			"List templates",
+			"List",
+			"Step one",
+			"Three takeaways",
+			"Checklist",
+			"Method list",
 			"list",
+			"列表模板",
 			"步骤",
+			"清单",
 			"label",
+			"Tag",
 			"标签",
 			"贴片",
 			"底板",
 			"badge",
 			"list-template-label",
-			"列表模板标签",
+			"List templatesTag",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-templates-list-template-label",
 			"packageId": "text-templates-list-template",
@@ -72,8 +74,8 @@
 	"template": {
 		"id": "list-template-label",
 		"type": "text",
-		"name": "列表模板标签",
-		"content": "第一步",
+		"name": "List templatesTag",
+		"content": "Step one",
 		"fontSize": 56,
 		"fontFamily": "Arial",
 		"color": "#052e16",
@@ -117,34 +119,34 @@
 	},
 	"templatePack": {
 		"id": "pack-list-template-label",
-		"name": "列表模板标签 pack",
+		"name": "List templatesTag pack",
 		"category": "list-template",
 		"copySlots": [
 			{
-				"defaultContent": "第一步",
+				"defaultContent": "Step one",
 				"elementIndex": 0,
 				"id": "title",
-				"label": "标题"
+				"label": "Title"
 			},
 			{
-				"defaultContent": "01 关键动作",
+				"defaultContent": "01 Key action",
 				"elementIndex": 1,
 				"id": "item-1",
-				"label": "条目 1"
+				"label": "Item 1"
 			},
 			{
-				"defaultContent": "02 避坑提醒",
+				"defaultContent": "02 Pitfall alert",
 				"elementIndex": 2,
 				"id": "item-2",
-				"label": "条目 2"
+				"label": "Item 2"
 			}
 		],
 		"elements": [
 			{
 				"id": "list-template-label",
 				"type": "text",
-				"name": "列表模板标签 Header",
-				"content": "第一步",
+				"name": "List templatesTag Header",
+				"content": "Step one",
 				"fontSize": 56,
 				"fontFamily": "Arial",
 				"color": "#052e16",
@@ -189,8 +191,8 @@
 			{
 				"id": "list-template-label",
 				"type": "text",
-				"name": "列表模板标签 Item 1",
-				"content": "01 关键动作",
+				"name": "List templatesTag Item 1",
+				"content": "01 Key action",
 				"fontSize": 34,
 				"fontFamily": "Arial",
 				"color": "#052e16",
@@ -235,8 +237,8 @@
 			{
 				"id": "list-template-label",
 				"type": "text",
-				"name": "列表模板标签 Item 2",
-				"content": "02 避坑提醒",
+				"name": "List templatesTag Item 2",
+				"content": "02 Pitfall alert",
 				"fontSize": 34,
 				"fontFamily": "Arial",
 				"color": "#052e16",

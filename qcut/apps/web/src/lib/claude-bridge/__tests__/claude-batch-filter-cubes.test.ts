@@ -119,7 +119,7 @@ function setTimeline() {
 		})
 	);
 	const tracks: TimelineTrack[] = [
-		{ id: "main", name: "主轨道", type: "media", isMain: true, elements },
+		{ id: "main", name: "Main track", type: "media", isMain: true, elements },
 	];
 	useTimelineStore.setState({
 		_tracks: tracks,

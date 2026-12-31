@@ -46,11 +46,11 @@ describe("person cutout streaming process pipeline", () => {
 		await expect(
 			waitForPersonCutoutProcesses({
 				processes: [
-					{ child: decoder, label: "视频解码" },
-					{ child: bridge, label: "剪映主体分析" },
+					{ child: decoder, label: "Video decoding" },
+					{ child: bridge, label: "JianYing subject analysis" },
 				],
 			})
-		).rejects.toThrow(/视频解码失败.*decode failed/s);
+		).rejects.toThrow(/Video decoding failed.*decode failed/s);
 	});
 
 	it("surfaces a bridge failure without leaking an EPIPE error", async () => {
@@ -66,11 +66,11 @@ describe("person cutout streaming process pipeline", () => {
 		await expect(
 			waitForPersonCutoutProcesses({
 				processes: [
-					{ child: decoder, label: "视频解码" },
-					{ child: bridge, label: "剪映主体分析" },
+					{ child: decoder, label: "Video decoding" },
+					{ child: bridge, label: "JianYing subject analysis" },
 				],
 			})
-		).rejects.toThrow(/剪映主体分析失败.*bridge failed/s);
+		).rejects.toThrow(/JianYing subject analysis failed.*bridge failed/s);
 	});
 
 	it("terminates both sides when the caller aborts", async () => {
@@ -84,8 +84,8 @@ describe("person cutout streaming process pipeline", () => {
 		connectPersonCutoutProcessPipe({ consumer: bridge, producer: decoder });
 		const pending = waitForPersonCutoutProcesses({
 			processes: [
-				{ child: decoder, label: "视频解码" },
-				{ child: bridge, label: "剪映主体分析" },
+				{ child: decoder, label: "Video decoding" },
+				{ child: bridge, label: "JianYing subject analysis" },
 			],
 			signal: controller.signal,
 		});

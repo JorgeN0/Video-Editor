@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#ffe8f0" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#ffe8f0" stroke="#4a2b45" stroke-width="11" stroke-linejoin="round"/><text x="256" y="236" text-anchor="middle" dominant-baseline="middle" fill="#4a2b45" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">想躺平</text>
+		<path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#ffe8f0" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#ffe8f0" stroke="#4a2b45" stroke-width="11" stroke-linejoin="round"/><text x="256" y="236" text-anchor="middle" dominant-baseline="middle" fill="#4a2b45" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="53" font-weight="900">Lazy mode</text>
 		<path d="M 397 82 C 369 55 339 90 397 132 C 455 90 425 55 397 82 Z" fill="#8f7cff" stroke="white" stroke-width="11"/>
 		<g fill="#8f7cff" stroke="white" stroke-width="7" stroke-linejoin="round">
 		<path d="M 78 96 L 88 126 L 119 136 L 88 146 L 78 177 L 68 146 L 37 136 L 68 126 Z"/>

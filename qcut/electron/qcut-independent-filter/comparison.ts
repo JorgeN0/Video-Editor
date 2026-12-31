@@ -27,7 +27,7 @@ export function parseFogComparison({ request }: { request: unknown }) {
 		!("version" in request) ||
 		typeof request.version !== "string"
 	) {
-		throw new Error("对照需要精确的滤镜版本。");
+		throw new Error("Comparison requires an exact filter version.");
 	}
 	validateIndependentFilterIdentity({
 		resourceId: parsed.resourceId,
@@ -37,12 +37,16 @@ export function parseFogComparison({ request }: { request: unknown }) {
 		parsed.width > FOG_COMPARISON_MAX_EDGE ||
 		parsed.height > FOG_COMPARISON_MAX_EDGE
 	) {
-		throw new Error(`对照图像的长边不能超过 ${FOG_COMPARISON_MAX_EDGE} 像素。`);
+		throw new Error(
+			`The long side of a comparison image cannot exceed ${FOG_COMPARISON_MAX_EDGE} pixels.`
+		);
 	}
 	const rgba = new Uint8Array(parsed.rgba);
 	for (let index = 3; index < rgba.length; index += 4) {
 		if (rgba[index] !== 255)
-			throw new Error("迷雾 C++ 对照目前只支持不透明 SDR 图像。");
+			throw new Error(
+				"The Fog C++ comparison currently supports only opaque SDR images."
+			);
 	}
 	return { ...parsed, version: request.version, rgba };
 }
@@ -55,9 +59,12 @@ export function createFogComparison() {
 		request: unknown;
 	}): Promise<FilterComparisonResult> => {
 		const input = parseFogComparison({ request });
-		if (busy) throw new Error("滤镜对照正在运行，请等待完成后重试。");
+		if (busy)
+			throw new Error(
+				"A filter comparison is running. Wait for it to finish and try again."
+			);
 		if (process.platform !== "darwin")
-			throw new Error("滤镜对照目前需要 macOS。");
+			throw new Error("Filter comparison currently requires macOS.");
 		busy = true;
 		try {
 			const lutPath = await resolveIndependentFogLut();
@@ -80,7 +87,9 @@ export function createFogComparison() {
 					candidate.value.height !== input.height ||
 					candidate.value.provider !== "qcut-metal-fog-v1"
 				)
-					throw new Error("Metal 对照输出身份或尺寸不一致。");
+					throw new Error(
+						"Metal comparison output identity or size does not match."
+					);
 				const measured = compareRgba({
 					candidate: candidate.value.rgba,
 					reference: reference.value.rgba,

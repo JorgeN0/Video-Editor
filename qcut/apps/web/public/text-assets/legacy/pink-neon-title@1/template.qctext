@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 24226,
-			"checksumSha256": "c54299660c0b4e3049dafaf9a2a3086df86dd223edd3911fd3c265d74816fa2e",
+			"byteSize": 21644,
+			"checksumSha256": "e48cf1642be24d607e2f743fcd6613a613796a0cefae36cfdb9b279e33dd3acc",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/legacy/pink-neon-title@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2092,
-			"checksumSha256": "7897e310af62f63d9fe11c0a15f7231e4b24c2905c81a2104357efbbb8899199",
+			"byteSize": 2070,
+			"checksumSha256": "9f151f162d2097e87f99e5692a126a25c0bb029329acc03481b88216fdffbe5b",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -68,7 +68,6 @@
 				"legacy-pink-neon-title"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-legacy-pink-neon-title",
 				"packageId": "text-fancy-glow",

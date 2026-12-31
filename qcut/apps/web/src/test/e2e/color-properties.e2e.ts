@@ -58,7 +58,7 @@ async function setColorNumber({
 	label: string;
 	value: number;
 }) {
-	const input = page.getByLabel(`${label}数值`, { exact: true });
+	const input = page.getByLabel(`${label} value`, { exact: true });
 	await input.fill(String(value));
 	// Tab focuses the adjacent keyframe button and its tooltip covers the previous row.
 	await input.blur();
@@ -86,7 +86,7 @@ async function setCurveOutput({
 	await section
 		.getByRole("button", { name: `${label} curve editor` })
 		.click({ position: { x: 165, y: 70 } });
-	const input = section.getByLabel(`${label} 曲线点输出`);
+	const input = section.getByLabel(`${label} curve point output`);
 	await input.fill(String(output));
 	await input.press("Tab");
 }
@@ -106,7 +106,7 @@ test.describe("Professional color properties", () => {
 		await addSampleVideo({ page });
 		await page.getByTestId("panel-tab-properties").click();
 		const properties = page.getByTestId("media-properties");
-		await properties.getByRole("tab", { name: "调整" }).click();
+		await properties.getByRole("tab", { name: "Adjust" }).click();
 		const panel = properties.getByTestId("color-properties-panel");
 		await expect(panel).toBeVisible();
 		const capture = ({
@@ -121,11 +121,11 @@ test.describe("Professional color properties", () => {
 				animations: "disabled",
 			});
 		await expect(panel.getByRole("tab")).toHaveText([
-			"基础",
+			"Basic",
 			"HSL",
-			"曲线",
-			"色轮",
-			"蒙版",
+			"Curves",
+			"Color wheels",
+			"Mask",
 		]);
 		const smartModule = await enableModule({ panel, id: "smart" });
 		await smartModule.getByRole("button", { name: "自动校色" }).click();
@@ -142,34 +142,36 @@ test.describe("Professional color properties", () => {
 			.toBe("sample-image.png");
 		await capture({ name: "00-smart-color-match.png", target: smartModule });
 
-		await setColorNumber({ page, label: "曝光", value: 0.6 });
-		await setColorNumber({ page, label: "高光", value: -18 });
-		await setColorNumber({ page, label: "阴影", value: 24 });
-		await setColorNumber({ page, label: "自然饱和度", value: 32 });
-		await setColorNumber({ page, label: "颗粒", value: 8 });
+		await setColorNumber({ page, label: "Exposure", value: 0.6 });
+		await setColorNumber({ page, label: "Highlights", value: -18 });
+		await setColorNumber({ page, label: "Shadow", value: 24 });
+		await setColorNumber({ page, label: "Vibrance", value: 32 });
+		await setColorNumber({ page, label: "Grain", value: 8 });
 		await panel.getByLabel("添加曝光关键帧").click();
 		await seek({ page, seconds: 1 });
-		await setColorNumber({ page, label: "曝光", value: -0.3 });
+		await setColorNumber({ page, label: "Exposure", value: -0.3 });
 		await expect(panel.getByLabel("上一个曝光关键帧")).toBeEnabled();
 		await capture({ name: "01-basic-keyframes.png" });
 
 		const lutModule = await enableModule({ panel, id: "lut" });
-		await panel.getByLabel("LUT 预设").click();
-		await page.getByRole("option", { name: "电影青橙" }).click();
-		await setColorNumber({ page, label: "强度", value: 72 });
-		await setColorNumber({ page, label: "肤色保护", value: 45 });
+		await panel.getByLabel("LUT preset").click();
+		await page
+			.getByRole("option", { name: "Cinematic Teal and Orange" })
+			.click();
+		await setColorNumber({ page, label: "Intensity", value: 72 });
+		await setColorNumber({ page, label: "Skin tone protection", value: 45 });
 		await capture({ name: "02-lut.png", target: lutModule });
 
 		const managementModule = await enableModule({ panel, id: "management" });
-		await managementModule.getByLabel("输入色彩空间").click();
+		await managementModule.getByLabel("Input color space").click();
 		await page.getByRole("option", { name: "Display P3" }).click();
-		await managementModule.getByLabel("工作色彩空间").click();
+		await managementModule.getByLabel("Working color space").click();
 		await page.getByRole("option", { name: "ACEScg" }).click();
-		await managementModule.getByLabel("输出色彩空间").click();
+		await managementModule.getByLabel("Output color space").click();
 		await page.getByRole("option", { name: "Rec.709" }).click();
-		await managementModule.getByLabel("色调映射").click();
+		await managementModule.getByLabel("Tone mapping").click();
 		await page.getByRole("option", { name: "ACES" }).click();
-		await setColorNumber({ page, label: "峰值亮度", value: 1_000 });
+		await setColorNumber({ page, label: "Peak brightness", value: 1_000 });
 		await capture({
 			name: "02b-color-management.png",
 			target: managementModule,
@@ -177,21 +179,21 @@ test.describe("Professional color properties", () => {
 
 		await panel.getByRole("tab", { name: "HSL" }).click();
 		await enableModule({ panel, id: "hsl" });
-		await setColorNumber({ page, label: "色相", value: 18 });
-		await setColorNumber({ page, label: "饱和度", value: 28 });
+		await setColorNumber({ page, label: "Hue", value: 18 });
+		await setColorNumber({ page, label: "Saturation", value: 28 });
 		await capture({ name: "03-hsl.png" });
 		await panel.getByLabel("重置HSL 二级调色").click();
 		await expect
 			.poll(async () => (await readColor({ page })).color.hsl)
 			.toMatchObject({ enabled: false, ranges: { red: { hue: 0 } } });
 		await enableModule({ panel, id: "hsl" });
-		await setColorNumber({ page, label: "色相", value: 18 });
-		await setColorNumber({ page, label: "饱和度", value: 28 });
+		await setColorNumber({ page, label: "Hue", value: 18 });
+		await setColorNumber({ page, label: "Saturation", value: 28 });
 		await panel.getByLabel("添加色相关键帧").click();
 		await seek({ page, seconds: 2 });
-		await setColorNumber({ page, label: "色相", value: -12 });
+		await setColorNumber({ page, label: "Hue", value: -12 });
 
-		await panel.getByRole("tab", { name: "曲线" }).click();
+		await panel.getByRole("tab", { name: "Curves" }).click();
 		await enableModule({ panel, id: "curves" });
 		const curveEditor = panel.getByRole("button", {
 			name: "master curve editor",
@@ -207,7 +209,7 @@ test.describe("Professional color properties", () => {
 		await secondaryModule.getByLabel("色相对饱和度 曲线点输出").press("Tab");
 		await secondaryModule
 			.getByTestId("curve-keyframes-secondaryCurves.hueVsSaturation")
-			.getByLabel("添加曲线形状关键帧")
+			.getByLabel("Add curve shape keyframe")
 			.click();
 		await seek({ page, seconds: 3 });
 		await secondaryModule.getByLabel("色相对饱和度 曲线点输出").fill("-20");
@@ -220,10 +222,10 @@ test.describe("Professional color properties", () => {
 			label: string;
 			output: number;
 		}) => setCurveOutput({ section: secondaryModule, label, output });
-		await setSecondary({ label: "色相对色相", output: 18 });
-		await setSecondary({ label: "色相对明度", output: 22 });
-		await setSecondary({ label: "明度对饱和度", output: 28 });
-		await setSecondary({ label: "饱和度对饱和度", output: -24 });
+		await setSecondary({ label: "Hue vs hue", output: 18 });
+		await setSecondary({ label: "Hue vs lightness", output: 22 });
+		await setSecondary({ label: "Lightness vs saturation", output: 28 });
+		await setSecondary({ label: "Saturation vs saturation", output: -24 });
 		await secondaryModule.getByLabel("Reset 色相对明度").click();
 		await expect
 			.poll(
@@ -232,7 +234,7 @@ test.describe("Professional color properties", () => {
 						.points.length
 			)
 			.toBe(2);
-		await setSecondary({ label: "色相对明度", output: 22 });
+		await setSecondary({ label: "Hue vs lightness", output: 22 });
 
 		await secondaryModule.getByLabel("Pick 色相对饱和度 color").click();
 		const pickerCanvas = page.getByTestId("color-preview-canvas").first();
@@ -247,10 +249,10 @@ test.describe("Professional color properties", () => {
 		});
 		await capture({ name: "04-curves.png" });
 
-		await panel.getByRole("tab", { name: "色轮" }).click();
+		await panel.getByRole("tab", { name: "Color wheels" }).click();
 		await enableModule({ panel, id: "wheels" });
-		await panel.getByText("亮度与关键帧", { exact: true }).click();
-		await setColorNumber({ page, label: "强度", value: 80 });
+		await panel.getByText("Brightness and keyframes", { exact: true }).click();
+		await setColorNumber({ page, label: "Intensity", value: 80 });
 		const shadowsWheel = panel.getByRole("slider", {
 			name: "暗部色轮",
 		});
@@ -265,27 +267,31 @@ test.describe("Professional color properties", () => {
 		await panel.getByLabel("偏移 红").fill("0.12");
 		await panel.getByLabel("偏移 红").press("Tab");
 		await expect(
-			panel.getByRole("button", { name: "应用调色到全部片段" })
+			panel.getByRole("button", { name: "Apply grading to all clips" })
 		).toBeVisible();
-		await expect(panel.getByRole("button", { name: "保存预设" })).toBeVisible();
+		await expect(
+			panel.getByRole("button", { name: "Save preset" })
+		).toBeVisible();
 		await capture({ name: "05-wheels.png" });
-		await panel.getByLabel("色轮模式").click();
-		await page.getByRole("option", { name: "log色轮" }).click();
-		await expect(panel.getByLabel("色轮模式")).toHaveText("log色轮");
+		await panel.getByLabel("Color wheel mode").click();
+		await page.getByRole("option", { name: "Log color wheels" }).click();
+		await expect(panel.getByLabel("Color wheel mode")).toHaveText(
+			"Log color wheels"
+		);
 		await expect(panel.getByRole("slider", { name: "暗部色轮" })).toBeVisible();
 		await expect(panel.getByRole("slider", { name: "中灰色轮" })).toBeVisible();
 		await expect(panel.getByRole("slider", { name: "亮部色轮" })).toBeVisible();
 		await capture({ name: "05b-lift-gamma-gain.png" });
 
-		await panel.getByRole("tab", { name: "蒙版" }).click();
-		await panel.getByText("调色作用范围", { exact: true }).click();
+		await panel.getByRole("tab", { name: "Mask" }).click();
+		await panel.getByText("Color grading scope", { exact: true }).click();
 		const maskModule = await enableModule({ panel, id: "mask" });
-		await maskModule.getByRole("button", { name: "椭圆蒙版" }).click();
+		await maskModule.getByRole("button", { name: "Ellipse mask" }).click();
 		await expect(maskModule.getByText("调色蒙版 1")).toBeVisible();
 		await capture({ name: "06-grade-mask.png" });
 
-		await panel.getByRole("tab", { name: "基础", exact: true }).click();
-		await panel.getByText("示波器", { exact: true }).click();
+		await panel.getByRole("tab", { name: "Basic", exact: true }).click();
+		await panel.getByText("Scopes", { exact: true }).click();
 		const scopes = panel.getByTestId("color-scopes-panel");
 		await expect(scopes).toBeVisible();
 		await expect
@@ -312,9 +318,9 @@ test.describe("Professional color properties", () => {
 			)
 			.toBeGreaterThan(0);
 		await capture({ name: "07-scopes-histogram.png", target: scopes });
-		await scopes.getByLabel("波形图").click();
+		await scopes.getByLabel("Waveform").click();
 		await capture({ name: "08-scopes-waveform.png", target: scopes });
-		await scopes.getByLabel("矢量图").click();
+		await scopes.getByLabel("Vectorscope").click();
 		await expect(scopes.locator("canvas")).toHaveAttribute(
 			"aria-label",
 			"vectorscope scope"
@@ -327,21 +333,23 @@ test.describe("Professional color properties", () => {
 		);
 		await capture({ name: "08c-scopes-rgb-parade.png", target: scopes });
 
-		await panel.getByLabel("调色预设名称").fill("Secondary curve audit");
-		await panel.getByLabel("保存调色预设").click();
-		await expect(panel.getByLabel("已保存的调色预设")).toContainText(
+		await panel
+			.getByLabel("Color grading preset name")
+			.fill("Secondary curve audit");
+		await panel.getByLabel("Save color grading preset").click();
+		await expect(panel.getByLabel("Saved color grading presets")).toContainText(
 			"Secondary curve audit"
 		);
-		await panel.getByRole("tab", { name: "曲线" }).click();
-		await setColorNumber({ page, label: "辅助曲线混合", value: 45 });
-		await panel.getByLabel("应用调色预设").click();
+		await panel.getByRole("tab", { name: "Curves" }).click();
+		await setColorNumber({ page, label: "Secondary curve mix", value: 45 });
+		await panel.getByLabel("Apply color grading preset").click();
 		await expect
 			.poll(async () => (await readColor({ page })).color.secondaryCurves.mix)
 			.toBe(100);
-		await panel.getByLabel("显示原始画面").click();
-		await expect(panel.getByLabel("显示调色预览")).toBeVisible();
-		await panel.getByLabel("显示调色预览").click();
-		await panel.getByLabel("删除调色预设").click();
+		await panel.getByLabel("Show original").click();
+		await expect(panel.getByLabel("Show color grading preview")).toBeVisible();
+		await panel.getByLabel("Show color grading preview").click();
+		await panel.getByLabel("Delete color grading preset").click();
 
 		const previewCanvas = page.getByTestId("color-preview-canvas").first();
 		await expect(previewCanvas).toBeVisible();

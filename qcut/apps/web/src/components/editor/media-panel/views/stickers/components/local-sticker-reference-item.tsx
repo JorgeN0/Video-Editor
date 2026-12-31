@@ -1,5 +1,6 @@
 "use client";
 
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { AlertCircle, ImageIcon, Loader2, Play } from "lucide-react";
 import {
 	useEffect,
@@ -60,12 +61,12 @@ function playbackDescription({
 }: {
 	playback: LocalStickerPlayback;
 }): string {
-	if (playback.kind === "static") return "静态";
+	if (playback.kind === "static") return "Static";
 
-	const segments = ["动画", `${playback.frameCount} 帧`];
+	const segments = ["Motion", `${playback.frameCount} frames`];
 	if (playback.frameRate) segments.push(`${playback.frameRate} FPS`);
 	segments.push(
-		`${playback.cycleDuration} 秒${playback.loop ? "循环" : "时长"}`
+		`${playback.cycleDuration} s${playback.loop ? "Loop" : "Duration"}`
 	);
 	return segments.join(" · ");
 }
@@ -91,6 +92,8 @@ export function LocalStickerReferenceItem({
 	}) => Promise<void>;
 	reference: StickerLabReference;
 }) {
+	const showName = usePresetName();
+	const displayName = showName(reference.displayName);
 	const itemRef = useRef<HTMLDivElement>(null);
 	const [loaded, setLoaded] = useState<LoadedReference | null>(null);
 	const [hasError, setHasError] = useState(false);
@@ -208,7 +211,7 @@ export function LocalStickerReferenceItem({
 			});
 		} catch (error) {
 			debugError("[StickerLab] Failed to add local reference", error);
-			setSelectError("无法添加到时间线，请重试");
+			setSelectError("Could not add to the timeline. Please try again");
 		} finally {
 			setIsAdding(false);
 		}
@@ -230,10 +233,10 @@ export function LocalStickerReferenceItem({
 				type="button"
 				className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg bg-foreground/[0.06] transition-colors hover:bg-foreground/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed"
 				disabled={!activeLoaded || hasError || isAdding}
-				title={`${reference.displayName} · ${playbackDescription({
+				title={`${displayName} · ${playbackDescription({
 					playback: reference.playback,
 				})}`}
-				aria-label={`添加${reference.displayName}到时间线`}
+				aria-label={`Add ${displayName} to timeline`}
 				aria-describedby={hasError ? loadErrorId : undefined}
 				data-testid="local-sticker-reference-item"
 				data-sticker-reference-id={reference.id}
@@ -247,23 +250,23 @@ export function LocalStickerReferenceItem({
 			>
 				{shouldLoad && !activeLoaded && !hasError && (
 					<Loader2 className="size-6 animate-spin text-muted-foreground">
-						<title>正在载入实验贴纸</title>
+						<title>Loading experimental sticker</title>
 					</Loader2>
 				)}
 				{!shouldLoad && (
 					<ImageIcon className="size-6 text-muted-foreground/60">
-						<title>贴纸进入可视区域后载入</title>
+						<title>Sticker loads when scrolled into view</title>
 					</ImageIcon>
 				)}
 				{hasError && (
 					<AlertCircle className="size-6 text-destructive">
-						<title>实验贴纸无法载入</title>
+						<title>Could not load experimental sticker</title>
 					</AlertCircle>
 				)}
 				{activeLoaded && (
 					<img
 						src={activeLoaded.previewUrl}
-						alt={reference.displayName}
+						alt={displayName}
 						className={cn(
 							"size-full object-contain p-1.5",
 							isAdding && "opacity-50"
@@ -282,11 +285,11 @@ export function LocalStickerReferenceItem({
 					>
 						{reference.playback.kind === "animated" ? (
 							<Play className="size-3 fill-current">
-								<title>动画贴纸</title>
+								<title>Animated sticker</title>
 							</Play>
 						) : (
 							<ImageIcon className="size-3">
-								<title>静态贴纸</title>
+								<title>Static sticker</title>
 							</ImageIcon>
 						)}
 					</span>
@@ -294,7 +297,7 @@ export function LocalStickerReferenceItem({
 				{isAdding && (
 					<span className="absolute inset-0 flex items-center justify-center bg-background/35">
 						<Loader2 className="size-6 animate-spin">
-							<title>正在加入时间线</title>
+							<title>Adding to timeline</title>
 						</Loader2>
 					</span>
 				)}
@@ -302,16 +305,16 @@ export function LocalStickerReferenceItem({
 			{hasError && (
 				<div className="mt-1 flex items-center justify-between gap-1 text-[9px] text-destructive">
 					<span id={loadErrorId} role="alert">
-						实验素材无法载入
+						Could not load experimental media
 					</span>
 					<button
 						type="button"
 						className="rounded px-1 py-0.5 font-medium underline underline-offset-2 hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-destructive"
-						aria-label={`重试加载${reference.displayName}`}
+						aria-label={`Retry loading ${displayName}`}
 						onClick={retryLoad}
 						onKeyDown={(event) => handleRetryKeyDown({ event })}
 					>
-						重试
+						Retry
 					</button>
 				</div>
 			)}

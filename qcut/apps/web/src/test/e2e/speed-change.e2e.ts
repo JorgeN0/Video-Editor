@@ -222,7 +222,7 @@ test.describe("Speed change workflow", () => {
 			.toBe(9);
 		await expect(
 			page.getByTestId("timeline-speed-status").first()
-		).toContainText("曲线");
+		).toContainText("Curves");
 		await page.screenshot({
 			path: path.join(artifactDirectory, "02a-montage-curve.jpg"),
 			animations: "disabled",
@@ -345,7 +345,7 @@ test.describe("Speed change workflow", () => {
 		await expect(shortcutDialog).toBeVisible();
 		await shortcutDialog.getByTestId("shortcut-profile-select").click();
 		await page.getByRole("option", { name: "Final Cut Pro" }).click();
-		for (const category of ["时间线", "播放器", "基础", "其他"]) {
+		for (const category of ["时间线", "播放器", "Basic", "Other"]) {
 			await expect(
 				shortcutDialog.getByRole("tab", { name: category, exact: true })
 			).toBeVisible();
@@ -359,7 +359,7 @@ test.describe("Speed change workflow", () => {
 			type: "jpeg",
 			quality: 90,
 		});
-		await shortcutDialog.getByRole("button", { name: "取消" }).click();
+		await shortcutDialog.getByRole("button", { name: "Cancel" }).click();
 
 		await stubExportSaveDialog({ electronApp, outputPath: exportPath });
 		await page.getByTestId("export-button").click();

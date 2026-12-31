@@ -29,7 +29,7 @@ function queueRender<T>({ task }: { task: () => Promise<T> }) {
 
 function middleFramePath({ pattern }: { pattern: string }) {
 	if (!pattern.includes("%06d")) {
-		throw new Error("剪映花字封面帧路径格式无效");
+		throw new Error("Invalid JianYing styled text cover frame path format");
 	}
 	return pattern.replace("%06d", "000001");
 }
@@ -74,7 +74,9 @@ async function renderCover({
 	render: typeof renderJianyingText;
 }) {
 	if (!entry.runtimeReference) {
-		throw new Error("该花字没有可生成封面的运行时引用");
+		throw new Error(
+			"This styled text has no runtime reference for generating a cover"
+		);
 	}
 	const requestHash = createHash("sha256")
 		.update(`cover\0${entry.styleId}`)
@@ -84,7 +86,7 @@ async function renderCover({
 		request: {
 			requestId: `text-style-cover-${requestHash}`,
 			reference: entry.runtimeReference,
-			content: "花字",
+			content: "Fancy text",
 			fontSize: 48,
 			canvasWidth: COVER_SIZE,
 			canvasHeight: COVER_SIZE,
@@ -104,13 +106,17 @@ async function renderCover({
 		},
 	});
 	if (result.source.kind !== "image-sequence") {
-		throw new Error("剪映花字封面渲染没有返回图片序列");
+		throw new Error(
+			"JianYing styled text cover rendering returned no image sequence"
+		);
 	}
 	const bytes = await readFile(
 		middleFramePath({ pattern: result.source.path })
 	);
 	if (!(await hasUsefulCoverContent({ bytes }))) {
-		throw new Error("剪映花字封面有效内容过小");
+		throw new Error(
+			"The visible content of the JianYing styled text cover is too small"
+		);
 	}
 	return bytes;
 }
@@ -136,12 +142,12 @@ function renderFallbackCover({
 	context.lineWidth = 15;
 	context.shadowColor = `hsla(${hue}, 95%, 62%, 0.9)`;
 	context.shadowBlur = 20;
-	context.strokeText("花字", COVER_SIZE / 2, COVER_SIZE / 2);
+	context.strokeText("Fancy text", COVER_SIZE / 2, COVER_SIZE / 2);
 	const gradient = context.createLinearGradient(56, 72, 200, 184);
 	gradient.addColorStop(0, `hsl(${hue}, 96%, 76%)`);
 	gradient.addColorStop(1, `hsl(${(hue + 48) % 360}, 92%, 54%)`);
 	context.fillStyle = gradient;
-	context.fillText("花字", COVER_SIZE / 2, COVER_SIZE / 2);
+	context.fillText("Fancy text", COVER_SIZE / 2, COVER_SIZE / 2);
 	return canvas.toBuffer("image/png");
 }
 
@@ -170,7 +176,7 @@ export function readJianyingTextStyleGeneratedCover({
 }): Promise<JianyingCachedImage> {
 	return readJianyingCachedImage({
 		cacheRoot: path.join(cacheRoot, "generated"),
-		label: "剪映花字生成封面",
+		label: "Generated JianYing styled text cover",
 		maximumBytes: 4 * 1024 * 1024,
 		source: {
 			cacheKey: `v${GENERATED_COVER_CACHE_VERSION}:${entry.styleId}`,

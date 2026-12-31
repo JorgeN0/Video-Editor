@@ -105,7 +105,7 @@ describe("Jianying local multi-pass preview", () => {
 				source: imageData({ data: [10, 20, 30, 255] }),
 				settings,
 			})
-		).rejects.toThrow("重新应用");
+		).rejects.toThrow("Please reapply");
 	});
 	it.each([
 		"jianying-local-effect-v1",
@@ -224,7 +224,7 @@ describe("Jianying local multi-pass preview", () => {
 		});
 		if (maskProvider === effect.maskProvider)
 			await expect(output).resolves.toMatchObject({ width: 1 });
-		else await expect(output).rejects.toThrow("肤色蒙版");
+		else await expect(output).rejects.toThrow("skin tone mask");
 		expect(render).toHaveBeenCalledWith(
 			expect.objectContaining({ maskProvider: effect.maskProvider })
 		);

@@ -40,7 +40,7 @@ const groupLabels = {
 	skin: "皮肤管理",
 	"face-shape": "脸型",
 	features: "五官精修",
-	body: "智能美体",
+	body: "Smart body shaping",
 };
 const featureCategories = [
 	{ category: "eyes", label: "眼睛" },
@@ -122,7 +122,7 @@ function openGroup({ section }: { section: keyof typeof groupLabels }) {
 }
 
 function editNumber({ label, value }: { label: string; value: string }) {
-	const input = screen.getByLabelText(`${label}数值`);
+	const input = screen.getByLabelText(`${label} value`);
 	fireEvent.change(input, { target: { value } });
 	fireEvent.blur(input);
 }
@@ -138,7 +138,7 @@ beforeEach(() => {
 });
 
 function selectFace({ name }: { name: string }) {
-	fireEvent.keyDown(screen.getByRole("combobox", { name: "人脸选择" }), {
+	fireEvent.keyDown(screen.getByRole("combobox", { name: "Face selection" }), {
 		key: "ArrowDown",
 	});
 	fireEvent.keyDown(screen.getByRole("option", { name }), { key: "Enter" });
@@ -158,7 +158,9 @@ describe("Beauty Lab draft controls", () => {
 				(control) =>
 					control.section === "features" && control.category === category
 			)) {
-				expect(screen.getByLabelText(`${control.titleZh}数值`)).toBeDisabled();
+				expect(
+					screen.getByLabelText(`${control.titleZh} value`)
+				).toBeDisabled();
 				expect(
 					within(section).getByRole("slider", { name: control.titleZh })
 				).toHaveAttribute("aria-valuemax", String(control.max));
@@ -168,10 +170,12 @@ describe("Beauty Lab draft controls", () => {
 			screen.getByRole("slider", { name: "眼睛大小（精修）" })
 		).toHaveAttribute("aria-valuemax", "50");
 		expect(
-			within(section).getByRole("button", { name: "重置本组" })
+			within(section).getByRole("button", { name: "Reset this group" })
 		).toBeDisabled();
 		editNumber({ label: "眼睛大小（精修）", value: "100" });
-		fireEvent.click(within(section).getByRole("button", { name: "重置本组" }));
+		fireEvent.click(
+			within(section).getByRole("button", { name: "Reset this group" })
+		);
 		expect(onChange).not.toHaveBeenCalled();
 		expect(edited()).toEqual(initial);
 	});
@@ -182,21 +186,25 @@ describe("Beauty Lab draft controls", () => {
 		render(
 			<Harness readOnly faces={faces} onChange={onChange} onDetect={onDetect} />
 		);
-		selectFace({ name: "人脸 2" });
+		selectFace({ name: "Face 2" });
 		expect(
-			screen.getByRole("combobox", { name: "人脸选择" })
-		).toHaveTextContent("人脸 2");
-		expect(screen.getByRole("button", { name: "识别人脸" })).toBeDisabled();
-		fireEvent.click(screen.getByRole("button", { name: "识别人脸" }));
+			screen.getByRole("combobox", { name: "Face selection" })
+		).toHaveTextContent("Face 2");
+		expect(screen.getByRole("button", { name: "Detect faces" })).toBeDisabled();
+		fireEvent.click(screen.getByRole("button", { name: "Detect faces" }));
 		openGroup({ section: "face-shape" });
-		expect(screen.getByLabelText("瘦脸数值")).toBeDisabled();
+		expect(screen.getByLabelText("瘦脸 value")).toBeDisabled();
 		openGroup({ section: "body" });
-		expect(screen.getByLabelText("瘦腰数值")).toBeDisabled();
+		expect(screen.getByLabelText("瘦腰 value")).toBeDisabled();
 		editNumber({ label: "瘦腰", value: "77" });
 		activateTab({ name: "美颜预设" });
-		expect(screen.getByRole("button", { name: "保存美颜预设" })).toBeDisabled();
+		expect(
+			screen.getByRole("button", { name: "Save Face retouch preset" })
+		).toBeDisabled();
 		activateTab({ name: "美体预设" });
-		expect(screen.getByRole("button", { name: "保存美体预设" })).toBeDisabled();
+		expect(
+			screen.getByRole("button", { name: "Save Body shaping preset" })
+		).toBeDisabled();
 		expect(onChange).not.toHaveBeenCalled();
 		expect(onDetect).not.toHaveBeenCalled();
 		expect(edited()).toEqual(initial);
@@ -204,9 +212,12 @@ describe("Beauty Lab draft controls", () => {
 
 	it("layers the portalled face picker above the lab dialog", () => {
 		render(<Harness faces={faces} />);
-		fireEvent.keyDown(screen.getByRole("combobox", { name: "人脸选择" }), {
-			key: "ArrowDown",
-		});
+		fireEvent.keyDown(
+			screen.getByRole("combobox", { name: "Face selection" }),
+			{
+				key: "ArrowDown",
+			}
+		);
 		const menu = screen.getByRole("listbox");
 		expect(menu).toHaveClass("z-[1100]");
 		expect(menu).not.toHaveClass("z-50");
@@ -218,14 +229,14 @@ describe("Beauty Lab draft controls", () => {
 	it("shows four tabs, skin/shape/features/makeup groups and no unsupported manual actions", () => {
 		render(<Harness />);
 		expect(
-			within(screen.getByRole("tablist", { name: "美颜实验室分组" }))
+			within(screen.getByRole("tablist", { name: "Face retouch Lab groups" }))
 				.getAllByRole("tab")
 				.map((tab) => tab.textContent)
 		).toEqual(["美颜", "美体", "美颜预设", "美体预设"]);
-		for (const label of ["皮肤管理", "脸型", "五官精修", "美妆"])
+		for (const label of ["皮肤管理", "脸型", "五官精修", "Makeup"])
 			expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
-		expect(screen.queryByText("手动精修")).not.toBeInTheDocument();
-		expect(screen.queryByText("手动美体")).not.toBeInTheDocument();
+		expect(screen.queryByText("Manual retouch")).not.toBeInTheDocument();
+		expect(screen.queryByText("Manual body shaping")).not.toBeInTheDocument();
 	});
 
 	it.each([
@@ -238,7 +249,7 @@ describe("Beauty Lab draft controls", () => {
 		for (const control of nativeStatus.catalog.filter(
 			(control) => control.section === section
 		)) {
-			const input = screen.getByLabelText(`${control.titleZh}数值`);
+			const input = screen.getByLabelText(`${control.titleZh} value`);
 			expect(input).not.toBeDisabled();
 			editNumber({ label: control.titleZh, value: "999" });
 			expect(input).toHaveValue(String(control.max));
@@ -296,7 +307,7 @@ describe("Beauty Lab draft controls", () => {
 		fireEvent.click(
 			within(screen.getByTestId(`portrait-section-${section}`)).getByRole(
 				"button",
-				{ name: "重置本组" }
+				{ name: "Reset this group" }
 			)
 		);
 		expect(edited().values).toEqual(
@@ -311,7 +322,7 @@ describe("Beauty Lab draft controls", () => {
 
 	it("resets one value without clearing other groups", () => {
 		render(<Harness />);
-		fireEvent.click(screen.getByRole("button", { name: "重置磨皮" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset 磨皮" }));
 		expect(edited().values).toEqual({
 			...initial.values,
 			face_adjust_Smooth: 0,
@@ -326,7 +337,7 @@ describe("Beauty Lab draft controls", () => {
 	}) => {
 		const snapshot = JSON.stringify(nativeStatus);
 		render(<Harness adjustments={{ ...initial, makeup: undefined }} />);
-		fireEvent.click(screen.getByRole("button", { name: "美妆" }));
+		fireEvent.click(screen.getByRole("button", { name: "Makeup" }));
 		activateTab({ name: label });
 		const card = nativeStatus.makeupCards.find(
 			(card) => card.category === category && !card.legacyOnly
@@ -339,25 +350,28 @@ describe("Beauty Lab draft controls", () => {
 		);
 		expect(button).not.toBeDisabled();
 		fireEvent.click(button);
-		editNumber({ label: "程度", value: "53" });
+		editNumber({ label: "Amount", value: "53" });
 		expect(edited().makeup?.[category]).toEqual({
 			cardId: card.id,
 			intensity: 53,
 		});
-		fireEvent.click(within(section).getByRole("button", { name: "无" }));
+		fireEvent.click(within(section).getByRole("button", { name: "None" }));
 		expect(edited().makeup?.[category]).toBeUndefined();
 		expect(JSON.stringify(nativeStatus)).toBe(snapshot);
 	});
 
 	it("lists only the first five observations and edits the real binding/track, not ordinal or base face id", () => {
 		render(<Harness faces={faces} />);
-		fireEvent.keyDown(screen.getByRole("combobox", { name: "人脸选择" }), {
-			key: "ArrowDown",
-		});
+		fireEvent.keyDown(
+			screen.getByRole("combobox", { name: "Face selection" }),
+			{
+				key: "ArrowDown",
+			}
+		);
 		expect(
 			screen.getAllByRole("option").map((option) => option.textContent)
-		).toEqual(["全部人脸", "人脸 1", "人脸 2", "人脸 3", "人脸 4", "人脸 5"]);
-		fireEvent.keyDown(screen.getByRole("option", { name: "人脸 5" }), {
+		).toEqual(["All faces", "Face 1", "Face 2", "Face 3", "Face 4", "Face 5"]);
+		fireEvent.keyDown(screen.getByRole("option", { name: "Face 5" }), {
 			key: "Enter",
 		});
 		editNumber({ label: "磨皮", value: "44" });
@@ -382,7 +396,7 @@ describe("Beauty Lab draft controls", () => {
 		const view = render(
 			<Harness faces={faces} adjustments={{ ...initial, faces: [other] }} />
 		);
-		selectFace({ name: "人脸 1" });
+		selectFace({ name: "Face 1" });
 		view.rerender(
 			<Harness
 				faces={[
@@ -402,8 +416,8 @@ describe("Beauty Lab draft controls", () => {
 		]);
 		view.rerender(<Harness faces={[]} />);
 		expect(
-			screen.getByRole("combobox", { name: "人脸选择" })
-		).toHaveTextContent("全部人脸");
+			screen.getByRole("combobox", { name: "Face selection" })
+		).toHaveTextContent("All faces");
 		editNumber({ label: "磨皮", value: "33" });
 		expect(edited().values.face_adjust_Smooth).toBe(33);
 		expect(edited().faces?.[1].values.face_adjust_Smooth).toBe(45);
@@ -411,7 +425,7 @@ describe("Beauty Lab draft controls", () => {
 
 	it("keeps body edits whole-frame even when a face is selected", () => {
 		render(<Harness faces={faces} />);
-		selectFace({ name: "人脸 2" });
+		selectFace({ name: "Face 2" });
 		editNumber({ label: "磨皮", value: "45" });
 		activateTab({ name: "美体" });
 		editNumber({ label: "瘦腰", value: "60" });
@@ -424,19 +438,21 @@ describe("Beauty Lab draft controls", () => {
 			values: { face_adjust_Smooth: 45 },
 		});
 		expect(
-			screen.queryByRole("combobox", { name: "人脸选择" })
+			screen.queryByRole("combobox", { name: "Face selection" })
 		).not.toBeInTheDocument();
 	});
 
 	it("commits an in-progress numeric input before navigating away", () => {
 		render(<Harness />);
-		act(() => screen.getByLabelText("磨皮数值").focus());
-		fireEvent.change(screen.getByLabelText("磨皮数值"), {
+		act(() => screen.getByLabelText("磨皮 value").focus());
+		fireEvent.change(screen.getByLabelText("磨皮 value"), {
 			target: { value: "47" },
 		});
 		activateTab({ name: "美颜预设" });
 		expect(edited().values.face_adjust_Smooth).toBe(47);
-		fireEvent.click(screen.getByRole("button", { name: "保存美颜预设" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Save Face retouch preset" })
+		);
 		expect(
 			JSON.parse(localStorage.getItem(BEAUTY_LAB_PRESET_STORAGE_KEY) ?? "[]")[0]
 				.values.face_adjust_Smooth
@@ -445,20 +461,30 @@ describe("Beauty Lab draft controls", () => {
 
 	it("saves and applies face presets to the selected actual person without changing global/body values", () => {
 		render(<Harness faces={faces} />);
-		selectFace({ name: "人脸 1" });
+		selectFace({ name: "Face 1" });
 		editNumber({ label: "磨皮", value: "41" });
 		activateTab({ name: "美颜预设" });
-		fireEvent.click(screen.getByRole("button", { name: "保存美颜预设" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Save Face retouch preset" })
+		);
 		activateTab({ name: "美颜" });
 		editNumber({ label: "磨皮", value: "11" });
 		activateTab({ name: "美颜预设" });
-		fireEvent.keyDown(screen.getByRole("combobox", { name: "美颜预设" }), {
-			key: "ArrowDown",
-		});
-		fireEvent.keyDown(screen.getByRole("option", { name: "美颜预设" }), {
-			key: "Enter",
-		});
-		fireEvent.click(screen.getByRole("button", { name: "应用美颜预设" }));
+		fireEvent.keyDown(
+			screen.getByRole("combobox", { name: "Face retouchPresets" }),
+			{
+				key: "ArrowDown",
+			}
+		);
+		fireEvent.keyDown(
+			screen.getByRole("option", { name: "Face retouch preset" }),
+			{
+				key: "Enter",
+			}
+		);
+		fireEvent.click(
+			screen.getByRole("button", { name: "Apply Face retouch preset" })
+		);
 		expect(edited().faces?.[0]).toMatchObject({
 			trackId: 42,
 			values: { face_adjust_Smooth: 41 },
@@ -470,15 +496,17 @@ describe("Beauty Lab draft controls", () => {
 		const onChange = vi.fn();
 		const onDetect = vi.fn();
 		render(<Harness disabled onChange={onChange} onDetect={onDetect} />);
-		expect(screen.getByLabelText("磨皮数值")).toBeDisabled();
-		fireEvent.click(screen.getByRole("button", { name: "重置本组" }));
-		fireEvent.click(screen.getByRole("button", { name: "识别人脸" }));
-		fireEvent.click(screen.getByRole("button", { name: "美妆" }));
+		expect(screen.getByLabelText("磨皮 value")).toBeDisabled();
+		fireEvent.click(screen.getByRole("button", { name: "Reset this group" }));
+		fireEvent.click(screen.getByRole("button", { name: "Detect faces" }));
+		fireEvent.click(screen.getByRole("button", { name: "Makeup" }));
 		expect(
 			screen.getByTestId("portrait-makeup-card-look-oxygen")
 		).toBeDisabled();
 		activateTab({ name: "美颜预设" });
-		fireEvent.click(screen.getByRole("button", { name: "保存美颜预设" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Save Face retouch preset" })
+		);
 		expect(onChange).not.toHaveBeenCalled();
 		expect(onDetect).not.toHaveBeenCalled();
 		expect(localStorage.getItem(BEAUTY_LAB_PRESET_STORAGE_KEY)).toBeNull();
@@ -487,24 +515,26 @@ describe("Beauty Lab draft controls", () => {
 	it("delegates detection, blocks repeat requests and leaves draft values editable while detecting", () => {
 		const onDetect = vi.fn();
 		const view = render(<Harness onDetect={onDetect} />);
-		fireEvent.click(screen.getByRole("button", { name: "识别人脸" }));
+		fireEvent.click(screen.getByRole("button", { name: "Detect faces" }));
 		expect(onDetect).toHaveBeenCalledTimes(1);
 		view.rerender(<Harness detecting onDetect={onDetect} />);
-		expect(screen.getByRole("button", { name: "识别中" })).toBeDisabled();
-		expect(screen.getByRole("combobox", { name: "人脸选择" })).toBeDisabled();
-		expect(screen.getByLabelText("磨皮数值")).not.toBeDisabled();
+		expect(screen.getByRole("button", { name: "Detecting" })).toBeDisabled();
+		expect(
+			screen.getByRole("combobox", { name: "Face selection" })
+		).toBeDisabled();
+		expect(screen.getByLabelText("磨皮 value")).not.toBeDisabled();
 	});
 
 	it("gates unavailable detection without disabling the draft catalog", () => {
 		const onDetect = vi.fn();
 		render(<Harness canDetect={false} onDetect={onDetect} />);
-		expect(screen.getByRole("button", { name: "识别人脸" })).toBeDisabled();
-		fireEvent.click(screen.getByRole("button", { name: "识别人脸" }));
+		expect(screen.getByRole("button", { name: "Detect faces" })).toBeDisabled();
+		fireEvent.click(screen.getByRole("button", { name: "Detect faces" }));
 		expect(onDetect).not.toHaveBeenCalled();
-		expect(screen.getByLabelText("磨皮数值")).not.toBeDisabled();
+		expect(screen.getByLabelText("磨皮 value")).not.toBeDisabled();
 		editNumber({ label: "磨皮", value: "66" });
 		expect(edited().values.face_adjust_Smooth).toBe(66);
-		fireEvent.click(screen.getByRole("button", { name: "美妆" }));
+		fireEvent.click(screen.getByRole("button", { name: "Makeup" }));
 		expect(
 			screen.getByTestId("portrait-makeup-card-look-oxygen")
 		).not.toBeDisabled();
@@ -514,10 +544,12 @@ describe("Beauty Lab draft controls", () => {
 		render(<Harness status={null} />);
 		expect(
 			within(screen.getByTestId("beauty-lab-controls")).getByRole("status")
-		).toHaveTextContent("正在加载美颜控件");
+		).toHaveTextContent("Loading face retouch controls");
 		expect(screen.queryByRole("slider")).not.toBeInTheDocument();
 		activateTab({ name: "美颜预设" });
-		expect(screen.getByRole("button", { name: "保存美颜预设" })).toBeDisabled();
+		expect(
+			screen.getByRole("button", { name: "Save Face retouch preset" })
+		).toBeDisabled();
 	});
 
 	it("uses English labels and recognizes regional Chinese locales", () => {
@@ -527,6 +559,6 @@ describe("Beauty Lab draft controls", () => {
 			screen.getByRole("button", { name: "Detect faces" })
 		).toHaveAttribute("title", "Detect faces");
 		view.rerender(<Harness locale="zh-CN" />);
-		expect(screen.getByLabelText("磨皮数值")).toBeInTheDocument();
+		expect(screen.getByLabelText("磨皮 value")).toBeInTheDocument();
 	});
 });

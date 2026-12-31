@@ -42,9 +42,9 @@ describe("contour control layout", () => {
 			"流畅脸"
 		);
 		expect(
-			screen.queryByLabelText("太阳穴（基础）数值")
+			screen.queryByLabelText("太阳穴（基础） value")
 		).not.toBeInTheDocument();
-		const input = screen.getByLabelText("流畅脸数值");
+		const input = screen.getByLabelText("流畅脸 value");
 		fireEvent.change(input, { target: { value: "50" } });
 		fireEvent.blur(input);
 		expect(
@@ -54,7 +54,7 @@ describe("contour control layout", () => {
 			face_adjust_yunfu: 20,
 			face_adjust_lunkuopinghua: 50,
 		});
-		fireEvent.click(screen.getByRole("button", { name: /^重置流畅脸$/ }));
+		fireEvent.click(screen.getByRole("button", { name: /^Reset 流畅脸$/ }));
 		expect(input).toHaveValue("0");
 		expect(
 			JSON.parse(screen.getByTestId("contour-values").textContent ?? "{}")
@@ -67,16 +67,16 @@ describe("contour control layout", () => {
 
 	it("disables only GAN contour when that package is missing", () => {
 		render(<Harness ready={false} />);
-		expect(screen.getByLabelText("流畅脸数值")).toBeDisabled();
-		expect(screen.getByLabelText("瘦脸数值")).not.toBeDisabled();
+		expect(screen.getByLabelText("流畅脸 value")).toBeDisabled();
+		expect(screen.getByLabelText("瘦脸 value")).not.toBeDisabled();
 	});
 
 	it("resets face shape without clearing skin or legacy feature values", () => {
 		render(<Harness />);
-		const input = screen.getByLabelText("流畅脸数值");
+		const input = screen.getByLabelText("流畅脸 value");
 		fireEvent.change(input, { target: { value: "50" } });
 		fireEvent.blur(input);
-		fireEvent.click(screen.getByRole("button", { name: /^重置本组$/ }));
+		fireEvent.click(screen.getByRole("button", { name: /^Reset this group$/ }));
 		expect(
 			JSON.parse(screen.getByTestId("contour-values").textContent ?? "{}")
 		).toEqual({ face_adjust_temple: 35, face_adjust_yunfu: 20 });
@@ -99,6 +99,6 @@ describe("contour control layout", () => {
 			/>
 		);
 		fireEvent.click(screen.getByRole("button", { name: /^精修$/ }));
-		expect(screen.getByLabelText("太阳穴（基础）数值")).toHaveValue("35");
+		expect(screen.getByLabelText("太阳穴（基础） value")).toHaveValue("35");
 	});
 });

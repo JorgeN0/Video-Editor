@@ -30,8 +30,8 @@
 		<path d="M 323 394 Q 341 359 351 319 Q 357 295 378 303 Q 397 310 386 343 L 421 343 Q 443 343 438 364 L 427 407 Q 422 430 398 430 H 335 Z" fill="#f4cf68" stroke="white" stroke-width="24" stroke-linejoin="round"/>
 			<path d="M 323 394 Q 341 359 351 319 Q 357 295 378 303 Q 397 310 386 343 L 421 343 Q 443 343 438 364 L 427 407 Q 422 430 398 430 H 335 Z" fill="#f4cf68" stroke="#674a23" stroke-width="10" stroke-linejoin="round"/>
 		<g transform="rotate(-4 256 82)">
-		<rect x="181" y="28" width="150" height="78" rx="34" fill="white" stroke="#674a23" stroke-width="9"/>
-		<text x="256" y="80" text-anchor="middle" fill="#f2a93b" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="40" font-weight="800">真棒</text>
+		<rect x="120.5" y="28" width="271" height="78" rx="34" fill="white" stroke="#674a23" stroke-width="9"/>
+		<text x="256" y="80" text-anchor="middle" fill="#f2a93b" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="40" font-weight="800">Awesome</text>
 	</g>
 	</g>
 </svg>

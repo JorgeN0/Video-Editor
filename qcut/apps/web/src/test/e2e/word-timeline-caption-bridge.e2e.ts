@@ -157,7 +157,7 @@ test.describe("Smart Speech caption bridge", () => {
 		await expect(page.getByTestId("word-timeline-add-captions")).toBeVisible();
 
 		await page.getByTestId("word-timeline-caption-preset-select").click();
-		await page.getByRole("option", { name: "知识高亮" }).click();
+		await page.getByRole("option", { name: "Knowledge highlight" }).click();
 		await page.getByTestId("word-timeline-add-captions").click();
 
 		const captions = (await readCaptionTracks({ page })).flatMap(

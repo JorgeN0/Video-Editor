@@ -40,9 +40,9 @@ export function ColorPresetControls({
 				>
 					<SelectTrigger
 						className="h-8 min-w-0 flex-1"
-						aria-label="已保存的调色预设"
+						aria-label="Saved color grading presets"
 					>
-						<SelectValue placeholder="已保存预设" />
+						<SelectValue placeholder="Saved presets" />
 					</SelectTrigger>
 					<SelectContent>
 						{presets.map((preset) => (
@@ -57,8 +57,8 @@ export function ColorPresetControls({
 					variant="outline"
 					size="icon"
 					className="size-8"
-					aria-label="应用调色预设"
-					title="应用调色预设"
+					aria-label="Apply color grading preset"
+					title="Apply color grading preset"
 					disabled={!selectedPresetId}
 					onClick={onApplyPreset}
 					onKeyDown={(event) => {
@@ -74,8 +74,8 @@ export function ColorPresetControls({
 					variant="text"
 					size="icon"
 					className="size-8"
-					aria-label="删除调色预设"
-					title="删除调色预设"
+					aria-label="Delete color grading preset"
+					title="Delete color grading preset"
 					disabled={!selectedPresetId}
 					onClick={onDeletePreset}
 					onKeyDown={(event) => {
@@ -91,8 +91,8 @@ export function ColorPresetControls({
 				<Input
 					value={name}
 					onChange={(event) => setName(event.target.value)}
-					placeholder="预设名称"
-					aria-label="调色预设名称"
+					placeholder="Preset name"
+					aria-label="Color grading preset name"
 					className="h-8 min-w-0 flex-1 text-xs"
 				/>
 				<Button
@@ -100,8 +100,8 @@ export function ColorPresetControls({
 					variant="outline"
 					size="icon"
 					className="size-8"
-					aria-label="保存调色预设"
-					title="保存调色预设"
+					aria-label="Save color grading preset"
+					title="Save color grading preset"
 					onClick={() => {
 						onSavePreset(name);
 						setName("");
@@ -119,8 +119,8 @@ export function ColorPresetControls({
 					variant={bypassed ? "secondary" : "outline"}
 					size="sm"
 					className="h-8 gap-1 px-2 text-[10px]"
-					aria-label={bypassed ? "显示调色预览" : "显示原始画面"}
-					title={bypassed ? "显示调色预览" : "显示原始画面"}
+					aria-label={bypassed ? "Show color grading preview" : "Show original"}
+					title={bypassed ? "Show color grading preview" : "Show original"}
 					onClick={() => onBypassedChange(!bypassed)}
 					onKeyDown={(event) => {
 						if (event.key === "Enter" || event.key === " ") {
@@ -133,7 +133,7 @@ export function ColorPresetControls({
 					) : (
 						<EyeOff className="size-3.5" />
 					)}
-					{bypassed ? "调色后" : "原始"}
+					{bypassed ? "After grading" : "Native"}
 				</Button>
 			</div>
 		</div>

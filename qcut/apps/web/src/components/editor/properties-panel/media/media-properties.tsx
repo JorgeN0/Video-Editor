@@ -234,7 +234,9 @@ export function MediaProperties({
 				available: false,
 				localOnly: true,
 				message:
-					error instanceof Error ? error.message : "无法检查本机运动跟踪运行时",
+					error instanceof Error
+						? error.message
+						: "Could not check the local motion tracking runtime",
 				offlineReady: false,
 				platformSupported: false,
 				route: "jianying-bingo-object-tracking-11.3.0",
@@ -671,7 +673,9 @@ export function MediaProperties({
 				{ localPath: result.runtime.outputPath }
 			);
 			if (!replacement.success) {
-				throw new Error(replacement.error ?? "无法替换时间线视频");
+				throw new Error(
+					replacement.error ?? "Could not replace the timeline video"
+				);
 			}
 			update(
 				{
@@ -1392,7 +1396,6 @@ export function MediaProperties({
 						onInteractionEnd={endInteraction}
 					/>
 				</TabsContent>
-
 			</Tabs>
 
 			{activePropertiesTab === "basic" ? (

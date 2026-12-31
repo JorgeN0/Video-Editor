@@ -11,23 +11,23 @@ import type { JianyingTextStyleCatalogEntry } from "./jianying-text-style-lab-ca
 import type { JianyingTextPackageOwnership } from "./jianying-text-package-ownership.js";
 
 const LOCAL_CATEGORY_GROUP_ID = "qcut-local";
-const LOCAL_CATEGORY_GROUP_LABEL = "本机补充";
+const LOCAL_CATEGORY_GROUP_LABEL = "Local extras";
 
 const LOCAL_CATEGORIES = [
 	{
 		id: "source-qcut-local-flower",
 		sourceId: "qcut-local-flower",
-		label: "本机花字",
+		label: "Local styled text",
 	},
 	{
 		id: "source-qcut-script-template",
 		sourceId: "qcut-script-template",
-		label: "脚本模板",
+		label: "Script templates",
 	},
 	{
 		id: "source-qcut-style-component",
 		sourceId: "qcut-style-component",
-		label: "样式组件",
+		label: "Style components",
 	},
 ] as const satisfies readonly {
 	id: JianyingTextStyleCategoryId;

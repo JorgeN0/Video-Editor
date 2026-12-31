@@ -243,71 +243,71 @@ test.describe("Clip transition workflow", () => {
 		await expect(recommendations.getByRole("button")).toHaveCount(3);
 		await assertTransitionCategory({
 			transitions,
-			category: "叠化",
+			category: "Dissolve",
 			presetIds: ["dissolve", "filmic-dissolve"],
 		});
 		await assertTransitionCategory({
 			transitions,
-			category: "自然",
+			category: "Nature",
 			presetIds: ["fade-to-black", "sunrise-fade"],
 		});
 		await assertTransitionCategory({
 			transitions,
-			category: "幻灯片",
+			category: "Slideshow",
 			presetIds: ["page-turn-left", "album-slide-left"],
 		});
 		await assertTransitionCategory({
 			transitions,
-			category: "分割",
+			category: "Split",
 			presetIds: ["wipe-left", "split-signal"],
 		});
 		await assertTransitionCategory({
 			transitions,
-			category: "模糊",
+			category: "Blur",
 			presetIds: ["zoom-blur", "horizontal-smear"],
 		});
 		await assertTransitionCategory({
 			transitions,
-			category: "运镜",
+			category: "Camera moves",
 			presetIds: ["whip-pan-left", "crash-zoom"],
 		});
 		await assertTransitionCategory({
 			transitions,
-			category: "拍摄",
+			category: "Shooting",
 			presetIds: ["shutter-flash", "exposure-pop"],
 		});
 		await assertTransitionCategory({
 			transitions,
-			category: "扭曲",
+			category: "Distortion",
 			presetIds: ["liquid-warp", "digital-twist"],
 		});
 		await assertTransitionCategory({
 			transitions,
-			category: "光效",
+			category: "Light effects",
 			presetIds: ["film-burn", "prism-flare"],
 		});
 		await assertTransitionCategory({
 			transitions,
-			category: "故障",
+			category: "Glitch",
 			presetIds: ["rgb-glitch", "data-mosh"],
 		});
 		await assertTransitionCategory({
 			transitions,
-			category: "综艺",
+			category: "Variety",
 			presetIds: ["comic-pop", "sticker-swipe"],
 		});
 		await assertTransitionCategory({
 			transitions,
-			category: "MG 动画",
+			category: "MG animation",
 			presetIds: ["pop-zoom", "kinetic-jump"],
 		});
 		await assertTransitionCategory({
 			transitions,
-			category: "互动 emoji",
+			category: "Interactive emoji",
 			presetIds: ["heart-pulse", "love-flash"],
 		});
 		await transitions
-			.getByRole("button", { name: "光效", exact: true })
+			.getByRole("button", { name: "Light effects", exact: true })
 			.click();
 		const catalogCards = transitions.locator(
 			'[data-testid^="transition-card-"]'
@@ -339,7 +339,7 @@ test.describe("Clip transition workflow", () => {
 			path: path.join(screenshotDirectory, "00-expanded-light-category.png"),
 		});
 		await transitions
-			.getByRole("button", { name: "扭曲", exact: true })
+			.getByRole("button", { name: "Distortion", exact: true })
 			.click();
 		await transitions.getByTestId("transition-card-liquid-warp").dblclick();
 		await expect
@@ -358,9 +358,7 @@ test.describe("Clip transition workflow", () => {
 				tuning: { intensity: 1.25 },
 			});
 		await selectAdjacentClips({ page });
-		await transitions
-			.getByRole("button", { name: "全部", exact: true })
-			.click();
+		await transitions.getByRole("button", { name: "All", exact: true }).click();
 		const previewCard = page.getByTestId("transition-card-whip-pan-left");
 		await previewCard.hover();
 		const previewProgress = previewCard.getByTestId(
@@ -381,7 +379,9 @@ test.describe("Clip transition workflow", () => {
 		});
 		await previewCard.click();
 		await expect(previewCard).toHaveAttribute("aria-pressed", "true");
-		await page.getByRole("button", { name: "应用所选转场" }).click();
+		await page
+			.getByRole("button", { name: "Apply selected transition" })
+			.click();
 		await expect
 			.poll(() =>
 				page.evaluate(() => {
@@ -462,19 +462,21 @@ test.describe("Clip transition workflow", () => {
 			)
 			.toBe(0.1);
 		await expect(marker).toHaveAttribute("data-transition-duration", "0.100");
-		await expect(page.getByLabel("转场时长（秒）")).toHaveValue("0.1");
+		await expect(page.getByLabel("Transition duration (seconds)")).toHaveValue(
+			"0.1"
+		);
 		await page.screenshot({
 			path: path.join(screenshotDirectory, "02-resized-transition-minimum.png"),
 			animations: "disabled",
 		});
-		await page.getByLabel("转场时长（秒）").fill("0.7");
-		await page.getByLabel("转场时长（秒）").press("Enter");
-		await page.getByLabel("转场方向").click();
-		await page.getByRole("option", { name: "向右" }).click();
-		await page.getByLabel("转场缓动").click();
-		await page.getByRole("option", { name: "线性" }).click();
-		await page.getByLabel("转场音频").click();
-		await page.getByRole("option", { name: "等功率交叉淡化" }).click();
+		await page.getByLabel("Transition duration (seconds)").fill("0.7");
+		await page.getByLabel("Transition duration (seconds)").press("Enter");
+		await page.getByLabel("Transition direction").click();
+		await page.getByRole("option", { name: "Right" }).click();
+		await page.getByLabel("Transition easing").click();
+		await page.getByRole("option", { name: "Linear" }).click();
+		await page.getByLabel("Transition audio").click();
+		await page.getByRole("option", { name: "Equal-power crossfade" }).click();
 		await expect
 			.poll(() =>
 				page.evaluate(() => {
@@ -505,7 +507,7 @@ test.describe("Clip transition workflow", () => {
 			),
 			animations: "disabled",
 		});
-		await page.getByRole("button", { name: "删除转场" }).click();
+		await page.getByRole("button", { name: "Delete transition" }).click();
 		await expect(marker).toHaveCount(0);
 		await page.waitForTimeout(1100);
 		expect(lifecycleErrors).toEqual([]);

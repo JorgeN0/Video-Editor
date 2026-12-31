@@ -15,34 +15,35 @@
 	},
 	"definition": {
 		"id": "list-template-soft-card",
-		"name": "列表模板柔卡",
+		"name": "List templatesSoft card",
 		"category": "list-template",
 		"groupId": "templates",
 		"variantId": "soft-card",
-		"content": "检查清单",
+		"content": "Checklist",
 		"stylePresetId": "highlight",
 		"keywords": [
 			"list-template",
-			"列表模板",
-			"清单",
-			"第一步",
-			"三点总结",
-			"检查清单",
-			"方法列表",
+			"List templates",
+			"List",
+			"Step one",
+			"Three takeaways",
+			"Checklist",
+			"Method list",
 			"list",
+			"列表模板",
 			"步骤",
+			"清单",
 			"soft-card",
-			"柔卡",
+			"Soft card",
 			"柔和",
 			"卡片",
 			"清新",
 			"soft",
 			"list-template-soft-card",
-			"列表模板柔卡",
+			"List templatesSoft card",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-templates-list-template-soft-card",
 			"packageId": "text-templates-list-template",
@@ -73,8 +74,8 @@
 	"template": {
 		"id": "list-template-soft-card",
 		"type": "text",
-		"name": "列表模板柔卡",
-		"content": "检查清单",
+		"name": "List templatesSoft card",
+		"content": "Checklist",
 		"fontSize": 60,
 		"fontFamily": "Arial",
 		"color": "#052e16",
@@ -118,34 +119,34 @@
 	},
 	"templatePack": {
 		"id": "pack-list-template-soft-card",
-		"name": "列表模板柔卡 pack",
+		"name": "List templatesSoft card pack",
 		"category": "list-template",
 		"copySlots": [
 			{
-				"defaultContent": "检查清单",
+				"defaultContent": "Checklist",
 				"elementIndex": 0,
 				"id": "title",
-				"label": "标题"
+				"label": "Title"
 			},
 			{
-				"defaultContent": "01 关键动作",
+				"defaultContent": "01 Key action",
 				"elementIndex": 1,
 				"id": "item-1",
-				"label": "条目 1"
+				"label": "Item 1"
 			},
 			{
-				"defaultContent": "02 避坑提醒",
+				"defaultContent": "02 Pitfall alert",
 				"elementIndex": 2,
 				"id": "item-2",
-				"label": "条目 2"
+				"label": "Item 2"
 			}
 		],
 		"elements": [
 			{
 				"id": "list-template-soft-card",
 				"type": "text",
-				"name": "列表模板柔卡 Header",
-				"content": "检查清单",
+				"name": "List templatesSoft card Header",
+				"content": "Checklist",
 				"fontSize": 60,
 				"fontFamily": "Arial",
 				"color": "#052e16",
@@ -190,8 +191,8 @@
 			{
 				"id": "list-template-soft-card",
 				"type": "text",
-				"name": "列表模板柔卡 Item 1",
-				"content": "01 关键动作",
+				"name": "List templatesSoft card Item 1",
+				"content": "01 Key action",
 				"fontSize": 34,
 				"fontFamily": "Arial",
 				"color": "#052e16",
@@ -236,8 +237,8 @@
 			{
 				"id": "list-template-soft-card",
 				"type": "text",
-				"name": "列表模板柔卡 Item 2",
-				"content": "02 避坑提醒",
+				"name": "List templatesSoft card Item 2",
+				"content": "02 Pitfall alert",
 				"fontSize": 34,
 				"fontFamily": "Arial",
 				"color": "#052e16",

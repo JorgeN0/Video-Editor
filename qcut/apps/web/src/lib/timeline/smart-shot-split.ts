@@ -233,7 +233,7 @@ export async function runSmartShotSplit({
 			}));
 		} else {
 			if (!analyzeScenes) {
-				throw new Error("智能镜头分割仅支持桌面版");
+				throw new Error("Smart shot split is available only on desktop");
 			}
 			try {
 				detection = await analyzeScenes(projectId, {

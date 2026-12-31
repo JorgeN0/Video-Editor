@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 13242,
-			"checksumSha256": "2daf4d4b0c52b0a81a840f5b6fe080e777723cd262b70b516cd7e01b6b18f6cd",
+			"byteSize": 10394,
+			"checksumSha256": "f00f353a7944455972c44c35496873f1b577a14ac4699e2e56e13f02cd481b7c",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/ink@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2256,
-			"checksumSha256": "ad5e29247b862c3ebac5b991a03a4203c64fafbc1f47d78dfa17c32b796f6a6b",
+			"byteSize": 2272,
+			"checksumSha256": "7bcb65fd422fdce9e9d516cad983c7fb63ef3ccae182c38c5628416e4886cd05",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,26 @@
 		},
 		"definition": {
 			"id": "favorites-ink",
-			"name": "收藏水墨",
+			"name": "FavoritesInk wash",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "ink",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "editorial",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"ink",
+				"Ink wash",
 				"水墨",
 				"国风",
 				"书法",
 				"brush",
 				"favorites-ink",
-				"收藏水墨",
+				"FavoritesInk wash",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-ink",
 				"packageId": "text-mine-favorites",
@@ -93,8 +93,8 @@
 		"template": {
 			"id": "favorites-ink",
 			"type": "text",
-			"name": "收藏水墨",
-			"content": "收藏",
+			"name": "FavoritesInk wash",
+			"content": "Favorites",
 			"fontSize": 76,
 			"fontFamily": "serif",
 			"color": "#4c0519",

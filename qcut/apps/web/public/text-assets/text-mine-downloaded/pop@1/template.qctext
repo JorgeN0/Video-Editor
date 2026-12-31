@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16748,
-			"checksumSha256": "b19f9acd7c3408781ee8c30326ca7b6e0e845135aea225992888ce50616074d9",
+			"byteSize": 15094,
+			"checksumSha256": "84565ca0ee1c1844928ecb8315b95bc24b28cbd998a8d05b90e025f31284d054",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/pop@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2311,
-			"checksumSha256": "e4cac72a2cca4ab4a0e910b0881076f86aa05bd61fd1aa31a0a0b2cfb1a6f722",
+			"byteSize": 2291,
+			"checksumSha256": "57b74cebd9e2fe0b1cc6f381dd8bb6dd854e4d5fe16513102edcc1ec6c2eb995",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "downloaded-pop",
-			"name": "已下载弹幕",
+			"name": "Bullet comments",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "pop",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"pop",
+				"Bullet comments",
 				"弹幕",
 				"综艺",
 				"冲击",
 				"variety",
 				"downloaded-pop",
-				"已下载弹幕",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-downloaded-pop",
 				"packageId": "text-mine-downloaded",
@@ -94,8 +93,8 @@
 		"template": {
 			"id": "downloaded-pop",
 			"type": "text",
-			"name": "已下载弹幕",
-			"content": "已下载",
+			"name": "Bullet comments",
+			"content": "Downloaded",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#38bdf8",

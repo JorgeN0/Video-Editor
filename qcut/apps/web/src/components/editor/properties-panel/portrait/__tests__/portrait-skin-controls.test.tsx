@@ -84,21 +84,21 @@ describe("skin management controls", () => {
 	});
 	it("shows old project values under the renamed controls without migration", () => {
 		render(<Harness />);
-		expect(screen.getByLabelText("祛黑眼圈数值")).toHaveValue("64");
-		expect(screen.getByLabelText("祛法令纹数值")).toHaveValue("32");
+		expect(screen.getByLabelText("祛黑眼圈 value")).toHaveValue("64");
+		expect(screen.getByLabelText("祛法令纹 value")).toHaveValue("32");
 		expect(values()).toEqual(legacyValues);
-		expect(screen.queryByLabelText("淡化眼袋数值")).not.toBeInTheDocument();
+		expect(screen.queryByLabelText("淡化眼袋 value")).not.toBeInTheDocument();
 	});
 	it("clamps and resets individual values without changing other regions", () => {
 		render(<Harness />);
-		const input = screen.getByLabelText("祛黑眼圈数值");
+		const input = screen.getByLabelText("祛黑眼圈 value");
 		fireEvent.change(input, { target: { value: "150" } });
 		fireEvent.blur(input);
 		expect(input).toHaveValue("100");
 		fireEvent.change(input, { target: { value: "-10" } });
 		fireEvent.blur(input);
 		expect(input).toHaveValue("0");
-		fireEvent.click(screen.getByRole("button", { name: "重置祛法令纹" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset 祛法令纹" }));
 		expect(values()).toEqual({
 			...legacyValues,
 			face_adjust_Pouch: 0,
@@ -107,7 +107,7 @@ describe("skin management controls", () => {
 	});
 	it("skin group reset clears the moved values but preserves facial geometry", () => {
 		render(<Harness />);
-		fireEvent.click(screen.getByRole("button", { name: "重置本组" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset this group" }));
 		expect(values()).toEqual({
 			face_adjust_EnlargeEye: 20,
 			face_adjust_eye: -10,
@@ -116,9 +116,9 @@ describe("skin management controls", () => {
 	it("feature group reset no longer clears skin values", () => {
 		render(<Harness section="features" />);
 		fireEvent.click(screen.getByRole("button", { name: "精修" }));
-		expect(screen.queryByLabelText("祛黑眼圈数值")).not.toBeInTheDocument();
-		expect(screen.queryByLabelText("祛法令纹数值")).not.toBeInTheDocument();
-		fireEvent.click(screen.getByRole("button", { name: "重置本组" }));
+		expect(screen.queryByLabelText("祛黑眼圈 value")).not.toBeInTheDocument();
+		expect(screen.queryByLabelText("祛法令纹 value")).not.toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: "Reset this group" }));
 		expect(values()).toEqual({
 			face_adjust_Pouch: 64,
 			face_adjust_NasolabialFolds: 32,
@@ -126,19 +126,21 @@ describe("skin management controls", () => {
 	});
 	it("isolates missing eye-detail resources from other skin controls", () => {
 		render(<Harness ready={false} />);
-		expect(screen.getByLabelText("祛黑眼圈数值")).toBeDisabled();
-		expect(screen.getByLabelText("祛法令纹数值")).toBeDisabled();
+		expect(screen.getByLabelText("祛黑眼圈 value")).toBeDisabled();
+		expect(screen.getByLabelText("祛法令纹 value")).toBeDisabled();
 		for (const label of labels.filter(
 			(label) => !["祛黑眼圈", "祛法令纹"].includes(label)
 		)) {
-			expect(screen.getByLabelText(`${label}数值`)).not.toBeDisabled();
+			expect(screen.getByLabelText(`${label} value`)).not.toBeDisabled();
 		}
 	});
 	it("disables the controls and reset when the section is unavailable", () => {
 		render(<Harness disabled />);
 		for (const label of labels)
-			expect(screen.getByLabelText(`${label}数值`)).toBeDisabled();
-		expect(screen.getByRole("button", { name: "重置本组" })).toBeDisabled();
+			expect(screen.getByLabelText(`${label} value`)).toBeDisabled();
+		expect(
+			screen.getByRole("button", { name: "Reset this group" })
+		).toBeDisabled();
 	});
 	it("uses dark-circle wording in English without changing its native key", () => {
 		render(<Harness locale="en" />);

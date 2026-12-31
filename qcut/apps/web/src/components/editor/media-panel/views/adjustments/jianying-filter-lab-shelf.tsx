@@ -56,11 +56,11 @@ export function JianyingFilterLabShelf({
 		entry: JianyingFilterLabLutSummary;
 		localRuntimeReady?: boolean;
 	}) => {
-		let successMessage = `已应用 ${name} 到调节层`;
+		let successMessage = `Applied ${name} to the adjustment layer`;
 		if (skinCube) {
 			successMessage = localRuntimeReady
-				? `已应用 ${name} 本机人像渲染到调节层`
-				: `已应用 ${name} 双 LUT；当前使用近似肤色蒙版`;
+				? `Applied ${name} local portrait rendering to the adjustment layer`
+				: `Applied ${name} dual LUT; currently using an approximate skin tone mask`;
 		}
 		applyLut({
 			name,
@@ -72,7 +72,7 @@ export function JianyingFilterLabShelf({
 			...(skinCube && localRuntimeReady
 				? { localPortraitResourceId: entry.resourceId }
 				: {}),
-			layerName: `剪映 - ${name}`,
+			layerName: `JianYing - ${name}`,
 			successMessage,
 		});
 	};

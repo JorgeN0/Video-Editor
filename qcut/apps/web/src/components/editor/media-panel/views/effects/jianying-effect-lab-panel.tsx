@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { IndependentEffectCover } from "./independent-effect-cover";
 import {
 	ChevronRight,
@@ -24,8 +25,8 @@ type DownloadState = "downloading" | "failed";
 const COVER_CONCURRENCY = 6;
 
 const PANEL_LABELS: Record<JianyingEffectPanel, string> = {
-	effects2: "画面特效",
-	"face-prop": "人物特效",
+	effects2: "Video effects",
+	"face-prop": "Body effects",
 };
 
 function labPreset({
@@ -39,8 +40,8 @@ function labPreset({
 		id: definition.id,
 		name: definition.name,
 		description: independent
-			? `${definition.name} · Offcut 独立渲染`
-			: `${definition.name}由本机剪映运行时渲染，Offcut 不内置或上传剪映特效文件。`,
+			? `${definition.name} · Rendered by Offcut`
+			: `${definition.name} is rendered by the local JianYing runtime. Offcut does not bundle or upload JianYing effect files.`,
 		category: "basic",
 		icon: independent ? "QC" : "JY",
 		parameters: {},
@@ -61,6 +62,7 @@ function EffectCoverTile({
 	coverDataUrl: string | undefined;
 	downloadState: DownloadState | undefined;
 }) {
+	const showName = usePresetName();
 	return (
 		<div className="relative aspect-video w-full overflow-hidden bg-foreground/5">
 			{independent ? (
@@ -71,7 +73,7 @@ function EffectCoverTile({
 			) : coverDataUrl ? (
 				<img
 					src={coverDataUrl}
-					alt={definition.name}
+					alt={showName(definition.name)}
 					className="h-full w-full object-cover"
 					draggable={false}
 				/>
@@ -87,7 +89,7 @@ function EffectCoverTile({
 			)}
 			{definition.access === "vip" && (
 				<Gem
-					aria-label="VIP 特效"
+					aria-label="VIP effects"
 					className="absolute top-1 left-1 size-3 text-sky-400 drop-shadow"
 				/>
 			)}
@@ -95,7 +97,7 @@ function EffectCoverTile({
 				<div className="absolute inset-0 flex flex-col items-center justify-center gap-0.5 bg-black/55 text-white/85">
 					<Lock className="size-3.5" />
 					<span className="text-[9px]">
-						{independent ? "缺少本地素材" : "需剪映算法"}
+						{independent ? "Missing local media" : "Needs JianYing algorithm"}
 					</span>
 				</div>
 			)}
@@ -106,7 +108,7 @@ function EffectCoverTile({
 			)}
 			{downloadState === "failed" && (
 				<span className="absolute inset-x-0 bottom-0 bg-red-600/80 py-0.5 text-center text-[9px] text-white">
-					缓存失败，点击重试
+					Caching failed. Click to retry
 				</span>
 			)}
 		</div>
@@ -144,6 +146,7 @@ export function JianyingEffectLabCategoryNav({
 	onSelectCategory: (selection: JianyingEffectLabCategorySelection) => void;
 	onTogglePanel: (panel: JianyingEffectPanel) => void;
 }) {
+	const showName = usePresetName();
 	const activeCategory =
 		categories.find(
 			(category) =>
@@ -217,7 +220,7 @@ export function JianyingEffectLabCategoryNav({
 											})
 										}
 									>
-										{category.name}
+										{showName(category.name)}
 									</button>
 								);
 							})}
@@ -249,6 +252,7 @@ function EffectLabGrid({
 	const [covers, setCovers] = useState<Record<string, string>>({});
 	const coversInFlight = useRef(new Set<string>());
 
+	const showName = usePresetName();
 	const effects = status?.effects ?? [];
 	const categories = status?.categories ?? [];
 
@@ -275,7 +279,10 @@ function EffectLabGrid({
 	// A search covers everything, like Jianying's 搜索全部特效 box.
 	const visibleEffects = query
 		? effects.filter((effect) =>
-				effect.name.replace(/\s+/g, " ").toLowerCase().includes(query)
+				`${effect.name}\n${showName(effect.name)}`
+					.replace(/\s+/g, " ")
+					.toLowerCase()
+					.includes(query)
 			)
 		: activeCategory
 			? effects.filter((effect) => {
@@ -343,7 +350,9 @@ function EffectLabGrid({
 			try {
 				const cached = await api.download({ effectId: definition.effectId });
 				if (cached.packageHash !== definition.packageHash) {
-					throw new Error("特效包版本已变化，请重新选择。");
+					throw new Error(
+						"The effect package version has changed. Please select it again."
+					);
 				}
 				const refreshedStatus = await refresh();
 				const refreshedDefinition = refreshedStatus?.effects.find(
@@ -354,10 +363,13 @@ function EffectLabGrid({
 					!refreshedDefinition ||
 					refreshedDefinition.packageHash !== definition.packageHash
 				)
-					throw new Error("特效包版本已变化，请重新选择。");
+					throw new Error(
+						"The effect package version has changed. Please select it again."
+					);
 				if (!refreshedDefinition.supported) {
 					throw new Error(
-						refreshedDefinition.unsupportedReason ?? "该特效尚未通过本机验证。"
+						refreshedDefinition.unsupportedReason ??
+							"This effect has not passed local verification yet."
 					);
 				}
 				onApply(
@@ -375,7 +387,9 @@ function EffectLabGrid({
 					[definition.effectId]: "failed",
 				}));
 				toast.error(
-					cause instanceof Error ? cause.message : "特效包缓存失败。"
+					cause instanceof Error
+						? showName(cause.message)
+						: "Could not cache the effect package."
 				);
 			} finally {
 				setDownloads((current) => {
@@ -385,7 +399,7 @@ function EffectLabGrid({
 				});
 			}
 		},
-		[onApply, refresh]
+		[onApply, refresh, showName]
 	);
 
 	const handleTileClick = useCallback(
@@ -405,7 +419,9 @@ function EffectLabGrid({
 		return (
 			<div className="flex h-full items-center justify-center gap-2 text-muted-foreground text-xs">
 				<Loader2 className="size-4 animate-spin" />
-				{independent ? "正在检查独立特效…" : "正在检测本机剪映运行时…"}
+				{independent
+					? "Checking standalone effects…"
+					: "Detecting the local JianYing runtime…"}
 			</div>
 		);
 	}
@@ -415,11 +431,15 @@ function EffectLabGrid({
 			<div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
 				<FlaskConical className="size-6 text-muted-foreground" />
 				<p className="text-muted-foreground text-xs">
-					{error || status?.message || "本机剪映特效不可用。"}
+					{showName(
+						error ||
+							status?.message ||
+							"Local JianYing effects are unavailable."
+					)}
 				</p>
 				<Button size="sm" variant="outline" onClick={() => void refresh()}>
 					<RefreshCw className="mr-1.5 size-3" />
-					重新检测
+					Check again
 				</Button>
 			</div>
 		);
@@ -434,14 +454,16 @@ function EffectLabGrid({
 			<div className="flex min-h-0 flex-1 flex-col">
 				<div className="flex items-center justify-between px-3 py-2 text-[11px] text-muted-foreground">
 					<span>
-						{query ? "搜索结果" : (activeCategory?.name ?? "全部")} · 已装{" "}
-						{installedCount}
+						{query ? "Search results" : showName(activeCategory?.name ?? "All")}{" "}
+						· {installedCount} installed
 					</span>
 					<Button
 						size="sm"
 						variant="text"
 						aria-label={
-							independent ? "重新检测独立特效" : "重新检测本机剪映特效"
+							independent
+								? "Recheck standalone effects"
+								: "Recheck local JianYing effects"
 						}
 						onClick={() => void refresh()}
 					>
@@ -454,7 +476,7 @@ function EffectLabGrid({
 							key={definition.id}
 							type="button"
 							disabled={!definition.supported}
-							title={definition.unsupportedReason ?? definition.name}
+							title={showName(definition.unsupportedReason ?? definition.name)}
 							data-testid={`effect-lab-card-${definition.id}`}
 							className={cn(
 								"group flex flex-col overflow-hidden rounded border border-border/60 text-left transition-colors",
@@ -473,7 +495,7 @@ function EffectLabGrid({
 								downloadState={downloads[definition.effectId]}
 							/>
 							<span className="truncate px-1.5 py-1 text-[10px]">
-								{definition.name}
+								{showName(definition.name)}
 							</span>
 						</button>
 					))}
@@ -491,7 +513,7 @@ export function JianyingEffectLabPanel(
 		<div className="flex min-h-0 flex-1 flex-col">
 			<div
 				role="group"
-				aria-label="特效引擎"
+				aria-label="Effect engine"
 				className="mx-3 mt-2 grid grid-cols-2 gap-1 rounded-md bg-muted p-1"
 			>
 				{(["native", "independent"] as const).map((engine) => (
@@ -507,7 +529,7 @@ export function JianyingEffectLabPanel(
 						)}
 						onClick={() => selectBackend({ backend: engine })}
 					>
-						{engine === "independent" ? "Offcut 独立" : "剪映原生"}
+						{engine === "independent" ? "Offcut standalone" : "JianYing native"}
 					</button>
 				))}
 			</div>

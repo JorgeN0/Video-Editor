@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 21574,
-			"checksumSha256": "b09ce887b02e82a77a717931701c152208cf0c728ba10b9d1da8a074f0d3190b",
+			"byteSize": 23816,
+			"checksumSha256": "2e01f69981d73dff63450e8b21af5aead82881a7d3dce6420cbb0b014591b02a",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-quote/warning@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2371,
-			"checksumSha256": "2a088eff8525c1f699f7620f3b3022c7694b9c95babe6cea99591d68f47b3da9",
+			"byteSize": 2346,
+			"checksumSha256": "390c777aa1746fc8734f6dd0df48212ce5e9168e45164a49b3e9c23f5dbea89e",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "quote-warning",
-			"name": "引用警示",
+			"name": "QuoteWarning",
 			"category": "quote",
 			"groupId": "new-text",
 			"variantId": "warning",
-			"content": "金句",
+			"content": "Quote",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"quote",
-				"引用",
-				"金句",
+				"Quote",
 				"warning",
+				"Warning",
 				"警示",
 				"醒目",
 				"黄色",
 				"quote-warning",
-				"引用警示",
+				"QuoteWarning",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-quote-warning",
 				"packageId": "text-new-text-quote",
@@ -96,8 +95,8 @@
 		"template": {
 			"id": "quote-warning",
 			"type": "text",
-			"name": "引用警示",
-			"content": "金句",
+			"name": "QuoteWarning",
+			"content": "Quote",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#fef3c7",

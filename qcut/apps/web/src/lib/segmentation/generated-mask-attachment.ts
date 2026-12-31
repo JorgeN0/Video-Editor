@@ -177,8 +177,8 @@ export function attachGeneratedMask({
 	if (!target) {
 		toast.info(
 			type === "person"
-				? "人物抠像结果已添加到素材库，但尚未选择时间线片段"
-				: "分割结果已添加到素材库，但尚未选择时间线片段"
+				? "The person cutout result was added to the media library, but no timeline clip is selected"
+				: "The segmentation result was added to the media library, but no timeline clip is selected"
 		);
 		return false;
 	}

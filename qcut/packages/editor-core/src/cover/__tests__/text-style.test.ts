@@ -28,7 +28,7 @@ describe("cover text style persistence", () => {
 		});
 	});
 	it("round-trips all paint parameters without font or geometry changes", () => {
-		const layer = createCoverText({ canvas, id: "text", content: "标题" });
+		const layer = createCoverText({ canvas, id: "text", content: "Title" });
 		const textStyle = resolveCoverTextStyle({
 			fontSize: 72,
 			width: 800,

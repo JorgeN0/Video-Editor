@@ -28,7 +28,7 @@ export function ColorMaskSettings({
 		});
 	return (
 		<ColorModuleSection
-			title="调色蒙版"
+			title="Color mask"
 			enabled={settings.mask.enabled}
 			onEnabledChange={(enabled) =>
 				onSettingsChange({
@@ -72,10 +72,10 @@ export function ColorMaskSettings({
 				}}
 			>
 				<Plus className="size-3.5" />
-				椭圆蒙版
+				Ellipse mask
 			</Button>
 			<ColorToggleRow
-				label="反转"
+				label="Invert"
 				checked={settings.mask.invert}
 				onCheckedChange={(invert) =>
 					onSettingsChange({

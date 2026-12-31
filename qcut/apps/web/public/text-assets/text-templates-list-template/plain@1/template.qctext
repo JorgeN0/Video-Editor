@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15118,
-			"checksumSha256": "61fb9bcbe6b5ea624a976568fffd865b4115a50f3560bf68926280f06b47a519",
+			"byteSize": 13850,
+			"checksumSha256": "3511e41b55c47f76162bf5fd0f35c775288b3139c4f3517576776cdf05b9a5cb",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-list-template/plain@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6254,
-			"checksumSha256": "431b07e901be8832ebfc40e7ed6587e963d8482736c8c42691024df92dc37a20",
+			"byteSize": 6262,
+			"checksumSha256": "9562db054c66a2fddf2ba0a94c85b6b22a4d40c8ed263f72c80feeef805b710c",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,35 @@
 		},
 		"definition": {
 			"id": "list-template-plain",
-			"name": "列表模板基础",
+			"name": "List templatesBasic",
 			"category": "list-template",
 			"groupId": "templates",
 			"variantId": "plain",
-			"content": "检查清单",
+			"content": "Checklist",
 			"stylePresetId": "clean-white",
 			"keywords": [
 				"list-template",
-				"列表模板",
-				"清单",
-				"第一步",
-				"三点总结",
-				"检查清单",
-				"方法列表",
+				"List templates",
+				"List",
+				"Step one",
+				"Three takeaways",
+				"Checklist",
+				"Method list",
 				"list",
+				"列表模板",
 				"步骤",
+				"清单",
 				"plain",
+				"Basic",
 				"基础",
 				"干净",
 				"白色",
 				"clean",
 				"list-template-plain",
-				"列表模板基础",
+				"List templatesBasic",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-list-template-plain",
 				"packageId": "text-templates-list-template",
@@ -98,8 +100,8 @@
 		"template": {
 			"id": "list-template-plain",
 			"type": "text",
-			"name": "列表模板基础",
-			"content": "检查清单",
+			"name": "List templatesBasic",
+			"content": "Checklist",
 			"fontSize": 64,
 			"fontFamily": "Arial",
 			"color": "#f0fdf4",
@@ -143,34 +145,34 @@
 		},
 		"templatePack": {
 			"id": "pack-list-template-plain",
-			"name": "列表模板基础 pack",
+			"name": "List templatesBasic pack",
 			"category": "list-template",
 			"copySlots": [
 				{
-					"defaultContent": "检查清单",
+					"defaultContent": "Checklist",
 					"elementIndex": 0,
 					"id": "title",
-					"label": "标题"
+					"label": "Title"
 				},
 				{
-					"defaultContent": "01 关键动作",
+					"defaultContent": "01 Key action",
 					"elementIndex": 1,
 					"id": "item-1",
-					"label": "条目 1"
+					"label": "Item 1"
 				},
 				{
-					"defaultContent": "02 避坑提醒",
+					"defaultContent": "02 Pitfall alert",
 					"elementIndex": 2,
 					"id": "item-2",
-					"label": "条目 2"
+					"label": "Item 2"
 				}
 			],
 			"elements": [
 				{
 					"id": "list-template-plain",
 					"type": "text",
-					"name": "列表模板基础 Header",
-					"content": "检查清单",
+					"name": "List templatesBasic Header",
+					"content": "Checklist",
 					"fontSize": 64,
 					"fontFamily": "Arial",
 					"color": "#f0fdf4",
@@ -215,8 +217,8 @@
 				{
 					"id": "list-template-plain",
 					"type": "text",
-					"name": "列表模板基础 Item 1",
-					"content": "01 关键动作",
+					"name": "List templatesBasic Item 1",
+					"content": "01 Key action",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#f0fdf4",
@@ -261,8 +263,8 @@
 				{
 					"id": "list-template-plain",
 					"type": "text",
-					"name": "列表模板基础 Item 2",
-					"content": "02 避坑提醒",
+					"name": "List templatesBasic Item 2",
+					"content": "02 Pitfall alert",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#f0fdf4",

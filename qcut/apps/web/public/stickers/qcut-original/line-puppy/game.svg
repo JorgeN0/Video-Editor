@@ -34,8 +34,8 @@
 		<path d="M 226 300 Q 256 333 286 300" fill="none" stroke="#3d4468" stroke-width="11" stroke-linecap="round"/>
 
 		<g transform="rotate(-4 256 82)">
-		<rect x="181" y="28" width="150" height="78" rx="34" fill="white" stroke="#3d4468" stroke-width="9"/>
-		<text x="256" y="80" text-anchor="middle" fill="#7a8cff" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="40" font-weight="800">开黑</text>
+		<rect x="123.5" y="28" width="265" height="78" rx="34" fill="white" stroke="#3d4468" stroke-width="9"/>
+		<text x="256" y="80" text-anchor="middle" fill="#7a8cff" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="40" font-weight="800">Squad up</text>
 	</g>
 	</g>
 </svg>

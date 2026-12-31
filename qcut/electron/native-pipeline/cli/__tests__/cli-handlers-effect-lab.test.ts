@@ -22,13 +22,13 @@ import type { CLIRunOptions } from "../cli-runner/types";
 const CATEGORIES: JianyingEffectCategory[] = [
 	{
 		id: "camera",
-		name: "运镜",
+		name: "Camera moves",
 		panel: "effects2",
 		categoryIds: ["camera"],
 	},
 	{
 		id: "portrait",
-		name: "人物",
+		name: "Person",
 		panel: "face-prop",
 		categoryIds: ["portrait"],
 	},
@@ -161,7 +161,7 @@ describe("effect-lab CLI", () => {
 			"effect-lab",
 			"search",
 			"--query",
-			"发光",
+			"Glow",
 			"--panel",
 			"face-prop",
 		]);
@@ -184,7 +184,7 @@ describe("effect-lab CLI", () => {
 		});
 		expect(search).toMatchObject({
 			command: "effect-lab-search",
-			query: "发光",
+			query: "Glow",
 			panel: "face-prop",
 		});
 		expect(doctor.command).toBe("effect-lab-doctor");
@@ -357,7 +357,7 @@ describe("effect-lab CLI", () => {
 		const byCategory = await handleEffectLabSearch(
 			{
 				...baseOptions({ command: "effect-lab-search" }),
-				query: "运镜",
+				query: "Camera moves",
 			},
 			dependencies()
 		);
@@ -373,8 +373,8 @@ describe("effect-lab CLI", () => {
 			total: 3,
 			matching: 2,
 			effects: [
-				{ effectId: "101", categories: ["运镜"] },
-				{ effectId: "303", categories: ["运镜"] },
+				{ effectId: "101", categories: ["Camera moves"] },
+				{ effectId: "303", categories: ["Camera moves"] },
 			],
 		});
 		expect(byId.data).toMatchObject({

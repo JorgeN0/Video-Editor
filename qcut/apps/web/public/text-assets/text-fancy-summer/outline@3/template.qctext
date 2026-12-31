@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20574,
-			"checksumSha256": "e32fb7ef42e822fdb0b041f23b6595845cd368ed46ad3e511a31d787e84af10a",
+			"byteSize": 17228,
+			"checksumSha256": "1bf03587b0f9e0aa6f433184b738618d20a226167c6615547957498a6d1e9284",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-summer/outline@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2320,
-			"checksumSha256": "6e99f850e715f5ad1cb50825d9e4d01a49f5db50c5b26ee053bd817e5a9e34ac",
+			"byteSize": 2314,
+			"checksumSha256": "13e9bd9aeed81af2c6a9959ba2018f596adfc8438bf7fb86feb4eb7edc4e7900",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -53,25 +53,25 @@
 		},
 		"definition": {
 			"id": "summer-outline",
-			"name": "夏日描边",
+			"name": "SummerOutline",
 			"category": "summer",
 			"groupId": "fancy",
 			"variantId": "outline",
-			"content": "夏日",
+			"content": "Summer",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"summer",
-				"夏日",
+				"Summer",
 				"outline",
+				"Outline",
 				"描边",
 				"轮廓",
 				"stroke",
 				"summer-outline",
-				"夏日描边",
+				"SummerOutline",
 				"fancy"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-summer-outline",
 				"packageId": "text-fancy-summer",
@@ -99,8 +99,8 @@
 		"template": {
 			"id": "summer-outline",
 			"type": "text",
-			"name": "夏日描边",
-			"content": "夏日",
+			"name": "SummerOutline",
+			"content": "Summer",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#ffedd5",

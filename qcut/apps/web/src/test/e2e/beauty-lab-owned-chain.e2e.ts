@@ -29,7 +29,8 @@ const output = path.resolve(
 		"output/playwright/beauty-lab-owned-chain"
 );
 const optionLabel =
-	process.env.QCUT_BEAUTY_OWNED_CHAIN_OPTION_LABEL ?? "自有采样对照";
+	process.env.QCUT_BEAUTY_OWNED_CHAIN_OPTION_LABEL ??
+	"Offcut sampling comparison";
 
 function digest({ bytes }: { bytes: Uint8Array }) {
 	return createHash("sha256").update(bytes).digest("hex");
@@ -293,18 +294,18 @@ test("Beauty Lab owned sampling checkpoint: seven real frames, grayscale, ZIP an
 				name: expected.caseName,
 				frameCount: 7,
 			});
-		await lab.getByLabel("对照来源", { exact: true }).click();
+		await lab.getByLabel("Comparison source", { exact: true }).click();
 		await page.getByRole("option", { name: optionLabel, exact: true }).click();
 		const metrics = [];
 		for (let index = 0; index < 7; index++) {
 			if (index > 0) {
-				await lab.getByLabel("记录帧", { exact: true }).click();
+				await lab.getByLabel("Recorded frame", { exact: true }).click();
 				await page
-					.getByRole("option", { name: `帧 ${index}`, exact: true })
+					.getByRole("option", { name: `Frame ${index}`, exact: true })
 					.click();
 			}
 			await expect(
-				lab.getByRole("status", { name: "实验室状态" })
+				lab.getByRole("status", { name: "Lab status" })
 			).toContainText(`owned-preprocess:${index}`, { timeout: 60_000 });
 			await expect
 				.poll(() =>
@@ -397,9 +398,9 @@ test("Beauty Lab owned sampling checkpoint: seven real frames, grayscale, ZIP an
 		}
 		const controls = lab.getByTestId("beauty-lab-controls");
 		await expect(
-			controls.getByRole("button", { name: "识别人脸", exact: true })
+			controls.getByRole("button", { name: "Detect faces", exact: true })
 		).toBeDisabled();
-		await controls.getByRole("button", { name: "美妆", exact: true }).click();
+		await controls.getByRole("button", { name: "Makeup", exact: true }).click();
 		const makeup = controls.getByTestId("portrait-section-makeup");
 		await makeup.getByRole("tab", { name: "口红", exact: true }).click();
 		await expect(
@@ -409,7 +410,7 @@ test("Beauty Lab owned sampling checkpoint: seven real frames, grayscale, ZIP an
 			makeup.getByRole("button", { name: "柔和粉", exact: true })
 		).toBeDisabled();
 		await expect(
-			makeup.getByRole("button", { name: "无", exact: true })
+			makeup.getByRole("button", { name: "None", exact: true })
 		).toBeDisabled();
 		await expect(makeup.getByLabel("程度数值", { exact: true })).toBeDisabled();
 		await page.screenshot({
@@ -515,7 +516,7 @@ test("Beauty Lab owned sampling checkpoint: seven real frames, grayscale, ZIP an
 		expect(report.comparisons).toEqual(zipMetrics);
 		await page.setViewportSize({ width: 390, height: 844 });
 		await lab
-			.getByRole("img", { name: "新链路（离线回放）", exact: true })
+			.getByRole("img", { name: "New pipeline (offline replay)", exact: true })
 			.scrollIntoViewIfNeeded();
 		expect(
 			await lab.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)

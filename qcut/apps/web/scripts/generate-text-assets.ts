@@ -4,7 +4,9 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Page } from "playwright";
 import {
+	fitThumbnailLabel,
 	getThumbnailPreviewContent,
+	fitPackPreviewText,
 	getTextTemplatePackPreviewBounds,
 	getTextTemplatePackPreviewDecorationVisualRect,
 	getTextTemplatePackPreviewElementVisualRect,
@@ -266,16 +268,19 @@ function backgroundSvg({
 
 function ornamentSvg({
 	definition,
+	ghost,
 }: {
 	definition: TextTemplateDefinition;
+	ghost?: { fontSize: number; label: string };
 }): string {
 	const recipe = getTextTemplateThumbnailRecipe({ definition });
 	const [, mid, light, accent] = recipeColors({ definition });
 	if (recipe.ornamentKind === "fire") {
 		return `<path d="M64 92 C52 56 82 48 82 22 C112 54 132 70 118 110" fill="${accent}" opacity=".82"/><path d="M228 98 C216 66 246 52 244 30 C278 66 288 86 270 122" fill="${light}" opacity=".74"/>`;
 	}
-	if (recipe.ornamentKind === "glitch") {
-		return `<text x="160" y="158" text-anchor="middle" dominant-baseline="middle" font-size="94" font-weight="900" fill="${accent}" opacity=".42" transform="translate(-8 0)">花字</text><text x="160" y="158" text-anchor="middle" dominant-baseline="middle" font-size="94" font-weight="900" fill="${light}" opacity=".34" transform="translate(8 3)">花字</text>`;
+	// Packs pass no ghost: a big word behind their card only muddies the layers.
+	if (recipe.ornamentKind === "glitch" && ghost) {
+		return `<text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="${ghost.fontSize}" font-weight="900" fill="${accent}" opacity=".42" transform="translate(152 158)">${ghost.label}</text><text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="${ghost.fontSize}" font-weight="900" fill="${light}" opacity=".34" transform="translate(168 161)">${ghost.label}</text>`;
 	}
 	if (recipe.ornamentKind === "burst-rays") {
 		return `<path d="M160 38 l16 42 44-24-24 44 48 8-48 14 30 40-50-18-16 44-16-44-50 18 30-40-48-14 48-8-24-44 44 24Z" fill="${accent}" opacity=".26"/>`;
@@ -312,15 +317,17 @@ function ornamentSvg({
 
 function thumbnailSceneSvg({
 	definition,
+	ghost,
 }: {
 	definition: TextTemplateDefinition;
+	ghost?: { fontSize: number; label: string };
 }): string {
 	if (usesTransparentTextTemplateBackground({ groupId: definition.groupId })) {
 		return "";
 	}
 	return `${backgroundSvg({ definition })}
 ${designSignatureSvg({ definition })}
-${ornamentSvg({ definition })}`;
+${ornamentSvg({ definition, ghost })}`;
 }
 
 function textFillUrl({
@@ -404,13 +411,13 @@ function packBodySvg({
 		});
 		const quote = compactSvgText({
 			definition,
-			fallback: "金句",
+			fallback: "Quote",
 			index: 1,
 			maxCharacters: 5,
 		});
 		const attribution = compactSvgText({
 			definition,
-			fallback: "— 观点摘录",
+			fallback: "— Key quotes",
 			index: 2,
 			maxCharacters: 7,
 		});
@@ -421,19 +428,19 @@ function packBodySvg({
 	if (definition.category === "list-template") {
 		const title = compactSvgText({
 			definition,
-			fallback: "清单",
+			fallback: "List",
 			index: 0,
 			maxCharacters: 5,
 		});
 		const itemOne = compactSvgText({
 			definition,
-			fallback: "关键动作",
+			fallback: "Key action",
 			index: 1,
 			maxCharacters: 7,
 		});
 		const itemTwo = compactSvgText({
 			definition,
-			fallback: "避坑提醒",
+			fallback: "Pitfall alert",
 			index: 2,
 			maxCharacters: 7,
 		});
@@ -444,13 +451,13 @@ function packBodySvg({
 	if (definition.category === "split-template") {
 		const left = compactSvgText({
 			definition,
-			fallback: "之前",
+			fallback: "Before",
 			index: 0,
 			maxCharacters: 3,
 		});
 		const right = compactSvgText({
 			definition,
-			fallback: "之后",
+			fallback: "After",
 			index: 1,
 			maxCharacters: 3,
 		});
@@ -474,13 +481,13 @@ function packBodySvg({
 		});
 		const stageTwo = compactSvgText({
 			definition,
-			fallback: "阶段",
+			fallback: "Stage",
 			index: 1,
 			maxCharacters: 3,
 		});
 		const stageThree = compactSvgText({
 			definition,
-			fallback: "结果",
+			fallback: "Result",
 			index: 2,
 			maxCharacters: 3,
 		});
@@ -492,19 +499,19 @@ function packBodySvg({
 	}
 	const kicker = compactSvgText({
 		definition,
-		fallback: "本期重点",
+		fallback: "Key points today",
 		index: 0,
 		maxCharacters: 5,
 	});
 	const headline = compactSvgText({
 		definition,
-		fallback: "标题",
+		fallback: "Title",
 		index: 1,
 		maxCharacters: 5,
 	});
 	const subhead = compactSvgText({
 		definition,
-		fallback: "三句话讲清楚",
+		fallback: "Explained in three lines",
 		index: 2,
 		maxCharacters: 7,
 	});
@@ -601,18 +608,6 @@ function packPreviewTextX({
 	return x + width / 2;
 }
 
-function truncateSvgPreviewText({
-	maxCharacters,
-	text,
-}: {
-	maxCharacters: number;
-	text: string;
-}): string {
-	const characters = Array.from(text.trim());
-	if (characters.length <= maxCharacters) return text.trim();
-	return characters.slice(0, maxCharacters).join("");
-}
-
 function packPreviewElementSvg({
 	element,
 	index,
@@ -628,16 +623,17 @@ function packPreviewElementSvg({
 		y: number;
 	};
 }): string {
-	const fontSize = Math.max(13, Math.min(58, element.fontSize * rect.scale));
-	const text = escapeXml({
-		value: truncateSvgPreviewText({
-			maxCharacters: Math.max(
-				2,
-				Math.floor(rect.width / Math.max(1, fontSize * 0.54))
-			),
-			text: element.content,
-		}),
+	const {
+		backgroundWidth,
+		fontSize,
+		text: fitted,
+	} = fitPackPreviewText({
+		content: element.content,
+		fontSize: Math.max(13, Math.min(58, element.fontSize * rect.scale)),
+		maxWidth: element.width * rect.scale,
+		minBackgroundWidth: rect.width,
 	});
+	const text = escapeXml({ value: fitted });
 	const textX = packPreviewTextX({
 		align: element.textAlign,
 		width: rect.width,
@@ -652,7 +648,7 @@ function packPreviewElementSvg({
 		element.backgroundColor &&
 		element.backgroundColor !== "transparent" &&
 		element.backgroundOpacity > 0
-			? `<rect x="${rect.x - backgroundPadding * 0.45}" y="${rect.y - backgroundPadding * 0.22}" width="${rect.width + backgroundPadding * 0.9}" height="${rect.height + backgroundPadding * 0.45}" rx="${Math.max(4, element.backgroundRadius * rect.scale)}" fill="${element.backgroundColor}" opacity="${Math.min(1, element.backgroundOpacity)}"/>`
+			? `<rect x="${textX - packPreviewTextX({ align: element.textAlign, width: backgroundWidth, x: 0 }) - backgroundPadding * 0.45}" y="${rect.y - backgroundPadding * 0.22}" width="${backgroundWidth + backgroundPadding * 0.9}" height="${rect.height + backgroundPadding * 0.45}" rx="${Math.max(4, element.backgroundRadius * rect.scale)}" fill="${element.backgroundColor}" opacity="${Math.min(1, element.backgroundOpacity)}"/>`
 			: "";
 	const accentStroke =
 		element.strokeWidth > 0
@@ -660,7 +656,7 @@ function packPreviewElementSvg({
 			: "";
 	return `<g data-preview-element="${escapeXml({ value: element.id })}" data-preview-layer="${index}" opacity="${Math.max(0.18, Math.min(1, element.opacity))}" transform="rotate(${element.rotation} ${centerX} ${centerY})">
 ${background}
-<text x="${textX}" y="${textY}" text-anchor="${anchor}" dominant-baseline="middle" font-family="Arial, 'PingFang SC', sans-serif" font-size="${fontSize}" font-weight="900" stroke="rgba(0,0,0,.62)" stroke-width="${Math.max(2.5, fontSize * 0.12)}" stroke-linejoin="round">${text}</text>
+<text x="${textX}" y="${textY}" text-anchor="${anchor}" dominant-baseline="middle" font-family="Arial, 'PingFang SC', sans-serif" font-size="${fontSize}" font-weight="900" stroke="rgba(0,0,0,.62)" stroke-width="${fontSize < 14 ? 1 : Math.max(2.5, fontSize * 0.12)}" stroke-linejoin="round">${text}</text>
 ${accentStroke}
 <text x="${textX}" y="${textY}" text-anchor="${anchor}" dominant-baseline="middle" font-family="Arial, 'PingFang SC', sans-serif" font-size="${fontSize}" font-weight="900" fill="${element.color || "var(--light)"}">${text}</text>
 </g>`;
@@ -775,14 +771,13 @@ export function buildTextAssetThumbnailSvg({
 	}
 	const [dark, mid, light, accent] = recipeColors({ definition });
 	const recipe = getTextTemplateThumbnailRecipe({ definition });
-	const label = escapeXml({ value: thumbnailPreviewText({ definition }) });
+	const content = thumbnailPreviewText({ definition });
 	const rotate =
 		definition.variantId.includes("italic") || recipe.backgroundKind === "ink"
 			? -4
 			: recipe.backgroundKind === "comic"
 				? 3
 				: 0;
-	const fontSize = label.length > 2 ? 96 : 112;
 	const template = buildTextTemplate({ definition });
 	const usesTransparentBackground = usesTransparentTextTemplateBackground({
 		groupId: definition.groupId,
@@ -794,6 +789,21 @@ export function buildTextAssetThumbnailSvg({
 	const outerStrokeWidth = usesTransparentBackground
 		? templateStrokeWidth + 7
 		: 18;
+	const { fontSize, lines } = fitThumbnailLabel({
+		maxFontSize: content.length > 2 ? 96 : 112,
+		strokeWidth: outerStrokeWidth,
+		text: content,
+		width: THUMBNAIL_WIDTH,
+	});
+	const label =
+		lines.length === 1
+			? escapeXml({ value: content })
+			: lines
+					.map(
+						(line, index) =>
+							`<tspan x="0" dy="${index === 0 ? "-.52em" : "1.05em"}">${escapeXml({ value: line })}</tspan>`
+					)
+					.join("");
 	const innerStrokeWidth = usesTransparentBackground
 		? templateStrokeWidth + 3
 		: 10;
@@ -820,7 +830,7 @@ export function buildTextAssetThumbnailSvg({
 <linearGradient id="textureText" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fafaf9"/><stop offset=".45" stop-color="#a8a29e"/><stop offset="1" stop-color="#57534e"/></linearGradient>
 <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="8" flood-color="#000" flood-opacity="0.55"/><feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="${accent}" flood-opacity="${glowOpacity}"/></filter>
 </defs>
-${thumbnailSceneSvg({ definition })}
+${thumbnailSceneSvg({ definition, ghost: { fontSize, label } })}
 <g transform="translate(160 158) rotate(${rotate})" filter="url(#shadow)">
 <text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, 'PingFang SC', sans-serif" font-size="${fontSize}" font-weight="900" stroke="#000" stroke-width="${outerStrokeWidth}" stroke-linejoin="round">${label}</text>
 <text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, 'PingFang SC', sans-serif" font-size="${fontSize}" font-weight="900" stroke="#fff" stroke-width="${innerStrokeWidth}" stroke-linejoin="round">${label}</text>
@@ -967,10 +977,10 @@ export function buildTextMarketplaceConfigPayload({
 
 const TEXT_MARKETPLACE_SECTION_LIMIT = 30;
 const TEXT_MARKETPLACE_SECTION_SPECS = [
-	{ id: "recommended", title: "推荐" },
-	{ id: "commerce", title: "带货促销" },
-	{ id: "cover", title: "封面标题" },
-	{ id: "premium-look", title: "高级质感" },
+	{ id: "recommended", title: "Recommended" },
+	{ id: "commerce", title: "Sales promos" },
+	{ id: "cover", title: "Cover titles" },
+	{ id: "premium-look", title: "Premium look" },
 ] as const;
 
 function buildTextMarketplaceSections({
@@ -1138,8 +1148,12 @@ async function writeMarketplaceConfig({
 
 async function main() {
 	const definitions = TEXT_TEMPLATE_DEFINITIONS;
+	// Launch first: a missing browser must not leave the assets deleted.
+	const browser = await chromium.launch({
+		channel: process.env.QCUT_BROWSER_CHANNEL,
+		headless: true,
+	});
 	await rm(join(PUBLIC_DIR, "text-assets"), { force: true, recursive: true });
-	const browser = await chromium.launch({ headless: true });
 	const page = await browser.newPage({
 		deviceScaleFactor: 1,
 		viewport: { width: THUMBNAIL_WIDTH, height: THUMBNAIL_HEIGHT },

@@ -50,14 +50,16 @@ export function PortraitSkinToneControls({
 	return (
 		<div
 			role="group"
-			aria-label={isZh ? "肤色选择（全部人脸）" : "Skin tone (all faces)"}
+			aria-label={
+				isZh ? "Skin tone selection (all faces)" : "Skin tone (all faces)"
+			}
 			className="flex flex-wrap items-center gap-2 py-2"
 			data-testid="portrait-skin-tone-palette"
 		>
 			<button
 				type="button"
-				title={isZh ? "无" : "None"}
-				aria-label={isZh ? "无肤色" : "No skin tone"}
+				title={isZh ? "None" : "None"}
+				aria-label={isZh ? "No skin tone" : "No skin tone"}
 				aria-pressed={selected === null}
 				disabled={disabled}
 				className={cn(
@@ -69,7 +71,7 @@ export function PortraitSkinToneControls({
 				onKeyDown={(event) => event.stopPropagation()}
 			>
 				<Ban className="size-4" aria-hidden="true">
-					<title>{isZh ? "无" : "None"}</title>
+					<title>{isZh ? "None" : "None"}</title>
 				</Ban>
 			</button>
 			{tones.map((tone) => {

@@ -14,7 +14,7 @@ export function readJianyingTextStyleCoverImage({
 }): Promise<JianyingCachedImage> {
 	return readJianyingCachedImage({
 		cacheRoot,
-		label: "剪映花字封面",
+		label: "JianYing styled text cover",
 		source: { cacheKey: `v${TEXT_STYLE_COVER_CACHE_VERSION}:${styleId}` },
 	});
 }

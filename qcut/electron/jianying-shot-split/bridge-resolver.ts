@@ -187,7 +187,9 @@ export async function compileJianyingShotSplitBridge({
 			}
 		);
 		if (!(await isValidJianyingShotSplitBridge({ filePath: temporaryPath }))) {
-			throw new Error("本机镜头分割桥构建产物无效");
+			throw new Error(
+				"Invalid build output for the local shot detection bridge"
+			);
 		}
 		return await withAtomicPublishLock({
 			lockPath: `${outputPath}.publish-lock`,
@@ -199,7 +201,9 @@ export async function compileJianyingShotSplitBridge({
 				await rename(temporaryPath, outputPath);
 				if (!(await isValidJianyingShotSplitBridge({ filePath: outputPath }))) {
 					await rm(outputPath, { force: true });
-					throw new Error("本机镜头分割桥发布校验失败");
+					throw new Error(
+						"The local shot detection bridge failed release verification"
+					);
 				}
 				return outputPath;
 			},

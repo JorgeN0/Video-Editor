@@ -169,10 +169,10 @@ describe("packed video-object CoreML model", () => {
 			findPackedCoreMLArchiveOffset({
 				modelContents: Buffer.from([0x50, 0x4b, 0x03, 0x04]),
 			})
-		).toThrow("不包含可读取的 CoreML 网络");
+		).toThrow("does not contain a readable CoreML network");
 		expect(() =>
 			findPackedCoreMLArchiveOffset({ modelContents: Buffer.from("graph") })
-		).toThrow("不包含可读取的 CoreML 网络");
+		).toThrow("does not contain a readable CoreML network");
 	});
 
 	it("rejects a published bundle whose tensor contract changed", async () => {

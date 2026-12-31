@@ -72,11 +72,17 @@ describe("Jianying local text style categories", () => {
 		const result = classifyLocalJianyingTextStyles({
 			entries: [existing, flower, script, component, unknown],
 			ownership: new Map([
-				[flower.styleId, ownership({ kind: "flower", title: "本机花字" })],
-				[script.styleId, ownership({ kind: "non-flower", title: "脚本模板" })],
+				[
+					flower.styleId,
+					ownership({ kind: "flower", title: "Local styled text" }),
+				],
+				[
+					script.styleId,
+					ownership({ kind: "non-flower", title: "Script templates" }),
+				],
 				[
 					component.styleId,
-					ownership({ kind: "component", title: "样式组件" }),
+					ownership({ kind: "component", title: "Style components" }),
 				],
 				[unknown.styleId, ownership({ kind: "unclassified" })],
 			]),
@@ -91,7 +97,7 @@ describe("Jianying local text style categories", () => {
 					{
 						id: "popular",
 						sourceId: "10721",
-						label: "热门",
+						label: "Trending",
 						groupId: "charts",
 						order: 0,
 					},
@@ -99,7 +105,7 @@ describe("Jianying local text style categories", () => {
 				categoryGroups: [
 					{
 						id: "charts",
-						label: "榜单",
+						label: "Charts",
 						categoryIds: ["popular"],
 						order: 0,
 					},
@@ -112,7 +118,7 @@ describe("Jianying local text style categories", () => {
 			categoryIds: ["popular"],
 		});
 		expect(result.metadata.get(flower.styleId)).toEqual({
-			title: "本机花字",
+			title: "Local styled text",
 			categoryIds: ["source-qcut-local-flower"],
 		});
 		expect(result.metadata.get(script.styleId)?.categoryIds).toEqual([
@@ -125,13 +131,13 @@ describe("Jianying local text style categories", () => {
 		expect(
 			result.categories.slice(-3).map(({ id, label }) => ({ id, label }))
 		).toEqual([
-			{ id: "source-qcut-local-flower", label: "本机花字" },
-			{ id: "source-qcut-script-template", label: "脚本模板" },
-			{ id: "source-qcut-style-component", label: "样式组件" },
+			{ id: "source-qcut-local-flower", label: "Local styled text" },
+			{ id: "source-qcut-script-template", label: "Script templates" },
+			{ id: "source-qcut-style-component", label: "Style components" },
 		]);
 		expect(result.categoryGroups.at(-1)).toMatchObject({
 			id: "qcut-local",
-			label: "本机补充",
+			label: "Local extras",
 			categoryIds: [
 				"source-qcut-local-flower",
 				"source-qcut-script-template",

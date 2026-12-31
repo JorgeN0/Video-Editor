@@ -21,34 +21,35 @@
 	},
 	"definition": {
 		"id": "split-template-glitch",
-		"name": "分屏模板故障",
+		"name": "Split screen templatesGlitch",
 		"category": "split-template",
 		"groupId": "templates",
 		"variantId": "glitch",
-		"content": "方案 A",
+		"content": "Option A",
 		"stylePresetId": "pink-neon",
 		"keywords": [
 			"split-template",
-			"分屏模板",
-			"对比",
-			"改版前",
-			"改版后",
-			"方案 A",
-			"方案 B",
+			"Split screen templates",
+			"Compare",
+			"Before redesign",
+			"After redesign",
+			"Option A",
+			"Option B",
 			"split",
+			"对比",
 			"分屏",
 			"前后",
 			"glitch",
+			"Glitch",
 			"故障",
 			"赛博",
 			"抖动",
 			"cyber",
 			"split-template-glitch",
-			"分屏模板故障",
+			"Split screen templatesGlitch",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-split-template-glitch",
 			"packageId": "text-templates-split-template",
@@ -81,8 +82,8 @@
 	"template": {
 		"id": "split-template-glitch",
 		"type": "text",
-		"name": "分屏模板故障",
-		"content": "方案 A",
+		"name": "Split screen templatesGlitch",
+		"content": "Option A",
 		"fontSize": 68,
 		"fontFamily": "Arial",
 		"color": "#eff6ff",
@@ -126,28 +127,28 @@
 	},
 	"templatePack": {
 		"id": "pack-split-template-glitch",
-		"name": "分屏模板故障 pack",
+		"name": "Split screen templatesGlitch pack",
 		"category": "split-template",
 		"copySlots": [
 			{
-				"defaultContent": "之前",
+				"defaultContent": "Before",
 				"elementIndex": 0,
 				"id": "left",
-				"label": "左侧文案"
+				"label": "Left text"
 			},
 			{
-				"defaultContent": "之后",
+				"defaultContent": "After",
 				"elementIndex": 1,
 				"id": "right",
-				"label": "右侧文案"
+				"label": "Right text"
 			}
 		],
 		"elements": [
 			{
 				"id": "split-template-glitch",
 				"type": "text",
-				"name": "分屏模板故障 Left Label",
-				"content": "之前",
+				"name": "Split screen templatesGlitch Left Label",
+				"content": "Before",
 				"fontSize": 68,
 				"fontFamily": "Arial",
 				"color": "#eff6ff",
@@ -192,8 +193,8 @@
 			{
 				"id": "split-template-glitch",
 				"type": "text",
-				"name": "分屏模板故障 Right Label",
-				"content": "之后",
+				"name": "Split screen templatesGlitch Right Label",
+				"content": "After",
 				"fontSize": 68,
 				"fontFamily": "Arial",
 				"color": "#fb7185",
@@ -238,7 +239,7 @@
 			{
 				"id": "split-template-glitch",
 				"type": "text",
-				"name": "分屏模板故障 Center Divider",
+				"name": "Split screen templatesGlitch Center Divider",
 				"content": "VS",
 				"fontSize": 52,
 				"fontFamily": "Arial",

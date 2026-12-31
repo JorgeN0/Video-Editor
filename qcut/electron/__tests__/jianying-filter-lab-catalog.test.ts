@@ -48,24 +48,24 @@ function packageSummary({
 describe("Jianying filter lab catalog", () => {
 	it("groups versions and dual LUT roles into one row per filter", () => {
 		const catalog: JianyingFilterKnownCatalog = {
-			order: ["人像", "基础"],
+			order: ["Portrait", "Basic"],
 			filters: [
 				{
 					resourceId: "single",
 					title: "清透",
-					categories: ["基础"],
+					categories: ["Basic"],
 					version: "current",
 				},
 				{
 					resourceId: "dual",
-					title: "亮肤",
-					categories: ["人像"],
+					title: "Bright Skin",
+					categories: ["Portrait"],
 					version: "dual-current",
 				},
 				{
 					resourceId: "missing",
 					title: "云端滤镜",
-					categories: ["人像"],
+					categories: ["Portrait"],
 					version: "remote",
 				},
 			],
@@ -102,8 +102,8 @@ describe("Jianying filter lab catalog", () => {
 			cachedCount: 2,
 			availableCount: 2,
 			categories: [
-				{ name: "人像", total: 2, cached: 1, available: 1 },
-				{ name: "基础", total: 1, cached: 1, available: 1 },
+				{ name: "Portrait", total: 2, cached: 1, available: 1 },
+				{ name: "Basic", total: 1, cached: 1, available: 1 },
 			],
 		});
 		expect(result.filters[0]).toMatchObject({
@@ -134,12 +134,12 @@ describe("Jianying filter lab catalog", () => {
 	it("does not apply a stale LUT under a newer catalog version", () => {
 		const result = buildJianyingFilterLabCatalog({
 			catalog: {
-				order: ["基础"],
+				order: ["Basic"],
 				filters: [
 					{
 						resourceId: "stale",
 						title: "旧缓存",
-						categories: ["基础"],
+						categories: ["Basic"],
 						version: "new",
 					},
 				],
@@ -159,12 +159,12 @@ describe("Jianying filter lab catalog", () => {
 	it("preserves measured verification without inferring parity", () => {
 		const result = buildJianyingFilterLabCatalog({
 			catalog: {
-				order: ["基础"],
+				order: ["Basic"],
 				filters: [
 					{
 						resourceId: "verified",
 						title: "实测",
-						categories: ["基础"],
+						categories: ["Basic"],
 						version: "current",
 					},
 				],
@@ -197,18 +197,18 @@ describe("Jianying filter lab catalog", () => {
 
 	it("rejects stale verification and requires mask evidence for dual LUTs", () => {
 		const catalog: JianyingFilterKnownCatalog = {
-			order: ["人像", "基础"],
+			order: ["Portrait", "Basic"],
 			filters: [
 				{
 					resourceId: "single",
-					title: "单 LUT",
-					categories: ["基础"],
+					title: "Single LUT",
+					categories: ["Basic"],
 					version: "v2",
 				},
 				{
 					resourceId: "dual",
-					title: "双 LUT",
-					categories: ["人像"],
+					title: "Dual LUT",
+					categories: ["Portrait"],
 					version: "v1",
 				},
 			],
@@ -276,12 +276,12 @@ describe("Jianying filter lab catalog", () => {
 		};
 		const result = buildJianyingFilterLabCatalog({
 			catalog: {
-				order: ["黑白"],
+				order: ["Black & White"],
 				filters: [
 					{
 						resourceId: "shader",
 						title: "黑金",
-						categories: ["黑白"],
+						categories: ["Black & White"],
 						version: "v1",
 					},
 				],
@@ -350,12 +350,12 @@ describe("Jianying filter lab catalog", () => {
 
 		const result = buildJianyingFilterLabCatalog({
 			catalog: {
-				order: ["人像"],
+				order: ["Portrait"],
 				filters: [
 					{
 						resourceId,
-						title: "奥林巴斯",
-						categories: ["人像"],
+						title: "Olympus",
+						categories: ["Portrait"],
 						version,
 					},
 				],
@@ -402,12 +402,12 @@ describe("Jianying filter lab catalog", () => {
 
 		const result = buildJianyingFilterLabCatalog({
 			catalog: {
-				order: ["人像"],
+				order: ["Portrait"],
 				filters: [
 					{
 						resourceId,
 						title: "高清暖调",
-						categories: ["人像"],
+						categories: ["Portrait"],
 						version,
 					},
 				],
@@ -444,12 +444,12 @@ describe("Jianying filter lab catalog", () => {
 			requiresFlippedInputRoundTrip: true as const,
 		};
 		const catalog = {
-			order: ["人像"],
+			order: ["Portrait"],
 			filters: [
 				{
 					resourceId,
-					title: "焕肤",
-					categories: ["人像"],
+					title: "Skin Renewal",
+					categories: ["Portrait"],
 					version,
 				},
 			],
@@ -513,12 +513,12 @@ describe("Jianying filter lab catalog", () => {
 			algorithmTypes: ["blit", "skin_seg"],
 		};
 		const catalog = {
-			order: ["人像"],
+			order: ["Portrait"],
 			filters: [
 				{
 					resourceId,
 					title: "智能光线",
-					categories: ["人像"],
+					categories: ["Portrait"],
 					version,
 				},
 			],
@@ -586,12 +586,12 @@ describe("Jianying filter lab catalog", () => {
 		};
 		const result = buildJianyingFilterLabCatalog({
 			catalog: {
-				order: ["夜景"],
+				order: ["Night"],
 				filters: [
 					{
 						resourceId: "shader-swing",
 						title: "璀璨",
-						categories: ["夜景"],
+						categories: ["Night"],
 						version: "v1",
 					},
 				],
@@ -668,12 +668,12 @@ describe("Jianying filter lab catalog", () => {
 			algorithmTypes: ["blit", "face", "skin_seg", "structxt"],
 		};
 		const catalog: JianyingFilterKnownCatalog = {
-			order: ["人像"],
+			order: ["Portrait"],
 			filters: [
 				{
 					resourceId: "face-ai-swing",
 					title: "丝滑皮肤",
-					categories: ["人像"],
+					categories: ["Portrait"],
 					version: "metadata-v2",
 				},
 			],

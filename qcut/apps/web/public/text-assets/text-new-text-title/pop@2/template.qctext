@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 19334,
-			"checksumSha256": "4b7589ff0c273e076cf897d09d2b88eb698603e9c5bd704c479086bcf0113a24",
+			"byteSize": 16240,
+			"checksumSha256": "7161d040caa994ae3eb3095bd13bb60dfd11e5ae7749862131a1f21574d7aa02",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/pop@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2270,
-			"checksumSha256": "af5c44554d7d02443288bfb4a4a00f796281ee41f04c07e9329bf266aadf2660",
+			"byteSize": 2290,
+			"checksumSha256": "e9dcf9a0c63ae6859ef9a4441c71b2411a3d63e8de2c7754e4aeb5ba888a9ad7",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,26 @@
 		},
 		"definition": {
 			"id": "title-pop",
-			"name": "标题弹幕",
+			"name": "TitleBullet comments",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "pop",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"pop",
+				"Bullet comments",
 				"弹幕",
 				"综艺",
 				"冲击",
 				"variety",
 				"title-pop",
-				"标题弹幕",
+				"TitleBullet comments",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-pop",
 				"packageId": "text-new-text-title",
@@ -94,8 +94,8 @@
 		"template": {
 			"id": "title-pop",
 			"type": "text",
-			"name": "标题弹幕",
-			"content": "标题",
+			"name": "TitleBullet comments",
+			"content": "Title",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#facc15",

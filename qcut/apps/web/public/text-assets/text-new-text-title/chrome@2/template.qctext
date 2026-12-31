@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 14230,
-			"checksumSha256": "66c370a912065886a0514c737bb86dfc6a6b7d7028c165f8df0f7accb42b192a",
+			"byteSize": 12290,
+			"checksumSha256": "ed3cba5bf492709e0aff1bed76120bc51045009181c393a7ca50f4e11325c3b8",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/chrome@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2379,
-			"checksumSha256": "99e1ab5cb571cae2b4833451ae4b994ab15db5753811f3fc7da3c17f46e01472",
+			"byteSize": 2359,
+			"checksumSha256": "f490b17123c4f6455e2f9b3ee75235be23b9b8116f70ee17671ac81a2a44ff80",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,26 @@
 		},
 		"definition": {
 			"id": "title-chrome",
-			"name": "标题金属",
+			"name": "TitleMetal",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "chrome",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"chrome",
+				"Metal",
 				"金属",
 				"银色",
 				"质感",
 				"metal",
 				"title-chrome",
-				"标题金属",
+				"TitleMetal",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-chrome",
 				"packageId": "text-new-text-title",
@@ -100,8 +100,8 @@
 		"template": {
 			"id": "title-chrome",
 			"type": "text",
-			"name": "标题金属",
-			"content": "标题",
+			"name": "TitleMetal",
+			"content": "Title",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#dbeafe",

@@ -150,7 +150,7 @@ describe("runJianyingFilterMetadataScan", () => {
 		// Let the fork promise resolve and the exit listener attach first.
 		await new Promise((resolve) => setTimeout(resolve, 0));
 		child.emitExit(1);
-		await expect(pending).rejects.toThrow("提前退出");
+		await expect(pending).rejects.toThrow("exited early");
 	});
 
 	it("rejects when the child never answers within the timeout", async () => {
@@ -165,7 +165,7 @@ describe("runJianyingFilterMetadataScan", () => {
 		await Promise.resolve();
 		await Promise.resolve();
 		vi.advanceTimersByTime(60_000);
-		await expect(pending).rejects.toThrow("超时");
+		await expect(pending).rejects.toThrow("timed out");
 		expect(child.killed).toBe(true);
 	});
 });

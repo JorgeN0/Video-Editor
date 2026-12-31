@@ -31,7 +31,6 @@
 			"legacy-heading"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-legacy-heading-text",
 			"packageId": "text-new-text-title",

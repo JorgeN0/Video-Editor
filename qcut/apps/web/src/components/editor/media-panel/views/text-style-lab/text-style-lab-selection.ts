@@ -7,7 +7,7 @@ export function displayTitle({
 }: {
 	style: JianyingTextStyleLabStyleSummary;
 }) {
-	return style.title ?? `本机花字 ${style.resourceId.slice(-6)}`;
+	return style.title ?? `Local styled text ${style.resourceId.slice(-6)}`;
 }
 
 export function selectTrialStyles({

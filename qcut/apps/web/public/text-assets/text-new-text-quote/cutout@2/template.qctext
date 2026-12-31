@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 18200,
-			"checksumSha256": "aa331e79518fe852cbf44e9c3839cfab31bc049ea5cba61a6c5f7ee30aabcbb1",
+			"byteSize": 18568,
+			"checksumSha256": "bdd9adafa20fe0d51f88c4182e5c50092983797f4673620531a96bc76e4b9f41",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-quote/cutout@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2221,
-			"checksumSha256": "0ea2f9f06a6971836cd1de1ccf956497ebedd14d040a6d908f17368b4cb2718d",
+			"byteSize": 2204,
+			"checksumSha256": "7d50ffbb1097fd04916cc68e1b4bf390fd44ce316c180c6397fea78a920b0265",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "quote-cutout",
-			"name": "引用剪纸",
+			"name": "QuotePaper cut",
 			"category": "quote",
 			"groupId": "new-text",
 			"variantId": "cutout",
-			"content": "金句",
+			"content": "Quote",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"quote",
-				"引用",
-				"金句",
+				"Quote",
 				"cutout",
+				"Paper cut",
 				"剪纸",
 				"贴边",
 				"层次",
 				"quote-cutout",
-				"引用剪纸",
+				"QuotePaper cut",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-quote-cutout",
 				"packageId": "text-new-text-quote",
@@ -91,8 +90,8 @@
 		"template": {
 			"id": "quote-cutout",
 			"type": "text",
-			"name": "引用剪纸",
-			"content": "金句",
+			"name": "QuotePaper cut",
+			"content": "Quote",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#fffbeb",

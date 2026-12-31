@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 8750,
-			"checksumSha256": "a01578df32f941d9c91d1d09c8744f1ce3dfd4a21ea7f47a18cc41a4139169d1",
+			"byteSize": 9592,
+			"checksumSha256": "15e356ef5d5a8c13a3ad3294245c19eadd5609f4e0c19c4349bca19bec0801c0",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/warning@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6334,
-			"checksumSha256": "b99dc3d3077806c44e1cca4187e7da9274cba98f65435bfce86caaee039e46b9",
+			"byteSize": 6393,
+			"checksumSha256": "a27e5cf80bf0e910ff0b710e8fc2200f4c82ba0fd3afcddf1443ec12c25cfd0c",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "quote-template-warning",
-			"name": "引用模板警示",
+			"name": "Quote templatesWarning",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "warning",
-			"content": "金句摘录",
+			"content": "Memorable quote",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"warning",
+				"Warning",
 				"警示",
 				"醒目",
 				"黄色",
 				"quote-template-warning",
-				"引用模板警示",
+				"Quote templatesWarning",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-quote-template-warning",
 				"packageId": "text-templates-quote-template",
@@ -103,8 +104,8 @@
 		"template": {
 			"id": "quote-template-warning",
 			"type": "text",
-			"name": "引用模板警示",
-			"content": "金句摘录",
+			"name": "Quote templatesWarning",
+			"content": "Memorable quote",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#431407",
@@ -148,27 +149,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-warning",
-			"name": "引用模板警示 pack",
+			"name": "Quote templatesWarning pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "金句摘录",
+					"defaultContent": "Memorable quote",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-warning",
 					"type": "text",
-					"name": "引用模板警示 Quote Mark",
+					"name": "Quote templatesWarning Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -214,8 +215,8 @@
 				{
 					"id": "quote-template-warning",
 					"type": "text",
-					"name": "引用模板警示 Quote",
-					"content": "金句摘录",
+					"name": "Quote templatesWarning Quote",
+					"content": "Memorable quote",
 					"fontSize": 60,
 					"fontFamily": "Arial",
 					"color": "#431407",
@@ -260,8 +261,8 @@
 				{
 					"id": "quote-template-warning",
 					"type": "text",
-					"name": "引用模板警示 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesWarning Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

@@ -47,7 +47,7 @@ function MakeupCard({
 	onSelect: () => void;
 }) {
 	const isZh = locale === "zh";
-	const noneLabel = isZh ? "无" : "None";
+	const noneLabel = isZh ? "None" : "None";
 	const label = card ? (isZh ? card.titleZh : card.titleEn) : noneLabel;
 	return (
 		<button
@@ -184,7 +184,7 @@ export function PortraitMakeupControls({
 		>
 			<TabsList
 				className="flex h-auto min-w-0 flex-wrap justify-start gap-x-2 gap-y-2 rounded-none bg-transparent p-0"
-				aria-label={locale === "zh" ? "美妆分类" : "Makeup categories"}
+				aria-label={locale === "zh" ? "Makeup categories" : "Makeup categories"}
 			>
 				{MAKEUP_CATEGORIES.map((item) => {
 					const label =
@@ -228,7 +228,7 @@ export function PortraitMakeupControls({
 				</div>
 				<PortraitNumberControl
 					key={category}
-					label={locale === "zh" ? "程度" : "Intensity"}
+					label={locale === "zh" ? "Amount" : "Intensity"}
 					locale={locale}
 					value={selection?.intensity ?? 0}
 					min={0}

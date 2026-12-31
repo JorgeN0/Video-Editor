@@ -16,10 +16,10 @@ const allPresets = [
 describe("Transition Lab filters", () => {
 	it("keeps public Offcut shaders separate from local Jianying entries", () => {
 		expect(TRANSITION_LAB_SOURCE_OPTIONS).toEqual([
-			{ id: "all", label: "全部", count: 649 },
+			{ id: "all", label: "All", count: 649 },
 			{ id: "qcut", label: "Offcut Shader", count: 6 },
-			{ id: "gl-transitions", label: "开源 Shader", count: 123 },
-			{ id: "jianying-local", label: "本机剪映", count: 520 },
+			{ id: "gl-transitions", label: "Open-source shaders", count: 123 },
+			{ id: "jianying-local", label: "Local JianYing", count: 520 },
 		]);
 		expect(
 			filterTransitionLabPresets({

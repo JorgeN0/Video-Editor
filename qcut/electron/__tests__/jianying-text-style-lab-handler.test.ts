@@ -32,7 +32,7 @@ vi.mock("electron", () => ({
 vi.mock("../jianying-text/jianying-text-private-archive.js", () => ({
 	ensureQCutJianyingTextPrivateArchive: vi.fn(async () => {
 		throw new Error(
-			"Offcut 尚未建立花字私有备份，且没有找到可导入的剪映花字缓存。"
+			"Offcut has not created a private styled text backup yet, and no JianYing styled text cache was found to import."
 		);
 	}),
 }));
@@ -300,8 +300,8 @@ describe("Jianying text style lab IPC", () => {
 				},
 			],
 			categories: expect.arrayContaining([
-				{ id: "popular", label: "热门", count: 1 },
-				{ id: "purple", label: "紫色", count: 0 },
+				{ id: "popular", label: "Trending", count: 1 },
+				{ id: "purple", label: "Violet", count: 0 },
 			]),
 		});
 		expect(JSON.stringify(listed)).not.toContain("/private");
@@ -436,19 +436,21 @@ describe("Jianying text style lab IPC", () => {
 			resolveMetadata: async () => new Map(),
 		});
 		const list = getHandler({ channel: JIANYING_TEXT_STYLE_LAB_LIST_CHANNEL });
-		await expect(list(context.iframeEvent)).rejects.toThrow("非主窗口");
+		await expect(list(context.iframeEvent)).rejects.toThrow(
+			"rejected a request from a non-main window"
+		);
 
 		const cover = getHandler({
 			channel: JIANYING_TEXT_STYLE_LAB_COVER_CHANNEL,
 		});
 		await expect(
 			cover(context.event, { styleId: "../../private/style" })
-		).rejects.toThrow("ID 无效");
+		).rejects.toThrow("Invalid Styled Text Lab style ID");
 		await expect(
 			cover(context.event, {
 				styleId: `7405879107424111910/${"b".repeat(32)}`,
 			})
-		).rejects.toThrow("没有找到");
+		).rejects.toThrow("no JianYing styled text cache was found to import");
 	});
 
 	it("reuses the catalog until refresh is requested", async () => {
@@ -491,7 +493,7 @@ describe("Jianying text style lab IPC", () => {
 		await listAnimations(context.event, { refresh: true });
 		expect(buildAnimationCatalog).toHaveBeenCalledTimes(2);
 		await expect(listAnimations(context.iframeEvent)).rejects.toThrow(
-			"非主窗口"
+			"rejected a request from a non-main window"
 		);
 	});
 

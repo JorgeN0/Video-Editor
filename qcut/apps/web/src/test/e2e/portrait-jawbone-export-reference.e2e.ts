@@ -52,20 +52,25 @@ test("jawbone exports isolate 50/100 and restore the neutral baseline", async ()
 			source,
 			duration: 5,
 		});
-		await panel.getByRole("button", { name: "五官精修", exact: true }).click();
+		await panel
+			.getByRole("button", { name: "Facial features", exact: true })
+			.click();
 		const capture = createPortraitReferenceCapture({ output });
 		await [0, 50, 100, 0].reduce(async (previous, value, index) => {
 			await previous;
 			await page
 				.getByTestId("media-properties")
-				.getByRole("tab", { name: "美颜美体", exact: true })
+				.getByRole("tab", { name: "Retouch", exact: true })
 				.click();
-			const group = panel.getByRole("button", { name: "脸型", exact: true });
+			const group = panel.getByRole("button", {
+				name: "Face shape",
+				exact: true,
+			});
 			if ((await group.getAttribute("aria-expanded")) !== "true")
 				await group.click();
 			await page
 				.getByTestId("portrait-section-face-shape")
-				.getByRole("button", { name: "重置本组", exact: true })
+				.getByRole("button", { name: "Reset this group", exact: true })
 				.click();
 			await expect.poll(() => readValues({ page })).toEqual({});
 			const name = value

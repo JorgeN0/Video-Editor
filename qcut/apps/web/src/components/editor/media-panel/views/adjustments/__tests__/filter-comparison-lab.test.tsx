@@ -50,22 +50,26 @@ beforeEach(() => {
 describe("filter comparison UI", () => {
 	it("runs a shared frame, displays honest metrics/stages and downloads a self-contained report", async () => {
 		render(<FilterComparisonLab />);
-		fireEvent.click(screen.getByRole("button", { name: "运行同图对照" }));
-		await screen.findByText(/对照完成/);
+		fireEvent.click(
+			screen.getByRole("button", { name: "Run same-image comparison" })
+		);
+		await screen.findByText(/Comparison complete/);
 		expect(compare).toHaveBeenCalledWith(
 			expect.objectContaining({ width: 320, height: 180, intensity: 100 })
 		);
 		expect(compare.mock.calls[0][0].rgba).toHaveLength(320 * 180 * 4);
-		expect(screen.getByAltText("Offcut Metal 输出")).toBeVisible();
+		expect(screen.getByAltText("Offcut Metal output")).toBeVisible();
 		expect(screen.getByText("0.1000")).toBeVisible();
-		fireEvent.change(screen.getByLabelText("C++ 计算阶段"), {
+		fireEvent.change(screen.getByLabelText("C++ compute stages"), {
 			target: { value: "01-blur-x" },
 		});
-		expect(screen.getByAltText("C++：横向模糊")).toBeVisible();
-		const link = screen.getByRole("link", { name: /下载对照报告/ });
+		expect(screen.getByAltText("C++: Horizontal blur")).toBeVisible();
+		const link = screen.getByRole("link", {
+			name: /Download comparison report/,
+		});
 		expect(link).toHaveAttribute("download", "qcut-fog-comparison.json");
 		expect(link.getAttribute("href")).toMatch(/^blob:/);
-		fireEvent.change(screen.getByLabelText("对照强度"), {
+		fireEvent.change(screen.getByLabelText("Comparison strength"), {
 			target: { value: "40" },
 		});
 		expect(
@@ -75,15 +79,21 @@ describe("filter comparison UI", () => {
 	it("disables concurrent controls and recovers after a backend error", async () => {
 		compare.mockRejectedValueOnce(new Error("missing LUT"));
 		render(<FilterComparisonLab />);
-		fireEvent.click(screen.getByRole("button", { name: "运行同图对照" }));
-		expect(screen.getByLabelText("对照强度")).toBeDisabled();
+		fireEvent.click(
+			screen.getByRole("button", { name: "Run same-image comparison" })
+		);
+		expect(screen.getByLabelText("Comparison strength")).toBeDisabled();
 		await screen.findByRole("alert");
 		expect(screen.getByText("missing LUT")).toBeVisible();
 		await waitFor(() =>
-			expect(screen.getByRole("button", { name: "运行同图对照" })).toBeEnabled()
+			expect(
+				screen.getByRole("button", { name: "Run same-image comparison" })
+			).toBeEnabled()
 		);
-		fireEvent.click(screen.getByRole("button", { name: "运行同图对照" }));
-		await screen.findByText(/对照完成/);
+		fireEvent.click(
+			screen.getByRole("button", { name: "Run same-image comparison" })
+		);
+		await screen.findByText(/Comparison complete/);
 	});
 	it("does not offer a fake fallback when the desktop API is absent", () => {
 		Object.defineProperty(window, "electronAPI", {
@@ -91,7 +101,9 @@ describe("filter comparison UI", () => {
 			value: undefined,
 		});
 		render(<FilterComparisonLab />);
-		expect(screen.getByRole("button", { name: "运行同图对照" })).toBeDisabled();
+		expect(
+			screen.getByRole("button", { name: "Run same-image comparison" })
+		).toBeDisabled();
 		expect(screen.getByRole("alert")).toHaveTextContent("macOS");
 	});
 });

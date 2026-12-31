@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-stamp",
-		"name": "基础文本印章",
+		"name": "Basic textStamp",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "stamp",
@@ -23,18 +23,18 @@
 		"stylePresetId": "red-label",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"stamp",
+			"Stamp",
 			"印章",
 			"国风",
 			"红色",
 			"basic-stamp",
-			"基础文本印章",
+			"Basic textStamp",
 			"new-text"
 		],
 		"premium": false,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-stamp",
 			"packageId": "text-new-text-basic",
@@ -46,7 +46,7 @@
 		"catalogVisible": true,
 		"overrides": {
 			"fontSize": 60,
-			"color": "#111827",
+			"color": "#ffffff",
 			"fontWeight": "bold",
 			"strokeColor": "#111827",
 			"strokeWidth": 4,
@@ -65,11 +65,11 @@
 	"template": {
 		"id": "basic-stamp",
 		"type": "text",
-		"name": "基础文本印章",
+		"name": "Basic textStamp",
 		"content": "Default text",
 		"fontSize": 60,
 		"fontFamily": "Arial",
-		"color": "#111827",
+		"color": "#ffffff",
 		"backgroundColor": "transparent",
 		"textAlign": "center",
 		"fontWeight": "bold",

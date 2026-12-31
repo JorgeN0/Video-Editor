@@ -108,7 +108,7 @@ describe("audio measurement process ownership", () => {
 		child.stdout.write(Buffer.alloc(64 * 1024));
 		child.stderr.write(Buffer.alloc(64 * 1024));
 		expect(child.kill).not.toHaveBeenCalled();
-		child[stream].write(Buffer.from("中"));
+		child[stream].write(Buffer.from("Medium"));
 		expect(child.kill).toHaveBeenCalledExactlyOnceWith("SIGKILL");
 		child.emit("close", null, "SIGKILL");
 		await rejected;

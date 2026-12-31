@@ -237,21 +237,21 @@ const PRESET_CONFIGS: Record<PanelPreset, PanelSizes> = {
 };
 
 const PRESET_LABELS: Record<PanelPreset, string> = {
-	default: "默认",
-	audio: "音频创作",
-	"vertical-preview": "竖屏创作（右）",
-	"vertical-preview-left": "竖屏创作（左）",
-	inspector: "属性调节优先",
-	media: "媒体素材优先",
+	default: "Default",
+	audio: "Audio creation",
+	"vertical-preview": "Vertical preview (right)",
+	"vertical-preview-left": "Vertical preview (left)",
+	inspector: "Inspector",
+	media: "Media",
 };
 
 const PRESET_DESCRIPTIONS: Record<PanelPreset, string> = {
-	default: "上方显示素材、预览和属性，下方显示时间线",
-	audio: "加大时间线并打开音频库，适合配乐与音效创作",
-	"vertical-preview": "右侧预览区占满高度，适合竖屏视频",
-	"vertical-preview-left": "左侧预览区占满高度，适合竖屏视频",
-	inspector: "右侧属性区占满高度，左侧显示素材和预览",
-	media: "左侧素材区占满高度，右侧显示预览和属性",
+	default: "Media, preview, and inspector on top; timeline below",
+	audio: "Taller timeline with the audio library open for music and SFX work",
+	"vertical-preview": "Full-height preview on the right for vertical video",
+	"vertical-preview-left": "Full-height preview on the left for vertical video",
+	inspector: "Full-height inspector on the right; media and preview on top",
+	media: "Full-height media on the left; preview and inspector on top",
 };
 
 // Export for use in other components

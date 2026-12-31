@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<rect x="52" y="166" width="408" height="180" rx="90" fill="#fff5c2" stroke="white" stroke-width="30"/><rect x="52" y="166" width="408" height="180" rx="90" fill="#fff5c2" stroke="#403d39" stroke-width="12"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#403d39" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">哇哦</text>
+		<rect x="52" y="166" width="408" height="180" rx="90" fill="#fff5c2" stroke="white" stroke-width="30"/><rect x="52" y="166" width="408" height="180" rx="90" fill="#fff5c2" stroke="#403d39" stroke-width="12"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#403d39" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">Wow</text>
 		<path d="M 386 54 L 401 91 L 442 94 L 410 120 L 419 161 L 386 139 L 351 161 L 361 120 L 329 94 L 370 91 Z" fill="#ffbe0b" stroke="white" stroke-width="11" stroke-linejoin="round"/>
 		<g fill="#fb5607" stroke="white" stroke-width="7" stroke-linejoin="round">
 		<path d="M 78 96 L 88 126 L 119 136 L 88 146 L 78 177 L 68 146 L 37 136 L 68 126 Z"/>

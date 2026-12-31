@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20500,
-			"checksumSha256": "59511524d874c4923122800993f2ccef7371ba473320666409cda836202fcd2a",
+			"byteSize": 15324,
+			"checksumSha256": "9437fc1a4ecf18cc93d81014498803afb627e9ce94592633f2dda853311c4989",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/legacy/editorial-title@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2030,
-			"checksumSha256": "d778bcf4f8f2efda2fcb480a9dc9a50af0845f715c74236198e9fb3188d3b856",
+			"byteSize": 2008,
+			"checksumSha256": "cd96b7bee71dbc0f236817f529bf45f0b4333306d39e19f3e3897e043955b309",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -60,7 +60,6 @@
 				"legacy-editorial"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-legacy-editorial-title",
 				"packageId": "text-new-text-title",

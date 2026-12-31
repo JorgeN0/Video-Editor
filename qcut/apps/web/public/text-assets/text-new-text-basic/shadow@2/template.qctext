@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20500,
-			"checksumSha256": "59511524d874c4923122800993f2ccef7371ba473320666409cda836202fcd2a",
+			"byteSize": 17198,
+			"checksumSha256": "07c7f22d8605125a69cf78e5efa487db336aac795b04b9d686a35b261ab835df",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/shadow@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2263,
-			"checksumSha256": "a39f399ed72436573dc40ef002e39b32cbd3b5de60e3e695d490246b6fab73e2",
+			"byteSize": 2253,
+			"checksumSha256": "ab2c5cd937abc68e7ff5915131eaf6aac5bd05a88558106e1124971d80c9e480",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,7 +44,7 @@
 		},
 		"definition": {
 			"id": "basic-shadow",
-			"name": "基础文本重影",
+			"name": "Basic textGhosting",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "shadow",
@@ -52,18 +52,18 @@
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"shadow",
-				"重影",
+				"Ghosting",
 				"投影",
+				"重影",
 				"立体",
 				"basic-shadow",
-				"基础文本重影",
+				"Basic textGhosting",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-shadow",
 				"packageId": "text-new-text-basic",
@@ -91,7 +91,7 @@
 		"template": {
 			"id": "basic-shadow",
 			"type": "text",
-			"name": "基础文本重影",
+			"name": "Basic textGhosting",
 			"content": "Default text",
 			"fontSize": 72,
 			"fontFamily": "Arial",

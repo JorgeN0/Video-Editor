@@ -30,11 +30,11 @@ type TextTemplateCategorySeed = {
 const TEXT_TEMPLATE_GROUP_SEEDS = [
 	{
 		id: "new-text",
-		label: "新建文本",
+		label: "Add text",
 		categories: [
 			{
 				id: "basic",
-				label: "基础文本",
+				label: "Basic text",
 				content: "Default text",
 				palette: {
 					primary: "#ffffff",
@@ -46,8 +46,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "title",
-				label: "标题",
-				content: "标题",
+				label: "Title",
+				content: "Title",
 				palette: {
 					primary: "#f8fafc",
 					secondary: "#2563eb",
@@ -58,8 +58,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "caption",
-				label: "说明",
-				content: "说明文字",
+				label: "Description",
+				content: "Description text",
 				palette: {
 					primary: "#f9fafb",
 					secondary: "#374151",
@@ -70,8 +70,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "lower-third",
-				label: "角标",
-				content: "人物介绍",
+				label: "Corner badge",
+				content: "Meet the person",
 				palette: {
 					primary: "#ffffff",
 					secondary: "#0ea5e9",
@@ -82,8 +82,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "quote",
-				label: "引用",
-				content: "金句",
+				label: "Quote",
+				content: "Quote",
 				palette: {
 					primary: "#fef3c7",
 					secondary: "#92400e",
@@ -96,12 +96,12 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 	},
 	{
 		id: "mine",
-		label: "我的",
+		label: "My library",
 		categories: [
 			{
 				id: "favorites",
-				label: "收藏",
-				content: "收藏",
+				label: "Favorites",
+				content: "Favorites",
 				palette: {
 					primary: "#fff1f2",
 					secondary: "#e11d48",
@@ -112,8 +112,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "recent",
-				label: "最近使用",
-				content: "最近",
+				label: "Recent",
+				content: "Recent",
 				palette: {
 					primary: "#ecfeff",
 					secondary: "#0891b2",
@@ -124,8 +124,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "brand-kit",
-				label: "品牌字",
-				content: "品牌",
+				label: "Brand text",
+				content: "Brand",
 				palette: {
 					primary: "#f5f3ff",
 					secondary: "#7c3aed",
@@ -136,8 +136,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "downloaded",
-				label: "已下载",
-				content: "已下载",
+				label: "Downloaded",
+				content: "Downloaded",
 				palette: {
 					primary: "#f0fdf4",
 					secondary: "#16a34a",
@@ -148,8 +148,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "drafts",
-				label: "草稿",
-				content: "草稿",
+				label: "Draft",
+				content: "Draft",
 				palette: {
 					primary: "#fafaf9",
 					secondary: "#78716c",
@@ -162,13 +162,18 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 	},
 	{
 		id: "smart-packaging",
-		label: "智能包装",
+		label: "Smart styling",
 		categories: [
 			{
 				id: "cover-pack",
-				label: "封面包装",
-				content: "封面",
-				contentSamples: ["爆款封面", "今日推荐", "必看", "高能预警"],
+				label: "Cover design",
+				content: "Cover",
+				contentSamples: [
+					"Viral cover",
+					"Today's pick",
+					"Must watch",
+					"Hype alert",
+				],
 				keywords: ["cover", "thumbnail", "封面", "包装", "标题"],
 				palette: {
 					primary: "#fef2f2",
@@ -180,9 +185,14 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "intro-outro",
-				label: "片头片尾",
-				content: "开场",
-				contentSamples: ["开场", "本期看点", "下期见", "感谢观看"],
+				label: "Intro and outro",
+				content: "Opening",
+				contentSamples: [
+					"Opening",
+					"In this episode",
+					"See you next time",
+					"Thanks for watching",
+				],
 				keywords: ["intro", "outro", "片头", "片尾", "开场"],
 				palette: {
 					primary: "#eef2ff",
@@ -194,9 +204,14 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "talking-head",
-				label: "口播卡片",
-				content: "重点",
-				contentSamples: ["重点来了", "记住这点", "别划走", "三秒讲清"],
+				label: "Talking head card",
+				content: "Key point",
+				contentSamples: [
+					"Here's the point",
+					"Remember this",
+					"Don't scroll away",
+					"Explained in 3 seconds",
+				],
 				keywords: ["talking head", "口播", "重点", "讲解"],
 				palette: {
 					primary: "#fff7ed",
@@ -208,9 +223,14 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "commerce-badge",
-				label: "带货标牌",
-				content: "福利",
-				contentSamples: ["限时福利", "到手价", "今日上新", "同款链接"],
+				label: "Sales sign",
+				content: "Deal",
+				contentSamples: [
+					"Limited-time deal",
+					"Final price",
+					"New today",
+					"Same item link",
+				],
 				keywords: ["commerce", "带货", "价格", "促销", "电商"],
 				palette: {
 					primary: "#fefce8",
@@ -222,9 +242,9 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "info-strip",
-				label: "信息条",
-				content: "信息条",
-				contentSamples: ["地点", "时间", "步骤 01", "资料来源"],
+				label: "Info bar",
+				content: "Info bar",
+				contentSamples: ["Location", "Time", "Step 01", "Source"],
 				keywords: ["info", "strip", "信息条", "说明", "资料"],
 				palette: {
 					primary: "#eff6ff",
@@ -238,12 +258,12 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 	},
 	{
 		id: "fancy",
-		label: "花字库",
+		label: "Styled text library",
 		categories: [
 			{
 				id: "popular",
-				label: "热门",
-				content: "花字",
+				label: "Trending",
+				content: "Fancy text",
 				palette: {
 					primary: "#ffffff",
 					secondary: "#2563eb",
@@ -254,8 +274,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "latest",
-				label: "最新",
-				content: "花字",
+				label: "Latest",
+				content: "Fancy text",
 				palette: {
 					primary: "#f8fafc",
 					secondary: "#7c3aed",
@@ -266,8 +286,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "summer",
-				label: "夏日",
-				content: "夏日",
+				label: "Summer",
+				content: "Summer",
 				palette: {
 					primary: "#fff7ed",
 					secondary: "#fb923c",
@@ -278,8 +298,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "variety",
-				label: "综艺感",
-				content: "花字",
+				label: "Variety show",
+				content: "Fancy text",
 				palette: {
 					primary: "#fef3c7",
 					secondary: "#ef4444",
@@ -290,8 +310,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "guofeng",
-				label: "国风",
-				content: "国风",
+				label: "Chinese style",
+				content: "Chinese style",
 				palette: {
 					primary: "#fef2f2",
 					secondary: "#b91c1c",
@@ -302,8 +322,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "glow",
-				label: "发光",
-				content: "花字",
+				label: "Glow",
+				content: "Fancy text",
 				palette: {
 					primary: "#ecfeff",
 					secondary: "#06b6d4",
@@ -314,8 +334,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "gradient",
-				label: "渐变",
-				content: "花字",
+				label: "Gradient",
+				content: "Fancy text",
 				palette: {
 					primary: "#faf5ff",
 					secondary: "#9333ea",
@@ -326,8 +346,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "texture",
-				label: "纹理",
-				content: "花字",
+				label: "Texture",
+				content: "Fancy text",
 				palette: {
 					primary: "#f5f5f4",
 					secondary: "#78716c",
@@ -338,8 +358,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "red",
-				label: "红色",
-				content: "花字",
+				label: "Red",
+				content: "Fancy text",
 				palette: {
 					primary: "#fee2e2",
 					secondary: "#dc2626",
@@ -350,8 +370,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "yellow",
-				label: "黄色",
-				content: "花字",
+				label: "Yellow",
+				content: "Fancy text",
 				palette: {
 					primary: "#fef9c3",
 					secondary: "#eab308",
@@ -362,8 +382,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "black-white",
-				label: "黑白",
-				content: "花字",
+				label: "Black & White",
+				content: "Fancy text",
 				palette: {
 					primary: "#ffffff",
 					secondary: "#111827",
@@ -374,8 +394,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "blue",
-				label: "蓝色",
-				content: "花字",
+				label: "Blue",
+				content: "Fancy text",
 				palette: {
 					primary: "#dbeafe",
 					secondary: "#2563eb",
@@ -386,8 +406,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "pink",
-				label: "粉色",
-				content: "花字",
+				label: "Pink",
+				content: "Fancy text",
 				palette: {
 					primary: "#fce7f3",
 					secondary: "#db2777",
@@ -398,8 +418,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "green",
-				label: "绿色",
-				content: "花字",
+				label: "Green",
+				content: "Fancy text",
 				palette: {
 					primary: "#dcfce7",
 					secondary: "#16a34a",
@@ -410,8 +430,8 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "purple",
-				label: "紫色",
-				content: "花字",
+				label: "Violet",
+				content: "Fancy text",
 				palette: {
 					primary: "#ede9fe",
 					secondary: "#7c3aed",
@@ -424,13 +444,18 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 	},
 	{
 		id: "templates",
-		label: "文字模板",
+		label: "Text templates",
 		categories: [
 			{
 				id: "headline-template",
-				label: "标题模板",
-				content: "标题",
-				contentSamples: ["三段式标题", "核心观点", "爆点标题", "结论先说"],
+				label: "Title templates",
+				content: "Title",
+				contentSamples: [
+					"Three-part title",
+					"Core idea",
+					"Viral title",
+					"Conclusion first",
+				],
 				keywords: ["headline", "标题模板", "结构", "开头"],
 				palette: {
 					primary: "#f8fafc",
@@ -442,9 +467,14 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "quote-template",
-				label: "引用模板",
-				content: "引用",
-				contentSamples: ["金句摘录", "用户原话", "一句话总结", "观点引用"],
+				label: "Quote templates",
+				content: "Quote",
+				contentSamples: [
+					"Memorable quote",
+					"In the user's words",
+					"One-line summary",
+					"Quoted opinion",
+				],
 				keywords: ["quote", "引用模板", "金句", "摘录"],
 				palette: {
 					primary: "#fff7ed",
@@ -456,9 +486,14 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "list-template",
-				label: "列表模板",
-				content: "清单",
-				contentSamples: ["第一步", "三点总结", "检查清单", "方法列表"],
+				label: "List templates",
+				content: "List",
+				contentSamples: [
+					"Step one",
+					"Three takeaways",
+					"Checklist",
+					"Method list",
+				],
 				keywords: ["list", "列表模板", "步骤", "清单"],
 				palette: {
 					primary: "#f0fdf4",
@@ -470,9 +505,14 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "split-template",
-				label: "分屏模板",
-				content: "对比",
-				contentSamples: ["改版前", "改版后", "方案 A", "方案 B"],
+				label: "Split screen templates",
+				content: "Compare",
+				contentSamples: [
+					"Before redesign",
+					"After redesign",
+					"Option A",
+					"Option B",
+				],
 				keywords: ["split", "对比", "分屏", "前后"],
 				palette: {
 					primary: "#eff6ff",
@@ -484,9 +524,9 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "timeline-template",
-				label: "时间线模板",
-				content: "阶段",
-				contentSamples: ["阶段一", "今天", "明天", "结果"],
+				label: "Timeline templates",
+				content: "Stage",
+				contentSamples: ["Stage one", "Today", "Tomorrow", "Result"],
 				keywords: ["timeline", "时间线", "阶段", "流程"],
 				palette: {
 					primary: "#faf5ff",
@@ -500,13 +540,18 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 	},
 	{
 		id: "smart-text",
-		label: "智能文本",
+		label: "Smart text",
 		categories: [
 			{
 				id: "summary",
-				label: "自动摘要",
-				content: "摘要",
-				contentSamples: ["AI 摘要", "30 秒看完", "核心结论", "内容提要"],
+				label: "Auto summary",
+				content: "Summary",
+				contentSamples: [
+					"AI summary",
+					"30-second recap",
+					"Key conclusion",
+					"Overview",
+				],
 				keywords: ["summary", "ai", "摘要", "总结"],
 				palette: {
 					primary: "#ecfeff",
@@ -518,9 +563,14 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "key-point",
-				label: "重点提取",
-				content: "重点",
-				contentSamples: ["重点 1", "关键数据", "注意事项", "高频问题"],
+				label: "Key point extraction",
+				content: "Key point",
+				contentSamples: [
+					"Key point 1",
+					"Key data",
+					"Things to note",
+					"Common questions",
+				],
 				keywords: ["key point", "ai", "重点", "提取"],
 				palette: {
 					primary: "#fef9c3",
@@ -532,9 +582,9 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "chapter",
-				label: "章节标题",
-				content: "章节",
-				contentSamples: ["第 1 章", "背景", "方法", "结论"],
+				label: "Chapter title",
+				content: "Chapter",
+				contentSamples: ["Chapter 1", "Background", "Method", "Conclusion"],
 				keywords: ["chapter", "ai", "章节", "分段"],
 				palette: {
 					primary: "#dbeafe",
@@ -546,9 +596,14 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "subtitle-title",
-				label: "字幕转标题",
-				content: "字幕标题",
-				contentSamples: ["字幕标题", "这一段讲什么", "自动小标题", "段落标题"],
+				label: "Captions to title",
+				content: "Caption title",
+				contentSamples: [
+					"Caption title",
+					"What this part covers",
+					"Auto subheading",
+					"Section title",
+				],
 				keywords: ["subtitle", "ai", "字幕", "标题"],
 				palette: {
 					primary: "#fdf2f8",
@@ -560,9 +615,14 @@ const TEXT_TEMPLATE_GROUP_SEEDS = [
 			},
 			{
 				id: "rewrite",
-				label: "AI改写",
-				content: "改写",
-				contentSamples: ["更口语", "更有冲击", "更短一点", "更专业"],
+				label: "AI rewrite",
+				content: "Rewrite",
+				contentSamples: [
+					"More conversational",
+					"More punchy",
+					"A bit shorter",
+					"More professional",
+				],
 				keywords: ["rewrite", "ai", "改写", "润色"],
 				palette: {
 					primary: "#f5f3ff",
@@ -621,8 +681,8 @@ function marketplaceRecommendedTextCategory({
 	return {
 		id: MARKETPLACE_RECOMMENDED_TEXT_CATEGORY_ID,
 		groupId,
-		label: "推荐",
-		content: "推荐",
+		label: "Recommended",
+		content: "Recommended",
 		virtual: true,
 	};
 }
@@ -635,8 +695,8 @@ function marketplaceTrendingTextCategory({
 	return {
 		id: MARKETPLACE_TRENDING_TEXT_CATEGORY_ID,
 		groupId,
-		label: "实时热门",
-		content: "热门",
+		label: "Trending now",
+		content: "Trending",
 		virtual: true,
 	};
 }
@@ -698,7 +758,7 @@ function buildScaleUpTextAnimations(): NonNullable<
 const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	{
 		id: "plain",
-		label: "基础",
+		label: "Basic",
 		stylePresetId: "clean-white",
 		keywords: ["基础", "干净", "白色", "plain", "clean"],
 		buildOverrides: ({ category }) => ({
@@ -718,7 +778,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "outline",
-		label: "描边",
+		label: "Outline",
 		stylePresetId: "blue-outline",
 		keywords: ["描边", "轮廓", "outline", "stroke"],
 		premium: true,
@@ -739,7 +799,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "label",
-		label: "标签",
+		label: "Tag",
 		stylePresetId: "rounded-label",
 		keywords: ["标签", "贴片", "底板", "label", "badge"],
 		buildOverrides: ({ category }) => ({
@@ -762,7 +822,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "pop",
-		label: "弹幕",
+		label: "Bullet comments",
 		stylePresetId: "yellow-pop",
 		keywords: ["弹幕", "综艺", "冲击", "pop", "variety"],
 		premium: true,
@@ -786,7 +846,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "glow",
-		label: "发光",
+		label: "Glow",
 		stylePresetId: "cyan-neon",
 		keywords: ["发光", "霓虹", "夜景", "glow", "neon"],
 		premium: true,
@@ -807,7 +867,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "fire",
-		label: "火焰",
+		label: "Fire",
 		stylePresetId: "red-label",
 		keywords: ["火焰", "热血", "红色", "fire", "hot"],
 		premium: true,
@@ -832,7 +892,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "sticker",
-		label: "贴纸",
+		label: "Stickers",
 		stylePresetId: "rounded-label",
 		keywords: ["贴纸", "白边", "可爱", "sticker"],
 		buildOverrides: ({ category, index }) => ({
@@ -857,7 +917,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "glitch",
-		label: "故障",
+		label: "Glitch",
 		stylePresetId: "pink-neon",
 		keywords: ["故障", "赛博", "抖动", "glitch", "cyber"],
 		premium: true,
@@ -883,7 +943,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "pixel",
-		label: "像素",
+		label: "Pixel",
 		stylePresetId: "yellow-pop",
 		keywords: ["像素", "游戏", "方块", "pixel", "game"],
 		buildOverrides: ({ category }) => ({
@@ -905,7 +965,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "ink",
-		label: "水墨",
+		label: "Ink wash",
 		stylePresetId: "editorial",
 		keywords: ["水墨", "国风", "书法", "ink", "brush"],
 		premium: true,
@@ -928,7 +988,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "gold",
-		label: "鎏金",
+		label: "Gilded",
 		stylePresetId: "yellow-callout",
 		keywords: ["金色", "鎏金", "高级", "gold", "luxury"],
 		premium: true,
@@ -952,7 +1012,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "chrome",
-		label: "金属",
+		label: "Metal",
 		stylePresetId: "soft-shadow",
 		keywords: ["金属", "银色", "质感", "chrome", "metal"],
 		premium: true,
@@ -976,7 +1036,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "comic",
-		label: "漫画",
+		label: "Comic",
 		stylePresetId: "yellow-pop",
 		keywords: ["漫画", "综艺", "爆炸", "comic", "boom"],
 		premium: true,
@@ -1002,7 +1062,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "bubble",
-		label: "气泡",
+		label: "Bubble",
 		stylePresetId: "pink-neon",
 		keywords: ["气泡", "圆润", "可爱", "bubble"],
 		buildOverrides: ({ category }) => ({
@@ -1026,7 +1086,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "stamp",
-		label: "印章",
+		label: "Stamp",
 		stylePresetId: "red-label",
 		keywords: ["印章", "国风", "红色", "stamp"],
 		buildOverrides: ({ category }) => ({
@@ -1047,7 +1107,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "cutout",
-		label: "剪纸",
+		label: "Paper cut",
 		stylePresetId: "blue-outline",
 		keywords: ["剪纸", "贴边", "层次", "cutout"],
 		premium: true,
@@ -1068,7 +1128,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "glass",
-		label: "玻璃",
+		label: "Glass",
 		stylePresetId: "cyan-neon",
 		keywords: ["玻璃", "透明", "冰感", "glass"],
 		premium: true,
@@ -1091,7 +1151,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "shadow",
-		label: "重影",
+		label: "Ghosting",
 		stylePresetId: "soft-shadow",
 		keywords: ["投影", "重影", "立体", "shadow"],
 		buildOverrides: ({ category }) => ({
@@ -1111,7 +1171,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "candy",
-		label: "糖果",
+		label: "Candy",
 		stylePresetId: "pink-neon",
 		keywords: ["糖果", "甜美", "粉色", "candy"],
 		premium: true,
@@ -1134,7 +1194,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "warning",
-		label: "警示",
+		label: "Warning",
 		stylePresetId: "yellow-callout",
 		keywords: ["警示", "醒目", "黄色", "warning"],
 		buildOverrides: ({ category }) => ({
@@ -1159,7 +1219,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "soft-card",
-		label: "柔卡",
+		label: "Soft card",
 		stylePresetId: "highlight",
 		keywords: ["柔和", "卡片", "清新", "soft"],
 		buildOverrides: ({ category }) => ({
@@ -1182,7 +1242,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "ribbon",
-		label: "飘带",
+		label: "Ribbon",
 		stylePresetId: "red-label",
 		keywords: ["飘带", "横幅", "促销", "ribbon"],
 		premium: true,
@@ -1203,7 +1263,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "red-burst",
-		label: "爆红",
+		label: "Viral red",
 		stylePresetId: "red-label",
 		keywords: ["红色", "爆款", "放射", "burst", "red"],
 		premium: true,
@@ -1232,7 +1292,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "lava",
-		label: "熔岩",
+		label: "Lava",
 		stylePresetId: "red-label",
 		keywords: ["红色", "火焰", "熔岩", "lava", "hot"],
 		premium: true,
@@ -1257,7 +1317,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "texture-grain",
-		label: "颗粒",
+		label: "Grain",
 		stylePresetId: "soft-shadow",
 		keywords: ["纹理", "颗粒", "磨砂", "grain", "texture"],
 		premium: true,
@@ -1279,7 +1339,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "torn-paper",
-		label: "撕纸",
+		label: "Torn paper",
 		stylePresetId: "rounded-label",
 		keywords: ["纹理", "纸张", "撕纸", "paper", "torn"],
 		buildOverrides: ({ category, index }) => ({
@@ -1304,7 +1364,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "gradient-duotone",
-		label: "双色",
+		label: "Two-tone",
 		stylePresetId: "pink-neon",
 		keywords: ["渐变", "双色", "霓虹", "gradient", "duotone"],
 		premium: true,
@@ -1328,7 +1388,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "gradient-shine",
-		label: "流光",
+		label: "Shimmer",
 		stylePresetId: "cyan-neon",
 		keywords: ["渐变", "流光", "高光", "gradient", "shine"],
 		premium: true,
@@ -1353,7 +1413,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "blue-ice",
-		label: "冰蓝",
+		label: "Ice blue",
 		stylePresetId: "cyan-neon",
 		keywords: ["蓝色", "冰感", "发光", "blue", "ice"],
 		premium: true,
@@ -1377,7 +1437,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "pink-heart",
-		label: "甜心",
+		label: "Sweetheart",
 		stylePresetId: "pink-neon",
 		keywords: ["粉色", "甜美", "可爱", "pink", "heart"],
 		buildOverrides: () => ({
@@ -1401,7 +1461,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "green-fresh",
-		label: "清新",
+		label: "Fresh",
 		stylePresetId: "highlight",
 		keywords: ["绿色", "清新", "叶片", "green", "fresh"],
 		buildOverrides: () => ({
@@ -1425,7 +1485,7 @@ const TEMPLATE_VARIANTS: readonly TextTemplateVariant[] = [
 	},
 	{
 		id: "purple-dream",
-		label: "梦紫",
+		label: "Dreamy purple",
 		stylePresetId: "pink-neon",
 		keywords: ["紫色", "梦幻", "星光", "purple", "dream"],
 		premium: true,

@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<rect x="44" y="178" width="424" height="156" rx="39" fill="#30343f" stroke="white" stroke-width="28"/><rect x="74" y="285" width="364" height="22" rx="11" fill="white" opacity="0.35"/><rect x="74" y="285" width="302" height="22" rx="11" fill="#f8f9fa"/><text x="256" y="235" text-anchor="middle" dominant-baseline="middle" fill="white" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">快夸我</text>
+		<rect x="44" y="178" width="424" height="156" rx="39" fill="#30343f" stroke="white" stroke-width="28"/><rect x="74" y="285" width="364" height="22" rx="11" fill="white" opacity="0.35"/><rect x="74" y="285" width="302" height="22" rx="11" fill="#f8f9fa"/><text x="256" y="235" text-anchor="middle" dominant-baseline="middle" fill="white" stroke="white" stroke-width="0" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="62" font-weight="900">Praise me</text>
 		<g transform="translate(339 54)" fill="white" stroke="#30343f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
 			<path d="M 24 45 Q 3 21 14 4 Q 36 4 45 27 Q 70 14 95 27 Q 104 4 126 4 Q 137 21 116 45 Q 131 72 116 102 Q 93 128 70 117 Q 47 128 24 102 Q 9 72 24 45 Z"/>
 			<circle cx="50" cy="66" r="4" fill="#30343f"/><circle cx="90" cy="66" r="4" fill="#30343f"/>

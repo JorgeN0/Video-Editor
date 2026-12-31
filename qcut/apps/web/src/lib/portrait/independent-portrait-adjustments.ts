@@ -163,18 +163,18 @@ export function independentPortraitIssueMessage({
 	issue: IndependentPortraitIssue;
 }) {
 	if (issue.code === "unsupported")
-		return `自研美颜不支持这些参数：${issue.selections
+		return `Offcut face retouch does not support these settings: ${issue.selections
 			.map(
 				(selection) =>
-					INDEPENDENT_MANUAL_BODY_LABELS[selection]?.zh ?? selection
+					INDEPENDENT_MANUAL_BODY_LABELS[selection]?.en ?? selection
 			)
-			.join("、")}`;
+			.join(", ")}`;
 	const labels = {
-		faces: "单人或分人物设置",
-		"manual-retouch": "手动精修",
-		"skin-tone": "肤色资源",
+		faces: "Single-person or per-person settings",
+		"manual-retouch": "Manual retouch",
+		"skin-tone": "Skin tone resource",
 	} as const;
-	return `自研美颜只能对全部人脸统一处理，请先清除：${issue.selections
+	return `Offcut face retouch can only process all faces together. First clear: ${issue.selections
 		.map((selection) => labels[selection])
-		.join("、")}`;
+		.join(", ")}`;
 }

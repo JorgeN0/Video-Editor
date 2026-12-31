@@ -134,7 +134,7 @@ export function PortraitManualBodyControls({
 		const value = manualBody[tool] ?? DEFAULT_MEDIA_PORTRAIT_MANUAL_BODY[tool];
 		return (
 			<NumberControl
-				label={isZh ? "强度" : "Intensity"}
+				label={isZh ? "Intensity" : "Intensity"}
 				value={value.intensity}
 				min={-50}
 				max={50}
@@ -151,9 +151,9 @@ export function PortraitManualBodyControls({
 			<div className="grid grid-cols-3 gap-1 rounded-sm bg-muted p-1">
 				{TOOLS.map((candidate) => {
 					const labels = {
-						stretch: isZh ? "拉长" : "Stretch",
-						slim: isZh ? "瘦身瘦腿" : "Slim",
-						zoom: isZh ? "放大缩小" : "Zoom",
+						stretch: isZh ? "Lengthen" : "Stretch",
+						slim: isZh ? "Slim body and legs" : "Slim",
+						zoom: isZh ? "Pulse scale" : "Zoom",
 					};
 					return (
 						<Button
@@ -184,13 +184,13 @@ export function PortraitManualBodyControls({
 					size="icon"
 					className="size-8 rounded-sm"
 					disabled={disabled || pastCount === 0}
-					aria-label={isZh ? "撤销手动美体" : "Undo manual body"}
-					title={isZh ? "撤销" : "Undo"}
+					aria-label={isZh ? "Undo manual body shaping" : "Undo manual body"}
+					title={isZh ? "Undo" : "Undo"}
 					onClick={undo}
 					onKeyDown={(event) => event.stopPropagation()}
 				>
 					<Undo2 className="size-4">
-						<title>{isZh ? "撤销" : "Undo"}</title>
+						<title>{isZh ? "Undo" : "Undo"}</title>
 					</Undo2>
 				</Button>
 				<Button
@@ -199,13 +199,13 @@ export function PortraitManualBodyControls({
 					size="icon"
 					className="size-8 rounded-sm"
 					disabled={disabled || futureCount === 0}
-					aria-label={isZh ? "重做手动美体" : "Redo manual body"}
-					title={isZh ? "重做" : "Redo"}
+					aria-label={isZh ? "Redo manual body shaping" : "Redo manual body"}
+					title={isZh ? "Redo" : "Redo"}
 					onClick={redo}
 					onKeyDown={(event) => event.stopPropagation()}
 				>
 					<Redo2 className="size-4">
-						<title>{isZh ? "重做" : "Redo"}</title>
+						<title>{isZh ? "Redo" : "Redo"}</title>
 					</Redo2>
 				</Button>
 				<Button
@@ -214,13 +214,13 @@ export function PortraitManualBodyControls({
 					size="icon"
 					className="size-8 rounded-sm"
 					disabled={disabled || !manualBody[tool]}
-					aria-label={isZh ? "重置当前工具" : "Reset current tool"}
-					title={isZh ? "重置" : "Reset"}
+					aria-label={isZh ? "Reset current tool" : "Reset current tool"}
+					title={isZh ? "Reset" : "Reset"}
 					onClick={resetTool}
 					onKeyDown={(event) => event.stopPropagation()}
 				>
 					<RotateCcw className="size-4">
-						<title>{isZh ? "重置" : "Reset"}</title>
+						<title>{isZh ? "Reset" : "Reset"}</title>
 					</RotateCcw>
 				</Button>
 			</div>
@@ -228,7 +228,7 @@ export function PortraitManualBodyControls({
 			{tool === "stretch" ? (
 				<>
 					<NumberControl
-						label={isZh ? "上边界" : "Upper line"}
+						label={isZh ? "Top boundary" : "Upper line"}
 						value={
 							(manualBody.stretch ?? DEFAULT_MEDIA_PORTRAIT_MANUAL_BODY.stretch)
 								.upper * 100
@@ -249,7 +249,7 @@ export function PortraitManualBodyControls({
 						{...commonControlProps}
 					/>
 					<NumberControl
-						label={isZh ? "下边界" : "Lower line"}
+						label={isZh ? "Bottom boundary" : "Lower line"}
 						value={
 							(manualBody.stretch ?? DEFAULT_MEDIA_PORTRAIT_MANUAL_BODY.stretch)
 								.bottom * 100
@@ -277,10 +277,10 @@ export function PortraitManualBodyControls({
 						const value =
 							manualBody.slim ?? DEFAULT_MEDIA_PORTRAIT_MANUAL_BODY.slim;
 						const labels = {
-							x: isZh ? "中心 X" : "Center X",
-							y: isZh ? "中心 Y" : "Center Y",
-							width: isZh ? "宽度" : "Width",
-							height: isZh ? "高度" : "Height",
+							x: isZh ? "Center X" : "Center X",
+							y: isZh ? "Center Y" : "Center Y",
+							width: isZh ? "Width" : "Width",
+							height: isZh ? "Height" : "Height",
 						};
 						return (
 							<NumberControl
@@ -297,7 +297,7 @@ export function PortraitManualBodyControls({
 						);
 					})}
 					<NumberControl
-						label={isZh ? "旋转" : "Rotation"}
+						label={isZh ? "Rotation" : "Rotation"}
 						value={
 							(manualBody.slim ?? DEFAULT_MEDIA_PORTRAIT_MANUAL_BODY.slim)
 								.rotation
@@ -319,9 +319,9 @@ export function PortraitManualBodyControls({
 						const value =
 							manualBody.zoom ?? DEFAULT_MEDIA_PORTRAIT_MANUAL_BODY.zoom;
 						const labels = {
-							x: isZh ? "中心 X" : "Center X",
-							y: isZh ? "中心 Y" : "Center Y",
-							radius: isZh ? "半径" : "Radius",
+							x: isZh ? "Center X" : "Center X",
+							y: isZh ? "Center Y" : "Center Y",
+							radius: isZh ? "Radius" : "Radius",
 						};
 						return (
 							<NumberControl
@@ -343,10 +343,10 @@ export function PortraitManualBodyControls({
 				<p className="text-[10px] text-muted-foreground">
 					{adjustments.engine === "independent"
 						? isZh
-							? "当前自研引擎不支持此工具；已保存的设置可重置清除"
+							? "The current Offcut engine does not support this tool; reset to clear saved settings"
 							: "This independent engine does not support this tool; saved settings can be reset"
 						: isZh
-							? "该原版手动美体包尚未进入本机私有库"
+							? "This original manual body shaping package is not in the local private library yet"
 							: "This native manual body package is not cached locally"}
 				</p>
 			)}

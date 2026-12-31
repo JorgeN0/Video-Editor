@@ -7,14 +7,15 @@ import { JIANYING_MOTION_TRACKING_ROUTE } from "./runtime-assets.js";
 function parseNullableNumber({ value }: { value: unknown }) {
 	if (value === null) return null;
 	if (typeof value !== "number" || !Number.isFinite(value)) {
-		throw new Error("运动跟踪结果含无效数值");
+		throw new Error("The motion tracking result contains invalid values");
 	}
 	return value;
 }
 
 function parseResultNumber({ value }: { value: unknown }) {
 	const parsed = parseNullableNumber({ value });
-	if (parsed === null) throw new Error("运动跟踪矩形含无效数值");
+	if (parsed === null)
+		throw new Error("The motion tracking rectangle contains invalid values");
 	return parsed;
 }
 
@@ -24,7 +25,7 @@ function parseSample({
 	value: unknown;
 }): JianyingMotionTrackingSample {
 	if (!value || typeof value !== "object") {
-		throw new Error("运动跟踪结果含无效帧");
+		throw new Error("The motion tracking result contains invalid frames");
 	}
 	const sample = value as Partial<JianyingMotionTrackingSample>;
 	if (
@@ -37,7 +38,7 @@ function parseSample({
 		!Number.isSafeInteger(sample.rawStatus) ||
 		!sample.rect
 	) {
-		throw new Error("运动跟踪结果含无效帧");
+		throw new Error("The motion tracking result contains invalid frames");
 	}
 	return {
 		anchor: sample.anchor,
@@ -66,7 +67,7 @@ function parseNativeResult({
 	value: unknown;
 }) {
 	if (!value || typeof value !== "object") {
-		throw new Error("运动跟踪桥没有返回有效结果");
+		throw new Error("The motion tracking bridge returned no valid result");
 	}
 	const result = value as {
 		anchorFrameIndex?: unknown;
@@ -96,7 +97,9 @@ function parseNativeResult({
 		!Number.isFinite(result.fps) ||
 		!Array.isArray(result.samples)
 	) {
-		throw new Error("运动跟踪桥结果不符合固定合同");
+		throw new Error(
+			"The motion tracking bridge result does not conform to the fixed contract"
+		);
 	}
 	return {
 		anchorFrameIndex: result.anchorFrameIndex as number,
@@ -149,7 +152,9 @@ export function validateNativeTrackingResult({
 		result.samples.length !==
 			expectedSampleCount({ anchorFrame, direction, frameCount })
 	) {
-		throw new Error("运动跟踪桥返回的媒体合同不匹配");
+		throw new Error(
+			"The media contract returned by the motion tracking bridge does not match"
+		);
 	}
 	const sampleFrames = new Set(
 		result.samples.map((sample) => sample.frameIndex)
@@ -168,7 +173,9 @@ export function validateNativeTrackingResult({
 				) > 1
 		)
 	) {
-		throw new Error("运动跟踪桥返回了重复或越界帧");
+		throw new Error(
+			"The motion tracking bridge returned duplicate or out-of-range frames"
+		);
 	}
 	if (
 		result.samples.filter((sample) => sample.anchor).length !== 1 ||
@@ -176,7 +183,9 @@ export function validateNativeTrackingResult({
 			(sample) => sample.anchor && sample.frameIndex === anchorFrame
 		)
 	) {
-		throw new Error("运动跟踪桥没有返回唯一锚点帧");
+		throw new Error(
+			"The motion tracking bridge did not return a unique anchor frame"
+		);
 	}
 	const anchorSample = result.samples.find(
 		(sample) => sample.anchor && sample.frameIndex === anchorFrame
@@ -186,7 +195,9 @@ export function validateNativeTrackingResult({
 		anchorSample.rect.right <= anchorSample.rect.left ||
 		anchorSample.rect.bottom <= anchorSample.rect.top
 	) {
-		throw new Error("运动跟踪桥返回的锚点框无效");
+		throw new Error(
+			"The motion tracking bridge returned an invalid anchor box"
+		);
 	}
 	return result;
 }

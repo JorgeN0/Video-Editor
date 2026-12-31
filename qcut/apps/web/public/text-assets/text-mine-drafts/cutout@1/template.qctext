@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15690,
-			"checksumSha256": "60b229568d26a6ec6897ce18405d5631019798f2dbb0a7be041746f34a9fe898",
+			"byteSize": 13646,
+			"checksumSha256": "1ef823741cea997ee1e281964711b3825254f9b1babbba8dc0be07ca613e1b11",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/cutout@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2187,
-			"checksumSha256": "162ce26d4d91e3d090b54d4d43312363d65e25d359df085b7bb70f684746ba39",
+			"byteSize": 2183,
+			"checksumSha256": "0e96a457d7da86238135991e67f3bee12766ba808b73d534d11a8016f5fcc859",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "drafts-cutout",
-			"name": "草稿剪纸",
+			"name": "DraftPaper cut",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "cutout",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"cutout",
+				"Paper cut",
 				"剪纸",
 				"贴边",
 				"层次",
 				"drafts-cutout",
-				"草稿剪纸",
+				"DraftPaper cut",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-cutout",
 				"packageId": "text-mine-drafts",
@@ -90,8 +90,8 @@
 		"template": {
 			"id": "drafts-cutout",
 			"type": "text",
-			"name": "草稿剪纸",
-			"content": "草稿",
+			"name": "DraftPaper cut",
+			"content": "Draft",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#e7e5e4",

@@ -268,18 +268,18 @@ function buildSummarySuggestions({
 	const rankedSentences = rankSentences({ segments });
 	const topSentences = rankedSentences.slice(0, 4);
 	const summaryText = truncateText({
-		text: topSentences.map((segment) => segment.text).join("，"),
+		text: topSentences.map((segment) => segment.text).join(", "),
 		maxLength: 34,
 	});
 	const firstSuggestion = createSuggestion({
-		prefix: "核心：",
+		prefix: "Core: ",
 		text: summaryText,
 		sourceSegment: topSentences[0] ?? segments[0],
 		maxLength: 40,
 	});
 	const segmentSuggestions = rankedSentences.map((segment) =>
 		createSuggestion({
-			prefix: "摘要：",
+			prefix: "Summary: ",
 			text: segment.text,
 			sourceSegment: segment,
 			maxLength: 34,
@@ -301,7 +301,7 @@ function buildKeyPointSuggestions({
 	return limitSuggestions({
 		suggestions: rankSentences({ segments }).map((segment) =>
 			createSuggestion({
-				prefix: "重点：",
+				prefix: "Key point: ",
 				text: segment.text,
 				sourceSegment: segment,
 				maxLength: 30,
@@ -326,7 +326,7 @@ function buildChapterSuggestions({
 	return limitSuggestions({
 		suggestions: chapterSegments.map((segment, index) =>
 			createSuggestion({
-				prefix: `第 ${index + 1} 章：`,
+				prefix: `Chapter ${index + 1}: `,
 				text: buildCompactTitle({ text: segment.text }),
 				sourceSegment: segment,
 				maxLength: 22,
@@ -364,10 +364,10 @@ function buildRewriteSuggestions({
 	maxSuggestions: number;
 }): SmartTextSuggestion[] {
 	const rewritePrefixes = [
-		"先看结论：",
-		"一句话：",
-		"记住这个：",
-		"重点来了：",
+		"The takeaway: ",
+		"In short: ",
+		"Remember this: ",
+		"Here's the point: ",
 	];
 	const rankedSentences = rankSentences({ segments });
 	return limitSuggestions({

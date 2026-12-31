@@ -222,7 +222,9 @@ export function validateJianyingTextRenderResult({
 		result.packageHash !== entry.element.jianyingTextStyle?.packageHash ||
 		result.frameCount !== entry.renderRequest.frameCount
 	) {
-		throw new Error("剪映花字预览响应与请求不匹配");
+		throw new Error(
+			"The JianYing styled text preview response does not match the request"
+		);
 	}
 	return result;
 }

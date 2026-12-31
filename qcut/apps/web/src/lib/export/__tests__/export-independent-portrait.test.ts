@@ -106,7 +106,9 @@ describe("independent portrait export preflight", () => {
 					],
 				}),
 			})
-		).rejects.toThrow("片段「CoreML body」的 CoreML 视频美体不可用");
+		).rejects.toThrow(
+			'CoreML video body shaping is unavailable for clip "CoreML body"'
+		);
 	});
 
 	it("allows a saved CoreML preference when the edit only treats the face", async () => {
@@ -143,7 +145,7 @@ describe("independent portrait export preflight", () => {
 					],
 				}),
 			})
-		).rejects.toThrow("有效的画面尺寸");
+		).rejects.toThrow("a valid frame size");
 		expect(inspectIndependent).not.toHaveBeenCalled();
 	});
 	it.each([
@@ -221,7 +223,9 @@ describe("independent portrait export preflight", () => {
 					elements: [clip({ name: "top", portraitAdjustments: independent })],
 				}),
 			})
-		).rejects.toThrow("自研美颜引擎不可用：runtime missing");
+		).rejects.toThrow(
+			"Offcut face retouch engine unavailable: runtime missing"
+		);
 	});
 
 	it("names the clip whose edits the engine cannot run", async () => {
@@ -242,7 +246,7 @@ describe("independent portrait export preflight", () => {
 				}),
 			})
 		).rejects.toThrow(
-			"片段「采访」自研美颜不支持这些参数：face_adjust_BrightEye"
+			'Clip "采访" Offcut face retouch does not support these settings: face_adjust_BrightEye'
 		);
 	});
 });

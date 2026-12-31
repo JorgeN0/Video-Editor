@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-shadow",
-		"name": "基础文本重影",
+		"name": "Basic textGhosting",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "shadow",
@@ -23,18 +23,18 @@
 		"stylePresetId": "soft-shadow",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"shadow",
-			"重影",
+			"Ghosting",
 			"投影",
+			"重影",
 			"立体",
 			"basic-shadow",
-			"基础文本重影",
+			"Basic textGhosting",
 			"new-text"
 		],
 		"premium": false,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-shadow",
 			"packageId": "text-new-text-basic",
@@ -62,7 +62,7 @@
 	"template": {
 		"id": "basic-shadow",
 		"type": "text",
-		"name": "基础文本重影",
+		"name": "Basic textGhosting",
 		"content": "Default text",
 		"fontSize": 72,
 		"fontFamily": "Arial",

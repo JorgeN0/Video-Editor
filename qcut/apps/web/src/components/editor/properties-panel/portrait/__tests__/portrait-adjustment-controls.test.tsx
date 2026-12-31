@@ -70,17 +70,17 @@ function Harness() {
 describe("portrait anatomical navigation", () => {
 	it("orders anatomy independently of catalog insertion order", () => {
 		render(<Harness />);
-		const categories = screen.getByLabelText("五官分组");
+		const categories = screen.getByLabelText("Feature groups");
 		expect(
 			within(categories)
 				.getAllByRole("button")
 				.map((button) => button.textContent)
 		).toEqual(["眼睛", "鼻子", "精修"]);
-		expect(screen.getByLabelText("开眼角数值")).toHaveValue("99");
+		expect(screen.getByLabelText("开眼角 value")).toHaveValue("99");
 	});
 	it("resets one control without clearing other facial or skin values", () => {
 		render(<Harness />);
-		fireEvent.click(screen.getByRole("button", { name: "重置开眼角" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset 开眼角" }));
 		expect(
 			JSON.parse(screen.getByTestId("values").textContent ?? "{}")
 		).toEqual({
@@ -91,7 +91,7 @@ describe("portrait anatomical navigation", () => {
 	});
 	it("resets the entire section across categories while preserving skin", () => {
 		render(<Harness />);
-		fireEvent.click(screen.getByRole("button", { name: "重置本组" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset this group" }));
 		expect(
 			JSON.parse(screen.getByTestId("values").textContent ?? "{}")
 		).toEqual({ face_adjust_Smooth: 80 });

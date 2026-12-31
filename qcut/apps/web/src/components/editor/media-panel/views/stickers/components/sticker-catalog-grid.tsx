@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "@/lib/i18n";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { StickerCatalogItem } from "@/lib/stickers/sticker-catalog";
 import { StickerItem } from "./sticker-item";
@@ -14,6 +15,7 @@ export function StickerCatalogGrid({
 	onDownload: (iconId: string, name: string) => void | Promise<void>;
 	onSelect: (iconId: string, name: string) => void;
 }) {
+	const { locale } = useTranslation();
 	return (
 		<TooltipProvider>
 			<StickerGrid testId="sticker-category-grid">
@@ -21,7 +23,7 @@ export function StickerCatalogGrid({
 					<StickerItem
 						key={sticker.id}
 						icon={sticker.icon}
-						name={sticker.localizedName}
+						name={locale === "zh" ? sticker.localizedName : sticker.name}
 						collection={sticker.collection}
 						layout="catalog"
 						onDownload={onDownload}

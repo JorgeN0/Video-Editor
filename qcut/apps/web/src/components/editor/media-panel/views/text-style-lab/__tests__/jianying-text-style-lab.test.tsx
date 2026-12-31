@@ -119,8 +119,8 @@ function createResult(): JianyingTextStyleLabListResult {
 			}),
 		],
 		categories: [
-			{ id: "popular", label: "热门", count: 7 },
-			{ id: "purple", label: "紫色", count: 1 },
+			{ id: "popular", label: "Trending", count: 7 },
+			{ id: "purple", label: "Violet", count: 1 },
 		],
 		packageCount: 224,
 		invalidPackageCount: 0,
@@ -273,7 +273,9 @@ describe("JianyingTextStyleLabPanel", () => {
 
 		// The panel no longer owns its open state: going back reports to the
 		// parent, which unmounts it, so the selection resets by construction.
-		fireEvent.click(screen.getByRole("button", { name: "返回文字模板" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Back to text templates" })
+		);
 		expect(onClose).toHaveBeenCalledTimes(1);
 	});
 
@@ -284,14 +286,16 @@ describe("JianyingTextStyleLabPanel", () => {
 			await screen.findAllByTestId("jianying-text-style-lab-card")
 		).toHaveLength(5);
 
-		fireEvent.click(screen.getByRole("button", { name: "全部，8 个本地花字" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "All, local styled text: 8" })
+		);
 		await waitFor(() =>
 			expect(
 				screen.getAllByTestId("jianying-text-style-lab-card")
 			).toHaveLength(8)
 		);
 		expect(
-			screen.getByRole("button", { name: /测试花字 8 仅供预览/ })
+			screen.getByRole("button", { name: /测试花字 8 is preview only/ })
 		).toBeDisabled();
 	});
 
@@ -306,7 +310,7 @@ describe("JianyingTextStyleLabPanel", () => {
 						count: styles.length,
 						styles,
 						categories: [
-							{ id: "popular", label: "热门", count: styles.length },
+							{ id: "popular", label: "Trending", count: styles.length },
 						],
 						packageCount: styles.length,
 						invalidPackageCount: 0,
@@ -323,20 +327,20 @@ describe("JianyingTextStyleLabPanel", () => {
 		render(<LabHarness onApply={vi.fn()} onClose={vi.fn()} />);
 
 		fireEvent.click(
-			await screen.findByRole("button", { name: "全部，50 个本地花字" })
+			await screen.findByRole("button", { name: "All, local styled text: 50" })
 		);
 		await waitFor(() =>
 			expect(
 				screen.getAllByTestId("jianying-text-style-lab-card")
 			).toHaveLength(40)
 		);
-		fireEvent.click(screen.getByRole("button", { name: "加载更多" }));
+		fireEvent.click(screen.getByRole("button", { name: "Load more" }));
 		await waitFor(() =>
 			expect(
 				screen.getAllByTestId("jianying-text-style-lab-card")
 			).toHaveLength(50)
 		);
-		expect(screen.queryByRole("button", { name: "加载更多" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Load more" })).toBeNull();
 	});
 
 	it("applies a native ScriptInfoSticker card to the timeline", async () => {
@@ -345,7 +349,7 @@ describe("JianyingTextStyleLabPanel", () => {
 			async (): Promise<JianyingTextStyleLabListResult> => ({
 				count: 1,
 				styles: [runtimeStyle],
-				categories: [{ id: "popular", label: "热门", count: 1 }],
+				categories: [{ id: "popular", label: "Trending", count: 1 }],
 				packageCount: 1,
 				invalidPackageCount: 0,
 			})
@@ -365,10 +369,10 @@ describe("JianyingTextStyleLabPanel", () => {
 		render(<LabHarness onApply={onApply} onClose={vi.fn()} />);
 
 		fireEvent.click(
-			await screen.findByRole("button", { name: "全部，1 个本地花字" })
+			await screen.findByRole("button", { name: "All, local styled text: 1" })
 		);
 		const card = await screen.findByRole("button", {
-			name: "应用花字 动态脚本花字",
+			name: "Apply styled text 动态脚本花字",
 		});
 		fireEvent.click(card);
 
@@ -382,7 +386,7 @@ describe("JianyingTextStyleLabPanel", () => {
 			async (): Promise<JianyingTextStyleLabListResult> => ({
 				count: 1,
 				styles: [style],
-				categories: [{ id: "popular", label: "热门", count: 1 }],
+				categories: [{ id: "popular", label: "Trending", count: 1 }],
 				packageCount: 1,
 				invalidPackageCount: 0,
 			})
@@ -404,15 +408,15 @@ describe("JianyingTextStyleLabPanel", () => {
 		render(<LabHarness onApply={onApply} onClose={vi.fn()} />);
 
 		const styleCard = await screen.findByRole("button", {
-			name: "应用花字 原版黄色花字",
+			name: "Apply styled text 原版黄色花字",
 		});
 		fireEvent.click(styleCard);
 		await waitFor(() =>
 			expect(listAnimations).toHaveBeenCalledWith({ refresh: false })
 		);
-		expect(await screen.findByText("可渲染 1 / 1")).toBeInTheDocument();
+		expect(await screen.findByText("Renderable 1 / 1")).toBeInTheDocument();
 		const animationButton = await screen.findByRole("button", {
-			name: "应用循环动画 翻页 I",
+			name: "Apply Loop animation 翻页 I",
 		});
 		fireEvent.click(animationButton);
 
@@ -429,7 +433,9 @@ describe("JianyingTextStyleLabPanel", () => {
 		});
 		expect(animationButton).toHaveAttribute("aria-pressed", "true");
 
-		fireEvent.click(screen.getByRole("button", { name: "清除循环动画" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Clear Loop animation" })
+		);
 		expect(onApply).toHaveBeenLastCalledWith({ style, animations: {} });
 	});
 
@@ -450,7 +456,7 @@ describe("JianyingTextStyleLabPanel", () => {
 					async (): Promise<JianyingTextStyleLabListResult> => ({
 						count: 1,
 						styles: [style],
-						categories: [{ id: "popular", label: "热门", count: 1 }],
+						categories: [{ id: "popular", label: "Trending", count: 1 }],
 						packageCount: 1,
 						invalidPackageCount: 0,
 					})
@@ -467,10 +473,12 @@ describe("JianyingTextStyleLabPanel", () => {
 		render(<LabHarness onApply={onApply} onClose={vi.fn()} />);
 
 		fireEvent.click(
-			await screen.findByRole("button", { name: "应用花字 原版黄色花字" })
+			await screen.findByRole("button", {
+				name: "Apply styled text 原版黄色花字",
+			})
 		);
 		fireEvent.click(
-			await screen.findByRole("button", { name: "应用循环动画 翻页 I" })
+			await screen.findByRole("button", { name: "Apply Loop animation 翻页 I" })
 		);
 
 		expect(onApply).toHaveBeenLastCalledWith({
@@ -493,7 +501,7 @@ describe("JianyingTextStyleLabPanel", () => {
 
 		fireEvent.click(
 			await screen.findByRole("button", {
-				name: "热门，7 个本地花字",
+				name: "Trending, local styled text: 7",
 			})
 		);
 		expect(screen.getAllByTestId("jianying-text-style-lab-card")).toHaveLength(
@@ -501,19 +509,23 @@ describe("JianyingTextStyleLabPanel", () => {
 		);
 
 		// Jianying keeps every category in one scan-friendly list.
-		fireEvent.click(screen.getByRole("button", { name: "紫色，1 个本地花字" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Violet, local styled text: 1" })
+		);
 		expect(screen.getAllByTestId("jianying-text-style-lab-card")).toHaveLength(
 			1
 		);
 		expect(
-			screen.getByRole("button", { name: /测试花字 8 仅供预览/ })
+			screen.getByRole("button", { name: /测试花字 8 is preview only/ })
 		).toBeDisabled();
 	});
 
 	it("reports when the desktop cache API is unavailable", async () => {
 		render(<LabHarness onApply={vi.fn()} onClose={vi.fn()} />);
 		expect(
-			await screen.findByText("花字实验室仅在 Offcut 桌面版中可用")
+			await screen.findByText(
+				"Styled Text Lab is available only in Offcut desktop"
+			)
 		).toBeInTheDocument();
 	});
 });

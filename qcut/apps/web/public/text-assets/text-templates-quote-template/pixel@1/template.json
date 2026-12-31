@@ -15,34 +15,35 @@
 	},
 	"definition": {
 		"id": "quote-template-pixel",
-		"name": "引用模板像素",
+		"name": "Quote templatesPixel",
 		"category": "quote-template",
 		"groupId": "templates",
 		"variantId": "pixel",
-		"content": "用户原话",
+		"content": "In the user's words",
 		"stylePresetId": "yellow-pop",
 		"keywords": [
 			"quote-template",
-			"引用模板",
-			"引用",
-			"金句摘录",
-			"用户原话",
-			"一句话总结",
-			"观点引用",
+			"Quote templates",
+			"Quote",
+			"Memorable quote",
+			"In the user's words",
+			"One-line summary",
+			"Quoted opinion",
 			"quote",
+			"引用模板",
 			"金句",
 			"摘录",
 			"pixel",
+			"Pixel",
 			"像素",
 			"游戏",
 			"方块",
 			"game",
 			"quote-template-pixel",
-			"引用模板像素",
+			"Quote templatesPixel",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-quote-template-pixel",
 			"packageId": "text-templates-quote-template",
@@ -72,8 +73,8 @@
 	"template": {
 		"id": "quote-template-pixel",
 		"type": "text",
-		"name": "引用模板像素",
-		"content": "用户原话",
+		"name": "Quote templatesPixel",
+		"content": "In the user's words",
 		"fontSize": 64,
 		"fontFamily": "monospace",
 		"color": "#facc15",
@@ -117,27 +118,27 @@
 	},
 	"templatePack": {
 		"id": "pack-quote-template-pixel",
-		"name": "引用模板像素 pack",
+		"name": "Quote templatesPixel pack",
 		"category": "quote-template",
 		"copySlots": [
 			{
-				"defaultContent": "用户原话",
+				"defaultContent": "In the user's words",
 				"elementIndex": 1,
 				"id": "quote",
-				"label": "引用正文"
+				"label": "Quote text"
 			},
 			{
-				"defaultContent": "— 观点摘录",
+				"defaultContent": "— Key quotes",
 				"elementIndex": 2,
 				"id": "attribution",
-				"label": "出处"
+				"label": "Source"
 			}
 		],
 		"elements": [
 			{
 				"id": "quote-template-pixel",
 				"type": "text",
-				"name": "引用模板像素 Quote Mark",
+				"name": "Quote templatesPixel Quote Mark",
 				"content": "“",
 				"fontSize": 92,
 				"fontFamily": "monospace",
@@ -183,8 +184,8 @@
 			{
 				"id": "quote-template-pixel",
 				"type": "text",
-				"name": "引用模板像素 Quote",
-				"content": "用户原话",
+				"name": "Quote templatesPixel Quote",
+				"content": "In the user's words",
 				"fontSize": 56,
 				"fontFamily": "monospace",
 				"color": "#facc15",
@@ -229,8 +230,8 @@
 			{
 				"id": "quote-template-pixel",
 				"type": "text",
-				"name": "引用模板像素 Attribution",
-				"content": "— 观点摘录",
+				"name": "Quote templatesPixel Attribution",
+				"content": "— Key quotes",
 				"fontSize": 28,
 				"fontFamily": "monospace",
 				"color": "rgba(255,255,255,0.82)",

@@ -114,25 +114,37 @@ describe("LocalPersonCutoutPanel", () => {
 		});
 		const { onMaskError } = renderPanel();
 
-		fireEvent.click(screen.getByRole("button", { name: "开始人物抠像" }));
-		fireEvent.click(await screen.findByRole("button", { name: "取消" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Start portrait cutout" })
+		);
+		fireEvent.click(await screen.findByRole("button", { name: "Cancel" }));
 
-		expect(await screen.findByText("已取消")).toBeVisible();
-		expect(screen.getByRole("button", { name: "重试" })).toBeVisible();
+		expect(await screen.findByText("Canceled")).toBeVisible();
+		expect(screen.getByRole("button", { name: "Retry" })).toBeVisible();
 		expect(onMaskError).not.toHaveBeenCalled();
 		expect(useCloudTaskStore.getState().tasks[0].status).toBe("canceled");
 	});
 
 	it("shows the terminal error and starts a fresh retry", async () => {
-		exportMock.mockRejectedValue(new Error("本机暂时无法生成透明视频"));
+		exportMock.mockRejectedValue(
+			new Error("This PC cannot generate transparent video right now")
+		);
 		const { onMaskError } = renderPanel();
 
-		fireEvent.click(screen.getByRole("button", { name: "开始人物抠像" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Start portrait cutout" })
+		);
 
-		expect(await screen.findByText("本机暂时无法生成透明视频")).toBeVisible();
-		expect(onMaskError).toHaveBeenCalledWith("本机暂时无法生成透明视频");
+		expect(
+			await screen.findByText(
+				"This PC cannot generate transparent video right now"
+			)
+		).toBeVisible();
+		expect(onMaskError).toHaveBeenCalledWith(
+			"This PC cannot generate transparent video right now"
+		);
 
-		fireEvent.click(screen.getByRole("button", { name: "重试" }));
+		fireEvent.click(screen.getByRole("button", { name: "Retry" }));
 		await waitFor(() => expect(exportMock).toHaveBeenCalledTimes(2));
 	});
 
@@ -142,7 +154,9 @@ describe("LocalPersonCutoutPanel", () => {
 
 		expect(document.querySelector("video")).toBeNull();
 		expect(
-			screen.getByText("基础处理速度较快，精细效果更佳，但耗时较长")
+			screen.getByText(
+				"Basic is faster. Fine gives better results but takes longer"
+			)
 		).toBeVisible();
 		fireEvent.click(screen.getByTestId("person-cutout-quality-fine"));
 		expect(segmentationState.updatePersonCutoutSettings).toHaveBeenCalledWith({
@@ -151,7 +165,9 @@ describe("LocalPersonCutoutPanel", () => {
 			edgeShift: 0,
 			feather: 0,
 		});
-		fireEvent.click(screen.getByRole("button", { name: "开始人物抠像" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Start portrait cutout" })
+		);
 
 		await waitFor(() =>
 			expect(exportMock).toHaveBeenCalledWith(
@@ -166,7 +182,7 @@ describe("LocalPersonCutoutPanel", () => {
 		const { addMediaItem, rerenderPanel } = renderPanel({ onMaskReady });
 
 		fireEvent.click(screen.getByTestId("person-cutout-quality-fine"));
-		fireEvent.click(screen.getByRole("button", { name: "开始并应用" }));
+		fireEvent.click(screen.getByRole("button", { name: "Start and apply" }));
 
 		await waitFor(() => expect(addMediaItem).toHaveBeenCalledOnce());
 		expect(addMediaItem).toHaveBeenCalledWith(
@@ -195,14 +211,14 @@ describe("LocalPersonCutoutPanel", () => {
 		expect(segmentationState.setProcessingState).toHaveBeenLastCalledWith(
 			expect.objectContaining({
 				isProcessing: false,
-				statusMessage: "人物蒙版已应用到所选片段",
+				statusMessage: "Portrait mask applied to the selected clip",
 			})
 		);
 
 		segmentationState.segmentedVideoUrl = "blob:cutout";
 		rerenderPanel();
 		expect(screen.getByTestId("person-cutout-result")).toHaveTextContent(
-			"人物抠像结果已生成并应用"
+			"Portrait cutout result generated and applied"
 		);
 	});
 
@@ -211,12 +227,13 @@ describe("LocalPersonCutoutPanel", () => {
 		const { rerenderPanel } = renderPanel({ onMaskReady: () => false });
 
 		fireEvent.click(screen.getByTestId("person-cutout-quality-fine"));
-		fireEvent.click(screen.getByRole("button", { name: "开始并应用" }));
+		fireEvent.click(screen.getByRole("button", { name: "Start and apply" }));
 		await waitFor(() =>
 			expect(segmentationState.setProcessingState).toHaveBeenLastCalledWith(
 				expect.objectContaining({
 					isProcessing: false,
-					statusMessage: "透明人物视频已添加到素材库",
+					statusMessage:
+						"Transparent portrait video added to the media library",
 				})
 			)
 		);
@@ -224,7 +241,7 @@ describe("LocalPersonCutoutPanel", () => {
 		segmentationState.segmentedVideoUrl = "blob:cutout";
 		rerenderPanel();
 		expect(screen.getByTestId("person-cutout-result")).toHaveTextContent(
-			"人物抠像结果已生成，已添加到素材库"
+			"Portrait cutout result generated and added to the media library"
 		);
 	});
 

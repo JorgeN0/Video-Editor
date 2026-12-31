@@ -62,7 +62,7 @@ function setTimeline() {
 	const tracks: TimelineTrack[] = [
 		{
 			id: "main",
-			name: "主轨道",
+			name: "Main track",
 			type: "media",
 			isMain: true,
 			elements: [shot],

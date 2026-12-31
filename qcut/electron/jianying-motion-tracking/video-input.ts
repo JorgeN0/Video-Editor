@@ -18,19 +18,20 @@ export async function requireMotionTrackingSourceFile({
 	await access(sourcePath);
 	const metadata = await stat(sourcePath);
 	if (!metadata.isFile() || metadata.size === 0) {
-		throw new Error("运动跟踪素材不是可读取的本机视频");
+		throw new Error("The motion tracking media is not a readable local video");
 	}
 }
 
 export function parseFrameRate({ value }: { value: unknown }) {
-	if (typeof value !== "string") throw new Error("视频没有有效帧率");
+	if (typeof value !== "string")
+		throw new Error("The video has no valid frame rate");
 	const parts = value.split("/");
-	if (parts.length !== 2) throw new Error("视频没有有效帧率");
+	if (parts.length !== 2) throw new Error("The video has no valid frame rate");
 	const numerator = Number(parts[0]);
 	const denominator = Number(parts[1]);
 	const fps = numerator / denominator;
 	if (!Number.isFinite(fps) || fps <= 0 || fps > 1000) {
-		throw new Error(`视频帧率无效: ${value}`);
+		throw new Error(`Invalid video frame rate: ${value}`);
 	}
 	return fps;
 }
@@ -77,12 +78,14 @@ export async function inspectMotionTrackingVideo({
 		(stream.width as number) <= 0 ||
 		(stream.height as number) <= 0
 	) {
-		throw new Error("视频没有可跟踪的画面流");
+		throw new Error("The video has no picture stream to track");
 	}
 	const averageFps = parseFrameRate({ value: stream.avg_frame_rate });
 	const declaredFps = parseFrameRate({ value: stream.r_frame_rate });
 	if (Math.abs(averageFps - declaredFps) > 0.001) {
-		throw new Error("运动跟踪当前只接受恒定帧率视频，请先转码 CFR");
+		throw new Error(
+			"Motion tracking currently accepts only constant frame rate video. Transcode to CFR first"
+		);
 	}
 	const displayRotation = Number(
 		stream.side_data_list?.find((entry) => entry.rotation !== undefined)
@@ -91,7 +94,9 @@ export async function inspectMotionTrackingVideo({
 			0
 	);
 	if (Number.isFinite(displayRotation) && displayRotation % 360 !== 0) {
-		throw new Error("运动跟踪暂不支持带显示旋转元数据的视频，请先转正画面");
+		throw new Error(
+			"Motion tracking does not yet support video with display rotation metadata. Rotate the picture upright first"
+		);
 	}
 	return {
 		fps: averageFps,
@@ -176,7 +181,9 @@ export function requireBoundedRawDecode({
 		!Number.isSafeInteger(estimatedBytes) ||
 		estimatedBytes > MAX_RAW_VIDEO_BYTES
 	) {
-		throw new Error("当前可见片段的跟踪缓存预计超过 2 GiB，请先裁短片段再跟踪");
+		throw new Error(
+			"The tracking cache for the visible clip is expected to exceed 2 GiB. Trim the clip before tracking"
+		);
 	}
 }
 

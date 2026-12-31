@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<g transform="rotate(-7 256 256)"><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="white" stroke-width="28"/><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="#fb5607" stroke-width="14" stroke-dasharray="25 13"/><rect x="91" y="162" width="330" height="188" rx="28" fill="#fff4cc" stroke="#4d2d18" stroke-width="8"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#4d2d18" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">买它</text></g>
+		<g transform="rotate(-7 256 256)"><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="white" stroke-width="28"/><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="#fb5607" stroke-width="14" stroke-dasharray="25 13"/><rect x="91" y="162" width="330" height="188" rx="28" fill="#fff4cc" stroke="#4d2d18" stroke-width="8"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#4d2d18" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">Get it</text></g>
 		<path d="M 354 64 H 444 L 431 151 H 368 Z" fill="#ffb703" stroke="white" stroke-width="12" stroke-linejoin="round"/>
 			<path d="M 378 65 Q 399 28 420 65" fill="none" stroke="#4d2d18" stroke-width="8"/>
 		<g fill="#fb5607" stroke="white" stroke-width="7" stroke-linejoin="round">

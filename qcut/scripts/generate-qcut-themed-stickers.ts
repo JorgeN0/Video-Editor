@@ -6,6 +6,8 @@ import {
 	type ThemedStickerPack,
 	type ThemedStickerStyle,
 } from "../apps/web/src/lib/stickers/sticker-themed-packs";
+import { fitText } from "./sticker-text-fit";
+import { THEMED_STICKER_WORDS } from "./sticker-themed-words";
 
 const OUTPUT_ROOT = join(
 	import.meta.dir,
@@ -25,18 +27,21 @@ function normalizeSvg({ value }: { value: string }): string {
 	return `${value.replace(/[ \t]+$/gm, "").trim()}\n`;
 }
 
-function textLayout({ value }: { value: string }): {
-	fontSize: number;
-	lines: string[];
-} {
-	if (value.length <= 5) return { fontSize: 74, lines: [value] };
-	if (value.length <= 8) return { fontSize: 58, lines: [value] };
-	const splitAt = Math.ceil(value.length / 2);
-	return {
-		fontSize: 50,
-		lines: [value.slice(0, splitAt), value.slice(splitAt)],
-	};
-}
+const TEXT_BOXES: Record<
+	ThemedStickerStyle,
+	{ maxWidth: number; maxTwoLineSize: number }
+> = {
+	arrow: { maxWidth: 330, maxTwoLineSize: 52 },
+	burst: { maxWidth: 280, maxTwoLineSize: 58 },
+	caption: { maxWidth: 310, maxTwoLineSize: 42 },
+	frame: { maxWidth: 320, maxTwoLineSize: 74 },
+	label: { maxWidth: 300, maxTwoLineSize: 74 },
+	note: { maxWidth: 270, maxTwoLineSize: 74 },
+	pill: { maxWidth: 340, maxTwoLineSize: 62 },
+	progress: { maxWidth: 360, maxTwoLineSize: 46 },
+	speech: { maxWidth: 340, maxTwoLineSize: 74 },
+	stamp: { maxWidth: 290, maxTwoLineSize: 66 },
+};
 
 function textMarkup({
 	definition,
@@ -49,13 +54,19 @@ function textMarkup({
 	textColor?: string;
 	y: number;
 }): string {
-	const { fontSize, lines } = textLayout({ value: definition.localizedName });
+	const { fontSize, lines } = fitText({
+		...TEXT_BOXES[definition.style],
+		maxSize: 74,
+		value: THEMED_STICKER_WORDS[definition.localizedName] ?? definition.tags[0],
+	});
+	// A white outline on white letters only closes up their counters.
+	const strokeWidth = textColor === "white" ? 0 : 16;
 	const lineHeight = fontSize * 1.05;
 	const startY = y - ((lines.length - 1) * lineHeight) / 2;
 	return lines
 		.map(
 			(line, index) =>
-				`<text x="256" y="${startY + index * lineHeight}" text-anchor="middle" dominant-baseline="middle" fill="${textColor ?? pack.palette.ink}" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="${fontSize}" font-weight="900">${escapeXml({ value: line })}</text>`
+				`<text x="256" y="${startY + index * lineHeight}" text-anchor="middle" dominant-baseline="middle" fill="${textColor ?? pack.palette.ink}" stroke="white" stroke-width="${strokeWidth}" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="${fontSize}" font-weight="900">${escapeXml({ value: line })}</text>`
 		)
 		.join("\n");
 }

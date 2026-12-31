@@ -1,3 +1,4 @@
+import { presetName } from "@/lib/i18n/preset-name";
 import { MEDIA_CATALOG } from "../../../../../../../../electron/native-pipeline/transitions/independent-catalog";
 import { INDEPENDENT_TRANSITIONS } from "../../../../../../../../electron/native-pipeline/transitions/independent-presets";
 import {
@@ -29,9 +30,12 @@ export const JIANYING_LOCAL_TRANSITION_PRESETS: TransitionPreset[] =
 		);
 		const groupLabel =
 			LOCAL_GROUP_LABELS.get(transition.group) ?? transition.group;
+		const name = independent?.name ?? optional?.name ?? transition.name;
+		// Descriptions are English prose, so they carry the English name.
+		const shownName = presetName({ name, locale: "en" });
 		return defineTransitionPreset({
 			id: transition.id,
-			name: independent?.name ?? optional?.name ?? transition.name,
+			name,
 			localizedName: transition.localizedName,
 			category: "lab",
 			type: transition.preview.type,
@@ -45,10 +49,10 @@ export const JIANYING_LOCAL_TRANSITION_PRESETS: TransitionPreset[] =
 			jianyingGroupLabel: groupLabel,
 			packageHash: transition.metadataMd5,
 			description: optional
-				? `导入本地转场素材后，${transition.localizedName.trim()}由 Offcut 自研 C++ 引擎渲染。未导入时使用本机剪映运行时。`
+				? `After you import local transition assets, ${shownName.trim()} is rendered by Offcut's own C++ engine. Without them, the local JianYing runtime is used.`
 				: independent
-					? `${transition.localizedName}由 Offcut 自研 C++ 引擎渲染，无需安装剪映。`
-					: `${transition.localizedName}由本机剪映运行时渲染，Offcut 不内置或上传剪映效果文件。`,
+					? `${shownName} is rendered by Offcut's own C++ engine. JianYing does not need to be installed.`
+					: `${shownName} is rendered by the local JianYing runtime. Offcut does not bundle or upload JianYing effect files.`,
 			tags: [
 				...(optional
 					? [optional.id, "Offcut C++", "本地转场素材"]

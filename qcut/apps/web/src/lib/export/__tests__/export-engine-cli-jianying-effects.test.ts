@@ -284,7 +284,7 @@ describe("applyJianyingTimelineEffects", () => {
 				height: 1080,
 				shouldCancel: () => true,
 			})
-		).rejects.toThrow("导出已取消");
+		).rejects.toThrow("Export canceled");
 		expect(render).not.toHaveBeenCalled();
 	});
 });

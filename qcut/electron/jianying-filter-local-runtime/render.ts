@@ -112,7 +112,7 @@ function requireFiniteNumber({
 	label: string;
 }) {
 	if (typeof value !== "number" || !Number.isFinite(value)) {
-		throw new Error(`剪映本机人脸结果中的 ${label} 无效`);
+		throw new Error(`Invalid ${label} in the local JianYing face result`);
 	}
 	return value;
 }
@@ -120,7 +120,9 @@ function requireFiniteNumber({
 function requireInteger({ value, label }: { value: unknown; label: string }) {
 	const number = requireFiniteNumber({ value, label });
 	if (!Number.isInteger(number)) {
-		throw new Error(`剪映本机人脸结果中的 ${label} 不是整数`);
+		throw new Error(
+			`${label} in the local JianYing face result is not an integer`
+		);
 	}
 	return number;
 }
@@ -135,7 +137,9 @@ function requireNumberArray({
 	label: string;
 }) {
 	if (!Array.isArray(value) || value.length !== length) {
-		throw new Error(`剪映本机人脸结果中的 ${label} 尺寸无效`);
+		throw new Error(
+			`Invalid ${label} dimensions in the local JianYing face result`
+		);
 	}
 	return value.map((item, index) =>
 		requireFiniteNumber({ value: item, label: `${label}[${index}]` })
@@ -151,7 +155,9 @@ function decodeFaceObservation({
 }): JianyingFilterLabFaceObservation {
 	const record = recordValue({ value });
 	if (!record) {
-		throw new Error(`剪映本机人脸结果中的 faces[${index}] 无效`);
+		throw new Error(
+			`Invalid faces[${index}] in the local JianYing face result`
+		);
 	}
 	const rawRectValues = requireNumberArray({
 		value: record.rawRect,
@@ -160,7 +166,9 @@ function decodeFaceObservation({
 	});
 	const landmarksValue = record.landmarks;
 	if (!Array.isArray(landmarksValue) || landmarksValue.length > 512) {
-		throw new Error(`剪映本机人脸结果中的 faces[${index}].landmarks 无效`);
+		throw new Error(
+			`Invalid faces[${index}].landmarks in the local JianYing face result`
+		);
 	}
 	const landmarks = landmarksValue.map((landmark, landmarkIndex) => {
 		const values = requireNumberArray({
@@ -219,7 +227,7 @@ function decodeFaceEvidence({
 	try {
 		value = JSON.parse(text) as unknown;
 	} catch {
-		throw new Error("剪映本机人脸结果不是有效 JSON");
+		throw new Error("The local JianYing face result is not valid JSON");
 	}
 	const record = recordValue({ value });
 	if (
@@ -228,14 +236,14 @@ function decodeFaceEvidence({
 		record.coordinateSpace !== "source-normalized-top-left" ||
 		!Array.isArray(record.faces)
 	) {
-		throw new Error("剪映本机人脸结果结构无效");
+		throw new Error("Invalid local JianYing face result structure");
 	}
 	const faceCount = requireInteger({
 		value: record.faceCount,
 		label: "faceCount",
 	});
 	if (faceCount < 0 || faceCount > 10 || faceCount !== record.faces.length) {
-		throw new Error("剪映本机人脸结果中的 faceCount 无效");
+		throw new Error("Invalid faceCount in the local JianYing face result");
 	}
 	return {
 		schemaVersion: 1,
@@ -273,7 +281,7 @@ async function decodeRenderResult({
 	]);
 	const rendered = decodePpm({ bytes: renderedFile });
 	if (rendered.width !== width || rendered.height !== height) {
-		throw new Error("剪映本机滤镜返回了错误的画面尺寸");
+		throw new Error("The local JianYing filter returned the wrong frame size");
 	}
 	const mask = maskFile ? decodePgm({ bytes: maskFile }) : null;
 	const face = faceFile ? decodeFaceEvidence({ text: faceFile }) : null;
@@ -307,7 +315,9 @@ function blendNativeEffectOutput({
 	intensity: number;
 }) {
 	if (source.length !== rendered.length) {
-		throw new Error("剪映本机滤镜返回了错误的像素数量");
+		throw new Error(
+			"The local JianYing filter returned the wrong number of pixels"
+		);
 	}
 	if (intensity >= 100) return rendered;
 	const amount = intensity / 100;
@@ -387,7 +397,8 @@ export async function createJianyingFilterLocalRenderSession({
 	return {
 		processId: activeHost.pid,
 		render: async ({ rgba, timestampSeconds = 0 }) => {
-			if (disposed) throw new Error("剪映本机滤镜会话已关闭");
+			if (disposed)
+				throw new Error("The local JianYing filter session is closed");
 			requestIndex += 1;
 			const requestId = String(requestIndex);
 			const inputPath = path.join(temporaryDirectory, `frame-${requestId}.ppm`);
@@ -482,7 +493,9 @@ export async function renderJianyingLocalPortrait({
 	try {
 		const result = await session.render({ rgba, timestampSeconds });
 		if (!result.mask) {
-			throw new Error("剪映本机人像滤镜没有返回皮肤分割蒙版");
+			throw new Error(
+				"The local JianYing portrait filter returned no skin segmentation mask"
+			);
 		}
 		return {
 			...result,

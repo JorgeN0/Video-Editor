@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15158,
-			"checksumSha256": "e5198163ca5b57178dd068cdc2bafcb54279915aadb25df24ec4d645fdda689d",
+			"byteSize": 13566,
+			"checksumSha256": "adc7fbbb239e0f7c1d47b37a4154325d8cc138c6961b9a927de1ede2974ada15",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/glass@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2244,
-			"checksumSha256": "c654b1239609232e21ec26b9f782d19b542b89cc672063ef6cc904bbf7b174f9",
+			"byteSize": 2224,
+			"checksumSha256": "4e9075f567d1bd13abcb5bd3f96b701e476d10d253f9b446846422343313363e",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "drafts-glass",
-			"name": "草稿玻璃",
+			"name": "DraftGlass",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "glass",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"glass",
+				"Glass",
 				"玻璃",
 				"透明",
 				"冰感",
 				"drafts-glass",
-				"草稿玻璃",
+				"DraftGlass",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-glass",
 				"packageId": "text-mine-drafts",
@@ -92,8 +92,8 @@
 		"template": {
 			"id": "drafts-glass",
 			"type": "text",
-			"name": "草稿玻璃",
-			"content": "草稿",
+			"name": "DraftGlass",
+			"content": "Draft",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#e7e5e4",

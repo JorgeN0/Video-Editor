@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { useEffect, useState } from "react";
 import { Ban, Check, AlertTriangle, RefreshCw, Type } from "lucide-react";
 import {
@@ -17,12 +18,12 @@ function dependencySourceLabel({
 	reference: string;
 	zh: boolean;
 }) {
-	if (source === "filter-lab") return zh ? "滤镜实验室" : "Filter Lab";
+	if (source === "filter-lab") return zh ? "Filter Lab" : "Filter Lab";
 	if (source === "application-builtin")
-		return zh ? "应用内置资源" : "Application builtin";
+		return zh ? "Apply built-in resources" : "Application builtin";
 	if (reference.startsWith("textEffect/"))
-		return zh ? "花字实验室" : "Word Art Lab";
-	return zh ? "字体实验室" : "Font Lab";
+		return zh ? "Styled Text Lab" : "Word Art Lab";
+	return zh ? "Font Lab" : "Font Lab";
 }
 
 export function CoverPrivateLibrary({
@@ -38,6 +39,7 @@ export function CoverPrivateLibrary({
 }) {
 	const { locale } = useTranslation();
 	const zh = locale === "zh";
+	const showName = usePresetName();
 	const [category, setCategory] = useState("default");
 	const [catalog, setCatalog] = useState<CoverLibraryResult | null>(null);
 	const [error, setError] = useState(false);
@@ -82,7 +84,9 @@ export function CoverPrivateLibrary({
 		<div className="cover-template-body" data-testid="cover-private-library">
 			<nav
 				className="cover-categories"
-				aria-label={zh ? "剪映封面分类" : "Jianying cover categories"}
+				aria-label={
+					zh ? "JianYing cover categories" : "Jianying cover categories"
+				}
 			>
 				{JIANYING_COVER_CATEGORIES.map((item) => (
 					<button
@@ -102,13 +106,13 @@ export function CoverPrivateLibrary({
 			<div className="cover-private-content">
 				<div className="cover-cache-status">
 					<span>
-						{zh ? "已缓存" : "Cached"} {entries.length}
+						{zh ? "Cached" : "Cached"} {entries.length}
 					</span>
 					<button
 						type="button"
 						className="cover-tool"
-						title={zh ? "刷新缓存" : "Refresh cache"}
-						aria-label={zh ? "刷新缓存" : "Refresh cache"}
+						title={zh ? "Refresh cache" : "Refresh cache"}
+						aria-label={zh ? "Refresh cache" : "Refresh cache"}
 						onClick={() => setRevision((value) => value + 1)}
 						onKeyDown={(event) => activateCoverControl({ event })}
 					>
@@ -117,10 +121,12 @@ export function CoverPrivateLibrary({
 				</div>
 				{error ? (
 					<p role="alert">
-						{zh ? "缓存读取或校验失败" : "Cache unavailable or invalid"}
+						{zh
+							? "Could not read or verify the cache"
+							: "Cache unavailable or invalid"}
 					</p>
 				) : catalog ? null : (
-					<p role="status">{zh ? "读取缓存中…" : "Loading cache…"}</p>
+					<p role="status">{zh ? "Reading cache…" : "Loading cache…"}</p>
 				)}
 				<div className="cover-template-grid">
 					{category === "default" && (
@@ -134,7 +140,7 @@ export function CoverPrivateLibrary({
 							<div className="cover-template-image">
 								<Ban size={22} />
 							</div>
-							<span>{zh ? "无模板" : "None"}</span>
+							<span>{zh ? "No template" : "None"}</span>
 						</button>
 					)}
 					{entries.map((entry) => (
@@ -142,7 +148,7 @@ export function CoverPrivateLibrary({
 							type="button"
 							className={`cover-template ${selected === entry.packageHash ? "is-selected" : ""}`}
 							key={entry.packageHash}
-							title={entry.title}
+							title={showName(entry.title)}
 							aria-pressed={selected === entry.packageHash}
 							disabled={disabled || importing}
 							onClick={() => {
@@ -155,7 +161,7 @@ export function CoverPrivateLibrary({
 							<div className="cover-template-image">
 								<img src={entry.previewDataUrl} alt="" />
 							</div>
-							<span>{entry.title}</span>
+							<span>{showName(entry.title)}</span>
 							<small>
 								{entry.cacheStatus === "complete" ? (
 									<Check size={12} />
@@ -164,20 +170,22 @@ export function CoverPrivateLibrary({
 								)}
 								{entry.cacheStatus === "complete"
 									? zh
-										? "资源已缓存"
+										? "Resources cached"
 										: "Resources cached"
 									: entry.dependencies
 												.filter((item) => item.status !== "cached")
 												.every((item) => item.usage?.role === "background")
 										? zh
-											? "缺背景滤镜"
+											? "Background filter missing"
 											: "Background filter missing"
 										: zh
-											? "依赖不完整"
+											? "Incomplete dependencies"
 											: "Missing dependencies"}
 							</small>
 							{entry.textLayout?.ready && (
-								<small>{zh ? "文字资源就绪" : "Text resources ready"}</small>
+								<small>
+									{zh ? "Text resources ready" : "Text resources ready"}
+								</small>
 							)}
 						</button>
 					))}
@@ -185,17 +193,23 @@ export function CoverPrivateLibrary({
 				{catalog && !entries.length && (
 					<p role="status">
 						{zh
-							? "此分类尚无已缓存模板"
+							? "No cached templates in this category yet"
 							: "No cached templates in this category"}
 					</p>
 				)}
 				{detail && (
 					<section
 						className="cover-cache-detail"
-						aria-label={zh ? "模板缓存详情" : "Template cache details"}
+						aria-label={
+							zh ? "Template cache details" : "Template cache details"
+						}
 					>
-						<strong>{detail.title}</strong>
-						<p>{zh ? "完整模板：未接入" : "Full template: not connected"}</p>
+						<strong>{showName(detail.title)}</strong>
+						<p>
+							{zh
+								? "Full template: not integrated"
+								: "Full template: not connected"}
+						</p>
 						{detail.textLayout?.ready ? (
 							<button
 								type="button"
@@ -207,63 +221,68 @@ export function CoverPrivateLibrary({
 								<Type size={14} />
 								{importing
 									? zh
-										? "准备中…"
+										? "Preparing…"
 										: "Preparing…"
 									: zh
-										? "套用文字布局"
+										? "Apply text layout"
 										: "Apply text layout"}
 							</button>
 						) : (
 							<p>
 								{detail.textLayout?.reason === "vertical-text"
 									? zh
-										? "竖排文字待接入"
+										? "Vertical text not yet supported"
 										: "Vertical text pending"
 									: zh
-										? "文字布局不可用"
+										? "Text layout unavailable"
 										: "Text layout unavailable"}
 							</p>
 						)}
 						{detail.textLayout?.requiresNative && !nativeAvailable && (
 							<p>
 								{zh
-									? "原生花字需 Offcut 桌面版"
+									? "Native styled text requires the Offcut desktop app"
 									: "Native word art requires Offcut desktop"}
 							</p>
 						)}
 						{detail.textLayout?.ready && (
 							<p>
 								{zh
-									? "背景：保留当前图像与裁切"
+									? "Background: keep current image and crop"
 									: "Background: current image and crop"}
 							</p>
 						)}
 						<p>
-							{detail.textCount} {zh ? "个文字图层" : "text layers"} ·{" "}
+							{detail.textCount}{" "}
+							{detail.textCount === 1 ? "text layer" : "text layers"} ·{" "}
 							{
 								detail.dependencies.filter((item) => item.status === "cached")
 									.length
 							}
 							/{detail.dependencies.length}{" "}
-							{zh ? "项依赖已缓存" : "dependencies cached"}
+							{detail.dependencies.length === 1
+								? "dependency cached"
+								: "dependencies cached"}
 						</p>
 						<ul>
 							{detail.dependencies.map((item) => (
 								<li key={item.reference}>
 									{item.status === "cached" ? "✓" : "!"}{" "}
-									{item.usage?.name || item.resolution?.label || item.reference}
+									{showName(
+										item.usage?.name || item.resolution?.label || item.reference
+									)}
 									{item.usage && (
 										<small>
 											{item.usage.role === "background"
 												? zh
-													? "背景轨道"
+													? "Background track"
 													: "Background track"
 												: item.usage.role === "text"
 													? zh
-														? "文字图层"
+														? "Text layer"
 														: "Text layer"
 													: zh
-														? "用途待确认"
+														? "Purpose to be confirmed"
 														: "Usage unresolved"}
 											{item.usage.resourceId
 												? ` · ${item.usage.resourceId}`
@@ -278,19 +297,17 @@ export function CoverPrivateLibrary({
 												zh,
 											})}
 											{item.resolution.method === "catalog-version" &&
-												(zh
-													? " · 已映射当前版本"
-													: " · Mapped catalog version")}
+												" · Mapped to current version"}
 										</small>
 									)}
 									{item.reason && (
 										<small>
 											{item.reason === "catalog-missing"
 												? zh
-													? "资源目录未找到此 ID"
+													? "This ID was not found in the resource directory"
 													: "ID absent from resource catalog"
 												: zh
-													? "尚未恢复"
+													? "Not yet restored"
 													: "Not recovered"}
 										</small>
 									)}

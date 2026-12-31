@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20500,
-			"checksumSha256": "59511524d874c4923122800993f2ccef7371ba473320666409cda836202fcd2a",
+			"byteSize": 18500,
+			"checksumSha256": "881a3d5cb6334a9edce0114a01c3145395ae89c2f0c477679b520967305692f3",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/legacy/clean-quote@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2014,
-			"checksumSha256": "26862859f8e141d87f44e79846bb4372eb07c5e1df4823d1c29faa05dd7661c7",
+			"byteSize": 1992,
+			"checksumSha256": "471bad3a37d6e32703e343c5d7a34d8a345cbcc2716f8e068803aca8e80e367d",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -60,7 +60,6 @@
 				"legacy-clean-quote"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-legacy-clean-quote",
 				"packageId": "text-new-text-quote",

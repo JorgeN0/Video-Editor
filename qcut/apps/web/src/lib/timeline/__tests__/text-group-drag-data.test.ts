@@ -6,7 +6,7 @@ import {
 import type { CreateTextElement } from "@/types/timeline";
 
 function createTextElement({
-	content = "标题",
+	content = "Title",
 }: {
 	content?: string;
 } = {}): CreateTextElement {
@@ -44,7 +44,7 @@ describe("text group drag data", () => {
 	});
 
 	it("filters malformed grouped text elements from JSON drag payloads", () => {
-		const validElement = createTextElement({ content: "主标题" });
+		const validElement = createTextElement({ content: "Main title" });
 
 		expect(
 			getValidTextGroupElements({
@@ -62,7 +62,7 @@ describe("text group drag data", () => {
 
 	it("treats non-array payloads as empty groups", () => {
 		expect(getValidTextGroupElements({ value: undefined })).toEqual([]);
-		expect(getValidTextGroupElements({ value: { content: "标题" } })).toEqual(
+		expect(getValidTextGroupElements({ value: { content: "Title" } })).toEqual(
 			[]
 		);
 	});

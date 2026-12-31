@@ -41,7 +41,7 @@ const makeupLabels = {
 	eyeliner: "眼线",
 	eyeshadow: "眼影",
 	contacts: "美瞳",
-	highlight: "高光",
+	highlight: "Highlights",
 	freckles: "雀斑",
 };
 
@@ -126,7 +126,7 @@ test("canonical features and selectable makeup cards render, reset, resize, reop
 			await controls.reduce(async (prior, control) => {
 				await prior;
 				await expect(
-					page.getByLabel(`${control.titleZh}数值`, { exact: true })
+					page.getByLabel(`${control.titleZh} value`, { exact: true })
 				).toBeEnabled();
 				const values =
 					control.min < 0 ? [control.min, control.max] : [50, control.max];
@@ -148,17 +148,22 @@ test("canonical features and selectable makeup cards render, reset, resize, reop
 					samples.push(sample);
 				}, Promise.resolve());
 				await features
-					.getByRole("button", { name: `重置${control.titleZh}`, exact: true })
+					.getByRole("button", {
+						name: `Reset ${control.titleZh}`,
+						exact: true,
+					})
 					.click();
 				await expect(page.getByTestId("color-preview-canvas")).toHaveCount(0);
 				await features
-					.getByRole("button", { name: "重置本组", exact: true })
+					.getByRole("button", { name: "Reset this group", exact: true })
 					.click();
 				await expect.poll(() => readValues({ page })).toEqual({});
 			}, Promise.resolve());
 		}, Promise.resolve());
-		await panel.getByRole("button", { name: "五官精修", exact: true }).click();
-		await panel.getByRole("button", { name: "美妆", exact: true }).click();
+		await panel
+			.getByRole("button", { name: "Facial features", exact: true })
+			.click();
+		await panel.getByRole("button", { name: "Makeup", exact: true }).click();
 		const makeup = page.getByTestId("portrait-section-makeup");
 		await makeup.getByRole("tab", { name: "口红", exact: true }).click();
 		await makeup.getByRole("button", { name: "柔和粉", exact: true }).click();
@@ -172,17 +177,17 @@ test("canonical features and selectable makeup cards render, reset, resize, reop
 		);
 		await capture.changeAndCapture({
 			page,
-			label: "程度",
+			label: "Amount",
 			value: 80,
 			name: "makeup-category-draft",
 		});
-		await makeup.getByRole("button", { name: "无", exact: true }).click();
+		await makeup.getByRole("button", { name: "None", exact: true }).click();
 		await makeup.getByRole("tab", { name: "套装", exact: true }).click();
 		await expect(makeup.getByLabel("程度数值", { exact: true })).toHaveValue(
 			"42"
 		);
 		categoryDraftVerified = true;
-		await makeup.getByRole("button", { name: "无", exact: true }).click();
+		await makeup.getByRole("button", { name: "None", exact: true }).click();
 		await expect(page.getByTestId("color-preview-canvas")).toHaveCount(0);
 		await JIANYING_PORTRAIT_MAKEUP_CARDS.filter(
 			({ legacyOnly }) => !legacyOnly
@@ -221,7 +226,7 @@ test("canonical features and selectable makeup cards render, reset, resize, reop
 			await button.click();
 			const sample = await capture.changeAndCapture({
 				page,
-				label: "程度",
+				label: "Amount",
 				value: card.defaultIntensity,
 				name: card.id,
 			});
@@ -244,19 +249,19 @@ test("canonical features and selectable makeup cards render, reset, resize, reop
 			await expect(button).toHaveAttribute("aria-pressed", "true");
 			const restored = await capture.changeAndCapture({
 				page,
-				label: "程度",
+				label: "Amount",
 				value: card.defaultIntensity,
 				name: `${card.id}-restored`,
 			});
 			expect(restored.hash).toBe(sample.hash);
-			await makeup.getByRole("button", { name: "无", exact: true }).click();
+			await makeup.getByRole("button", { name: "None", exact: true }).click();
 			await expect(page.getByTestId("color-preview-canvas")).toHaveCount(0);
 		}, Promise.resolve());
 		await makeup.getByRole("tab", { name: "口红", exact: true }).click();
 		await makeup.getByRole("button", { name: "柔和粉", exact: true }).click();
 		const lipPreview = await capture.changeAndCapture({
 			page,
-			label: "程度",
+			label: "Amount",
 			value: 50,
 			name: "combined-lip",
 		});
@@ -303,7 +308,9 @@ test("canonical features and selectable makeup cards render, reset, resize, reop
 			});
 			makeupLayouts.push({ viewport, ...layout, filename });
 		}, Promise.resolve());
-		await panel.getByRole("button", { name: "五官精修", exact: true }).click();
+		await panel
+			.getByRole("button", { name: "Facial features", exact: true })
+			.click();
 		await features.getByRole("button", { name: "鼻子", exact: true }).click();
 		combined = await capture.changeAndCapture({
 			page,

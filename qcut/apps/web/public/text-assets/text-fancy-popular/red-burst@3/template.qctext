@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 18948,
-			"checksumSha256": "bd923fd6e7603f6c23c5c421e83dc19d2651decebbf54c8f9b5c2bd9014293ae",
+			"byteSize": 15236,
+			"checksumSha256": "c458820b2db5d047229db2ec6273d75c0f252618fee1894e2d177ca60376fe6f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-popular/red-burst@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2722,
-			"checksumSha256": "ff7b399cf27a9ba5ed9d48e470ab3e91052c5001652d2238827f88ccb5f3c68d",
+			"byteSize": 3912,
+			"checksumSha256": "c5d7671de56b008149128a3edcedbc7f65c4c0e7e72a525da33bb3d4ee8e750d",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -59,29 +59,28 @@
 		},
 		"definition": {
 			"id": "popular-red-burst",
-			"name": "热门爆红",
+			"name": "TrendingViral red",
 			"category": "popular",
 			"groupId": "fancy",
 			"variantId": "red-burst",
-			"content": "花字",
+			"content": "Fancy text",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"popular",
-				"热门",
-				"花字",
+				"Trending",
+				"Fancy text",
 				"red-burst",
-				"爆红",
+				"Viral red",
 				"红色",
 				"爆款",
 				"放射",
 				"burst",
 				"red",
 				"popular-red-burst",
-				"热门爆红",
+				"TrendingViral red",
 				"fancy"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-popular-red-burst",
 				"packageId": "text-fancy-popular",
@@ -111,14 +110,46 @@
 				"glowBlur": 16,
 				"width": 740,
 				"height": 220,
-				"animationType": "scale"
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			}
 		},
 		"template": {
 			"id": "popular-red-burst",
 			"type": "text",
-			"name": "热门爆红",
-			"content": "花字",
+			"name": "TrendingViral red",
+			"content": "Fancy text",
 			"fontSize": 74,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",
@@ -151,14 +182,47 @@
 			"glowOpacity": 0.65,
 			"glowBlur": 16,
 			"curve": 0,
-			"animationType": "scale",
+			"animationType": "none",
 			"animationDuration": 0.6,
 			"animationDelay": 0,
 			"blendMode": "normal",
 			"duration": 5,
 			"startTime": 0,
 			"trimStart": 0,
-			"trimEnd": 0
+			"trimEnd": 0,
+			"textAnimations": {
+				"schemaVersion": 1,
+				"entrance": {
+					"sourcePreset": {
+						"id": "scale-up",
+						"version": 1
+					},
+					"timing": {
+						"duration": 0.55,
+						"delay": 0,
+						"easing": {
+							"type": "cubicBezier",
+							"x1": 0.25,
+							"y1": 0.46,
+							"x2": 0.45,
+							"y2": 0.94
+						}
+					},
+					"sequence": {
+						"unit": "all",
+						"order": "forward",
+						"staggerRatio": 0,
+						"seed": 831810951
+					},
+					"target": "textAndBackground",
+					"effect": {
+						"kind": "scale",
+						"hiddenScale": 0.5,
+						"overshoot": 0,
+						"fade": true
+					}
+				}
+			}
 		}
 	}
 }

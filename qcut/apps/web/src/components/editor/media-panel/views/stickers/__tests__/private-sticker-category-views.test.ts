@@ -21,8 +21,8 @@ describe("private sticker category views", () => {
 		expect(views).toHaveLength(1);
 		expect(views[0]).toMatchObject({
 			id: "hot",
-			label: "热门",
-			sourcePanel: "剪映贴纸面板 · 3 批本地参照",
+			label: "Trending",
+			sourcePanel: "JianYing sticker panel · local reference batches: 3",
 		});
 		expect(views[0]?.items).toHaveLength(12);
 		expect(views[0]?.items.map((item) => item.id)).toEqual(
@@ -54,7 +54,9 @@ describe("private sticker category views", () => {
 		const views = buildPrivateStickerCategoryViews({ catalogs });
 
 		expect(views.map((category) => category.id)).toEqual(["hot", "mood"]);
-		expect(views[1]?.sourcePanel).toBe("剪映贴纸面板 · 1 批本地参照");
+		expect(views[1]?.sourcePanel).toBe(
+			"JianYing sticker panel · local reference batches: 1"
+		);
 	});
 
 	it("deduplicates matching items and keeps the first reference", () => {
@@ -66,6 +68,8 @@ describe("private sticker category views", () => {
 		});
 
 		expect(view?.items).toEqual(first.categories[0]?.items);
-		expect(view?.sourcePanel).toBe("剪映贴纸面板 · 2 批本地参照");
+		expect(view?.sourcePanel).toBe(
+			"JianYing sticker panel · local reference batches: 2"
+		);
 	});
 });

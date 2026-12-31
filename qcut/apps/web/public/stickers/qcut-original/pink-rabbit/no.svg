@@ -29,8 +29,8 @@
 			<path d="M 231 320 Q 256 297 281 320" fill="none" stroke="#63384a" stroke-width="10" stroke-linecap="round"/>
 
 		<g transform="rotate(-4 256 82)">
-		<rect x="170" y="28" width="172" height="78" rx="34" fill="white" stroke="#63384a" stroke-width="9"/>
-		<text x="256" y="80" text-anchor="middle" fill="#ff5f9b" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="40" font-weight="800">不可以</text>
+		<rect x="145" y="28" width="222" height="78" rx="34" fill="white" stroke="#63384a" stroke-width="9"/>
+		<text x="256" y="80" text-anchor="middle" fill="#ff5f9b" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="40" font-weight="800">No way</text>
 	</g>
 	</g>
 </svg>

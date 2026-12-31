@@ -85,9 +85,9 @@ export function ColorCurveKeyframeControls({
 			className="flex items-center justify-end"
 			data-testid={`curve-keyframes-${property}`}
 		>
-			<span className="mr-1 text-[10px] text-muted-foreground">形状</span>
+			<span className="mr-1 text-[10px] text-muted-foreground">Shape</span>
 			<ColorIconButton
-				label="上一个曲线形状关键帧"
+				label="Previous curve shape keyframe"
 				onClick={() => {
 					if (previousFrame !== undefined) bindings.onSeekFrame(previousFrame);
 				}}
@@ -96,7 +96,11 @@ export function ColorCurveKeyframeControls({
 				<ChevronLeft className="size-3" />
 			</ColorIconButton>
 			<ColorIconButton
-				label={keyframedHere ? "删除曲线形状关键帧" : "添加曲线形状关键帧"}
+				label={
+					keyframedHere
+						? "Delete curve shape keyframe"
+						: "Add curve shape keyframe"
+				}
 				onClick={() => bindings.onToggleCurveKeyframe(property)}
 				active={keyframedHere}
 			>
@@ -105,7 +109,7 @@ export function ColorCurveKeyframeControls({
 				/>
 			</ColorIconButton>
 			<ColorIconButton
-				label="下一个曲线形状关键帧"
+				label="Next curve shape keyframe"
 				onClick={() => {
 					if (nextFrame !== undefined) bindings.onSeekFrame(nextFrame);
 				}}
@@ -142,7 +146,7 @@ export function ColorModuleSection({
 		>
 			<summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
 				<Checkbox
-					aria-label={`启用${title}`}
+					aria-label={`Enable ${title}`}
 					checked={enabled}
 					onClick={(event) => event.stopPropagation()}
 					onKeyDown={(event) => event.stopPropagation()}
@@ -158,7 +162,7 @@ export function ColorModuleSection({
 					{title}
 				</span>
 				<ColorIconButton
-					label={`重置${title}`}
+					label={`Reset ${title}`}
 					onClick={onReset}
 					stopPropagation
 				>
@@ -260,7 +264,7 @@ export function ColorNumberControl({
 				<div className="flex w-[70px] shrink-0 items-center gap-1">
 					<Input
 						type="number"
-						aria-label={`${label}数值`}
+						aria-label={`${label} value`}
 						value={Number(value.toFixed(step < 1 ? 2 : 0))}
 						min={min}
 						max={max}
@@ -284,7 +288,7 @@ export function ColorNumberControl({
 				{supportsKeyframes ? (
 					<div className="flex items-center">
 						<ColorIconButton
-							label={`上一个${label}关键帧`}
+							label={`Previous ${label} keyframe`}
 							onClick={onPreviousKeyframe ?? (() => {})}
 							disabled={!hasPreviousKeyframe}
 						>
@@ -292,7 +296,9 @@ export function ColorNumberControl({
 						</ColorIconButton>
 						<ColorIconButton
 							label={
-								keyframedHere ? `删除${label}关键帧` : `添加${label}关键帧`
+								keyframedHere
+									? `Delete ${label} keyframe`
+									: `Add ${label} keyframe`
 							}
 							onClick={onToggleKeyframe ?? (() => {})}
 							active={keyframedHere}
@@ -305,7 +311,7 @@ export function ColorNumberControl({
 							/>
 						</ColorIconButton>
 						<ColorIconButton
-							label={`下一个${label}关键帧`}
+							label={`Next ${label} keyframe`}
 							onClick={onNextKeyframe ?? (() => {})}
 							disabled={!hasNextKeyframe}
 						>

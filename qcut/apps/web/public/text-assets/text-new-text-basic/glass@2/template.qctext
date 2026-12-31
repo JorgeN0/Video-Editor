@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 26700,
-			"checksumSha256": "1c2e44ac91924e9160fce250111476c37519c1be9c84393fafc652df675c7193",
+			"byteSize": 23142,
+			"checksumSha256": "48e67c7037f491dc2a722a4c2b9575488e4e33623a087120f700929ddf27664d",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/glass@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2378,
-			"checksumSha256": "433b6eac2fb1ff444d3e316af6c574f586ad9d6ca334f7cc3e1ce7e44dd44e20",
+			"byteSize": 2356,
+			"checksumSha256": "024fc7df1547eb31b633338918d36c4370d17c3b011023f087987220a5271d13",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,7 +44,7 @@
 		},
 		"definition": {
 			"id": "basic-glass",
-			"name": "基础文本玻璃",
+			"name": "Basic textGlass",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "glass",
@@ -52,18 +52,18 @@
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"glass",
+				"Glass",
 				"玻璃",
 				"透明",
 				"冰感",
 				"basic-glass",
-				"基础文本玻璃",
+				"Basic textGlass",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-glass",
 				"packageId": "text-new-text-basic",
@@ -95,7 +95,7 @@
 		"template": {
 			"id": "basic-glass",
 			"type": "text",
-			"name": "基础文本玻璃",
+			"name": "Basic textGlass",
 			"content": "Default text",
 			"fontSize": 70,
 			"fontFamily": "Arial",

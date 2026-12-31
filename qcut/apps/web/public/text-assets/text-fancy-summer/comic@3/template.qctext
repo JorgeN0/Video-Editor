@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20004,
-			"checksumSha256": "b33effb68e949d7f398fcf167ff66e67896232ee1f8f49b286d62a8f8ce658c2",
+			"byteSize": 16584,
+			"checksumSha256": "ebb2e333bff45663cbf22da09f3e42be79bd575d83c569611638dbbee2e2eb8e",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-summer/comic@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2552,
-			"checksumSha256": "22de703a6ff097b796a4c58b28367e2e6745648369f5b6a7f582503614fca26d",
+			"byteSize": 2538,
+			"checksumSha256": "2a52a40054e8b6607414846486555d6c54af6d826a69ad79ce7853fa887bdb2d",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -60,26 +60,26 @@
 		},
 		"definition": {
 			"id": "summer-comic",
-			"name": "夏日漫画",
+			"name": "SummerComic",
 			"category": "summer",
 			"groupId": "fancy",
 			"variantId": "comic",
-			"content": "夏日",
+			"content": "Summer",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"summer",
-				"夏日",
+				"Summer",
 				"comic",
+				"Comic",
 				"漫画",
 				"综艺",
 				"爆炸",
 				"boom",
 				"summer-comic",
-				"夏日漫画",
+				"SummerComic",
 				"fancy"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-summer-comic",
 				"packageId": "text-fancy-summer",
@@ -112,8 +112,8 @@
 		"template": {
 			"id": "summer-comic",
 			"type": "text",
-			"name": "夏日漫画",
-			"content": "夏日",
+			"name": "SummerComic",
+			"content": "Summer",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",

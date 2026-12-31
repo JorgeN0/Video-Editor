@@ -49,7 +49,7 @@ export function connectPersonCutoutProcessPipe({
 	if (!producer.stdout || !consumer.stdin) {
 		producer.kill("SIGTERM");
 		consumer.kill("SIGTERM");
-		throw new Error("无法建立人物蒙版预计算管线");
+		throw new Error("Could not set up the portrait mask precompute pipeline");
 	}
 	producer.stdout.pipe(consumer.stdin);
 	for (const stream of [producer.stdout, consumer.stdin]) {
@@ -112,7 +112,7 @@ export function waitForPersonCutoutProcesses({
 				onTimeout: () =>
 					fail(
 						new Error(
-							`${processes.map(({ label }) => label).join("、")}长时间无响应，已停止并切换稳定模式`
+							`${processes.map(({ label }) => label).join(", ")} was unresponsive for too long. It was stopped and switched to stable mode`
 						)
 					),
 				timeoutMs: inactivityTimeoutMs,
@@ -145,7 +145,7 @@ export function waitForPersonCutoutProcesses({
 						.join("\n");
 					fail(
 						new Error(
-							`${label}失败（退出 ${code ?? closeSignal ?? "unknown"}）：\n${details}`
+							`${label} failed (exit ${code ?? closeSignal ?? "unknown"}):\n${details}`
 						)
 					);
 					return;

@@ -23,7 +23,7 @@ describe("person cutout frame count", () => {
 				actualFrameCount: 59,
 				expectation,
 			})
-		).toThrow("人物蒙版帧数不完整");
+		).toThrow("The person mask is missing frames");
 	});
 
 	it("uses a valid declared count when frame counting is unavailable", () => {
@@ -61,6 +61,6 @@ describe("person cutout frame count", () => {
 				actualFrameCount: 58,
 				expectation,
 			})
-		).toThrow("人物蒙版帧数不完整");
+		).toThrow("The person mask is missing frames");
 	});
 });

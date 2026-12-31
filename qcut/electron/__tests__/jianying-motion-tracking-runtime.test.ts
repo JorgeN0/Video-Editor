@@ -12,8 +12,12 @@ import { runMotionTrackingProcess } from "../jianying-motion-tracking/process-ru
 describe("Jianying motion tracking runtime helpers", () => {
 	it("parses rational frame rates and rejects invalid values", () => {
 		expect(parseFrameRate({ value: "30000/1001" })).toBeCloseTo(29.97, 2);
-		expect(() => parseFrameRate({ value: "0/0" })).toThrow("帧率无效");
-		expect(() => parseFrameRate({ value: "30" })).toThrow("有效帧率");
+		expect(() => parseFrameRate({ value: "0/0" })).toThrow(
+			"Invalid video frame rate"
+		);
+		expect(() => parseFrameRate({ value: "30" })).toThrow(
+			"no valid frame rate"
+		);
 	});
 
 	it("decodes only the requested source interval as RGB24", () => {

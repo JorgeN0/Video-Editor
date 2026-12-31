@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20346,
-			"checksumSha256": "334318c939e9d467a366a92d9076ad4d994a3212bf2fd27762a5b185546335f6",
+			"byteSize": 17102,
+			"checksumSha256": "c4f4d8be1c77e56ade09d2d14428306bbc6517eb831eeb6a0c5fbcee6a66708a",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-guofeng/cutout@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2304,
-			"checksumSha256": "f89666df37b579dc5e2bb320ed9f0fdd0bc79b61d6e54a110cdc70e5e78cea19",
+			"byteSize": 2348,
+			"checksumSha256": "5b110b59592eb62ad45e6347ecc0603f3043006e791bbe717426db33412bc0a5",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -51,25 +51,25 @@
 		},
 		"definition": {
 			"id": "guofeng-cutout",
-			"name": "国风剪纸",
+			"name": "Chinese stylePaper cut",
 			"category": "guofeng",
 			"groupId": "fancy",
 			"variantId": "cutout",
-			"content": "国风",
+			"content": "Chinese style",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"guofeng",
-				"国风",
+				"Chinese style",
 				"cutout",
+				"Paper cut",
 				"剪纸",
 				"贴边",
 				"层次",
 				"guofeng-cutout",
-				"国风剪纸",
+				"Chinese stylePaper cut",
 				"fancy"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-guofeng-cutout",
 				"packageId": "text-fancy-guofeng",
@@ -97,8 +97,8 @@
 		"template": {
 			"id": "guofeng-cutout",
 			"type": "text",
-			"name": "国风剪纸",
-			"content": "国风",
+			"name": "Chinese stylePaper cut",
+			"content": "Chinese style",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#fee2e2",

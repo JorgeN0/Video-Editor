@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20728,
-			"checksumSha256": "b91a5b25df1d6af263ad4e5e617baf7bafd9cedcffc280981a8e130ad2bc3a0d",
+			"byteSize": 22450,
+			"checksumSha256": "943ec8ca603b884646d35c300a9ce81b2750f9c4ed822c5124c4cac7c1d5044a",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/legacy/rounded-label@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2043,
-			"checksumSha256": "fe7e88cf4ea1bb0ce76fb07747a129719a3d09a432f2e80a0ff620be5695158b",
+			"byteSize": 2021,
+			"checksumSha256": "dede237684637ebe462e15dd7111e38bf66dd44506ed4d2d081192aff645d4ae",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -61,7 +61,6 @@
 				"legacy-rounded-label"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-legacy-rounded-label",
 				"packageId": "text-new-text-lower-third",

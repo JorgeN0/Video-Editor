@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 10072,
-			"checksumSha256": "3704351e5ed7dbf92eace9ef29448b6142ef7205792c82e76d5968fa11ebfd4e",
+			"byteSize": 9052,
+			"checksumSha256": "8fab6ca7ced0dcd587e6ef006e15157913f4656afadc558b51ac89f8da1a602f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/chrome@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2358,
-			"checksumSha256": "dfc64d2df70cb602e0a8d584b9d3fba3e55289ab7b7361c3752314b415c0cda0",
+			"byteSize": 2338,
+			"checksumSha256": "607a5cebaf1d0cc8e99681f4d52eddf532b2f7366bacbde16c2881e24323548e",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,26 @@
 		},
 		"definition": {
 			"id": "drafts-chrome",
-			"name": "草稿金属",
+			"name": "DraftMetal",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "chrome",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"chrome",
+				"Metal",
 				"金属",
 				"银色",
 				"质感",
 				"metal",
 				"drafts-chrome",
-				"草稿金属",
+				"DraftMetal",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-chrome",
 				"packageId": "text-mine-drafts",
@@ -100,8 +100,8 @@
 		"template": {
 			"id": "drafts-chrome",
 			"type": "text",
-			"name": "草稿金属",
-			"content": "草稿",
+			"name": "DraftMetal",
+			"content": "Draft",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#e7e5e4",

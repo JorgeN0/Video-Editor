@@ -1,3 +1,4 @@
+import { presetName } from "@/lib/i18n/preset-name";
 import { useEffect, useRef, useState } from "react";
 import type { DraggableProvidedDragHandleProps } from "@hello-pangea/dnd";
 import {
@@ -130,7 +131,10 @@ export function TimelineTrackLabel({
 	onResizeHeight,
 }: TimelineTrackLabelProps) {
 	const { locale, t } = useTranslation();
-	const displayName = localizeTrackName({ track, locale });
+	const displayName = presetName({
+		name: localizeTrackName({ track, locale }),
+		locale,
+	});
 	const trackColorLabel = resolveTimelineColorLabel({
 		value: track.colorLabel,
 	});

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 14560,
-			"checksumSha256": "41f316f52991a9b28d88442b6e66100612cc656b8e6302cb4326832bebf44d95",
+			"byteSize": 12812,
+			"checksumSha256": "c9ac6cbe3cc6713c42fe48d22edba22ddddb05a8c87010822efed476f5995af3",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/legacy/social-breaking@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2133,
-			"checksumSha256": "0faba78c4a2e95f422ef9b49f3bfb5a241c6c74eb923fcfe62ddabbbbbdc67e7",
+			"byteSize": 2111,
+			"checksumSha256": "1a43f0e38a3eb78f1c90a6a62c017f234129153914cfe91267e0f2df03c95453",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -62,7 +62,6 @@
 				"legacy-social-breaking"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-legacy-social-breaking",
 				"packageId": "text-smart-packaging-cover-pack",

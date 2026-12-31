@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16498,
-			"checksumSha256": "b30c99b86ab5880c2d90583523f89db1f98666bc4f6b4cd1f2db99021d3b99f5",
+			"byteSize": 15046,
+			"checksumSha256": "fb1bb5a3aabe7cf03108f6e4a6a0ffe13b6f9689d327fd49e34bfa5e90ab5931",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/cutout@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2249,
-			"checksumSha256": "5c478bffaac6ceec17b32920c81bc3d0311e3ff0e947be34e1b43ae9ba564dda",
+			"byteSize": 2211,
+			"checksumSha256": "fc9ad3e3449d81d8b4944bfcdccdb55fda80d539f27ceff2695e419b62fe8486",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,24 @@
 		},
 		"definition": {
 			"id": "downloaded-cutout",
-			"name": "已下载剪纸",
+			"name": "Paper cut",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "cutout",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"cutout",
+				"Paper cut",
 				"剪纸",
 				"贴边",
 				"层次",
 				"downloaded-cutout",
-				"已下载剪纸",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-downloaded-cutout",
 				"packageId": "text-mine-downloaded",
@@ -90,8 +89,8 @@
 		"template": {
 			"id": "downloaded-cutout",
 			"type": "text",
-			"name": "已下载剪纸",
-			"content": "已下载",
+			"name": "Paper cut",
+			"content": "Downloaded",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#dcfce7",

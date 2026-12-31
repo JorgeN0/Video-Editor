@@ -10,12 +10,12 @@ export function buildLegacyLocalStickerCatalog({
 		categories: [
 			{
 				id: "legacy-reference",
-				label: "本机参考",
-				sourcePanel: "旧版单文件配置",
+				label: "Local reference",
+				sourcePanel: "Legacy single-file config",
 				items: [
 					{
 						id: "hand-drawn-curved-arrow",
-						displayName: "手绘弯箭头",
+						displayName: "Hand-drawn curved arrow",
 						fileName: "hand-drawn-curved-arrow.png",
 						filePath,
 						mimeType: "image/png",

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+	fitThumbnailLabel,
 	getThumbnailPreviewContent,
 	getTextTemplatePackPreviewBounds,
 	getTextTemplatePackPreviewModel,
@@ -172,6 +173,16 @@ describe("text template thumbnail renderer", () => {
 		}
 	});
 
+	it("fits labels within the margin, on two lines when one gets small", () => {
+		const fitLabel = (text: string) =>
+			fitThumbnailLabel({ maxFontSize: 96, strokeWidth: 18, text, width: 320 });
+
+		expect(fitLabel("Text")).toEqual({ fontSize: 96, lines: ["Text"] });
+		expect(fitLabel("Key point").lines).toEqual(["Key", "point"]);
+		expect(fitLabel("Downloaded").lines).toEqual(["Downloaded"]);
+		expect(fitLabel("Downloaded").fontSize).toBeLessThan(96);
+	});
+
 	it("uses compact localized labels for thumbnail preview text", () => {
 		const fancyDefinition = getTextTemplateDefinitionsByCategory({
 			category: "popular",
@@ -188,13 +199,13 @@ describe("text template thumbnail renderer", () => {
 
 		expect(
 			getThumbnailPreviewContent({ definition: fancyDefinition, template })
-		).toBe("花字");
+		).toBe("Text");
 		expect(
 			getThumbnailPreviewContent({ definition: headlineDefinition, template })
-		).toBe("标题");
+		).toBe("Title");
 		expect(
 			getThumbnailPreviewContent({ definition: basicDefinition, template })
-		).toBe("文字");
+		).toBe("Text");
 	});
 
 	it("uses pack layout previews for multi-element template categories", () => {
@@ -219,7 +230,7 @@ describe("text template thumbnail renderer", () => {
 	});
 
 	it("builds pack preview models from template pack copy slots", () => {
-		const template = createTextElement({ content: "主标题" });
+		const template = createTextElement({ content: "Main title" });
 		const expectedKinds = {
 			"headline-template": "headline",
 			"quote-template": "quote",
@@ -271,7 +282,7 @@ describe("text template thumbnail renderer", () => {
 	});
 
 	it("adds structural decorations for template pack thumbnails", () => {
-		const template = createTextElement({ content: "主标题" });
+		const template = createTextElement({ content: "Main title" });
 		const headlineModel = getTextTemplatePackPreviewModel({
 			definition: getTextTemplateDefinitionsByCategory({
 				category: "headline-template",
@@ -320,7 +331,7 @@ describe("text template thumbnail renderer", () => {
 		const definition = getTextTemplateDefinitionsByCategory({
 			category: "list-template",
 		})[0];
-		const template = createTextElement({ content: "主标题" });
+		const template = createTextElement({ content: "Main title" });
 		const model = getTextTemplatePackPreviewModel({ definition, template });
 		if (!model) throw new Error("Expected list template pack model");
 
@@ -340,13 +351,13 @@ describe("text template thumbnail renderer", () => {
 		const definition = getTextTemplateDefinitionsByCategory({
 			category: "headline-template",
 		})[0];
-		const template = createTextElement({ content: "主标题" });
+		const template = createTextElement({ content: "Main title" });
 		const model = getTextTemplatePackPreviewModel({ definition, template });
 
 		expect(model?.elements.map((element) => element.content)).toEqual([
-			"本期重点",
+			"Key points today",
 			definition.content,
-			"三句话讲清楚",
+			"Explained in three lines",
 		]);
 
 		const [kicker, headline, subhead] = model?.elements ?? [];
@@ -360,7 +371,7 @@ describe("text template thumbnail renderer", () => {
 		const definition = getTextTemplateDefinitionsByCategory({
 			category: "headline-template",
 		})[0];
-		const template = createTextElement({ content: "主标题" });
+		const template = createTextElement({ content: "Main title" });
 		const pack = buildTextTemplatePack({ baseTemplate: template, definition });
 		if (!pack) throw new Error("Expected headline template pack");
 

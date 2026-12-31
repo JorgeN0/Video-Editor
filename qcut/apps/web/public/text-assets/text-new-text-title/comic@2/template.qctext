@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 18858,
-			"checksumSha256": "bd0fe2aca61dad772c0df483b198b88d7c040ac22311b55e708efdd53199b7b5",
+			"byteSize": 15790,
+			"checksumSha256": "b3ffc7a6950dd1b8a3c11b423a437d52bc615e9ab9d377da25b82b705ed7eaa4",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/comic@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2447,
-			"checksumSha256": "1a564b4fd64a513709f7eb4e04c95cdbd4002291bbc8045efaebe67734c0caf0",
+			"byteSize": 2427,
+			"checksumSha256": "cdf2b298ad2b86fe7b9275641d80c61d6eaee580107c626b1d255b52bc1b2cec",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -52,26 +52,26 @@
 		},
 		"definition": {
 			"id": "title-comic",
-			"name": "标题漫画",
+			"name": "TitleComic",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "comic",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"comic",
+				"Comic",
 				"漫画",
 				"综艺",
 				"爆炸",
 				"boom",
 				"title-comic",
-				"标题漫画",
+				"TitleComic",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-comic",
 				"packageId": "text-new-text-title",
@@ -104,8 +104,8 @@
 		"template": {
 			"id": "title-comic",
 			"type": "text",
-			"name": "标题漫画",
-			"content": "标题",
+			"name": "TitleComic",
+			"content": "Title",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",

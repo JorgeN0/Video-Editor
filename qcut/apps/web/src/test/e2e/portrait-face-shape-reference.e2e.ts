@@ -123,7 +123,7 @@ test("face shape and existing skin tone render isolated values, reset, reopen an
 			.click();
 		await page
 			.getByTestId("media-properties")
-			.getByRole("tab", { name: "美颜美体", exact: true })
+			.getByRole("tab", { name: "Retouch", exact: true })
 			.click();
 	}
 	try {
@@ -133,17 +133,19 @@ test("face shape and existing skin tone render isolated values, reset, reopen an
 			duration: 5,
 			canvasSize,
 		});
-		await panel.getByRole("button", { name: "五官精修", exact: true }).click();
+		await panel
+			.getByRole("button", { name: "Facial features", exact: true })
+			.click();
 		await exportFaceShape({ name: "neutral", value: 0 });
 		const groups = [
 			{
 				section: "face-shape",
-				title: "脸型",
+				title: "Face shape",
 				controls: matrix.faceControls.filter(({ key }) => key !== null),
 			},
 			{
 				section: "skin",
-				title: "皮肤管理",
+				title: "Skin care",
 				controls: [matrix.qcutSkinControl],
 			},
 		];
@@ -180,7 +182,7 @@ test("face shape and existing skin tone render isolated values, reset, reopen an
 				await control.values.reduce(async (before, value) => {
 					await before;
 					await section
-						.getByRole("button", { name: "重置本组", exact: true })
+						.getByRole("button", { name: "Reset this group", exact: true })
 						.click();
 					await expect.poll(() => readValues({ page })).toEqual({});
 					const name = `${control.slug}-${value}`;
@@ -213,7 +215,7 @@ test("face shape and existing skin tone render isolated values, reset, reopen an
 							key: control.key as MediaPortraitAdjustmentKey,
 						});
 						const groupButton = panel.getByRole("button", {
-							name: "脸型",
+							name: "Face shape",
 							exact: true,
 						});
 						if ((await groupButton.getAttribute("aria-expanded")) !== "true") {
@@ -222,11 +224,11 @@ test("face shape and existing skin tone render isolated values, reset, reopen an
 					}
 				}, Promise.resolve());
 				await section
-					.getByRole("button", { name: `重置${control.label}`, exact: true })
+					.getByRole("button", { name: `Reset ${control.label}`, exact: true })
 					.click();
 				await expect(page.getByTestId("color-preview-canvas")).toHaveCount(0);
 				await section
-					.getByRole("button", { name: "重置本组", exact: true })
+					.getByRole("button", { name: "Reset this group", exact: true })
 					.click();
 				await expect.poll(() => readValues({ page })).toEqual({});
 			}, Promise.resolve());
@@ -244,7 +246,9 @@ test("face shape and existing skin tone render isolated values, reset, reopen an
 			expect(hashes).toHaveLength(2);
 			expect(new Set([neutralHash, ...hashes]).size).toBe(3);
 		}
-		await panel.getByRole("button", { name: "脸型", exact: true }).click();
+		await panel
+			.getByRole("button", { name: "Face shape", exact: true })
+			.click();
 		await capture.changeAndCapture({
 			page,
 			label: "窄脸",

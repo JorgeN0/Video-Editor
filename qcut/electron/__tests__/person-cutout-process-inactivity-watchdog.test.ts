@@ -40,6 +40,6 @@ describe("person cutout process inactivity watchdog", () => {
 	it("rejects invalid timeout values", () => {
 		expect(() =>
 			createProcessInactivityWatchdog({ onTimeout: vi.fn(), timeoutMs: 0 })
-		).toThrow("进程无响应超时时间无效");
+		).toThrow("Invalid process unresponsive timeout");
 	});
 });

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9122,
-			"checksumSha256": "c1b89755f00237465e1dcf5641c85e5a6af3fadb602b0da81f7de6ed8a831b62",
+			"byteSize": 9850,
+			"checksumSha256": "c4e499e4e94b5b01619b59e474d0890eac14df6ec93ce25b8791b1050465c029",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/shadow@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6204,
-			"checksumSha256": "fc221c1b279ce675856ffff760d4497fa13636a1014195166328009d374cec3b",
+			"byteSize": 6263,
+			"checksumSha256": "d861ec51ea5396815d560f7e880595157c854b04bceed23142af4846769e338d",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "quote-template-shadow",
-			"name": "引用模板重影",
+			"name": "Quote templatesGhosting",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "shadow",
-			"content": "一句话总结",
+			"content": "One-line summary",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"shadow",
-				"重影",
+				"Ghosting",
 				"投影",
+				"重影",
 				"立体",
 				"quote-template-shadow",
-				"引用模板重影",
+				"Quote templatesGhosting",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-quote-template-shadow",
 				"packageId": "text-templates-quote-template",
@@ -98,8 +99,8 @@
 		"template": {
 			"id": "quote-template-shadow",
 			"type": "text",
-			"name": "引用模板重影",
-			"content": "一句话总结",
+			"name": "Quote templatesGhosting",
+			"content": "One-line summary",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",
@@ -143,27 +144,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-shadow",
-			"name": "引用模板重影 pack",
+			"name": "Quote templatesGhosting pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "一句话总结",
+					"defaultContent": "One-line summary",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-shadow",
 					"type": "text",
-					"name": "引用模板重影 Quote Mark",
+					"name": "Quote templatesGhosting Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -209,8 +210,8 @@
 				{
 					"id": "quote-template-shadow",
 					"type": "text",
-					"name": "引用模板重影 Quote",
-					"content": "一句话总结",
+					"name": "Quote templatesGhosting Quote",
+					"content": "One-line summary",
 					"fontSize": 64,
 					"fontFamily": "Arial",
 					"color": "#fff7ed",
@@ -255,8 +256,8 @@
 				{
 					"id": "quote-template-shadow",
 					"type": "text",
-					"name": "引用模板重影 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesGhosting Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

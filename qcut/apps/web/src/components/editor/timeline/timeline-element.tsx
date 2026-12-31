@@ -1,5 +1,6 @@
 "use client";
 
+import { presetName } from "@/lib/i18n/preset-name";
 import { useState } from "react";
 import { handleMediaProcessingError } from "@/lib/debug/error-handler";
 import { platform } from "@qcut/platform-core";
@@ -170,11 +171,11 @@ const SHOT_SPLIT_ENGINE_LABELS: Record<
 	ShotSplitEngineChoice | "manual",
 	string
 > = {
-	auto: "自动",
-	jianying: "剪映模型",
+	auto: "Auto",
+	jianying: "JianYing model",
 	onnx: "ONNX",
 	ffmpeg: "FFmpeg",
-	manual: "手动切点",
+	manual: "Manual cut points",
 };
 
 /**
@@ -201,7 +202,8 @@ export async function runTimelineSmartShotSplit({
 	let canceled = false;
 	const engineLabel = SHOT_SPLIT_ENGINE_LABELS[engine];
 	try {
-		if (!analyzeScenes) throw new Error("智能镜头分割仅支持桌面版");
+		if (!analyzeScenes)
+			throw new Error("Smart shot split is available only on desktop");
 		if (taskId) {
 			const task = useCloudTaskStore
 				.getState()
@@ -222,7 +224,7 @@ export async function runTimelineSmartShotSplit({
 		const snapshot = source;
 		taskId ??= useCloudTaskStore.getState().createTask({
 			kind: "scene-detection",
-			label: `镜头分割 (${engineLabel})：${source.sourceElement.name}`,
+			label: `Shot split (${engineLabel}): ${source.sourceElement.name}`,
 			payload: {
 				projectId,
 				elementId,
@@ -230,7 +232,7 @@ export async function runTimelineSmartShotSplit({
 				mediaId: source.mediaId,
 				engine,
 			},
-			message: "等待检测镜头",
+			message: "Waiting to detect shots",
 		});
 		const currentTaskId = taskId;
 		const openSource = () => {
@@ -265,10 +267,10 @@ export async function runTimelineSmartShotSplit({
 		});
 		useCloudTaskStore.getState().startTask({
 			id: taskId,
-			message: `正在检测镜头边界 (${engineLabel})`,
+			message: `Detecting shot boundaries (${engineLabel})`,
 		});
 		useCloudTaskStore.getState().updateProgress({ id: taskId, progress: 10 });
-		toastId = toast.loading("正在检测镜头边界...");
+		toastId = toast.loading("Detecting shot boundaries...");
 		const result = await runSmartShotSplit({
 			projectId,
 			trackId,
@@ -283,9 +285,11 @@ export async function runTimelineSmartShotSplit({
 			return;
 		}
 		source.dispose();
-		useCloudTaskStore
-			.getState()
-			.updateProgress({ id: taskId, progress: 70, message: "正在写入时间线" });
+		useCloudTaskStore.getState().updateProgress({
+			id: taskId,
+			progress: 70,
+			message: "Writing to the timeline",
+		});
 		const createdIds = result.createdElementIds;
 		const output = {
 			engine: result.engine,
@@ -301,8 +305,8 @@ export async function runTimelineSmartShotSplit({
 			: engineLabel;
 		const message =
 			createdIds.length === 0
-				? `片段内未发现镜头边界 (${usedEngine})`
-				: `已分成 ${createdIds.length + 1} 个镜头 (${usedEngine})`;
+				? `No shot boundaries found in the clip (${usedEngine})`
+				: `Split into ${createdIds.length + 1} shots (${usedEngine})`;
 		useCloudTaskStore.getState().completeTask({ id: taskId, message, output });
 		if (createdIds.length === 0) {
 			registerCloudTaskRuntimeActions({
@@ -349,7 +353,7 @@ export async function runTimelineSmartShotSplit({
 							task.id === currentTaskId && task.status === "completed"
 								? {
 										...task,
-										message: "镜头分割结果已撤销",
+										message: "Shot split result undone",
 										output: {
 											...task.output,
 											engine,
@@ -365,7 +369,7 @@ export async function runTimelineSmartShotSplit({
 						taskId: currentTaskId,
 						actions: { open: openSource, retry },
 					});
-					toast.success("已撤销镜头分割");
+					toast.success("Shot split undone");
 				},
 			},
 		});
@@ -379,7 +383,8 @@ export async function runTimelineSmartShotSplit({
 			if (toastId !== undefined) toast.dismiss(toastId);
 			return;
 		}
-		const message = error instanceof Error ? error.message : "智能镜头分割失败";
+		const message =
+			error instanceof Error ? error.message : "Smart shot split failed";
 		if (taskId)
 			useCloudTaskStore.getState().failTask({ id: taskId, error: message });
 		toast.error(message, { id: toastId });
@@ -397,10 +402,16 @@ function TimelineElementComponent({
 	onElementClick,
 }: TimelineElementProps) {
 	const { locale, t } = useTranslation();
-	const displayName = localizeTimelineElementName({
+	const localizedName = localizeTimelineElementName({
 		name: element.name,
 		locale,
 	});
+	// Text, captions and media clips are named by the user or their file.
+	const displayName = ["media", "text", "markdown", "captions"].includes(
+		element.type
+	)
+		? localizedName
+		: presetName({ name: localizedName, locale });
 	const {
 		mediaItems,
 		loading: mediaItemsLoading,
@@ -532,7 +543,7 @@ function TimelineElementComponent({
 		element.type === "media"
 			? (element.speedKeyframes?.length ?? 0) > 0
 				? locale === "zh"
-					? "曲线"
+					? "Curves"
 					: "Curve"
 				: (element.playbackRate ?? 1) !== 1
 					? `${(element.playbackRate ?? 1).toFixed(2).replace(/\.?0+$/, "")}x`

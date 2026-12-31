@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20574,
-			"checksumSha256": "e32fb7ef42e822fdb0b041f23b6595845cd368ed46ad3e511a31d787e84af10a",
+			"byteSize": 17228,
+			"checksumSha256": "1bf03587b0f9e0aa6f433184b738618d20a226167c6615547957498a6d1e9284",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-guofeng/outline@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2313,
-			"checksumSha256": "eeccb3e400bd6bdde831140a49e1bda13e6e7416784e43e7de50128abdea99cb",
+			"byteSize": 2349,
+			"checksumSha256": "f4abd53b3595ecc25c92d002a41093cf9099fddefc0b159f882ad7d7ef2cb2a8",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -51,25 +51,25 @@
 		},
 		"definition": {
 			"id": "guofeng-outline",
-			"name": "国风描边",
+			"name": "Chinese styleOutline",
 			"category": "guofeng",
 			"groupId": "fancy",
 			"variantId": "outline",
-			"content": "国风",
+			"content": "Chinese style",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"guofeng",
-				"国风",
+				"Chinese style",
 				"outline",
+				"Outline",
 				"描边",
 				"轮廓",
 				"stroke",
 				"guofeng-outline",
-				"国风描边",
+				"Chinese styleOutline",
 				"fancy"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-guofeng-outline",
 				"packageId": "text-fancy-guofeng",
@@ -97,8 +97,8 @@
 		"template": {
 			"id": "guofeng-outline",
 			"type": "text",
-			"name": "国风描边",
-			"content": "国风",
+			"name": "Chinese styleOutline",
+			"content": "Chinese style",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fee2e2",

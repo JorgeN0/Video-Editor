@@ -18,7 +18,7 @@ const layer = createCoverText({
 });
 const result = {
 	count: 2,
-	categories: [{ id: "glow", label: "光效", count: 1 }],
+	categories: [{ id: "glow", label: "Light effects", count: 1 }],
 	categoryGroups: [],
 	packageCount: 2,
 	invalidPackageCount: 0,
@@ -111,12 +111,12 @@ describe("cover text style library", () => {
 				onError={vi.fn()}
 			/>
 		);
-		fireEvent.click(screen.getByRole("button", { name: "花字实验室" }));
+		fireEvent.click(screen.getByRole("button", { name: "Styled Text Lab" }));
 		expect(useJianyingTextStyleLab).toHaveBeenLastCalledWith({ enabled: true });
-		expect(screen.getByText("1 / 2 可应用花字")).toBeDefined();
+		expect(screen.getByText("1 / 2 Applicable styled text")).toBeDefined();
 		expect(screen.queryByText("Native only")).toBeNull();
 		fireEvent.click(
-			screen.getByRole("button", { name: "静态近似 · Local glow" })
+			screen.getByRole("button", { name: "Static approximation · Local glow" })
 		);
 		expect(onChange.mock.lastCall?.[0].textStyle).toMatchObject({
 			glowEnabled: true,
@@ -158,7 +158,7 @@ describe("cover text style library", () => {
 				onError={vi.fn()}
 			/>
 		);
-		fireEvent.click(screen.getByRole("button", { name: "花字实验室" }));
+		fireEvent.click(screen.getByRole("button", { name: "Styled Text Lab" }));
 		fireEvent.click(screen.getByTestId("cover-word-art-unsupported"));
 		expect(onChange).toHaveBeenCalledWith(
 			expect.objectContaining({
@@ -180,12 +180,12 @@ describe("cover text style library", () => {
 		);
 		fireEvent.click(screen.getByTestId("cover-preset-highlight"));
 		expect(onChange).not.toHaveBeenCalled();
-		expect(screen.getByText("未选中文字")).toBeDefined();
+		expect(screen.getByText("No text selected")).toBeDefined();
 	});
 	it("reports unavailable desktop lab without substituting fake cards", () => {
 		vi.mocked(useJianyingTextStyleLab).mockReturnValue({
 			checking: false,
-			error: "花字实验室仅在 Offcut 桌面版中可用",
+			error: "Styled Text Lab is available only in Offcut desktop",
 			result: { ...result, styles: [], count: 0 },
 			refresh: vi.fn(),
 		});
@@ -198,8 +198,8 @@ describe("cover text style library", () => {
 				onError={vi.fn()}
 			/>
 		);
-		fireEvent.click(screen.getByRole("button", { name: "花字实验室" }));
-		expect(screen.getByRole("status").textContent).toContain("桌面版");
+		fireEvent.click(screen.getByRole("button", { name: "Styled Text Lab" }));
+		expect(screen.getByRole("status").textContent).toContain("Offcut desktop");
 		expect(screen.queryAllByTestId(/^cover-preset-/)).toHaveLength(0);
 	});
 });

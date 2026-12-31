@@ -164,7 +164,7 @@ describe("cover native word-art paint", () => {
 			value: undefined,
 		});
 		await expect(paintCoverTextLayer({ ctx, canvas, layer })).rejects.toThrow(
-			"桌面版"
+			"Offcut desktop app"
 		);
 		expect(mocks.flatPaint).not.toHaveBeenCalled();
 	});
@@ -240,6 +240,6 @@ describe("cover native word-art paint", () => {
 		inspect.mockResolvedValue({ fontId: fontAsset.assetId, covered: false });
 		await expect(
 			paintCoverTextLayer({ ctx, canvas, layer: { ...plain, fontAsset } })
-		).rejects.toThrow("字形");
+		).rejects.toThrow("missing glyphs");
 	});
 });

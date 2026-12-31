@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 7646,
-			"checksumSha256": "da39e9417f9c2dd8130c1852622806d21a24c165eaba2e66a1df33baeef7d414",
+			"byteSize": 8656,
+			"checksumSha256": "550663493c9b0571389b5566b0ee5e82a27048c0226a6faa16e57d6ef2d0f5ea",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-headline-template/chrome@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6538,
-			"checksumSha256": "54ca0aec162be64966604d3b1de4010377bbef763b87cd0edd030cf36b16b410",
+			"byteSize": 6605,
+			"checksumSha256": "ac5b3b16491813f3f5b63f3538c03ac82ba6e188d922d259058aa05bbcd13e4f",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,34 +50,35 @@
 		},
 		"definition": {
 			"id": "headline-template-chrome",
-			"name": "标题模板金属",
+			"name": "Title templatesMetal",
 			"category": "headline-template",
 			"groupId": "templates",
 			"variantId": "chrome",
-			"content": "结论先说",
+			"content": "Conclusion first",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"headline-template",
-				"标题模板",
-				"标题",
-				"三段式标题",
-				"核心观点",
-				"爆点标题",
-				"结论先说",
+				"Title templates",
+				"Title",
+				"Three-part title",
+				"Core idea",
+				"Viral title",
+				"Conclusion first",
 				"headline",
+				"标题模板",
 				"结构",
 				"开头",
 				"chrome",
+				"Metal",
 				"金属",
 				"银色",
 				"质感",
 				"metal",
 				"headline-template-chrome",
-				"标题模板金属",
+				"Title templatesMetal",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-headline-template-chrome",
 				"packageId": "text-templates-headline-template",
@@ -108,8 +109,8 @@
 		"template": {
 			"id": "headline-template-chrome",
 			"type": "text",
-			"name": "标题模板金属",
-			"content": "结论先说",
+			"name": "Title templatesMetal",
+			"content": "Conclusion first",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#e2e8f0",
@@ -153,34 +154,34 @@
 		},
 		"templatePack": {
 			"id": "pack-headline-template-chrome",
-			"name": "标题模板金属 pack",
+			"name": "Title templatesMetal pack",
 			"category": "headline-template",
 			"copySlots": [
 				{
-					"defaultContent": "本期重点",
+					"defaultContent": "Key points today",
 					"elementIndex": 0,
 					"id": "kicker",
-					"label": "眉标题"
+					"label": "Eyebrow heading"
 				},
 				{
-					"defaultContent": "结论先说",
+					"defaultContent": "Conclusion first",
 					"elementIndex": 1,
 					"id": "headline",
-					"label": "主标题"
+					"label": "Main title"
 				},
 				{
-					"defaultContent": "三句话讲清楚",
+					"defaultContent": "Explained in three lines",
 					"elementIndex": 2,
 					"id": "subhead",
-					"label": "副标题"
+					"label": "Subtitle"
 				}
 			],
 			"elements": [
 				{
 					"id": "headline-template-chrome",
 					"type": "text",
-					"name": "标题模板金属 Kicker",
-					"content": "本期重点",
+					"name": "Title templatesMetal Kicker",
+					"content": "Key points today",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "#020617",
@@ -225,8 +226,8 @@
 				{
 					"id": "headline-template-chrome",
 					"type": "text",
-					"name": "标题模板金属 Headline",
-					"content": "结论先说",
+					"name": "Title templatesMetal Headline",
+					"content": "Conclusion first",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#e2e8f0",
@@ -271,8 +272,8 @@
 				{
 					"id": "headline-template-chrome",
 					"type": "text",
-					"name": "标题模板金属 Subhead",
-					"content": "三句话讲清楚",
+					"name": "Title templatesMetal Subhead",
+					"content": "Explained in three lines",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#e2e8f0",

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15912,
-			"checksumSha256": "c6fabf9e802c2ef53187ba4a0b565fe2299a6cbbec7b89d0b02a059e9ed244c6",
+			"byteSize": 14058,
+			"checksumSha256": "8ebe6270040a7369ab1f86fb14fd21f35a24700e2599f2f21031398fe5ae51e5",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-recent/glass@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2281,
-			"checksumSha256": "0ed6e528cb37a1916b4f9cef2f86a906c21191bb5c74ba261aaaaf8ec7390ae5",
+			"byteSize": 2230,
+			"checksumSha256": "09209c86ee402a3d1c453a3c2082b4e107843b425419b7338af832560f383633",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "recent-glass",
-			"name": "最近使用玻璃",
+			"name": "RecentGlass",
 			"category": "recent",
 			"groupId": "mine",
 			"variantId": "glass",
-			"content": "最近",
+			"content": "Recent",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"recent",
-				"最近使用",
-				"最近",
+				"Recent",
 				"glass",
+				"Glass",
 				"玻璃",
 				"透明",
 				"冰感",
 				"recent-glass",
-				"最近使用玻璃",
+				"RecentGlass",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-recent-glass",
 				"packageId": "text-mine-recent",
@@ -93,8 +92,8 @@
 		"template": {
 			"id": "recent-glass",
 			"type": "text",
-			"name": "最近使用玻璃",
-			"content": "最近",
+			"name": "RecentGlass",
+			"content": "Recent",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#cffafe",

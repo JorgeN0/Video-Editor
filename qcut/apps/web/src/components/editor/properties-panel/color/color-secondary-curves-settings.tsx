@@ -41,43 +41,43 @@ interface SecondaryCurveDefinition {
 const CURVE_DEFINITIONS: SecondaryCurveDefinition[] = [
 	{
 		name: "hueVsSaturation",
-		label: "色相对饱和度",
+		label: "Hue vs saturation",
 		input: "hue",
 		background: "hue-saturation",
 	},
 	{
 		name: "hueVsHue",
-		label: "色相对色相",
+		label: "Hue vs hue",
 		input: "hue",
 		background: "hue-hue",
 	},
 	{
 		name: "hueVsLuminance",
-		label: "色相对明度",
+		label: "Hue vs lightness",
 		input: "hue",
 		background: "hue-luminance",
 	},
 	{
 		name: "luminanceVsSaturation",
-		label: "明度对饱和度",
+		label: "Lightness vs saturation",
 		input: "luminance",
 		background: "luminance-saturation",
 	},
 	{
 		name: "saturationVsSaturation",
-		label: "饱和度对饱和度",
+		label: "Saturation vs saturation",
 		input: "saturation",
 		background: "saturation-saturation",
 	},
 ];
 
 const HUE_ANCHORS = [
-	{ label: "红", value: 0, color: "#ef4444" },
-	{ label: "黄", value: 60 / 360, color: "#facc15" },
-	{ label: "绿", value: 120 / 360, color: "#22c55e" },
-	{ label: "青", value: 180 / 360, color: "#22d3ee" },
-	{ label: "蓝", value: 240 / 360, color: "#3b82f6" },
-	{ label: "紫", value: 285 / 360, color: "#8b5cf6" },
+	{ label: "Red", value: 0, color: "#ef4444" },
+	{ label: "Yellow", value: 60 / 360, color: "#facc15" },
+	{ label: "Green", value: 120 / 360, color: "#22c55e" },
+	{ label: "Cyan", value: 180 / 360, color: "#22d3ee" },
+	{ label: "Blue", value: 240 / 360, color: "#3b82f6" },
+	{ label: "Purple", value: 285 / 360, color: "#8b5cf6" },
 ];
 
 const ANCHOR_GUARD_DISTANCE = 18 / 360;
@@ -210,7 +210,7 @@ export function ColorSecondaryCurvesSettings({
 	}: {
 		definition: SecondaryCurveDefinition;
 	}) => {
-		toast.message("请在预览画面中点击取色");
+		toast.message("Click in the preview to pick a color");
 		const color = await requestPreviewColor();
 		if (!color) return;
 		addAnchor({
@@ -220,7 +220,7 @@ export function ColorSecondaryCurvesSettings({
 	};
 	return (
 		<ColorModuleSection
-			title="辅助曲线"
+			title="Secondary curves"
 			enabled={settings.secondaryCurves.enabled}
 			onEnabledChange={(enabled) =>
 				onSettingsChange({

@@ -592,7 +592,8 @@ export function TextProperties({
 		if (!api) {
 			setJianyingRuntimeStatus({
 				state: "runtime-missing",
-				message: "剪映原版动态花字渲染服务不可用。",
+				message:
+					"The original JianYing animated styled text rendering service is unavailable.",
 				platform: window.electronAPI?.platform ?? "web",
 				bridgeReady: false,
 				runtimeReady: false,
@@ -836,18 +837,18 @@ export function TextProperties({
 							<div className="min-w-0 flex-1">
 								<div className="font-medium text-foreground">
 									{element.jianyingTextStyle.packageKind === "ScriptInfoSticker"
-										? "剪映原版脚本花字"
-										: "剪映原版动态花字"}
+										? "Original JianYing scripted styled text"
+										: "Original JianYing animated styled text"}
 								</div>
 								<div className="mt-0.5 text-muted-foreground">
 									{jianyingRuntimeStatus === "checking"
-										? "正在检查本机资源"
+										? "Checking local resources"
 										: jianyingRuntimeStatus?.message}
 								</div>
 							</div>
 							<button
 								type="button"
-								aria-label="移除剪映原版花字"
+								aria-label="Remove original JianYing styled text"
 								className="flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
 								onClick={() => update({ jianyingTextStyle: undefined })}
 								onKeyDown={(event) => {
@@ -855,7 +856,7 @@ export function TextProperties({
 								}}
 							>
 								<Unlink aria-hidden="true" className="size-3.5">
-									<title>移除剪映原版花字</title>
+									<title>Remove original JianYing styled text</title>
 								</Unlink>
 							</button>
 						</div>

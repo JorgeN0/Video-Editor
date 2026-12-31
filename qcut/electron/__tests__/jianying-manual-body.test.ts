@@ -123,7 +123,7 @@ describe("Jianying manual body", () => {
 					stretch: { intensity: 20, upper: 0.3, bottom: 0.4 },
 				}),
 			})
-		).toThrow("上下线距离过小");
+		).toThrow("are too close together");
 		expect(() =>
 			parseJianyingPortraitRenderRequest({
 				request: request({

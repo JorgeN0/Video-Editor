@@ -212,7 +212,8 @@ async function inspectRuntime(): Promise<JianyingFilterLocalRuntimeInspection> {
 		return {
 			status: status({
 				state: "unsupported-platform",
-				message: "剪映人像滤镜本机适配器目前只支持 macOS。",
+				message:
+					"The local JianYing portrait filter adapter currently supports only macOS.",
 				bridgeReady: false,
 				runtimeReady: false,
 				modelReady: false,
@@ -230,7 +231,8 @@ async function inspectRuntime(): Promise<JianyingFilterLocalRuntimeInspection> {
 		return {
 			status: status({
 				state: "bridge-missing",
-				message: "Offcut 剪映人像滤镜本机桥未安装或构建失败。",
+				message:
+					"Offcut's local JianYing portrait filter bridge is not installed or failed to build.",
 				bridgeReady: false,
 				runtimeReady: false,
 				modelReady: false,
@@ -264,7 +266,8 @@ async function inspectRuntime(): Promise<JianyingFilterLocalRuntimeInspection> {
 		return {
 			status: status({
 				state: "runtime-incompatible",
-				message: "未找到已验证 ABI 的本机剪映 libcccreator 运行时。",
+				message:
+					"No local JianYing libcccreator runtime with a verified ABI was found.",
 				bridgeReady: true,
 				runtimeReady: false,
 				modelReady: false,
@@ -291,7 +294,8 @@ async function inspectRuntime(): Promise<JianyingFilterLocalRuntimeInspection> {
 		return {
 			status: status({
 				state: "model-missing",
-				message: "未找到剪映本机人像与皮肤分割模型目录。",
+				message:
+					"The local JianYing portrait and skin segmentation model folder was not found.",
 				bridgeReady: true,
 				runtimeReady: true,
 				modelReady: false,
@@ -308,7 +312,8 @@ async function inspectRuntime(): Promise<JianyingFilterLocalRuntimeInspection> {
 	return {
 		status: status({
 			state: "ready",
-			message: "剪映原版人像皮肤分割本机渲染已就绪。",
+			message:
+				"Original JianYing portrait skin segmentation rendering on this PC is ready.",
 			bridgeReady: true,
 			runtimeReady: true,
 			modelReady: true,

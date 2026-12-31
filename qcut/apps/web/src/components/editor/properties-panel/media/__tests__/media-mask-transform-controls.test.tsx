@@ -45,13 +45,13 @@ describe("MediaMaskTransformControls", () => {
 		});
 		renderControls({ mask });
 
-		expect(screen.getByLabelText("X 位置数值")).toHaveValue(0);
-		expect(screen.getByLabelText("Y 位置数值")).toHaveValue(0);
-		expect(screen.getByLabelText("旋转数值")).toBeVisible();
-		expect(screen.getByLabelText("宽度数值")).toBeVisible();
-		expect(screen.getByLabelText("高度数值")).toBeVisible();
-		expect(screen.getByRole("slider", { name: "羽化" })).toBeVisible();
-		expect(screen.getByRole("slider", { name: "圆角" })).toBeVisible();
+		expect(screen.getByLabelText("X position value")).toHaveValue(0);
+		expect(screen.getByLabelText("Y position value")).toHaveValue(0);
+		expect(screen.getByLabelText("Rotation value")).toBeVisible();
+		expect(screen.getByLabelText("Width value")).toBeVisible();
+		expect(screen.getByLabelText("Height value")).toBeVisible();
+		expect(screen.getByRole("slider", { name: "Feather" })).toBeVisible();
+		expect(screen.getByRole("slider", { name: "Corner radius" })).toBeVisible();
 	});
 
 	it("uses the reduced position, rotation, and feather set for linear masks", () => {
@@ -62,13 +62,13 @@ describe("MediaMaskTransformControls", () => {
 		});
 		renderControls({ mask });
 
-		expect(screen.getByLabelText("X 位置数值")).toBeVisible();
-		expect(screen.getByLabelText("旋转数值")).toBeVisible();
-		expect(screen.getByRole("slider", { name: "羽化" })).toBeVisible();
-		expect(screen.queryByLabelText("宽度数值")).not.toBeInTheDocument();
-		expect(screen.queryByLabelText("高度数值")).not.toBeInTheDocument();
+		expect(screen.getByLabelText("X position value")).toBeVisible();
+		expect(screen.getByLabelText("Rotation value")).toBeVisible();
+		expect(screen.getByRole("slider", { name: "Feather" })).toBeVisible();
+		expect(screen.queryByLabelText("Width value")).not.toBeInTheDocument();
+		expect(screen.queryByLabelText("Height value")).not.toBeInTheDocument();
 		expect(
-			screen.queryByRole("slider", { name: "圆角" })
+			screen.queryByRole("slider", { name: "Corner radius" })
 		).not.toBeInTheDocument();
 	});
 
@@ -82,10 +82,10 @@ describe("MediaMaskTransformControls", () => {
 		const onSizeChange = vi.fn();
 		renderControls({ mask, onNumericChange, onSizeChange });
 
-		fireEvent.change(screen.getByLabelText("X 位置数值"), {
+		fireEvent.change(screen.getByLabelText("X position value"), {
 			target: { value: "25" },
 		});
-		fireEvent.change(screen.getByLabelText("宽度数值"), {
+		fireEvent.change(screen.getByLabelText("Width value"), {
 			target: { value: "120" },
 		});
 
@@ -106,7 +106,7 @@ describe("MediaMaskTransformControls", () => {
 		});
 		const onNumericChange = vi.fn();
 		renderControls({ mask, onNumericChange });
-		const positionInput = screen.getByLabelText("X 位置数值");
+		const positionInput = screen.getByLabelText("X position value");
 
 		fireEvent.change(positionInput, { target: { value: "" } });
 

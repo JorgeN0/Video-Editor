@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 23254,
-			"checksumSha256": "0ca34a736e440abc55a499ffd9bad30e92eab840ee29694543256406149ae21b",
+			"byteSize": 22602,
+			"checksumSha256": "b7038a13b03fdbda9b386f807e742323b14fac1d7df305b964ceac9d41096951",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/glass@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2323,
-			"checksumSha256": "b0d96c3f19fa05434012370c19f74369430747d0fbecbc3493108dc9d5de0e3e",
+			"byteSize": 2303,
+			"checksumSha256": "0cf4b10f19d63070888eb13bd65e066d9fecb508bb7f8ec9dcd8bf43df431403",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "title-glass",
-			"name": "标题玻璃",
+			"name": "TitleGlass",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "glass",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"glass",
+				"Glass",
 				"玻璃",
 				"透明",
 				"冰感",
 				"title-glass",
-				"标题玻璃",
+				"TitleGlass",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-glass",
 				"packageId": "text-new-text-title",
@@ -94,8 +94,8 @@
 		"template": {
 			"id": "title-glass",
 			"type": "text",
-			"name": "标题玻璃",
-			"content": "标题",
+			"name": "TitleGlass",
+			"content": "Title",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#dbeafe",

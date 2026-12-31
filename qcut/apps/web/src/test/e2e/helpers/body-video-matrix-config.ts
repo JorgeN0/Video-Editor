@@ -10,7 +10,7 @@ export const BODY_VIDEO_MATRIX_CONTROLS = [
 	{ key: "body_adjust_SlimArm", id: "slim-arm", label: "瘦手臂" },
 	{ key: "body_adjust_OrthoShoulder", id: "ortho-shoulder", label: "直角肩" },
 	{ key: "body_adjust_WidenShoulderTest", id: "widen-shoulder", label: "宽肩" },
-	{ key: "body_adjust_SlimBody", id: "slim-body", label: "瘦身" },
+	{ key: "body_adjust_SlimBody", id: "slim-body", label: "Slim body" },
 	{ key: "body_adjust_SlimWaist", id: "slim-waist", label: "瘦腰" },
 	{ key: "body_adjust_StretchLeg", id: "stretch-leg", label: "长腿" },
 	{ key: "body_adjust_SlimBreast", id: "slim-breast", label: "胸型" },
@@ -18,9 +18,9 @@ export const BODY_VIDEO_MATRIX_CONTROLS = [
 ] as const;
 
 export const BODY_VIDEO_MATRIX_MANUAL_LABELS = {
-	stretch: "拉长",
-	slim: "瘦身瘦腿",
-	zoom: "放大缩小",
+	stretch: "Lengthen",
+	slim: "Slim body and legs",
+	zoom: "Pulse scale",
 } as const;
 
 export interface BodyVideoMatrixCase {

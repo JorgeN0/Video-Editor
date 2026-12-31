@@ -82,9 +82,9 @@ const cases: MatrixCase[] = [
 	},
 ];
 const groupLabels = {
-	skin: "皮肤管理",
-	"face-shape": "脸型",
-	features: "五官精修",
+	skin: "Skin care",
+	"face-shape": "Face shape",
+	features: "Facial features",
 };
 const categoryLabels: Record<string, string> = {
 	common: "常用",
@@ -131,7 +131,10 @@ async function applyCase({
 		await swatch.click();
 		await expect(swatch).toHaveAttribute("aria-pressed", "true");
 		if (sample.clearSkinTone) {
-			const none = palette.getByRole("button", { name: "无肤色", exact: true });
+			const none = palette.getByRole("button", {
+				name: "No skin tone",
+				exact: true,
+			});
 			await none.click();
 			await expect(none).toHaveAttribute("aria-pressed", "true");
 		}
@@ -152,13 +155,15 @@ async function applyCase({
 			exact: true,
 		});
 		if (await category.count()) await category.click();
-		const input = section.getByLabel(`${control.titleZh}数值`, { exact: true });
+		const input = section.getByLabel(`${control.titleZh} value`, {
+			exact: true,
+		});
 		await input.fill(String(value));
 		await input.press("Tab");
 		await expect(input).toHaveValue(String(value));
 	}, Promise.resolve());
 	if (sample.lip) {
-		await openGroup({ controls, label: "美妆" });
+		await openGroup({ controls, label: "Makeup" });
 		const makeup = controls.getByTestId("portrait-section-makeup");
 		await makeup.getByRole("tab", { name: "口红", exact: true }).click();
 		await makeup.getByRole("button", { name: "柔和粉", exact: true }).click();
@@ -205,23 +210,27 @@ test("Beauty Lab real native matrix exports exact grayscale and isolated per-fea
 		await page.getByTestId("beauty-lab-open").click();
 		const lab = page.getByTestId("beauty-lab-dialog");
 		const controls = lab.getByTestId("beauty-lab-controls");
-		await expect(lab.getByRole("status", { name: "实验室状态" })).toContainText(
-			"原生运行时就绪"
+		await expect(lab.getByRole("status", { name: "Lab status" })).toContainText(
+			"Native runtime ready"
 		);
 		await cases.reduce(async (previous, sample) => {
 			await previous;
-			await lab.getByRole("button", { name: "清空对照", exact: true }).click();
-			await lab.getByLabel("实验室图片", { exact: true }).setInputFiles(source);
+			await lab
+				.getByRole("button", { name: "Clear comparison", exact: true })
+				.click();
+			await lab.getByLabel("Lab image", { exact: true }).setInputFiles(source);
 			await expect(
-				lab.getByRole("status", { name: "实验室状态" })
+				lab.getByRole("status", { name: "Lab status" })
 			).toContainText(path.basename(source));
 			await applyCase({ controls, sample });
 			await expect(
-				lab.getByRole("img", { name: "原生结果", exact: true })
+				lab.getByRole("img", { name: "Native result", exact: true })
 			).toHaveCount(0);
-			await lab.getByRole("button", { name: "原生处理", exact: true }).click();
+			await lab
+				.getByRole("button", { name: "Native processing", exact: true })
+				.click();
 			await expect(
-				lab.getByRole("img", { name: "原生结果", exact: true })
+				lab.getByRole("img", { name: "Native result", exact: true })
 			).toBeVisible({ timeout: 60_000 });
 			const zip = await saveBeautyLabComparison({
 				app,

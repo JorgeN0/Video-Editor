@@ -10,9 +10,9 @@ import type { TProject } from "@/types/project";
  * folder on disk. The project record itself is copied by the project store.
  */
 
-const COPY_SUFFIX = "（副本）";
+const COPY_SUFFIX = " (copy)";
 
-/** "原名（副本）", then "原名（副本 2）" and so on when that name is taken. */
+/** "Name (copy)", then "Name (copy 2)" and so on when that name is taken. */
 export function duplicateProjectName({
 	name,
 	existingNames,
@@ -20,12 +20,12 @@ export function duplicateProjectName({
 	name: string;
 	existingNames: readonly string[];
 }): string {
-	const base = name.replace(/（副本(?: \d+)?）$/u, "");
+	const base = name.replace(/(?:（副本(?: \d+)?）| \(copy(?: \d+)?\))$/u, "");
 	const taken = new Set(existingNames);
 	const first = `${base}${COPY_SUFFIX}`;
 	if (!taken.has(first)) return first;
 	for (let index = 2; ; index += 1) {
-		const candidate = `${base}（副本 ${index}）`;
+		const candidate = `${base} (copy ${index})`;
 		if (!taken.has(candidate)) return candidate;
 	}
 }

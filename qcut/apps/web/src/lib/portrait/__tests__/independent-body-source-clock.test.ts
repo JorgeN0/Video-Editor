@@ -157,7 +157,7 @@ describe("CoreML source clock transport", () => {
 				adjustments,
 				createDecoder: () => decoder,
 			})
-		).rejects.toThrow("时间戳");
+		).rejects.toThrow("frame timestamps");
 		expect(requests).toEqual([]);
 		expect(decoder.dispose).toHaveBeenCalledOnce();
 	});

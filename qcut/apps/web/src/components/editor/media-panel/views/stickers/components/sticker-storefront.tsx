@@ -1,5 +1,8 @@
 "use client";
 
+import { MOTION_STICKERS } from "@/lib/stickers/sticker-motion-packs";
+import { findStickerCatalogItem } from "@/lib/stickers/sticker-catalog";
+import { useTranslation } from "@/lib/i18n";
 import {
 	Check,
 	CloudDownload,
@@ -72,6 +75,7 @@ export function StickerStorefront({
 		(state) => state.operationsByPackId
 	);
 	const { installPack, removePack } = useStickerPackManager();
+	const { locale } = useTranslation();
 	return (
 		<div className="h-full overflow-y-auto" data-testid="sticker-storefront">
 			<header className="flex items-center justify-between px-3 py-3">
@@ -80,9 +84,9 @@ export function StickerStorefront({
 						<title>Sticker store</title>
 					</Store>
 					<div className="min-w-0">
-						<h3 className="truncate text-xs font-semibold">贴纸商店</h3>
+						<h3 className="truncate text-xs font-semibold">Sticker store</h3>
 						<p className="text-[10px] text-muted-foreground">
-							{STICKER_STORE_PACKS.length} 个素材包
+							Asset packs: {STICKER_STORE_PACKS.length}
 						</p>
 					</div>
 				</div>
@@ -100,21 +104,22 @@ export function StickerStorefront({
 						operation?.status === "removing";
 					const progressPercent = Math.round((operation?.progress ?? 0) * 100);
 					const locked = !installed;
-					let actionLabel = "下载";
-					if (pack.builtIn) actionLabel = "内置";
+					let actionLabel = "Download";
+					if (pack.builtIn) actionLabel = "Built-in";
 					if (installed && !updateAvailable && !pack.builtIn) {
-						actionLabel = "移除";
+						actionLabel = "Remove";
 					}
-					if (updateAvailable) actionLabel = "更新";
+					if (updateAvailable) actionLabel = "Update";
 					if (operation?.status === "installing") {
-						actionLabel = `下载 ${progressPercent}%`;
+						actionLabel = `Downloading ${progressPercent}%`;
 					}
 					if (operation?.status === "removing") {
-						actionLabel = `移除 ${progressPercent}%`;
+						actionLabel = `Removing ${progressPercent}%`;
 					}
-					if (operation?.status === "failed") actionLabel = "重试";
+					if (operation?.status === "failed") actionLabel = "Retry";
+					const packName = locale === "zh" ? pack.localizedName : pack.name;
 					const handleLockedSelect = () => {
-						toast.info(`请先添加 ${pack.localizedName}`);
+						toast.info(`Add ${packName} first`);
 					};
 					return (
 						<section
@@ -130,14 +135,14 @@ export function StickerStorefront({
 									<div className="min-w-0">
 										<div className="flex items-center gap-1">
 											<h4 className="truncate text-[11px] font-medium">
-												{pack.localizedName}
+												{packName}
 											</h4>
 										</div>
 										<p className="mt-0.5 line-clamp-2 text-[9px] leading-3 text-muted-foreground">
 											{pack.description}
 										</p>
 										<p className="mt-1 text-[9px] tabular-nums text-muted-foreground">
-											{pack.items.length} 个 · v{pack.version}
+											Items: {pack.items.length} · v{pack.version}
 											{installedRecord?.cachedBytes
 												? ` · ${formatByteSize({ bytes: installedRecord.cachedBytes })}`
 												: ""}
@@ -153,10 +158,9 @@ export function StickerStorefront({
 									onClick={() => {
 										if (installed && !updateAvailable) {
 											void removePack({ pack }).then((removed) => {
-												if (removed)
-													toast.success(`已移除 ${pack.localizedName}`);
+												if (removed) toast.success(`Removed ${packName}`);
 												if (!removed)
-													toast.error(`移除 ${pack.localizedName} 失败`);
+													toast.error(`Failed to remove ${packName}`);
 											});
 											return;
 										}
@@ -164,12 +168,12 @@ export function StickerStorefront({
 											if (installedSuccessfully) {
 												toast.success(
 													updateAvailable
-														? `已更新 ${pack.localizedName}`
-														: `已下载 ${pack.localizedName}`
+														? `Updated ${packName}`
+														: `Downloaded ${packName}`
 												);
 												return;
 											}
-											toast.error(`下载 ${pack.localizedName} 失败`);
+											toast.error(`Failed to download ${packName}`);
 										});
 									}}
 									onKeyDown={(event) => {
@@ -212,7 +216,13 @@ export function StickerStorefront({
 										icon={sticker.icon}
 										isLocked={locked}
 										layout="catalog"
-										name={sticker.name}
+										name={
+											(locale === "zh"
+												? sticker.name
+												: (findStickerCatalogItem(sticker)?.name ??
+													MOTION_STICKERS.find(({ id }) => id === sticker.id)
+														?.name)) ?? sticker.name
+										}
 										onDownload={onDownload}
 										onLockedSelect={handleLockedSelect}
 										onSelect={onSelect}

@@ -45,10 +45,14 @@ export function blendJianyingLocalPortrait({
 	maskData?: Uint8ClampedArray;
 }): ImageData {
 	if (rendered.length !== source.data.length) {
-		throw new Error("剪映本机人像滤镜返回了错误的像素数量");
+		throw new Error(
+			"The local JianYing portrait filter returned the wrong number of pixels"
+		);
 	}
 	if (maskData && maskData.length !== source.data.length) {
-		throw new Error("调色蒙版像素数量与画面不一致");
+		throw new Error(
+			"The color grading mask pixel count does not match the frame"
+		);
 	}
 	const output = new ImageData(
 		new Uint8ClampedArray(source.data),
@@ -110,7 +114,9 @@ export async function renderJianyingLocalPortraitPreview({
 			result.width !== source.width ||
 			result.height !== source.height
 		) {
-			throw new Error("剪映本机人像滤镜返回了不匹配的画面");
+			throw new Error(
+				"The local JianYing portrait filter returned a mismatched frame"
+			);
 		}
 		return blendJianyingLocalPortrait({
 			source,
@@ -120,7 +126,7 @@ export async function renderJianyingLocalPortraitPreview({
 		});
 	} catch (cause) {
 		const detail = cause instanceof Error ? cause.message : String(cause);
-		if (!detail.includes("正在处理另一帧")) {
+		if (!detail.includes("processing another frame")) {
 			reportColorDegradation({
 				reason: "jianying-local-portrait-fallback",
 				detail,

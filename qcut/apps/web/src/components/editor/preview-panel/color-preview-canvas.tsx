@@ -1,3 +1,5 @@
+import { presetName } from "@/lib/i18n/preset-name";
+import { useLocaleStore } from "@/stores/locale-store";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import type {
@@ -163,17 +165,23 @@ export function ColorPreviewCanvas({
 	useEffect(() => {
 		return subscribeColorDegradation(({ detail, reason }) => {
 			if (reason === "qcut-independent-filter-unavailable") {
-				toast.error("Offcut Metal 渲染失败，预览未更新", {
-					description: detail,
-					id: reason,
-				});
+				toast.error(
+					"Offcut Metal rendering failed. The preview was not updated",
+					{
+						description: detail,
+						id: reason,
+					}
+				);
 				return;
 			}
 			if (reason === FILTER_CUBE_MISSING) {
-				toast.error("滤镜的 3D LUT 数据缺失，该滤镜未绘制", {
-					description: detail,
-					id: reason,
-				});
+				toast.error(
+					"The filter's 3D LUT data is missing, so the filter was not drawn",
+					{
+						description: detail,
+						id: reason,
+					}
+				);
 				return;
 			}
 			const localPortraitFallback =
@@ -183,12 +191,12 @@ export function ColorPreviewCanvas({
 				reason === "jianying-portrait-adjustment-fallback";
 			toast.warning(
 				portraitAdjustmentFallback
-					? "本机剪映美颜美体运行时不可用，已显示原始画面"
+					? "The local JianYing face retouch and body shaping runtime is unavailable. Showing the original"
 					: localPortraitFallback
-						? "本机剪映人像运行时不可用，已使用近似肤色蒙版"
+						? "The local JianYing portrait runtime is unavailable. Using an approximate skin tone mask"
 						: localEffectFallback
-							? "本机剪映滤镜运行时不可用，已使用结构近似效果"
-							: "调色预览已降级为近似效果（画面源受跨域限制）",
+							? "The local JianYing filter runtime is unavailable. Using a structural approximation"
+							: "Color grading preview reduced to an approximation (the source is restricted by cross-origin rules)",
 				{
 					description: detail,
 					id: portraitAdjustmentFallback
@@ -393,11 +401,17 @@ export function ColorPreviewCanvas({
 							if (frameSignal.aborted) throw error;
 							portraitStatus = "fallback";
 							// No native fallback: say why, then show the original frame.
-							toast.error("自研美颜处理失败，已显示原始画面", {
-								description:
-									error instanceof Error ? error.message : String(error),
-								id: "qcut-independent-portrait-failed",
-							});
+							toast.error(
+								"Offcut face retouch processing failed. Showing the original",
+								{
+									description: presetName({
+										name:
+											error instanceof Error ? error.message : String(error),
+										locale: useLocaleStore.getState().locale,
+									}),
+									id: "qcut-independent-portrait-failed",
+								}
+							);
 							await drawStack(undefined);
 						} finally {
 							clearTimeout(pendingTimer);
@@ -577,7 +591,7 @@ export function ColorPreviewCanvas({
 					className="pointer-events-none absolute left-2 top-2 z-10 rounded bg-black/65 px-2 py-1 text-[11px] text-white"
 					data-testid="independent-portrait-pending"
 				>
-					自研美颜处理中…
+					Offcut face retouch processing…
 				</div>
 			) : null}
 		</>

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16718,
-			"checksumSha256": "4533d53269688c172f4022b257151b15be6e99602c4511f359dca39a0d7c796c",
+			"byteSize": 15046,
+			"checksumSha256": "5efc54d9d22f9835fdaa687314fc1f40157a65800afe905bc29e1e5b43932cbc",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/plain@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2253,
-			"checksumSha256": "df328fbcd50e2ead5438a46601db73dcb014f1be3eb9dd61f22ab13e738e9600",
+			"byteSize": 2204,
+			"checksumSha256": "428bc7854a122f716335e9fb9e08578b4c4c21dfa7eddd658ff4745b06a6be95",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "downloaded-plain",
-			"name": "已下载基础",
+			"name": "Basic",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "plain",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "clean-white",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"plain",
+				"Basic",
 				"基础",
 				"干净",
 				"白色",
 				"clean",
 				"downloaded-plain",
-				"已下载基础",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-mine-downloaded-plain",
 				"packageId": "text-mine-downloaded",
@@ -91,8 +90,8 @@
 		"template": {
 			"id": "downloaded-plain",
 			"type": "text",
-			"name": "已下载基础",
-			"content": "已下载",
+			"name": "Basic",
+			"content": "Downloaded",
 			"fontSize": 64,
 			"fontFamily": "Arial",
 			"color": "#f0fdf4",

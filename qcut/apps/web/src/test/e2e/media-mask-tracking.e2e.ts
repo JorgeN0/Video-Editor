@@ -121,10 +121,10 @@ test.describe("Media mask tracking workflow", () => {
 		const properties = page.getByTestId("media-properties");
 		await properties
 			.getByTestId("media-properties-primary-tabs")
-			.getByRole("tab", { name: "调整", exact: true })
+			.getByRole("tab", { name: "Adjust", exact: true })
 			.click();
 		const colorPanel = properties.getByTestId("color-properties-panel");
-		await colorPanel.getByRole("tab", { name: "蒙版", exact: true }).click();
+		await colorPanel.getByRole("tab", { name: "Mask", exact: true }).click();
 		const maskEditor = colorPanel.getByTestId("media-mask-properties");
 		await maskEditor.getByRole("button", { name: "选择人物蒙版" }).click();
 		const trackingControls = maskEditor.getByTestId("mask-tracking-controls");
@@ -134,7 +134,9 @@ test.describe("Media mask tracking workflow", () => {
 			animations: "disabled",
 		});
 
-		await trackingControls.getByRole("button", { name: "双向跟踪" }).click();
+		await trackingControls
+			.getByRole("button", { name: "Track both directions" })
+			.click();
 		await expect(page.getByTestId("segmentation-panel-tab")).toHaveAttribute(
 			"aria-pressed",
 			"true"
@@ -152,7 +154,9 @@ test.describe("Media mask tracking workflow", () => {
 			animations: "disabled",
 		});
 
-		await trackingControls.getByRole("button", { name: "暂停跟踪" }).click();
+		await trackingControls
+			.getByRole("button", { name: "Pause tracking" })
+			.click();
 		await expect
 			.poll(() => trackingSnapshot({ page }))
 			.toMatchObject({ status: "paused" });
@@ -165,7 +169,9 @@ test.describe("Media mask tracking workflow", () => {
 			animations: "disabled",
 		});
 
-		await trackingControls.getByRole("button", { name: "继续跟踪" }).click();
+		await trackingControls
+			.getByRole("button", { name: "Resume tracking" })
+			.click();
 		await expect
 			.poll(async () => (await trackingSnapshot({ page })).status)
 			.toBe("processing");
@@ -179,7 +185,9 @@ test.describe("Media mask tracking workflow", () => {
 			animations: "disabled",
 		});
 
-		await trackingControls.getByRole("button", { name: "修正当前帧" }).click();
+		await trackingControls
+			.getByRole("button", { name: "Correct current frame" })
+			.click();
 		await expect
 			.poll(async () => (await trackingSnapshot({ page })).correctedFrameCount)
 			.toBeGreaterThan(0);
@@ -188,7 +196,9 @@ test.describe("Media mask tracking workflow", () => {
 			animations: "disabled",
 		});
 
-		await trackingControls.getByRole("button", { name: "重新分析" }).click();
+		await trackingControls
+			.getByRole("button", { name: "Analyze again" })
+			.click();
 		await expect
 			.poll(async () => (await trackingSnapshot({ page })).status)
 			.toBe("processing");
@@ -201,7 +211,9 @@ test.describe("Media mask tracking workflow", () => {
 			path: path.join(outputDirectory, "06-reanalysis-running.png"),
 			animations: "disabled",
 		});
-		await trackingControls.getByRole("button", { name: "暂停跟踪" }).click();
+		await trackingControls
+			.getByRole("button", { name: "Pause tracking" })
+			.click();
 		await expect
 			.poll(async () => (await trackingSnapshot({ page })).status)
 			.toBe("paused");

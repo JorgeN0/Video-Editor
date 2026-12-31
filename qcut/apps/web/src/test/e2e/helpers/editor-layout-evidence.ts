@@ -4,19 +4,19 @@ import { expect, type Page } from "@playwright/test";
 
 export const LAYOUT_PRESETS = [
 	{ key: "default", label: "默认布局", englishLabel: "Default" },
-	{ key: "audio", label: "音频创作", englishLabel: "Audio creation" },
+	{ key: "audio", label: "Audio creation", englishLabel: "Audio creation" },
 	{
 		key: "vertical-preview",
-		label: "竖屏创作（右）",
+		label: "Vertical preview (right)",
 		englishLabel: "Vertical preview (right)",
 	},
 	{
 		key: "vertical-preview-left",
-		label: "竖屏创作（左）",
+		label: "Vertical preview (left)",
 		englishLabel: "Vertical preview (left)",
 	},
-	{ key: "inspector", label: "属性调节优先", englishLabel: "Inspector" },
-	{ key: "media", label: "媒体素材优先", englishLabel: "Media" },
+	{ key: "inspector", label: "Inspector", englishLabel: "Inspector" },
+	{ key: "media", label: "Media", englishLabel: "Media" },
 ];
 
 export async function assertLayout({ page }: { page: Page }) {

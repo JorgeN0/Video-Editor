@@ -1329,7 +1329,7 @@ export function addClaudeAdjustmentElement({
 		element: {
 			...requestedElementId({ element }),
 			type: "adjustment",
-			name: adjustmentFields.name ?? "自定义调节",
+			name: adjustmentFields.name ?? "Custom adjustment",
 			startTime,
 			duration,
 			trimStart: 0,

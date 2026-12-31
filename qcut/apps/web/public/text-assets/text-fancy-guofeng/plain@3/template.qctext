@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20588,
-			"checksumSha256": "4ac2623d3e8adf3b722563d6f894ee5fe5535ab908503b1bc6d05ec01801e9d4",
+			"byteSize": 17198,
+			"checksumSha256": "07c7f22d8605125a69cf78e5efa487db336aac795b04b9d686a35b261ab835df",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-guofeng/plain@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2308,
-			"checksumSha256": "40cbbfa68015bb404a5058f227e5e54f5b270f8239a3ae0c97532475b8fd4258",
+			"byteSize": 2337,
+			"checksumSha256": "c5dd88671813ff45ff786decc2c7911790a006e11581094915ba832bc1e6d27f",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -51,26 +51,26 @@
 		},
 		"definition": {
 			"id": "guofeng-plain",
-			"name": "国风基础",
+			"name": "Chinese styleBasic",
 			"category": "guofeng",
 			"groupId": "fancy",
 			"variantId": "plain",
-			"content": "国风",
+			"content": "Chinese style",
 			"stylePresetId": "clean-white",
 			"keywords": [
 				"guofeng",
-				"国风",
+				"Chinese style",
 				"plain",
+				"Basic",
 				"基础",
 				"干净",
 				"白色",
 				"clean",
 				"guofeng-plain",
-				"国风基础",
+				"Chinese styleBasic",
 				"fancy"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-fancy-guofeng-plain",
 				"packageId": "text-fancy-guofeng",
@@ -98,8 +98,8 @@
 		"template": {
 			"id": "guofeng-plain",
 			"type": "text",
-			"name": "国风基础",
-			"content": "国风",
+			"name": "Chinese styleBasic",
+			"content": "Chinese style",
 			"fontSize": 64,
 			"fontFamily": "Arial",
 			"color": "#fef2f2",

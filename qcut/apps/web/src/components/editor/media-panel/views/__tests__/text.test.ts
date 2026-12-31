@@ -44,7 +44,7 @@ function createLegacyDesignerDefinition({
 		category,
 		groupId: "fancy",
 		variantId: "legacy",
-		content: "花字",
+		content: "Fancy text",
 		stylePresetId: "clean-white",
 		keywords: ["legacy", "designer"],
 		premium: false,
@@ -217,7 +217,11 @@ describe("text view layout", () => {
 
 		expect(
 			getTextTemplatePackCopyDefaults({ copySlots: pack.copySlots })
-		).toEqual(["本期重点", definition.content, "三句话讲清楚"]);
+		).toEqual([
+			"Key points today",
+			definition.content,
+			"Explained in three lines",
+		]);
 		expect(
 			applyTextTemplatePackCopyValues({
 				copyValues: ["开场提醒", "新标题", "新副标题"],
@@ -229,7 +233,7 @@ describe("text view layout", () => {
 	it("distributes multi-line pasted copy across template pack slots", () => {
 		expect(
 			applyTextTemplatePackCopyPaste({
-				currentValues: ["本期重点", "旧标题", "旧副标题"],
+				currentValues: ["Key points today", "旧标题", "旧副标题"],
 				pastedText: "开场提醒\n新标题\n新副标题",
 				startIndex: 0,
 			})
@@ -240,47 +244,47 @@ describe("text view layout", () => {
 
 		expect(
 			applyTextTemplatePackCopyPaste({
-				currentValues: ["本期重点", "旧标题", "旧副标题"],
+				currentValues: ["Key points today", "旧标题", "旧副标题"],
 				pastedText: "新标题\n新副标题\n多余行",
 				startIndex: 1,
 			})
 		).toEqual({
 			handled: true,
-			values: ["本期重点", "新标题", "新副标题"],
+			values: ["Key points today", "新标题", "新副标题"],
 		});
 	});
 
 	it("leaves single-line pasted copy to the native input behavior", () => {
 		expect(
 			applyTextTemplatePackCopyPaste({
-				currentValues: ["本期重点", "旧标题", "旧副标题"],
+				currentValues: ["Key points today", "旧标题", "旧副标题"],
 				pastedText: "只有一行",
 				startIndex: 0,
 			})
 		).toEqual({
 			handled: false,
-			values: ["本期重点", "旧标题", "旧副标题"],
+			values: ["Key points today", "旧标题", "旧副标题"],
 		});
 	});
 
 	it("applies explicit batch copy text across template pack slots", () => {
 		expect(
 			applyTextTemplatePackBatchCopyText({
-				currentValues: ["本期重点", "旧标题", "旧副标题"],
+				currentValues: ["Key points today", "旧标题", "旧副标题"],
 				text: "开场提醒\n新标题\n新副标题\n多余行",
 			})
 		).toEqual(["开场提醒", "新标题", "新副标题"]);
 
 		expect(
 			applyTextTemplatePackBatchCopyText({
-				currentValues: ["本期重点", "旧标题", "旧副标题"],
+				currentValues: ["Key points today", "旧标题", "旧副标题"],
 				text: "开场提醒\n\n新副标题",
 			})
 		).toEqual(["开场提醒", "", "新副标题"]);
 
 		expect(
 			applyTextTemplatePackBatchCopyText({
-				currentValues: ["本期重点", "旧标题", "旧副标题"],
+				currentValues: ["Key points today", "旧标题", "旧副标题"],
 				text: "新标题",
 			})
 		).toEqual(["新标题", "旧标题", "旧副标题"]);
@@ -383,13 +387,13 @@ describe("text view layout", () => {
 			getTextTemplatePackSlotPreviewLabels({
 				copySlots: pack.copySlots,
 			})
-		).toEqual(["眉标题", "主标题", "+1"]);
+		).toEqual(["Eyebrow heading", "Main title", "+1"]);
 		expect(
 			getTextTemplatePackSlotPreviewLabels({
 				copySlots: pack.copySlots,
 				maxVisible: 3,
 			})
-		).toEqual(["眉标题", "主标题", "副标题"]);
+		).toEqual(["Eyebrow heading", "Main title", "Subtitle"]);
 	});
 
 	it("labels generated fallback and designer-imported text assets distinctly", () => {
@@ -607,6 +611,4 @@ describe("text view layout", () => {
 			"设计师目标达成"
 		);
 	});
-
-
 });

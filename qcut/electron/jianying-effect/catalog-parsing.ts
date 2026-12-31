@@ -288,7 +288,7 @@ export function collectPanelCategories({
 		if (orphanIds.length > 0) {
 			result.push({
 				id: `${panel}-other`,
-				name: "其他",
+				name: "Other",
 				panel,
 				categoryIds: orphanIds,
 			});

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9040,
-			"checksumSha256": "792cc357d615becf23c6712fec635862218125fced36853ccf03de4be9d35dfc",
+			"byteSize": 8990,
+			"checksumSha256": "bdeaa5da82ee8cef32a778d2d515d5cd2797ad7319d23b93a9d2021aba38143e",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/candy@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6250,
-			"checksumSha256": "7e0454644ba19b6d6d4cc3a01c79f97daf58aef27d508a85fb021bb85ab1f1ff",
+			"byteSize": 6340,
+			"checksumSha256": "4027eb054a5f51a75f755c5d86764dcf4dcfb1dc27c5b0502bbfa223f8459e4e",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,33 +50,34 @@
 		},
 		"definition": {
 			"id": "split-template-candy",
-			"name": "分屏模板糖果",
+			"name": "Split screen templatesCandy",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "candy",
-			"content": "改版后",
+			"content": "After redesign",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"candy",
+				"Candy",
 				"糖果",
 				"甜美",
 				"粉色",
 				"split-template-candy",
-				"分屏模板糖果",
+				"Split screen templatesCandy",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-split-template-candy",
 				"packageId": "text-templates-split-template",
@@ -106,8 +107,8 @@
 		"template": {
 			"id": "split-template-candy",
 			"type": "text",
-			"name": "分屏模板糖果",
-			"content": "改版后",
+			"name": "Split screen templatesCandy",
+			"content": "After redesign",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#eff6ff",
@@ -151,28 +152,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-candy",
-			"name": "分屏模板糖果 pack",
+			"name": "Split screen templatesCandy pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-candy",
 					"type": "text",
-					"name": "分屏模板糖果 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesCandy Left Label",
+					"content": "Before",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#eff6ff",
@@ -217,8 +218,8 @@
 				{
 					"id": "split-template-candy",
 					"type": "text",
-					"name": "分屏模板糖果 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesCandy Right Label",
+					"content": "After",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#ffffff",
@@ -263,7 +264,7 @@
 				{
 					"id": "split-template-candy",
 					"type": "text",
-					"name": "分屏模板糖果 Center Divider",
+					"name": "Split screen templatesCandy Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",

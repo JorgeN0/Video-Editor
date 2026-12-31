@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9832,
-			"checksumSha256": "4033ed22604fe422e226092c3666b81f36a1b756066768615c3b59dc1ac4ffaa",
+			"byteSize": 9846,
+			"checksumSha256": "a10a62984d417b4310f2f7d06780a600039602e3314fa21239bccaad1e73888d",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/soft-card@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6275,
-			"checksumSha256": "fdc9314f967a4ff017dd8c725ec5758905e9fd7c2c39bd6fbfcc4691025c7f4c",
+			"byteSize": 6375,
+			"checksumSha256": "76e584be1c34839bea60836ad49f7f1cfabe2483199f26590a964b9e0d8b8656",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,35 +44,35 @@
 		},
 		"definition": {
 			"id": "split-template-soft-card",
-			"name": "分屏模板柔卡",
+			"name": "Split screen templatesSoft card",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "soft-card",
-			"content": "方案 B",
+			"content": "Option B",
 			"stylePresetId": "highlight",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"soft-card",
-				"柔卡",
+				"Soft card",
 				"柔和",
 				"卡片",
 				"清新",
 				"soft",
 				"split-template-soft-card",
-				"分屏模板柔卡",
+				"Split screen templatesSoft card",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-split-template-soft-card",
 				"packageId": "text-templates-split-template",
@@ -103,8 +103,8 @@
 		"template": {
 			"id": "split-template-soft-card",
 			"type": "text",
-			"name": "分屏模板柔卡",
-			"content": "方案 B",
+			"name": "Split screen templatesSoft card",
+			"content": "Option B",
 			"fontSize": 60,
 			"fontFamily": "Arial",
 			"color": "#172554",
@@ -148,28 +148,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-soft-card",
-			"name": "分屏模板柔卡 pack",
+			"name": "Split screen templatesSoft card pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-soft-card",
 					"type": "text",
-					"name": "分屏模板柔卡 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesSoft card Left Label",
+					"content": "Before",
 					"fontSize": 60,
 					"fontFamily": "Arial",
 					"color": "#172554",
@@ -214,8 +214,8 @@
 				{
 					"id": "split-template-soft-card",
 					"type": "text",
-					"name": "分屏模板柔卡 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesSoft card Right Label",
+					"content": "After",
 					"fontSize": 60,
 					"fontFamily": "Arial",
 					"color": "#38bdf8",
@@ -260,7 +260,7 @@
 				{
 					"id": "split-template-soft-card",
 					"type": "text",
-					"name": "分屏模板柔卡 Center Divider",
+					"name": "Split screen templatesSoft card Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",

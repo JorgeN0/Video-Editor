@@ -21,34 +21,35 @@
 	},
 	"definition": {
 		"id": "split-template-chrome",
-		"name": "分屏模板金属",
+		"name": "Split screen templatesMetal",
 		"category": "split-template",
 		"groupId": "templates",
 		"variantId": "chrome",
-		"content": "方案 A",
+		"content": "Option A",
 		"stylePresetId": "soft-shadow",
 		"keywords": [
 			"split-template",
-			"分屏模板",
-			"对比",
-			"改版前",
-			"改版后",
-			"方案 A",
-			"方案 B",
+			"Split screen templates",
+			"Compare",
+			"Before redesign",
+			"After redesign",
+			"Option A",
+			"Option B",
 			"split",
+			"对比",
 			"分屏",
 			"前后",
 			"chrome",
+			"Metal",
 			"金属",
 			"银色",
 			"质感",
 			"metal",
 			"split-template-chrome",
-			"分屏模板金属",
+			"Split screen templatesMetal",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-split-template-chrome",
 			"packageId": "text-templates-split-template",
@@ -79,8 +80,8 @@
 	"template": {
 		"id": "split-template-chrome",
 		"type": "text",
-		"name": "分屏模板金属",
-		"content": "方案 A",
+		"name": "Split screen templatesMetal",
+		"content": "Option A",
 		"fontSize": 70,
 		"fontFamily": "Arial",
 		"color": "#dbeafe",
@@ -124,28 +125,28 @@
 	},
 	"templatePack": {
 		"id": "pack-split-template-chrome",
-		"name": "分屏模板金属 pack",
+		"name": "Split screen templatesMetal pack",
 		"category": "split-template",
 		"copySlots": [
 			{
-				"defaultContent": "之前",
+				"defaultContent": "Before",
 				"elementIndex": 0,
 				"id": "left",
-				"label": "左侧文案"
+				"label": "Left text"
 			},
 			{
-				"defaultContent": "之后",
+				"defaultContent": "After",
 				"elementIndex": 1,
 				"id": "right",
-				"label": "右侧文案"
+				"label": "Right text"
 			}
 		],
 		"elements": [
 			{
 				"id": "split-template-chrome",
 				"type": "text",
-				"name": "分屏模板金属 Left Label",
-				"content": "之前",
+				"name": "Split screen templatesMetal Left Label",
+				"content": "Before",
 				"fontSize": 70,
 				"fontFamily": "Arial",
 				"color": "#dbeafe",
@@ -190,8 +191,8 @@
 			{
 				"id": "split-template-chrome",
 				"type": "text",
-				"name": "分屏模板金属 Right Label",
-				"content": "之后",
+				"name": "Split screen templatesMetal Right Label",
+				"content": "After",
 				"fontSize": 70,
 				"fontFamily": "Arial",
 				"color": "#1d4ed8",
@@ -236,7 +237,7 @@
 			{
 				"id": "split-template-chrome",
 				"type": "text",
-				"name": "分屏模板金属 Center Divider",
+				"name": "Split screen templatesMetal Center Divider",
 				"content": "VS",
 				"fontSize": 52,
 				"fontFamily": "Arial",

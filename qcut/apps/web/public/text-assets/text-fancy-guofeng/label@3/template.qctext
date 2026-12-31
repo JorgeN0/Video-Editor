@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20552,
-			"checksumSha256": "e8502caa469d0f268196f3fc39bd8f416fb4a2fcee81cfa099a933e5d128563e",
+			"byteSize": 17178,
+			"checksumSha256": "0f779e1beaedaf0181618fe3b7a187fa2ec08fe4e7da581d204993c76f4b490b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-guofeng/label@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2430,
-			"checksumSha256": "0ea1d66c9e0eef250066c9af7adb94d8f7c06ff442b76b181b399eccbfcc9f16",
+			"byteSize": 2451,
+			"checksumSha256": "df801ea3896ce81adb8909bf9494a91d5357d63715bcefc60b99639364ca29e8",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -51,26 +51,26 @@
 		},
 		"definition": {
 			"id": "guofeng-label",
-			"name": "国风标签",
+			"name": "Chinese styleTag",
 			"category": "guofeng",
 			"groupId": "fancy",
 			"variantId": "label",
-			"content": "国风",
+			"content": "Chinese style",
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"guofeng",
-				"国风",
+				"Chinese style",
 				"label",
+				"Tag",
 				"标签",
 				"贴片",
 				"底板",
 				"badge",
 				"guofeng-label",
-				"国风标签",
+				"Chinese styleTag",
 				"fancy"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-fancy-guofeng-label",
 				"packageId": "text-fancy-guofeng",
@@ -102,8 +102,8 @@
 		"template": {
 			"id": "guofeng-label",
 			"type": "text",
-			"name": "国风标签",
-			"content": "国风",
+			"name": "Chinese styleTag",
+			"content": "Chinese style",
 			"fontSize": 56,
 			"fontFamily": "Arial",
 			"color": "#fef2f2",

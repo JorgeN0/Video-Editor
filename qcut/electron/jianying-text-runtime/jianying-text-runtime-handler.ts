@@ -27,10 +27,10 @@ function degradedPackageMessage({
 }) {
 	const primary = diagnostics[0]?.message;
 	if (!primary) {
-		return "部分花字资源不可用，将使用仍可用的图层或模板默认状态继续渲染。";
+		return "Some styled text resources are unavailable. Rendering will continue with the remaining layers or the template defaults.";
 	}
 	const remaining = diagnostics.length - 1;
-	return `${primary}${remaining > 0 ? ` 另有 ${remaining} 个资源问题。` : ""} 可用部分仍会继续渲染。`;
+	return `${primary}${remaining > 0 ? ` ${remaining} more resource issue(s).` : ""} The available parts will still be rendered.`;
 }
 
 function statusWithPackage({
@@ -89,7 +89,8 @@ async function inspectReference({
 		return statusWithPackage({
 			status: inspection.status,
 			state: "package-invalid",
-			message: "项目中的剪映花字引用格式无效。",
+			message:
+				"The JianYing styled text reference in the project has an invalid format.",
 			packageReady: false,
 		});
 	}
@@ -127,7 +128,7 @@ async function inspectReference({
 				? degradedPackageMessage({
 						diagnostics: packageInfo.diagnostics,
 					})
-				: "剪映原版花字资源与本机运行时均已就绪。",
+				: "The original JianYing styled text resources and local runtime are both ready.",
 			packageReady: true,
 			resourceId: packageInfo.resourceId,
 			packageHash: packageInfo.packageHash,

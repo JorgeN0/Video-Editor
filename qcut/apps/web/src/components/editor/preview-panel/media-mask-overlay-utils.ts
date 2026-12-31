@@ -45,7 +45,7 @@ export const MASK_RESIZE_HANDLES: MaskResizeHandleDefinition[] = [
 		y: -1,
 		className: "-left-2 -top-2",
 		cursor: "cursor-nwse-resize",
-		label: "左上角缩放",
+		label: "Scale from top left",
 	},
 	{
 		id: "n",
@@ -53,7 +53,7 @@ export const MASK_RESIZE_HANDLES: MaskResizeHandleDefinition[] = [
 		y: -1,
 		className: "left-1/2 -top-2 -translate-x-1/2",
 		cursor: "cursor-ns-resize",
-		label: "顶部缩放",
+		label: "Scale from top",
 	},
 	{
 		id: "ne",
@@ -61,7 +61,7 @@ export const MASK_RESIZE_HANDLES: MaskResizeHandleDefinition[] = [
 		y: -1,
 		className: "-right-2 -top-2",
 		cursor: "cursor-nesw-resize",
-		label: "右上角缩放",
+		label: "Scale from top right",
 	},
 	{
 		id: "e",
@@ -69,7 +69,7 @@ export const MASK_RESIZE_HANDLES: MaskResizeHandleDefinition[] = [
 		y: 0,
 		className: "-right-2 top-1/2 -translate-y-1/2",
 		cursor: "cursor-ew-resize",
-		label: "右侧缩放",
+		label: "Scale from right",
 	},
 	{
 		id: "se",
@@ -77,7 +77,7 @@ export const MASK_RESIZE_HANDLES: MaskResizeHandleDefinition[] = [
 		y: 1,
 		className: "-bottom-2 -right-2",
 		cursor: "cursor-nwse-resize",
-		label: "右下角缩放",
+		label: "Scale from bottom right",
 	},
 	{
 		id: "s",
@@ -85,7 +85,7 @@ export const MASK_RESIZE_HANDLES: MaskResizeHandleDefinition[] = [
 		y: 1,
 		className: "-bottom-2 left-1/2 -translate-x-1/2",
 		cursor: "cursor-ns-resize",
-		label: "底部缩放",
+		label: "Scale from bottom",
 	},
 	{
 		id: "sw",
@@ -93,7 +93,7 @@ export const MASK_RESIZE_HANDLES: MaskResizeHandleDefinition[] = [
 		y: 1,
 		className: "-bottom-2 -left-2",
 		cursor: "cursor-nesw-resize",
-		label: "左下角缩放",
+		label: "Scale from bottom left",
 	},
 	{
 		id: "w",
@@ -101,7 +101,7 @@ export const MASK_RESIZE_HANDLES: MaskResizeHandleDefinition[] = [
 		y: 0,
 		className: "-left-2 top-1/2 -translate-y-1/2",
 		cursor: "cursor-ew-resize",
-		label: "左侧缩放",
+		label: "Scale from left",
 	},
 ];
 

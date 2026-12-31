@@ -37,9 +37,12 @@ describe("text asset generator payloads", () => {
 				expect.objectContaining({ elementIndex: 2, id: "subhead" }),
 			],
 			elements: [
-				expect.objectContaining({ content: "本期重点", type: "text" }),
+				expect.objectContaining({ content: "Key points today", type: "text" }),
 				expect.objectContaining({ content: definition.content, type: "text" }),
-				expect.objectContaining({ content: "三句话讲清楚", type: "text" }),
+				expect.objectContaining({
+					content: "Explained in three lines",
+					type: "text",
+				}),
 			],
 			id: `pack-${definition.id}`,
 		});
@@ -49,23 +52,23 @@ describe("text asset generator payloads", () => {
 		const expectations = [
 			{
 				category: "headline-template",
-				labels: ["本期重点", "三句话讲清楚"],
+				labels: ["Key points today", "Explained in three lines"],
 			},
 			{
 				category: "quote-template",
-				labels: ["观点摘录"],
+				labels: ["Key quotes"],
 			},
 			{
 				category: "list-template",
-				labels: ["关键动作", "避坑提醒"],
+				labels: ["Key action", "Pitfall alert"],
 			},
 			{
 				category: "split-template",
-				labels: ["之前", "之后", "VS"],
+				labels: ["Before", "After", "VS"],
 			},
 			{
 				category: "timeline-template",
-				labels: ["阶段", "结果"],
+				labels: ["Stage", "Result"],
 			},
 		] as const;
 
@@ -205,6 +208,22 @@ describe("text asset generator payloads", () => {
 		expect(outlineSvg).not.toContain('<rect width="320" height="304"');
 	});
 
+	it("draws whole English words that fit inside single-style thumbnails", () => {
+		const fancy = buildTextAssetThumbnailSvg({
+			definition: firstDefinition({ category: "red" }),
+		});
+		expect(fancy).toContain(">Text</text>");
+		expect(fancy).not.toMatch(/\p{Script=Han}/u);
+
+		const phrase = TEXT_TEMPLATE_DEFINITIONS.find(
+			(definition) => definition.content === "Thanks for watching"
+		);
+		if (!phrase) throw new Error("Expected a long phrase fixture");
+		const svg = buildTextAssetThumbnailSvg({ definition: phrase });
+		expect(svg).toContain(">Thanks for</tspan>");
+		expect(svg).toContain(">watching</tspan>");
+	});
+
 	it("keeps scene backdrops for semantic packaging thumbnails", () => {
 		const definition = firstDefinition({ category: "cover-pack" });
 
@@ -246,7 +265,7 @@ describe("text asset generator payloads", () => {
 				expect.objectContaining({
 					id: "recommended",
 					templateIds: expect.arrayContaining([definition.id]),
-					title: "推荐",
+					title: "Recommended",
 				}),
 			])
 		);

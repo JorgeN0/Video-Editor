@@ -36,8 +36,8 @@ export function useIndependentPortraitStatus({
 								...result,
 								message:
 									result.runtimeSetup === "install"
-										? "请在「本地模型」菜单选择「安装美颜运行时与视频跟踪」。"
-										: "请检查自定义的美颜运行时和 Python 路径。",
+										? 'In the "Local models" menu, select "Install face retouch runtime and video tracking".'
+										: "Check the custom face retouch runtime and Python paths.",
 							}
 						: result;
 				if (current === generation)

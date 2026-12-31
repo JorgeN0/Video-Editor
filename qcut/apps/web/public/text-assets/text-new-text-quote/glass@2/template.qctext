@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 24166,
-			"checksumSha256": "c6c56c94a3c75c970d395c1de880175768c3a1040f56a8cb50659181b4d679df",
+			"byteSize": 25318,
+			"checksumSha256": "973c0d24fa5f6e547ee29f2f2f3d6a69cdfde5b50430dba06946cdb24d4e647f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-quote/glass@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2336,
-			"checksumSha256": "853190bb3fec8b8f61104fc03dabaa2cfad6241445eee36f94c7f7016b81489f",
+			"byteSize": 2303,
+			"checksumSha256": "75fd5acb0e614bca9db334ad27a6b14886c87024b36ded4eea8e0bc787e4f152",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "quote-glass",
-			"name": "引用玻璃",
+			"name": "QuoteGlass",
 			"category": "quote",
 			"groupId": "new-text",
 			"variantId": "glass",
-			"content": "金句",
+			"content": "Quote",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"quote",
-				"引用",
-				"金句",
+				"Quote",
 				"glass",
+				"Glass",
 				"玻璃",
 				"透明",
 				"冰感",
 				"quote-glass",
-				"引用玻璃",
+				"QuoteGlass",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-quote-glass",
 				"packageId": "text-new-text-quote",
@@ -95,8 +94,8 @@
 		"template": {
 			"id": "quote-glass",
 			"type": "text",
-			"name": "引用玻璃",
-			"content": "金句",
+			"name": "QuoteGlass",
+			"content": "Quote",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#fffbeb",

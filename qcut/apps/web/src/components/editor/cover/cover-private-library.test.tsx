@@ -50,7 +50,9 @@ describe("private cover library", () => {
 	it("shows the eight native categories, actual previews and dependency status", async () => {
 		vi.mocked(loadPrivateCoverLibrary).mockResolvedValue(catalog);
 		render(<CoverPrivateLibrary onClear={vi.fn()} disabled={false} />);
-		const nav = screen.getByRole("navigation", { name: "剪映封面分类" });
+		const nav = screen.getByRole("navigation", {
+			name: "JianYing cover categories",
+		});
 		expect(
 			within(nav)
 				.getAllByRole("button")
@@ -60,7 +62,7 @@ describe("private cover library", () => {
 		expect(card.querySelector("img")?.getAttribute("src")).toBe(
 			entry.previewDataUrl
 		);
-		expect(card.textContent).toContain("依赖不完整");
+		expect(card.textContent).toContain("Incomplete dependencies");
 	});
 	it("preserves multi-category membership without showing a card in unrelated categories", async () => {
 		vi.mocked(loadPrivateCoverLibrary).mockResolvedValue(catalog);
@@ -68,7 +70,9 @@ describe("private cover library", () => {
 		await screen.findByText("Food fixture");
 		fireEvent.click(screen.getByRole("button", { name: "生活" }));
 		expect(screen.queryByText("Food fixture")).toBeNull();
-		expect(screen.getByText("此分类尚无已缓存模板")).toBeDefined();
+		expect(
+			screen.getByText("No cached templates in this category yet")
+		).toBeDefined();
 		fireEvent.click(screen.getByRole("button", { name: "推荐" }));
 		expect(screen.getByText("Food fixture")).toBeDefined();
 		fireEvent.click(screen.getByRole("button", { name: "美食" }));
@@ -79,9 +83,9 @@ describe("private cover library", () => {
 		const onClear = vi.fn();
 		render(<CoverPrivateLibrary onClear={onClear} disabled={false} />);
 		fireEvent.click(await screen.findByText("Food fixture"));
-		expect(screen.getByText("完整模板：未接入")).toBeDefined();
+		expect(screen.getByText("Full template: not integrated")).toBeDefined();
 		expect(onClear).not.toHaveBeenCalled();
-		fireEvent.click(screen.getByRole("button", { name: "无模板" }));
+		fireEvent.click(screen.getByRole("button", { name: "No template" }));
 		expect(onClear).toHaveBeenCalledOnce();
 	});
 	it("shows lab provenance, mapped versions and unresolved catalog IDs", async () => {
@@ -115,9 +119,11 @@ describe("private cover library", () => {
 		render(<CoverPrivateLibrary onClear={vi.fn()} disabled={false} />);
 		fireEvent.click(await screen.findByText("Food fixture"));
 		expect(screen.getByText(/Recovered word art/)).toBeDefined();
-		expect(screen.getByText(/已映射当前版本/)).toBeDefined();
-		expect(screen.getByText("资源目录未找到此 ID")).toBeDefined();
-		expect(screen.getByText("完整模板：未接入")).toBeDefined();
+		expect(screen.getByText(/Mapped to current version/)).toBeDefined();
+		expect(
+			screen.getByText("This ID was not found in the resource directory")
+		).toBeDefined();
+		expect(screen.getByText("Full template: not integrated")).toBeDefined();
 	});
 	it("shows integrity failures and refreshes after recovery", async () => {
 		vi.mocked(loadPrivateCoverLibrary)
@@ -125,9 +131,9 @@ describe("private cover library", () => {
 			.mockResolvedValueOnce(catalog);
 		render(<CoverPrivateLibrary onClear={vi.fn()} disabled={false} />);
 		expect((await screen.findByRole("alert")).textContent).toBe(
-			"缓存读取或校验失败"
+			"Could not read or verify the cache"
 		);
-		fireEvent.click(screen.getByRole("button", { name: "刷新缓存" }));
+		fireEvent.click(screen.getByRole("button", { name: "Refresh cache" }));
 		await screen.findByText("Food fixture");
 		expect(screen.queryByRole("alert")).toBeNull();
 	});
@@ -163,13 +169,13 @@ describe("private cover library", () => {
 			/>
 		);
 		const card = await screen.findByTestId(`cover-cached-${entry.packageHash}`);
-		expect(card.textContent).toContain("缺背景滤镜");
-		expect(card.textContent).toContain("文字资源就绪");
+		expect(card.textContent).toContain("Background filter missing");
+		expect(card.textContent).toContain("Text resources ready");
 		fireEvent.click(card);
 		expect(onApply).toHaveBeenCalledExactlyOnceWith(entry.packageHash);
 		expect(screen.getByText(/A-log/)).toBeDefined();
-		expect(screen.getByText(/背景轨道/)).toBeDefined();
-		fireEvent.click(screen.getByRole("button", { name: "套用文字布局" }));
+		expect(screen.getByText(/Background track/)).toBeDefined();
+		fireEvent.click(screen.getByRole("button", { name: "Apply text layout" }));
 		expect(onApply).toHaveBeenCalledWith(entry.packageHash);
 		view.rerender(
 			<CoverPrivateLibrary
@@ -180,7 +186,9 @@ describe("private cover library", () => {
 			/>
 		);
 		expect(
-			screen.getByRole("button", { name: "准备中…" }).hasAttribute("disabled")
+			screen
+				.getByRole("button", { name: "Preparing…" })
+				.hasAttribute("disabled")
 		).toBe(true);
 	});
 	it.each([
@@ -203,7 +211,7 @@ describe("private cover library", () => {
 			await screen.findByTestId(`cover-cached-${entry.packageHash}`)
 		);
 		expect(onApply).not.toHaveBeenCalled();
-		expect(screen.getByText("完整模板：未接入")).toBeDefined();
+		expect(screen.getByText("Full template: not integrated")).toBeDefined();
 	});
 	it("distinguishes unsupported vertical layout from a missing asset", async () => {
 		vi.mocked(loadPrivateCoverLibrary).mockResolvedValue({
@@ -221,8 +229,10 @@ describe("private cover library", () => {
 		});
 		render(<CoverPrivateLibrary onClear={vi.fn()} disabled={false} />);
 		fireEvent.click(await screen.findByText("Food fixture"));
-		expect(screen.getByText("竖排文字待接入")).toBeDefined();
-		expect(screen.queryByRole("button", { name: "套用文字布局" })).toBeNull();
+		expect(screen.getByText("Vertical text not yet supported")).toBeDefined();
+		expect(
+			screen.queryByRole("button", { name: "Apply text layout" })
+		).toBeNull();
 	});
 	it("does not allow a stale read to replace a refreshed catalog", async () => {
 		let resolveOld: (value: CoverLibraryResult) => void = () => {};
@@ -235,12 +245,14 @@ describe("private cover library", () => {
 			)
 			.mockResolvedValueOnce(catalog);
 		render(<CoverPrivateLibrary onClear={vi.fn()} disabled={true} />);
-		fireEvent.click(screen.getByRole("button", { name: "刷新缓存" }));
+		fireEvent.click(screen.getByRole("button", { name: "Refresh cache" }));
 		await screen.findByText("Food fixture");
 		resolveOld({ ...catalog, entries: [] });
 		await waitFor(() => expect(screen.getByText("Food fixture")).toBeDefined());
 		expect(
-			screen.getByRole("button", { name: "无模板" }).hasAttribute("disabled")
+			screen
+				.getByRole("button", { name: "No template" })
+				.hasAttribute("disabled")
 		).toBe(true);
 	});
 });

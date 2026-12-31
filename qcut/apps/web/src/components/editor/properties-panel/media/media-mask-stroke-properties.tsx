@@ -9,17 +9,17 @@ const STROKE_PRESETS: Array<{
 	label: string;
 	defaults: Partial<MediaMaskStroke>;
 }> = [
-	{ style: "none", label: "无", defaults: { width: 0 } },
-	{ style: "solid", label: "单层", defaults: { width: 4 } },
-	{ style: "glow", label: "发光", defaults: { width: 4, glow: 12 } },
+	{ style: "none", label: "None", defaults: { width: 0 } },
+	{ style: "solid", label: "Single layer", defaults: { width: 4 } },
+	{ style: "glow", label: "Glow", defaults: { width: 4, glow: 12 } },
 	{
 		style: "offset",
-		label: "偏移",
+		label: "Offset",
 		defaults: { width: 5, offsetX: 8, offsetY: 8 },
 	},
-	{ style: "triple", label: "三层", defaults: { width: 3 } },
-	{ style: "sketch", label: "手绘", defaults: { width: 3 } },
-	{ style: "dashed", label: "虚线", defaults: { width: 4 } },
+	{ style: "triple", label: "Triple layer", defaults: { width: 3 } },
+	{ style: "sketch", label: "Hand-drawn", defaults: { width: 3 } },
+	{ style: "dashed", label: "Dashed", defaults: { width: 4 } },
 ];
 
 const DEFAULT_STROKE: MediaMaskStroke = {
@@ -59,7 +59,7 @@ function StrokeNumberControl({
 				</PropertyItemLabel>
 				<Input
 					type="number"
-					aria-label={`${label}数值`}
+					aria-label={`${label} value`}
 					value={Number(value.toFixed(step < 1 ? 2 : 0))}
 					min={min}
 					max={max}
@@ -111,7 +111,7 @@ export function MediaMaskStrokeProperties({
 			className="space-y-3 border-t border-border pt-4"
 			data-testid="media-mask-stroke-properties"
 		>
-			<PropertyItemLabel>蒙版描边</PropertyItemLabel>
+			<PropertyItemLabel>Mask outline</PropertyItemLabel>
 			<div className="grid grid-cols-4 gap-1.5">
 				{STROKE_PRESETS.map((preset) => {
 					const selected = stroke.style === preset.style;
@@ -133,7 +133,7 @@ export function MediaMaskStrokeProperties({
 								event.preventDefault();
 								patchStroke({ style: preset.style, ...preset.defaults });
 							}}
-							aria-label={`${preset.label}描边`}
+							aria-label={`${preset.label} outline`}
 							aria-pressed={selected}
 						>
 							<span
@@ -156,11 +156,11 @@ export function MediaMaskStrokeProperties({
 			{stroke.style !== "none" ? (
 				<div className="space-y-3">
 					<div className="flex items-center justify-between gap-2">
-						<PropertyItemLabel>颜色</PropertyItemLabel>
+						<PropertyItemLabel>Color</PropertyItemLabel>
 						<div className="flex items-center gap-2">
 							<Input
 								type="color"
-								aria-label="描边颜色"
+								aria-label="Outline color"
 								value={stroke.color}
 								onChange={(event) =>
 									patchStroke({ color: event.target.value }, false)
@@ -168,7 +168,7 @@ export function MediaMaskStrokeProperties({
 								className="size-7 cursor-pointer border-0 p-0"
 							/>
 							<Input
-								aria-label="描边颜色值"
+								aria-label="Outline color value"
 								value={stroke.color}
 								onChange={(event) =>
 									patchStroke({ color: event.target.value }, false)
@@ -178,7 +178,7 @@ export function MediaMaskStrokeProperties({
 						</div>
 					</div>
 					<StrokeNumberControl
-						label="粗细"
+						label="Thickness"
 						value={stroke.width}
 						min={1}
 						max={32}
@@ -187,7 +187,7 @@ export function MediaMaskStrokeProperties({
 						onInteractionEnd={onInteractionEnd}
 					/>
 					<StrokeNumberControl
-						label="不透明度"
+						label="Opacity"
 						value={stroke.opacity * 100}
 						min={0}
 						max={100}
@@ -199,7 +199,7 @@ export function MediaMaskStrokeProperties({
 					/>
 					{stroke.style === "glow" ? (
 						<StrokeNumberControl
-							label="发光范围"
+							label="Glow range"
 							value={stroke.glow}
 							min={0}
 							max={64}
@@ -211,7 +211,7 @@ export function MediaMaskStrokeProperties({
 					{stroke.style === "offset" ? (
 						<>
 							<StrokeNumberControl
-								label="水平偏移"
+								label="Horizontal offset"
 								value={stroke.offsetX}
 								min={-64}
 								max={64}
@@ -220,7 +220,7 @@ export function MediaMaskStrokeProperties({
 								onInteractionEnd={onInteractionEnd}
 							/>
 							<StrokeNumberControl
-								label="垂直偏移"
+								label="Vertical offset"
 								value={stroke.offsetY}
 								min={-64}
 								max={64}

@@ -109,7 +109,7 @@ describe("local font runtime", () => {
 			ensureLocalFontLoaded({
 				asset: createLocalFontAssetReference({ font }),
 			})
-		).rejects.toThrow("引用不一致");
+		).rejects.toThrow("does not match the font reference");
 	});
 
 	it("does not let a cached font hide a mismatched CSS family", async () => {
@@ -126,7 +126,7 @@ describe("local font runtime", () => {
 			ensureLocalFontLoaded({
 				asset: { ...asset, cssFamily: "QCutLocal_wrong" },
 			})
-		).rejects.toThrow("引用不一致");
+		).rejects.toThrow("does not match the font reference");
 		expect(load).toHaveBeenCalledTimes(2);
 	});
 
@@ -192,7 +192,7 @@ describe("local font runtime", () => {
 		});
 		expect(load).not.toHaveBeenCalled();
 		await expect(ensureTimelineLocalFontsLoaded(visible)).rejects.toThrow(
-			"字体实验室安装私有字体"
+			"Install the private font in Font Lab"
 		);
 		expect(await ensureTimelineLocalFontsLoaded(visible)).toHaveLength(1);
 		expect(load).toHaveBeenCalledTimes(2);

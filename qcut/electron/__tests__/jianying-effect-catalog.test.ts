@@ -110,7 +110,9 @@ describe("Jianying effect catalog", () => {
 			rows: [
 				catalogRow({
 					panel: "transitions",
-					items: [catalogItem({ effectId: "1", title: "叠化", md5: "aaa" })],
+					items: [
+						catalogItem({ effectId: "1", title: "Dissolve", md5: "aaa" }),
+					],
 				}),
 			],
 		});
@@ -251,21 +253,26 @@ describe("panel categories", () => {
 		});
 		const panelRows = [
 			// The sticker panel shares no ids and must lose.
-			panelRow({ categories: [{ id: 111, name: "贴纸" }] }),
+			panelRow({ categories: [{ id: 111, name: "Stickers" }] }),
 			panelRow({
 				categories: [
-					{ id: 39654, name: "热门" },
-					{ id: 7728, name: "基础" },
-					{ id: 7730, name: "动感" },
+					{ id: 39654, name: "Trending" },
+					{ id: 7728, name: "Basic" },
+					{ id: 7730, name: "Dynamic" },
 					{ id: 999, name: "无关" },
 				],
 			}),
 		];
 
 		expect(collectPanelCategories({ panelRows, items })).toEqual([
-			{ id: "39654", name: "热门", panel: "effects2", categoryIds: ["39654"] },
-			{ id: "7728", name: "基础", panel: "effects2", categoryIds: ["7728"] },
-			{ id: "7730", name: "动感", panel: "effects2", categoryIds: ["7730"] },
+			{
+				id: "39654",
+				name: "Trending",
+				panel: "effects2",
+				categoryIds: ["39654"],
+			},
+			{ id: "7728", name: "Basic", panel: "effects2", categoryIds: ["7728"] },
+			{ id: "7730", name: "Dynamic", panel: "effects2", categoryIds: ["7730"] },
 		]);
 	});
 
@@ -286,15 +293,15 @@ describe("panel categories", () => {
 			],
 		});
 		const panelRows = [
-			panelRow({ categories: [{ id: 7730, name: "动感" }] }),
-			panelRow({ categories: [{ id: 424242, name: "综艺" }] }),
+			panelRow({ categories: [{ id: 7730, name: "Dynamic" }] }),
+			panelRow({ categories: [{ id: 424242, name: "Variety" }] }),
 		];
 
 		expect(collectPanelCategories({ panelRows, items })).toEqual([
-			{ id: "7730", name: "动感", panel: "effects2", categoryIds: ["7730"] },
+			{ id: "7730", name: "Dynamic", panel: "effects2", categoryIds: ["7730"] },
 			{
 				id: "424242",
-				name: "综艺",
+				name: "Variety",
 				panel: "effects2",
 				categoryIds: ["424242"],
 			},
@@ -319,13 +326,13 @@ describe("panel categories", () => {
 		});
 		const panelRows = [
 			// The winning row names 动感 but misses 555.
-			panelRow({ categories: [{ id: 7730, name: "动感" }] }),
+			panelRow({ categories: [{ id: 7730, name: "Dynamic" }] }),
 			// A foreign panel reuses id 555 under its own name and shares no
 			// ids with effects2 — it must not donate "贴纸热门".
 			panelRow({
 				categories: [
 					{ id: 555, name: "贴纸热门" },
-					{ id: 111, name: "贴纸" },
+					{ id: 111, name: "Stickers" },
 				],
 			}),
 		];
@@ -337,7 +344,7 @@ describe("panel categories", () => {
 		);
 		// 555's effect stays reachable through its named tab.
 		expect(categories).toContainEqual(
-			expect.objectContaining({ id: "7730", name: "动感" })
+			expect.objectContaining({ id: "7730", name: "Dynamic" })
 		);
 	});
 
@@ -361,7 +368,7 @@ describe("panel categories", () => {
 			// Winning row: names two of the three used ids.
 			panelRow({
 				categories: [
-					{ id: 7730, name: "动感" },
+					{ id: 7730, name: "Dynamic" },
 					{ id: 7731, name: "复古" },
 				],
 			}),
@@ -369,7 +376,7 @@ describe("panel categories", () => {
 			// panel is the plausible sibling and must win.
 			panelRow({
 				categories: [
-					{ id: 7730, name: "动感" },
+					{ id: 7730, name: "Dynamic" },
 					{ id: 7731, name: "复古" },
 					{ id: 555, name: "氛围" },
 				],
@@ -398,12 +405,14 @@ describe("panel categories", () => {
 				}),
 			],
 		});
-		const panelRows = [panelRow({ categories: [{ id: 7730, name: "动感" }] })];
+		const panelRows = [
+			panelRow({ categories: [{ id: 7730, name: "Dynamic" }] }),
+		];
 
 		// 999999 has no name anywhere, but its only member also sits in 动感,
 		// so a raw-id tab would be noise.
 		expect(collectPanelCategories({ panelRows, items })).toEqual([
-			{ id: "7730", name: "动感", panel: "effects2", categoryIds: ["7730"] },
+			{ id: "7730", name: "Dynamic", panel: "effects2", categoryIds: ["7730"] },
 		]);
 	});
 
@@ -429,13 +438,15 @@ describe("panel categories", () => {
 				}),
 			],
 		});
-		const panelRows = [panelRow({ categories: [{ id: 7730, name: "动感" }] })];
+		const panelRows = [
+			panelRow({ categories: [{ id: 7730, name: "Dynamic" }] }),
+		];
 
 		expect(collectPanelCategories({ panelRows, items })).toEqual([
-			{ id: "7730", name: "动感", panel: "effects2", categoryIds: ["7730"] },
+			{ id: "7730", name: "Dynamic", panel: "effects2", categoryIds: ["7730"] },
 			{
 				id: "effects2-other",
-				name: "其他",
+				name: "Other",
 				panel: "effects2",
 				categoryIds: ["888888"],
 			},

@@ -237,7 +237,7 @@ function normalizeTask({
 			Math.min(100, finiteNumber({ value: record.progress }) ?? 0)
 		),
 		message: interrupted
-			? "Offcut 关闭时任务被中断，请重试。"
+			? "The task was interrupted when Offcut closed. Please try again."
 			: typeof record.message === "string"
 				? record.message.slice(0, 500)
 				: "",
@@ -346,7 +346,7 @@ export const useCloudTaskStore = create<CloudTaskStore>()(
 								? {
 										...task,
 										status: "running",
-										message: message ?? "正在启动",
+										message: message ?? "Starting",
 										sessionId: sessionId ?? task.sessionId,
 										startedAt: task.startedAt ?? now,
 										updatedAt: now,
@@ -396,7 +396,7 @@ export const useCloudTaskStore = create<CloudTaskStore>()(
 										...task,
 										status: "completed",
 										progress: 100,
-										message: message ?? "已完成",
+										message: message ?? "Complete",
 										output: output
 											? sanitizeCloudTaskPayload({ payload: output })
 											: task.output,
@@ -419,7 +419,7 @@ export const useCloudTaskStore = create<CloudTaskStore>()(
 								? {
 										...task,
 										status: "failed",
-										message: "失败",
+										message: "Failed",
 										error: error.slice(0, 2_000),
 										updatedAt: Date.now(),
 									}
@@ -437,7 +437,7 @@ export const useCloudTaskStore = create<CloudTaskStore>()(
 								? {
 										...task,
 										status: "canceled",
-										message: "已取消",
+										message: "Canceled",
 										updatedAt: Date.now(),
 									}
 								: task,

@@ -295,7 +295,7 @@ export function MediaMaskProperties({
 		<>
 			{numberControl(
 				"expansion",
-				"扩展",
+				"Expand",
 				(selectedMask.expansion ?? 0) * 100,
 				-100,
 				100,
@@ -305,7 +305,7 @@ export function MediaMaskProperties({
 			)}
 			{numberControl(
 				"opacity",
-				"不透明度",
+				"Opacity",
 				(selectedMask.opacity ?? 1) * 100,
 				0,
 				100,
@@ -314,9 +314,9 @@ export function MediaMaskProperties({
 				"%"
 			)}
 			<div className="flex items-center justify-between gap-2">
-				<PropertyItemLabel>反选</PropertyItemLabel>
+				<PropertyItemLabel>Invert</PropertyItemLabel>
 				<Switch
-					aria-label="反选蒙版"
+					aria-label="Invert mask"
 					checked={selectedMask.invert}
 					onCheckedChange={(invert) => patchSelected({ invert })}
 				/>
@@ -332,7 +332,7 @@ export function MediaMaskProperties({
 			>
 				<div className="flex items-center gap-2">
 					<Checkbox
-						aria-label="启用蒙版"
+						aria-label="Enable mask"
 						checked={selectedMask ? selectedMask.enabled !== false : false}
 						disabled={!selectedMask}
 						onCheckedChange={(checked) =>
@@ -340,7 +340,7 @@ export function MediaMaskProperties({
 						}
 					/>
 					<PropertyItemLabel className="text-foreground">
-						蒙版
+						Mask
 					</PropertyItemLabel>
 				</div>
 				<button
@@ -352,7 +352,7 @@ export function MediaMaskProperties({
 						event.preventDefault();
 						setExpanded((current) => !current);
 					}}
-					aria-label={expanded ? "收起蒙版" : "展开蒙版"}
+					aria-label={expanded ? "Collapse mask" : "Expand mask"}
 					aria-expanded={expanded}
 				>
 					<ChevronDown
@@ -408,14 +408,14 @@ export function MediaMaskProperties({
 							{selectedMask.type === "text" ? (
 								<div className="flex items-center gap-2">
 									<PropertyItemLabel className="w-12 shrink-0">
-										文字
+										Text
 									</PropertyItemLabel>
 									<Input
 										value={selectedMask.text ?? "Text"}
 										onChange={(event) =>
 											patchSelected({ text: event.target.value }, false)
 										}
-										aria-label="蒙版文字"
+										aria-label="Mask text"
 										className="h-8 text-xs"
 									/>
 								</div>
@@ -429,7 +429,7 @@ export function MediaMaskProperties({
 									className="w-full"
 									onClick={() => setEditing(true)}
 								>
-									<PenTool className="size-3.5" /> 在画布上编辑节点
+									<PenTool className="size-3.5" /> Edit nodes on canvas
 								</Button>
 							) : null}
 
@@ -462,13 +462,13 @@ export function MediaMaskProperties({
 								<div className="space-y-4 border-t border-border/70 pt-3">
 									{selectedMask.type === "mirror" ? (
 										<div className="space-y-2">
-											<PropertyItemLabel>镜像方向</PropertyItemLabel>
+											<PropertyItemLabel>Mirror direction</PropertyItemLabel>
 											<div className="grid grid-cols-3 gap-1">
 												{(
 													[
-														{ mode: "left", label: "左侧" },
-														{ mode: "center", label: "双向" },
-														{ mode: "right", label: "右侧" },
+														{ mode: "left", label: "Left" },
+														{ mode: "center", label: "Both sides" },
+														{ mode: "right", label: "Right" },
 													] satisfies Array<{
 														mode: MediaMaskMirrorMode;
 														label: string;
@@ -513,7 +513,7 @@ export function MediaMaskProperties({
 
 							<details className="border-t border-border/70 pt-3">
 								<summary className="cursor-pointer select-none text-xs text-muted-foreground">
-									更多蒙版设置
+									More mask settings
 								</summary>
 								<div className="mt-3 space-y-3">
 									{isCutoutMask ? null : (

@@ -53,7 +53,7 @@ describe("complete face shape controls", () => {
 				.map((slider) => slider.getAttribute("aria-label"))
 		).toEqual(matrix.faceControls.map(({ label }) => label));
 		expect(
-			screen.queryByLabelText("下巴轮廓（基础）数值")
+			screen.queryByLabelText("下巴轮廓（基础） value")
 		).not.toBeInTheDocument();
 	});
 
@@ -64,7 +64,7 @@ describe("complete face shape controls", () => {
 			["短脸", "25"],
 			["下颌线", "75"],
 		]) {
-			const input = screen.getByLabelText(`${label}数值`);
+			const input = screen.getByLabelText(`${label} value`);
 			fireEvent.change(input, { target: { value } });
 			fireEvent.blur(input);
 		}
@@ -74,14 +74,14 @@ describe("complete face shape controls", () => {
 			face_adjust_SmallFace: 25,
 			face_adjust_XiaHeXian: 75,
 		});
-		fireEvent.click(screen.getByRole("button", { name: /^重置小脸$/ }));
+		fireEvent.click(screen.getByRole("button", { name: /^Reset 小脸$/ }));
 		expect(readValues()).toEqual({
 			face_adjust_jaw: 35,
 			face_adjust_YouTaiFace: 0,
 			face_adjust_SmallFace: 25,
 			face_adjust_XiaHeXian: 75,
 		});
-		fireEvent.click(screen.getByRole("button", { name: /^重置本组$/ }));
+		fireEvent.click(screen.getByRole("button", { name: /^Reset this group$/ }));
 		expect(readValues()).toEqual({ face_adjust_jaw: 35 });
 	});
 
@@ -94,9 +94,9 @@ describe("complete face shape controls", () => {
 		available,
 	}) => {
 		render(<Harness missingPackage={missingPackage} />);
-		expect(screen.getByLabelText(`${unavailable}数值`)).toBeDisabled();
-		expect(screen.getByLabelText(`${available}数值`)).not.toBeDisabled();
-		expect(screen.getByLabelText("短脸数值")).not.toBeDisabled();
+		expect(screen.getByLabelText(`${unavailable} value`)).toBeDisabled();
+		expect(screen.getByLabelText(`${available} value`)).not.toBeDisabled();
+		expect(screen.getByLabelText("短脸 value")).not.toBeDisabled();
 	});
 
 	it("retains the old chin control under feature details", () => {
@@ -116,6 +116,6 @@ describe("complete face shape controls", () => {
 			/>
 		);
 		fireEvent.click(screen.getByRole("button", { name: /^精修$/ }));
-		expect(screen.getByLabelText("下巴轮廓（基础）数值")).toHaveValue("35");
+		expect(screen.getByLabelText("下巴轮廓（基础） value")).toHaveValue("35");
 	});
 });

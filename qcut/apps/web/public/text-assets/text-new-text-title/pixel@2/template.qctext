@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 14696,
-			"checksumSha256": "0ed5fc8a74a2873a3ef770adf05f1ced946d37575576b2d06e7f8049b79fc489",
+			"byteSize": 12660,
+			"checksumSha256": "13d6b08630726b45a4c467ef613fc504a5b3de109b7b964673c3d1c8a8aaf532",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/pixel@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2262,
-			"checksumSha256": "6557f23636e77a33b8d1db3cf0a0d6ddf92a1a94fbd3db96730a6101870a662d",
+			"byteSize": 2242,
+			"checksumSha256": "c2335f0345eb781eb259b5dd2135dd3e2a0db47b531543029ea22547f7ee1424",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,26 @@
 		},
 		"definition": {
 			"id": "title-pixel",
-			"name": "标题像素",
+			"name": "TitlePixel",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "pixel",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"pixel",
+				"Pixel",
 				"像素",
 				"游戏",
 				"方块",
 				"game",
 				"title-pixel",
-				"标题像素",
+				"TitlePixel",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-pixel",
 				"packageId": "text-new-text-title",
@@ -93,8 +93,8 @@
 		"template": {
 			"id": "title-pixel",
 			"type": "text",
-			"name": "标题像素",
-			"content": "标题",
+			"name": "TitlePixel",
+			"content": "Title",
 			"fontSize": 64,
 			"fontFamily": "monospace",
 			"color": "#facc15",

@@ -1350,7 +1350,7 @@ export function TextLibraryNav({
 }) {
 	const { locale, t } = useTranslation();
 	const moreStylesLabel = getLocalizedTextTemplateCategoryLabel({
-		category: { id: "downloaded", label: "已下载" },
+		category: { id: "downloaded", label: "Downloaded" },
 		locale,
 	});
 	return (
@@ -1466,10 +1466,10 @@ export function TextLibraryNav({
 				}}
 			>
 				<FlaskConical aria-hidden="true" className="h-3 w-3 shrink-0">
-					<title>花字实验室</title>
+					<title>Styled Text Lab</title>
 				</FlaskConical>
-				<span className="truncate" title="花字实验室">
-					花字实验室
+				<span className="truncate" title="Styled Text Lab">
+					Styled Text Lab
 				</span>
 			</button>
 			{styleLabOpen && (
@@ -2067,7 +2067,9 @@ export function TextView() {
 	}) => {
 		const updates = buildTextStyleLabUpdates({ animations, style });
 		if (!updates) {
-			toast.error("该花字依赖 Offcut 尚未支持的纹理或运行时效果");
+			toast.error(
+				"This styled text relies on textures or runtime effects that Offcut does not support yet"
+			);
 			return;
 		}
 		const timeline = useTimelineStore.getState();
@@ -2088,13 +2090,13 @@ export function TextView() {
 					index === 0
 				);
 			}
-			toast.success(`已应用 ${style.title ?? "本机花字"}`);
+			toast.success(`Applied ${style.title ?? "Local styled text"}`);
 			return;
 		}
 		const element = buildTextStyleLabElement({ animations, style });
 		if (!element) return;
 		const added = timeline.addTextAtTime(element, getPlayheadTime());
-		if (added) toast.success(`已添加 ${style.title ?? "本机花字"}`);
+		if (added) toast.success(`Added ${style.title ?? "Local styled text"}`);
 	};
 	const handleSelectCategory = ({
 		categoryId,

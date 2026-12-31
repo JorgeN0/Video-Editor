@@ -525,17 +525,18 @@ export async function readJianyingTextStyleCover({
 }: {
 	entry: JianyingTextStyleCatalogEntry;
 }) {
-	if (!entry.coverPath) throw new Error("本机花字缓存没有缩略图");
+	if (!entry.coverPath)
+		throw new Error("The local styled text cache has no thumbnail");
 	const fileStats = await stat(entry.coverPath);
 	if (!(fileStats.isFile() && fileStats.size > 0)) {
-		throw new Error("本机花字缩略图已经消失");
+		throw new Error("The local styled text thumbnail no longer exists");
 	}
 	if (fileStats.size > MAXIMUM_COVER_BYTES) {
-		throw new Error("本机花字缩略图过大");
+		throw new Error("The local styled text thumbnail is too large");
 	}
 	const bytes = await readFile(entry.coverPath);
 	if (!bytes.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE)) {
-		throw new Error("本机花字缩略图格式无效");
+		throw new Error("Invalid local styled text thumbnail format");
 	}
 	return bytes;
 }

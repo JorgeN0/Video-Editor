@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 18314,
-			"checksumSha256": "9d13344c016a8ce33de85553fca54ab9eba299dccf685aa7c408a4034b855715",
+			"byteSize": 19150,
+			"checksumSha256": "87dfce764bf6ef23863f6434d6f618889373a5e3a209c46a4504717ba8cd35b7",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-quote/outline@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2230,
-			"checksumSha256": "94b8b18f96023e4a98d72a749d9b3d53e6774bdf9e2be27b41c021a314f43846",
+			"byteSize": 2205,
+			"checksumSha256": "61bc9164c3677e5e40640a8886d17fd4aa303d363b2d8777503b1be3e68769ea",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "quote-outline",
-			"name": "引用描边",
+			"name": "QuoteOutline",
 			"category": "quote",
 			"groupId": "new-text",
 			"variantId": "outline",
-			"content": "金句",
+			"content": "Quote",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"quote",
-				"引用",
-				"金句",
+				"Quote",
 				"outline",
+				"Outline",
 				"描边",
 				"轮廓",
 				"stroke",
 				"quote-outline",
-				"引用描边",
+				"QuoteOutline",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-quote-outline",
 				"packageId": "text-new-text-quote",
@@ -91,8 +90,8 @@
 		"template": {
 			"id": "quote-outline",
 			"type": "text",
-			"name": "引用描边",
-			"content": "金句",
+			"name": "QuoteOutline",
+			"content": "Quote",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fffbeb",

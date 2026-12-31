@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 18992,
-			"checksumSha256": "358cc08efda271403afa2d7e4b86c7a6491c64c14895e89a9d94bcade35c6c6a",
+			"byteSize": 16376,
+			"checksumSha256": "2553fedbf09e0390c11bf7da05a1c511ebea1cd3d4a296402669f274fa2eaf4a",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/outline@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2217,
-			"checksumSha256": "f8a40aa1b40627d42a6a2d32344f989c72196c02a7b9216ddf47c79813fd13ba",
+			"byteSize": 2205,
+			"checksumSha256": "3df026f0781e109045c0c7fb8d9972068d7469d54fed8c02e4f70d0d28d6ea29",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "title-outline",
-			"name": "标题描边",
+			"name": "TitleOutline",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "outline",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"outline",
+				"Outline",
 				"描边",
 				"轮廓",
 				"stroke",
 				"title-outline",
-				"标题描边",
+				"TitleOutline",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-outline",
 				"packageId": "text-new-text-title",
@@ -90,8 +90,8 @@
 		"template": {
 			"id": "title-outline",
 			"type": "text",
-			"name": "标题描边",
-			"content": "标题",
+			"name": "TitleOutline",
+			"content": "Title",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#dbeafe",

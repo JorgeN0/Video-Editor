@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 23800,
-			"checksumSha256": "3bb0ae5e853a6634dcc8d297b46156d5e9d45acdd6f40c70f99e181d4289ff26",
+			"byteSize": 22128,
+			"checksumSha256": "e1d0821dcb7cd7e2ddcd001e2cbfe5631e28bb8421c6be2885985facc5ed0b9b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/comic@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2488,
-			"checksumSha256": "43ac23e2cb12e7a790d6b611c072243533473394da8fbaca2dbf0e1492ead664",
+			"byteSize": 2438,
+			"checksumSha256": "850adc6ea36155fe1130e040133e4a66d5007357f2d5a32c54da1d4cc06b46fb",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -52,26 +52,25 @@
 		},
 		"definition": {
 			"id": "downloaded-comic",
-			"name": "已下载漫画",
+			"name": "Comic",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "comic",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"comic",
+				"Comic",
 				"漫画",
 				"综艺",
 				"爆炸",
 				"boom",
 				"downloaded-comic",
-				"已下载漫画",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-downloaded-comic",
 				"packageId": "text-mine-downloaded",
@@ -104,8 +103,8 @@
 		"template": {
 			"id": "downloaded-comic",
 			"type": "text",
-			"name": "已下载漫画",
-			"content": "已下载",
+			"name": "Comic",
+			"content": "Downloaded",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#f0fdf4",

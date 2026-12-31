@@ -200,7 +200,7 @@ test.describe("P1 editor parity with real video", () => {
 			.getByRole("tab", { name: "Cutout", exact: true })
 			.click();
 		await expect(
-			properties.getByRole("tab", { name: "人物抠像", exact: true })
+			properties.getByRole("tab", { name: "Portrait cutout", exact: true })
 		).toHaveAttribute("aria-selected", "true");
 		const basicQuality = properties.getByTestId("person-cutout-quality-basic");
 		const fineQuality = properties.getByTestId("person-cutout-quality-fine");

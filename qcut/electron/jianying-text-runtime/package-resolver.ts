@@ -144,7 +144,8 @@ async function resolvePackageWithinRoot({
 	) {
 		throw new JianyingTextPackageError({
 			code: "package-invalid",
-			message: "剪映花字缓存路径越过了允许的资源目录。",
+			message:
+				"The JianYing styled text cache path goes outside the allowed resource folder.",
 		});
 	}
 	return packagePath;
@@ -183,7 +184,7 @@ async function resolveRootPackage({
 	});
 	throw new JianyingTextPackageError({
 		code: "package-missing",
-		message: `${recoveryMessage} 请刷新花字实验室以补全 Offcut 私有备份。`,
+		message: `${recoveryMessage} Refresh Styled Text Lab to complete the Offcut private backup.`,
 	});
 }
 
@@ -198,7 +199,7 @@ export async function resolveJianyingTextPackage({
 	) {
 		throw new JianyingTextPackageError({
 			code: "package-invalid",
-			message: "剪映花字资源引用格式无效。",
+			message: "Invalid JianYing styled text resource reference format.",
 		});
 	}
 	const { cacheRoot, root } = await packageContext();
@@ -246,13 +247,14 @@ export async function resolveJianyingTextPackage({
 			message:
 				config === undefined
 					? "剪映花字 config.json 缺失或损坏。"
-					: "剪映花字缓存类型与项目引用不一致。",
+					: "The JianYing styled text cache type does not match the project reference.",
 		});
 	}
 	if (packageKind !== reference.packageKind) {
 		throw new JianyingTextPackageError({
 			code: "package-invalid",
-			message: "剪映花字缓存类型与项目引用不一致。",
+			message:
+				"The JianYing styled text cache type does not match the project reference.",
 		});
 	}
 	let componentManifest: JianyingTextComponentManifest | undefined;
@@ -265,7 +267,8 @@ export async function resolveJianyingTextPackage({
 		} catch {
 			throw new JianyingTextPackageError({
 				code: "package-invalid",
-				message: "剪映花字主组件目录无效或包含不安全路径。",
+				message:
+					"The JianYing styled text main component folder is invalid or contains an unsafe path.",
 			});
 		}
 	}
@@ -360,11 +363,11 @@ export async function resolveJianyingTextPackage({
 		const dependencySummary = missingDependencies
 			.slice(0, 3)
 			.map(({ resourceId, role }) => `${role}:${resourceId}`)
-			.join("、");
+			.join(", ");
 		const remaining = blockingDependencies.length - 3;
 		throw new JianyingTextPackageError({
 			code: "dependency-missing",
-			message: `Offcut 花字私有备份缺少动态依赖 ${dependencySummary}${remaining > 0 ? ` 等 ${blockingDependencies.length} 项` : ""}，请刷新花字实验室以补全备份。`,
+			message: `The Offcut private styled text backup is missing dynamic dependency ${dependencySummary}${remaining > 0 ? ` and more (${blockingDependencies.length} items total)` : ""}. Refresh Styled Text Lab to complete the backup.`,
 			diagnostics: scriptResources?.diagnostics,
 			missingDependencies,
 		});
@@ -395,7 +398,7 @@ export async function resolveJianyingTextPackage({
 						code: "script-host-compatible-package-missing" as const,
 						severity: "warning" as const,
 						message:
-							"当前运行时缺少此自定义轮廓所需的兼容脚本宿主；Offcut 已保留文字与动画并省略该装饰层。",
+							"The current runtime lacks the compatible script host this custom outline needs. Offcut kept the text and animation and omitted this decoration layer.",
 						resourceId: reference.resourceId,
 					},
 				]

@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-pop",
-		"name": "基础文本弹幕",
+		"name": "Basic textBullet comments",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "pop",
@@ -23,19 +23,19 @@
 		"stylePresetId": "yellow-pop",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"pop",
+			"Bullet comments",
 			"弹幕",
 			"综艺",
 			"冲击",
 			"variety",
 			"basic-pop",
-			"基础文本弹幕",
+			"Basic textBullet comments",
 			"new-text"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-pop",
 			"packageId": "text-new-text-basic",
@@ -66,7 +66,7 @@
 	"template": {
 		"id": "basic-pop",
 		"type": "text",
-		"name": "基础文本弹幕",
+		"name": "Basic textBullet comments",
 		"content": "Default text",
 		"fontSize": 72,
 		"fontFamily": "Arial",

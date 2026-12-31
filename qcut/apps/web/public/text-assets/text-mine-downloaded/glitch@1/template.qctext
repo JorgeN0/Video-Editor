@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15430,
-			"checksumSha256": "b55880d70bf077593a93cacbc381b84beef2c8fcbfc412489fcbf9f603ef195d",
+			"byteSize": 12616,
+			"checksumSha256": "ed322e1c6f33e75e6ce3958e33f9b98aba629bf28a93b13676e3002477b0de55",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/glitch@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2462,
-			"checksumSha256": "cdfbef9bb6a52dbbaab22126b16b9027c553e5269cc4c5069c34d456008f40e9",
+			"byteSize": 2415,
+			"checksumSha256": "65fb35dfb6ac7227d40b74c9600181c605ad3adcb69968673225916c18113f8e",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,25 @@
 		},
 		"definition": {
 			"id": "downloaded-glitch",
-			"name": "已下载故障",
+			"name": "Glitch",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "glitch",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"glitch",
+				"Glitch",
 				"故障",
 				"赛博",
 				"抖动",
 				"cyber",
 				"downloaded-glitch",
-				"已下载故障",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-downloaded-glitch",
 				"packageId": "text-mine-downloaded",
@@ -102,8 +101,8 @@
 		"template": {
 			"id": "downloaded-glitch",
 			"type": "text",
-			"name": "已下载故障",
-			"content": "已下载",
+			"name": "Glitch",
+			"content": "Downloaded",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#f0fdf4",

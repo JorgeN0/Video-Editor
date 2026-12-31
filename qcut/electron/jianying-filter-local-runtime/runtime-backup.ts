@@ -93,7 +93,9 @@ async function readCoreUuid({ binaryPath }: { binaryPath: string }) {
 		.map((line) => /UUID:\s+([0-9A-F-]+)\s+\(([^)]+)\)/i.exec(line))
 		.find((candidate) => candidate?.[2] === expectedArchitecture);
 	if (!match?.[1]) {
-		throw new Error("无法读取剪映本机运行库的架构 UUID");
+		throw new Error(
+			"Could not read the architecture UUID of the local JianYing runtime library"
+		);
 	}
 	return match[1].toUpperCase();
 }
@@ -302,7 +304,9 @@ async function copyTask({
 	task: CopyTask;
 }): Promise<void> {
 	if (!(await pathExists({ filePath: task.sourcePath }))) {
-		throw new Error(`本机滤镜备份缺少来源：${task.kind}`);
+		throw new Error(
+			`The local filter backup is missing a source: ${task.kind}`
+		);
 	}
 	const destinationPath = path.join(
 		runtimeRoot,
@@ -401,7 +405,7 @@ async function verifySnapshot({
 	const manifest = await readJianyingFilterPrivateRuntimeManifest({
 		runtimeRoot,
 	});
-	if (!manifest) throw new Error("本机滤镜备份清单无效");
+	if (!manifest) throw new Error("Invalid local filter backup manifest");
 	await verifyJianyingFilterPrivateRuntimeFiles({
 		runtimeRoot,
 		expected: manifest.files,
@@ -503,7 +507,8 @@ export async function backupJianyingFilterRuntime({
 				files,
 			},
 		});
-		if (!manifest) throw new Error("无法创建本机滤镜备份清单");
+		if (!manifest)
+			throw new Error("Could not create the local filter backup manifest");
 		await writeFile(
 			path.join(stagingRoot, JIANYING_FILTER_PRIVATE_RUNTIME_MANIFEST),
 			`${JSON.stringify(manifest, null, 2)}\n`,

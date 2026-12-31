@@ -87,7 +87,9 @@ function packagePathForRuntime({
 		(candidate) => candidate.runtimePackage === runtimePackage
 	);
 	if (!resolved?.packagePath) {
-		throw new Error(`剪映美颜美体效果包缺失: ${runtimePackage}`);
+		throw new Error(
+			`JianYing face retouch and body shaping effect pack missing: ${runtimePackage}`
+		);
 	}
 	return resolved.packagePath;
 }
@@ -130,7 +132,7 @@ function selectedMakeupCards({
 		if (!baseSelected && faceEntries.length === 0) return [];
 		const resolution = resolutionById.get(card.id);
 		if (!resolution?.packagePath) {
-			throw new Error(`剪映美妆卡片尚未缓存: ${card.titleZh}`);
+			throw new Error(`JianYing makeup card not cached yet: ${card.titleZh}`);
 		}
 		return [
 			{
@@ -157,7 +159,10 @@ function staticStage({
 	plan: PortraitFacePlanEntry[];
 }): JianyingPortraitRenderStage {
 	const [baseEntry, ...faceEntries] = plan;
-	if (!baseEntry) throw new Error("剪映美颜美体渲染计划为空");
+	if (!baseEntry)
+		throw new Error(
+			"The JianYing face retouch and body shaping render plan is empty"
+		);
 	const runtimeControls = jianyingPortraitControlsForRuntimePackage({
 		runtimePackage,
 	});

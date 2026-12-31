@@ -229,7 +229,7 @@ export async function addPrivateRealRuntimeWithUi({
 	await ensureStickersTabActive(page);
 	const labEntry = page.getByTestId("sticker-reference-lab-entry");
 	await expect(labEntry).toBeVisible({ timeout: 60_000 });
-	await labEntry.getByRole("button", { name: "贴纸实验室" }).click();
+	await labEntry.getByRole("button", { name: "Sticker Lab" }).click();
 	const category = page.getByTestId(
 		`sticker-lab-category-private-${runtimeCase.categoryId}`
 	);
@@ -243,7 +243,7 @@ export async function addPrivateRealRuntimeWithUi({
 	);
 	await expect(card).toBeEnabled({ timeout: 60_000 });
 	await expect(card).toHaveAccessibleName(
-		`添加${runtimeCase.displayName}到时间线`
+		`Add ${runtimeCase.displayName} to timeline`
 	);
 	const preview = card.getByRole("img", {
 		exact: true,

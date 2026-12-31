@@ -15,34 +15,35 @@
 	},
 	"definition": {
 		"id": "headline-template-pop",
-		"name": "标题模板弹幕",
+		"name": "Title templatesBullet comments",
 		"category": "headline-template",
 		"groupId": "templates",
 		"variantId": "pop",
-		"content": "结论先说",
+		"content": "Conclusion first",
 		"stylePresetId": "yellow-pop",
 		"keywords": [
 			"headline-template",
-			"标题模板",
-			"标题",
-			"三段式标题",
-			"核心观点",
-			"爆点标题",
-			"结论先说",
+			"Title templates",
+			"Title",
+			"Three-part title",
+			"Core idea",
+			"Viral title",
+			"Conclusion first",
 			"headline",
+			"标题模板",
 			"结构",
 			"开头",
 			"pop",
+			"Bullet comments",
 			"弹幕",
 			"综艺",
 			"冲击",
 			"variety",
 			"headline-template-pop",
-			"标题模板弹幕",
+			"Title templatesBullet comments",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-headline-template-pop",
 			"packageId": "text-templates-headline-template",
@@ -73,8 +74,8 @@
 	"template": {
 		"id": "headline-template-pop",
 		"type": "text",
-		"name": "标题模板弹幕",
-		"content": "结论先说",
+		"name": "Title templatesBullet comments",
+		"content": "Conclusion first",
 		"fontSize": 72,
 		"fontFamily": "Arial",
 		"color": "#38bdf8",
@@ -118,34 +119,34 @@
 	},
 	"templatePack": {
 		"id": "pack-headline-template-pop",
-		"name": "标题模板弹幕 pack",
+		"name": "Title templatesBullet comments pack",
 		"category": "headline-template",
 		"copySlots": [
 			{
-				"defaultContent": "本期重点",
+				"defaultContent": "Key points today",
 				"elementIndex": 0,
 				"id": "kicker",
-				"label": "眉标题"
+				"label": "Eyebrow heading"
 			},
 			{
-				"defaultContent": "结论先说",
+				"defaultContent": "Conclusion first",
 				"elementIndex": 1,
 				"id": "headline",
-				"label": "主标题"
+				"label": "Main title"
 			},
 			{
-				"defaultContent": "三句话讲清楚",
+				"defaultContent": "Explained in three lines",
 				"elementIndex": 2,
 				"id": "subhead",
-				"label": "副标题"
+				"label": "Subtitle"
 			}
 		],
 		"elements": [
 			{
 				"id": "headline-template-pop",
 				"type": "text",
-				"name": "标题模板弹幕 Kicker",
-				"content": "本期重点",
+				"name": "Title templatesBullet comments Kicker",
+				"content": "Key points today",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "#020617",
@@ -190,8 +191,8 @@
 			{
 				"id": "headline-template-pop",
 				"type": "text",
-				"name": "标题模板弹幕 Headline",
-				"content": "结论先说",
+				"name": "Title templatesBullet comments Headline",
+				"content": "Conclusion first",
 				"fontSize": 72,
 				"fontFamily": "Arial",
 				"color": "#38bdf8",
@@ -236,8 +237,8 @@
 			{
 				"id": "headline-template-pop",
 				"type": "text",
-				"name": "标题模板弹幕 Subhead",
-				"content": "三句话讲清楚",
+				"name": "Title templatesBullet comments Subhead",
+				"content": "Explained in three lines",
 				"fontSize": 34,
 				"fontFamily": "Arial",
 				"color": "#38bdf8",

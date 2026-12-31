@@ -200,13 +200,17 @@ async function listFiles({
 			const absolutePath = path.join(directory, entry.name);
 			const metadata = await lstat(absolutePath);
 			if (metadata.isSymbolicLink()) {
-				throw new Error("本机算法资源包含不允许的符号链接。");
+				throw new Error(
+					"The local algorithm resources contain a disallowed symbolic link."
+				);
 			}
 			if (metadata.isDirectory()) {
 				return listFiles({ directory: absolutePath, root });
 			}
 			if (!metadata.isFile()) {
-				throw new Error("本机算法资源包含不支持的文件类型。");
+				throw new Error(
+					"The local algorithm resources contain an unsupported file type."
+				);
 			}
 			return [
 				{ absolutePath, relativePath: path.relative(root, absolutePath) },
@@ -227,7 +231,9 @@ async function listOptionalDirectoryFiles({
 	});
 	if (!metadata) return [];
 	if (!metadata.isDirectory()) {
-		throw new Error("Offcut 现有本机资源包目录无效。");
+		throw new Error(
+			"The existing Offcut local resource package folder is invalid."
+		);
 	}
 	return listFiles({ directory });
 }
@@ -327,7 +333,7 @@ async function findCompatibleRuntimeSource({
 		.sort((left, right) => right.packageCount - left.packageCount)[0];
 	if (!compatible) {
 		throw new Error(
-			`未找到与 Offcut bridge 兼容的本机特效运行库（需要 ${SUPPORTED_CORE_UUID}）。`
+			`No local effect runtime library compatible with the Offcut bridge was found (${SUPPORTED_CORE_UUID} required).`
 		);
 	}
 	return compatible.runtimeRoot;
@@ -471,7 +477,8 @@ async function readCoreUuid({
 		.split("\n")
 		.map((line) => /UUID:\s+([0-9A-F-]+)\s+\(([^)]+)\)/i.exec(line))
 		.find((candidate) => candidate?.[2] === architecture);
-	if (!match?.[1]) throw new Error("无法读取本机特效运行库版本。");
+	if (!match?.[1])
+		throw new Error("Could not read the local effect runtime library version.");
 	return match[1].toUpperCase();
 }
 
@@ -662,7 +669,9 @@ async function createOfflineRuntime({
 		if (
 			!(await isReadyQCutEffectOfflineRuntime({ runtimeRoot: stagingRoot }))
 		) {
-			throw new Error("Offcut 本机特效运行环境备份不完整。");
+			throw new Error(
+				"The Offcut local effect runtime environment backup is incomplete."
+			);
 		}
 		const digest = createHash("sha256")
 			.update(coreUuid)
@@ -707,7 +716,9 @@ export async function ensureQCutEffectOfflineRuntime({
 	readCoreUuid: resolveCoreUuid = readCoreUuid,
 }: EnsureOfflineRuntimeOptions = {}): Promise<string> {
 	if (process.platform !== "darwin") {
-		throw new Error("本机剪映特效离线运行仅支持 macOS。");
+		throw new Error(
+			"Running local JianYing effects offline is only supported on macOS."
+		);
 	}
 	const current = qcutEffectPrivateRuntimeCurrent({ privateRuntimeRoot });
 	if (await isReadyQCutEffectOfflineRuntime({ runtimeRoot: current })) {
@@ -715,7 +726,10 @@ export async function ensureQCutEffectOfflineRuntime({
 	}
 	if (pendingRuntime) return pendingRuntime;
 	const resolvedAppBundle = appBundlePath ?? (await findAppBundle());
-	if (!resolvedAppBundle) throw new Error("未找到可备份的本机剪映运行环境。");
+	if (!resolvedAppBundle)
+		throw new Error(
+			"No local JianYing runtime environment was found to back up."
+		);
 	const task = createOfflineRuntime({
 		appBundlePath: resolvedAppBundle,
 		userModelDirectory,

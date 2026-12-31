@@ -55,7 +55,7 @@ export function JianyingTimelineTransitionOverlay({
 			muted
 			playsInline
 			preload="auto"
-			aria-label="时间线转场预览"
+			aria-label="Timeline transition preview"
 			data-testid="jianying-timeline-transition-preview"
 			data-transition-id={candidate.transitionId}
 			onLoadedMetadata={syncPlayback}

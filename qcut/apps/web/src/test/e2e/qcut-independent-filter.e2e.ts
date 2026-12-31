@@ -124,17 +124,17 @@ test.describe("Offcut independent Metal filter", () => {
 			await clip.click();
 			await page.getByTestId("filters-panel-tab").click();
 			await page
-				.getByRole("button", { name: "滤镜实验室", exact: true })
+				.getByRole("button", { name: "Filter Lab", exact: true })
 				.click();
 			await page
 				.getByRole("tab", { name: "Offcut Metal", exact: true })
 				.click();
 			const shelf = page.getByTestId("independent-filter-shelf");
 			await expect(
-				shelf.getByRole("button", { name: "应用 迷雾 Offcut Metal" })
+				shelf.getByRole("button", { name: "Apply Fog Offcut Metal" })
 			).toBeEnabled({ timeout: 30_000 });
 			await shelf
-				.getByRole("button", { name: "应用 迷雾 Offcut Metal" })
+				.getByRole("button", { name: "Apply Fog Offcut Metal" })
 				.click();
 			await expect
 				.poll(() => readEffect({ page }))
@@ -176,9 +176,11 @@ test.describe("Offcut independent Metal filter", () => {
 			await expect
 				.poll(() => readEffect({ page }))
 				.toMatchObject({ intensity: 100 });
-			await page.getByRole("tab", { name: "剪映本机", exact: true }).click();
+			await page
+				.getByRole("tab", { name: "JianYing local", exact: true })
+				.click();
 			await expect(
-				page.getByRole("searchbox", { name: "搜索剪映滤镜目录" })
+				page.getByRole("searchbox", { name: "Search JianYing filter catalog" })
 			).toBeVisible();
 			await page
 				.getByRole("tab", { name: "Offcut Metal", exact: true })
@@ -222,15 +224,19 @@ test.describe("Offcut independent Metal filter", () => {
 								cards.find(
 									(card) =>
 										card.implementation === "single-lut" &&
-										card.categories.includes("黑白")
+										card.categories.includes("Black & White")
 								)!,
 							];
 				expect(selected.every(Boolean)).toBe(true);
-				await library.getByRole("button", { name: "下一页 LUT" }).click();
+				await library
+					.getByRole("button", { name: "Next page of LUTs" })
+					.click();
 				await expect(
-					library.getByRole("button", { name: "上一页 LUT" })
+					library.getByRole("button", { name: "Previous page of LUTs" })
 				).toBeEnabled();
-				await library.getByRole("button", { name: "上一页 LUT" }).click();
+				await library
+					.getByRole("button", { name: "Previous page of LUTs" })
+					.click();
 				await library.getByRole("searchbox").scrollIntoViewIfNeeded();
 				const thumbnails = await page.evaluate(
 					async (ids) =>
@@ -330,13 +336,13 @@ test.describe("Offcut independent Metal filter", () => {
 				});
 				await page.getByTestId("filters-panel-tab").click();
 				await page
-					.getByRole("button", { name: "滤镜实验室", exact: true })
+					.getByRole("button", { name: "Filter Lab", exact: true })
 					.click();
 				await page
 					.getByRole("tab", { name: "Offcut Metal", exact: true })
 					.click();
 				await shelf
-					.getByRole("button", { name: "应用 迷雾 Offcut Metal" })
+					.getByRole("button", { name: "Apply Fog Offcut Metal" })
 					.click();
 				await expect
 					.poll(() => readEffect({ page }))
@@ -371,7 +377,10 @@ test.describe("Offcut independent Metal filter", () => {
 			});
 			await page.reload();
 			await expect(
-				page.getByText("Offcut Metal 渲染失败，预览未更新", { exact: true })
+				page.getByText(
+					"Offcut Metal rendering failed. The preview was not updated",
+					{ exact: true }
+				)
 			).toBeVisible({ timeout: 30_000 });
 			await page.screenshot({
 				path: join(evidence, "04-preview-failure-visible.png"),

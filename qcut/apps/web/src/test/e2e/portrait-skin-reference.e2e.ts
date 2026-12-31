@@ -85,8 +85,10 @@ test("eight skin controls render, reset, reopen and export with legacy keys", as
 	page.on("pageerror", (error) => errors.push(error.message));
 	try {
 		const { panel } = await preparePortraitReferenceProject({ page, source });
-		await panel.getByRole("button", { name: "五官精修", exact: true }).click();
-		await panel.getByRole("button", { name: "皮肤管理", exact: true }).click();
+		await panel
+			.getByRole("button", { name: "Facial features", exact: true })
+			.click();
+		await panel.getByRole("button", { name: "Skin care", exact: true }).click();
 		const skin = page.getByTestId("portrait-section-skin");
 		const labels = await page
 			.getByTestId("portrait-group-skin")
@@ -139,10 +141,12 @@ test("eight skin controls render, reset, reopen and export with legacy keys", as
 				.poll(() => readValues({ page }))
 				.toEqual({ [control.key]: 100 });
 			await skin
-				.getByRole("button", { name: `重置${control.label}`, exact: true })
+				.getByRole("button", { name: `Reset ${control.label}`, exact: true })
 				.click();
 			await expect(page.getByTestId("color-preview-canvas")).toHaveCount(0);
-			await skin.getByRole("button", { name: "重置本组", exact: true }).click();
+			await skin
+				.getByRole("button", { name: "Reset this group", exact: true })
+				.click();
 			await expect.poll(() => readValues({ page })).toEqual({});
 		}, Promise.resolve());
 		const folds = await changeAndCapture({
@@ -202,11 +206,11 @@ test("eight skin controls render, reset, reopen and export with legacy keys", as
 		});
 		await page
 			.getByTestId("media-properties")
-			.getByRole("tab", { name: "美颜美体", exact: true })
+			.getByRole("tab", { name: "Retouch", exact: true })
 			.click();
 		const group = page
 			.getByTestId("jianying-portrait-adjustments")
-			.getByRole("button", { name: "皮肤管理", exact: true });
+			.getByRole("button", { name: "Skin care", exact: true });
 		if ((await group.getAttribute("aria-expanded")) !== "true")
 			await group.click();
 		await expect(page.getByLabel("祛法令纹数值", { exact: true })).toHaveValue(

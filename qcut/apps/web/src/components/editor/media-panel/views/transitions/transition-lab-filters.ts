@@ -34,19 +34,19 @@ const GL_TRANSITION_PRESET_COUNT = TRANSITION_LAB_PRESETS.filter(
 export const TRANSITION_LAB_SOURCE_OPTIONS = [
 	{
 		id: "all",
-		label: "全部",
+		label: "All",
 		count:
 			TRANSITION_LAB_PRESETS.length + JIANYING_LOCAL_TRANSITION_PRESETS.length,
 	},
 	{ id: "qcut", label: "Offcut Shader", count: CLEAN_ROOM_PRESET_COUNT },
 	{
 		id: "gl-transitions",
-		label: "开源 Shader",
+		label: "Open-source shaders",
 		count: GL_TRANSITION_PRESET_COUNT,
 	},
 	{
 		id: "jianying-local",
-		label: "本机剪映",
+		label: "Local JianYing",
 		count: JIANYING_LOCAL_TRANSITION_PRESETS.length,
 	},
 ] as const satisfies ReadonlyArray<{

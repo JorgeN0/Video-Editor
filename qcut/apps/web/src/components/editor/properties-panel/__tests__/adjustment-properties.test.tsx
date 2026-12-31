@@ -70,7 +70,7 @@ describe("AdjustmentProperties", () => {
 		render(
 			<AdjustmentProperties element={adjustment} trackId="adjustment-track" />
 		);
-		fireEvent.click(screen.getByLabelText("启用调节"));
+		fireEvent.click(screen.getByLabelText("Enable adjustment"));
 
 		expect(updateAdjustmentElement).toHaveBeenCalledWith(
 			"adjustment-track",
@@ -93,15 +93,17 @@ describe("AdjustmentProperties", () => {
 		);
 
 		expect(screen.getByTestId("color-module-basic")).toBeVisible();
-		expect(screen.getByRole("tab", { name: "基础" })).toBeInTheDocument();
+		expect(screen.getByRole("tab", { name: "Basic" })).toBeInTheDocument();
 		expect(screen.getByRole("tab", { name: "HSL" })).toBeInTheDocument();
-		expect(screen.getByRole("tab", { name: "曲线" })).toBeInTheDocument();
-		expect(screen.getByRole("tab", { name: "色轮" })).toBeInTheDocument();
-		expect(screen.getByRole("tab", { name: "蒙版" })).toBeInTheDocument();
+		expect(screen.getByRole("tab", { name: "Curves" })).toBeInTheDocument();
+		expect(
+			screen.getByRole("tab", { name: "Color wheels" })
+		).toBeInTheDocument();
+		expect(screen.getByRole("tab", { name: "Mask" })).toBeInTheDocument();
 		expect(screen.getByTestId("color-module-lut")).toBeVisible();
-		expect(screen.getByText("色彩")).toBeVisible();
-		expect(screen.getByText("明度")).toBeVisible();
-		expect(screen.getByText("效果")).toBeVisible();
+		expect(screen.getByText("Color")).toBeVisible();
+		expect(screen.getByText("Lightness")).toBeVisible();
+		expect(screen.getByText("Effects")).toBeVisible();
 	});
 
 	it("adds editable masks to the selected adjustment layer", async () => {
@@ -116,8 +118,8 @@ describe("AdjustmentProperties", () => {
 			<AdjustmentProperties element={adjustment} trackId="adjustment-track" />
 		);
 
-		await activateTab({ name: "蒙版", visibleTestId: "media-mask-shape-grid" });
-		fireEvent.click(screen.getByLabelText("选择矩形蒙版"));
+		await activateTab({ name: "Mask", visibleTestId: "media-mask-shape-grid" });
+		fireEvent.click(screen.getByLabelText("Select and trim Rectangle mask"));
 
 		expect(updateAdjustmentElement).toHaveBeenCalledWith(
 			"adjustment-track",
@@ -126,7 +128,7 @@ describe("AdjustmentProperties", () => {
 				masks: [
 					expect.objectContaining({
 						type: "rectangle",
-						name: "蒙版 1",
+						name: "Mask 1",
 					}),
 				],
 			},
@@ -157,7 +159,7 @@ describe("AdjustmentProperties", () => {
 			/>
 		);
 
-		await activateTab({ name: "蒙版", visibleTestId: "color-module-mask" });
+		await activateTab({ name: "Mask", visibleTestId: "color-module-mask" });
 		const maskLabel = within(screen.getByTestId("color-module-mask"))
 			.getByText("主体范围")
 			.closest("label");
@@ -198,12 +200,15 @@ describe("AdjustmentProperties", () => {
 			/>
 		);
 
-		await activateTab({ name: "色轮", visibleTestId: "color-module-wheels" });
-		fireEvent.click(screen.getByText("亮度与关键帧"));
+		await activateTab({
+			name: "Color wheels",
+			visibleTestId: "color-module-wheels",
+		});
+		fireEvent.click(screen.getByText("Brightness and keyframes"));
 
-		expect(screen.getByLabelText("暗部 X数值")).toBeVisible();
-		expect(screen.getByLabelText("暗部 Y数值")).toBeVisible();
-		const luminanceInput = screen.getByLabelText("暗部亮度数值");
+		expect(screen.getByLabelText("Shadows X value")).toBeVisible();
+		expect(screen.getByLabelText("Shadows Y value")).toBeVisible();
+		const luminanceInput = screen.getByLabelText("Shadows brightness value");
 		expect(luminanceInput).toHaveValue(12);
 		fireEvent.change(luminanceInput, { target: { value: "18" } });
 		expect(updateAdjustmentElement).toHaveBeenCalledWith(
@@ -220,7 +225,9 @@ describe("AdjustmentProperties", () => {
 		);
 
 		updateAdjustmentElement.mockClear();
-		fireEvent.click(screen.getByRole("button", { name: "添加暗部亮度关键帧" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Add Shadows brightness keyframe" })
+		);
 		expect(updateAdjustmentElement).toHaveBeenCalledWith(
 			"adjustment-track",
 			"adjustment-1",

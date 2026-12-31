@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 13222,
-			"checksumSha256": "423298c3dd7781401c8f3193f28258ad5fd529f2e78a0fbd0e8abe81733c7da1",
+			"byteSize": 12372,
+			"checksumSha256": "f23fd0b550542f90b4582454f510e42766cd01628653e95d2ff2e890fe21e808",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/pixel@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2303,
-			"checksumSha256": "caaa2a97118beaa075e1babf44ec97418d70063f92599359503d716ed00c9eab",
+			"byteSize": 2253,
+			"checksumSha256": "071d79065e6a4f6a5e082742296ea94bc184c6f4a3a4c446a3037fc24cdf4be8",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "downloaded-pixel",
-			"name": "已下载像素",
+			"name": "Pixel",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "pixel",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"pixel",
+				"Pixel",
 				"像素",
 				"游戏",
 				"方块",
 				"game",
 				"downloaded-pixel",
-				"已下载像素",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-downloaded-pixel",
 				"packageId": "text-mine-downloaded",
@@ -93,8 +92,8 @@
 		"template": {
 			"id": "downloaded-pixel",
 			"type": "text",
-			"name": "已下载像素",
-			"content": "已下载",
+			"name": "Pixel",
+			"content": "Downloaded",
 			"fontSize": 64,
 			"fontFamily": "monospace",
 			"color": "#38bdf8",

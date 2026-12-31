@@ -136,6 +136,7 @@ export function createMediaImportAPI(): NonNullable<
 > {
 	return {
 		import: (options) => ipcRenderer.invoke("media-import:import", options),
+		save: (options) => ipcRenderer.invoke("media-import:save", options),
 		validateSymlink: (path) =>
 			ipcRenderer.invoke("media-import:validate-symlink", path),
 		locateOriginal: (mediaPath) =>

@@ -64,7 +64,9 @@ let pending: Promise<RifeHost> | undefined;
 
 async function resolveHost(): Promise<RifeHost> {
 	if (!(process.platform in manifest.targets)) {
-		throw new Error(`神经补帧没有 ${process.platform} 平台的 RIFE 程序。`);
+		throw new Error(
+			`Neural frame interpolation has no RIFE program for the ${process.platform} platform.`
+		);
 	}
 	for (const root of candidateRoots()) {
 		const platformDir = join(root, process.platform);
@@ -148,7 +150,7 @@ export async function interpolateFrameDirectory({
 				? String((error as { stderr?: unknown }).stderr ?? "").trim()
 				: "";
 		throw new Error(
-			`RIFE 补帧失败${detail ? `：${detail.split("\n").at(-1)}` : ""}`,
+			`RIFE frame interpolation failed${detail ? `：${detail.split("\n").at(-1)}` : ""}`,
 			{ cause: error }
 		);
 	}

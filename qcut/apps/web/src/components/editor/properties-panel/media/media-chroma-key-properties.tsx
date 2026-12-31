@@ -158,7 +158,7 @@ export function MediaChromaKeyProperties({
 		});
 	};
 	const pickColor = async () => {
-		toast.message("请在预览画面中点击要抠除的颜色");
+		toast.message("Click the color to remove in the preview");
 		const color = await requestPreviewColor();
 		if (!color) return;
 		persist({
@@ -227,7 +227,7 @@ export function MediaChromaKeyProperties({
 
 	return (
 		<ColorModuleSection
-			title="色度抠像"
+			title="Chroma key"
 			enabled={settings.enabled}
 			onEnabledChange={(enabled) => persist({ next: { ...settings, enabled } })}
 			onReset={() => persist({ next: { ...DEFAULT_MEDIA_CHROMA_KEY } })}
@@ -235,10 +235,10 @@ export function MediaChromaKeyProperties({
 			testId="media-chroma-key-properties"
 		>
 			<div className="flex items-center gap-2">
-				<span className="min-w-0 flex-1 text-xs">取色</span>
+				<span className="min-w-0 flex-1 text-xs">Pick color</span>
 				<Input
 					type="color"
-					aria-label="色度抠像颜色"
+					aria-label="Chroma key color"
 					value={settings.color}
 					onChange={(event) =>
 						persist({
@@ -247,7 +247,7 @@ export function MediaChromaKeyProperties({
 					}
 					className="h-7 w-12 cursor-pointer rounded-sm p-0.5"
 				/>
-				<ColorIconButton label="从预览画面取色" onClick={pickColor}>
+				<ColorIconButton label="Pick color from preview" onClick={pickColor}>
 					<Pipette className="size-3.5" />
 				</ColorIconButton>
 			</div>
@@ -267,12 +267,13 @@ export function MediaChromaKeyProperties({
 				className="group rounded-sm border px-3 py-2"
 			>
 				<summary className="flex cursor-pointer list-none items-center justify-between text-xs font-medium">
-					高级
+					Advanced
 					<ChevronDown className="size-3.5 transition-transform group-open:rotate-180" />
 				</summary>
 				<div className="mt-3 space-y-3">
 					<p className="text-[11px] text-muted-foreground">
-						可为每项参数添加关键帧，并用溢色抑制清理人物边缘的背景色
+						Add keyframes to any parameter, and use spill suppression to clean
+						background color from the subject's edges
 					</p>
 					{MEDIA_CHROMA_KEY_KEYFRAME_PROPERTIES.map(({ value, label }) =>
 						renderControl({

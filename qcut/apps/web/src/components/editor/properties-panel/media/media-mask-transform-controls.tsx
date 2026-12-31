@@ -28,7 +28,7 @@ function KeyframeButton({
 }) {
 	return (
 		<MaskIconButton
-			label={active ? `移除${label}关键帧` : `添加${label}关键帧`}
+			label={active ? `Remove ${label} keyframe` : `Add ${label} keyframe`}
 			active={active}
 			onClick={onClick}
 		>
@@ -80,7 +80,7 @@ function CompactNumericInput({
 			) : null}
 			<Input
 				type="number"
-				aria-label={`${label}数值`}
+				aria-label={`${label} value`}
 				value={draft}
 				min={min}
 				max={max}
@@ -221,10 +221,12 @@ export function MediaMaskTransformControls({
 	return (
 		<div className="space-y-1" data-testid="media-mask-transform-controls">
 			<div className="flex h-9 items-center gap-2">
-				<PropertyItemLabel className="w-12 shrink-0">位置</PropertyItemLabel>
+				<PropertyItemLabel className="w-12 shrink-0">
+					Position
+				</PropertyItemLabel>
 				<div className="flex min-w-0 flex-1 gap-2">
 					<CompactNumericInput
-						label="X 位置"
+						label="X position"
 						prefix="X"
 						value={(mask.centerX - 0.5) * 100}
 						min={-150}
@@ -237,7 +239,7 @@ export function MediaMaskTransformControls({
 						onInteractionEnd={onInteractionEnd}
 					/>
 					<CompactNumericInput
-						label="Y 位置"
+						label="Y position"
 						prefix="Y"
 						value={(mask.centerY - 0.5) * 100}
 						min={-150}
@@ -251,7 +253,7 @@ export function MediaMaskTransformControls({
 					/>
 				</div>
 				<KeyframeButton
-					label="位置"
+					label="Position"
 					active={positionProperties.some((property) =>
 						isKeyframed({ property })
 					)}
@@ -260,10 +262,12 @@ export function MediaMaskTransformControls({
 			</div>
 
 			<div className="flex h-9 items-center gap-2">
-				<PropertyItemLabel className="w-12 shrink-0">旋转</PropertyItemLabel>
+				<PropertyItemLabel className="w-12 shrink-0">
+					Rotation
+				</PropertyItemLabel>
 				<div className="flex min-w-0 flex-1 items-center gap-2">
 					<CompactNumericInput
-						label="旋转"
+						label="Rotation"
 						suffix="°"
 						value={mask.rotation}
 						min={-180}
@@ -280,7 +284,7 @@ export function MediaMaskTransformControls({
 					</div>
 				</div>
 				<KeyframeButton
-					label="旋转"
+					label="Rotation"
 					active={isKeyframed({ property: "rotation" })}
 					onClick={() => onToggleKeyframes({ properties: ["rotation"] })}
 				/>
@@ -288,10 +292,10 @@ export function MediaMaskTransformControls({
 
 			{hasSize ? (
 				<div className="flex h-9 items-center gap-2">
-					<PropertyItemLabel className="w-12 shrink-0">大小</PropertyItemLabel>
+					<PropertyItemLabel className="w-12 shrink-0">Size</PropertyItemLabel>
 					<div className="flex min-w-0 flex-1 gap-2">
 						<CompactNumericInput
-							label="宽度"
+							label="Width"
 							prefix="W"
 							value={mask.width * 100}
 							min={0.1}
@@ -305,7 +309,7 @@ export function MediaMaskTransformControls({
 						/>
 						{hasHeight ? (
 							<CompactNumericInput
-								label="高度"
+								label="Height"
 								prefix="H"
 								value={mask.height * 100}
 								min={0.1}
@@ -319,7 +323,11 @@ export function MediaMaskTransformControls({
 							/>
 						) : null}
 						<MaskIconButton
-							label={mask.maintainAspectRatio ? "取消锁定比例" : "锁定比例"}
+							label={
+								mask.maintainAspectRatio
+									? "Unlock aspect ratio"
+									: "Lock aspect ratio"
+							}
 							active={mask.maintainAspectRatio}
 							onClick={() =>
 								onAspectRatioChange({
@@ -335,7 +343,7 @@ export function MediaMaskTransformControls({
 						</MaskIconButton>
 					</div>
 					<KeyframeButton
-						label="大小"
+						label="Size"
 						active={sizeProperties.some((property) =>
 							isKeyframed({ property })
 						)}
@@ -345,7 +353,7 @@ export function MediaMaskTransformControls({
 			) : null}
 
 			<CompactSliderRow
-				label="羽化"
+				label="Feather"
 				property="feather"
 				value={mask.feather * 100}
 				min={0}
@@ -362,7 +370,7 @@ export function MediaMaskTransformControls({
 
 			{mask.type === "rectangle" || mask.type === "text" ? (
 				<CompactSliderRow
-					label="圆角"
+					label="Corner radius"
 					property="roundness"
 					value={(mask.roundness ?? 0) * 100}
 					min={0}

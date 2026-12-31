@@ -65,7 +65,7 @@ describe("independent portrait request", () => {
 		});
 		if ("issue" in result)
 			expect(independentPortraitIssueMessage({ issue: result.issue })).toBe(
-				"自研美颜不支持这些参数：face_adjust_BrightEye、blush-native-only"
+				"Offcut face retouch does not support these settings: face_adjust_BrightEye, blush-native-only"
 			);
 	});
 
@@ -129,7 +129,7 @@ describe("independent portrait request", () => {
 		});
 		if ("issue" in result)
 			expect(independentPortraitIssueMessage({ issue: result.issue })).toBe(
-				"自研美颜只能对全部人脸统一处理，请先清除：单人或分人物设置、手动精修"
+				"Offcut face retouch can only process all faces together. First clear: Single-person or per-person settings, Manual retouch"
 			);
 	});
 
@@ -221,7 +221,7 @@ describe("independent portrait request", () => {
 		});
 		if ("issue" in result)
 			expect(independentPortraitIssueMessage({ issue: result.issue })).toBe(
-				"自研美颜不支持这些参数：手动美体·瘦身、手动美体·放大缩小"
+				"Offcut face retouch does not support these settings: manual body slim, manual body zoom"
 			);
 	});
 

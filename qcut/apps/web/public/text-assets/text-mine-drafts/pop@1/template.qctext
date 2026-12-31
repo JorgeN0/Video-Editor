@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15194,
-			"checksumSha256": "06096e2991603b58162fc562c4cb60a0165ef957f69b7f99dc4f3f219e8e1718",
+			"byteSize": 13518,
+			"checksumSha256": "c5549a6b632d8596a655c0082de8e8ef3320fe54ff7d70d556a669cff4da79bf",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/pop@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2245,
-			"checksumSha256": "017483b62e55721d45ff0aecaa2095d5ac41c7ed80d14afad4ac311e25e32863",
+			"byteSize": 2265,
+			"checksumSha256": "04b930bcd061baf216ed1b398bd3d0f973c28123a7d04f43babef2973629d930",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,26 @@
 		},
 		"definition": {
 			"id": "drafts-pop",
-			"name": "草稿弹幕",
+			"name": "DraftBullet comments",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "pop",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"pop",
+				"Bullet comments",
 				"弹幕",
 				"综艺",
 				"冲击",
 				"variety",
 				"drafts-pop",
-				"草稿弹幕",
+				"DraftBullet comments",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-pop",
 				"packageId": "text-mine-drafts",
@@ -94,8 +94,8 @@
 		"template": {
 			"id": "drafts-pop",
 			"type": "text",
-			"name": "草稿弹幕",
-			"content": "草稿",
+			"name": "DraftBullet comments",
+			"content": "Draft",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#f43f5e",

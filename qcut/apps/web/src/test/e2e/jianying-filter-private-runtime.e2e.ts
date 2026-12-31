@@ -288,12 +288,12 @@ test.describe("Jianying Filter Lab private runtime", () => {
 
 			await page.getByTestId("filters-panel-tab").click();
 			await expect(page.getByTestId("filters-view")).toBeVisible();
-			await page.getByRole("button", { name: "滤镜实验室" }).click();
+			await page.getByRole("button", { name: "Filter Lab" }).click();
 			const lab = page.getByTestId("jianying-filter-lab");
 			await expect(lab).toBeVisible();
 			await expect(
 				lab.getByTestId("jianying-filter-runtime-status")
-			).toContainText("Offcut 离线运行已就绪", { timeout: 120_000 });
+			).toContainText("Offcut is ready to run offline", { timeout: 120_000 });
 
 			const runtime = await page.evaluate(() =>
 				window.electronAPI?.jianyingFilterLab?.inspectLocalRuntime({
@@ -307,7 +307,9 @@ test.describe("Jianying Filter Lab private runtime", () => {
 				snapshotReady: true,
 				offlineReady: true,
 			});
-			await lab.getByRole("button", { name: "重新扫描本机剪映缓存" }).click();
+			await lab
+				.getByRole("button", { name: "Rescan the local JianYing cache" })
+				.click();
 			await expect(
 				lab.getByText(/显示 721 · 可用 721\/\d+ · 缓存 \d+/)
 			).toBeVisible({ timeout: 120_000 });
@@ -364,15 +366,15 @@ test.describe("Jianying Filter Lab private runtime", () => {
 			}, Promise.resolve([]));
 
 			await lab
-				.getByRole("searchbox", { name: "搜索剪映滤镜目录" })
+				.getByRole("searchbox", { name: "Search JianYing filter catalog" })
 				.fill(primaryFilter.title);
 			const card = lab.getByTestId(
 				`jianying-filter-${primaryFilter.resourceId}`
 			);
 			await expect(card).toBeVisible();
-			await expect(card.getByText("双 LUT", { exact: true })).toBeVisible();
+			await expect(card.getByText("Dual LUT", { exact: true })).toBeVisible();
 			await card
-				.getByRole("button", { name: `应用 ${primaryFilter.title}` })
+				.getByRole("button", { name: `Apply ${primaryFilter.title}` })
 				.click();
 			await expect
 				.poll(() => adjustmentLutState({ page }), { timeout: 30_000 })

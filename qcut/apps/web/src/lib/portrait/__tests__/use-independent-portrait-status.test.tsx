@@ -42,8 +42,8 @@ afterEach(() => useLocaleStore.setState({ locale: startingLocale }));
 
 describe("independent portrait capability inspection", () => {
 	it.each([
-		["install", "安装美颜运行时与视频跟踪"],
-		["custom", "自定义的美颜运行时和 Python 路径"],
+		["install", "Install face retouch runtime and video tracking"],
+		["custom", "custom face retouch runtime and Python paths"],
 	])("describes the %s action for a missing runtime", async (runtimeSetup, expected) => {
 		const inspectIndependent = vi
 			.fn()

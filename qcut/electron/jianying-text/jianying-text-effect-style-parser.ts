@@ -225,7 +225,7 @@ function validateGradientLayer({
 	return diagnostic({
 		code: "effect-style-gradient-invalid",
 		severity: "warning",
-		message: `花字 ${resourceId} 的渐变层 ${layer.path} 色标数量不一致，将交由运行时尝试降级渲染。`,
+		message: `Gradient layer ${layer.path} of styled text ${resourceId} has mismatched color stop counts. The runtime will try a fallback render.`,
 		resourceId,
 	});
 }
@@ -242,7 +242,7 @@ function textureDiagnostic({
 		return diagnostic({
 			code: "effect-style-texture-path-missing",
 			severity: "warning",
-			message: `花字 ${resourceId} 的纹理层没有资源路径，将跳过该外观并使用普通文字。`,
+			message: `The texture layer of styled text ${resourceId} has no resource path. This look will be skipped and plain text used.`,
 			resourceId,
 		});
 	}
@@ -250,7 +250,7 @@ function textureDiagnostic({
 		return diagnostic({
 			code: "effect-style-texture-outside-package",
 			severity: "warning",
-			message: `花字 ${resourceId} 的纹理路径不在资源包内，已拒绝该外观并使用普通文字。`,
+			message: `The texture path of styled text ${resourceId} is outside the resource package. This look was rejected and plain text is used.`,
 			resourceId,
 			relativePath: texture.relativePath,
 		});
@@ -258,7 +258,7 @@ function textureDiagnostic({
 	return diagnostic({
 		code: "effect-style-texture-missing",
 		severity: "warning",
-		message: `花字 ${resourceId} 缺少纹理 ${texture.relativePath}，将跳过该外观并使用普通文字。`,
+		message: `Styled text ${resourceId} is missing texture ${texture.relativePath}. This look will be skipped and plain text used.`,
 		resourceId,
 		relativePath: texture.relativePath,
 	});
@@ -282,7 +282,7 @@ export async function parseJianyingEffectStylePackage({
 	if (!packageRoot) {
 		return invalidInspection({
 			code: "effect-style-package-missing",
-			message: `花字外观资源 ${resourceId} 的本机缓存目录不存在。`,
+			message: `The local cache folder for styled text look resource ${resourceId} does not exist.`,
 			resourceId,
 		});
 	}
@@ -308,7 +308,7 @@ export async function parseJianyingEffectStylePackage({
 	) {
 		return invalidInspection({
 			code: "effect-style-config-invalid",
-			message: `花字外观资源 ${resourceId} 不是 TextStyle 包，不能作为 effectStyle 加载。`,
+			message: `Styled text look resource ${resourceId} is not a TextStyle package and cannot be loaded as an effectStyle.`,
 			resourceId,
 		});
 	}
@@ -342,7 +342,7 @@ export async function parseJianyingEffectStylePackage({
 	if (layers.length === 0) {
 		return invalidInspection({
 			code: "effect-style-layer-missing",
-			message: `花字外观资源 ${resourceId} 没有可识别的填充、描边或阴影层。`,
+			message: `Styled text look resource ${resourceId} has no recognizable fill, outline, or shadow layer.`,
 			resourceId,
 		});
 	}
@@ -395,7 +395,7 @@ export async function parseJianyingEffectStylePackage({
 					? diagnostic({
 							code: "effect-style-render-type-unknown",
 							severity: "warning",
-							message: `花字 ${resourceId} 的图层 ${layer.path} 使用未知渲染类型，将交由运行时尝试渲染。`,
+							message: `Layer ${layer.path} of styled text ${resourceId} uses an unknown render type. The runtime will try to render it.`,
 							resourceId,
 						})
 					: null;

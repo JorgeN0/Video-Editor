@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 8616,
-			"checksumSha256": "6c7ce84bb9d36922f4bc20ef49828a82498cba60ebb38466fd3832e832860624",
+			"byteSize": 8654,
+			"checksumSha256": "83f59c84767bc4d6936ee48a88d6772abebbbd7e8544062f9875e4d5c505ac82",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-timeline-template/glass@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6364,
-			"checksumSha256": "aad926bd4298106e3e67067dcf49de8e5a921a7659c0917abd0ed1f99012a208",
+			"byteSize": 6378,
+			"checksumSha256": "7f3654fa75618faf93fc62506753adedf0a17b54db0c7585fce2e1d04cceeda4",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "timeline-template-glass",
-			"name": "时间线模板玻璃",
+			"name": "Timeline templatesGlass",
 			"category": "timeline-template",
 			"groupId": "templates",
 			"variantId": "glass",
-			"content": "阶段一",
+			"content": "Stage one",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"timeline-template",
-				"时间线模板",
-				"阶段",
-				"阶段一",
-				"今天",
-				"明天",
-				"结果",
+				"Timeline templates",
+				"Stage",
+				"Stage one",
+				"Today",
+				"Tomorrow",
+				"Result",
 				"timeline",
 				"时间线",
+				"阶段",
 				"流程",
 				"glass",
+				"Glass",
 				"玻璃",
 				"透明",
 				"冰感",
 				"timeline-template-glass",
-				"时间线模板玻璃",
+				"Timeline templatesGlass",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-timeline-template-glass",
 				"packageId": "text-templates-timeline-template",
@@ -100,8 +101,8 @@
 		"template": {
 			"id": "timeline-template-glass",
 			"type": "text",
-			"name": "时间线模板玻璃",
-			"content": "阶段一",
+			"name": "Timeline templatesGlass",
+			"content": "Stage one",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#f3e8ff",
@@ -145,34 +146,34 @@
 		},
 		"templatePack": {
 			"id": "pack-timeline-template-glass",
-			"name": "时间线模板玻璃 pack",
+			"name": "Timeline templatesGlass pack",
 			"category": "timeline-template",
 			"copySlots": [
 				{
-					"defaultContent": "阶段 1",
+					"defaultContent": "Stage 1",
 					"elementIndex": 0,
 					"id": "stage-1",
-					"label": "阶段 1"
+					"label": "Stage 1"
 				},
 				{
-					"defaultContent": "阶段一",
+					"defaultContent": "Stage one",
 					"elementIndex": 1,
 					"id": "stage-2",
-					"label": "阶段 2"
+					"label": "Stage 2"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 2,
 					"id": "stage-3",
-					"label": "阶段 3"
+					"label": "Stage 3"
 				}
 			],
 			"elements": [
 				{
 					"id": "timeline-template-glass",
 					"type": "text",
-					"name": "时间线模板玻璃 Stage 1",
-					"content": "阶段 1",
+					"name": "Timeline templatesGlass Stage 1",
+					"content": "Stage 1",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#f3e8ff",
@@ -217,8 +218,8 @@
 				{
 					"id": "timeline-template-glass",
 					"type": "text",
-					"name": "时间线模板玻璃 Stage 2",
-					"content": "阶段一",
+					"name": "Timeline templatesGlass Stage 2",
+					"content": "Stage one",
 					"fontSize": 50,
 					"fontFamily": "Arial",
 					"color": "#f3e8ff",
@@ -263,8 +264,8 @@
 				{
 					"id": "timeline-template-glass",
 					"type": "text",
-					"name": "时间线模板玻璃 Stage 3",
-					"content": "结果",
+					"name": "Timeline templatesGlass Stage 3",
+					"content": "Result",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#f3e8ff",

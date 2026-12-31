@@ -50,6 +50,6 @@ describe("Jianying text style cover cache", () => {
 				cacheRoot: await createCacheRoot(),
 				styleId: `7212166583127379258/${"b".repeat(32)}`,
 			})
-		).rejects.toThrow("没有可用来源");
+		).rejects.toThrow("has no available source");
 	});
 });

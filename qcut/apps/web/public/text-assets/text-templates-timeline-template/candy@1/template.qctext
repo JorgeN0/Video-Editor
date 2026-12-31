@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 7504,
-			"checksumSha256": "dac8cc594bd2b2fe1dac15ca0f68975a6132794ea015fcc91a0d8b7db7e7a281",
+			"byteSize": 8118,
+			"checksumSha256": "78b669898179aa580ad9f81dffa9e058552821592d235555840fe1770fb7ff96",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-timeline-template/candy@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6413,
-			"checksumSha256": "d73e5e103642b86878be623c34783540bebd063e52b633134969c474bd020ba7",
+			"byteSize": 6435,
+			"checksumSha256": "54df7a5a2175ea4792b19b8e63d9f8927c388706d9b3095a395f6255be86130f",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,33 +50,34 @@
 		},
 		"definition": {
 			"id": "timeline-template-candy",
-			"name": "时间线模板糖果",
+			"name": "Timeline templatesCandy",
 			"category": "timeline-template",
 			"groupId": "templates",
 			"variantId": "candy",
-			"content": "明天",
+			"content": "Tomorrow",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"timeline-template",
-				"时间线模板",
-				"阶段",
-				"阶段一",
-				"今天",
-				"明天",
-				"结果",
+				"Timeline templates",
+				"Stage",
+				"Stage one",
+				"Today",
+				"Tomorrow",
+				"Result",
 				"timeline",
 				"时间线",
+				"阶段",
 				"流程",
 				"candy",
+				"Candy",
 				"糖果",
 				"甜美",
 				"粉色",
 				"timeline-template-candy",
-				"时间线模板糖果",
+				"Timeline templatesCandy",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-timeline-template-candy",
 				"packageId": "text-templates-timeline-template",
@@ -106,8 +107,8 @@
 		"template": {
 			"id": "timeline-template-candy",
 			"type": "text",
-			"name": "时间线模板糖果",
-			"content": "明天",
+			"name": "Timeline templatesCandy",
+			"content": "Tomorrow",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#faf5ff",
@@ -151,34 +152,34 @@
 		},
 		"templatePack": {
 			"id": "pack-timeline-template-candy",
-			"name": "时间线模板糖果 pack",
+			"name": "Timeline templatesCandy pack",
 			"category": "timeline-template",
 			"copySlots": [
 				{
-					"defaultContent": "阶段 1",
+					"defaultContent": "Stage 1",
 					"elementIndex": 0,
 					"id": "stage-1",
-					"label": "阶段 1"
+					"label": "Stage 1"
 				},
 				{
-					"defaultContent": "明天",
+					"defaultContent": "Tomorrow",
 					"elementIndex": 1,
 					"id": "stage-2",
-					"label": "阶段 2"
+					"label": "Stage 2"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 2,
 					"id": "stage-3",
-					"label": "阶段 3"
+					"label": "Stage 3"
 				}
 			],
 			"elements": [
 				{
 					"id": "timeline-template-candy",
 					"type": "text",
-					"name": "时间线模板糖果 Stage 1",
-					"content": "阶段 1",
+					"name": "Timeline templatesCandy Stage 1",
+					"content": "Stage 1",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#faf5ff",
@@ -223,8 +224,8 @@
 				{
 					"id": "timeline-template-candy",
 					"type": "text",
-					"name": "时间线模板糖果 Stage 2",
-					"content": "明天",
+					"name": "Timeline templatesCandy Stage 2",
+					"content": "Tomorrow",
 					"fontSize": 50,
 					"fontFamily": "Arial",
 					"color": "#faf5ff",
@@ -269,8 +270,8 @@
 				{
 					"id": "timeline-template-candy",
 					"type": "text",
-					"name": "时间线模板糖果 Stage 3",
-					"content": "结果",
+					"name": "Timeline templatesCandy Stage 3",
+					"content": "Result",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#faf5ff",

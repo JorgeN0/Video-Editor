@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 10930,
-			"checksumSha256": "a8d3feed0f0b65b54d8ce609b3301db96c631c370978570de9ebfc51bb7e228d",
+			"byteSize": 10836,
+			"checksumSha256": "b363a61ee2d70598fe6de8e6c00d7ebb85455281547197cd907cc580bd14a279",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/sticker@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6364,
-			"checksumSha256": "106e270f170f89f8f7ff7109994b5e956b1e93a1bf49a5cfc27e1267cd5ae08b",
+			"byteSize": 6479,
+			"checksumSha256": "34cfdd89da2ef29c0c97f19d84f72f9cef77cf2a2fe26efbc8b0342c05d80a1b",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,33 +50,34 @@
 		},
 		"definition": {
 			"id": "split-template-sticker",
-			"name": "分屏模板贴纸",
+			"name": "Split screen templatesStickers",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "sticker",
-			"content": "改版后",
+			"content": "After redesign",
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"sticker",
+				"Stickers",
 				"贴纸",
 				"白边",
 				"可爱",
 				"split-template-sticker",
-				"分屏模板贴纸",
+				"Split screen templatesStickers",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-split-template-sticker",
 				"packageId": "text-templates-split-template",
@@ -109,8 +110,8 @@
 		"template": {
 			"id": "split-template-sticker",
 			"type": "text",
-			"name": "分屏模板贴纸",
-			"content": "改版后",
+			"name": "Split screen templatesStickers",
+			"content": "After redesign",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#1d4ed8",
@@ -154,28 +155,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-sticker",
-			"name": "分屏模板贴纸 pack",
+			"name": "Split screen templatesStickers pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-sticker",
 					"type": "text",
-					"name": "分屏模板贴纸 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesStickers Left Label",
+					"content": "Before",
 					"fontSize": 66,
 					"fontFamily": "Arial",
 					"color": "#1d4ed8",
@@ -220,8 +221,8 @@
 				{
 					"id": "split-template-sticker",
 					"type": "text",
-					"name": "分屏模板贴纸 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesStickers Right Label",
+					"content": "After",
 					"fontSize": 66,
 					"fontFamily": "Arial",
 					"color": "#38bdf8",
@@ -266,7 +267,7 @@
 				{
 					"id": "split-template-sticker",
 					"type": "text",
-					"name": "分屏模板贴纸 Center Divider",
+					"name": "Split screen templatesStickers Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",

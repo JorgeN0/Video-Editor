@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<g transform="rotate(5 256 256)"><path d="M 99 82 H 412 V 374 L 346 440 H 99 Z" fill="#fff2b8" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 99 82 H 412 V 374 L 346 440 H 99 Z" fill="#fff2b8" stroke="#3c3151" stroke-width="10" stroke-linejoin="round"/><path d="M 346 440 V 374 H 412" fill="#ffcf33" stroke="#3c3151" stroke-width="8"/><text x="256" y="253" text-anchor="middle" dominant-baseline="middle" fill="#3c3151" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">关注我</text></g>
+		<g transform="rotate(5 256 256)"><path d="M 99 82 H 412 V 374 L 346 440 H 99 Z" fill="#fff2b8" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 99 82 H 412 V 374 L 346 440 H 99 Z" fill="#fff2b8" stroke="#3c3151" stroke-width="10" stroke-linejoin="round"/><path d="M 346 440 V 374 H 412" fill="#ffcf33" stroke="#3c3151" stroke-width="8"/><text x="256" y="253" text-anchor="middle" dominant-baseline="middle" fill="#3c3151" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="45" font-weight="900">Follow me</text></g>
 		<path d="M 386 54 L 401 91 L 442 94 L 410 120 L 419 161 L 386 139 L 351 161 L 361 120 L 329 94 L 370 91 Z" fill="#ffcf33" stroke="white" stroke-width="11" stroke-linejoin="round"/>
 		<g fill="#ff6b6b" stroke="white" stroke-width="7" stroke-linejoin="round">
 		<path d="M 78 96 L 88 126 L 119 136 L 88 146 L 78 177 L 68 146 L 37 136 L 68 126 Z"/>

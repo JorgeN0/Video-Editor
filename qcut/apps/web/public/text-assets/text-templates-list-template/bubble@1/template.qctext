@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16742,
-			"checksumSha256": "bd10b8a8192aa8016a4078d66ed1f0fa2282d0bdbc0384b5d81c137724577e9b",
+			"byteSize": 13194,
+			"checksumSha256": "22ee2f438459cd24d38dd62b0b93f84d3bb2c4c377c1ec1c2eb83fdfa4a5cb8a",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-list-template/bubble@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6369,
-			"checksumSha256": "de579c21e5528f28d68425be9ce301c119f8ca06be02092d98f4cee2bc935206",
+			"byteSize": 6393,
+			"checksumSha256": "728b37ba7a97c76929e465f384e33c7955b52805b4f58d35a6ea99112f866b63",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,32 +44,34 @@
 		},
 		"definition": {
 			"id": "list-template-bubble",
-			"name": "列表模板气泡",
+			"name": "List templatesBubble",
 			"category": "list-template",
 			"groupId": "templates",
 			"variantId": "bubble",
-			"content": "方法列表",
+			"content": "Method list",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"list-template",
-				"列表模板",
-				"清单",
-				"第一步",
-				"三点总结",
-				"检查清单",
-				"方法列表",
+				"List templates",
+				"List",
+				"Step one",
+				"Three takeaways",
+				"Checklist",
+				"Method list",
 				"list",
+				"列表模板",
 				"步骤",
+				"清单",
 				"bubble",
+				"Bubble",
 				"气泡",
 				"圆润",
 				"可爱",
 				"list-template-bubble",
-				"列表模板气泡",
+				"List templatesBubble",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-list-template-bubble",
 				"packageId": "text-templates-list-template",
@@ -101,8 +103,8 @@
 		"template": {
 			"id": "list-template-bubble",
 			"type": "text",
-			"name": "列表模板气泡",
-			"content": "方法列表",
+			"name": "List templatesBubble",
+			"content": "Method list",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#15803d",
@@ -146,34 +148,34 @@
 		},
 		"templatePack": {
 			"id": "pack-list-template-bubble",
-			"name": "列表模板气泡 pack",
+			"name": "List templatesBubble pack",
 			"category": "list-template",
 			"copySlots": [
 				{
-					"defaultContent": "方法列表",
+					"defaultContent": "Method list",
 					"elementIndex": 0,
 					"id": "title",
-					"label": "标题"
+					"label": "Title"
 				},
 				{
-					"defaultContent": "01 关键动作",
+					"defaultContent": "01 Key action",
 					"elementIndex": 1,
 					"id": "item-1",
-					"label": "条目 1"
+					"label": "Item 1"
 				},
 				{
-					"defaultContent": "02 避坑提醒",
+					"defaultContent": "02 Pitfall alert",
 					"elementIndex": 2,
 					"id": "item-2",
-					"label": "条目 2"
+					"label": "Item 2"
 				}
 			],
 			"elements": [
 				{
 					"id": "list-template-bubble",
 					"type": "text",
-					"name": "列表模板气泡 Header",
-					"content": "方法列表",
+					"name": "List templatesBubble Header",
+					"content": "Method list",
 					"fontSize": 66,
 					"fontFamily": "Arial",
 					"color": "#15803d",
@@ -218,8 +220,8 @@
 				{
 					"id": "list-template-bubble",
 					"type": "text",
-					"name": "列表模板气泡 Item 1",
-					"content": "01 关键动作",
+					"name": "List templatesBubble Item 1",
+					"content": "01 Key action",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#15803d",
@@ -264,8 +266,8 @@
 				{
 					"id": "list-template-bubble",
 					"type": "text",
-					"name": "列表模板气泡 Item 2",
-					"content": "02 避坑提醒",
+					"name": "List templatesBubble Item 2",
+					"content": "02 Pitfall alert",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#15803d",

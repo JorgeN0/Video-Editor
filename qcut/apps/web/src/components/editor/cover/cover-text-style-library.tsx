@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
 	createCoverText,
@@ -20,19 +21,19 @@ import "./cover-text-style.css";
 import { CoverWordArtCard } from "./cover-word-art-card";
 
 const PRESET_ZH: Record<string, string> = {
-	"clean-white": "纯白",
-	subtitle: "字幕",
-	"yellow-pop": "醒目黄字",
-	"soft-shadow": "柔和阴影",
-	highlight: "荧光底色",
-	"red-label": "红色标签",
-	"cyan-neon": "青色霓虹",
-	"pink-neon": "粉色霓虹",
-	"blue-outline": "蓝色描边",
-	editorial: "杂志",
-	"rounded-label": "圆角标签",
-	"dark-bubble": "深色气泡",
-	"yellow-callout": "黄色标注",
+	"clean-white": "Pure white",
+	subtitle: "Captions",
+	"yellow-pop": "Bold yellow",
+	"soft-shadow": "Soft shadow",
+	highlight: "Highlighter",
+	"red-label": "Red label",
+	"cyan-neon": "Cyan neon",
+	"pink-neon": "Pink neon",
+	"blue-outline": "Blue outline",
+	editorial: "Magazine",
+	"rounded-label": "Rounded label",
+	"dark-bubble": "Dark bubble",
+	"yellow-callout": "Yellow callout",
 };
 
 function StyleCard({
@@ -69,7 +70,7 @@ function StyleCard({
 				const layer = {
 					...createCoverText({
 						canvas: dimensions,
-						content: locale === "zh" ? "封面文字" : "Cover",
+						content: locale === "zh" ? "Cover text" : "Cover",
 						id: "sample",
 					}),
 					fontSize: 96,
@@ -108,7 +109,9 @@ function StyleCard({
 			<canvas ref={ref} width={720} height={240} />
 			<span>{label}</span>
 			{failed && (
-				<span>{locale === "zh" ? "样式不可用" : "Style unavailable"}</span>
+				<span>
+					{locale === "zh" ? "Style unavailable" : "Style unavailable"}
+				</span>
 			)}
 		</button>
 	);
@@ -129,6 +132,7 @@ export function CoverTextStyleLibrary({
 }) {
 	const { locale } = useTranslation();
 	const zh = locale === "zh";
+	const showName = usePresetName();
 	const [source, setSource] = useState("presets");
 	const [query, setQuery] = useState("");
 	const [category, setCategory] = useState("all");
@@ -169,7 +173,7 @@ export function CoverTextStyleLibrary({
 			...entry,
 			label:
 				source === "lab"
-					? `${entry.style?.runtimeReference ? (zh ? "本机原版渲染" : "Native runtime") : entry.approximate ? (zh ? "近似样式" : "Approximate") : zh ? "兼容样式" : "Compatible"} · ${entry.preset.name}`
+					? `${entry.style?.runtimeReference ? (zh ? "Local original rendering" : "Native runtime") : entry.approximate ? (zh ? "Approximate style" : "Approximate") : zh ? "Compatible style" : "Compatible"} · ${showName(entry.preset.name)}`
 					: zh
 						? (PRESET_ZH[entry.preset.id] ?? entry.preset.name)
 						: entry.preset.name,
@@ -186,12 +190,12 @@ export function CoverTextStyleLibrary({
 	return (
 		<section
 			className="cover-style-library"
-			aria-label={zh ? "文字样式" : "Text styles"}
+			aria-label={zh ? "Text style" : "Text styles"}
 		>
 			<div
 				className="cover-tabs"
 				role="group"
-				aria-label={zh ? "样式来源" : "Style source"}
+				aria-label={zh ? "Style source" : "Style source"}
 			>
 				{["presets", "lab"].map((id) => (
 					<button
@@ -207,18 +211,18 @@ export function CoverTextStyleLibrary({
 					>
 						{id === "presets"
 							? zh
-								? "文字预设"
+								? "Text presets"
 								: "Presets"
 							: zh
-								? "花字实验室"
+								? "Styled Text Lab"
 								: "Word-art lab"}
 					</button>
 				))}
 			</div>
 			<input
 				type="search"
-				aria-label={zh ? "搜索文字样式" : "Search text styles"}
-				placeholder={zh ? "搜索" : "Search"}
+				aria-label={zh ? "Search text styles" : "Search text styles"}
+				placeholder={zh ? "Search" : "Search"}
 				value={query}
 				onChange={(event) => {
 					setQuery(event.target.value);
@@ -228,14 +232,14 @@ export function CoverTextStyleLibrary({
 			{source === "lab" && (
 				<>
 					<select
-						aria-label={zh ? "花字类别" : "Word-art category"}
+						aria-label={zh ? "Styled text category" : "Word-art category"}
 						value={category}
 						onChange={(event) => {
 							setCategory(event.target.value);
 							setLimit(24);
 						}}
 					>
-						<option value="all">{zh ? "全部" : "All"}</option>
+						<option value="all">{zh ? "All" : "All"}</option>
 						{lab.result.categories.map((item) => (
 							<option key={item.id} value={item.id}>
 								{item.label}
@@ -245,16 +249,16 @@ export function CoverTextStyleLibrary({
 					<div className="cover-style-status" role="status">
 						{lab.checking
 							? zh
-								? "正在读取花字实验室…"
+								? "Loading Styled Text Lab…"
 								: "Loading word-art lab…"
 							: lab.error ||
-								`${labPresets.length} / ${lab.result.count} ${zh ? "可应用花字" : "applicable styles"}`}
+								`${labPresets.length} / ${lab.result.count} ${zh ? "Applicable styled text" : "applicable styles"}`}
 					</div>
 				</>
 			)}
 			{!layer && (
 				<div className="cover-style-status">
-					{zh ? "未选中文字" : "No text selected"}
+					{zh ? "No text selected" : "No text selected"}
 				</div>
 			)}
 			<div className="cover-style-grid">
@@ -303,7 +307,7 @@ export function CoverTextStyleLibrary({
 			</div>
 			{!entries.length && !lab.checking && !lab.error && (
 				<div className="cover-style-status">
-					{zh ? "无匹配样式" : "No matching styles"}
+					{zh ? "No matching styles" : "No matching styles"}
 				</div>
 			)}
 			{entries.length > limit && (
@@ -313,7 +317,7 @@ export function CoverTextStyleLibrary({
 					onClick={() => setLimit((value) => value + 24)}
 					onKeyDown={(event) => activateCoverControl({ event })}
 				>
-					{zh ? "加载更多" : "Load more"}
+					{zh ? "Load more" : "Load more"}
 				</button>
 			)}
 		</section>

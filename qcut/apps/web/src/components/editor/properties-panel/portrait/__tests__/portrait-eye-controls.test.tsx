@@ -58,15 +58,15 @@ describe("eye control layout", () => {
 	});
 	it("clamps, resets one control, and preserves old detail parameters", () => {
 		render(<Harness />);
-		const bright = screen.getByLabelText("亮眼数值");
+		const bright = screen.getByLabelText("亮眼 value");
 		fireEvent.change(bright, { target: { value: "150" } });
 		fireEvent.blur(bright);
 		expect(bright).toHaveValue("100");
-		const spacing = screen.getByLabelText("眼距数值");
+		const spacing = screen.getByLabelText("眼距 value");
 		fireEvent.change(spacing, { target: { value: "-70" } });
 		fireEvent.blur(spacing);
 		expect(spacing).toHaveValue("-50");
-		fireEvent.click(screen.getByRole("button", { name: "重置亮眼" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset 亮眼" }));
 		expect(
 			JSON.parse(screen.getByTestId("eye-values").textContent ?? "{}")
 		).toEqual({
@@ -76,13 +76,13 @@ describe("eye control layout", () => {
 			face_adjust_EyeSpacing: -50,
 		});
 		fireEvent.click(screen.getByRole("button", { name: "精修" }));
-		expect(screen.getByLabelText("眼睛大小（精修）数值")).toHaveValue("20");
-		expect(screen.getByLabelText("眼睛高低（精修）数值")).toHaveValue("-10");
+		expect(screen.getByLabelText("眼睛大小（精修） value")).toHaveValue("20");
+		expect(screen.getByLabelText("眼睛高低（精修） value")).toHaveValue("-10");
 	});
 	it("disables bright eye only when its independent package is unavailable", () => {
 		render(<Harness ready={false} />);
-		expect(screen.getByLabelText("亮眼数值")).toBeDisabled();
-		expect(screen.getByLabelText("大眼数值")).not.toBeDisabled();
-		expect(screen.getByLabelText("开眼角数值")).not.toBeDisabled();
+		expect(screen.getByLabelText("亮眼 value")).toBeDisabled();
+		expect(screen.getByLabelText("大眼 value")).not.toBeDisabled();
+		expect(screen.getByLabelText("开眼角 value")).not.toBeDisabled();
 	});
 });

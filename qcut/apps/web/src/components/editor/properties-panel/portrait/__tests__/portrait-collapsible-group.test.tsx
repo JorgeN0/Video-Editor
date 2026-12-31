@@ -8,7 +8,7 @@ function GroupHarness({ active = false }: { active?: boolean }) {
 	return (
 		<PortraitCollapsibleGroup
 			active={active}
-			label="皮肤管理"
+			label="Skin care"
 			open={open}
 			onOpenChange={setOpen}
 			testId="portrait-group-skin"
@@ -22,7 +22,7 @@ describe("PortraitCollapsibleGroup", () => {
 	it("starts collapsed and toggles its content independently", () => {
 		render(<GroupHarness />);
 		const trigger = screen.getByRole("button", {
-			name: "皮肤管理",
+			name: "Skin care",
 		});
 
 		expect(trigger).toHaveAttribute("aria-expanded", "false");

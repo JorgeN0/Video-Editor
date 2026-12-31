@@ -59,7 +59,9 @@ function validateRenderedPortrait({
 		result.height !== source.height ||
 		result.rgba.byteLength !== source.data.byteLength
 	)
-		throw new Error("剪映美颜美体返回了不匹配的画面");
+		throw new Error(
+			"JianYing face retouch and body shaping returned a mismatched frame"
+		);
 }
 
 export async function renderJianyingPortraitAdjustmentPreview({

@@ -60,8 +60,8 @@ export function MediaMaskLayerList({
 						const maskId = mask.id ?? `mask-${index + 1}`;
 						const shapeLabel =
 							MASK_SHAPES.find((shape) => shape.type === mask.type)?.label ??
-							"蒙版";
-						const name = mask.name ?? `蒙版 ${index + 1}`;
+							"Mask";
+						const name = mask.name ?? `Mask ${index + 1}`;
 						return (
 							<button
 								type="button"
@@ -78,11 +78,11 @@ export function MediaMaskLayerList({
 									event.preventDefault();
 									onSelect(maskId);
 								}}
-								aria-label={`选择${name}${shapeLabel}`}
+								aria-label={`Select ${name.replace(/^蒙版 /, "Mask ")} ${shapeLabel}`}
 								aria-pressed={selected}
 							>
 								<span className="truncate">
-									{name.replace("蒙版 ", "蒙版")}
+									{name.replace(/^蒙版 /, "Mask ")}
 								</span>
 								<span className="shrink-0 text-[11px] text-muted-foreground">
 									{shapeLabel}
@@ -100,8 +100,8 @@ export function MediaMaskLayerList({
 						event.preventDefault();
 						onAdd();
 					}}
-					aria-label="新建蒙版"
-					title="新建蒙版"
+					aria-label="New mask"
+					title="New mask"
 				>
 					<Plus className="size-4" />
 				</button>
@@ -110,7 +110,7 @@ export function MediaMaskLayerList({
 			{selectedMask ? (
 				<div className="border-t border-border/70 pt-3">
 					<div className="flex items-center justify-between gap-2">
-						<PropertyItemLabel>蒙版参数</PropertyItemLabel>
+						<PropertyItemLabel>Mask parameters</PropertyItemLabel>
 						<div className="flex items-center gap-0.5">
 							<Select
 								value={
@@ -133,18 +133,20 @@ export function MediaMaskLayerList({
 							>
 								<SelectTrigger
 									className="h-7 w-[72px] px-2 text-[10px]"
-									aria-label="蒙版混合方式"
+									aria-label="Mask blend mode"
 								>
 									<SelectValue />
 								</SelectTrigger>
 								<SelectContent>
-									<SelectItem value="add">相加</SelectItem>
-									<SelectItem value="subtract">相减</SelectItem>
-									<SelectItem value="intersect">交集</SelectItem>
+									<SelectItem value="add">Add</SelectItem>
+									<SelectItem value="subtract">Subtract</SelectItem>
+									<SelectItem value="intersect">Intersect</SelectItem>
 								</SelectContent>
 							</Select>
 							<MaskIconButton
-								label={selectedMask.enabled === false ? "显示蒙版" : "隐藏蒙版"}
+								label={
+									selectedMask.enabled === false ? "Show mask" : "Hide mask"
+								}
 								onClick={() =>
 									onChange(
 										updateMediaMaskInStack({
@@ -164,7 +166,7 @@ export function MediaMaskLayerList({
 								)}
 							</MaskIconButton>
 							<MaskIconButton
-								label="上移蒙版"
+								label="Move mask up"
 								disabled={selectedIndex === 0}
 								onClick={() =>
 									onChange(
@@ -179,7 +181,7 @@ export function MediaMaskLayerList({
 								<ChevronUp className="size-3.5" />
 							</MaskIconButton>
 							<MaskIconButton
-								label="下移蒙版"
+								label="Move mask down"
 								disabled={selectedIndex === masks.length - 1}
 								onClick={() =>
 									onChange(
@@ -194,7 +196,7 @@ export function MediaMaskLayerList({
 								<ChevronDown className="size-3.5" />
 							</MaskIconButton>
 							<MaskIconButton
-								label="复制蒙版"
+								label="Duplicate mask"
 								onClick={() => {
 									const newId = `mask-${generateUUID()}`;
 									onChange(
@@ -209,7 +211,7 @@ export function MediaMaskLayerList({
 							>
 								<Copy className="size-3.5" />
 							</MaskIconButton>
-							<MaskIconButton label="删除蒙版" onClick={removeSelectedMask}>
+							<MaskIconButton label="Delete mask" onClick={removeSelectedMask}>
 								<Trash2 className="size-3.5" />
 							</MaskIconButton>
 						</div>

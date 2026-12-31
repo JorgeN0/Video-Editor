@@ -958,6 +958,51 @@ function getTextFill({
 	});
 }
 
+// Weight 900 draws as Arial Black on Windows, much wider than Arial Bold.
+function estimateLabelEms({ text }: { text: string }): number {
+	return Array.from(text).reduce((ems, character) => {
+		if (/[\u3400-\u9fff]/.test(character)) return ems + 1;
+		if (/[ ijl'.]/.test(character)) return ems + 0.33;
+		if (/[mwMW]/.test(character)) return ems + 0.98;
+		return ems + (/[A-Z]/.test(character) ? 0.78 : 0.65);
+	}, 0);
+}
+
+export function fitThumbnailLabel({
+	maxFontSize,
+	strokeWidth,
+	text,
+	width,
+}: {
+	maxFontSize: number;
+	strokeWidth: number;
+	text: string;
+	width: number;
+}): { fontSize: number; lines: string[] } {
+	// 6% margin each side; half of the stroke sticks out on each side too.
+	const available = width * 0.88 - strokeWidth;
+	const fontSizeFor = (lines: string[]) =>
+		Math.floor(
+			Math.min(
+				maxFontSize,
+				available /
+					Math.max(...lines.map((line) => estimateLabelEms({ text: line })))
+			)
+		);
+	let best = { fontSize: fontSizeFor([text]), lines: [text] };
+	if (best.fontSize >= maxFontSize * 0.55) return best;
+	const words = text.split(" ");
+	for (let index = 1; index < words.length; index += 1) {
+		const lines = [
+			words.slice(0, index).join(" "),
+			words.slice(index).join(" "),
+		];
+		const fontSize = fontSizeFor(lines);
+		if (fontSize > best.fontSize) best = { fontSize, lines };
+	}
+	return best;
+}
+
 function drawText({
 	context,
 	definition,
@@ -972,15 +1017,24 @@ function drawText({
 	template: TextElement;
 }) {
 	const content = getThumbnailPreviewContent({ definition, template });
-	const fontSize = Math.min(
-		108,
-		Math.max(70, width / Math.max(2.1, content.length * 0.7))
-	);
 	const fontFamily = definition.variantId === "pixel" ? "monospace" : "Arial";
 	const strokeWidth = Math.max(
 		6,
 		Math.min(13, (template.strokeWidth ?? 1) * 1.9)
 	);
+	const { fontSize, lines } = fitThumbnailLabel({
+		maxFontSize: 108,
+		strokeWidth: strokeWidth + 7,
+		text: content,
+		width,
+	});
+	// One pass per layer, so a line's stroke never covers the other's fill.
+	const drawLines = (method: "fillText" | "strokeText", offsetX = 0) => {
+		for (const [index, line] of lines.entries()) {
+			const y = (index - (lines.length - 1) / 2) * fontSize * 1.05;
+			context[method](line, offsetX, y);
+		}
+	};
 
 	context.save();
 	context.translate(width / 2, height / 2 + 2);
@@ -997,17 +1051,17 @@ function drawText({
 
 	if (recipe.ornamentKind === "glitch") {
 		context.fillStyle = "#22d3ee";
-		context.fillText(content, -3, 0);
+		drawLines("fillText", -3);
 		context.fillStyle = "#fb7185";
-		context.fillText(content, 3, 0);
+		drawLines("fillText", 3);
 	}
 
 	context.strokeStyle = "rgba(0,0,0,.72)";
 	context.lineWidth = strokeWidth + 7;
-	context.strokeText(content, 0, 0);
+	drawLines("strokeText");
 	context.strokeStyle = "#ffffff";
 	context.lineWidth = strokeWidth + 3;
-	context.strokeText(content, 0, 0);
+	drawLines("strokeText");
 	context.strokeStyle =
 		definition.variantId === "red-burst"
 			? "#111827"
@@ -1015,10 +1069,22 @@ function drawText({
 				? "#ffffff"
 				: recipe.accentColors[1];
 	context.lineWidth = Math.max(1, strokeWidth);
-	context.strokeText(content, 0, 0);
+	drawLines("strokeText");
 	context.fillStyle = getTextFill({ context, height, recipe, width });
-	context.fillText(content, 0, 0);
-	drawTextHighlight({ content, context, fontSize, height, recipe, width });
+	drawLines("fillText");
+	for (const [index, line] of lines.entries()) {
+		context.save();
+		context.translate(0, (index - (lines.length - 1) / 2) * fontSize * 1.05);
+		drawTextHighlight({
+			content: line,
+			context,
+			fontSize,
+			height,
+			recipe,
+			width,
+		});
+		context.restore();
+	}
 
 	context.restore();
 }
@@ -1030,25 +1096,21 @@ export function getThumbnailPreviewContent({
 	definition: TextTemplateDefinition;
 	template: TextElement;
 }): string {
-	if (definition.groupId === "fancy") return "花字";
-	if (definition.category === "basic") return "文字";
-	if (definition.category === "caption") return "说明";
-	if (definition.category === "headline-template") return "标题";
-	if (definition.category === "quote-template") return "金句";
-	if (definition.category === "list-template") return "清单";
-	if (definition.category === "split-template") return "对比";
-	if (definition.category === "timeline-template") return "阶段";
-	if (definition.category === "summary") return "摘要";
-	if (definition.category === "key-point") return "重点";
-	if (definition.category === "chapter") return "章节";
-	if (definition.category === "subtitle-title") return "标题";
-	if (definition.category === "rewrite") return "改写";
+	if (definition.groupId === "fancy") return "Text";
+	if (definition.category === "basic") return "Text";
+	if (definition.category === "caption") return "Caption";
+	if (definition.category === "headline-template") return "Title";
+	if (definition.category === "quote-template") return "Quote";
+	if (definition.category === "list-template") return "List";
+	if (definition.category === "split-template") return "Compare";
+	if (definition.category === "timeline-template") return "Stage";
+	if (definition.category === "summary") return "Summary";
+	if (definition.category === "key-point") return "Key point";
+	if (definition.category === "chapter") return "Chapter";
+	if (definition.category === "subtitle-title") return "Title";
+	if (definition.category === "rewrite") return "Rewrite";
 
-	const content = template.content || definition.content;
-	const characters = Array.from(content.trim());
-	if (characters.length <= 4) return content;
-	if (/^[\w\s-]+$/.test(content)) return "文字";
-	return characters.slice(0, 4).join("");
+	return (template.content || definition.content).trim();
 }
 
 function drawTextHighlight({
@@ -1204,10 +1266,17 @@ function getPackPreviewSlotContent({
 }): string {
 	const content =
 		model.slots.find((slot) => slot.id === slotId)?.content ?? fallback;
-	return truncatePackPreviewText({ maxCharacters, text: content || fallback });
+	const text = content || fallback;
+	return truncatePackPreviewText({
+		// The limits count Chinese characters, twice as wide as letters.
+		maxCharacters: /[\u3400-\u9fff]/.test(text)
+			? maxCharacters
+			: maxCharacters * 2,
+		text,
+	});
 }
 
-function truncatePackPreviewText({
+export function truncatePackPreviewText({
 	maxCharacters,
 	text,
 }: {
@@ -1216,7 +1285,40 @@ function truncatePackPreviewText({
 }): string {
 	const characters = Array.from(text.trim());
 	if (characters.length <= maxCharacters) return text.trim();
-	return characters.slice(0, maxCharacters).join("");
+	const cut = characters.slice(0, maxCharacters).join("");
+	// Words are not cut in half, unless the first one alone is too long.
+	return /[a-z]$/i.test(cut) && /^[a-z]/i.test(characters[maxCharacters])
+		? cut.replace(/\s+\S*$/, "")
+		: cut.trimEnd();
+}
+
+// Small layers shrink a little before losing words; the background follows the
+// drawn text, which can be larger than the scaled-down layer it stands for.
+export function fitPackPreviewText({
+	content,
+	fontSize,
+	maxWidth,
+	minBackgroundWidth,
+}: {
+	content: string;
+	fontSize: number;
+	maxWidth: number;
+	minBackgroundWidth: number;
+}): { backgroundWidth: number; fontSize: number; text: string } {
+	const length = Math.max(1, Array.from(content.trim()).length);
+	const size = Math.max(11, Math.min(fontSize, maxWidth / (length * 0.56)));
+	const text = truncatePackPreviewText({
+		maxCharacters: Math.max(2, Math.floor(maxWidth / (size * 0.54))),
+		text: content,
+	});
+	return {
+		backgroundWidth: Math.max(
+			minBackgroundWidth,
+			estimateLabelEms({ text }) * size
+		),
+		fontSize: size,
+		text,
+	};
 }
 
 function drawHeadlinePackPreview({
@@ -1247,7 +1349,7 @@ function drawHeadlinePackPreview({
 		context,
 		fontSize: 20,
 		text: getPackPreviewSlotContent({
-			fallback: "本期重点",
+			fallback: "Key points today",
 			maxCharacters: 5,
 			model,
 			slotId: "kicker",
@@ -1262,7 +1364,7 @@ function drawHeadlinePackPreview({
 		context,
 		fontSize: 52,
 		text: getPackPreviewSlotContent({
-			fallback: "标题",
+			fallback: "Title",
 			maxCharacters: 5,
 			model,
 			slotId: "headline",
@@ -1276,7 +1378,7 @@ function drawHeadlinePackPreview({
 		context,
 		fontSize: 25,
 		text: getPackPreviewSlotContent({
-			fallback: "三句话讲清楚",
+			fallback: "Explained in three lines",
 			maxCharacters: 7,
 			model,
 			slotId: "subhead",
@@ -1314,7 +1416,7 @@ function drawQuotePackPreview({
 		context,
 		fontSize: 42,
 		text: getPackPreviewSlotContent({
-			fallback: "金句",
+			fallback: "Quote",
 			maxCharacters: 5,
 			model,
 			slotId: "quote",
@@ -1328,7 +1430,7 @@ function drawQuotePackPreview({
 		context,
 		fontSize: 22,
 		text: `— ${getPackPreviewSlotContent({
-			fallback: "观点摘录",
+			fallback: "Key quotes",
 			maxCharacters: 5,
 			model,
 			slotId: "attribution",
@@ -1358,7 +1460,7 @@ function drawListPackPreview({
 		context,
 		fontSize: 40,
 		text: getPackPreviewSlotContent({
-			fallback: "清单",
+			fallback: "List",
 			maxCharacters: 5,
 			model,
 			slotId: "title",
@@ -1396,7 +1498,7 @@ function drawListPackPreview({
 			context,
 			fontSize: 15,
 			text: getPackPreviewSlotContent({
-				fallback: index === 0 ? "关键动作" : "避坑提醒",
+				fallback: index === 0 ? "Key action" : "Pitfall alert",
 				maxCharacters: 5,
 				model,
 				slotId: label,
@@ -1411,7 +1513,7 @@ function drawListPackPreview({
 		color: mid,
 		context,
 		fontSize: 18,
-		text: "步骤模板",
+		text: "Step template",
 		weight: 800,
 		x: width * 0.2,
 		y: height * 0.78,
@@ -1447,7 +1549,7 @@ function drawSplitPackPreview({
 			context,
 			fontSize: 28,
 			text: getPackPreviewSlotContent({
-				fallback: index === 0 ? "之前" : "之后",
+				fallback: index === 0 ? "Before" : "After",
 				maxCharacters: 4,
 				model,
 				slotId,
@@ -1499,11 +1601,11 @@ function drawTimelinePackPreview({
 			context,
 			fontSize: index === 1 ? 20 : 18,
 			text: getPackPreviewSlotContent({
-				fallback: index === 0 ? "阶段 1" : index === 1 ? "阶段" : "结果",
+				fallback: index === 0 ? "Stage 1" : index === 1 ? "Stage" : "Result",
 				maxCharacters: index === 1 ? 3 : 4,
 				model,
 				slotId,
-			}).replace(/^阶段\s*/, index === 0 ? "" : "阶段"),
+			}).replace(/^Stage\s*/, index === 0 ? "" : "Stage"),
 			weight: 900,
 			x,
 			y: height * (index === 1 ? 0.5 : 0.69),
@@ -1727,13 +1829,11 @@ function drawPackPreviewElement({
 	x: number;
 	y: number;
 }) {
-	const fontSize = Math.max(13, Math.min(58, element.fontSize * scale));
-	const text = truncatePackPreviewText({
-		maxCharacters: Math.max(
-			2,
-			Math.floor(width / Math.max(1, fontSize * 0.54))
-		),
-		text: element.content,
+	const { backgroundWidth, fontSize, text } = fitPackPreviewText({
+		content: element.content,
+		fontSize: Math.max(13, Math.min(58, element.fontSize * scale)),
+		maxWidth: element.width * scale,
+		minBackgroundWidth: width,
 	});
 
 	context.save();
@@ -1754,8 +1854,15 @@ function drawPackPreviewElement({
 			context,
 			height: height + element.backgroundPadding * 0.45,
 			radius: Math.max(4, element.backgroundRadius * 0.42),
-			width: width + element.backgroundPadding * 0.9,
-			x: x - element.backgroundPadding * 0.45,
+			width: backgroundWidth + element.backgroundPadding * 0.9,
+			x:
+				getPackPreviewTextX({ align: element.textAlign, width, x }) -
+				getPackPreviewTextX({
+					align: element.textAlign,
+					width: backgroundWidth,
+					x: 0,
+				}) -
+				element.backgroundPadding * 0.45,
 			y: y - element.backgroundPadding * 0.22,
 		});
 		context.restore();
@@ -1776,7 +1883,8 @@ function drawPackPreviewElement({
 	});
 	const textY = y + height / 2;
 	context.strokeStyle = "rgba(0,0,0,.62)";
-	context.lineWidth = Math.max(2.5, fontSize * 0.12);
+	// A wide halo turns small dark text into a blot.
+	context.lineWidth = fontSize < 14 ? 1 : Math.max(2.5, fontSize * 0.12);
 	context.strokeText(text, textX, textY);
 	if (element.strokeWidth > 0) {
 		context.strokeStyle = element.strokeColor ?? recipe.accentColors[1];

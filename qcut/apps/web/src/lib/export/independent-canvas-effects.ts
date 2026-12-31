@@ -102,7 +102,9 @@ export async function applyIndependentCanvasEffects({
 	if (!effects.length) return;
 	const render = window.electronAPI?.jianyingEffects?.independentFrame;
 	if (!render)
-		throw new Error("当前环境无法渲染 Offcut 独立特效，请使用已更新的桌面版。");
+		throw new Error(
+			"Offcut standalone effects cannot be rendered in this environment. Use the updated desktop app."
+		);
 	signal?.throwIfAborted();
 	const { width, height } = canvas;
 	const image = ctx.getImageData(0, 0, width, height);
@@ -142,7 +144,9 @@ export async function applyIndependentCanvasEffects({
 	});
 	signal?.throwIfAborted();
 	if (result.byteLength !== rgba.byteLength)
-		throw new Error("独立特效返回的画面尺寸不正确。");
+		throw new Error(
+			"The standalone effect returned a frame of the wrong size."
+		);
 	// Clip effects must not paint the transparent margins over the underlying tracks.
 	if (selection?.clip) {
 		for (let i = 0; i < result.length; i += 4) {

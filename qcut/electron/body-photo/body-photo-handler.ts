@@ -71,7 +71,7 @@ export function setupBodyPhotoLabIPC({
 		async (event, ...args: unknown[]) => {
 			const window = trustedWindow({ event, args });
 			const result = await dialog.showOpenDialog(window, {
-				title: "选择本地 V3 美体照片运行目录",
+				title: "Choose the local V3 body photo runtime directory",
 				properties: ["openDirectory"],
 			});
 			trustedWindow({ event, args });

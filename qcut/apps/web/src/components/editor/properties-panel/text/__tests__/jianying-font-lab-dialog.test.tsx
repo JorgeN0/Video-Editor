@@ -86,7 +86,7 @@ describe("JianyingFontLabDialog", () => {
 
 	it.each([
 		{ failure: new Error("字体读取失败"), hint: "字体读取失败" },
-		{ failure: "unexpected rejection", hint: "无法加载本机字体" },
+		{ failure: "unexpected rejection", hint: "Could not load the local font" },
 	])("leaves the title unchanged and displays $hint on font load failure", async ({
 		failure,
 		hint,
@@ -94,8 +94,8 @@ describe("JianyingFontLabDialog", () => {
 		installFontLabAPI({ covered: true });
 		runtimeMocks.ensureLocalFontLoaded.mockRejectedValueOnce(failure);
 		const onApply = vi.fn();
-		render(<JianyingFontLabDialog initialSample="文字" onApply={onApply} />);
-		fireEvent.click(screen.getByLabelText("打开本机字体实验室"));
+		render(<JianyingFontLabDialog initialSample="Text" onApply={onApply} />);
+		fireEvent.click(screen.getByLabelText("Open local Font Lab"));
 		fireEvent.click((await screen.findAllByTestId("jianying-font-card"))[0]);
 		expect(await screen.findByText(hint)).toBeVisible();
 		expect(onApply).not.toHaveBeenCalled();
@@ -105,9 +105,9 @@ describe("JianyingFontLabDialog", () => {
 		const api = installFontLabAPI({ covered: true });
 		const onApply = vi.fn();
 		render(
-			<JianyingFontLabDialog initialSample="字体实验室" onApply={onApply} />
+			<JianyingFontLabDialog initialSample="Font Lab" onApply={onApply} />
 		);
-		fireEvent.click(screen.getByLabelText("打开本机字体实验室"));
+		fireEvent.click(screen.getByLabelText("Open local Font Lab"));
 
 		await waitFor(() =>
 			expect(api.list).toHaveBeenCalledWith({ refresh: false })
@@ -122,7 +122,7 @@ describe("JianyingFontLabDialog", () => {
 		await waitFor(() => expect(onApply).toHaveBeenCalledTimes(1));
 		expect(api.inspect).toHaveBeenCalledWith({
 			fontId: api.result.fonts[0].fontId,
-			text: "字体实验室",
+			text: "Font Lab",
 		});
 		expect(onApply).toHaveBeenCalledWith({
 			asset: expect.objectContaining({
@@ -138,11 +138,11 @@ describe("JianyingFontLabDialog", () => {
 
 	it("keeps the complete cache inventory available from the all-fonts view", async () => {
 		installFontLabAPI({ covered: true });
-		render(<JianyingFontLabDialog initialSample="字体" onApply={vi.fn()} />);
-		fireEvent.click(screen.getByLabelText("打开本机字体实验室"));
+		render(<JianyingFontLabDialog initialSample="Font" onApply={vi.fn()} />);
+		fireEvent.click(screen.getByLabelText("Open local Font Lab"));
 
 		expect(await screen.findAllByTestId("jianying-font-card")).toHaveLength(5);
-		fireEvent.click(screen.getByRole("button", { name: "全部" }));
+		fireEvent.click(screen.getByRole("button", { name: "All" }));
 
 		await waitFor(() =>
 			expect(screen.getAllByTestId("jianying-font-card")).toHaveLength(13)
@@ -153,7 +153,7 @@ describe("JianyingFontLabDialog", () => {
 		installFontLabAPI({ covered: false });
 		const onApply = vi.fn();
 		render(<JianyingFontLabDialog initialSample="缺字" onApply={onApply} />);
-		fireEvent.click(screen.getByLabelText("打开本机字体实验室"));
+		fireEvent.click(screen.getByLabelText("Open local Font Lab"));
 		const rows = await screen.findAllByTestId("jianying-font-card");
 
 		fireEvent.click(rows[0]);
@@ -177,7 +177,7 @@ describe("JianyingFontLabDialog", () => {
 		const view = render(
 			<JianyingFontLabDialog initialSample="原文" onApply={onApply} />
 		);
-		fireEvent.click(screen.getByLabelText("打开本机字体实验室"));
+		fireEvent.click(screen.getByLabelText("Open local Font Lab"));
 		fireEvent.click((await screen.findAllByTestId("jianying-font-card"))[0]);
 		view.rerender(
 			<JianyingFontLabDialog initialSample="新文字" onApply={onApply} />
@@ -198,28 +198,28 @@ describe("JianyingFontLabDialog", () => {
 		render(
 			<JianyingFontLabDialog initialSample="" disabled onApply={vi.fn()} />
 		);
-		fireEvent.click(screen.getByLabelText("打开本机字体实验室"));
+		fireEvent.click(screen.getByLabelText("Open local Font Lab"));
 		expect(api.list).not.toHaveBeenCalled();
 	});
 	it("stays closed after being disabled while open and then re-enabled", async () => {
 		const api = installFontLabAPI({ covered: true });
 		const onApply = vi.fn();
 		const view = render(
-			<JianyingFontLabDialog initialSample="字体" onApply={onApply} />
+			<JianyingFontLabDialog initialSample="Font" onApply={onApply} />
 		);
-		fireEvent.click(screen.getByLabelText("打开本机字体实验室"));
+		fireEvent.click(screen.getByLabelText("Open local Font Lab"));
 		expect(await screen.findAllByTestId("jianying-font-card")).toHaveLength(5);
 
 		view.rerender(
-			<JianyingFontLabDialog initialSample="字体" disabled onApply={onApply} />
+			<JianyingFontLabDialog initialSample="Font" disabled onApply={onApply} />
 		);
 		expect(screen.queryByTestId("jianying-font-picker-popover")).toBeNull();
 
 		view.rerender(
-			<JianyingFontLabDialog initialSample="字体" onApply={onApply} />
+			<JianyingFontLabDialog initialSample="Font" onApply={onApply} />
 		);
 		expect(screen.queryByTestId("jianying-font-picker-popover")).toBeNull();
-		expect(screen.getByLabelText("打开本机字体实验室")).toHaveAttribute(
+		expect(screen.getByLabelText("Open local Font Lab")).toHaveAttribute(
 			"aria-expanded",
 			"false"
 		);

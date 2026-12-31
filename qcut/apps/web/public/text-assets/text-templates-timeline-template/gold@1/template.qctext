@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9770,
-			"checksumSha256": "59df036bd1cf20664b0921d0a90bfbd2540d8cd14c44e45a357304afefc5e333",
+			"byteSize": 10236,
+			"checksumSha256": "2646eb5070e79cdf86486841d63a4056e71bb12e350b18225a263a7cf01709f5",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-timeline-template/gold@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6430,
-			"checksumSha256": "3a7c4476c22a51db815415b20968515af99ea7acdd92de91ed1c64e1aae5054a",
+			"byteSize": 6460,
+			"checksumSha256": "deb8b3cd6030405d6350a3f503916530da92532cfe2545c023d6c4a457463be6",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,34 +50,35 @@
 		},
 		"definition": {
 			"id": "timeline-template-gold",
-			"name": "时间线模板鎏金",
+			"name": "Timeline templatesGilded",
 			"category": "timeline-template",
 			"groupId": "templates",
 			"variantId": "gold",
-			"content": "明天",
+			"content": "Tomorrow",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"timeline-template",
-				"时间线模板",
-				"阶段",
-				"阶段一",
-				"今天",
-				"明天",
-				"结果",
+				"Timeline templates",
+				"Stage",
+				"Stage one",
+				"Today",
+				"Tomorrow",
+				"Result",
 				"timeline",
 				"时间线",
+				"阶段",
 				"流程",
 				"gold",
-				"鎏金",
+				"Gilded",
 				"金色",
+				"鎏金",
 				"高级",
 				"luxury",
 				"timeline-template-gold",
-				"时间线模板鎏金",
+				"Timeline templatesGilded",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-timeline-template-gold",
 				"packageId": "text-templates-timeline-template",
@@ -108,8 +109,8 @@
 		"template": {
 			"id": "timeline-template-gold",
 			"type": "text",
-			"name": "时间线模板鎏金",
-			"content": "明天",
+			"name": "Timeline templatesGilded",
+			"content": "Tomorrow",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fef3c7",
@@ -153,34 +154,34 @@
 		},
 		"templatePack": {
 			"id": "pack-timeline-template-gold",
-			"name": "时间线模板鎏金 pack",
+			"name": "Timeline templatesGilded pack",
 			"category": "timeline-template",
 			"copySlots": [
 				{
-					"defaultContent": "阶段 1",
+					"defaultContent": "Stage 1",
 					"elementIndex": 0,
 					"id": "stage-1",
-					"label": "阶段 1"
+					"label": "Stage 1"
 				},
 				{
-					"defaultContent": "明天",
+					"defaultContent": "Tomorrow",
 					"elementIndex": 1,
 					"id": "stage-2",
-					"label": "阶段 2"
+					"label": "Stage 2"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 2,
 					"id": "stage-3",
-					"label": "阶段 3"
+					"label": "Stage 3"
 				}
 			],
 			"elements": [
 				{
 					"id": "timeline-template-gold",
 					"type": "text",
-					"name": "时间线模板鎏金 Stage 1",
-					"content": "阶段 1",
+					"name": "Timeline templatesGilded Stage 1",
+					"content": "Stage 1",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#fef3c7",
@@ -225,8 +226,8 @@
 				{
 					"id": "timeline-template-gold",
 					"type": "text",
-					"name": "时间线模板鎏金 Stage 2",
-					"content": "明天",
+					"name": "Timeline templatesGilded Stage 2",
+					"content": "Tomorrow",
 					"fontSize": 50,
 					"fontFamily": "Arial",
 					"color": "#fef3c7",
@@ -271,8 +272,8 @@
 				{
 					"id": "timeline-template-gold",
 					"type": "text",
-					"name": "时间线模板鎏金 Stage 3",
-					"content": "结果",
+					"name": "Timeline templatesGilded Stage 3",
+					"content": "Result",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#fef3c7",

@@ -164,7 +164,7 @@ describe("transition apply state", () => {
 
 		expect(result).toEqual({
 			status: "disabled",
-			message: "请选择两段相邻的视频片段来添加转场。",
+			message: "Select two adjacent video clips to add a transition.",
 		});
 	});
 
@@ -196,7 +196,8 @@ describe("transition apply state", () => {
 
 		expect(result).toEqual({
 			status: "disabled",
-			message: "所选片段需要在同一个剪辑点首尾相接。",
+			message:
+				"The selected clips need to meet end to end at the same edit point.",
 		});
 	});
 
@@ -235,7 +236,7 @@ describe("transition apply state", () => {
 
 		expect(result).toEqual({
 			status: "disabled",
-			message: "转场只能添加在两段视频之间。",
+			message: "Transitions can only be added between two videos.",
 		});
 	});
 
@@ -261,7 +262,7 @@ describe("transition apply state", () => {
 
 		expect(result).toEqual({
 			status: "disabled",
-			message: "转场只能添加在两段视频之间。",
+			message: "Transitions can only be added between two videos.",
 		});
 	});
 
@@ -299,7 +300,7 @@ describe("transition apply state", () => {
 
 		expect(result).toEqual({
 			status: "disabled",
-			message: "请选择同一视频轨道上的两段相邻片段。",
+			message: "Select two adjacent clips on the same video track.",
 		});
 	});
 
@@ -333,7 +334,7 @@ describe("transition apply state", () => {
 
 		expect(result).toEqual({
 			status: "disabled",
-			message: "转场需要两段视频片段。",
+			message: "A transition requires two video clips.",
 		});
 	});
 
@@ -368,6 +369,8 @@ describe("transition apply state", () => {
 		expect(result.maxDuration).toBe(5);
 		expect(result.fromMediaId).toBe("clip-a-media");
 		expect(result.toMediaId).toBe("clip-b-media");
-		expect(result.message).toBe("可在 Clip A 与 Clip B 之间添加转场。");
+		expect(result.message).toBe(
+			"You can add a transition between Clip A and Clip B."
+		);
 	});
 });

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 19334,
-			"checksumSha256": "4b7589ff0c273e076cf897d09d2b88eb698603e9c5bd704c479086bcf0113a24",
+			"byteSize": 16240,
+			"checksumSha256": "7161d040caa994ae3eb3095bd13bb60dfd11e5ae7749862131a1f21574d7aa02",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/ribbon@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2274,
-			"checksumSha256": "581d89848aa182fa7c925db739d1a6071234fcc4ea99c85c4a2814464d8a6e7a",
+			"byteSize": 2258,
+			"checksumSha256": "4765d71c36f620b27fabbdc2926565ddca1f1fe2c4b820a0a8fd15d1f2b908a8",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "title-ribbon",
-			"name": "标题飘带",
+			"name": "TitleRibbon",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "ribbon",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"ribbon",
+				"Ribbon",
 				"飘带",
 				"横幅",
 				"促销",
 				"title-ribbon",
-				"标题飘带",
+				"TitleRibbon",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-ribbon",
 				"packageId": "text-new-text-title",
@@ -92,8 +92,8 @@
 		"template": {
 			"id": "title-ribbon",
 			"type": "text",
-			"name": "标题飘带",
-			"content": "标题",
+			"name": "TitleRibbon",
+			"content": "Title",
 			"fontSize": 62,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",

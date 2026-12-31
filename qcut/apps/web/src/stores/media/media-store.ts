@@ -12,7 +12,7 @@ import { debugLog, debugError } from "@/lib/debug/debug-config";
 import { storageService } from "@/lib/storage/storage-service";
 import { generateUUID, generateFileBasedId } from "@/lib/utils";
 import { getOrCreateObjectURL } from "@/lib/media/blob-manager";
-import { registerDesktopVideo } from "@/lib/media/register-desktop-video";
+import { registerDesktopMedia } from "@/lib/media/register-desktop-media";
 import {
 	handleStorageError,
 	handleMediaProcessingError,
@@ -376,7 +376,7 @@ export const useMediaStore = create<MediaStore>((set, get) => ({
 			id = generateUUID();
 		}
 
-		const newItem = await registerDesktopVideo({
+		const newItem = await registerDesktopMedia({
 			projectId,
 			mediaItem: { ...item, id },
 		});

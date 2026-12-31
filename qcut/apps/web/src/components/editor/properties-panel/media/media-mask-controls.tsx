@@ -79,7 +79,9 @@ export function MaskNumberControl({
 					{label}
 				</PropertyItemLabel>
 				<MaskIconButton
-					label={keyframed ? `移除${label}关键帧` : `添加${label}关键帧`}
+					label={
+						keyframed ? `Remove ${label} keyframe` : `Add ${label} keyframe`
+					}
 					onClick={onToggleKeyframe}
 					active={keyframed}
 				>
@@ -90,7 +92,7 @@ export function MaskNumberControl({
 				<div className="flex items-center gap-1">
 					<Input
 						type="number"
-						aria-label={`${label}数值`}
+						aria-label={`${label} value`}
 						value={Number(value.toFixed(step < 1 ? 2 : 0))}
 						min={min}
 						max={max}

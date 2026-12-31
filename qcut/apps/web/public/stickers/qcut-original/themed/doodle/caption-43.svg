@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<path d="M 51 310 Q 105 255 160 286 Q 212 230 271 271 Q 330 217 390 263 Q 441 240 468 292 V 385 H 51 Z" fill="#f1ffd8" stroke="white" stroke-width="28" stroke-linejoin="round"/><path d="M 51 310 Q 105 255 160 286 Q 212 230 271 271 Q 330 217 390 263 Q 441 240 468 292 V 385 H 51 Z" fill="#f1ffd8" stroke="#2f3e22" stroke-width="9" stroke-linejoin="round"/><text x="256" y="334" text-anchor="middle" dominant-baseline="middle" fill="#2f3e22" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">打个勾</text>
+		<path d="M 51 310 Q 105 255 160 286 Q 212 230 271 271 Q 330 217 390 263 Q 441 240 468 292 V 385 H 51 Z" fill="#f1ffd8" stroke="white" stroke-width="28" stroke-linejoin="round"/><path d="M 51 310 Q 105 255 160 286 Q 212 230 271 271 Q 330 217 390 263 Q 441 240 468 292 V 385 H 51 Z" fill="#f1ffd8" stroke="#2f3e22" stroke-width="9" stroke-linejoin="round"/><text x="256" y="334" text-anchor="middle" dominant-baseline="middle" fill="#2f3e22" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="45" font-weight="900">Check it off</text>
 		<path d="M 386 54 L 401 91 L 442 94 L 410 120 L 419 161 L 386 139 L 351 161 L 361 120 L 329 94 L 370 91 Z" fill="#8ac926" stroke="white" stroke-width="11" stroke-linejoin="round"/>
 		<g fill="#ffca3a" stroke="white" stroke-width="7" stroke-linejoin="round">
 		<path d="M 78 96 L 88 126 L 119 136 L 88 146 L 78 177 L 68 146 L 37 136 L 68 126 Z"/>

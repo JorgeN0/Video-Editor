@@ -189,7 +189,9 @@ export async function compileVideoObjectCoreMLBridge({
 			{ maxBuffer: 16 * 1024 * 1024 }
 		);
 		if (!(await isValidVideoObjectCoreMLBridge({ filePath: temporaryPath }))) {
-			throw new Error("物体抠像 CoreML 本机桥构建产物无效");
+			throw new Error(
+				"Invalid build output for the local object cutout CoreML bridge"
+			);
 		}
 		return await withAtomicPublishLock({
 			lockPath: `${outputPath}.publish-lock`,
@@ -202,7 +204,9 @@ export async function compileVideoObjectCoreMLBridge({
 				await rename(temporaryPath, outputPath);
 				if (!(await isValidVideoObjectCoreMLBridge({ filePath: outputPath }))) {
 					await rm(outputPath, { force: true });
-					throw new Error("物体抠像 CoreML 本机桥发布校验失败");
+					throw new Error(
+						"Publish verification failed for the local object cutout CoreML bridge"
+					);
 				}
 				return outputPath;
 			},

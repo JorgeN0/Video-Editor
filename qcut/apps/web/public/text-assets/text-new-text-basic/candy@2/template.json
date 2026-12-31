@@ -21,7 +21,7 @@
 	},
 	"definition": {
 		"id": "basic-candy",
-		"name": "基础文本糖果",
+		"name": "Basic textCandy",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "candy",
@@ -29,18 +29,18 @@
 		"stylePresetId": "pink-neon",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"candy",
+			"Candy",
 			"糖果",
 			"甜美",
 			"粉色",
 			"basic-candy",
-			"基础文本糖果",
+			"Basic textCandy",
 			"new-text"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-candy",
 			"packageId": "text-new-text-basic",
@@ -72,7 +72,7 @@
 	"template": {
 		"id": "basic-candy",
 		"type": "text",
-		"name": "基础文本糖果",
+		"name": "Basic textCandy",
 		"content": "Default text",
 		"fontSize": 70,
 		"fontFamily": "Arial",

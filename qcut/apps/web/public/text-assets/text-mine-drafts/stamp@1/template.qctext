@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15114,
-			"checksumSha256": "54c2810c3f16dd7d329cf5e9481a3a23fc1fa4d06d19393b4ca1ce6d5b29c207",
+			"byteSize": 13932,
+			"checksumSha256": "ce8c591c3abe31d2af21a47c5f9fba30e9f998a6534a2b0c3e8c6687cd03a1da",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/stamp@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2214,
-			"checksumSha256": "eeb1f428b460ca4a1473657ea93747b7ebea11db6e9c669aa70f0df976202726",
+			"byteSize": 2194,
+			"checksumSha256": "eceac65a666afcf4863f6ec53f5084e2477fb2e159f3e60c8f8611498b91f923",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "drafts-stamp",
-			"name": "草稿印章",
+			"name": "DraftStamp",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "stamp",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"stamp",
+				"Stamp",
 				"印章",
 				"国风",
 				"红色",
 				"drafts-stamp",
-				"草稿印章",
+				"DraftStamp",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-stamp",
 				"packageId": "text-mine-drafts",
@@ -91,8 +91,8 @@
 		"template": {
 			"id": "drafts-stamp",
 			"type": "text",
-			"name": "草稿印章",
-			"content": "草稿",
+			"name": "DraftStamp",
+			"content": "Draft",
 			"fontSize": 60,
 			"fontFamily": "Arial",
 			"color": "#78716c",

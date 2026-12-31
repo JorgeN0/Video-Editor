@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9632,
-			"checksumSha256": "4d17c65de7519820f2ea7bd300cc8170556c157916ebafa30baf5bfb5479e78a",
+			"byteSize": 10162,
+			"checksumSha256": "f137e7e989d7bc644e17acf5b0cd57f13bc4d6222a1549a4a2c0d25f1b959979",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-timeline-template/sticker@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6532,
-			"checksumSha256": "623eeff823b8fe1eaf25ab96b3d2574f6ceaa3bae5262d5c939d40a7c1f9fc3a",
+			"byteSize": 6579,
+			"checksumSha256": "d884ac7528a3d3ad47a250707fa6a1023fb428b006a2caf11cdfa48d13861dd5",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,33 +50,34 @@
 		},
 		"definition": {
 			"id": "timeline-template-sticker",
-			"name": "时间线模板贴纸",
+			"name": "Timeline templatesStickers",
 			"category": "timeline-template",
 			"groupId": "templates",
 			"variantId": "sticker",
-			"content": "明天",
+			"content": "Tomorrow",
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"timeline-template",
-				"时间线模板",
-				"阶段",
-				"阶段一",
-				"今天",
-				"明天",
-				"结果",
+				"Timeline templates",
+				"Stage",
+				"Stage one",
+				"Today",
+				"Tomorrow",
+				"Result",
 				"timeline",
 				"时间线",
+				"阶段",
 				"流程",
 				"sticker",
+				"Stickers",
 				"贴纸",
 				"白边",
 				"可爱",
 				"timeline-template-sticker",
-				"时间线模板贴纸",
+				"Timeline templatesStickers",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-timeline-template-sticker",
 				"packageId": "text-templates-timeline-template",
@@ -109,8 +110,8 @@
 		"template": {
 			"id": "timeline-template-sticker",
 			"type": "text",
-			"name": "时间线模板贴纸",
-			"content": "明天",
+			"name": "Timeline templatesStickers",
+			"content": "Tomorrow",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#9333ea",
@@ -154,34 +155,34 @@
 		},
 		"templatePack": {
 			"id": "pack-timeline-template-sticker",
-			"name": "时间线模板贴纸 pack",
+			"name": "Timeline templatesStickers pack",
 			"category": "timeline-template",
 			"copySlots": [
 				{
-					"defaultContent": "阶段 1",
+					"defaultContent": "Stage 1",
 					"elementIndex": 0,
 					"id": "stage-1",
-					"label": "阶段 1"
+					"label": "Stage 1"
 				},
 				{
-					"defaultContent": "明天",
+					"defaultContent": "Tomorrow",
 					"elementIndex": 1,
 					"id": "stage-2",
-					"label": "阶段 2"
+					"label": "Stage 2"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 2,
 					"id": "stage-3",
-					"label": "阶段 3"
+					"label": "Stage 3"
 				}
 			],
 			"elements": [
 				{
 					"id": "timeline-template-sticker",
 					"type": "text",
-					"name": "时间线模板贴纸 Stage 1",
-					"content": "阶段 1",
+					"name": "Timeline templatesStickers Stage 1",
+					"content": "Stage 1",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#9333ea",
@@ -226,8 +227,8 @@
 				{
 					"id": "timeline-template-sticker",
 					"type": "text",
-					"name": "时间线模板贴纸 Stage 2",
-					"content": "明天",
+					"name": "Timeline templatesStickers Stage 2",
+					"content": "Tomorrow",
 					"fontSize": 50,
 					"fontFamily": "Arial",
 					"color": "#9333ea",
@@ -272,8 +273,8 @@
 				{
 					"id": "timeline-template-sticker",
 					"type": "text",
-					"name": "时间线模板贴纸 Stage 3",
-					"content": "结果",
+					"name": "Timeline templatesStickers Stage 3",
+					"content": "Result",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#9333ea",

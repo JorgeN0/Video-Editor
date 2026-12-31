@@ -83,10 +83,10 @@ test("single-slider native preview, tilt, 3D nose, classic compatibility, reopen
 				.poll(() => readValues({ page }))
 				.toEqual({ [control.key]: 100 });
 			await features
-				.getByRole("button", { name: `重置${control.label}`, exact: true })
+				.getByRole("button", { name: `Reset ${control.label}`, exact: true })
 				.click();
 			await expect(page.getByTestId("color-preview-canvas")).toHaveCount(0);
-			await features.getByRole("button", { name: "重置本组" }).click();
+			await features.getByRole("button", { name: "Reset this group" }).click();
 			await expect.poll(() => readValues({ page })).toEqual({});
 		}, Promise.resolve());
 		const eye = await changeAndCapture({
@@ -95,7 +95,7 @@ test("single-slider native preview, tilt, 3D nose, classic compatibility, reopen
 			value: 100,
 			name: "01-eye100",
 		});
-		await features.getByRole("button", { name: "重置本组" }).click();
+		await features.getByRole("button", { name: "Reset this group" }).click();
 		await expect.poll(() => readValues({ page })).toEqual({});
 		const corner = await changeAndCapture({
 			page,
@@ -126,7 +126,7 @@ test("single-slider native preview, tilt, 3D nose, classic compatibility, reopen
 		await expect
 			.poll(() => readValues({ page }))
 			.toEqual({ face_adjust_inner_corner: 0 });
-		await features.getByRole("button", { name: "重置本组" }).click();
+		await features.getByRole("button", { name: "Reset this group" }).click();
 		await expect.poll(() => readValues({ page })).toEqual({});
 		await features.getByRole("button", { name: "鼻子", exact: true }).click();
 		await expect(
@@ -169,7 +169,7 @@ test("single-slider native preview, tilt, 3D nose, classic compatibility, reopen
 			previousHash: negative.hash,
 		});
 		expect(positive.values).toEqual({ face_adjust_nose_position: 50 });
-		await features.getByRole("button", { name: "重置本组" }).click();
+		await features.getByRole("button", { name: "Reset this group" }).click();
 		await expect.poll(() => readValues({ page })).toEqual({});
 		await page.screenshot({
 			path: path.join(output, "04-reset-ui.png"),
@@ -185,7 +185,7 @@ test("single-slider native preview, tilt, 3D nose, classic compatibility, reopen
 		});
 		expect(classic.values).toEqual({ face_adjust_MoveNose: -48 });
 		expect(classic.hash).not.toBe(negative.hash);
-		await features.getByRole("button", { name: "重置本组" }).click();
+		await features.getByRole("button", { name: "Reset this group" }).click();
 		await features.getByRole("button", { name: "鼻子", exact: true }).click();
 		const restored = await changeAndCapture({
 			page,
@@ -195,7 +195,7 @@ test("single-slider native preview, tilt, 3D nose, classic compatibility, reopen
 			previousHash: classic.hash,
 		});
 		expect(restored.hash).toBe(negative.hash);
-		await features.getByRole("button", { name: "重置本组" }).click();
+		await features.getByRole("button", { name: "Reset this group" }).click();
 		const nose3dSamples: Awaited<ReturnType<typeof changeAndCapture>>[] = [];
 		await [-50, -25, 25, 50, -48].reduce(async (previous, value) => {
 			await previous;
@@ -234,7 +234,7 @@ test("single-slider native preview, tilt, 3D nose, classic compatibility, reopen
 			path: path.join(output, "09-nose3d-zero-ui.png"),
 			animations: "disabled",
 		});
-		await features.getByRole("button", { name: "重置本组" }).click();
+		await features.getByRole("button", { name: "Reset this group" }).click();
 		const oldNose = await changeAndCapture({
 			page,
 			label: "鼻子大小（2D 基础）",
@@ -244,7 +244,7 @@ test("single-slider native preview, tilt, 3D nose, classic compatibility, reopen
 		});
 		expect(oldNose.values).toEqual({ face_adjust_nose: -48 });
 		expect(oldNose.hash).not.toBe(nose3d.hash);
-		await features.getByRole("button", { name: "重置本组" }).click();
+		await features.getByRole("button", { name: "Reset this group" }).click();
 		const restored3d = await changeAndCapture({
 			page,
 			label: "鼻大小",
@@ -315,11 +315,11 @@ test("single-slider native preview, tilt, 3D nose, classic compatibility, reopen
 		});
 		await page
 			.getByTestId("media-properties")
-			.getByRole("tab", { name: "美颜美体", exact: true })
+			.getByRole("tab", { name: "Retouch", exact: true })
 			.click();
 		const reopenedPanel = page.getByTestId("jianying-portrait-adjustments");
 		const featureButton = reopenedPanel.getByRole("button", {
-			name: "五官精修",
+			name: "Facial features",
 			exact: true,
 		});
 		if ((await featureButton.getAttribute("aria-expanded")) !== "true")

@@ -109,7 +109,7 @@ async function writeFixture({
 		categories: [
 			{
 				id: "10515",
-				label: "热门",
+				label: "Trending",
 				sourcePanel: "fixture",
 				items: [
 					{
@@ -127,7 +127,7 @@ async function writeFixture({
 	};
 	const reportItem = {
 		categoryId: "10515",
-		category: "热门",
+		category: "Trending",
 		endpointRow: 1,
 		position: reportPosition,
 		id,

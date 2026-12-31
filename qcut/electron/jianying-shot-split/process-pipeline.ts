@@ -20,7 +20,7 @@ const OUTPUT_LIMIT = 1024 * 1024;
 const DEFAULT_TIMEOUT_MS = 60 * 60_000;
 
 export function shotSplitAbortError() {
-	const error = new Error("镜头分割已取消");
+	const error = new Error("Scene split canceled");
 	error.name = "AbortError";
 	return error;
 }
@@ -32,7 +32,8 @@ function outputCollector({
 	onLine?: (line: string) => void;
 	stream: NodeJS.ReadableStream | null;
 }) {
-	if (!stream) throw new Error("子进程没有可读取的输出流");
+	if (!stream)
+		throw new Error("The child process has no readable output stream");
 	let text = "";
 	let lineBuffer = "";
 	stream.setEncoding("utf8");
@@ -61,7 +62,7 @@ function waitForExit({
 		child.once("error", (error) => {
 			if (settled) return;
 			settled = true;
-			reject(new Error(`${label}无法启动: ${error.message}`));
+			reject(new Error(`${label} could not start: ${error.message}`));
 		});
 		child.once("close", (code, signal) => {
 			if (settled) return;
@@ -73,7 +74,7 @@ function waitForExit({
 			const detail = getOutput().trim().split("\n").slice(-8).join("\n");
 			reject(
 				new Error(
-					`${label}失败 (${signal ?? code ?? "unknown"})${detail ? `: ${detail}` : ""}`
+					`${label} failed (${signal ?? code ?? "unknown"})${detail ? `: ${detail}` : ""}`
 				)
 			);
 		});
@@ -209,20 +210,22 @@ export async function runShotSplitPipeline({
 				waitForExit({
 					child: decoder,
 					getOutput: decoderStderr,
-					label: `视频解码 (${path.basename(ffmpegPath)})`,
+					label: `Video decoding (${path.basename(ffmpegPath)})`,
 				})
 			),
 			settleAll(
 				waitForExit({
 					child: bridge,
 					getOutput: () => `${bridgeStderr()}\n${bridgeStdout()}`,
-					label: "本机镜头分割",
+					label: "Local scene split",
 				})
 			),
 		]);
 		if (signal?.aborted) throw shotSplitAbortError();
 		if (timedOut) {
-			throw new Error(`镜头分割超过 ${Math.round(timeoutMs / 1000)} 秒未完成`);
+			throw new Error(
+				`Scene split did not finish within ${Math.round(timeoutMs / 1000)} seconds`
+			);
 		}
 		// A bridge crash also breaks the decoder's pipe, so report the bridge first.
 		if (bridgeExit.status === "rejected") throw bridgeExit.reason;

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 18384,
-			"checksumSha256": "b8f6d3a9e7077731530f8c7311bf22fc6fe58d2a3ea42776195f79cf738b665e",
+			"byteSize": 15918,
+			"checksumSha256": "b2ccb6b0ecb04af887d0035dc10e0cb863fe0edf221465b9c1a9d72e931b0474",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/fire@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2380,
-			"checksumSha256": "8a58feb082152cafa8d2271732b56c9380bcc32de8e08057275755c3bc9f9364",
+			"byteSize": 3561,
+			"checksumSha256": "f69e3ee9280095d3568691b05aa1ea12ebd116f4e5bba9cfd202ae04962f7d21",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,26 @@
 		},
 		"definition": {
 			"id": "favorites-fire",
-			"name": "收藏火焰",
+			"name": "FavoritesFire",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "fire",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"fire",
+				"Fire",
 				"火焰",
 				"热血",
 				"红色",
 				"hot",
 				"favorites-fire",
-				"收藏火焰",
+				"FavoritesFire",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-fire",
 				"packageId": "text-mine-favorites",
@@ -95,14 +95,46 @@
 				"glowBlur": 22,
 				"width": 780,
 				"height": 230,
-				"animationType": "scale"
+				"textAnimations": {
+					"schemaVersion": 1,
+					"entrance": {
+						"sourcePreset": {
+							"id": "scale-up",
+							"version": 1
+						},
+						"timing": {
+							"duration": 0.55,
+							"delay": 0,
+							"easing": {
+								"type": "cubicBezier",
+								"x1": 0.25,
+								"y1": 0.46,
+								"x2": 0.45,
+								"y2": 0.94
+							}
+						},
+						"sequence": {
+							"unit": "all",
+							"order": "forward",
+							"staggerRatio": 0,
+							"seed": 831810951
+						},
+						"target": "textAndBackground",
+						"effect": {
+							"kind": "scale",
+							"hiddenScale": 0.5,
+							"overshoot": 0,
+							"fade": true
+						}
+					}
+				}
 			}
 		},
 		"template": {
 			"id": "favorites-fire",
 			"type": "text",
-			"name": "收藏火焰",
-			"content": "收藏",
+			"name": "FavoritesFire",
+			"content": "Favorites",
 			"fontSize": 76,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",
@@ -135,14 +167,47 @@
 			"glowOpacity": 0.8,
 			"glowBlur": 22,
 			"curve": 0,
-			"animationType": "scale",
+			"animationType": "none",
 			"animationDuration": 0.6,
 			"animationDelay": 0,
 			"blendMode": "normal",
 			"duration": 5,
 			"startTime": 0,
 			"trimStart": 0,
-			"trimEnd": 0
+			"trimEnd": 0,
+			"textAnimations": {
+				"schemaVersion": 1,
+				"entrance": {
+					"sourcePreset": {
+						"id": "scale-up",
+						"version": 1
+					},
+					"timing": {
+						"duration": 0.55,
+						"delay": 0,
+						"easing": {
+							"type": "cubicBezier",
+							"x1": 0.25,
+							"y1": 0.46,
+							"x2": 0.45,
+							"y2": 0.94
+						}
+					},
+					"sequence": {
+						"unit": "all",
+						"order": "forward",
+						"staggerRatio": 0,
+						"seed": 831810951
+					},
+					"target": "textAndBackground",
+					"effect": {
+						"kind": "scale",
+						"hiddenScale": 0.5,
+						"overshoot": 0,
+						"fade": true
+					}
+				}
+			}
 		}
 	}
 }

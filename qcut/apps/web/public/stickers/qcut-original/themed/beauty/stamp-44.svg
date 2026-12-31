@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<g transform="rotate(-7 256 256)"><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="white" stroke-width="28"/><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="#9b5de5" stroke-width="14" stroke-dasharray="25 13"/><rect x="91" y="162" width="330" height="188" rx="28" fill="#fff0f6" stroke="#5a3448" stroke-width="8"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#5a3448" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">香香的</text></g>
+		<g transform="rotate(-7 256 256)"><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="white" stroke-width="28"/><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="#9b5de5" stroke-width="14" stroke-dasharray="25 13"/><rect x="91" y="162" width="330" height="188" rx="28" fill="#fff0f6" stroke="#5a3448" stroke-width="8"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#5a3448" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="41" font-weight="900">Smells good</text></g>
 		<path d="M 379 47 H 424 V 93 H 438 V 163 H 365 V 93 H 379 Z" fill="#9b5de5" stroke="white" stroke-width="12" stroke-linejoin="round"/>
 			<path d="M 383 47 L 420 16 V 47 Z" fill="#e76f9a"/>
 		<g fill="#9b5de5" stroke="white" stroke-width="7" stroke-linejoin="round">

@@ -107,7 +107,7 @@ export async function inspectOnnxEngine(): Promise<JianyingShotSplitOnnxStatus> 
 			available: true,
 			python,
 			onnxVersion: result.onnx_version,
-			message: `ONNX Runtime ${result.onnx_version} 本地分镜已就绪`,
+			message: `ONNX Runtime ${result.onnx_version} local scene split is ready`,
 		};
 	} catch (error) {
 		return {
@@ -131,12 +131,12 @@ export async function detectShotsWithOnnxEngine({
 		typeof request.sourcePath !== "string" ||
 		!path.isAbsolute(request.sourcePath)
 	) {
-		throw new Error("镜头分割素材必须使用绝对路径");
+		throw new Error("Scene split media must use an absolute path");
 	}
 	const sampling = validateShotSplitSampling(request);
 	const { contract, script, python } = resolveOnnxShotConfig();
 	await requireShotSplitSourceFile({ sourcePath: request.sourcePath });
-	onProgress?.({ progress: 5, stage: "probe", status: "正在读取视频信息" });
+	onProgress?.({ progress: 5, stage: "probe", status: "Reading video info" });
 	const metadata = await probeShotSplitSource({
 		ffprobePath: await getFFprobePath(),
 		sourcePath: request.sourcePath,
@@ -144,7 +144,9 @@ export async function detectShotsWithOnnxEngine({
 	});
 	const expectedFrames = Math.ceil(metadata.durationSeconds * sampling.fps);
 	if (expectedFrames > SHOT_ONNX_MAX_FRAMES)
-		throw new Error("ONNX 分镜最多分析 86400 帧，请先缩短素材或降低采样帧率");
+		throw new Error(
+			"ONNX scene split analyzes at most 86400 frames. Shorten the media or lower the sampling frame rate first"
+		);
 	const stdout = await runOnnxProcess({
 		python,
 		signal,
@@ -167,7 +169,7 @@ export async function detectShotsWithOnnxEngine({
 			onProgress?.({
 				progress: Math.min(95, 10 + Math.round((85 * frames) / expectedFrames)),
 				stage: "decode",
-				status: `ONNX 已分析 ${frames}/${expectedFrames} 帧`,
+				status: `ONNX analyzed ${frames}/${expectedFrames} frames`,
 			}),
 	});
 	const output = parseOnnxShotOutput({
@@ -177,7 +179,11 @@ export async function detectShotsWithOnnxEngine({
 			fps: Number(fpsText({ fps: sampling.fps })),
 		},
 	});
-	onProgress?.({ progress: 100, stage: "collect", status: "本地分镜完成" });
+	onProgress?.({
+		progress: 100,
+		stage: "collect",
+		status: "Local scene split complete",
+	});
 	return {
 		...sampling,
 		...shotBoundariesFromPredictResult({

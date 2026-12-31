@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 12802,
-			"checksumSha256": "401400e728d0c31469f88831c187dd2261ade78fd5b5cd2142fbdfdc506a8de0",
+			"byteSize": 10854,
+			"checksumSha256": "a5854c78b71ce3b325ddbfad2fc711bb0fa97ad18a4ba26a5f0a1e489372633b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/glitch@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2400,
-			"checksumSha256": "c09a06e34bcb1e7ae555a1c2aa4f5759254da8de137e3aa5969c5de2dab47323",
+			"byteSize": 2384,
+			"checksumSha256": "def814d3db0dbf8f2ae00f9f6b1d2e326c43113138ff4484c133f299d2982070",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,26 @@
 		},
 		"definition": {
 			"id": "drafts-glitch",
-			"name": "草稿故障",
+			"name": "DraftGlitch",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "glitch",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"glitch",
+				"Glitch",
 				"故障",
 				"赛博",
 				"抖动",
 				"cyber",
 				"drafts-glitch",
-				"草稿故障",
+				"DraftGlitch",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-glitch",
 				"packageId": "text-mine-drafts",
@@ -102,8 +102,8 @@
 		"template": {
 			"id": "drafts-glitch",
 			"type": "text",
-			"name": "草稿故障",
-			"content": "草稿",
+			"name": "DraftGlitch",
+			"content": "Draft",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#fafaf9",

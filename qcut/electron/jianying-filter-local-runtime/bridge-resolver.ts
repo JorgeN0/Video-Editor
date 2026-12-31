@@ -100,7 +100,9 @@ export async function compileJianyingFilterLocalBridge({
 		{ maxBuffer: 16 * 1024 * 1024 }
 	);
 	if (!(await isExecutable({ filePath: outputPath }))) {
-		throw new Error("剪映人像滤镜本机桥构建后不可执行");
+		throw new Error(
+			"The local JianYing portrait filter bridge is not executable after building"
+		);
 	}
 	return outputPath;
 }

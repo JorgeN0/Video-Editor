@@ -23,7 +23,7 @@
 	},
 	"definition": {
 		"id": "basic-comic",
-		"name": "基础文本漫画",
+		"name": "Basic textComic",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "comic",
@@ -31,19 +31,19 @@
 		"stylePresetId": "yellow-pop",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"comic",
+			"Comic",
 			"漫画",
 			"综艺",
 			"爆炸",
 			"boom",
 			"basic-comic",
-			"基础文本漫画",
+			"Basic textComic",
 			"new-text"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-comic",
 			"packageId": "text-new-text-basic",
@@ -76,7 +76,7 @@
 	"template": {
 		"id": "basic-comic",
 		"type": "text",
-		"name": "基础文本漫画",
+		"name": "Basic textComic",
 		"content": "Default text",
 		"fontSize": 72,
 		"fontFamily": "Arial",

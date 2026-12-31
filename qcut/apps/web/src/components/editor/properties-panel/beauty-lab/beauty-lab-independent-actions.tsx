@@ -1,3 +1,4 @@
+import { presetName } from "@/lib/i18n/preset-name";
 import { JIANYING_PORTRAIT_ADJUSTMENT_CATALOG } from "../../../../../../../electron/jianying-portrait-adjustment-runtime/catalog";
 import { JIANYING_PORTRAIT_MAKEUP_CARDS } from "../../../../../../../electron/jianying-portrait-adjustment-runtime/makeup-catalog";
 import { Button } from "@/components/ui/button";
@@ -7,17 +8,17 @@ import type { useBeautyLabIndependent } from "@/lib/portrait/use-beauty-lab-inde
 type IndependentLab = ReturnType<typeof useBeautyLabIndependent>;
 
 const MANUAL_BODY_TOOL_NAMES: Record<string, string> = {
-	stretch: "拉长",
-	slim: "瘦身",
-	zoom: "放大缩小",
+	stretch: "Lengthen",
+	slim: "Slim body",
+	zoom: "Pulse scale",
 };
 
-/** " / 手动美体拉长、瘦身…" for the manual body tools the engine renders; empty when none. */
+/** " / manual body shaping: Lengthen, Slim body" for the manual body tools the engine renders; empty when none. */
 function manualBodySummary({ tools }: { tools: string[] | undefined }) {
 	const names = (tools ?? []).flatMap(
 		(tool) => MANUAL_BODY_TOOL_NAMES[tool] ?? []
 	);
-	return names.length > 0 ? ` / 手动美体${names.join("、")}` : "";
+	return names.length > 0 ? ` / manual body shaping: ${names.join(", ")}` : "";
 }
 
 function independentIssueLabel({
@@ -42,18 +43,18 @@ function independentIssueLabel({
 					? entry.titleZh
 					: entry.titleEn
 				: isZh
-					? "未识别项目"
+					? "Unrecognized item"
 					: "Unknown selection";
 		});
-		return `${isZh ? "自研暂不支持" : "Independent does not support"}: ${names.join(isZh ? "、" : ", ")}`;
+		return `${isZh ? "Not yet supported by Offcut" : "Independent does not support"}: ${names.join(isZh ? "、" : ", ")}`;
 	}
-	if (!isZh) return issue.message;
-	if (issue.code === "input") return "请导入照片后使用自研处理";
-	if (issue.code === "record") return "离线记录只能查看";
+	if (!isZh) return presetName({ name: issue.message, locale: "en" });
+	if (issue.code === "input") return "Import a photo to use Offcut processing";
+	if (issue.code === "record") return "Offline records are view-only";
 	if (issue.code === "dimensions")
-		return "自研照片需要有效尺寸，最长边不超过 4096，总像素不超过 8294400";
+		return "Offcut photo processing needs valid dimensions, with the longest side no more than 4096 and total pixels no more than 8294400";
 	if (issue.code === "scope")
-		return "自研需选择全部人脸模式的单人照片；手动精修、美体与肤色请用原生处理";
+		return "Offcut needs a single-person photo in All faces mode. For manual touch-up, body shaping and skin tone, use native processing";
 	return issue.message;
 }
 
@@ -75,14 +76,21 @@ export function BeautyLabIndependentActions({
 				size="sm"
 				variant="outline"
 				disabled={disabled || Boolean(lab.blocker)}
-				title={independentIssueLabel({ lab, isZh }) ?? lab.status?.message}
+				title={
+					independentIssueLabel({ lab, isZh }) ??
+					(lab.status?.message &&
+						presetName({
+							name: lab.status.message,
+							locale: isZh ? "zh" : "en",
+						}))
+				}
 				onKeyDown={(event) => event.stopPropagation()}
 				onClick={() => {
 					onSelect();
 					void lab.render();
 				}}
 			>
-				{isZh ? "自研处理" : "Render independent"}
+				{isZh ? "Offcut processing" : "Render independent"}
 			</Button>
 			{lab.job && (
 				<Button
@@ -95,10 +103,10 @@ export function BeautyLabIndependentActions({
 				>
 					{lab.job.cancelling
 						? isZh
-							? "正在取消…"
+							? "Canceling…"
 							: "Cancelling…"
 						: isZh
-							? "取消自研处理"
+							? "Cancel Offcut processing"
 							: "Cancel independent"}
 				</Button>
 			)}
@@ -115,13 +123,18 @@ export function BeautyLabIndependentStatus({
 }) {
 	return (
 		<>
-			<span title={lab.status?.message}>
+			<span
+				title={
+					lab.status?.message &&
+					presetName({ name: lab.status.message, locale: isZh ? "zh" : "en" })
+				}
+			>
 				{lab.status?.available
 					? isZh
-						? `自研就绪 · ${lab.status.controls.length} 项调节 / ${lab.status.makeupCards.length} 款美妆${manualBodySummary({ tools: lab.status.manualBodyTools })} · 单人照片 ≤4096 / 829 万像素`
+						? `Offcut ready - ${lab.status.controls.length} adjustments / ${lab.status.makeupCards.length} makeup looks${manualBodySummary({ tools: lab.status.manualBodyTools })} - single-person photo ≤4096 / 8.29 MP`
 						: "Independent ready · single-face photos ≤4096 / 8.29 MP"
 					: isZh
-						? "自研未就绪"
+						? "Offcut not ready"
 						: "Independent unavailable"}
 			</span>
 			{lab.issue && <span>{independentIssueLabel({ lab, isZh })}</span>}

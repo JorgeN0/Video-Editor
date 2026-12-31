@@ -69,14 +69,20 @@ export async function preparePortraitReferenceProject({
 	);
 	await page
 		.getByTestId("media-properties")
-		.getByRole("tab", { name: "美颜美体", exact: true })
+		.getByRole("tab", { name: "Retouch", exact: true })
 		.click();
 	const panel = page.getByTestId("jianying-portrait-adjustments");
 	await expect(
 		page.getByTestId("jianying-portrait-runtime-status")
 	).toContainText("就绪", { timeout: 30_000 });
-	await panel.getByRole("switch", { name: "启用原版美颜美体" }).click();
-	await panel.getByRole("button", { name: "五官精修", exact: true }).click();
+	await panel
+		.getByRole("switch", {
+			name: "Enable original face retouch and body shaping",
+		})
+		.click();
+	await panel
+		.getByRole("button", { name: "Facial features", exact: true })
+		.click();
 	const features = page.getByTestId("portrait-section-features");
 	await expect(
 		features.getByRole("button", { name: "眼睛", exact: true })
@@ -180,7 +186,7 @@ export function createPortraitReferenceCapture({ output }: { output: string }) {
 		name: string;
 		previousHash?: string;
 	}) {
-		const input = page.getByLabel(`${label}数值`, { exact: true });
+		const input = page.getByLabel(`${label} value`, { exact: true });
 		// Resizing can leave the pointer over timeline hover-scrub instead of this control.
 		await input.hover();
 		await input.fill(String(value));

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9806,
-			"checksumSha256": "c7510bf415c054e2e6cca3fd3ea67b802d7fa69bad261de2e210a5943dc97ff9",
+			"byteSize": 11040,
+			"checksumSha256": "844b37fb76d0d2444e734ab2d0c6dfa292c98318df4246ad2540cfdb59801507",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-headline-template/soft-card@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6508,
-			"checksumSha256": "7f9986dd23ad5308144e2e525b8e53e560337d3aed5c3a62fe2a4c7966191717",
+			"byteSize": 6583,
+			"checksumSha256": "49aac19a6445ea4d5280493586568f99d700c6a8719512eafbb0ec9e98b21212",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,35 +44,35 @@
 		},
 		"definition": {
 			"id": "headline-template-soft-card",
-			"name": "标题模板柔卡",
+			"name": "Title templatesSoft card",
 			"category": "headline-template",
 			"groupId": "templates",
 			"variantId": "soft-card",
-			"content": "三段式标题",
+			"content": "Three-part title",
 			"stylePresetId": "highlight",
 			"keywords": [
 				"headline-template",
-				"标题模板",
-				"标题",
-				"三段式标题",
-				"核心观点",
-				"爆点标题",
-				"结论先说",
+				"Title templates",
+				"Title",
+				"Three-part title",
+				"Core idea",
+				"Viral title",
+				"Conclusion first",
 				"headline",
+				"标题模板",
 				"结构",
 				"开头",
 				"soft-card",
-				"柔卡",
+				"Soft card",
 				"柔和",
 				"卡片",
 				"清新",
 				"soft",
 				"headline-template-soft-card",
-				"标题模板柔卡",
+				"Title templatesSoft card",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-headline-template-soft-card",
 				"packageId": "text-templates-headline-template",
@@ -103,8 +103,8 @@
 		"template": {
 			"id": "headline-template-soft-card",
 			"type": "text",
-			"name": "标题模板柔卡",
-			"content": "三段式标题",
+			"name": "Title templatesSoft card",
+			"content": "Three-part title",
 			"fontSize": 60,
 			"fontFamily": "Arial",
 			"color": "#020617",
@@ -148,34 +148,34 @@
 		},
 		"templatePack": {
 			"id": "pack-headline-template-soft-card",
-			"name": "标题模板柔卡 pack",
+			"name": "Title templatesSoft card pack",
 			"category": "headline-template",
 			"copySlots": [
 				{
-					"defaultContent": "本期重点",
+					"defaultContent": "Key points today",
 					"elementIndex": 0,
 					"id": "kicker",
-					"label": "眉标题"
+					"label": "Eyebrow heading"
 				},
 				{
-					"defaultContent": "三段式标题",
+					"defaultContent": "Three-part title",
 					"elementIndex": 1,
 					"id": "headline",
-					"label": "主标题"
+					"label": "Main title"
 				},
 				{
-					"defaultContent": "三句话讲清楚",
+					"defaultContent": "Explained in three lines",
 					"elementIndex": 2,
 					"id": "subhead",
-					"label": "副标题"
+					"label": "Subtitle"
 				}
 			],
 			"elements": [
 				{
 					"id": "headline-template-soft-card",
 					"type": "text",
-					"name": "标题模板柔卡 Kicker",
-					"content": "本期重点",
+					"name": "Title templatesSoft card Kicker",
+					"content": "Key points today",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "#020617",
@@ -220,8 +220,8 @@
 				{
 					"id": "headline-template-soft-card",
 					"type": "text",
-					"name": "标题模板柔卡 Headline",
-					"content": "三段式标题",
+					"name": "Title templatesSoft card Headline",
+					"content": "Three-part title",
 					"fontSize": 60,
 					"fontFamily": "Arial",
 					"color": "#020617",
@@ -266,8 +266,8 @@
 				{
 					"id": "headline-template-soft-card",
 					"type": "text",
-					"name": "标题模板柔卡 Subhead",
-					"content": "三句话讲清楚",
+					"name": "Title templatesSoft card Subhead",
+					"content": "Explained in three lines",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#020617",

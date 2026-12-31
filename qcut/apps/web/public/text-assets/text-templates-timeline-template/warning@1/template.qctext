@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 8722,
-			"checksumSha256": "00b8f92be800ae213be773bce9a03f402494c1398271b14eceece30570287997",
+			"byteSize": 8820,
+			"checksumSha256": "635c457b43bb4f30c3461307a8e9afcfa45c3c352920fb9d730163d6a2400542",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-timeline-template/warning@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6438,
-			"checksumSha256": "d5d393aaee28e6dbe125e3ed28f07c6c144f4eae5d7e534ed6d368b229566203",
+			"byteSize": 6468,
+			"checksumSha256": "2441bd1585d4fcdc30010eb1a1584f2839f409981d91f01afce0e3035d7bc175",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "timeline-template-warning",
-			"name": "时间线模板警示",
+			"name": "Timeline templatesWarning",
 			"category": "timeline-template",
 			"groupId": "templates",
 			"variantId": "warning",
-			"content": "结果",
+			"content": "Result",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"timeline-template",
-				"时间线模板",
-				"阶段",
-				"阶段一",
-				"今天",
-				"明天",
-				"结果",
+				"Timeline templates",
+				"Stage",
+				"Stage one",
+				"Today",
+				"Tomorrow",
+				"Result",
 				"timeline",
 				"时间线",
+				"阶段",
 				"流程",
 				"warning",
+				"Warning",
 				"警示",
 				"醒目",
 				"黄色",
 				"timeline-template-warning",
-				"时间线模板警示",
+				"Timeline templatesWarning",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-timeline-template-warning",
 				"packageId": "text-templates-timeline-template",
@@ -103,8 +104,8 @@
 		"template": {
 			"id": "timeline-template-warning",
 			"type": "text",
-			"name": "时间线模板警示",
-			"content": "结果",
+			"name": "Timeline templatesWarning",
+			"content": "Result",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#3b0764",
@@ -148,34 +149,34 @@
 		},
 		"templatePack": {
 			"id": "pack-timeline-template-warning",
-			"name": "时间线模板警示 pack",
+			"name": "Timeline templatesWarning pack",
 			"category": "timeline-template",
 			"copySlots": [
 				{
-					"defaultContent": "阶段 1",
+					"defaultContent": "Stage 1",
 					"elementIndex": 0,
 					"id": "stage-1",
-					"label": "阶段 1"
+					"label": "Stage 1"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 1,
 					"id": "stage-2",
-					"label": "阶段 2"
+					"label": "Stage 2"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 2,
 					"id": "stage-3",
-					"label": "阶段 3"
+					"label": "Stage 3"
 				}
 			],
 			"elements": [
 				{
 					"id": "timeline-template-warning",
 					"type": "text",
-					"name": "时间线模板警示 Stage 1",
-					"content": "阶段 1",
+					"name": "Timeline templatesWarning Stage 1",
+					"content": "Stage 1",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#3b0764",
@@ -220,8 +221,8 @@
 				{
 					"id": "timeline-template-warning",
 					"type": "text",
-					"name": "时间线模板警示 Stage 2",
-					"content": "结果",
+					"name": "Timeline templatesWarning Stage 2",
+					"content": "Result",
 					"fontSize": 50,
 					"fontFamily": "Arial",
 					"color": "#3b0764",
@@ -266,8 +267,8 @@
 				{
 					"id": "timeline-template-warning",
 					"type": "text",
-					"name": "时间线模板警示 Stage 3",
-					"content": "结果",
+					"name": "Timeline templatesWarning Stage 3",
+					"content": "Result",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#3b0764",

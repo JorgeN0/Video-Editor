@@ -15,10 +15,10 @@ function runtimeLabel({
 }: {
 	status: JianyingFilterLocalRuntimeStatus | null;
 }) {
-	if (!status) return "检查本机运行时";
-	if (status.offlineReady) return "Offcut 离线运行已就绪";
-	if (status.snapshotReady) return "Offcut 备份需要刷新";
-	if (status.state === "ready") return "当前使用剪映本机资源";
+	if (!status) return "Check local runtime";
+	if (status.offlineReady) return "Offcut is ready to run offline";
+	if (status.snapshotReady) return "Offcut backup needs a refresh";
+	if (status.state === "ready") return "Using local JianYing resources";
 	return status.message;
 }
 
@@ -68,11 +68,13 @@ export function JianyingFilterRuntimeStatus() {
 			const result = await api.backupLocalRuntime();
 			setStatus(result.status);
 			toast.success(
-				`本机滤镜备份${result.created ? "已创建" : "已校验"}：${result.packageCount} 个效果包，${formatBytes({ bytes: result.totalBytes })}`
+				`Local filter backup ${result.created ? "Created" : "Verified"}: ${result.packageCount} effect packages, ${formatBytes({ bytes: result.totalBytes })}`
 			);
 		} catch (cause) {
 			toast.error(
-				cause instanceof Error ? cause.message : "无法备份本机滤镜运行时"
+				cause instanceof Error
+					? cause.message
+					: "Could not back up the local filter runtime"
 			);
 		} finally {
 			setBackingUp(false);
@@ -112,13 +114,13 @@ export function JianyingFilterRuntimeStatus() {
 				disabled={!ready || backingUp}
 				title={
 					status?.snapshotReady
-						? "刷新 Offcut 本机备份"
-						: "创建 Offcut 本机备份"
+						? "Refresh Offcut local backup"
+						: "Create Offcut local backup"
 				}
 				aria-label={
 					status?.snapshotReady
-						? "刷新 Offcut 本机备份"
-						: "创建 Offcut 本机备份"
+						? "Refresh Offcut local backup"
+						: "Create Offcut local backup"
 				}
 				onClick={() => void backup()}
 				onKeyDown={(event) => {

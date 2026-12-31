@@ -144,7 +144,7 @@ describe("text library state", () => {
 					{
 						id: "recommended",
 						templateIds: ["second", "missing", "first", "second"],
-						title: "推荐",
+						title: "Recommended",
 					},
 				],
 				state: EMPTY_TEXT_LIBRARY_STATE,
@@ -161,7 +161,7 @@ describe("text library state", () => {
 					{
 						id: "trending",
 						templateIds: ["third", "missing", "second", "third"],
-						title: "实时热门",
+						title: "Trending now",
 					},
 				],
 				state: EMPTY_TEXT_LIBRARY_STATE,

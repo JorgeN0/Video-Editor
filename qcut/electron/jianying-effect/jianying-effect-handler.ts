@@ -34,7 +34,7 @@ import { renderJianyingEffectClip } from "./render.js";
 import { inspectJianyingEffectRuntime } from "./runtime-discovery.js";
 
 const PREVIEW_ERROR_MESSAGE =
-	"本机剪映特效预览生成失败，请检查本机运行时与素材包。";
+	"Could not generate the local JianYing effect preview. Check the local runtime and effect package.";
 const MAX_DIMENSION = 16_384;
 const MAX_FRAME_RATE = 240;
 /** Long enough for any real clip, short of the range that breaks llround. */
@@ -72,19 +72,21 @@ async function validateRenderRequest({
 	request: JianyingEffectRenderRequest;
 }): Promise<void> {
 	if (!path.isAbsolute(request.inputPath)) {
-		throw new Error("特效渲染输入必须是绝对路径。");
+		throw new Error("Effect render input must be an absolute path.");
 	}
 	if (!path.isAbsolute(request.outputPath)) {
-		throw new Error("特效渲染输出必须是绝对路径。");
+		throw new Error("Effect render output must be an absolute path.");
 	}
 	if (path.resolve(request.inputPath) === path.resolve(request.outputPath)) {
-		throw new Error("特效渲染输出不能覆盖输入。");
+		throw new Error("Effect render output cannot overwrite the input.");
 	}
 	if (!isInsideWritableRoot({ target: request.outputPath })) {
-		throw new Error("特效渲染输出必须位于 Offcut 的临时目录内。");
+		throw new Error(
+			"Effect render output must be inside Offcut's temporary directory."
+		);
 	}
 	await access(request.inputPath, constants.R_OK).catch(() => {
-		throw new Error(`读取不到特效渲染输入：${request.inputPath}`);
+		throw new Error(`Could not read effect render input: ${request.inputPath}`);
 	});
 
 	const { width, height, frameRate } = request;
@@ -96,36 +98,36 @@ async function validateRenderRequest({
 		width > MAX_DIMENSION ||
 		height > MAX_DIMENSION
 	) {
-		throw new Error("特效渲染尺寸无效。");
+		throw new Error("Invalid effect render size.");
 	}
 	if (
 		!Number.isFinite(frameRate) ||
 		frameRate <= 0 ||
 		frameRate > MAX_FRAME_RATE
 	) {
-		throw new Error("特效渲染帧率无效。");
+		throw new Error("Invalid effect render frame rate.");
 	}
 	// Unbounded seconds reach std::llround in the native probe, where a value
 	// like 1e300 is undefined behaviour.
 	for (const [label, value] of [
-		["起始时间", request.startSeconds ?? 0],
-		["时长", request.durationSeconds ?? 1],
+		["start time", request.startSeconds ?? 0],
+		["Duration", request.durationSeconds ?? 1],
 	] as const) {
 		if (!Number.isFinite(value) || value < 0 || value > MAX_TIMELINE_SECONDS) {
-			throw new Error(`特效${label}无效。`);
+			throw new Error(`Invalid effect ${label}.`);
 		}
 	}
 	if (request.durationSeconds !== undefined && request.durationSeconds <= 0) {
-		throw new Error("特效时长必须大于 0。");
+		throw new Error("Effect duration must be greater than 0.");
 	}
 
 	for (const entry of request.adjustValues ?? []) {
 		// The bridge receives these as a "key=value,…" env string.
 		if (!/^[a-z0-9_]+$/i.test(entry.key)) {
-			throw new Error(`特效参数名无效：${entry.key}`);
+			throw new Error(`Invalid effect parameter name: ${entry.key}`);
 		}
 		if (!Number.isFinite(entry.value)) {
-			throw new Error(`特效参数值无效：${entry.key}`);
+			throw new Error(`Invalid effect parameter value: ${entry.key}`);
 		}
 	}
 }
@@ -155,7 +157,7 @@ export function setupJianyingEffectIPC(): void {
 		async (_event, options?: { backend: string }) => {
 			if (options?.backend === "independent") return independentEditorStatus();
 			if (options?.backend && options.backend !== "native")
-				throw new Error("未知特效引擎。");
+				throw new Error("Unknown effect engine.");
 			const inspection = await inspectJianyingEffectRuntime();
 			return inspection.status;
 		}
@@ -171,7 +173,7 @@ export function setupJianyingEffectIPC(): void {
 				typeof request?.effectId !== "string" ||
 				!/^\d{1,32}$/.test(request.effectId)
 			) {
-				throw new Error("特效编号无效。");
+				throw new Error("Invalid effect ID.");
 			}
 			return getJianyingEffectCover({ effectId: request.effectId });
 		}
@@ -189,7 +191,7 @@ export function setupJianyingEffectIPC(): void {
 				typeof request?.effectId !== "string" ||
 				!/^\d{1,32}$/.test(request.effectId)
 			) {
-				throw new Error("特效编号无效。");
+				throw new Error("Invalid effect ID.");
 			}
 			return downloadJianyingEffectPackage({ effectId: request.effectId });
 		}
@@ -239,28 +241,31 @@ export function setupJianyingEffectIPC(): void {
 				};
 			}
 			if (request.backend && request.backend !== "native")
-				throw new Error("未知特效引擎。");
+				throw new Error("Unknown effect engine.");
 			const inspection = await inspectJianyingEffectRuntime();
 			const definition = inspection.effects.find(
 				(effect) => effect.id === request.effectId
 			);
 			if (!definition) {
-				throw new Error(`未找到本机剪映特效：${request.effectId}`);
+				throw new Error(`Local JianYing effect not found: ${request.effectId}`);
 			}
 			if (!definition.supported) {
 				throw new Error(
-					definition.unsupportedReason ?? "该特效暂不支持本机渲染。"
+					definition.unsupportedReason ??
+						"This effect does not support local rendering yet."
 				);
 			}
 			if (!definition.installed) {
-				throw new Error(`该特效素材包尚未下载：${definition.name}`);
+				throw new Error(
+					`This effect's package has not been downloaded yet: ${definition.name}`
+				);
 			}
 			if (
 				request.packageHash &&
 				request.packageHash !== definition.packageHash
 			) {
 				throw new Error(
-					`本机剪映特效素材包已变化：${definition.name}（预期 ${request.packageHash}，实际 ${definition.packageHash}）`
+					`The local JianYing effect package has changed: ${definition.name} (expected ${request.packageHash}, got ${definition.packageHash})`
 				);
 			}
 			await validateRenderRequest({ request });

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9550,
-			"checksumSha256": "3c54710a56458204862267183691c485faa184393eadcf25caab181c2e8f614a",
+			"byteSize": 9694,
+			"checksumSha256": "8e5b84c892ad1c217531db69095f6118c82495cfb26c5a5c98bba6783ba422b8",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-timeline-template/bubble@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6414,
-			"checksumSha256": "5038e316d01d7303c30c77182df059ee4bfc38ed2e41ce49c4db9fd2e22c2e18",
+			"byteSize": 6433,
+			"checksumSha256": "255ee9e816753a4076fed9b2fe598e83f5a56bd8d4eb24d68cf5ac298c00d1d7",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "timeline-template-bubble",
-			"name": "时间线模板气泡",
+			"name": "Timeline templatesBubble",
 			"category": "timeline-template",
 			"groupId": "templates",
 			"variantId": "bubble",
-			"content": "今天",
+			"content": "Today",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"timeline-template",
-				"时间线模板",
-				"阶段",
-				"阶段一",
-				"今天",
-				"明天",
-				"结果",
+				"Timeline templates",
+				"Stage",
+				"Stage one",
+				"Today",
+				"Tomorrow",
+				"Result",
 				"timeline",
 				"时间线",
+				"阶段",
 				"流程",
 				"bubble",
+				"Bubble",
 				"气泡",
 				"圆润",
 				"可爱",
 				"timeline-template-bubble",
-				"时间线模板气泡",
+				"Timeline templatesBubble",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-timeline-template-bubble",
 				"packageId": "text-templates-timeline-template",
@@ -102,8 +103,8 @@
 		"template": {
 			"id": "timeline-template-bubble",
 			"type": "text",
-			"name": "时间线模板气泡",
-			"content": "今天",
+			"name": "Timeline templatesBubble",
+			"content": "Today",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#9333ea",
@@ -147,34 +148,34 @@
 		},
 		"templatePack": {
 			"id": "pack-timeline-template-bubble",
-			"name": "时间线模板气泡 pack",
+			"name": "Timeline templatesBubble pack",
 			"category": "timeline-template",
 			"copySlots": [
 				{
-					"defaultContent": "阶段 1",
+					"defaultContent": "Stage 1",
 					"elementIndex": 0,
 					"id": "stage-1",
-					"label": "阶段 1"
+					"label": "Stage 1"
 				},
 				{
-					"defaultContent": "今天",
+					"defaultContent": "Today",
 					"elementIndex": 1,
 					"id": "stage-2",
-					"label": "阶段 2"
+					"label": "Stage 2"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 2,
 					"id": "stage-3",
-					"label": "阶段 3"
+					"label": "Stage 3"
 				}
 			],
 			"elements": [
 				{
 					"id": "timeline-template-bubble",
 					"type": "text",
-					"name": "时间线模板气泡 Stage 1",
-					"content": "阶段 1",
+					"name": "Timeline templatesBubble Stage 1",
+					"content": "Stage 1",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#9333ea",
@@ -219,8 +220,8 @@
 				{
 					"id": "timeline-template-bubble",
 					"type": "text",
-					"name": "时间线模板气泡 Stage 2",
-					"content": "今天",
+					"name": "Timeline templatesBubble Stage 2",
+					"content": "Today",
 					"fontSize": 50,
 					"fontFamily": "Arial",
 					"color": "#9333ea",
@@ -265,8 +266,8 @@
 				{
 					"id": "timeline-template-bubble",
 					"type": "text",
-					"name": "时间线模板气泡 Stage 3",
-					"content": "结果",
+					"name": "Timeline templatesBubble Stage 3",
+					"content": "Result",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#9333ea",

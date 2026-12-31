@@ -15,34 +15,35 @@
 	},
 	"definition": {
 		"id": "split-template-pixel",
-		"name": "分屏模板像素",
+		"name": "Split screen templatesPixel",
 		"category": "split-template",
 		"groupId": "templates",
 		"variantId": "pixel",
-		"content": "方案 B",
+		"content": "Option B",
 		"stylePresetId": "yellow-pop",
 		"keywords": [
 			"split-template",
-			"分屏模板",
-			"对比",
-			"改版前",
-			"改版后",
-			"方案 A",
-			"方案 B",
+			"Split screen templates",
+			"Compare",
+			"Before redesign",
+			"After redesign",
+			"Option A",
+			"Option B",
 			"split",
+			"对比",
 			"分屏",
 			"前后",
 			"pixel",
+			"Pixel",
 			"像素",
 			"游戏",
 			"方块",
 			"game",
 			"split-template-pixel",
-			"分屏模板像素",
+			"Split screen templatesPixel",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-split-template-pixel",
 			"packageId": "text-templates-split-template",
@@ -72,8 +73,8 @@
 	"template": {
 		"id": "split-template-pixel",
 		"type": "text",
-		"name": "分屏模板像素",
-		"content": "方案 B",
+		"name": "Split screen templatesPixel",
+		"content": "Option B",
 		"fontSize": 64,
 		"fontFamily": "monospace",
 		"color": "#f43f5e",
@@ -117,28 +118,28 @@
 	},
 	"templatePack": {
 		"id": "pack-split-template-pixel",
-		"name": "分屏模板像素 pack",
+		"name": "Split screen templatesPixel pack",
 		"category": "split-template",
 		"copySlots": [
 			{
-				"defaultContent": "之前",
+				"defaultContent": "Before",
 				"elementIndex": 0,
 				"id": "left",
-				"label": "左侧文案"
+				"label": "Left text"
 			},
 			{
-				"defaultContent": "之后",
+				"defaultContent": "After",
 				"elementIndex": 1,
 				"id": "right",
-				"label": "右侧文案"
+				"label": "Right text"
 			}
 		],
 		"elements": [
 			{
 				"id": "split-template-pixel",
 				"type": "text",
-				"name": "分屏模板像素 Left Label",
-				"content": "之前",
+				"name": "Split screen templatesPixel Left Label",
+				"content": "Before",
 				"fontSize": 64,
 				"fontFamily": "monospace",
 				"color": "#f43f5e",
@@ -183,8 +184,8 @@
 			{
 				"id": "split-template-pixel",
 				"type": "text",
-				"name": "分屏模板像素 Right Label",
-				"content": "之后",
+				"name": "Split screen templatesPixel Right Label",
+				"content": "After",
 				"fontSize": 64,
 				"fontFamily": "monospace",
 				"color": "#38bdf8",
@@ -229,7 +230,7 @@
 			{
 				"id": "split-template-pixel",
 				"type": "text",
-				"name": "分屏模板像素 Center Divider",
+				"name": "Split screen templatesPixel Center Divider",
 				"content": "VS",
 				"fontSize": 52,
 				"fontFamily": "monospace",

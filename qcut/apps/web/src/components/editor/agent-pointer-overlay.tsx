@@ -188,8 +188,8 @@ export function AgentPointerOverlay() {
 						<span className="font-medium">
 							{status.pointerId ??
 								(status.inputMode === "background"
-									? "Agent 后台操作"
-									: "Agent 正在操作")}
+									? "Agent working in background"
+									: "Agent is working")}
 						</span>
 						<span className="text-neutral-400">{status.label}</span>
 					</motion.div>

@@ -138,7 +138,7 @@ async function setNumber({
 	label: string;
 	value: string;
 }) {
-	const input = controls.getByLabel(`${label}数值`, { exact: true });
+	const input = controls.getByLabel(`${label} value`, { exact: true });
 	await input.fill(value);
 	await input.press("Tab");
 }
@@ -184,24 +184,26 @@ test.describe("Jianying manual body product flow", () => {
 		const clip = await addBodyImage({ page });
 
 		const properties = page.getByTestId("media-properties");
-		await properties
-			.getByRole("tab", { name: "美颜美体", exact: true })
-			.click();
+		await properties.getByRole("tab", { name: "Retouch", exact: true }).click();
 		const panel = page.getByTestId("jianying-portrait-adjustments");
 		await expect(panel).toBeVisible();
 		await expect(
 			page.getByTestId("jianying-portrait-runtime-status")
-		).toContainText("离线就绪", { timeout: 30_000 });
-		await panel.getByRole("switch", { name: "启用原版美颜美体" }).click();
-		await panel.getByRole("tab", { name: "美体", exact: true }).click();
+		).toContainText("Ready offline", { timeout: 30_000 });
+		await panel
+			.getByRole("switch", {
+				name: "Enable original face retouch and body shaping",
+			})
+			.click();
+		await panel.getByRole("tab", { name: "Body shaping", exact: true }).click();
 		const smartBodyGroup = page.getByTestId("portrait-group-smart-body");
 		const manualBodyGroup = page.getByTestId("portrait-group-manual-body");
 		const smartBodyTrigger = smartBodyGroup.getByRole("button", {
-			name: "智能美体",
+			name: "Smart body shaping",
 			exact: true,
 		});
 		const manualBodyTrigger = manualBodyGroup.getByRole("button", {
-			name: "手动美体",
+			name: "Manual body shaping",
 			exact: true,
 		});
 		await expect(smartBodyTrigger).toHaveAttribute("aria-expanded", "true");
@@ -236,9 +238,9 @@ test.describe("Jianying manual body product flow", () => {
 				return Number(value);
 			})
 			.toBeGreaterThan(500);
-		await setNumber({ controls, label: "强度", value: "50" });
-		await setNumber({ controls, label: "上边界", value: "72" });
-		await setNumber({ controls, label: "下边界", value: "18" });
+		await setNumber({ controls, label: "Intensity", value: "50" });
+		await setNumber({ controls, label: "Top boundary", value: "72" });
+		await setNumber({ controls, label: "Bottom boundary", value: "18" });
 		const stretchBeforeDrag = await manualBodyState({ page, clip });
 		await dragHandle({
 			page,
@@ -264,10 +266,10 @@ test.describe("Jianying manual body product flow", () => {
 		});
 
 		await controls
-			.getByRole("button", { name: "瘦身瘦腿", exact: true })
+			.getByRole("button", { name: "Slim body and legs", exact: true })
 			.click();
-		await setNumber({ controls, label: "强度", value: "50" });
-		await setNumber({ controls, label: "旋转", value: "28" });
+		await setNumber({ controls, label: "Intensity", value: "50" });
+		await setNumber({ controls, label: "Rotation", value: "28" });
 		const slimRect = page.getByTestId("manual-body-slim-rect");
 		await expect(slimRect).toBeVisible();
 		await expect
@@ -288,11 +290,15 @@ test.describe("Jianying manual body product flow", () => {
 			.not.toBe(stretchHash.hash);
 		const slimState = await manualBodyState({ page, clip });
 		expect(slimState?.slim).toMatchObject({ intensity: 50, rotation: 28 });
-		await controls.getByRole("button", { name: "撤销手动美体" }).click();
+		await controls
+			.getByRole("button", { name: "Undo manual body shaping" })
+			.click();
 		await expect
 			.poll(async () => (await manualBodyState({ page, clip }))?.slim?.x)
 			.toBe(slimBeforeDrag?.slim?.x);
-		await controls.getByRole("button", { name: "重做手动美体" }).click();
+		await controls
+			.getByRole("button", { name: "Redo manual body shaping" })
+			.click();
 		await expect
 			.poll(async () => (await manualBodyState({ page, clip }))?.slim?.x)
 			.toBe(slimState?.slim?.x);
@@ -302,12 +308,12 @@ test.describe("Jianying manual body product flow", () => {
 		});
 
 		await controls
-			.getByRole("button", { name: "放大缩小", exact: true })
+			.getByRole("button", { name: "Pulse scale", exact: true })
 			.click();
-		await setNumber({ controls, label: "强度", value: "50" });
-		await setNumber({ controls, label: "中心 X", value: "55" });
-		await setNumber({ controls, label: "中心 Y", value: "52" });
-		await setNumber({ controls, label: "半径", value: "24" });
+		await setNumber({ controls, label: "Intensity", value: "50" });
+		await setNumber({ controls, label: "Center X", value: "55" });
+		await setNumber({ controls, label: "Center Y", value: "52" });
+		await setNumber({ controls, label: "Radius", value: "24" });
 		const zoomCircle = page.getByTestId("manual-body-zoom-circle");
 		await expect(zoomCircle).toBeVisible();
 		await expect
@@ -405,17 +411,17 @@ test.describe("Jianying manual body product flow", () => {
 		await page
 			.getByTestId("media-properties")
 			.getByRole("tab", {
-				name: "美颜美体",
+				name: "Retouch",
 				exact: true,
 			})
 			.click();
 		await page
 			.getByTestId("jianying-portrait-adjustments")
-			.getByRole("tab", { name: "美体", exact: true })
+			.getByRole("tab", { name: "Body shaping", exact: true })
 			.click();
 		await page
 			.getByTestId("jianying-portrait-adjustments")
-			.getByRole("button", { name: "手动美体", exact: true })
+			.getByRole("button", { name: "Manual body shaping", exact: true })
 			.click();
 		await expect(
 			page.getByTestId("portrait-manual-body-overlay")

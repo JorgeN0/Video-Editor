@@ -9,9 +9,9 @@ function isSafeSegment({ value }: { value: string }): boolean {
 }
 
 export const JIANYING_NATIVE_FACE_REGION_PROFILES = [
-	{ resourceId: "7127674287238008078", title: "焕肤" },
-	{ resourceId: "7127671519450303775", title: "裸粉" },
-	{ resourceId: "7127666004477414687", title: "净透" },
+	{ resourceId: "7127674287238008078", title: "Skin Renewal" },
+	{ resourceId: "7127671519450303775", title: "Nude Pink" },
+	{ resourceId: "7127666004477414687", title: "Sheer Clear" },
 ] as const;
 
 export interface JianyingNativeFaceRegionRenderer {

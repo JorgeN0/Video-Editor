@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20728,
-			"checksumSha256": "b91a5b25df1d6af263ad4e5e617baf7bafd9cedcffc280981a8e130ad2bc3a0d",
+			"byteSize": 17178,
+			"checksumSha256": "0f779e1beaedaf0181618fe3b7a187fa2ec08fe4e7da581d204993c76f4b490b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/stamp@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2347,
-			"checksumSha256": "6348609d89428c6c80f1fb7e24c24b2a989ac7d85951861ac670a8d1b3a9d13e",
+			"byteSize": 2325,
+			"checksumSha256": "c972871205f85118c1dc1f7eb357d7f0909d96652be43da0c16a0b453fdf8b22",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,7 +44,7 @@
 		},
 		"definition": {
 			"id": "basic-stamp",
-			"name": "基础文本印章",
+			"name": "Basic textStamp",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "stamp",
@@ -52,18 +52,18 @@
 			"stylePresetId": "red-label",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"stamp",
+				"Stamp",
 				"印章",
 				"国风",
 				"红色",
 				"basic-stamp",
-				"基础文本印章",
+				"Basic textStamp",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-stamp",
 				"packageId": "text-new-text-basic",
@@ -75,7 +75,7 @@
 			"catalogVisible": true,
 			"overrides": {
 				"fontSize": 60,
-				"color": "#111827",
+				"color": "#ffffff",
 				"fontWeight": "bold",
 				"strokeColor": "#111827",
 				"strokeWidth": 4,
@@ -94,11 +94,11 @@
 		"template": {
 			"id": "basic-stamp",
 			"type": "text",
-			"name": "基础文本印章",
+			"name": "Basic textStamp",
 			"content": "Default text",
 			"fontSize": 60,
 			"fontFamily": "Arial",
-			"color": "#111827",
+			"color": "#ffffff",
 			"backgroundColor": "transparent",
 			"textAlign": "center",
 			"fontWeight": "bold",

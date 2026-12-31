@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 18500,
-			"checksumSha256": "b831e738f9f21097fc63ad29d37409b36f3ec8fdd4c78796e44e7c2ad73cb208",
+			"byteSize": 19058,
+			"checksumSha256": "a07ea30d21f65a586ba26c2dc94cc69487d717318a27e32a59b4e6a36cf99d32",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-quote/ribbon@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2287,
-			"checksumSha256": "9fa300c01230d9126ec25361d96742623cf12f421dc6ddfed68e6dcca72249d2",
+			"byteSize": 2258,
+			"checksumSha256": "58e46dc71444b689819581345609918002cd281e363c677f86e3cadfd8ef754c",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "quote-ribbon",
-			"name": "引用飘带",
+			"name": "QuoteRibbon",
 			"category": "quote",
 			"groupId": "new-text",
 			"variantId": "ribbon",
-			"content": "金句",
+			"content": "Quote",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"quote",
-				"引用",
-				"金句",
+				"Quote",
 				"ribbon",
+				"Ribbon",
 				"飘带",
 				"横幅",
 				"促销",
 				"quote-ribbon",
-				"引用飘带",
+				"QuoteRibbon",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-quote-ribbon",
 				"packageId": "text-new-text-quote",
@@ -93,8 +92,8 @@
 		"template": {
 			"id": "quote-ribbon",
 			"type": "text",
-			"name": "引用飘带",
-			"content": "金句",
+			"name": "QuoteRibbon",
+			"content": "Quote",
 			"fontSize": 62,
 			"fontFamily": "Arial",
 			"color": "#fef3c7",

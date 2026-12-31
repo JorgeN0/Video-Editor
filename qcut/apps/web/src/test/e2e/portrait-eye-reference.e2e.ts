@@ -137,10 +137,10 @@ test("six eye controls render independently, reset, resize, reopen and export", 
 				.poll(() => readValues({ page }))
 				.toEqual({ [control.key]: control.max });
 			await features
-				.getByRole("button", { name: `重置${control.label}`, exact: true })
+				.getByRole("button", { name: `Reset ${control.label}`, exact: true })
 				.click();
 			await expect(page.getByTestId("color-preview-canvas")).toHaveCount(0);
-			await features.getByRole("button", { name: "重置本组" }).click();
+			await features.getByRole("button", { name: "Reset this group" }).click();
 			await expect.poll(() => readValues({ page })).toEqual({});
 		}, Promise.resolve());
 		const eye = await changeAndCapture({
@@ -220,11 +220,11 @@ test("six eye controls render independently, reset, resize, reopen and export", 
 		});
 		await page
 			.getByTestId("media-properties")
-			.getByRole("tab", { name: "美颜美体", exact: true })
+			.getByRole("tab", { name: "Retouch", exact: true })
 			.click();
 		const featureButton = page
 			.getByTestId("jianying-portrait-adjustments")
-			.getByRole("button", { name: "五官精修", exact: true });
+			.getByRole("button", { name: "Facial features", exact: true });
 		if ((await featureButton.getAttribute("aria-expanded")) !== "true")
 			await featureButton.click();
 		await expect(page.getByLabel("大眼数值", { exact: true })).toHaveValue(

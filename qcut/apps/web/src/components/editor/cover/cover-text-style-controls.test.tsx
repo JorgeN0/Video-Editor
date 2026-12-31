@@ -44,37 +44,37 @@ describe("cover style controls", () => {
 		render(<Harness />);
 		fireEvent.click(screen.getByTestId("cover-style-stroke"));
 		fireEvent.change(
-			screen.getByRole("spinbutton", { name: "描边 粗细 数值" }),
+			screen.getByRole("spinbutton", { name: "描边 Thickness Value" }),
 			{ target: { value: "100" } }
 		);
 		expect(
 			JSON.parse(screen.getByTestId("state").textContent ?? "{}").textStyle
 		).toMatchObject({ strokeWidth: 40, shadowBlur: 12 });
 		fireEvent.change(
-			screen.getByRole("spinbutton", { name: "描边 粗细 数值" }),
+			screen.getByRole("spinbutton", { name: "描边 Thickness Value" }),
 			{ target: { value: "" } }
 		);
 		expect(
 			JSON.parse(screen.getByTestId("state").textContent ?? "{}").textStyle
 				.strokeWidth
 		).toBe(40);
-		fireEvent.click(screen.getByRole("checkbox", { name: "启用描边" }));
+		fireEvent.click(screen.getByRole("checkbox", { name: "Enable 描边" }));
 		expect(
 			screen
-				.getByRole("spinbutton", { name: "描边 粗细 数值" })
+				.getByRole("spinbutton", { name: "描边 Thickness Value" })
 				.closest("fieldset")?.disabled
 		).toBe(true);
-		fireEvent.click(screen.getByRole("checkbox", { name: "启用描边" }));
+		fireEvent.click(screen.getByRole("checkbox", { name: "Enable 描边" }));
 		expect(
 			screen
-				.getByRole("spinbutton", { name: "描边 粗细 数值" })
+				.getByRole("spinbutton", { name: "描边 Thickness Value" })
 				.getAttribute("value")
 		).toBe("40");
 	});
 	it("toggles glow without losing its configured intensity", () => {
 		render(<Harness />);
 		fireEvent.click(screen.getByTestId("cover-style-glow"));
-		fireEvent.click(screen.getByRole("checkbox", { name: "启用发光" }));
+		fireEvent.click(screen.getByRole("checkbox", { name: "Enable 发光" }));
 		expect(
 			JSON.parse(screen.getByTestId("state").textContent ?? "{}").textStyle
 		).toMatchObject({ glowEnabled: false, glowOpacity: 0.65 });
@@ -83,11 +83,11 @@ describe("cover style controls", () => {
 		const props = { canvas, disabled: false, onChange: vi.fn() };
 		const view = render(<CoverTextStyleControls {...props} layer={initial} />);
 		fireEvent.click(screen.getByTestId("cover-style-stroke"));
-		expect(screen.getByRole("checkbox", { name: "启用描边" })).toBeDefined();
+		expect(screen.getByRole("checkbox", { name: "Enable 描边" })).toBeDefined();
 		view.rerender(
 			<CoverTextStyleControls {...props} layer={{ ...initial, id: "two" }} />
 		);
-		expect(screen.queryByRole("checkbox", { name: "启用描边" })).toBeNull();
+		expect(screen.queryByRole("checkbox", { name: "Enable 描边" })).toBeNull();
 	});
 	it("does not open while busy or without a selected layer", () => {
 		const view = render(
@@ -121,10 +121,10 @@ describe("cover style controls", () => {
 		);
 		fireEvent.click(screen.getByTestId("cover-style-stroke"));
 		fireEvent.keyDown(
-			screen.getByRole("spinbutton", { name: "描边 粗细 数值" }),
+			screen.getByRole("spinbutton", { name: "描边 Thickness Value" }),
 			{ key: "Escape" }
 		);
-		expect(screen.queryByRole("checkbox", { name: "启用描边" })).toBeNull();
+		expect(screen.queryByRole("checkbox", { name: "Enable 描边" })).toBeNull();
 		expect(onOpenChange).not.toHaveBeenCalled();
 	});
 });

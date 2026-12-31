@@ -109,14 +109,18 @@ export function parseShotSplitRuntimeManifest({
 		manifest.schemaVersion !== 1 ||
 		manifest.purpose !== SHOT_SPLIT_MANIFEST_PURPOSE
 	) {
-		throw new Error("私有镜头分割 runtime 清单格式不受支持");
+		throw new Error(
+			"Unsupported format of the private shot split runtime manifest"
+		);
 	}
 	if (
 		manifest.localOnly !== true ||
 		manifest.cloudUpload !== false ||
 		manifest.architecture !== "arm64"
 	) {
-		throw new Error("私有镜头分割 runtime 清单必须是本机 arm64 快照");
+		throw new Error(
+			"The private shot split runtime manifest must be a local arm64 snapshot"
+		);
 	}
 	const app = recordValue(manifest.app);
 	if (
@@ -124,7 +128,7 @@ export function parseShotSplitRuntimeManifest({
 		app.version !== EXPECTED_JIANYING_VERSION
 	) {
 		throw new Error(
-			`私有镜头分割 runtime 需要剪映 ${EXPECTED_JIANYING_VERSION} 的快照`
+			`The private shot split runtime requires a JianYing ${EXPECTED_JIANYING_VERSION} snapshot`
 		);
 	}
 	const core = recordValue(manifest.core);
@@ -133,7 +137,7 @@ export function parseShotSplitRuntimeManifest({
 		core.arm64Uuid !== EXPECTED_SHOT_SPLIT_CORE_UUID
 	) {
 		throw new Error(
-			"私有镜头分割 runtime 的 libcccreator UUID 与已验证版本不符"
+			"The libcccreator UUID of the private shot split runtime does not match the verified version"
 		);
 	}
 	if (
@@ -141,7 +145,9 @@ export function parseShotSplitRuntimeManifest({
 		!Array.isArray(manifest.files) ||
 		!manifest.files.every(isManifestFile)
 	) {
-		throw new Error("私有镜头分割 runtime 清单文件列表无效");
+		throw new Error(
+			"Invalid file list in the private shot split runtime manifest"
+		);
 	}
 	const files = manifest.files as ShotSplitRuntimeManifestFile[];
 	const paths = files.map((file) => file.path);
@@ -152,14 +158,18 @@ export function parseShotSplitRuntimeManifest({
 	];
 	for (const relativePath of required) {
 		if (!paths.includes(relativePath)) {
-			throw new Error(`私有镜头分割 runtime 缺少 ${relativePath}`);
+			throw new Error(
+				`The private shot split runtime is missing ${relativePath}`
+			);
 		}
 	}
 	const core_file = files.find(
 		(file) => file.path === SHOT_SPLIT_CORE_RELATIVE_PATH
 	);
 	if (core_file?.sha256 !== EXPECTED_SHOT_SPLIT_CORE_SHA256) {
-		throw new Error("私有镜头分割 runtime 的 libcccreator 与已验证版本不符");
+		throw new Error(
+			"The libcccreator of the private shot split runtime does not match the verified version"
+		);
 	}
 	if (
 		new Set(paths).size !== paths.length ||
@@ -168,7 +178,9 @@ export function parseShotSplitRuntimeManifest({
 		trackingRuntimeFilesFingerprint({ files }) !==
 			EXPECTED_SHOT_SPLIT_FILESET_SHA256
 	) {
-		throw new Error("私有镜头分割 runtime 文件集与已验证快照不符");
+		throw new Error(
+			"The private shot split runtime file set does not match the verified snapshot"
+		);
 	}
 	return manifest as unknown as ShotSplitRuntimeManifest;
 }
@@ -209,7 +221,7 @@ export async function verifyShotSplitRuntimeSnapshot({
 		);
 	} catch {
 		throw new Error(
-			`没有找到私有镜头分割 runtime 快照 (${snapshotPath})；先运行 research/jianying-shot-split-probe/snapshot-private-runtime.sh`
+			`Private shot split runtime snapshot not found (${snapshotPath}). First run research/jianying-shot-split-probe/snapshot-private-runtime.sh`
 		);
 	}
 	const manifest = parseShotSplitRuntimeManifest({
@@ -220,7 +232,9 @@ export async function verifyShotSplitRuntimeSnapshot({
 		(relativePath) => relativePath !== "manifest.json"
 	);
 	if (JSON.stringify(actualPaths) !== JSON.stringify(expectedPaths)) {
-		throw new Error("私有镜头分割 runtime 的文件列表与清单不符");
+		throw new Error(
+			"The private shot split runtime file list does not match the manifest"
+		);
 	}
 	const expectedByPath = new Map(
 		manifest.files.map((file) => [file.path, file])
@@ -236,7 +250,9 @@ export async function verifyShotSplitRuntimeSnapshot({
 			expected.bytes !== actual.bytes ||
 			expected.sha256 !== actual.sha256
 		) {
-			throw new Error(`私有镜头分割 runtime 校验失败: ${actual.path}`);
+			throw new Error(
+				`Private shot split runtime verification failed: ${actual.path}`
+			);
 		}
 	}
 	return manifest;

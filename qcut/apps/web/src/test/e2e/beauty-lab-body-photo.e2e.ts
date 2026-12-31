@@ -114,7 +114,7 @@ test("Beauty Lab launches the verified CPU photo editor, preserves PNG pixels an
 	});
 	await page
 		.getByTestId("media-properties")
-		.getByRole("tab", { name: "美颜美体", exact: true })
+		.getByRole("tab", { name: "Retouch", exact: true })
 		.click();
 	const snapshot = () =>
 		page.evaluate(() =>
@@ -125,9 +125,13 @@ test("Beauty Lab launches the verified CPU photo editor, preserves PNG pixels an
 	const before = await snapshot();
 	await page.getByTestId("beauty-lab-open").click();
 	const launcher = page.getByTestId("beauty-lab-body-photo");
-	const open = launcher.getByRole("button", { name: "打开照片美体" });
-	const chooseRuntime = launcher.getByRole("button", { name: "选择本地资源" });
-	const close = launcher.getByRole("button", { name: "关闭照片窗口" });
+	const open = launcher.getByRole("button", {
+		name: "Open photo body shaping",
+	});
+	const chooseRuntime = launcher.getByRole("button", {
+		name: "Choose local resources",
+	});
+	const close = launcher.getByRole("button", { name: "Close photo window" });
 	await expect(chooseRuntime).toBeEnabled();
 	await expect(open).toBeDisabled();
 	expect(

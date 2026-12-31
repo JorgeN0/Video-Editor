@@ -15,33 +15,34 @@
 	},
 	"definition": {
 		"id": "timeline-template-stamp",
-		"name": "时间线模板印章",
+		"name": "Timeline templatesStamp",
 		"category": "timeline-template",
 		"groupId": "templates",
 		"variantId": "stamp",
-		"content": "明天",
+		"content": "Tomorrow",
 		"stylePresetId": "red-label",
 		"keywords": [
 			"timeline-template",
-			"时间线模板",
-			"阶段",
-			"阶段一",
-			"今天",
-			"明天",
-			"结果",
+			"Timeline templates",
+			"Stage",
+			"Stage one",
+			"Today",
+			"Tomorrow",
+			"Result",
 			"timeline",
 			"时间线",
+			"阶段",
 			"流程",
 			"stamp",
+			"Stamp",
 			"印章",
 			"国风",
 			"红色",
 			"timeline-template-stamp",
-			"时间线模板印章",
+			"Timeline templatesStamp",
 			"templates"
 		],
 		"premium": false,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-timeline-template-stamp",
 			"packageId": "text-templates-timeline-template",
@@ -70,8 +71,8 @@
 	"template": {
 		"id": "timeline-template-stamp",
 		"type": "text",
-		"name": "时间线模板印章",
-		"content": "明天",
+		"name": "Timeline templatesStamp",
+		"content": "Tomorrow",
 		"fontSize": 60,
 		"fontFamily": "Arial",
 		"color": "#9333ea",
@@ -115,34 +116,34 @@
 	},
 	"templatePack": {
 		"id": "pack-timeline-template-stamp",
-		"name": "时间线模板印章 pack",
+		"name": "Timeline templatesStamp pack",
 		"category": "timeline-template",
 		"copySlots": [
 			{
-				"defaultContent": "阶段 1",
+				"defaultContent": "Stage 1",
 				"elementIndex": 0,
 				"id": "stage-1",
-				"label": "阶段 1"
+				"label": "Stage 1"
 			},
 			{
-				"defaultContent": "明天",
+				"defaultContent": "Tomorrow",
 				"elementIndex": 1,
 				"id": "stage-2",
-				"label": "阶段 2"
+				"label": "Stage 2"
 			},
 			{
-				"defaultContent": "结果",
+				"defaultContent": "Result",
 				"elementIndex": 2,
 				"id": "stage-3",
-				"label": "阶段 3"
+				"label": "Stage 3"
 			}
 		],
 		"elements": [
 			{
 				"id": "timeline-template-stamp",
 				"type": "text",
-				"name": "时间线模板印章 Stage 1",
-				"content": "阶段 1",
+				"name": "Timeline templatesStamp Stage 1",
+				"content": "Stage 1",
 				"fontSize": 42,
 				"fontFamily": "Arial",
 				"color": "#9333ea",
@@ -187,8 +188,8 @@
 			{
 				"id": "timeline-template-stamp",
 				"type": "text",
-				"name": "时间线模板印章 Stage 2",
-				"content": "明天",
+				"name": "Timeline templatesStamp Stage 2",
+				"content": "Tomorrow",
 				"fontSize": 50,
 				"fontFamily": "Arial",
 				"color": "#9333ea",
@@ -233,8 +234,8 @@
 			{
 				"id": "timeline-template-stamp",
 				"type": "text",
-				"name": "时间线模板印章 Stage 3",
-				"content": "结果",
+				"name": "Timeline templatesStamp Stage 3",
+				"content": "Result",
 				"fontSize": 42,
 				"fontFamily": "Arial",
 				"color": "#9333ea",

@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { JianyingPortraitAdjustmentStatus } from "@/types/electron";
@@ -14,13 +15,17 @@ export function PortraitRuntimeStatus({
 	locale: string;
 	onRefresh: () => void;
 }) {
+	const showName = usePresetName();
 	const ready = status?.available === true;
 	return (
 		<div
 			className="flex items-center justify-between gap-2 border-b pb-3"
 			data-testid="jianying-portrait-runtime-status"
 		>
-			<div className="min-w-0" title={status?.message}>
+			<div
+				className="min-w-0"
+				title={status?.message && showName(status.message)}
+			>
 				<div className="flex items-center gap-2 text-xs">
 					<span
 						className={cn(
@@ -28,10 +33,12 @@ export function PortraitRuntimeStatus({
 							ready ? "bg-emerald-500" : "bg-muted-foreground"
 						)}
 					/>
-					<span>{locale === "zh" ? "本地美颜" : "Local retouch"}</span>
+					<span>
+						{locale === "zh" ? "Local face retouch" : "Local retouch"}
+					</span>
 					{status?.offlineReady ? (
 						<span className="text-[10px] text-emerald-600 dark:text-emerald-400">
-							{locale === "zh" ? "离线就绪" : "Offline ready"}
+							{locale === "zh" ? "Ready offline" : "Offline ready"}
 						</span>
 					) : null}
 				</div>
@@ -39,12 +46,13 @@ export function PortraitRuntimeStatus({
 					<p className="mt-1 break-words text-[10px] text-muted-foreground">
 						{loading
 							? locale === "zh"
-								? "正在检查运行时..."
+								? "Checking runtime..."
 								: "Checking runtime..."
-							: (status?.message ??
-								(locale === "zh"
-									? "仅支持 macOS 桌面版"
-									: "macOS desktop only"))}
+							: status?.message
+								? showName(status.message)
+								: locale === "zh"
+									? "macOS desktop app only"
+									: "macOS desktop only"}
 					</p>
 				) : null}
 			</div>
@@ -56,8 +64,8 @@ export function PortraitRuntimeStatus({
 				onClick={onRefresh}
 				onKeyDown={(event) => event.stopPropagation()}
 				disabled={loading}
-				aria-label={locale === "zh" ? "重新检查运行时" : "Refresh runtime"}
-				title={locale === "zh" ? "重新检查运行时" : "Refresh runtime"}
+				aria-label={locale === "zh" ? "Recheck runtime" : "Refresh runtime"}
+				title={locale === "zh" ? "Recheck runtime" : "Refresh runtime"}
 			>
 				<RefreshCw className={cn("size-3.5", loading && "animate-spin")} />
 			</Button>

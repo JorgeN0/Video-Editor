@@ -419,7 +419,7 @@ export async function inspectJianyingPersonCutout() {
 		return status({
 			available: false,
 			blendImplementation: TEMATTING_COMPATIBLE_BLEND,
-			message: "精细抠像目前只支持 macOS",
+			message: "Fine cutout currently supports only macOS",
 		});
 	}
 	const runtime = await resolveRuntime();
@@ -427,13 +427,13 @@ export async function inspectJianyingPersonCutout() {
 		? status({
 				available: true,
 				blendImplementation: runtime.blendImplementation,
-				message: "精细抠像已就绪",
+				message: "Fine cutout is ready",
 				pipelineDescriptor: runtime.pipelineDescriptor,
 			})
 		: status({
 				available: false,
 				blendImplementation: TEMATTING_COMPATIBLE_BLEND,
-				message: "精细抠像所需的本机模型未就绪",
+				message: "The local model required for fine cutout is not ready",
 			});
 }
 
@@ -465,7 +465,7 @@ function bridgeArguments({
 }) {
 	if (runtime.modelRoute === "video-object") {
 		if (!runtime.videoObject) {
-			throw new Error("剪映物体抠像运行时不完整");
+			throw new Error("The JianYing object cutout runtime is incomplete");
 		}
 		return createVideoObjectBridgeArguments({
 			height,
@@ -478,7 +478,7 @@ function bridgeArguments({
 	}
 	if (runtime.modelRoute === "saliency-script") {
 		if (!runtime.saliency || !libraryPath) {
-			throw new Error("剪映显著性抠像运行时不完整");
+			throw new Error("The JianYing saliency cutout runtime is incomplete");
 		}
 		return [
 			libraryPath,
@@ -495,7 +495,7 @@ function bridgeArguments({
 		];
 	}
 	if (!libraryPath) {
-		throw new Error("剪映人物抠像运行时不完整");
+		throw new Error("The JianYing portrait cutout runtime is incomplete");
 	}
 	const args = [
 		libraryPath,
@@ -597,10 +597,12 @@ function runAlphaInference({
 	);
 	connectPersonCutoutProcessPipe({ consumer: bridge, producer: decoder });
 	const isPortraitGru = runtime.modelRoute === "portrait-gru";
-	const bridgeLabel = isPortraitGru ? "人物蒙版预计算" : "剪映主体分析";
+	const bridgeLabel = isPortraitGru
+		? "Portrait mask precompute"
+		: "JianYing subject analysis";
 	const progressStatus = isPortraitGru
-		? "正在预计算人物蒙版"
-		: "正在分析人物主体";
+		? "Precomputing portrait masks"
+		: "Analyzing the portrait subject";
 	let bridgeText = "";
 	let lastProgress = 8;
 	return waitForPersonCutoutProcesses({
@@ -608,7 +610,7 @@ function runAlphaInference({
 			? undefined
 			: EFFECT_GRAPH_INACTIVITY_TIMEOUT_MS,
 		processes: [
-			{ child: decoder, label: "视频解码" },
+			{ child: decoder, label: "Video decoding" },
 			{ child: bridge, label: bridgeLabel },
 		],
 		signal,
@@ -636,7 +638,7 @@ function runAlphaInference({
 				lastProgress = progress;
 				onProgress?.({
 					progress,
-					status: `${progressStatus}（${frame}/${total} 帧）...`,
+					status: `${progressStatus} (${frame}/${total} frames)...`,
 				});
 			}
 		},
@@ -683,7 +685,7 @@ async function buildMaskCache({
 		const alphaStat = await stat(build.alphaPath);
 		const bytesPerFrame = metadata.width * metadata.height;
 		if (alphaStat.size === 0 || alphaStat.size % bytesPerFrame !== 0) {
-			throw new Error("人物蒙版帧不完整，已停止导出");
+			throw new Error("Portrait mask frames are incomplete. Export stopped");
 		}
 		const frameCount = alphaStat.size / bytesPerFrame;
 		validatePersonCutoutAlphaFrameCount({
@@ -738,7 +740,10 @@ async function ensureMaskCache({
 	});
 	const cached = await inspectPersonCutoutMaskCache({ identity, signal });
 	if (cached) {
-		onProgress?.({ progress: 78, status: "人物蒙版缓存完整，正在导出..." });
+		onProgress?.({
+			progress: 78,
+			status: "Portrait mask cache complete, exporting...",
+		});
 		return cached;
 	}
 	const cacheKey = createPersonCutoutCacheKey({ identity });
@@ -856,11 +861,11 @@ function runTransparentEncoder({
 			});
 			if (progress <= lastProgress) continue;
 			lastProgress = progress;
-			onProgress?.({ progress, status: "正在生成透明视频..." });
+			onProgress?.({ progress, status: "Generating transparent video..." });
 		}
 	});
 	return waitForPersonCutoutProcesses({
-		processes: [{ child: encoder, label: "透明视频编码" }],
+		processes: [{ child: encoder, label: "Transparent video encoding" }],
 		signal,
 	});
 }
@@ -903,12 +908,13 @@ async function preparePersonCutoutInference({
 			);
 			onProgress?.({
 				progress: 8,
-				status: "硬件校验未通过，正在切换稳定模式...",
+				status: "Hardware check failed, switching to stable mode...",
 			});
 		},
 		preferred: runtime.blendImplementation,
 	});
-	if (!alphaCache) throw new Error("人物蒙版推理未生成缓存");
+	if (!alphaCache)
+		throw new Error("Portrait mask inference did not generate a cache");
 	const provenance = resolveTemattingOutputProvenance({
 		completedImplementation,
 		pipelineDescriptor: runtime.pipelineDescriptor,
@@ -931,7 +937,7 @@ function parseFrameRate({ value }: { value: string }) {
 		!Number.isFinite(denominator) ||
 		denominator <= 0
 	) {
-		throw new Error("无法读取视频帧率");
+		throw new Error("Could not read the video frame rate");
 	}
 	return numerator / denominator;
 }
@@ -1005,7 +1011,7 @@ async function probeVideo({
 		!video.avg_frame_rate ||
 		!Number.isFinite(duration)
 	) {
-		throw new Error("无法读取视频信息");
+		throw new Error("Could not read video info");
 	}
 	const displayDimensions = resolveAutorotatedVideoDimensions({
 		height: video.height,
@@ -1036,9 +1042,9 @@ async function probeVideo({
 }
 
 async function validateSourcePath({ sourcePath }: { sourcePath: string }) {
-	if (!path.isAbsolute(sourcePath)) throw new Error("视频文件路径无效");
+	if (!path.isAbsolute(sourcePath)) throw new Error("Invalid video file path");
 	const sourceStat = await stat(sourcePath);
-	if (!sourceStat.isFile()) throw new Error("视频文件不存在");
+	if (!sourceStat.isFile()) throw new Error("Video file does not exist");
 }
 
 export async function renderJianyingPersonCutout({
@@ -1058,11 +1064,12 @@ export async function renderJianyingPersonCutout({
 	};
 }): Promise<JianyingPersonCutoutRenderResult> {
 	if (signal?.aborted) throw createPersonCutoutAbortError();
-	onProgress?.({ progress: 2, status: "正在检查视频..." });
+	onProgress?.({ progress: 2, status: "Checking video..." });
 	await validateSourcePath({ sourcePath });
 	const portraitRuntime = await resolveRuntime();
 	throwIfPersonCutoutAborted({ signal });
-	if (!portraitRuntime) throw new Error("精细抠像所需的本机模型未就绪");
+	if (!portraitRuntime)
+		throw new Error("The local model required for fine cutout is not ready");
 	const metadata = await probeVideo({ signal, sourcePath });
 	throwIfPersonCutoutAborted({ signal });
 	const ffmpegPath = await getFFmpegPath();
@@ -1079,7 +1086,10 @@ export async function renderJianyingPersonCutout({
 	);
 	const outputPath = path.join(outputDirectory, "person-cutout.webm");
 	try {
-		onProgress?.({ progress: 8, status: "正在检查人物蒙版缓存..." });
+		onProgress?.({
+			progress: 8,
+			status: "Checking the portrait mask cache...",
+		});
 		const pipelineAttempt = await executePersonCutoutInferencePipeline({
 			executeInference: async (candidateRuntime) =>
 				preparePersonCutoutInference({
@@ -1135,7 +1145,8 @@ export async function renderJianyingPersonCutout({
 					);
 					onProgress?.({
 						progress: 8,
-						status: "主体分析引擎不可用，正在切换备用引擎...",
+						status:
+							"Subject analysis engine unavailable, switching to the backup engine...",
 					});
 					return;
 				}
@@ -1145,7 +1156,8 @@ export async function renderJianyingPersonCutout({
 				);
 				onProgress?.({
 					progress: 8,
-					status: "主体分析不可用，正在切换精细人物抠像...",
+					status:
+						"Subject analysis unavailable, switching to fine portrait cutout...",
 				});
 			},
 			portraitRuntime,

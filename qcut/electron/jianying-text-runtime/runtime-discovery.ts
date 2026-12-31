@@ -173,7 +173,8 @@ function runtimeProbeError({ cause }: { cause: unknown }): string {
 		stdout?: string | Buffer;
 		killed?: boolean;
 	};
-	if (processError.killed) return "剪映文字运行时 ABI 自检超时。";
+	if (processError.killed)
+		return "The JianYing text runtime ABI self-test timed out.";
 	const output = [processError.stderr, processError.stdout]
 		.flatMap((value) => {
 			if (typeof value === "string") return [value];
@@ -223,7 +224,9 @@ async function probeRuntimeRoot({
 		});
 		const compatibility = parseRuntimeProbeOutput({ stdout });
 		if (!compatibility) {
-			throw new Error("剪映文字运行时自检未返回可识别的 ABI 身份。");
+			throw new Error(
+				"The JianYing text runtime self-test did not return a recognizable ABI identity."
+			);
 		}
 		return { runtimeRoot, bridgePath, compatibility };
 	} catch (cause) {
@@ -292,7 +295,8 @@ async function inspectRuntime(): Promise<JianyingTextRuntimeInspection> {
 		return {
 			status: status({
 				state: "unsupported-platform",
-				message: "剪映原版动态花字本机适配器目前只支持 macOS。",
+				message:
+					"The local adapter for original JianYing animated styled text currently supports only macOS.",
 				bridgeReady: false,
 				runtimeReady: false,
 			}),
@@ -308,7 +312,8 @@ async function inspectRuntime(): Promise<JianyingTextRuntimeInspection> {
 		return {
 			status: status({
 				state: "bridge-missing",
-				message: "Offcut 剪映花字渲染桥未安装或构建失败。",
+				message:
+					"Offcut's JianYing styled text render bridge is not installed or failed to build.",
 				bridgeReady: false,
 				runtimeReady: false,
 			}),
@@ -330,7 +335,8 @@ async function inspectRuntime(): Promise<JianyingTextRuntimeInspection> {
 		return {
 			status: status({
 				state: "runtime-missing",
-				message: "未找到包含完整 Frameworks 和 Lumi 资源的本机剪映运行时。",
+				message:
+					"No local JianYing runtime with complete Frameworks and Lumi resources was found.",
 				bridgeReady: true,
 				runtimeReady: false,
 			}),
@@ -353,8 +359,8 @@ async function inspectRuntime(): Promise<JianyingTextRuntimeInspection> {
 			status: status({
 				state: "runtime-incompatible",
 				message: details
-					? `本机剪映运行时未通过文字 ABI 自检：${details}`
-					: "本机剪映运行时与当前 Offcut 文字桥 ABI 不兼容。",
+					? `The local JianYing runtime failed the text ABI self-test: ${details}`
+					: "The local JianYing runtime is not compatible with the current Offcut text bridge ABI.",
 				bridgeReady: true,
 				runtimeReady: false,
 			}),
@@ -366,7 +372,8 @@ async function inspectRuntime(): Promise<JianyingTextRuntimeInspection> {
 	return {
 		status: status({
 			state: "ready",
-			message: "剪映原版动态花字本机渲染已通过 ABI 自检。",
+			message:
+				"Local rendering of original JianYing animated styled text passed the ABI self-test.",
 			bridgeReady: true,
 			runtimeReady: true,
 			compatibility: compatible.compatibility,

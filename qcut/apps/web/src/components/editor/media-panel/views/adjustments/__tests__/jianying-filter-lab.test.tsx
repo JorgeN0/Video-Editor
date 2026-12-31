@@ -27,7 +27,7 @@ const cachedSummer: JianyingFilterLabFilterSummary = {
 	resourceId: "cached-1",
 	title: "蜜桃乌龙",
 	version: "0123456789abcdef",
-	categories: ["夏日"],
+	categories: ["Summer"],
 	cacheStatus: "cached",
 	implementation: "single-lut",
 	available: true,
@@ -43,16 +43,16 @@ const cachedSummer: JianyingFilterLabFilterSummary = {
 			role: "single",
 			size: 2,
 			title: "蜜桃乌龙",
-			categories: ["夏日"],
+			categories: ["Summer"],
 		},
 	],
 };
 
 const dualPortrait: JianyingFilterLabFilterSummary = {
 	resourceId: "dual-1",
-	title: "亮肤",
+	title: "Bright Skin",
 	version: "dual-version",
-	categories: ["人像"],
+	categories: ["Portrait"],
 	cacheStatus: "cached",
 	implementation: "dual-lut",
 	available: true,
@@ -83,7 +83,7 @@ const uncachedSummer: JianyingFilterLabFilterSummary = {
 	resourceId: "uncached-1",
 	title: "汽水冰摇",
 	version: "remote-version",
-	categories: ["夏日"],
+	categories: ["Summer"],
 	cacheStatus: "uncached",
 	implementation: "unknown",
 	available: false,
@@ -114,9 +114,9 @@ const shaderFood: JianyingFilterLabFilterSummary = {
 
 const faceRegionLips: JianyingFilterLabFilterSummary = {
 	resourceId: "7127674287238008078",
-	title: "焕肤",
+	title: "Skin Renewal",
 	version: "a7157c69db22c874fe86e736a02e12b2",
-	categories: ["人像"],
+	categories: ["Portrait"],
 	cacheStatus: "cached",
 	implementation: "face-region-lut",
 	available: true,
@@ -130,7 +130,7 @@ const nativeSwingDual: JianyingFilterLabFilterSummary = {
 	resourceId: "7451897248885099795",
 	title: "智能光线",
 	version: "5e99c97612aaee8e1e0b3567beb8567c",
-	categories: ["人像"],
+	categories: ["Portrait"],
 	cacheStatus: "cached",
 	implementation: "dual-lut",
 	available: true,
@@ -149,7 +149,7 @@ const nativeSwingShader: JianyingFilterLabFilterSummary = {
 	resourceId: "7468943213143821587",
 	title: "璀璨",
 	version: "da0d70b6d9194b356f971b8fcdaad992",
-	categories: ["人像"],
+	categories: ["Portrait"],
 	cacheStatus: "cached",
 	implementation: "shader",
 	available: true,
@@ -168,7 +168,7 @@ const nativeSwingFaceAi: JianyingFilterLabFilterSummary = {
 	resourceId: "7495673180904885516",
 	title: "丝滑皮肤",
 	version: "c88f3eddf7620d4e0644075efcafd101",
-	categories: ["人像"],
+	categories: ["Portrait"],
 	cacheStatus: "cached",
 	implementation: "face-ai",
 	available: true,
@@ -189,8 +189,8 @@ const catalogResult: JianyingFilterLabListResult = {
 	availableCount: 2,
 	filters: [cachedSummer, dualPortrait, uncachedSummer],
 	categories: [
-		{ name: "夏日", total: 2, cached: 1, available: 1 },
-		{ name: "人像", total: 1, cached: 1, available: 1 },
+		{ name: "Summer", total: 2, cached: 1, available: 1 },
+		{ name: "Portrait", total: 1, cached: 1, available: 1 },
 	],
 };
 
@@ -333,11 +333,15 @@ describe("JianyingFilterLab catalog", () => {
 		render(<JianyingFilterLab onApply={vi.fn()} />);
 
 		expect(
-			await screen.findByRole("tab", { name: "全部 2/2" })
+			await screen.findByRole("tab", { name: "All 2/2" })
 		).toBeInTheDocument();
-		expect(screen.getByRole("tab", { name: "夏日 1/1" })).toBeInTheDocument();
-		expect(screen.getByRole("tab", { name: "人像 1/1" })).toBeInTheDocument();
-		expect(screen.getByText("显示 2 · 可用 2/2 · 缓存 2")).toBeInTheDocument();
+		expect(screen.getByRole("tab", { name: "Summer 1/1" })).toBeInTheDocument();
+		expect(
+			screen.getByRole("tab", { name: "Portrait 1/1" })
+		).toBeInTheDocument();
+		expect(
+			screen.getByText("Showing 2 · Available 2/2 · Cached 2")
+		).toBeInTheDocument();
 	});
 
 	it("exposes measured verification details without claiming load parity", async () => {
@@ -362,10 +366,10 @@ describe("JianyingFilterLab catalog", () => {
 			},
 		});
 		render(<JianyingFilterLab onApply={vi.fn()} />);
-		const badge = await screen.findByText("接近");
+		const badge = await screen.findByText("Close");
 		expect(badge).toHaveAttribute(
 			"title",
-			"接近 · RGB RMSE 2.1 · PSNR 41.2 · SSIM 0.989 · DeltaE 2.4"
+			"Close · RGB RMSE 2.1 · PSNR 41.2 · SSIM 0.989 · DeltaE 2.4"
 		);
 	});
 
@@ -374,9 +378,11 @@ describe("JianyingFilterLab catalog", () => {
 		const onApply = vi.fn();
 		render(<JianyingFilterLab onApply={onApply} />);
 
-		const dualRow = await screen.findByRole("button", { name: "应用 亮肤" });
-		expect(screen.getAllByText("亮肤")).toHaveLength(1);
-		expect(within(dualRow).getByText("双 LUT")).toBeInTheDocument();
+		const dualRow = await screen.findByRole("button", {
+			name: "Apply Bright Skin",
+		});
+		expect(screen.getAllByText("Bright Skin")).toHaveLength(1);
+		expect(within(dualRow).getByText("Dual LUT")).toBeInTheDocument();
 		fireEvent.click(dualRow);
 		await vi.waitFor(() => expect(api.load).toHaveBeenCalledTimes(2));
 		expect(api.load).toHaveBeenCalledWith({
@@ -388,7 +394,7 @@ describe("JianyingFilterLab catalog", () => {
 		await vi.waitFor(() =>
 			expect(onApply).toHaveBeenCalledWith(
 				expect.objectContaining({
-					name: "亮肤",
+					name: "Bright Skin",
 					cube: expect.any(Object),
 					skinCube: expect.any(Object),
 				})
@@ -400,7 +406,7 @@ describe("JianyingFilterLab catalog", () => {
 		installFilterLabApi({ result: catalogResult });
 		render(<JianyingFilterLab onApply={vi.fn()} />);
 
-		fireEvent.click(await screen.findByRole("tab", { name: "全部目录" }));
+		fireEvent.click(await screen.findByRole("tab", { name: "All catalogs" }));
 		expect(screen.queryByText("汽水冰摇")).not.toBeInTheDocument();
 	});
 
@@ -410,7 +416,7 @@ describe("JianyingFilterLab catalog", () => {
 		render(<JianyingFilterLab onApply={onApply} />);
 
 		fireEvent.click(
-			await screen.findByRole("button", { name: "应用 蜜桃乌龙" })
+			await screen.findByRole("button", { name: "Apply 蜜桃乌龙" })
 		);
 		expect(api.load).toHaveBeenCalledWith({
 			lutId: "cached-1/0123456789abcdef/filter.cube.vf",
@@ -437,7 +443,7 @@ describe("JianyingFilterLab catalog", () => {
 			/>
 		);
 
-		const row = await screen.findByRole("button", { name: "应用 清透美食" });
+		const row = await screen.findByRole("button", { name: "Apply Clear Food" });
 		expect(within(row).getByText("2 Pass")).toBeInTheDocument();
 		fireEvent.click(row);
 
@@ -464,7 +470,7 @@ describe("JianyingFilterLab catalog", () => {
 				cachedCount: 1,
 				availableCount: 1,
 				filters: [faceRegionLips],
-				categories: [{ name: "人像", total: 1, cached: 1, available: 1 }],
+				categories: [{ name: "Portrait", total: 1, cached: 1, available: 1 }],
 			},
 		});
 		const onApplyMultiPass = vi.fn();
@@ -475,8 +481,10 @@ describe("JianyingFilterLab catalog", () => {
 			/>
 		);
 
-		const row = await screen.findByRole("button", { name: "应用 焕肤" });
-		expect(within(row).getByText("面部区域 LUT")).toBeInTheDocument();
+		const row = await screen.findByRole("button", {
+			name: "Apply Skin Renewal",
+		});
+		expect(within(row).getByText("Face region LUT")).toBeInTheDocument();
 		fireEvent.click(row);
 
 		expect(api.load).not.toHaveBeenCalled();
@@ -485,7 +493,7 @@ describe("JianyingFilterLab catalog", () => {
 			settings: {
 				enabled: true,
 				presetId: "jianying-face-region-7127674287238008078",
-				name: "焕肤",
+				name: "Skin Renewal",
 				intensity: 100,
 				fidelity: "native-local",
 				nativeEffect: {
@@ -495,8 +503,8 @@ describe("JianyingFilterLab catalog", () => {
 				},
 				passes: [],
 			},
-			layerName: "剪映面部区域 - 焕肤",
-			successMessage: "已应用 焕肤 本机面部区域滤镜",
+			layerName: "JianYing face region - Skin Renewal",
+			successMessage: "Applied Skin Renewal local face-region filter",
 		});
 	});
 
@@ -507,7 +515,7 @@ describe("JianyingFilterLab catalog", () => {
 				cachedCount: 1,
 				availableCount: 1,
 				filters: [nativeSwingDual],
-				categories: [{ name: "人像", total: 1, cached: 1, available: 1 }],
+				categories: [{ name: "Portrait", total: 1, cached: 1, available: 1 }],
 			},
 		});
 		const onApplyMultiPass = vi.fn();
@@ -518,7 +526,7 @@ describe("JianyingFilterLab catalog", () => {
 			/>
 		);
 
-		const row = await screen.findByRole("button", { name: "应用 智能光线" });
+		const row = await screen.findByRole("button", { name: "Apply 智能光线" });
 		expect(within(row).getByText("38 Pass")).toBeInTheDocument();
 		fireEvent.click(row);
 
@@ -555,7 +563,7 @@ describe("JianyingFilterLab catalog", () => {
 				cachedCount: 1,
 				availableCount: 1,
 				filters: [filter],
-				categories: [{ name: "人像", total: 1, cached: 1, available: 1 }],
+				categories: [{ name: "Portrait", total: 1, cached: 1, available: 1 }],
 			},
 		});
 		const onApplyMultiPass = vi.fn();
@@ -567,7 +575,7 @@ describe("JianyingFilterLab catalog", () => {
 		);
 
 		const row = await screen.findByRole("button", {
-			name: `应用 ${filter.title}`,
+			name: `Apply ${filter.title}`,
 		});
 		expect(within(row).getByText(passLabel)).toBeInTheDocument();
 		fireEvent.click(row);
@@ -597,15 +605,15 @@ describe("JianyingFilterLab catalog", () => {
 		render(<JianyingFilterLab onApply={vi.fn()} />);
 
 		fireEvent.click(
-			await screen.findByRole("button", { name: "收藏 蜜桃乌龙" })
+			await screen.findByRole("button", { name: "Add 蜜桃乌龙 to favorites" })
 		);
-		fireEvent.click(screen.getByRole("tab", { name: "收藏" }));
+		fireEvent.click(screen.getByRole("tab", { name: "Favorites" }));
 
 		expect(
-			screen.getByRole("button", { name: "应用 蜜桃乌龙" })
+			screen.getByRole("button", { name: "Apply 蜜桃乌龙" })
 		).toBeInTheDocument();
 		expect(
-			screen.queryByRole("button", { name: "应用 亮肤" })
+			screen.queryByRole("button", { name: "Apply Bright Skin" })
 		).not.toBeInTheDocument();
 	});
 
@@ -614,17 +622,17 @@ describe("JianyingFilterLab catalog", () => {
 		render(<JianyingFilterLab onApply={vi.fn()} />);
 
 		fireEvent.click(
-			await screen.findByRole("button", { name: "应用 蜜桃乌龙" })
+			await screen.findByRole("button", { name: "Apply 蜜桃乌龙" })
 		);
 		await vi.waitFor(() =>
 			expect(
 				window.localStorage.getItem("qcut-jianying-filter-recents-v1")
 			).toBe(JSON.stringify(["cached-1"]))
 		);
-		fireEvent.click(screen.getByRole("tab", { name: "最近" }));
+		fireEvent.click(screen.getByRole("tab", { name: "Recent" }));
 
 		expect(
-			screen.getByRole("button", { name: "应用 蜜桃乌龙" })
+			screen.getByRole("button", { name: "Apply 蜜桃乌龙" })
 		).toBeInTheDocument();
 	});
 });

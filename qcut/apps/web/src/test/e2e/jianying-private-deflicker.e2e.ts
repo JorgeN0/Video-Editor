@@ -163,7 +163,7 @@ test.describe("Jianying private-cache deflicker", () => {
 		});
 		await expect(action).toBeEnabled();
 		await action.click();
-		await expect(lab.getByText("本机防闪烁处理完成")).toBeVisible({
+		await expect(lab.getByText("Local deflicker complete")).toBeVisible({
 			timeout: 180_000,
 		});
 

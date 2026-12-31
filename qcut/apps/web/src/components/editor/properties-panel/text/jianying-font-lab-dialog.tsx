@@ -35,12 +35,12 @@ import { useJianyingFontLab } from "./use-jianying-font-lab";
 const ALL_SOURCES = "all";
 const TRIAL_FONT_COUNT = 5;
 const SOURCE_OPTIONS = [
-	{ id: ALL_SOURCES, label: "全部本机字体" },
-	{ id: "qcut-cache", label: "Offcut 自有缓存" },
-	{ id: "effect", label: "字体与效果" },
-	{ id: "artist-effect", label: "花字资源" },
-	{ id: "ai-text-template", label: "AI 文字模板" },
-	{ id: "gecko", label: "模板运行时" },
+	{ id: ALL_SOURCES, label: "All local fonts" },
+	{ id: "qcut-cache", label: "Offcut's own cache" },
+	{ id: "effect", label: "Fonts and effects" },
+	{ id: "artist-effect", label: "Styled text resources" },
+	{ id: "ai-text-template", label: "AI text templates" },
+	{ id: "gecko", label: "Template runtime" },
 ] as const;
 type FontSourceFilter = (typeof SOURCE_OPTIONS)[number]["id"];
 type FontView = "trial" | "all";
@@ -168,7 +168,7 @@ function LocalFontRow({
 					? "bg-white/10 text-foreground"
 					: "text-foreground/90 hover:bg-white/[0.06]"
 			)}
-			aria-label={`应用字体 ${displayName}`}
+			aria-label={`Apply font ${displayName}`}
 			aria-pressed={selected}
 			data-testid="jianying-font-card"
 			disabled={applying}
@@ -196,12 +196,12 @@ function LocalFontRow({
 			{previewState === "error" ? (
 				<AlertTriangle
 					className="size-3.5 shrink-0 text-amber-400"
-					aria-label="字体预览加载失败"
+					aria-label="Font preview failed to load"
 				/>
 			) : null}
 			{previewState === "ready" ? (
 				<HardDriveDownload className="size-3.5 shrink-0 text-muted-foreground">
-					<title>本机已缓存</title>
+					<title>Cached on this PC</title>
 				</HardDriveDownload>
 			) : null}
 		</button>
@@ -282,21 +282,25 @@ function JianyingFontLabBody({
 		const generation = ++selectionGeneration.current;
 		const api = window.electronAPI?.jianyingFontLab;
 		if (!api) {
-			setCoverageMessage("字体实验室仅在 Offcut 桌面版中可用");
+			setCoverageMessage(
+				"Font Lab is only available in the Offcut desktop app"
+			);
 			return;
 		}
 		setApplyingFontId(font.fontId);
 		setCoverageMessage("");
 		try {
-			const text = initialSample.trim() || "字体实验";
+			const text = initialSample.trim() || "Font Lab";
 			const inspection = await api.inspect({ fontId: font.fontId, text });
 			if (generation !== selectionGeneration.current) return;
 			if (!inspection.covered) {
 				const missing = inspection.missing
 					.slice(0, 8)
 					.map(({ character, unicode }) => `${character} (${unicode})`)
-					.join("、");
-				setCoverageMessage(`该字体缺少当前文字所需字形：${missing}`);
+					.join(", ");
+				setCoverageMessage(
+					`This font is missing glyphs needed for the current text: ${missing}`
+				);
 				return;
 			}
 			const asset = createLocalFontAssetReference({ font });
@@ -307,7 +311,7 @@ function JianyingFontLabBody({
 		} catch (cause) {
 			if (generation !== selectionGeneration.current) return;
 			setCoverageMessage(
-				cause instanceof Error ? cause.message : "无法加载本机字体"
+				cause instanceof Error ? cause.message : "Could not load the local font"
 			);
 		} finally {
 			if (generation === selectionGeneration.current) setApplyingFontId("");
@@ -322,8 +326,8 @@ function JianyingFontLabBody({
 					type="search"
 					value={query}
 					className="h-8 border-white/10 bg-black/30 pl-8 pr-9 text-xs"
-					placeholder="搜索字体"
-					aria-label="搜索本机剪映字体"
+					placeholder="Search fonts"
+					aria-label="Search local JianYing fonts"
 					onChange={(event) => {
 						const nextQuery = event.target.value;
 						setQuery(nextQuery);
@@ -335,8 +339,8 @@ function JianyingFontLabBody({
 					variant="text"
 					size="icon"
 					className="absolute right-0.5 top-0.5 size-7"
-					title="重新扫描本机字体"
-					aria-label="重新扫描本机字体"
+					title="Rescan local fonts"
+					aria-label="Rescan local fonts"
 					disabled={checking}
 					onClick={() => void refresh({ force: true })}
 					onKeyDown={(event) => {
@@ -366,7 +370,7 @@ function JianyingFontLabBody({
 						if (event.key === "Escape") event.currentTarget.blur();
 					}}
 				>
-					五款预览
+					Five previews
 				</Button>
 				<Button
 					type="button"
@@ -383,10 +387,10 @@ function JianyingFontLabBody({
 						if (event.key === "Escape") event.currentTarget.blur();
 					}}
 				>
-					全部
+					All
 				</Button>
 				<span className="ml-auto text-[10px] text-muted-foreground">
-					点击字体即应用
+					Click a font to apply it
 				</span>
 			</div>
 
@@ -397,7 +401,7 @@ function JianyingFontLabBody({
 				>
 					<SelectTrigger
 						className="h-6 w-auto min-w-28 border-0 bg-transparent px-1.5 text-[11px] shadow-none"
-						aria-label="筛选字体来源"
+						aria-label="Filter by font source"
 					>
 						<SelectValue />
 					</SelectTrigger>
@@ -410,7 +414,7 @@ function JianyingFontLabBody({
 					</SelectContent>
 				</Select>
 				<span className="pr-1 text-[10px] text-muted-foreground">
-					{checking ? "扫描中" : `${filteredFonts.length} / ${result.count}`}
+					{checking ? "Scanning" : `${filteredFonts.length} / ${result.count}`}
 				</span>
 			</div>
 
@@ -422,12 +426,12 @@ function JianyingFontLabBody({
 			{!error && checking && result.fonts.length === 0 ? (
 				<div className="flex h-[220px] items-center justify-center gap-2 text-xs text-muted-foreground">
 					<Loader2 className="size-4 animate-spin" />
-					正在读取本机字体
+					Reading local fonts
 				</div>
 			) : null}
 			{!error && !checking && filteredFonts.length === 0 ? (
 				<div className="flex h-[220px] items-center justify-center px-5 text-center text-xs text-muted-foreground">
-					没有找到符合条件的本机字体
+					No matching local fonts found
 				</div>
 			) : null}
 			{!error && filteredFonts.length > 0 ? (
@@ -459,7 +463,7 @@ function JianyingFontLabBody({
 				<span className="truncate">
 					{selectedFont
 						? `${getFontDisplayName({ font: selectedFont })} · ${selectedFont.postscriptName}`
-						: `${result.fileCount} 个缓存文件 · ${result.duplicateFileCount} 个重复副本`}
+						: `${result.fileCount} cached files · ${result.duplicateFileCount} duplicates`}
 				</span>
 			</div>
 		</div>
@@ -492,8 +496,8 @@ export function JianyingFontLabDialog({
 					variant="outline"
 					size="icon"
 					className="size-9 shrink-0"
-					title="打开本机字体实验室"
-					aria-label="打开本机字体实验室"
+					title="Open local Font Lab"
+					aria-label="Open local Font Lab"
 					disabled={disabled}
 				>
 					<FlaskConical className="size-4" />
@@ -511,7 +515,7 @@ export function JianyingFontLabDialog({
 			>
 				{open ? (
 					<JianyingFontLabBody
-						initialSample={initialSample || "字体实验"}
+						initialSample={initialSample || "Font Lab"}
 						currentAssetId={currentAssetId}
 						onApply={onApply}
 					/>

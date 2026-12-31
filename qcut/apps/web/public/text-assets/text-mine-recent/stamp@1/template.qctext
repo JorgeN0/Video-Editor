@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16248,
-			"checksumSha256": "8e01aaa5ad972bb51e4b8474aa4b314675e51336fd9a70cf41692663a1cb2d44",
+			"byteSize": 15298,
+			"checksumSha256": "50c6fd201dd1f8878b0ed0d57e4111997aac404f12fab150b291f46f9437e3ed",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-recent/stamp@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2251,
-			"checksumSha256": "57a5c0dbf1b50038073d069d5d27414f45027beba9ee18e3e2240822cd5b9004",
+			"byteSize": 2200,
+			"checksumSha256": "92759bed654a11e5d698803fd43d890e1ef9823fc999e38d7da8529df0a8de9e",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "recent-stamp",
-			"name": "最近使用印章",
+			"name": "RecentStamp",
 			"category": "recent",
 			"groupId": "mine",
 			"variantId": "stamp",
-			"content": "最近",
+			"content": "Recent",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"recent",
-				"最近使用",
-				"最近",
+				"Recent",
 				"stamp",
+				"Stamp",
 				"印章",
 				"国风",
 				"红色",
 				"recent-stamp",
-				"最近使用印章",
+				"RecentStamp",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-recent-stamp",
 				"packageId": "text-mine-recent",
@@ -92,8 +91,8 @@
 		"template": {
 			"id": "recent-stamp",
 			"type": "text",
-			"name": "最近使用印章",
-			"content": "最近",
+			"name": "RecentStamp",
+			"content": "Recent",
 			"fontSize": 60,
 			"fontFamily": "Arial",
 			"color": "#0891b2",

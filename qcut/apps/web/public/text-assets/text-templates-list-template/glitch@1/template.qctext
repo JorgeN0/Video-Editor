@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16062,
-			"checksumSha256": "259a6199253b19d98e46b0bc7d8c8f7dff4c0490dafbeb778cff7a12a154f762",
+			"byteSize": 11640,
+			"checksumSha256": "8e8d2ee3f233aac22968dec475632cebd3c749b5f2cd92fe3fc27d365991396c",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-list-template/glitch@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6476,
-			"checksumSha256": "03378ef5fbdd2fe3d459f491e67439dcb6dfb4946512147bef6d1890f111ae17",
+			"byteSize": 6515,
+			"checksumSha256": "bc3998949ca3a520f78709275fbc4e47cb4a55152f81e8f42997a1f66fca1c06",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,33 +50,35 @@
 		},
 		"definition": {
 			"id": "list-template-glitch",
-			"name": "列表模板故障",
+			"name": "List templatesGlitch",
 			"category": "list-template",
 			"groupId": "templates",
 			"variantId": "glitch",
-			"content": "三点总结",
+			"content": "Three takeaways",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"list-template",
-				"列表模板",
-				"清单",
-				"第一步",
-				"三点总结",
-				"检查清单",
-				"方法列表",
+				"List templates",
+				"List",
+				"Step one",
+				"Three takeaways",
+				"Checklist",
+				"Method list",
 				"list",
+				"列表模板",
 				"步骤",
+				"清单",
 				"glitch",
+				"Glitch",
 				"故障",
 				"赛博",
 				"抖动",
 				"cyber",
 				"list-template-glitch",
-				"列表模板故障",
+				"List templatesGlitch",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-list-template-glitch",
 				"packageId": "text-templates-list-template",
@@ -109,8 +111,8 @@
 		"template": {
 			"id": "list-template-glitch",
 			"type": "text",
-			"name": "列表模板故障",
-			"content": "三点总结",
+			"name": "List templatesGlitch",
+			"content": "Three takeaways",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#f0fdf4",
@@ -154,34 +156,34 @@
 		},
 		"templatePack": {
 			"id": "pack-list-template-glitch",
-			"name": "列表模板故障 pack",
+			"name": "List templatesGlitch pack",
 			"category": "list-template",
 			"copySlots": [
 				{
-					"defaultContent": "三点总结",
+					"defaultContent": "Three takeaways",
 					"elementIndex": 0,
 					"id": "title",
-					"label": "标题"
+					"label": "Title"
 				},
 				{
-					"defaultContent": "01 关键动作",
+					"defaultContent": "01 Key action",
 					"elementIndex": 1,
 					"id": "item-1",
-					"label": "条目 1"
+					"label": "Item 1"
 				},
 				{
-					"defaultContent": "02 避坑提醒",
+					"defaultContent": "02 Pitfall alert",
 					"elementIndex": 2,
 					"id": "item-2",
-					"label": "条目 2"
+					"label": "Item 2"
 				}
 			],
 			"elements": [
 				{
 					"id": "list-template-glitch",
 					"type": "text",
-					"name": "列表模板故障 Header",
-					"content": "三点总结",
+					"name": "List templatesGlitch Header",
+					"content": "Three takeaways",
 					"fontSize": 68,
 					"fontFamily": "Arial",
 					"color": "#f0fdf4",
@@ -226,8 +228,8 @@
 				{
 					"id": "list-template-glitch",
 					"type": "text",
-					"name": "列表模板故障 Item 1",
-					"content": "01 关键动作",
+					"name": "List templatesGlitch Item 1",
+					"content": "01 Key action",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#f0fdf4",
@@ -272,8 +274,8 @@
 				{
 					"id": "list-template-glitch",
 					"type": "text",
-					"name": "列表模板故障 Item 2",
-					"content": "02 避坑提醒",
+					"name": "List templatesGlitch Item 2",
+					"content": "02 Pitfall alert",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#f0fdf4",

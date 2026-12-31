@@ -67,7 +67,7 @@ export function motionTrackingRectForMask({ mask }: { mask: MediaMask }) {
 		value: mask.centerY + axisAlignedHeight / 2,
 	});
 	if (right - left < 0.001 || bottom - top < 0.001) {
-		throw new Error("当前蒙版没有可跟踪的有效区域");
+		throw new Error("The current mask has no valid area to track");
 	}
 	return { bottom, left, right, top };
 }
@@ -101,16 +101,19 @@ export function prepareJianyingMotionTrackingRequest({
 	taskId: string;
 }): PreparedMotionTrackingRequest {
 	if ((element.freezeFrameDuration ?? 0) > 0) {
-		throw new Error("运动跟踪暂不支持带定格的片段，请先移除定格");
+		throw new Error(
+			"Motion tracking does not support clips with freeze frames yet. Remove the freeze frame first"
+		);
 	}
-	if (!sourcePath.trim()) throw new Error("找不到视频的本机路径");
+	if (!sourcePath.trim())
+		throw new Error("Could not find the local path of the video");
 	const rangeStartTimeSeconds = Math.max(0, element.trimStart);
 	const rangeEndTimeSeconds = Math.max(
 		rangeStartTimeSeconds,
 		element.duration - element.trimEnd
 	);
 	if (rangeEndTimeSeconds <= rangeStartTimeSeconds) {
-		throw new Error("当前片段没有可跟踪的视频范围");
+		throw new Error("The current clip has no video range to track");
 	}
 	const localTimelineTime = currentFrame / Math.max(1, fps);
 	const anchorTimeSeconds = clamp({
@@ -196,7 +199,7 @@ export function jianyingResultToMaskSamples({
 		? anchorSample.rect.bottom - anchorSample.rect.top
 		: 0;
 	if (anchorWidth <= 0 || anchorHeight <= 0) {
-		throw new Error("运动跟踪结果缺少有效锚点框");
+		throw new Error("The motion tracking result has no valid anchor box");
 	}
 	return result.samples
 		.filter(

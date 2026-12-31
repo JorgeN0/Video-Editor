@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<g transform="rotate(-7 256 256)"><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="white" stroke-width="28"/><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="#ee6c4d" stroke-width="14" stroke-dasharray="25 13"/><rect x="91" y="162" width="330" height="188" rx="28" fill="#fffbe6" stroke="#26233a" stroke-width="8"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#26233a" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">周末日记</text></g>
+		<g transform="rotate(-7 256 256)"><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="white" stroke-width="28"/><rect x="68" y="139" width="376" height="234" rx="42" fill="white" stroke="#ee6c4d" stroke-width="14" stroke-dasharray="25 13"/><rect x="91" y="162" width="330" height="188" rx="28" fill="#fffbe6" stroke="#26233a" stroke-width="8"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#26233a" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="34" font-weight="900">Weekend diary</text></g>
 		<g transform="translate(372 82) rotate(-7)">
 			<rect x="-43" y="-31" width="86" height="62" rx="13" fill="#f4d35e" stroke="white" stroke-width="12"/>
 			<path d="M -10 -17 L 21 0 L -10 17 Z" fill="white"/>

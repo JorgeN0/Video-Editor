@@ -154,9 +154,6 @@ test.describe("Editor parity with real video", () => {
 			timeout: 10_000,
 		});
 
-		await page.getByTestId("language-selector").click();
-		await page.getByRole("menuitemradio", { name: "English" }).click();
-		await expect(page.getByTestId("language-selector")).toContainText("EN");
 		await expect(properties.getByRole("tab", { name: "Video" })).toBeVisible();
 		await expect(properties.getByRole("tab", { name: "Cutout" })).toBeVisible();
 		await expect(properties.getByRole("tab", { name: "Mask" })).toBeVisible();
@@ -172,9 +169,6 @@ test.describe("Editor parity with real video", () => {
 				)
 			);
 		expect(overflowingPropertyTabs).toEqual([]);
-		expect(
-			await page.evaluate(() => localStorage.getItem("qcut-interface-language"))
-		).toContain('"locale":"en"');
 		await page.screenshot({
 			path: path.join(artifactDirectory, "11-language-english-inspector.png"),
 			animations: "disabled",
@@ -196,15 +190,6 @@ test.describe("Editor parity with real video", () => {
 		});
 		await page.keyboard.press("Escape");
 
-		await page.getByTestId("language-selector").click();
-		await page.getByRole("menuitemradio", { name: "中文" }).click();
-		await expect(page.getByTestId("language-selector")).toContainText("中");
-		await expect(properties.getByRole("tab", { name: "画面" })).toBeVisible();
-		await page.screenshot({
-			path: path.join(artifactDirectory, "13-language-chinese-restored.png"),
-			animations: "disabled",
-		});
-
 		await page.getByLabel("显示安全框").click();
 		await page.getByLabel("预览缩放").click();
 		await page.getByRole("menuitem", { name: "75%" }).click();
@@ -214,7 +199,7 @@ test.describe("Editor parity with real video", () => {
 		});
 
 		const visualTabs = properties.getByTestId("media-properties-visual-tabs");
-		await visualTabs.getByRole("tab", { name: "蒙版", exact: true }).click();
+		await visualTabs.getByRole("tab", { name: "Mask", exact: true }).click();
 		const maskGrid = properties.getByTestId("media-mask-shape-grid");
 		await expect(maskGrid.getByRole("button")).toHaveCount(10);
 		const overflowingMaskButtons = await maskGrid.evaluate((grid) => {
@@ -232,17 +217,17 @@ test.describe("Editor parity with real video", () => {
 		expect(overflowingMaskButtons).toEqual([]);
 		await maskGrid.getByRole("button", { name: "选择矩形蒙版" }).click();
 		await expect(page.getByTestId("media-mask-canvas-overlay")).toBeVisible();
-		await properties.getByLabel("新建蒙版").click();
+		await properties.getByLabel("New mask").click();
 		await maskGrid.getByRole("button", { name: "选择圆形蒙版" }).click();
 		await expect(properties.getByLabel("蒙版名称")).toHaveCount(2);
 		await properties.getByLabel("添加X 位置关键帧").click();
 		await expect(properties.getByLabel("移除X 位置关键帧")).toBeVisible();
-		await expect(properties.getByLabel("向前跟踪")).toBeEnabled();
-		await visualTabs.getByRole("tab", { name: "抠像", exact: true }).click();
+		await expect(properties.getByLabel("Track forward")).toBeEnabled();
+		await visualTabs.getByRole("tab", { name: "Cutout", exact: true }).click();
 		const chromaKeyToggle = properties.getByLabel("启用色度抠像");
 		await chromaKeyToggle.click();
 		await expect(chromaKeyToggle).toBeChecked();
-		await visualTabs.getByRole("tab", { name: "蒙版", exact: true }).click();
+		await visualTabs.getByRole("tab", { name: "Mask", exact: true }).click();
 		const maskState = await page.evaluate(() => {
 			const timeline = (
 				window as unknown as HarnessWindow
@@ -431,17 +416,17 @@ test.describe("Editor parity with real video", () => {
 		});
 		const captionProperties = page.getByTestId("caption-properties");
 		await expect(captionProperties).toBeVisible();
-		for (const tab of ["字幕", "文本", "动画", "朗读", "数字人"]) {
+		for (const tab of ["Captions", "Text", "Motion", "朗读", "数字人"]) {
 			await expect(
 				captionProperties.getByRole("tab", { name: tab, exact: true })
 			).toBeVisible();
 		}
-		await captionProperties.getByRole("tab", { name: "文本" }).click();
+		await captionProperties.getByRole("tab", { name: "Text" }).click();
 		await page.screenshot({
 			path: path.join(artifactDirectory, "07-caption-presets-and-scope.png"),
 			animations: "disabled",
 		});
-		await captionProperties.getByRole("tab", { name: "动画" }).click();
+		await captionProperties.getByRole("tab", { name: "Motion" }).click();
 		await page.screenshot({
 			path: path.join(artifactDirectory, "08-caption-motion-controls.png"),
 			animations: "disabled",

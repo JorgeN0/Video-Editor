@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20552,
-			"checksumSha256": "e8502caa469d0f268196f3fc39bd8f416fb4a2fcee81cfa099a933e5d128563e",
+			"byteSize": 17178,
+			"checksumSha256": "0f779e1beaedaf0181618fe3b7a187fa2ec08fe4e7da581d204993c76f4b490b",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/legacy/curved-pop@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2127,
-			"checksumSha256": "efbdf31ba7ce6cc8ec8147db35e6cd754d40bf16c477cf4bb8a6b67f7debf8fe",
+			"byteSize": 2105,
+			"checksumSha256": "da1fc2d79ed3d32d6258143bfaa9596dfbee7d4d23adaec7df5b830ba54dd33d",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -70,7 +70,6 @@
 				"legacy-curved-pop"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-legacy-curved-pop",
 				"packageId": "text-fancy-popular",

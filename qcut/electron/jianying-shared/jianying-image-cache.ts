@@ -74,10 +74,10 @@ function assertValidImage({
 	maximumBytes: number;
 }) {
 	if (bytes.length === 0 || bytes.length > maximumBytes) {
-		throw new Error(`${label}大小无效`);
+		throw new Error(`Invalid ${label} size`);
 	}
 	const mimeType = detectImageMimeType({ bytes });
-	if (!mimeType) throw new Error(`${label}格式不受支持`);
+	if (!mimeType) throw new Error(`Unsupported ${label} format`);
 	return mimeType;
 }
 
@@ -88,7 +88,7 @@ function imageCachePath({
 	cacheRoot: string;
 	cacheKey: string;
 }) {
-	if (!cacheKey) throw new Error("剪映图片缓存键不能为空");
+	if (!cacheKey) throw new Error("JianYing image cache key cannot be empty");
 	const fingerprint = createHash("sha256").update(cacheKey).digest("hex");
 	return join(cacheRoot, `${fingerprint}.image`);
 }
@@ -125,7 +125,7 @@ async function readLocalImage({
 }) {
 	const fileStats = await stat(filePath);
 	if (!fileStats.isFile() || fileStats.size > maximumBytes) {
-		throw new Error(`本机${label}大小无效`);
+		throw new Error(`Invalid local ${label} size`);
 	}
 	return readFile(filePath);
 }
@@ -179,7 +179,7 @@ async function loadJianyingCachedImage({
 	}
 	if (!bytes && source.produce) bytes = await source.produce();
 	if (!bytes && sourceError) throw sourceError;
-	if (!bytes) throw new Error(`${label}没有可用来源`);
+	if (!bytes) throw new Error(`${label} has no available source`);
 	const mimeType = assertValidImage({ bytes, label, maximumBytes });
 	await cacheImage({ filePath: cachePath, bytes });
 	return { mimeType, bytes, fromCache: false } satisfies JianyingCachedImage;

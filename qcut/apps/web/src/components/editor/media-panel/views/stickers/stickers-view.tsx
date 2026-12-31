@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "@/lib/i18n";
 import { useMemo, useRef, useState, type ChangeEvent } from "react";
 import {
 	STICKER_CATEGORIES,
@@ -31,6 +32,7 @@ import { useLocalStickerCatalog } from "./hooks/use-local-sticker-catalog";
 import { useStickerSelect } from "./hooks/use-sticker-select";
 
 export function StickersView() {
+	const { locale } = useTranslation();
 	const [searchQuery, setSearchQuery] = useState("");
 	const [selectedCategory, setSelectedCategory] =
 		useState<StickerCategoryId>("popular");
@@ -225,10 +227,12 @@ export function StickersView() {
 						<div className="flex h-full min-h-0 flex-col">
 							<div className="flex h-10 shrink-0 items-center justify-between border-b border-border/40 px-3 text-[11px]">
 								<span className="font-medium">
-									{activeCategory?.localizedLabel ?? "贴纸"}
+									{(locale === "zh"
+										? activeCategory?.localizedLabel
+										: activeCategory?.label) ?? "Stickers"}
 								</span>
 								<span className="tabular-nums text-muted-foreground">
-									{categoryItems.length} 个贴纸
+									{categoryItems.length} stickers
 								</span>
 							</div>
 							<div className="min-h-0 flex-1 overflow-y-auto p-2">

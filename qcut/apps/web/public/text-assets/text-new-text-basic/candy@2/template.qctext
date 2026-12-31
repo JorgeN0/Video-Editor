@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 26208,
-			"checksumSha256": "04094ac829a6ad4e26229d72552f6c7d858ed7c96ded586d015ef999cfe02378",
+			"byteSize": 21642,
+			"checksumSha256": "7640467afd8486c7003d1b2f61f0e71e7e6fc7fcf3d945c83084e4c2b579097c",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/candy@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2447,
-			"checksumSha256": "c4b72aaa4eb185e366c6a63b356ff9d5b7ec2655b72521ee4d951a134736a7d9",
+			"byteSize": 2425,
+			"checksumSha256": "34c2bc8dced558268a8f60457701eb115ef3f32a3d043295b7605e1f701c0e37",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,7 +50,7 @@
 		},
 		"definition": {
 			"id": "basic-candy",
-			"name": "基础文本糖果",
+			"name": "Basic textCandy",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "candy",
@@ -58,18 +58,18 @@
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"candy",
+				"Candy",
 				"糖果",
 				"甜美",
 				"粉色",
 				"basic-candy",
-				"基础文本糖果",
+				"Basic textCandy",
 				"new-text"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-candy",
 				"packageId": "text-new-text-basic",
@@ -101,7 +101,7 @@
 		"template": {
 			"id": "basic-candy",
 			"type": "text",
-			"name": "基础文本糖果",
+			"name": "Basic textCandy",
 			"content": "Default text",
 			"fontSize": 70,
 			"fontFamily": "Arial",

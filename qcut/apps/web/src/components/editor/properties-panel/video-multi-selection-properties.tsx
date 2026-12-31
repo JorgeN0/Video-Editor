@@ -15,20 +15,22 @@ import { VideoBatchNumberField } from "./video-batch-number-field";
 
 const COPY = {
 	zh: {
-		title: "个视频片段",
-		mode: "修改方式",
-		set: "统一设为",
-		adjust: "各自调整",
-		mixed: "混合值",
-		commit: "按 Enter 或离开输入框应用；一次修改可一次撤销。",
+		title: "video clips",
+		mode: "Edit mode",
+		set: "Set all to",
+		adjust: "Adjust each",
+		mixed: "Mixed values",
+		commit:
+			"Press Enter or leave the field to apply. Each change can be undone in one step.",
 		adjustHelp:
-			"位置和旋转加上输入值；缩放 20 表示各自放大 20%；不透明度 20 表示增加 20 个百分点。负数表示减少。",
+			"Position and rotation add the entered value. Scale 20 enlarges each by 20%. Opacity 20 adds 20 percentage points. Negative numbers decrease.",
 		scaleHelp:
-			"缩放范围为 1–400%，不透明度为 0–100%。保留各片段的等比缩放设置，启用等比时两轴一起修改。",
+			"Scale ranges from 1–400% and opacity from 0–100%. Each clip keeps its uniform scale setting. When uniform scale is on, both axes change together.",
 		keyframes:
-			"有动画的属性只修改当前播放位置对应的关键帧，未覆盖的片段使用首帧或末帧；其他关键帧保留。",
-		locked: "选区包含锁定轨道，请先解锁再批量修改。",
-		pause: "暂停后编辑",
+			"Animated properties change only the keyframe at the current playhead position. Clips not under the playhead use their first or last frame. Other keyframes are kept.",
+		locked:
+			"The selection includes locked tracks. Unlock them before batch editing.",
+		pause: "Pause to edit",
 	},
 	en: {
 		title: "video clips",

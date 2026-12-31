@@ -22,7 +22,7 @@ const SCAN_TIMEOUT_MS = 60_000;
 /** Distinguishes a hung/slow sweep from fork failures and child crashes. */
 export class JianyingFilterMetadataScanTimeoutError extends Error {
 	constructor() {
-		super("剪映滤镜元数据扫描超时");
+		super("JianYing filter metadata scan timed out");
 		this.name = "JianyingFilterMetadataScanTimeoutError";
 	}
 }
@@ -89,7 +89,11 @@ export async function runJianyingFilterMetadataScan({
 		);
 		child.once("exit", (code) =>
 			settle(() =>
-				reject(new Error(`剪映滤镜元数据扫描进程提前退出(code ${code})`))
+				reject(
+					new Error(
+						`JianYing filter metadata scan process exited early (code ${code})`
+					)
+				)
 			)
 		);
 		child.on("message", (message) => {
@@ -138,13 +142,13 @@ export async function runScanWithFallback({
 	} catch (error) {
 		if (error instanceof JianyingFilterMetadataScanTimeoutError) {
 			console.warn(
-				"[FilterLab] 元数据扫描超时,降级为空目录数据以保护主进程:",
+				"[FilterLab] Metadata scan timed out; falling back to empty catalog data to protect the main process:",
 				error.message
 			);
 			return emptyJianyingFilterMetadataScan();
 		}
 		console.warn(
-			"[FilterLab] 元数据扫描子进程失败,回退到主进程执行:",
+			"[FilterLab] Metadata scan child process failed; falling back to the main process:",
 			error instanceof Error ? error.message : error
 		);
 		return runLocalScan({ references });

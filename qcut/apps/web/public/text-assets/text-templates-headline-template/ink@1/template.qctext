@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 8644,
-			"checksumSha256": "7f2e95f40935d548a7705db7697969fa1d8b507aff67ce0aac703379bd1bcfe8",
+			"byteSize": 9496,
+			"checksumSha256": "3a0da46e31c073a23affd229b7e48d8a72138438a964bc5f4b81761a0f99b8f7",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-headline-template/ink@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6376,
-			"checksumSha256": "b572df9d82971a6d05f43dfb198b376a366bb0b37f7e5e9d6de291f247f93d54",
+			"byteSize": 6439,
+			"checksumSha256": "feeba0725e36f2c6b033522705bf30eadf28b5b646f1ec5d5f2128401229c773",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,34 +44,35 @@
 		},
 		"definition": {
 			"id": "headline-template-ink",
-			"name": "标题模板水墨",
+			"name": "Title templatesInk wash",
 			"category": "headline-template",
 			"groupId": "templates",
 			"variantId": "ink",
-			"content": "核心观点",
+			"content": "Core idea",
 			"stylePresetId": "editorial",
 			"keywords": [
 				"headline-template",
-				"标题模板",
-				"标题",
-				"三段式标题",
-				"核心观点",
-				"爆点标题",
-				"结论先说",
+				"Title templates",
+				"Title",
+				"Three-part title",
+				"Core idea",
+				"Viral title",
+				"Conclusion first",
 				"headline",
+				"标题模板",
 				"结构",
 				"开头",
 				"ink",
+				"Ink wash",
 				"水墨",
 				"国风",
 				"书法",
 				"brush",
 				"headline-template-ink",
-				"标题模板水墨",
+				"Title templatesInk wash",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-headline-template-ink",
 				"packageId": "text-templates-headline-template",
@@ -101,8 +102,8 @@
 		"template": {
 			"id": "headline-template-ink",
 			"type": "text",
-			"name": "标题模板水墨",
-			"content": "核心观点",
+			"name": "Title templatesInk wash",
+			"content": "Core idea",
 			"fontSize": 76,
 			"fontFamily": "serif",
 			"color": "#020617",
@@ -146,34 +147,34 @@
 		},
 		"templatePack": {
 			"id": "pack-headline-template-ink",
-			"name": "标题模板水墨 pack",
+			"name": "Title templatesInk wash pack",
 			"category": "headline-template",
 			"copySlots": [
 				{
-					"defaultContent": "本期重点",
+					"defaultContent": "Key points today",
 					"elementIndex": 0,
 					"id": "kicker",
-					"label": "眉标题"
+					"label": "Eyebrow heading"
 				},
 				{
-					"defaultContent": "核心观点",
+					"defaultContent": "Core idea",
 					"elementIndex": 1,
 					"id": "headline",
-					"label": "主标题"
+					"label": "Main title"
 				},
 				{
-					"defaultContent": "三句话讲清楚",
+					"defaultContent": "Explained in three lines",
 					"elementIndex": 2,
 					"id": "subhead",
-					"label": "副标题"
+					"label": "Subtitle"
 				}
 			],
 			"elements": [
 				{
 					"id": "headline-template-ink",
 					"type": "text",
-					"name": "标题模板水墨 Kicker",
-					"content": "本期重点",
+					"name": "Title templatesInk wash Kicker",
+					"content": "Key points today",
 					"fontSize": 28,
 					"fontFamily": "serif",
 					"color": "#020617",
@@ -218,8 +219,8 @@
 				{
 					"id": "headline-template-ink",
 					"type": "text",
-					"name": "标题模板水墨 Headline",
-					"content": "核心观点",
+					"name": "Title templatesInk wash Headline",
+					"content": "Core idea",
 					"fontSize": 76,
 					"fontFamily": "serif",
 					"color": "#020617",
@@ -264,8 +265,8 @@
 				{
 					"id": "headline-template-ink",
 					"type": "text",
-					"name": "标题模板水墨 Subhead",
-					"content": "三句话讲清楚",
+					"name": "Title templatesInk wash Subhead",
+					"content": "Explained in three lines",
 					"fontSize": 34,
 					"fontFamily": "serif",
 					"color": "#020617",

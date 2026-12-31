@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="white" stroke-width="34"/><rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="#00b8d9" stroke-width="17"/><path d="M 80 161 V 80 H 161 M 351 80 H 432 V 161 M 432 351 V 432 H 351 M 161 432 H 80 V 351" fill="none" stroke="#174a5b" stroke-width="12" stroke-linecap="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#174a5b" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">泳池派对</text>
+		<rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="white" stroke-width="34"/><rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="#00b8d9" stroke-width="17"/><path d="M 80 161 V 80 H 161 M 351 80 H 432 V 161 M 432 351 V 432 H 351 M 161 432 H 80 V 351" fill="none" stroke="#174a5b" stroke-width="12" stroke-linecap="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#174a5b" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="54" font-weight="900">Pool party</text>
 		<path d="M 405 44 C 369 95 347 124 405 162 C 463 124 441 95 405 44 Z" fill="#00b8d9" stroke="white" stroke-width="12"/>
 		<g fill="#ff7f50" stroke="white" stroke-width="7" stroke-linejoin="round">
 		<path d="M 78 96 L 88 126 L 119 136 L 88 146 L 78 177 L 68 146 L 37 136 L 68 126 Z"/>

@@ -30,7 +30,7 @@ export function createVideoObjectBridgeArguments({
 	];
 	if (videoObject.executionBackend === "jianying-bach-v2-exact-d634-v1") {
 		if (!videoObject.libraryPath || !videoObject.graphDirectory) {
-			throw new Error("剪映 Bach 物体抠像运行时不完整");
+			throw new Error("The JianYing Bach object cutout runtime is incomplete");
 		}
 		return [
 			videoObject.libraryPath,
@@ -45,7 +45,7 @@ export function createVideoObjectBridgeArguments({
 	}
 	if (videoObject.executionBackend === "same-model-coreml-v1") {
 		if (!videoObject.coreMLModelPath) {
-			throw new Error("同模型物体抠像运行时不完整");
+			throw new Error("The same-model object cutout runtime is incomplete");
 		}
 		return [
 			videoObject.coreMLModelPath,
@@ -57,7 +57,7 @@ export function createVideoObjectBridgeArguments({
 		];
 	}
 	if (!videoObject.libraryPath || !videoObject.effectDirectory) {
-		throw new Error("剪映物体抠像宿主运行时不完整");
+		throw new Error("The JianYing object cutout host runtime is incomplete");
 	}
 	return [
 		videoObject.libraryPath,

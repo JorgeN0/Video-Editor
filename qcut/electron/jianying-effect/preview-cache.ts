@@ -42,7 +42,7 @@ const MAX_PREVIEW_SECONDS = 10;
 function clampPreviewSeconds({ requested }: { requested?: number }): number {
 	const value = requested ?? PREVIEW_SECONDS;
 	if (!Number.isFinite(value) || value < 0) {
-		throw new Error("特效预览时间点无效。");
+		throw new Error("Invalid effect preview time.");
 	}
 	return Math.min(value, MAX_PREVIEW_SECONDS);
 }
@@ -116,7 +116,7 @@ async function firstReadableFile({
 			// try the next location
 		}
 	}
-	throw new Error("未找到特效预览底图。");
+	throw new Error("Effect preview base image not found.");
 }
 
 export function getJianyingEffectPreview({
@@ -149,13 +149,18 @@ async function renderPreview({
 		(effect) => effect.id === request.effectId
 	);
 	if (!definition) {
-		throw new Error(`未找到本机剪映特效：${request.effectId}`);
+		throw new Error(`Local JianYing effect not found: ${request.effectId}`);
 	}
 	if (!definition.supported) {
-		throw new Error(definition.unsupportedReason ?? "该特效暂不支持本机渲染。");
+		throw new Error(
+			definition.unsupportedReason ??
+				"This effect does not support local rendering yet."
+		);
 	}
 	if (!definition.installed) {
-		throw new Error(`该特效素材包尚未下载：${definition.name}`);
+		throw new Error(
+			`This effect's package has not been downloaded yet: ${definition.name}`
+		);
 	}
 	const cachedPackage = await ensureQCutManagedEffectPackage({
 		effectId: definition.effectId,

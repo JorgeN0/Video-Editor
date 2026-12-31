@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9124,
-			"checksumSha256": "51a4cd50a3f9449337b0e70e42cd4c29d413e042848ff57cfa8d89b566749d9a",
+			"byteSize": 9350,
+			"checksumSha256": "ae661ab50ccfb37a0c03e798a6c9459ef55c91efc43433bfbeb14e370ff7dd46",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-timeline-template/outline@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6309,
-			"checksumSha256": "d11024a763bdfa65c581bbb2e45c9d78349ea69493f610cfdf5a752f3998e734",
+			"byteSize": 6335,
+			"checksumSha256": "05bea6bef50ccba05d526edbb9feab9e835017b27970bb33f218fe6271d5872a",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "timeline-template-outline",
-			"name": "时间线模板描边",
+			"name": "Timeline templatesOutline",
 			"category": "timeline-template",
 			"groupId": "templates",
 			"variantId": "outline",
-			"content": "今天",
+			"content": "Today",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"timeline-template",
-				"时间线模板",
-				"阶段",
-				"阶段一",
-				"今天",
-				"明天",
-				"结果",
+				"Timeline templates",
+				"Stage",
+				"Stage one",
+				"Today",
+				"Tomorrow",
+				"Result",
 				"timeline",
 				"时间线",
+				"阶段",
 				"流程",
 				"outline",
+				"Outline",
 				"描边",
 				"轮廓",
 				"stroke",
 				"timeline-template-outline",
-				"时间线模板描边",
+				"Timeline templatesOutline",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-timeline-template-outline",
 				"packageId": "text-templates-timeline-template",
@@ -98,8 +99,8 @@
 		"template": {
 			"id": "timeline-template-outline",
 			"type": "text",
-			"name": "时间线模板描边",
-			"content": "今天",
+			"name": "Timeline templatesOutline",
+			"content": "Today",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#f3e8ff",
@@ -143,34 +144,34 @@
 		},
 		"templatePack": {
 			"id": "pack-timeline-template-outline",
-			"name": "时间线模板描边 pack",
+			"name": "Timeline templatesOutline pack",
 			"category": "timeline-template",
 			"copySlots": [
 				{
-					"defaultContent": "阶段 1",
+					"defaultContent": "Stage 1",
 					"elementIndex": 0,
 					"id": "stage-1",
-					"label": "阶段 1"
+					"label": "Stage 1"
 				},
 				{
-					"defaultContent": "今天",
+					"defaultContent": "Today",
 					"elementIndex": 1,
 					"id": "stage-2",
-					"label": "阶段 2"
+					"label": "Stage 2"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 2,
 					"id": "stage-3",
-					"label": "阶段 3"
+					"label": "Stage 3"
 				}
 			],
 			"elements": [
 				{
 					"id": "timeline-template-outline",
 					"type": "text",
-					"name": "时间线模板描边 Stage 1",
-					"content": "阶段 1",
+					"name": "Timeline templatesOutline Stage 1",
+					"content": "Stage 1",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#f3e8ff",
@@ -215,8 +216,8 @@
 				{
 					"id": "timeline-template-outline",
 					"type": "text",
-					"name": "时间线模板描边 Stage 2",
-					"content": "今天",
+					"name": "Timeline templatesOutline Stage 2",
+					"content": "Today",
 					"fontSize": 50,
 					"fontFamily": "Arial",
 					"color": "#f3e8ff",
@@ -261,8 +262,8 @@
 				{
 					"id": "timeline-template-outline",
 					"type": "text",
-					"name": "时间线模板描边 Stage 3",
-					"content": "结果",
+					"name": "Timeline templatesOutline Stage 3",
+					"content": "Result",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#f3e8ff",

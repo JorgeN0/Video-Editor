@@ -5,6 +5,7 @@ import {
 	type CharacterStickerPack,
 	type CharacterStickerPose,
 } from "../apps/web/src/lib/stickers/sticker-character-packs";
+import { fitText, textWidthEm } from "./sticker-text-fit";
 
 const OUTPUT_ROOT = join(
 	import.meta.dir,
@@ -391,11 +392,17 @@ function messageBadge({
 	pose: CharacterStickerPose;
 }): string {
 	if (!pose.message) return "";
-	const fontSize =
-		pose.message.length >= 5 ? 30 : pose.message.length >= 4 ? 34 : 40;
+	const { fontSize } = fitText({
+		maxSize: 40,
+		maxWidth: 248,
+		value: pose.message,
+	});
 	const width = Math.min(
 		300,
-		Math.max(150, pose.message.length * fontSize + 52)
+		Math.max(
+			150,
+			Math.round(textWidthEm({ value: pose.message }) * fontSize) + 52
+		)
 	);
 	const x = 256 - width / 2;
 	return `<g transform="rotate(-4 256 82)">

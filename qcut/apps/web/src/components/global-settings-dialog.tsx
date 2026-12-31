@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { Settings } from "lucide-react";
 import { DraftsStorageSection } from "@/components/global-settings/drafts-storage-section";
-import { LanguageSelector } from "@/components/language-selector";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { Label } from "@/components/ui/label";
@@ -269,9 +268,6 @@ export const GlobalSettingsDialog = () => {
 						value="general"
 						className="mt-4 max-h-[55vh] space-y-5 overflow-y-auto pr-1"
 					>
-						<SettingRow label={t("settings.interface")}>
-							<LanguageSelector />
-						</SettingRow>
 						<SettingRow label={t("shortcuts.title")}>
 							<button
 								type="button"

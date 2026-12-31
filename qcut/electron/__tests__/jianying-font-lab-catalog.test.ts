@@ -148,6 +148,6 @@ describe("Jianying font lab catalog", () => {
 		);
 		await expect(
 			readVerifiedJianyingFontBytes({ entry, privateCacheRoot })
-		).rejects.toThrow("已经变化");
+		).rejects.toThrow("has changed");
 	});
 });

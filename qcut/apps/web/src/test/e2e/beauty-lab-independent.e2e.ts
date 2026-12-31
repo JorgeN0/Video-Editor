@@ -19,7 +19,7 @@ const output = path.resolve(
 	process.env.QCUT_BEAUTY_INDEPENDENT_OUTPUT ??
 		"output/playwright/beauty-lab-independent"
 );
-const INDEPENDENT = "自研结果";
+const INDEPENDENT = "Offcut result";
 
 interface ComparisonReport {
 	mode: string;
@@ -101,7 +101,9 @@ async function renderIndependent({
 	const image = lab.getByRole("img", { name: INDEPENDENT, exact: true });
 	// Results are invalidated on every change, so a visible image is the new render.
 	await expect(image).toHaveCount(0);
-	await lab.getByRole("button", { name: "自研处理", exact: true }).click();
+	await lab
+		.getByRole("button", { name: "Offcut processing", exact: true })
+		.click();
 	await expect
 		.poll(
 			async () =>
@@ -139,11 +141,11 @@ test("Beauty Lab independent render keeps zero identity, native parity and its o
 		const before = await timelineSnapshot({ page });
 		await page.getByTestId("beauty-lab-open").click();
 		const lab = page.getByTestId("beauty-lab-dialog");
-		const status = lab.getByRole("status", { name: "实验室状态" });
-		await expect(status).toContainText("原生运行时就绪");
+		const status = lab.getByRole("status", { name: "Lab status" });
+		await expect(status).toContainText("Native runtime ready");
 		// Readiness includes the payload hashes and the Python/Bun/Metal preflight.
 		await expect(status).toContainText("自研就绪", { timeout: 60_000 });
-		await lab.getByLabel("实验室图片", { exact: true }).setInputFiles(source);
+		await lab.getByLabel("Lab image", { exact: true }).setInputFiles(source);
 		await expect(status).toContainText(path.basename(source));
 
 		await renderIndependent({ lab, page, name: "zero" });
@@ -154,20 +156,22 @@ test("Beauty Lab independent render keeps zero identity, native parity and its o
 		// The signed-window acceptance composite: skin, shape, feature and pigment stages.
 		const controls = lab.getByTestId("beauty-lab-controls");
 		await setValue({ lab, label: "美白数值", value: 45 });
-		await openGroup({ controls, name: "脸型" });
+		await openGroup({ controls, name: "Face shape" });
 		await setValue({ lab, label: "瘦脸数值", value: 35 });
-		await openGroup({ controls, name: "五官精修" });
+		await openGroup({ controls, name: "Facial features" });
 		await controls.getByRole("button", { name: "鼻子", exact: true }).click();
 		await setValue({ lab, label: "瘦鼻数值", value: 25 });
-		await openGroup({ controls, name: "美妆" });
+		await openGroup({ controls, name: "Makeup" });
 		const makeup = controls.getByTestId("portrait-section-makeup");
 		await makeup.getByRole("tab", { name: "口红", exact: true }).click();
 		await makeup.getByRole("button", { name: "珊瑚裸粉", exact: true }).click();
 		await setValue({ lab, label: "程度数值", value: 40 });
 
-		await lab.getByRole("button", { name: "原生处理", exact: true }).click();
+		await lab
+			.getByRole("button", { name: "Native processing", exact: true })
+			.click();
 		await expect(
-			lab.getByRole("img", { name: "原生结果", exact: true })
+			lab.getByRole("img", { name: "Native result", exact: true })
 		).toBeVisible({ timeout: 60_000 });
 		await renderIndependent({ lab, page, name: "composite" });
 		await page.screenshot({

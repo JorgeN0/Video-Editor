@@ -50,7 +50,10 @@ async function defaultFontPath({ candidates }: { candidates: string[] }) {
 		}))
 	);
 	const selected = checks.find(({ readable }) => readable)?.filePath;
-	if (!selected) throw new Error("未找到可用于剪映花字渲染的本机中文字体。");
+	if (!selected)
+		throw new Error(
+			"No local Chinese font was found for rendering JianYing styled text."
+		);
 	return selected;
 }
 
@@ -212,7 +215,7 @@ export async function resolveJianyingTextRuntimeFont({
 		};
 	}
 	if (!isValidJianyingFontId({ fontId: fontAssetId })) {
-		throw new Error("时间线字体引用格式无效。");
+		throw new Error("Invalid timeline font reference format.");
 	}
 	const persistent = await resolvePersistentFont({
 		fontAssetId,
@@ -261,7 +264,8 @@ export async function resolveJianyingTextRuntimeFont({
 				{
 					code: "font-asset-missing",
 					severity: "warning",
-					message: "时间线引用的本机剪映字体已经缺失，已改用系统中文字体。",
+					message:
+						"The local JianYing font referenced by the timeline is missing. A system Chinese font is used instead.",
 					fontAssetId,
 				},
 			],
@@ -278,7 +282,8 @@ export async function resolveJianyingTextRuntimeFont({
 				{
 					code: "font-file-missing",
 					severity: "warning",
-					message: "时间线引用的本机剪映字体文件已经缺失，已改用系统中文字体。",
+					message:
+						"The local JianYing font file referenced by the timeline is missing. A system Chinese font is used instead.",
 					fontAssetId,
 				},
 			],

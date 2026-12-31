@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
 	AlertTriangle,
@@ -40,10 +41,11 @@ function compatibilityLabel({
 }: {
 	style: JianyingTextStyleLabStyleSummary;
 }) {
-	if (style.compatibility === "flat-compatible") return "可直接映射";
-	if (style.compatibility === "approximated") return "Offcut 近似";
-	if (style.compatibility === "native-runtime") return "本机原版渲染";
-	return "仅参考预览";
+	if (style.compatibility === "flat-compatible") return "Direct mapping";
+	if (style.compatibility === "approximated") return "Offcut approximation";
+	if (style.compatibility === "native-runtime")
+		return "Local original rendering";
+	return "Reference preview only";
 }
 
 function packageKindLabel({
@@ -51,13 +53,13 @@ function packageKindLabel({
 }: {
 	style: JianyingTextStyleLabStyleSummary;
 }) {
-	if (style.packageKind === "InfoSticker") return "动态组件";
-	if (style.packageKind === "ScriptInfoSticker") return "脚本组件";
-	if (style.packageKind === "AmazingFeature") return "引擎组件";
-	if (style.fillKind === "solid") return "纯色";
-	if (style.fillKind === "gradient") return "渐变";
-	if (style.fillKind === "texture") return "纹理";
-	return "运行时";
+	if (style.packageKind === "InfoSticker") return "Dynamic component";
+	if (style.packageKind === "ScriptInfoSticker") return "Script component";
+	if (style.packageKind === "AmazingFeature") return "Engine component";
+	if (style.fillKind === "solid") return "Solid color";
+	if (style.fillKind === "gradient") return "Gradient";
+	if (style.fillKind === "texture") return "Texture";
+	return "Runtime";
 }
 
 export function useStyleCover({
@@ -117,12 +119,15 @@ function TextStyleLabCard({
 }) {
 	const cover = useStyleCover({ style });
 	const canApply = Boolean(style.approximation || style.runtimeReference);
-	const title = displayTitle({ style });
+	const showName = usePresetName();
+	const title = showName(displayTitle({ style }));
 
 	return (
 		<button
 			type="button"
-			aria-label={canApply ? `应用花字 ${title}` : `${title} 仅供预览`}
+			aria-label={
+				canApply ? `Apply styled text ${title}` : `${title} is preview only`
+			}
 			aria-pressed={selected}
 			className={cn(
 				"group relative aspect-square min-w-0 overflow-hidden rounded-md border bg-[#303030] p-0 text-left transition-colors",
@@ -212,6 +217,7 @@ export function JianyingTextStyleLabPanel({
 	lab: ReturnType<typeof useJianyingTextStyleLab>;
 }) {
 	const [query, setQuery] = useState("");
+	const showName = usePresetName();
 	const [selectedStyleId, setSelectedStyleId] = useState("");
 	const [selectedAnimations, setSelectedAnimations] =
 		useState<JianyingTextAnimationReferences>({});
@@ -236,6 +242,7 @@ export function JianyingTextStyleLabPanel({
 		return source.filter((style) =>
 			[
 				displayTitle({ style }),
+				showName(displayTitle({ style })),
 				style.resourceId,
 				packageKindLabel({ style }),
 				compatibilityLabel({ style }),
@@ -245,7 +252,7 @@ export function JianyingTextStyleLabPanel({
 				.toLocaleLowerCase()
 				.includes(normalizedQuery)
 		);
-	}, [query, result.styles, trialStyles, view]);
+	}, [query, result.styles, showName, trialStyles, view]);
 	const visibleStyles = useMemo(
 		() =>
 			view === "trial" ? filteredStyles : filteredStyles.slice(0, visibleCount),
@@ -327,7 +334,7 @@ export function JianyingTextStyleLabPanel({
 					variant="text"
 					size="icon"
 					className="size-6"
-					aria-label="返回文字模板"
+					aria-label="Back to text templates"
 					onClick={onClose}
 					onKeyDown={(event) => {
 						if (event.key === "Enter" || event.key === " ") {
@@ -336,21 +343,21 @@ export function JianyingTextStyleLabPanel({
 					}}
 				>
 					<ArrowLeft className="size-3.5">
-						<title>返回文字模板</title>
+						<title>Back to text templates</title>
 					</ArrowLeft>
 				</Button>
 				<FlaskConical className="size-3.5 shrink-0 text-cyan-300" />
 				<h2 className="truncate font-medium text-foreground text-sm">
-					花字实验室
+					Styled Text Lab
 				</h2>
 			</div>
 			<div className="flex items-center gap-2">
 				<label className="relative min-w-0 flex-1">
 					<Search className="-translate-y-1/2 pointer-events-none absolute left-2.5 top-1/2 size-3.5 text-muted-foreground" />
 					<Input
-						aria-label="搜索花字实验室"
+						aria-label="Search Styled Text Lab"
 						className="h-8 bg-black/20 pl-8 text-xs"
-						placeholder="搜索花字名称/结构"
+						placeholder="Search styled text name/structure"
 						value={query}
 						onChange={(event) => setQuery(event.target.value)}
 					/>
@@ -360,7 +367,7 @@ export function JianyingTextStyleLabPanel({
 					variant="text"
 					size="icon"
 					className="size-8"
-					aria-label="同步 Offcut 花字私有备份"
+					aria-label="Sync Offcut private styled text backup"
 					disabled={checking}
 					onClick={() => void refresh({ force: true })}
 					onKeyDown={(event) => {
@@ -376,23 +383,25 @@ export function JianyingTextStyleLabPanel({
 				<section className="flex min-h-0 min-w-0 flex-1 flex-col">
 					<div className="flex h-7 items-center justify-between gap-2 border-white/10 border-b pb-2">
 						<span className="text-xs font-medium text-foreground">
-							{activeCategory?.label ??
-								(view === "trial" ? "五款预览" : "全部花字")}
+							{showName(
+								activeCategory?.label ??
+									(view === "trial" ? "Five previews" : "All styled text")
+							)}
 						</span>
 						<span className="text-[10px] text-muted-foreground">
-							{filteredStyles.length} 款
+							{filteredStyles.length} styles
 						</span>
 					</div>
 					{error ? (
 						<div className="flex h-56 items-center justify-center text-xs text-amber-300">
 							<AlertTriangle className="mr-2 size-4" />
-							{error}
+							{showName(error)}
 						</div>
 					) : null}
 					{!error && checking && result.count === 0 ? (
 						<div className="flex h-56 items-center justify-center text-xs text-muted-foreground">
 							<Loader2 className="mr-2 size-4 animate-spin" />
-							正在读取 Offcut 花字私有备份
+							Reading Offcut private styled text backup
 						</div>
 					) : null}
 					{!error && (!checking || result.count > 0) ? (
@@ -428,7 +437,7 @@ export function JianyingTextStyleLabPanel({
 											}
 										}}
 									>
-										加载更多
+										Load more
 									</Button>
 								</div>
 							) : null}

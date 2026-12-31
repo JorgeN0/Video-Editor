@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 14128,
-			"checksumSha256": "06f2580ca2820a2dd8cac5c6bba78f5c590ed395735a33da40b1e136d8d7b204",
+			"byteSize": 12342,
+			"checksumSha256": "6b6b3971556df2cc56c6841de6f1b742248b6a994907d4016d6298ebdeab9133",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/warning@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2331,
-			"checksumSha256": "fbd2f2ea9e56668dc933cf57464ebac9e6952d9ca3a391ff8cfb8dc86e4db9f5",
+			"byteSize": 2319,
+			"checksumSha256": "e7b9c3801faa2f051135711f64c50a87701cef78730a062f2366e4e04d5a1336",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "drafts-warning",
-			"name": "草稿警示",
+			"name": "DraftWarning",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "warning",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"warning",
+				"Warning",
 				"警示",
 				"醒目",
 				"黄色",
 				"drafts-warning",
-				"草稿警示",
+				"DraftWarning",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-warning",
 				"packageId": "text-mine-drafts",
@@ -95,8 +95,8 @@
 		"template": {
 			"id": "drafts-warning",
 			"type": "text",
-			"name": "草稿警示",
-			"content": "草稿",
+			"name": "DraftWarning",
+			"content": "Draft",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#1c1917",

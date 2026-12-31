@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 19334,
-			"checksumSha256": "4b7589ff0c273e076cf897d09d2b88eb698603e9c5bd704c479086bcf0113a24",
+			"byteSize": 16240,
+			"checksumSha256": "7161d040caa994ae3eb3095bd13bb60dfd11e5ae7749862131a1f21574d7aa02",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/label@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2334,
-			"checksumSha256": "410332c0d741424f946663ac0c6bd76b8d75c3181c0a096a85314effac9ec4e7",
+			"byteSize": 2307,
+			"checksumSha256": "da441bb84c7471937b38a61589a9850148b3d838ce4b97b97e2430420e645b1b",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,26 @@
 		},
 		"definition": {
 			"id": "title-label",
-			"name": "标题标签",
+			"name": "TitleTag",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "label",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"label",
+				"Tag",
 				"标签",
 				"贴片",
 				"底板",
 				"badge",
 				"title-label",
-				"标题标签",
+				"TitleTag",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-new-text-title-label",
 				"packageId": "text-new-text-title",
@@ -95,8 +95,8 @@
 		"template": {
 			"id": "title-label",
 			"type": "text",
-			"name": "标题标签",
-			"content": "标题",
+			"name": "TitleTag",
+			"content": "Title",
 			"fontSize": 56,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",

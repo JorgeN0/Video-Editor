@@ -139,34 +139,49 @@ export function buildTextTemplatePackCopySlots({
 }): TextTemplatePackCopySlot[] {
 	if (definition.category === "quote-template") {
 		return [
-			copySlot({ elementIndex: 1, elements, id: "quote", label: "引用正文" }),
-			copySlot({ elementIndex: 2, elements, id: "attribution", label: "出处" }),
+			copySlot({ elementIndex: 1, elements, id: "quote", label: "Quote text" }),
+			copySlot({
+				elementIndex: 2,
+				elements,
+				id: "attribution",
+				label: "Source",
+			}),
 		];
 	}
 	if (definition.category === "list-template") {
 		return [
-			copySlot({ elementIndex: 0, elements, id: "title", label: "标题" }),
-			copySlot({ elementIndex: 1, elements, id: "item-1", label: "条目 1" }),
-			copySlot({ elementIndex: 2, elements, id: "item-2", label: "条目 2" }),
+			copySlot({ elementIndex: 0, elements, id: "title", label: "Title" }),
+			copySlot({ elementIndex: 1, elements, id: "item-1", label: "Item 1" }),
+			copySlot({ elementIndex: 2, elements, id: "item-2", label: "Item 2" }),
 		];
 	}
 	if (definition.category === "split-template") {
 		return [
-			copySlot({ elementIndex: 0, elements, id: "left", label: "左侧文案" }),
-			copySlot({ elementIndex: 1, elements, id: "right", label: "右侧文案" }),
+			copySlot({ elementIndex: 0, elements, id: "left", label: "Left text" }),
+			copySlot({ elementIndex: 1, elements, id: "right", label: "Right text" }),
 		];
 	}
 	if (definition.category === "timeline-template") {
 		return [
-			copySlot({ elementIndex: 0, elements, id: "stage-1", label: "阶段 1" }),
-			copySlot({ elementIndex: 1, elements, id: "stage-2", label: "阶段 2" }),
-			copySlot({ elementIndex: 2, elements, id: "stage-3", label: "阶段 3" }),
+			copySlot({ elementIndex: 0, elements, id: "stage-1", label: "Stage 1" }),
+			copySlot({ elementIndex: 1, elements, id: "stage-2", label: "Stage 2" }),
+			copySlot({ elementIndex: 2, elements, id: "stage-3", label: "Stage 3" }),
 		];
 	}
 	return [
-		copySlot({ elementIndex: 0, elements, id: "kicker", label: "眉标题" }),
-		copySlot({ elementIndex: 1, elements, id: "headline", label: "主标题" }),
-		copySlot({ elementIndex: 2, elements, id: "subhead", label: "副标题" }),
+		copySlot({
+			elementIndex: 0,
+			elements,
+			id: "kicker",
+			label: "Eyebrow heading",
+		}),
+		copySlot({
+			elementIndex: 1,
+			elements,
+			id: "headline",
+			label: "Main title",
+		}),
+		copySlot({ elementIndex: 2, elements, id: "subhead", label: "Subtitle" }),
 	];
 }
 
@@ -203,7 +218,7 @@ function getPackSlots({
 			},
 			{
 				name: `${definition.name} Attribution`,
-				content: "— 观点摘录",
+				content: "— Key quotes",
 				fontSize: 28,
 				color: "rgba(255,255,255,0.82)",
 				strokeWidth: 0,
@@ -229,7 +244,7 @@ function getPackSlots({
 			},
 			{
 				name: `${definition.name} Item 1`,
-				content: "01 关键动作",
+				content: "01 Key action",
 				fontSize: 34,
 				x: 112,
 				y: 218,
@@ -239,7 +254,7 @@ function getPackSlots({
 			},
 			{
 				name: `${definition.name} Item 2`,
-				content: "02 避坑提醒",
+				content: "02 Pitfall alert",
 				fontSize: 34,
 				x: 112,
 				y: 300,
@@ -255,7 +270,7 @@ function getPackSlots({
 		return [
 			{
 				name: `${definition.name} Left Label`,
-				content: "之前",
+				content: "Before",
 				x: 110,
 				y: 124,
 				width: 330,
@@ -263,7 +278,7 @@ function getPackSlots({
 			},
 			{
 				name: `${definition.name} Right Label`,
-				content: "之后",
+				content: "After",
 				x: 520,
 				y: 124,
 				width: 330,
@@ -287,7 +302,7 @@ function getPackSlots({
 		return [
 			{
 				name: `${definition.name} Stage 1`,
-				content: "阶段 1",
+				content: "Stage 1",
 				fontSize: 42,
 				x: 92,
 				y: 120,
@@ -305,7 +320,7 @@ function getPackSlots({
 			},
 			{
 				name: `${definition.name} Stage 3`,
-				content: "结果",
+				content: "Result",
 				fontSize: 42,
 				x: 660,
 				y: 120,
@@ -318,7 +333,7 @@ function getPackSlots({
 	return [
 		{
 			name: `${definition.name} Kicker`,
-			content: "本期重点",
+			content: "Key points today",
 			fontSize: 28,
 			x: 122,
 			y: 86,
@@ -343,7 +358,7 @@ function getPackSlots({
 		},
 		{
 			name: `${definition.name} Subhead`,
-			content: "三句话讲清楚",
+			content: "Explained in three lines",
 			fontSize: 34,
 			x: 116,
 			y: 302,

@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<path d="M 51 310 Q 105 255 160 286 Q 212 230 271 271 Q 330 217 390 263 Q 441 240 468 292 V 385 H 51 Z" fill="#defcf2" stroke="white" stroke-width="28" stroke-linejoin="round"/><path d="M 51 310 Q 105 255 160 286 Q 212 230 271 271 Q 330 217 390 263 Q 441 240 468 292 V 385 H 51 Z" fill="#defcf2" stroke="#194d44" stroke-width="9" stroke-linejoin="round"/><text x="256" y="334" text-anchor="middle" dominant-baseline="middle" fill="#194d44" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">山顶视角</text>
+		<path d="M 51 310 Q 105 255 160 286 Q 212 230 271 271 Q 330 217 390 263 Q 441 240 468 292 V 385 H 51 Z" fill="#defcf2" stroke="white" stroke-width="28" stroke-linejoin="round"/><path d="M 51 310 Q 105 255 160 286 Q 212 230 271 271 Q 330 217 390 263 Q 441 240 468 292 V 385 H 51 Z" fill="#defcf2" stroke="#194d44" stroke-width="9" stroke-linejoin="round"/><text x="256" y="334" text-anchor="middle" dominant-baseline="middle" fill="#194d44" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="42" font-weight="900">Summit view</text>
 		<path d="M 354 79 L 465 38 L 421 142 L 395 103 L 354 79 Z" fill="#06d6a0" stroke="white" stroke-width="12" stroke-linejoin="round"/>
 			<path d="M 395 103 L 421 142" stroke="#194d44" stroke-width="7"/>
 		<g fill="#118ab2" stroke="white" stroke-width="7" stroke-linejoin="round">

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 19168,
-			"checksumSha256": "e88972c15bd967f92c846ecdba5e72261690717a910d05dc9998287987ba208f",
+			"byteSize": 16158,
+			"checksumSha256": "b09f459f1f76d3053604db3894d3e0d4b872f0f99200f69acd7c368a88bb5b19",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-title/shadow@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2208,
-			"checksumSha256": "15a2a362878796aa9b70b6885ca9384ab7565b7cb38919db5cd4c6846a894197",
+			"byteSize": 2200,
+			"checksumSha256": "55054beddbc1c9a9e59029eba375ac28a6426242f6436a54eae76e4b18595658",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "title-shadow",
-			"name": "标题重影",
+			"name": "TitleGhosting",
 			"category": "title",
 			"groupId": "new-text",
 			"variantId": "shadow",
-			"content": "标题",
+			"content": "Title",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"title",
-				"标题",
+				"Title",
 				"shadow",
-				"重影",
+				"Ghosting",
 				"投影",
+				"重影",
 				"立体",
 				"title-shadow",
-				"标题重影",
+				"TitleGhosting",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-title-shadow",
 				"packageId": "text-new-text-title",
@@ -90,8 +90,8 @@
 		"template": {
 			"id": "title-shadow",
 			"type": "text",
-			"name": "标题重影",
-			"content": "标题",
+			"name": "TitleGhosting",
+			"content": "Title",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#f8fafc",

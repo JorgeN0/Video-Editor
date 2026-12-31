@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15904,
-			"checksumSha256": "3544ae002f79422736756b947b5d7c78bf894bdd998918e90240e53553054a5b",
+			"byteSize": 14832,
+			"checksumSha256": "fb31c66c6bb8d7f029be96e553202aa1edef445b3a890e550602943dcd2af04f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-recent/bubble@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2339,
-			"checksumSha256": "c976d308fcacbf04ba077d336b229cbd7f434f459006913a5e084585024fb3ee",
+			"byteSize": 2293,
+			"checksumSha256": "a5e9aab69be3f162d6692e5f7af5510639581eb8271a3d591a1a6b43a6d07aba",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "recent-bubble",
-			"name": "最近使用气泡",
+			"name": "RecentBubble",
 			"category": "recent",
 			"groupId": "mine",
 			"variantId": "bubble",
-			"content": "最近",
+			"content": "Recent",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"recent",
-				"最近使用",
-				"最近",
+				"Recent",
 				"bubble",
+				"Bubble",
 				"气泡",
 				"圆润",
 				"可爱",
 				"recent-bubble",
-				"最近使用气泡",
+				"RecentBubble",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-mine-recent-bubble",
 				"packageId": "text-mine-recent",
@@ -95,8 +94,8 @@
 		"template": {
 			"id": "recent-bubble",
 			"type": "text",
-			"name": "最近使用气泡",
-			"content": "最近",
+			"name": "RecentBubble",
+			"content": "Recent",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#0891b2",

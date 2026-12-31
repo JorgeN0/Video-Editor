@@ -231,6 +231,10 @@ export const mockElectronAPI: ElectronAPI = {
 			originalPath: "/path/to/original/video.mp4",
 			fileSize: 1_024_000,
 		}),
+		save: vi.fn().mockResolvedValue({
+			success: true,
+			targetPath: "/path/to/project/media/imported/media-123.wav",
+		}),
 		validateSymlink: vi.fn().mockResolvedValue(true),
 		locateOriginal: vi.fn().mockResolvedValue("/path/to/original/video.mp4"),
 		relinkMedia: vi.fn().mockResolvedValue({

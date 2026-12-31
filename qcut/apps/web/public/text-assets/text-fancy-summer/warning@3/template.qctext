@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 23840,
-			"checksumSha256": "2f89b9ed765791acabbb3ea7bdc0a105da4bd099ea64246db46aa75b6b268acf",
+			"byteSize": 21708,
+			"checksumSha256": "fc6a3da7b7f91c664fca2408abe09971c30808d081a9207df22aa5afbc01ac2f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-summer/warning@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2461,
-			"checksumSha256": "82c5c041d83e463ef4d030c3381d91c6ead21444b0b7d2acbacd0a4e1095ef77",
+			"byteSize": 2455,
+			"checksumSha256": "0c92492f12387a25460ca541b9ce215fb178eac84a26fbe6d5cfaebee70ed560",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -53,25 +53,25 @@
 		},
 		"definition": {
 			"id": "summer-warning",
-			"name": "夏日警示",
+			"name": "SummerWarning",
 			"category": "summer",
 			"groupId": "fancy",
 			"variantId": "warning",
-			"content": "夏日",
+			"content": "Summer",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"summer",
-				"夏日",
+				"Summer",
 				"warning",
+				"Warning",
 				"警示",
 				"醒目",
 				"黄色",
 				"summer-warning",
-				"夏日警示",
+				"SummerWarning",
 				"fancy"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-summer-warning",
 				"packageId": "text-fancy-summer",
@@ -104,8 +104,8 @@
 		"template": {
 			"id": "summer-warning",
 			"type": "text",
-			"name": "夏日警示",
-			"content": "夏日",
+			"name": "SummerWarning",
+			"content": "Summer",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",

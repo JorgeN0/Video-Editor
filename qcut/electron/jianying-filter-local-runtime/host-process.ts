@@ -208,14 +208,16 @@ export async function startJianyingFilterHostProcess(
 		stderrTail = appendStderrTail({ current: stderrTail, chunk });
 	});
 	child.on("error", (cause) => {
-		failHost({ message: `剪映本机滤镜宿主启动失败: ${cause.message}` });
+		failHost({
+			message: `The local JianYing filter host failed to start: ${cause.message}`,
+		});
 	});
 	child.on("exit", (code, signal) => {
 		exited = true;
 		resolveExit?.();
 		if (isDisposed) return;
 		failHost({
-			message: `剪映本机滤镜宿主意外退出 (${signal ?? code ?? "unknown"})`,
+			message: `The local JianYing filter host exited unexpectedly (${signal ?? code ?? "unknown"})`,
 		});
 	});
 
@@ -239,19 +241,24 @@ export async function startJianyingFilterHostProcess(
 				return;
 			}
 			render.reject(
-				new Error(fields.slice(3).join("\t") || "剪映本机滤镜渲染失败")
+				new Error(
+					fields.slice(3).join("\t") || "Local JianYing filter rendering failed"
+				)
 			);
 			return;
 		}
 		if (fields[0] === "ERROR") {
 			failHost({
-				message: fields.slice(2).join("\t") || "剪映本机滤镜协议错误",
+				message:
+					fields.slice(2).join("\t") || "Local JianYing filter protocol error",
 			});
 		}
 	});
 
 	const readyTimeout = setTimeout(() => {
-		ready.reject(new Error("剪映本机滤镜宿主初始化超时"));
+		ready.reject(
+			new Error("Local JianYing filter host initialization timed out")
+		);
 		child.kill();
 	}, HOST_READY_TIMEOUT_MS);
 	try {
@@ -278,16 +285,18 @@ export async function startJianyingFilterHostProcess(
 		pid: child.pid ?? -1,
 		render: async (command) => {
 			if (isDisposed || exited || !child.stdin.writable) {
-				throw new Error("剪映本机滤镜宿主不可用");
+				throw new Error("The local JianYing filter host is unavailable");
 			}
 			if (pending.has(command.requestId)) {
-				throw new Error("剪映本机滤镜请求 ID 重复");
+				throw new Error("Duplicate local JianYing filter request ID");
 			}
 			const encoded = encodeJianyingFilterHostRenderCommand(command);
 			await new Promise<void>((resolve, reject) => {
 				const timeout = setTimeout(() => {
 					pending.delete(command.requestId);
-					reject(new Error("剪映本机滤镜单帧渲染超时"));
+					reject(
+						new Error("Local JianYing filter single-frame rendering timed out")
+					);
 					child.kill();
 				}, HOST_RENDER_TIMEOUT_MS);
 				pending.set(command.requestId, { resolve, reject, timeout });
@@ -304,7 +313,9 @@ export async function startJianyingFilterHostProcess(
 		dispose: async () => {
 			if (isDisposed) return exitPromise;
 			isDisposed = true;
-			rejectPending({ error: new Error("剪映本机滤镜宿主已关闭") });
+			rejectPending({
+				error: new Error("The local JianYing filter host has closed"),
+			});
 			if (!exited && child.stdin.writable) {
 				child.stdin.end("shutdown\n");
 			}

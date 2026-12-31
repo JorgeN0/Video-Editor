@@ -21,34 +21,35 @@
 	},
 	"definition": {
 		"id": "quote-template-chrome",
-		"name": "引用模板金属",
+		"name": "Quote templatesMetal",
 		"category": "quote-template",
 		"groupId": "templates",
 		"variantId": "chrome",
-		"content": "金句摘录",
+		"content": "Memorable quote",
 		"stylePresetId": "soft-shadow",
 		"keywords": [
 			"quote-template",
-			"引用模板",
-			"引用",
-			"金句摘录",
-			"用户原话",
-			"一句话总结",
-			"观点引用",
+			"Quote templates",
+			"Quote",
+			"Memorable quote",
+			"In the user's words",
+			"One-line summary",
+			"Quoted opinion",
 			"quote",
+			"引用模板",
 			"金句",
 			"摘录",
 			"chrome",
+			"Metal",
 			"金属",
 			"银色",
 			"质感",
 			"metal",
 			"quote-template-chrome",
-			"引用模板金属",
+			"Quote templatesMetal",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-quote-template-chrome",
 			"packageId": "text-templates-quote-template",
@@ -79,8 +80,8 @@
 	"template": {
 		"id": "quote-template-chrome",
 		"type": "text",
-		"name": "引用模板金属",
-		"content": "金句摘录",
+		"name": "Quote templatesMetal",
+		"content": "Memorable quote",
 		"fontSize": 70,
 		"fontFamily": "Arial",
 		"color": "#ffedd5",
@@ -124,27 +125,27 @@
 	},
 	"templatePack": {
 		"id": "pack-quote-template-chrome",
-		"name": "引用模板金属 pack",
+		"name": "Quote templatesMetal pack",
 		"category": "quote-template",
 		"copySlots": [
 			{
-				"defaultContent": "金句摘录",
+				"defaultContent": "Memorable quote",
 				"elementIndex": 1,
 				"id": "quote",
-				"label": "引用正文"
+				"label": "Quote text"
 			},
 			{
-				"defaultContent": "— 观点摘录",
+				"defaultContent": "— Key quotes",
 				"elementIndex": 2,
 				"id": "attribution",
-				"label": "出处"
+				"label": "Source"
 			}
 		],
 		"elements": [
 			{
 				"id": "quote-template-chrome",
 				"type": "text",
-				"name": "引用模板金属 Quote Mark",
+				"name": "Quote templatesMetal Quote Mark",
 				"content": "“",
 				"fontSize": 92,
 				"fontFamily": "Arial",
@@ -190,8 +191,8 @@
 			{
 				"id": "quote-template-chrome",
 				"type": "text",
-				"name": "引用模板金属 Quote",
-				"content": "金句摘录",
+				"name": "Quote templatesMetal Quote",
+				"content": "Memorable quote",
 				"fontSize": 62,
 				"fontFamily": "Arial",
 				"color": "#ffedd5",
@@ -236,8 +237,8 @@
 			{
 				"id": "quote-template-chrome",
 				"type": "text",
-				"name": "引用模板金属 Attribution",
-				"content": "— 观点摘录",
+				"name": "Quote templatesMetal Attribution",
+				"content": "— Key quotes",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "rgba(255,255,255,0.82)",

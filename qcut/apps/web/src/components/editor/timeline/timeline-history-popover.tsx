@@ -1,3 +1,4 @@
+import { presetName } from "@/lib/i18n/preset-name";
 import { History } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -41,8 +42,11 @@ function HistoryRow({ entry }: { entry: HistoryEntry }) {
 	const { state, steps, change } = entry;
 	const name =
 		change.name &&
-		localizeTimelineElementName({
-			name: localizeStoredTrackName({ name: change.name, locale }),
+		presetName({
+			name: localizeTimelineElementName({
+				name: localizeStoredTrackName({ name: change.name, locale }),
+				locale,
+			}),
 			locale,
 		});
 	return (

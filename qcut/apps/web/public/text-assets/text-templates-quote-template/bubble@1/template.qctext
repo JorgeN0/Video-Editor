@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9554,
-			"checksumSha256": "5997c48b8391b6448d31a9b38eb8a17ffddde2effc850384e154d850e2088c09",
+			"byteSize": 9868,
+			"checksumSha256": "a908c6e958486b3e62f8ecf634119cdbc119f31487857134561cd3ef616a64f3",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/bubble@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6322,
-			"checksumSha256": "f6606f5c942bd979a544158aec94208fa586985888b192a183cde17b6c4c66c8",
+			"byteSize": 6366,
+			"checksumSha256": "2de1a9d4d7cb9058f04452b42e94f6fda6e4fe1731a5a82aa3f3aa59e872c275",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "quote-template-bubble",
-			"name": "引用模板气泡",
+			"name": "Quote templatesBubble",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "bubble",
-			"content": "一句话总结",
+			"content": "One-line summary",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"bubble",
+				"Bubble",
 				"气泡",
 				"圆润",
 				"可爱",
 				"quote-template-bubble",
-				"引用模板气泡",
+				"Quote templatesBubble",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-templates-quote-template-bubble",
 				"packageId": "text-templates-quote-template",
@@ -102,8 +103,8 @@
 		"template": {
 			"id": "quote-template-bubble",
 			"type": "text",
-			"name": "引用模板气泡",
-			"content": "一句话总结",
+			"name": "Quote templatesBubble",
+			"content": "One-line summary",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#c2410c",
@@ -147,27 +148,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-bubble",
-			"name": "引用模板气泡 pack",
+			"name": "Quote templatesBubble pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "一句话总结",
+					"defaultContent": "One-line summary",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-bubble",
 					"type": "text",
-					"name": "引用模板气泡 Quote Mark",
+					"name": "Quote templatesBubble Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -213,8 +214,8 @@
 				{
 					"id": "quote-template-bubble",
 					"type": "text",
-					"name": "引用模板气泡 Quote",
-					"content": "一句话总结",
+					"name": "Quote templatesBubble Quote",
+					"content": "One-line summary",
 					"fontSize": 58,
 					"fontFamily": "Arial",
 					"color": "#c2410c",
@@ -259,8 +260,8 @@
 				{
 					"id": "quote-template-bubble",
 					"type": "text",
-					"name": "引用模板气泡 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesBubble Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

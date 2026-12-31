@@ -28,7 +28,9 @@ export const EFFECT_FRAME_COUNT_PATTERN =
 function parseFrameCounts({ output }: { output: string }) {
 	const match = output.match(EFFECT_FRAME_COUNT_PATTERN);
 	if (!match) {
-		throw new Error("剪映运行时未报告特效渲染帧数。");
+		throw new Error(
+			"The JianYing runtime did not report the number of rendered effect frames."
+		);
 	}
 	return {
 		inputFrames: Number(match[1]),
@@ -195,7 +197,9 @@ function algorithmEnvironment({
 	if (!definition.requiresAlgorithm) return nativeInputEnvironment;
 	const modelDirectory = jianyingModelDirectory();
 	if (!modelDirectory) {
-		throw new Error(`未找到剪映算法模型目录：${definition.name}`);
+		throw new Error(
+			`JianYing algorithm model folder not found: ${definition.name}`
+		);
 	}
 	return {
 		...nativeInputEnvironment,

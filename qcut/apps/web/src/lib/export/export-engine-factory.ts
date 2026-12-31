@@ -582,7 +582,7 @@ export class ExportEngineFactory {
 					}
 					if (requiresLocalColorExport) {
 						throw new Error(
-							"导出需要剪映本机色彩引擎(muxer),但引擎加载失败;已中止导出以避免导出颜色与预览不一致。",
+							"Export needs JianYing's local color engine (muxer), but the engine failed to load. Export was stopped so the exported colors would not differ from the preview.",
 							{ cause: error }
 						);
 					}

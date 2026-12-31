@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 13018,
-			"checksumSha256": "e97216096553633cf72032cd55bdc9a043fb0c5e82eb50f4482bf3f96d157abd",
+			"byteSize": 10346,
+			"checksumSha256": "d82f83dd9be040124ea2f177ce4305d2ca02abb601db3c390d68f2e6c1fbbec6",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/candy@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2344,
-			"checksumSha256": "cb4f489028e69d471dece89b4b58e244c98a8213a77510bd7bce3b7cefd9613d",
+			"byteSize": 2348,
+			"checksumSha256": "38de5399fb6c7b9d5734611df95f0b4d0757dade2a1c774a70aae877528a207c",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,25 +50,25 @@
 		},
 		"definition": {
 			"id": "favorites-candy",
-			"name": "收藏糖果",
+			"name": "FavoritesCandy",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "candy",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"candy",
+				"Candy",
 				"糖果",
 				"甜美",
 				"粉色",
 				"favorites-candy",
-				"收藏糖果",
+				"FavoritesCandy",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-candy",
 				"packageId": "text-mine-favorites",
@@ -98,8 +98,8 @@
 		"template": {
 			"id": "favorites-candy",
 			"type": "text",
-			"name": "收藏糖果",
-			"content": "收藏",
+			"name": "FavoritesCandy",
+			"content": "Favorites",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#fff1f2",

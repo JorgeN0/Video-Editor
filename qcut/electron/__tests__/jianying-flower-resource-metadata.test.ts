@@ -197,7 +197,7 @@ describe("Jianying flower resource metadata", () => {
 							category_id: 80000,
 							category_name: "动态分组",
 							sub_categories: [
-								{ category_id: 10721, category_name: "实时热门" },
+								{ category_id: 10721, category_name: "Trending now" },
 								{ category_id: 99999, category_name: "新增分类" },
 							],
 						},
@@ -215,7 +215,7 @@ describe("Jianying flower resource metadata", () => {
 		expect(catalog.categories).toEqual([
 			expect.objectContaining({
 				id: "popular",
-				label: "实时热门",
+				label: "Trending now",
 				groupId: "panel-80000",
 			}),
 			expect.objectContaining({

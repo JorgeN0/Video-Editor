@@ -87,7 +87,7 @@ export function PersonCutoutSettings({
 	return (
 		<section className="space-y-3 py-1" data-testid="person-cutout-settings">
 			<div className="flex items-center justify-between">
-				<h3 className="text-sm font-medium">边缘调整</h3>
+				<h3 className="text-sm font-medium">Edge adjustment</h3>
 				<Button
 					type="button"
 					variant="text"
@@ -95,17 +95,17 @@ export function PersonCutoutSettings({
 					className="size-7"
 					disabled={disabled}
 					onClick={() => onChange(defaults)}
-					aria-label="重置边缘调整"
-					title="重置"
+					aria-label="Reset edge adjustment"
+					title="Reset"
 				>
 					<RotateCcw className="size-3.5" aria-hidden="true">
-						<title>重置边缘调整</title>
+						<title>Reset edge adjustment</title>
 					</RotateCcw>
 				</Button>
 			</div>
 			<SettingRow
 				id="person-confidence"
-				label="识别强度"
+				label="Detection strength"
 				value={settings.threshold}
 				min={0.1}
 				max={0.9}
@@ -115,7 +115,7 @@ export function PersonCutoutSettings({
 			/>
 			<SettingRow
 				id="person-smoothing"
-				label="画面稳定"
+				label="Frame stability"
 				value={settings.temporalSmoothing}
 				min={0}
 				max={0.95}
@@ -125,18 +125,18 @@ export function PersonCutoutSettings({
 			/>
 			<SettingRow
 				id="person-feather"
-				label="边缘羽化"
+				label="Edge feather"
 				value={settings.feather}
 				min={0}
 				max={16}
 				step={0.5}
-				suffix="像素"
+				suffix="Pixel"
 				disabled={disabled}
 				onChange={(feather) => onChange({ feather })}
 			/>
 			<SettingRow
 				id="person-edge"
-				label="边缘收缩"
+				label="Edge shrink"
 				value={settings.edgeShift}
 				min={-12}
 				max={12}

@@ -101,7 +101,7 @@ describe("Jianying text cache audit", () => {
 			},
 			generatedAt: "2026-08-13T00:00:00.000Z",
 			metadata: new Map([
-				[flower.styleId, { title: "花字", categoryIds: ["popular"] }],
+				[flower.styleId, { title: "Fancy text", categoryIds: ["popular"] }],
 			]),
 			ownership: new Map([
 				[

@@ -73,7 +73,9 @@ describe("Jianying text runtime discovery", () => {
 		);
 
 		expect(result.compatibility).toBeNull();
-		expect(result.error).toContain("未返回可识别的 ABI 身份");
+		expect(result.error).toContain(
+			"did not return a recognizable ABI identity"
+		);
 	});
 
 	it("accepts a candidate only after the bridge reports its ABI identity", async () => {

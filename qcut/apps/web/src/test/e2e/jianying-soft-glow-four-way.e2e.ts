@@ -175,7 +175,7 @@ async function renderNativeFromPreviewBaseline({ page }: { page: Page }) {
 				} catch (error) {
 					if (
 						remainingAttempts <= 1 ||
-						!String(error).includes("正在处理另一帧")
+						!String(error).includes("processing another frame")
 					) {
 						throw error;
 					}
@@ -352,14 +352,14 @@ test.describe("Jianying cinematic soft-glow four-way parity", () => {
 			await addFirstMedia({ page });
 
 			await page.getByTestId("adjustments-panel-tab").click();
-			await page.getByRole("button", { name: "滤镜实验室" }).click();
+			await page.getByRole("button", { name: "Filter Lab" }).click();
 			const lab = page.getByTestId("jianying-filter-lab");
 			await expect(lab.getByText("高清黑白")).toBeVisible({ timeout: 30_000 });
 			await lab
-				.getByRole("searchbox", { name: "搜索剪映滤镜目录" })
+				.getByRole("searchbox", { name: "Search JianYing filter catalog" })
 				.fill(TITLE);
 			const applyButton = lab.getByRole("button", {
-				name: `应用 ${TITLE}`,
+				name: `Apply ${TITLE}`,
 				exact: true,
 			});
 			await expect(applyButton).toBeVisible();

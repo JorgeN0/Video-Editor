@@ -137,6 +137,6 @@ describe("video-object bridge arguments", () => {
 				videoObject: bach,
 				width: 360,
 			})
-		).toThrow("Bach 物体抠像运行时不完整");
+		).toThrow("Bach object cutout runtime is incomplete");
 	});
 });

@@ -202,6 +202,6 @@ describe("Jianying text runtime font resolver", () => {
 				fontAssetId: "../../font.ttf",
 				fallbackCandidates: [],
 			})
-		).rejects.toThrow("字体引用格式无效");
+		).rejects.toThrow("Invalid timeline font reference format");
 	});
 });

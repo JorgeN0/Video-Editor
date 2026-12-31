@@ -8,20 +8,20 @@ const RESULT: JianyingTextStyleLabListResult = {
 	count: 12,
 	styles: [],
 	categories: [
-		{ id: "popular", label: "热门", count: 7 },
-		{ id: "latest", label: "最新", count: 4 },
-		{ id: "purple", label: "紫色", count: 1 },
+		{ id: "popular", label: "Trending", count: 7 },
+		{ id: "latest", label: "Latest", count: 4 },
+		{ id: "purple", label: "Violet", count: 1 },
 	],
 	categoryGroups: [
 		{
 			id: "charts",
-			label: "榜单",
+			label: "Charts",
 			count: 11,
 			categoryIds: ["popular", "latest"],
 		},
 		{
 			id: "colors",
-			label: "颜色",
+			label: "Color",
 			count: 1,
 			categoryIds: ["purple"],
 		},
@@ -52,10 +52,10 @@ describe("TextLibraryNav", () => {
 	it("keeps the lab categories out of the rail until the lab is open", () => {
 		renderNav({ styleLabOpen: false });
 		expect(
-			screen.getByRole("button", { name: "花字实验室" })
+			screen.getByRole("button", { name: "Styled Text Lab" })
 		).toBeInTheDocument();
-		expect(screen.queryByRole("button", { name: /全部/ })).toBeNull();
-		expect(screen.queryByRole("button", { name: /热门/ })).toBeNull();
+		expect(screen.queryByRole("button", { name: /All/ })).toBeNull();
+		expect(screen.queryByRole("button", { name: /Trending/ })).toBeNull();
 	});
 
 	it("lists the extra styles shelf at the end of the rail", () => {
@@ -68,9 +68,9 @@ describe("TextLibraryNav", () => {
 		const { onSelectStyleLabView } = renderNav({
 			styleLabOpen: true,
 		});
-		const labEntry = screen.getByRole("button", { name: "花字实验室" });
+		const labEntry = screen.getByRole("button", { name: "Styled Text Lab" });
 		const category = screen.getByRole("button", {
-			name: "热门，7 个本地花字",
+			name: "Trending, local styled text: 7",
 		});
 		// The categories belong to the lab, so they must follow its rail entry
 		// rather than sitting beside the template groups above it.
@@ -83,12 +83,12 @@ describe("TextLibraryNav", () => {
 		expect(onSelectStyleLabView).toHaveBeenCalledWith("popular");
 
 		const purple = screen.getByRole("button", {
-			name: "紫色，1 个本地花字",
+			name: "Violet, local styled text: 1",
 		});
 		expect(
 			category.compareDocumentPosition(purple) &
 				Node.DOCUMENT_POSITION_FOLLOWING
 		).toBeTruthy();
-		expect(screen.queryByRole("button", { name: /榜单/ })).toBeNull();
+		expect(screen.queryByRole("button", { name: /Charts/ })).toBeNull();
 	});
 });

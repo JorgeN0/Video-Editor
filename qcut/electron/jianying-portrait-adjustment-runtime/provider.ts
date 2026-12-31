@@ -136,11 +136,15 @@ function parseDetectedFaces({
 	try {
 		parsed = JSON.parse(payload);
 	} catch {
-		throw new Error("剪映美颜美体人脸检测返回了无法解析的结果");
+		throw new Error(
+			"JianYing face retouch and body shaping face detection returned an unparseable result"
+		);
 	}
 	const faces = (parsed as { faces?: unknown })?.faces;
 	if (!Array.isArray(faces)) {
-		throw new Error("剪映美颜美体人脸检测结果缺少人脸列表");
+		throw new Error(
+			"The JianYing face retouch and body shaping face detection result is missing the face list"
+		);
 	}
 	return faces.map((value) => {
 		const face = value as Record<string, unknown>;
@@ -162,7 +166,9 @@ function parseDetectedFaces({
 				(entry) => typeof entry === "number" && Number.isFinite(entry)
 			)
 		) {
-			throw new Error("剪映美颜美体人脸检测结果格式无效");
+			throw new Error(
+				"Invalid JianYing face retouch and body shaping face detection result format"
+			);
 		}
 		const numberField = (key: string) =>
 			typeof face[key] === "number" && Number.isFinite(face[key])
@@ -525,7 +531,7 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 					source,
 					...(missingModels.length > 0
 						? {
-								message: `鼻部缺少 3D 拟合模型: ${missingModels.join(", ")}`,
+								message: `The nose is missing a 3D fitting model: ${missingModels.join(", ")}`,
 							}
 						: {}),
 				};
@@ -589,7 +595,8 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 			return {
 				...baseStatus,
 				state: "bridge-missing" as const,
-				message: "Offcut 剪映美颜美体本机宿主未安装或构建失败。",
+				message:
+					"Offcut's JianYing face retouch and body shaping host on this PC is not installed or failed to build.",
 				available: false,
 				offlineReady: false,
 			};
@@ -602,7 +609,8 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 			return {
 				...baseStatus,
 				state: "package-missing" as const,
-				message: "剪映美颜、美妆或美体效果包尚未缓存。",
+				message:
+					"The JianYing face retouch, makeup, or body shaping effect pack is not cached yet.",
 				available: false,
 				offlineReady: false,
 			};
@@ -627,11 +635,11 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 			...baseStatus,
 			state: "ready" as const,
 			message: offlineReady
-				? "剪映原版美颜、美妆与美体本机运行时已离线就绪。"
+				? "The original JianYing face retouch, makeup, and body shaping runtime on this PC is ready offline."
 				: fullyReady
-					? "剪映原版美颜、美妆与美体本机运行时已就绪。"
+					? "The original JianYing face retouch, makeup, and body shaping runtime on this PC is ready."
 					: (unavailableMessage ??
-						"剪映本机运行时已就绪，未缓存的控件已禁用。"),
+						"The local JianYing runtime is ready. Controls that are not cached are disabled."),
 			available: true,
 			offlineReady,
 		};
@@ -705,7 +713,9 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 		);
 		const missing = [...new Set(missingModels.flat())];
 		if (missing.length > 0) {
-			throw new Error(`鼻部缺少 3D 拟合模型: ${missing.join(", ")}`);
+			throw new Error(
+				`The nose is missing a 3D fitting model: ${missing.join(", ")}`
+			);
 		}
 		const activeGroups = activeJianyingPortraitGroups({ stages });
 		const frameworkDirectory = runtime.frameworkDirectory;
@@ -740,7 +750,9 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 		await retireInactiveSessions({ sessions, stages });
 		if (requestedFaceEntries.length > 0) {
 			if (!detectionSnapshot) {
-				throw new Error("逐脸美颜需要在当前画面重新识别人脸");
+				throw new Error(
+					"Per-face retouch requires detecting faces again in the current frame"
+				);
 			}
 			const detectedByBindingId = new Map(
 				detectionSnapshot.faces.map(
@@ -749,11 +761,15 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 			);
 			for (const entry of requestedFaceEntries) {
 				if (!entry.personBindingId) {
-					throw new Error("旧版逐脸设置需要重新识别并选择人物");
+					throw new Error(
+						"Legacy per-face settings require detecting faces again and selecting a person"
+					);
 				}
 				const detected = detectedByBindingId.get(entry.personBindingId);
 				if (!detected || detected.trackId !== entry.trackId) {
-					throw new Error("人物绑定已过期，请在当前画面重新识别人脸");
+					throw new Error(
+						"The person binding has expired. Detect faces again in the current frame"
+					);
 				}
 			}
 		}
@@ -835,7 +851,7 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 			const tool = stage.manualTool;
 			const strokes = stage.manualStrokes;
 			if (!tool || !strokes || strokes.length === 0) {
-				throw new Error("剪映手动美颜渲染计划无效");
+				throw new Error("Invalid JianYing manual face retouch render plan");
 			}
 			const cacheDirectory = manualRetouchCacheDirectory({ request, stage });
 			await mkdir(cacheDirectory, { recursive: true, mode: 0o700 });
@@ -874,7 +890,9 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 					point: stroke.points[0] ?? { x: -1, y: -1 },
 				});
 				if (!face) {
-					throw new Error("手动美颜笔画起点没有命中可跟踪人脸");
+					throw new Error(
+						"The start of the manual retouch stroke did not hit a trackable face"
+					);
 				}
 				const before = new Set(await readdir(cacheDirectory));
 				await session.process.stroke({
@@ -889,7 +907,9 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 					(fileName) => !before.has(fileName) && fileName.endsWith(".png")
 				);
 				if (!maskFile) {
-					throw new Error("剪映手动美颜没有生成原生 mask 缓存");
+					throw new Error(
+						"JianYing manual face retouch did not generate a native mask cache"
+					);
 				}
 				maskFilesByTrackId.set(face.trackId, maskFile);
 				await replayStroke({ strokeIndex: strokeIndex + 1 });
@@ -966,7 +986,9 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 						}
 					}
 					if (!referenceFaces || referenceFaces.length === 0) {
-						throw new Error("逐脸美颜缺少当前帧的人物映射，请重新识别人脸");
+						throw new Error(
+							"Per-face retouch is missing the person mapping for the current frame. Detect faces again"
+						);
 					}
 					const detectionPayload = await session.process.detect({
 						requestId: `${requestId}-${index}-track-map`,
@@ -980,12 +1002,14 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 				}
 				const trackIds = session.trackIds;
 				if (!trackIds) {
-					throw new Error(`剪映美颜美体未能建立 ${stage.id} 的人物映射`);
+					throw new Error(
+						`JianYing face retouch and body shaping could not build the person mapping for ${stage.id}`
+					);
 				}
 				for (const trackId of stage.targetFaceIds) {
 					if (!trackIds.has(trackId)) {
 						throw new Error(
-							`剪映美颜美体无法在 ${stage.id} 中绑定所选人物 ${trackId}`
+							`JianYing face retouch and body shaping could not bind the selected person ${trackId} in ${stage.id}`
 						);
 					}
 				}
@@ -1040,7 +1064,9 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 						minAttempts: stage.runtimePackage === "skin-gan" ? 2 : 1,
 					});
 					if (!(await outputIsUsable())) {
-						throw new Error("剪映美颜美体返回了空画面");
+						throw new Error(
+							"JianYing face retouch and body shaping returned an empty frame"
+						);
 					}
 				}
 				if (fittingIdentity) {
@@ -1070,7 +1096,9 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 			const outputPath = await renderStage({ index: 0, inputPath: paths[0] });
 			const output = new Uint8Array(await readFile(outputPath));
 			if (output.byteLength !== request.width * request.height * 4) {
-				throw new Error("剪映美颜美体返回了错误的像素数量");
+				throw new Error(
+					"JianYing face retouch and body shaping returned the wrong number of pixels"
+				);
 			}
 			trackingScope.lastTimestampSeconds = requestedTimestamp;
 			trackingScope.lastRenderedCacheKey = cacheKey;
@@ -1143,7 +1171,9 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 			request.frameNumber !== undefined &&
 			(!Number.isSafeInteger(request.frameNumber) || request.frameNumber < 0)
 		) {
-			throw new Error("剪映美颜美体检测帧号无效");
+			throw new Error(
+				"Invalid JianYing face retouch and body shaping detection frame number"
+			);
 		}
 		// Each effect package owns a separate tracker. Retire old sessions and keep
 		// this frame's geometry so every new package can map its ids before render.
@@ -1163,7 +1193,9 @@ export function createJianyingPortraitAdjustmentProvider(): JianyingPortraitAdju
 			({ runtimePackage }) => runtimePackage === "face"
 		)?.packagePath;
 		if (!hostPath || !modelDirectory || !frameworkDirectory || !packagePath) {
-			throw new Error("剪映美颜美体人脸检测不可用");
+			throw new Error(
+				"JianYing face retouch and body shaping face detection is unavailable"
+			);
 		}
 		if (!temporaryDirectoryPromise) {
 			temporaryDirectoryPromise = mkdtemp(

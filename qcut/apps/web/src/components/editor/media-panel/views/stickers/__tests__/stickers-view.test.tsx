@@ -22,11 +22,12 @@ const localCatalogMock = vi.hoisted(() => ({
 			categories: [
 				{
 					id: "popular",
-					label: "热门",
+					label: "Trending",
 					sourcePanel: "贴纸库 / 热门",
 					items: Array.from({ length: 4 }, (_, index) => ({
 						id: `reference-${index + 1}`,
-						displayName: index === 0 ? "手绘弯箭头" : `参考贴纸 ${index + 1}`,
+						displayName:
+							index === 0 ? "Hand-drawn curved arrow" : `参考贴纸 ${index + 1}`,
 						fileName: `reference-${index + 1}.png`,
 						filePath: `/tmp/reference-${index + 1}.png`,
 						mimeType: "image/png" as const,
@@ -54,7 +55,7 @@ const localCatalogMock = vi.hoisted(() => ({
 				categories: [
 					{
 						id: "trending",
-						label: "热门",
+						label: "Trending",
 						sourcePanel: "剪映贴纸面板",
 						items: [
 							{
@@ -170,7 +171,7 @@ describe("StickersView", () => {
 			"true"
 		);
 		expect(
-			screen.getByText(`${STICKER_CATEGORY_MINIMUM_SIZE} 个贴纸`)
+			screen.getByText(`${STICKER_CATEGORY_MINIMUM_SIZE} stickers`)
 		).toBeInTheDocument();
 		expect(
 			within(screen.getByTestId("sticker-category-grid")).getAllByTestId(
@@ -178,7 +179,7 @@ describe("StickersView", () => {
 			)
 		).toHaveLength(STICKER_CATEGORY_MINIMUM_SIZE);
 		expect(
-			screen.getAllByRole("img", { name: "热门·爆款推荐" }).length
+			screen.getAllByRole("img", { name: "Popular Trending pick Pill" }).length
 		).toBeGreaterThan(0);
 	});
 
@@ -187,11 +188,11 @@ describe("StickersView", () => {
 
 		const sidebar = screen.getByTestId("sticker-sidebar");
 		const libraryButton = within(sidebar).getByRole("button", {
-			name: "贴纸库",
+			name: "Sticker library",
 		});
 		expect(libraryButton).toHaveAttribute("aria-expanded", "true");
 		expect(
-			within(sidebar).getAllByRole("button", { name: "贴纸库" })
+			within(sidebar).getAllByRole("button", { name: "Sticker library" })
 		).toHaveLength(1);
 
 		fireEvent.click(libraryButton);
@@ -229,7 +230,7 @@ describe("StickersView", () => {
 
 		fireEvent.change(
 			screen.getByRole("textbox", {
-				name: "搜索贴纸 / Search stickers",
+				name: "Search stickers",
 			}),
 			{ target: { value: "奶茶" } }
 		);
@@ -237,35 +238,37 @@ describe("StickersView", () => {
 		const results = screen.getAllByTestId("sticker-item");
 		expect(results).toHaveLength(STICKER_CATEGORY_MINIMUM_SIZE);
 		expect(
-			screen.getByRole("img", { name: "奶茶鼠·开心" })
+			screen.getByRole("img", { name: "Milk Tea Mouse Happy" })
 		).toBeInTheDocument();
 		expect(
-			screen.getByRole("img", { name: "奶茶鼠·自拍" })
+			screen.getByRole("img", { name: "Milk Tea Mouse Selfie" })
 		).toBeInTheDocument();
 	});
 
 	it("switches between the library, store, recent, favorites, and sticker lab", () => {
 		render(<StickersView />);
 
-		fireEvent.click(screen.getByRole("button", { name: "商店" }));
+		fireEvent.click(screen.getByRole("button", { name: "Store" }));
 		expect(screen.getByTestId("sticker-storefront")).toBeInTheDocument();
 
-		fireEvent.click(screen.getByRole("button", { name: "最近" }));
+		fireEvent.click(screen.getByRole("button", { name: "Recent" }));
 		expect(screen.getByText("No recent stickers yet")).toBeInTheDocument();
 
-		fireEvent.click(screen.getByRole("button", { name: "收藏" }));
+		fireEvent.click(screen.getByRole("button", { name: "Favorites" }));
 		expect(screen.getByText("No favorite stickers")).toBeInTheDocument();
 
 		const sidebar = screen.getByTestId("sticker-sidebar");
 		expect(screen.getByTestId("sticker-reference-lab-entry")).toHaveTextContent(
-			"可导出本地成片 · 原素材及工程包禁止导出、禁止二次分发"
+			"Local video export allowed · Exporting or redistributing source media and project packages is prohibited"
 		);
-		fireEvent.click(within(sidebar).getByRole("button", { name: "原创" }));
+		fireEvent.click(within(sidebar).getByRole("button", { name: "Original" }));
 		expect(
 			screen.getByTestId("local-sticker-reference-panel")
 		).toBeInTheDocument();
 		expect(
-			screen.getByRole("button", { name: "添加手绘弯箭头到时间线" })
+			screen.getByRole("button", {
+				name: "Add Hand-drawn curved arrow to timeline",
+			})
 		).toBeInTheDocument();
 		expect(
 			screen.getByTestId("sticker-lab-category-public-popular")
@@ -273,7 +276,7 @@ describe("StickersView", () => {
 
 		// The reference slice is its own sidebar section named 贴纸实验室.
 		fireEvent.click(
-			within(sidebar).getByRole("button", { name: "贴纸实验室" })
+			within(sidebar).getByRole("button", { name: "Sticker Lab" })
 		);
 		expect(
 			screen.getByTestId("sticker-lab-category-private-trending")
@@ -288,7 +291,7 @@ describe("StickersView", () => {
 		render(<StickersView />);
 		const sidebar = screen.getByTestId("sticker-sidebar");
 		const labHeader = within(sidebar).getByRole("button", {
-			name: "贴纸实验室",
+			name: "Sticker Lab",
 		});
 
 		// First click enters the lab on the reference slice…
@@ -326,7 +329,9 @@ describe("StickersView", () => {
 				Node.DOCUMENT_POSITION_FOLLOWING
 		).toBeTruthy();
 
-		fireEvent.click(within(sidebar).getByRole("button", { name: "图形库" }));
+		fireEvent.click(
+			within(sidebar).getByRole("button", { name: "Shape library" })
+		);
 		expect(screen.getByTestId("sticker-shape-library")).toBeInTheDocument();
 		expect(
 			screen.getAllByTestId("sticker-shape-item").length
@@ -337,7 +342,7 @@ describe("StickersView", () => {
 		localCatalogMock.current.isAvailable = false;
 		render(<StickersView />);
 
-		fireEvent.click(screen.getByRole("button", { name: "图形库" }));
+		fireEvent.click(screen.getByRole("button", { name: "Shape library" }));
 		expect(screen.getByTestId("sticker-shape-library")).toBeInTheDocument();
 	});
 
@@ -345,8 +350,8 @@ describe("StickersView", () => {
 		localCatalogMock.current.isAvailable = false;
 		render(<StickersView />);
 
-		expect(screen.queryByRole("button", { name: "贴纸实验室" })).toBeNull();
-		expect(screen.queryByRole("button", { name: "原创" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Sticker Lab" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Original" })).toBeNull();
 	});
 
 	it("shows an empty Sticker Lab entry by default on desktop", () => {
@@ -357,18 +362,20 @@ describe("StickersView", () => {
 
 			const labEntry = screen.getByTestId("sticker-reference-lab-entry");
 			const labButton = within(labEntry).getByRole("button", {
-				name: "贴纸实验室",
+				name: "Sticker Lab",
 			});
-			expect(within(labEntry).getByText("暂无")).toBeInTheDocument();
+			expect(within(labEntry).getByText("None yet")).toBeInTheDocument();
 
 			fireEvent.click(labButton);
 			expect(
 				screen.getByTestId("local-sticker-reference-panel")
 			).toBeInTheDocument();
-			expect(screen.getByText("暂无实验贴纸")).toBeInTheDocument();
+			expect(screen.getByText("No experimental stickers")).toBeInTheDocument();
 			expect(
 				screen.getByTestId("sticker-lab-reference-policy")
-			).toHaveTextContent("原素材及工程包禁止导出、禁止二次分发");
+			).toHaveTextContent(
+				"Exporting or redistributing source media and project packages is prohibited"
+			);
 		} finally {
 			localCatalogMock.current.privateCatalogs = privateCatalogs;
 		}
@@ -377,26 +384,26 @@ describe("StickersView", () => {
 	it("surfaces a failed local reference upload as a retryable card error", async () => {
 		stickerSelectMocks.upload.mockResolvedValue(undefined);
 		render(<StickersView />);
-		fireEvent.click(screen.getByRole("button", { name: "原创" }));
+		fireEvent.click(screen.getByRole("button", { name: "Original" }));
 
 		const referenceButton = await screen.findByRole("button", {
-			name: "添加手绘弯箭头到时间线",
+			name: "Add Hand-drawn curved arrow to timeline",
 		});
 		await waitFor(() => expect(referenceButton).toBeEnabled());
 		fireEvent.click(referenceButton);
 
 		expect(
-			await screen.findByText("无法添加到时间线，请重试")
+			await screen.findByText("Could not add to the timeline. Please try again")
 		).toBeInTheDocument();
 		expect(stickerSelectMocks.upload).toHaveBeenCalledTimes(1);
 	});
 
 	it("forwards local reference policy metadata to the media upload", async () => {
 		render(<StickersView />);
-		fireEvent.click(screen.getByRole("button", { name: "贴纸实验室" }));
+		fireEvent.click(screen.getByRole("button", { name: "Sticker Lab" }));
 
 		const referenceButton = await screen.findByRole("button", {
-			name: "添加参照贴纸 甲到时间线",
+			name: "Add 参照贴纸 甲 to timeline",
 		});
 		await waitFor(() => expect(referenceButton).toBeEnabled());
 		fireEvent.click(referenceButton);

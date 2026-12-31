@@ -21,7 +21,8 @@ export function useJianyingTransitionRuntime() {
 			setState({
 				checking: false,
 				status: null,
-				error: "剪映本机转场仅在 Offcut 桌面版中可用。",
+				error:
+					"Local JianYing transitions are available only in Offcut desktop.",
 			});
 			return null;
 		}
@@ -33,7 +34,7 @@ export function useJianyingTransitionRuntime() {
 			const summary = count
 				? {
 						...status,
-						message: `Offcut 自研可用 ${count} 项 · ${status.message}`,
+						message: `Offcut's own available: ${count} · ${status.message}`,
 					}
 				: status;
 			setState({ checking: false, status: summary, error: "" });

@@ -172,19 +172,23 @@ describe("FiltersView", () => {
 	it("hosts the Jianying filter lab as its third mode", async () => {
 		render(<FiltersView />);
 
-		const labTab = screen.getByRole("button", { name: "滤镜实验室" });
+		const labTab = screen.getByRole("button", { name: "Filter Lab" });
 		fireEvent.click(labTab);
 		expect(labTab).toHaveAttribute("aria-pressed", "true");
 		// No electronAPI in this environment, so the lab renders its
 		// desktop-only notice — proof the lab itself is mounted here.
 		expect(
-			await screen.findByText("滤镜实验室仅在 Offcut 桌面版中可用")
+			await screen.findByText(
+				"Filter Lab is only available in the Offcut desktop app"
+			)
 		).toBeInTheDocument();
 		// The preset browser chrome steps aside while the lab is active.
 		expect(screen.queryByLabelText("Search filters")).not.toBeInTheDocument();
 		expect(screen.queryByTestId("filter-category-all")).not.toBeInTheDocument();
 
-		fireEvent.click(screen.getByRole("button", { name: "Filter library" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "Filter library", expanded: false })
+		);
 		expect(screen.getByLabelText("Search filters")).toBeInTheDocument();
 	});
 
@@ -199,7 +203,7 @@ describe("FiltersView", () => {
 			name: "Favorites",
 		});
 		const labButton = within(sidebar).getByRole("button", {
-			name: "滤镜实验室",
+			name: "Filter Lab",
 		});
 
 		expect(libraryButton).toHaveAttribute("aria-expanded", "true");
@@ -227,14 +231,14 @@ describe("FiltersView", () => {
 			"jianying-filter-lab-categories"
 		);
 		const libraryGroup = within(labCategories).getByRole("button", {
-			name: "滤镜库",
+			name: "Filter library",
 		});
 		expect(libraryGroup).toHaveAttribute("aria-expanded", "true");
 
 		fireEvent.click(libraryGroup);
 		expect(libraryGroup).toHaveAttribute("aria-expanded", "false");
 		expect(
-			within(labCategories).queryByRole("tablist", { name: "滤镜库" })
+			within(labCategories).queryByRole("tablist", { name: "Filter library" })
 		).not.toBeInTheDocument();
 
 		fireEvent.click(labButton);
@@ -312,7 +316,7 @@ describe("FiltersView", () => {
 		render(<FiltersView />);
 
 		// Only the sidebar entry shows 夏日 before the category is active.
-		expect(screen.getAllByText("夏日")).toHaveLength(1);
+		expect(screen.getAllByText("Summer")).toHaveLength(1);
 
 		fireEvent.click(screen.getByTestId("filter-category-summer"));
 
@@ -321,7 +325,7 @@ describe("FiltersView", () => {
 			"true"
 		);
 		// Sidebar entry plus the results header now show the category label.
-		expect(screen.getAllByText("夏日")).toHaveLength(2);
+		expect(screen.getAllByText("Summer")).toHaveLength(2);
 		expect(screen.getByTestId("filter-card-sunlight")).toBeInTheDocument();
 		expect(screen.getByTestId("filter-card-coastal")).toBeInTheDocument();
 		expect(screen.queryByTestId("filter-card-clean")).not.toBeInTheDocument();

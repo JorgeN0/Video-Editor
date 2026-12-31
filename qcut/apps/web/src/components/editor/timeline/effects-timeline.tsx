@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { useMemo, useState } from "react";
 import { getTimelineElementDuration } from "@/lib/timeline";
 import { useEffectsStore } from "@/stores/ai/effects-store";
@@ -32,6 +33,7 @@ export function EffectsTimeline({
 }: EffectsTimelineProps) {
 	const activeEffects = useEffectsStore((state) => state.activeEffects);
 	const [hoveredEffectName, setHoveredEffectName] = useState<string>();
+	const showName = usePresetName();
 	const visibleElements = useMemo(
 		() =>
 			tracks.flatMap((track) =>
@@ -66,7 +68,7 @@ export function EffectsTimeline({
 							}}
 							onMouseEnter={() => setHoveredEffectName(effect.name)}
 							onMouseLeave={() => setHoveredEffectName(undefined)}
-							title={`${effect.name} effect`}
+							title={`${showName(effect.name)} effect`}
 							data-testid="timeline-effect-bar"
 						/>,
 					];
@@ -75,7 +77,7 @@ export function EffectsTimeline({
 
 			{hoveredEffectName ? (
 				<div className="absolute right-2 top-0 text-xs text-muted-foreground">
-					{hoveredEffectName}
+					{showName(hoveredEffectName)}
 				</div>
 			) : null}
 		</div>

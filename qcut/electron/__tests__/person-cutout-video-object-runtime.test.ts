@@ -68,7 +68,7 @@ describe("legacy host video-object graph sizing", () => {
 	it("rejects invalid source dimensions", () => {
 		expect(() =>
 			calculateVideoObjectGraphSize({ height: 0, width: 1920 })
-		).toThrow("视频尺寸无效");
+		).toThrow("Invalid video dimensions");
 	});
 
 	it("keeps capability failures stable across output resolutions", () => {

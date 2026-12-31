@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<g transform="rotate(5 256 256)"><path d="M 99 82 H 412 V 374 L 346 440 H 99 Z" fill="#fffbe6" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 99 82 H 412 V 374 L 346 440 H 99 Z" fill="#fffbe6" stroke="#26233a" stroke-width="10" stroke-linejoin="round"/><path d="M 346 440 V 374 H 412" fill="#f4d35e" stroke="#26233a" stroke-width="8"/><text x="256" y="253" text-anchor="middle" dominant-baseline="middle" fill="#26233a" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">打工日常</text></g>
+		<g transform="rotate(5 256 256)"><path d="M 99 82 H 412 V 374 L 346 440 H 99 Z" fill="#fffbe6" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 99 82 H 412 V 374 L 346 440 H 99 Z" fill="#fffbe6" stroke="#26233a" stroke-width="10" stroke-linejoin="round"/><path d="M 346 440 V 374 H 412" fill="#f4d35e" stroke="#26233a" stroke-width="8"/><text x="256" y="253" text-anchor="middle" dominant-baseline="middle" fill="#26233a" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="53" font-weight="900">Work life</text></g>
 		<g transform="translate(372 82) rotate(7)">
 			<rect x="-43" y="-31" width="86" height="62" rx="13" fill="#f4d35e" stroke="white" stroke-width="12"/>
 			<path d="M -10 -17 L 21 0 L -10 17 Z" fill="white"/>

@@ -41,23 +41,23 @@ describe("torch engine output parsing", () => {
 
 	it("rejects output without a valid JSON result", () => {
 		expect(() => parseTorchDetectorOutput({ stdout: "nothing" })).toThrow(
-			"没有返回 JSON"
+			"did not return a JSON"
 		);
 		expect(() =>
 			parseTorchDetectorOutput({
 				stdout: '{"engine":"torch","cut_frames":[-1],"frame_count":3}',
 			})
-		).toThrow("无效的切点");
+		).toThrow("invalid cut points");
 		expect(() =>
 			parseTorchDetectorOutput({
 				stdout: '{"engine":"bridge","cut_frames":[],"frame_count":3}',
 			})
-		).toThrow("无效的切点");
+		).toThrow("invalid cut points");
 		expect(() =>
 			parseTorchDetectorOutput({
 				stdout: '{"engine":"torch","cut_frames":[],"frame_count":-2}',
 			})
-		).toThrow("无效的帧数");
+		).toThrow("invalid frame count");
 	});
 
 	it("maps progress lines to a 0–1 fraction and a status", () => {
@@ -65,7 +65,7 @@ describe("torch engine output parsing", () => {
 			parseTorchProgressLine({ line: "[progress] decoded 288 frames" })
 		).toEqual({
 			fraction: 0.15,
-			status: "已解码 288 帧",
+			status: "Decoded 288 frames",
 		});
 		expect(
 			parseTorchProgressLine({ line: "[progress] loading models" })?.fraction
@@ -74,13 +74,13 @@ describe("torch engine output parsing", () => {
 			parseTorchProgressLine({ line: "[progress] features 64/128" })
 		).toEqual({
 			fraction: 0.5,
-			status: "已提取特征 64/128 帧",
+			status: "Extracted features for 64/128 frames",
 		});
 		expect(
 			parseTorchProgressLine({ line: "[progress] windows 281/281" })
 		).toEqual({
 			fraction: 1,
-			status: "已评估 281/281 个窗口",
+			status: "Evaluated 281/281 windows",
 		});
 		expect(parseTorchProgressLine({ line: "UserWarning: ..." })).toBeNull();
 	});

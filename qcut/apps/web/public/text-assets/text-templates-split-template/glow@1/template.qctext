@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9906,
-			"checksumSha256": "9bf6bc35c8f537f3d0e93b0111212075335f265c026fb68da6eade79b0a44a12",
+			"byteSize": 10112,
+			"checksumSha256": "21e74f3b38f53fdf539b247ac182701b0adf57ce5d118fa39992bf4ae6d9f47d",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/glow@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6190,
-			"checksumSha256": "587b86f22f9c1881a0bfd58f8187698e7d11b838fbfe11b457b38e1d70161686",
+			"byteSize": 6262,
+			"checksumSha256": "e97453cfba7bbc45018f8aa5148608032080d4df01d160041e66cccb46ebfd37",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,34 +50,35 @@
 		},
 		"definition": {
 			"id": "split-template-glow",
-			"name": "分屏模板发光",
+			"name": "Split screen templatesGlow",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "glow",
-			"content": "方案 B",
+			"content": "Option B",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"glow",
+				"Glow",
 				"发光",
 				"霓虹",
 				"夜景",
 				"neon",
 				"split-template-glow",
-				"分屏模板发光",
+				"Split screen templatesGlow",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-split-template-glow",
 				"packageId": "text-templates-split-template",
@@ -105,8 +106,8 @@
 		"template": {
 			"id": "split-template-glow",
 			"type": "text",
-			"name": "分屏模板发光",
-			"content": "方案 B",
+			"name": "Split screen templatesGlow",
+			"content": "Option B",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#eff6ff",
@@ -150,28 +151,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-glow",
-			"name": "分屏模板发光 pack",
+			"name": "Split screen templatesGlow pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-glow",
 					"type": "text",
-					"name": "分屏模板发光 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesGlow Left Label",
+					"content": "Before",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#eff6ff",
@@ -216,8 +217,8 @@
 				{
 					"id": "split-template-glow",
 					"type": "text",
-					"name": "分屏模板发光 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesGlow Right Label",
+					"content": "After",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#f43f5e",
@@ -262,7 +263,7 @@
 				{
 					"id": "split-template-glow",
 					"type": "text",
-					"name": "分屏模板发光 Center Divider",
+					"name": "Split screen templatesGlow Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",

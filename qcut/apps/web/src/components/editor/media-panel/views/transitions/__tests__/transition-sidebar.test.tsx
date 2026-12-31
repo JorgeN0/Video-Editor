@@ -14,13 +14,15 @@ describe("TransitionSidebar", () => {
 			/>
 		);
 
-		const effectsToggle = screen.getByRole("button", { name: "转场效果" });
-		const labButton = screen.getByRole("button", { name: "转场实验室" });
+		const effectsToggle = screen.getByRole("button", { name: "Transitions" });
+		const labButton = screen.getByRole("button", { name: "Transition Lab" });
 		const labCategories = screen.getByTestId("transition-lab-categories");
 		expect(effectsToggle).toHaveAttribute("aria-expanded", "false");
 		expect(labButton).toHaveAttribute("aria-expanded", "true");
 		expect(
-			within(labCategories).getByRole("button", { name: /运镜\s+40 个转场/ })
+			within(labCategories).getByRole("button", {
+				name: /Camera moves, transitions: 40/,
+			})
 		).toHaveAttribute("aria-pressed", "true");
 
 		fireEvent.click(labButton);
@@ -41,7 +43,7 @@ describe("TransitionSidebar", () => {
 			/>
 		);
 
-		fireEvent.click(screen.getByRole("button", { name: "模糊" }));
+		fireEvent.click(screen.getByRole("button", { name: "Blur" }));
 
 		expect(onSelect).toHaveBeenCalledWith({ category: "blur" });
 	});
@@ -58,7 +60,9 @@ describe("TransitionSidebar", () => {
 			/>
 		);
 
-		fireEvent.click(screen.getByRole("button", { name: /幻灯片\s+40 个转场/ }));
+		fireEvent.click(
+			screen.getByRole("button", { name: /Slideshow, transitions: 40/ })
+		);
 
 		expect(onSelectLabGroup).toHaveBeenCalledWith({ group: "slideshow" });
 	});

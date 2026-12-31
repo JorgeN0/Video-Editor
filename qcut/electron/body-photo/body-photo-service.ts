@@ -291,7 +291,8 @@ export function createBodyPhotoLabService({
 			return {
 				available: true,
 				provider: BODY_PHOTO_PROVIDER,
-				message: "CPU 照片引擎和本地模型校验通过；21 项美体及局部编辑可用。",
+				message:
+					"CPU photo engine and local model verified. 21 body shaping adjustments and local editing are available.",
 				runtimeConfigured: true,
 				windowOpen: Boolean(window && !window.isDestroyed()),
 				sourceManifestSha256: sources.manifestSha256,

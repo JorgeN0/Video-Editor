@@ -46,7 +46,7 @@ describe("comparison image preparation", () => {
 			readComparisonImage({
 				file: new File(["image"], "test.png", { type: "image/png" }),
 			})
-		).rejects.toThrow("不透明");
+		).rejects.toThrow("opaque image");
 		expect(close).toHaveBeenCalledTimes(2);
 	});
 	it("rejects unsupported types before decoding", async () => {

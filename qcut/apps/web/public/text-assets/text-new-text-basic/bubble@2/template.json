@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-bubble",
-		"name": "基础文本气泡",
+		"name": "Basic textBubble",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "bubble",
@@ -23,18 +23,18 @@
 		"stylePresetId": "pink-neon",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"bubble",
+			"Bubble",
 			"气泡",
 			"圆润",
 			"可爱",
 			"basic-bubble",
-			"基础文本气泡",
+			"Basic textBubble",
 			"new-text"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-new-text-basic-bubble",
 			"packageId": "text-new-text-basic",
@@ -46,7 +46,7 @@
 		"catalogVisible": true,
 		"overrides": {
 			"fontSize": 66,
-			"color": "#111827",
+			"color": "#ffffff",
 			"fontWeight": "bold",
 			"strokeColor": "#ffffff",
 			"strokeWidth": 6,
@@ -66,11 +66,11 @@
 	"template": {
 		"id": "basic-bubble",
 		"type": "text",
-		"name": "基础文本气泡",
+		"name": "Basic textBubble",
 		"content": "Default text",
 		"fontSize": 66,
 		"fontFamily": "Arial",
-		"color": "#111827",
+		"color": "#ffffff",
 		"backgroundColor": "transparent",
 		"textAlign": "center",
 		"fontWeight": "bold",

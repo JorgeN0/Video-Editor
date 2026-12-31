@@ -162,7 +162,7 @@ export function createPortraitPreset({
 		id: `portrait-preset-${generateUUID()}`,
 		name:
 			name?.trim() ||
-			`${scope === "face" ? "美颜" : "美体"}预设 ${new Date(createdAt).toLocaleString()}`,
+			`${scope === "face" ? "Face retouch" : "Body shaping"} preset ${new Date(createdAt).toLocaleString()}`,
 		scope,
 		createdAt,
 		...(scope === "face" && adjustments.skinToneResourceId !== undefined
@@ -343,24 +343,24 @@ export function parsePortraitPresetExport({
 	value: unknown;
 }): SavedPortraitPreset[] {
 	if (typeof value !== "object" || value === null) {
-		throw new Error("预设文件格式无效");
+		throw new Error("Invalid preset file format");
 	}
 	const candidate = value as Partial<PortraitPresetExport>;
 	if (candidate.kind !== "qcut-portrait-presets") {
-		throw new Error("这不是 Offcut 美颜预设文件");
+		throw new Error("This is not an Offcut face retouch preset file");
 	}
 	if (candidate.version !== PORTRAIT_PRESET_EXPORT_VERSION) {
-		throw new Error("预设文件版本不受支持");
+		throw new Error("Unsupported preset file version");
 	}
 	if (!Array.isArray(candidate.presets)) {
-		throw new Error("预设文件缺少预设列表");
+		throw new Error("The preset file is missing the preset list");
 	}
 	const imported = candidate.presets
 		.map((entry) => parsePortraitPreset({ value: entry }))
 		.filter((preset): preset is SavedPortraitPreset => preset !== null)
 		.map((preset) => ({ ...preset, id: `portrait-preset-${generateUUID()}` }));
 	if (imported.length === 0) {
-		throw new Error("预设文件里没有可用的预设");
+		throw new Error("The preset file has no usable presets");
 	}
 	return imported;
 }

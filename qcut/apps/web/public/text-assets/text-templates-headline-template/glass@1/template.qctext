@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9628,
-			"checksumSha256": "c5bddb6c0993ecbe715a82486952aaeb5c7a615bb58610ea77fe580b2843148e",
+			"byteSize": 10564,
+			"checksumSha256": "2341cb46b224b8b85a1ad880e1a9dd8d0ce23fcdd898871635349c9d65e82a6f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-headline-template/glass@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6417,
-			"checksumSha256": "67c2da9771410331891924593a85394a0349a001186097add7f42010eba258da",
+			"byteSize": 6472,
+			"checksumSha256": "d0a8cc79d3aaa335d87df88fd637ffa70a6afab5b91ee8445e43b300a71b47b9",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "headline-template-glass",
-			"name": "标题模板玻璃",
+			"name": "Title templatesGlass",
 			"category": "headline-template",
 			"groupId": "templates",
 			"variantId": "glass",
-			"content": "三段式标题",
+			"content": "Three-part title",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"headline-template",
-				"标题模板",
-				"标题",
-				"三段式标题",
-				"核心观点",
-				"爆点标题",
-				"结论先说",
+				"Title templates",
+				"Title",
+				"Three-part title",
+				"Core idea",
+				"Viral title",
+				"Conclusion first",
 				"headline",
+				"标题模板",
 				"结构",
 				"开头",
 				"glass",
+				"Glass",
 				"玻璃",
 				"透明",
 				"冰感",
 				"headline-template-glass",
-				"标题模板玻璃",
+				"Title templatesGlass",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-headline-template-glass",
 				"packageId": "text-templates-headline-template",
@@ -100,8 +101,8 @@
 		"template": {
 			"id": "headline-template-glass",
 			"type": "text",
-			"name": "标题模板玻璃",
-			"content": "三段式标题",
+			"name": "Title templatesGlass",
+			"content": "Three-part title",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#e2e8f0",
@@ -145,34 +146,34 @@
 		},
 		"templatePack": {
 			"id": "pack-headline-template-glass",
-			"name": "标题模板玻璃 pack",
+			"name": "Title templatesGlass pack",
 			"category": "headline-template",
 			"copySlots": [
 				{
-					"defaultContent": "本期重点",
+					"defaultContent": "Key points today",
 					"elementIndex": 0,
 					"id": "kicker",
-					"label": "眉标题"
+					"label": "Eyebrow heading"
 				},
 				{
-					"defaultContent": "三段式标题",
+					"defaultContent": "Three-part title",
 					"elementIndex": 1,
 					"id": "headline",
-					"label": "主标题"
+					"label": "Main title"
 				},
 				{
-					"defaultContent": "三句话讲清楚",
+					"defaultContent": "Explained in three lines",
 					"elementIndex": 2,
 					"id": "subhead",
-					"label": "副标题"
+					"label": "Subtitle"
 				}
 			],
 			"elements": [
 				{
 					"id": "headline-template-glass",
 					"type": "text",
-					"name": "标题模板玻璃 Kicker",
-					"content": "本期重点",
+					"name": "Title templatesGlass Kicker",
+					"content": "Key points today",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "#020617",
@@ -217,8 +218,8 @@
 				{
 					"id": "headline-template-glass",
 					"type": "text",
-					"name": "标题模板玻璃 Headline",
-					"content": "三段式标题",
+					"name": "Title templatesGlass Headline",
+					"content": "Three-part title",
 					"fontSize": 70,
 					"fontFamily": "Arial",
 					"color": "#e2e8f0",
@@ -263,8 +264,8 @@
 				{
 					"id": "headline-template-glass",
 					"type": "text",
-					"name": "标题模板玻璃 Subhead",
-					"content": "三句话讲清楚",
+					"name": "Title templatesGlass Subhead",
+					"content": "Explained in three lines",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#e2e8f0",

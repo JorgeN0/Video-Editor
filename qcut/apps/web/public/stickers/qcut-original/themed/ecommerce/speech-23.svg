@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#fff4cc" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#fff4cc" stroke="#4d2d18" stroke-width="11" stroke-linejoin="round"/><text x="256" y="236" text-anchor="middle" dominant-baseline="middle" fill="#4d2d18" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">最后一波</text>
+		<path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#fff4cc" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#fff4cc" stroke="#4d2d18" stroke-width="11" stroke-linejoin="round"/><text x="256" y="236" text-anchor="middle" dominant-baseline="middle" fill="#4d2d18" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="66" font-weight="900">Last call</text>
 		<path d="M 354 64 H 444 L 431 151 H 368 Z" fill="#ffb703" stroke="white" stroke-width="12" stroke-linejoin="round"/>
 			<path d="M 378 65 Q 399 28 420 65" fill="none" stroke="#4d2d18" stroke-width="8"/>
 		<g fill="#fb5607" stroke="white" stroke-width="7" stroke-linejoin="round">

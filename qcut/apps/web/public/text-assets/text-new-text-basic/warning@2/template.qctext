@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 24382,
-			"checksumSha256": "dd3faab8732f8a4a12e1a324aaf9ef2ec3addc47cb81570bf0eedc53083fede5",
+			"byteSize": 21708,
+			"checksumSha256": "fc6a3da7b7f91c664fca2408abe09971c30808d081a9207df22aa5afbc01ac2f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/warning@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2413,
-			"checksumSha256": "d225c6f73b43ea868f2d9abaf8c438ce3c94184dc80ed750bed09517aa5404fc",
+			"byteSize": 2399,
+			"checksumSha256": "d0cb4f15034e70596bfaca8c04328ec1e73f8a7a880e89df4eb8f03b819498cc",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,7 +44,7 @@
 		},
 		"definition": {
 			"id": "basic-warning",
-			"name": "基础文本警示",
+			"name": "Basic textWarning",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "warning",
@@ -52,18 +52,18 @@
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"warning",
+				"Warning",
 				"警示",
 				"醒目",
 				"黄色",
 				"basic-warning",
-				"基础文本警示",
+				"Basic textWarning",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-warning",
 				"packageId": "text-new-text-basic",
@@ -96,7 +96,7 @@
 		"template": {
 			"id": "basic-warning",
 			"type": "text",
-			"name": "基础文本警示",
+			"name": "Basic textWarning",
 			"content": "Default text",
 			"fontSize": 68,
 			"fontFamily": "Arial",

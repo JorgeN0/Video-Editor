@@ -7,7 +7,7 @@ interface JianyingEffectRuntimeViewState {
 	error: string;
 }
 
-const DESKTOP_ONLY_MESSAGE = "特效实验室仅在 Offcut 桌面版中可用。";
+const DESKTOP_ONLY_MESSAGE = "Effects Lab is available only in Offcut desktop.";
 
 export function useJianyingEffectRuntime({
 	enabled = true,

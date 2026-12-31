@@ -1,21 +1,36 @@
 import type { JianyingTextStyleCategoryId } from "./jianying-text-style-lab-contract.js";
 
 export const JIANYING_FLOWER_CATEGORIES = [
-	{ id: "popular", label: "热门", sourceId: "10721", groupId: "charts" },
-	{ id: "latest", label: "最新", sourceId: "11754", groupId: "charts" },
-	{ id: "summer", label: "夏日", sourceId: "5914419", groupId: "styles" },
-	{ id: "variety", label: "综艺感", sourceId: "5914008", groupId: "styles" },
-	{ id: "guofeng", label: "国风", sourceId: "5913894", groupId: "styles" },
-	{ id: "glow", label: "发光", sourceId: "10729", groupId: "effects" },
-	{ id: "gradient", label: "渐变", sourceId: "10728", groupId: "effects" },
-	{ id: "texture", label: "纹理", sourceId: "5914009", groupId: "effects" },
-	{ id: "red", label: "红色", sourceId: "10723", groupId: "colors" },
-	{ id: "yellow", label: "黄色", sourceId: "10727", groupId: "colors" },
-	{ id: "black-white", label: "黑白", sourceId: "10726", groupId: "colors" },
-	{ id: "blue", label: "蓝色", sourceId: "10725", groupId: "colors" },
-	{ id: "pink", label: "粉色", sourceId: "10724", groupId: "colors" },
-	{ id: "green", label: "绿色", sourceId: "10722", groupId: "colors" },
-	{ id: "purple", label: "紫色", sourceId: "11886", groupId: "colors" },
+	{ id: "popular", label: "Trending", sourceId: "10721", groupId: "charts" },
+	{ id: "latest", label: "Latest", sourceId: "11754", groupId: "charts" },
+	{ id: "summer", label: "Summer", sourceId: "5914419", groupId: "styles" },
+	{
+		id: "variety",
+		label: "Variety show",
+		sourceId: "5914008",
+		groupId: "styles",
+	},
+	{
+		id: "guofeng",
+		label: "Chinese style",
+		sourceId: "5913894",
+		groupId: "styles",
+	},
+	{ id: "glow", label: "Glow", sourceId: "10729", groupId: "effects" },
+	{ id: "gradient", label: "Gradient", sourceId: "10728", groupId: "effects" },
+	{ id: "texture", label: "Texture", sourceId: "5914009", groupId: "effects" },
+	{ id: "red", label: "Red", sourceId: "10723", groupId: "colors" },
+	{ id: "yellow", label: "Yellow", sourceId: "10727", groupId: "colors" },
+	{
+		id: "black-white",
+		label: "Black & White",
+		sourceId: "10726",
+		groupId: "colors",
+	},
+	{ id: "blue", label: "Blue", sourceId: "10725", groupId: "colors" },
+	{ id: "pink", label: "Pink", sourceId: "10724", groupId: "colors" },
+	{ id: "green", label: "Green", sourceId: "10722", groupId: "colors" },
+	{ id: "purple", label: "Violet", sourceId: "11886", groupId: "colors" },
 ] as const satisfies readonly {
 	id: JianyingTextStyleCategoryId;
 	label: string;
@@ -24,10 +39,10 @@ export const JIANYING_FLOWER_CATEGORIES = [
 }[];
 
 export const JIANYING_FLOWER_CATEGORY_GROUPS = [
-	{ id: "charts", label: "榜单" },
-	{ id: "styles", label: "风格" },
-	{ id: "effects", label: "效果" },
-	{ id: "colors", label: "颜色" },
+	{ id: "charts", label: "Charts" },
+	{ id: "styles", label: "Style" },
+	{ id: "effects", label: "Effects" },
+	{ id: "colors", label: "Color" },
 ] as const;
 
 export interface JianyingFlowerCategoryDefinition {
@@ -88,7 +103,7 @@ function parsePanelCategories({ value }: { value: string | null }) {
 			const label =
 				typeof rawLabel === "string" && rawLabel.trim()
 					? rawLabel.trim()
-					: `分类 ${sourceId}`;
+					: `Category ${sourceId}`;
 			const children = record.sub_categories ?? record.children;
 			if (Array.isArray(children) && children.length > 0) {
 				categories.push({
@@ -140,14 +155,14 @@ function buildCategoryGroups({
 		...JIANYING_FLOWER_CATEGORY_GROUPS.map(
 			({ id, label }) => [id, label] as const
 		),
-		["other", "其他"],
+		["other", "Other"],
 	]);
 	const groupIds = [...new Set(categories.map(({ groupId }) => groupId))];
 	return groupIds.map(
 		(id, order) =>
 			({
 				id,
-				label: panelLabels.get(id) ?? fallbackLabels.get(id) ?? "其他",
+				label: panelLabels.get(id) ?? fallbackLabels.get(id) ?? "Other",
 				categoryIds: categories
 					.filter(({ groupId }) => groupId === id)
 					.map(({ id: categoryId }) => categoryId),
@@ -190,7 +205,7 @@ export function resolveJianyingFlowerTaxonomy({
 		return {
 			id: internalCategoryId({ sourceId }),
 			sourceId,
-			label: panelCategory?.label ?? fallback?.label ?? `分类 ${sourceId}`,
+			label: panelCategory?.label ?? fallback?.label ?? `Category ${sourceId}`,
 			groupId: panelCategory?.parentSourceId
 				? `panel-${panelCategory.parentSourceId}`
 				: (fallback?.groupId ?? "other"),

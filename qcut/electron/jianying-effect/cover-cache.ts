@@ -41,7 +41,7 @@ async function loadCover({
 }): Promise<JianyingEffectCoverResult> {
 	const item = await findJianyingEffectCatalogItem({ effectId });
 	if (!item || item.coverUrl.length === 0) {
-		throw new Error(`该特效没有封面：${effectId}`);
+		throw new Error(`This effect has no cover: ${effectId}`);
 	}
 
 	const directory = coverCacheDirectory();
@@ -54,7 +54,7 @@ async function loadCover({
 
 	const cached = await readFile(dataPath).catch(() => null);
 	if (!cached) {
-		throw new Error(`该特效没有本机封面：${effectId}`);
+		throw new Error(`This effect has no local cover: ${effectId}`);
 	}
 	const type = await readFile(typePath, "utf8").catch(() => "image/gif");
 	return {

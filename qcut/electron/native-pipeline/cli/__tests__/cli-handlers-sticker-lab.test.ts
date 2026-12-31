@@ -32,7 +32,7 @@ function discovery(): LocalStickerLabDiscovery {
 				categories: [
 					{
 						id: "100",
-						label: "热门",
+						label: "Trending",
 						sourcePanel: "贴纸 > 热门",
 						items: [
 							{
@@ -58,7 +58,7 @@ function discovery(): LocalStickerLabDiscovery {
 							},
 							{
 								id: "17002",
-								displayName: "收到",
+								displayName: "Got it",
 								fileName: "17002.png",
 								mimeType: "image/png",
 								sourceKind: "static-image",
@@ -369,7 +369,7 @@ describe("sticker-lab CLI handlers", () => {
 		const result = await handleStickerLabCategories(
 			{
 				...baseOptions({ command: "sticker-lab-categories" }),
-				category: "热门",
+				category: "Trending",
 			},
 			dependencies()
 		);
@@ -407,7 +407,7 @@ describe("sticker-lab CLI handlers", () => {
 			results: [
 				{
 					id: "17002",
-					categoryLabel: "热门",
+					categoryLabel: "Trending",
 					asset: {
 						kind: "local-reference",
 						stickerId: "17002",

@@ -15,34 +15,35 @@
 	},
 	"definition": {
 		"id": "quote-template-ink",
-		"name": "引用模板水墨",
+		"name": "Quote templatesInk wash",
 		"category": "quote-template",
 		"groupId": "templates",
 		"variantId": "ink",
-		"content": "一句话总结",
+		"content": "One-line summary",
 		"stylePresetId": "editorial",
 		"keywords": [
 			"quote-template",
-			"引用模板",
-			"引用",
-			"金句摘录",
-			"用户原话",
-			"一句话总结",
-			"观点引用",
+			"Quote templates",
+			"Quote",
+			"Memorable quote",
+			"In the user's words",
+			"One-line summary",
+			"Quoted opinion",
 			"quote",
+			"引用模板",
 			"金句",
 			"摘录",
 			"ink",
+			"Ink wash",
 			"水墨",
 			"国风",
 			"书法",
 			"brush",
 			"quote-template-ink",
-			"引用模板水墨",
+			"Quote templatesInk wash",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-quote-template-ink",
 			"packageId": "text-templates-quote-template",
@@ -72,8 +73,8 @@
 	"template": {
 		"id": "quote-template-ink",
 		"type": "text",
-		"name": "引用模板水墨",
-		"content": "一句话总结",
+		"name": "Quote templatesInk wash",
+		"content": "One-line summary",
 		"fontSize": 76,
 		"fontFamily": "serif",
 		"color": "#431407",
@@ -117,27 +118,27 @@
 	},
 	"templatePack": {
 		"id": "pack-quote-template-ink",
-		"name": "引用模板水墨 pack",
+		"name": "Quote templatesInk wash pack",
 		"category": "quote-template",
 		"copySlots": [
 			{
-				"defaultContent": "一句话总结",
+				"defaultContent": "One-line summary",
 				"elementIndex": 1,
 				"id": "quote",
-				"label": "引用正文"
+				"label": "Quote text"
 			},
 			{
-				"defaultContent": "— 观点摘录",
+				"defaultContent": "— Key quotes",
 				"elementIndex": 2,
 				"id": "attribution",
-				"label": "出处"
+				"label": "Source"
 			}
 		],
 		"elements": [
 			{
 				"id": "quote-template-ink",
 				"type": "text",
-				"name": "引用模板水墨 Quote Mark",
+				"name": "Quote templatesInk wash Quote Mark",
 				"content": "“",
 				"fontSize": 92,
 				"fontFamily": "serif",
@@ -183,8 +184,8 @@
 			{
 				"id": "quote-template-ink",
 				"type": "text",
-				"name": "引用模板水墨 Quote",
-				"content": "一句话总结",
+				"name": "Quote templatesInk wash Quote",
+				"content": "One-line summary",
 				"fontSize": 68,
 				"fontFamily": "serif",
 				"color": "#431407",
@@ -229,8 +230,8 @@
 			{
 				"id": "quote-template-ink",
 				"type": "text",
-				"name": "引用模板水墨 Attribution",
-				"content": "— 观点摘录",
+				"name": "Quote templatesInk wash Attribution",
+				"content": "— Key quotes",
 				"fontSize": 28,
 				"fontFamily": "serif",
 				"color": "rgba(255,255,255,0.82)",

@@ -88,7 +88,10 @@ async function renderJianyingTextPreviewLayers({
 }): Promise<TextRasterLayerInput[]> {
 	if (requests.length === 0) return [];
 	const api = window.electronAPI?.jianyingTextRuntime;
-	if (!api) throw new Error("剪映原版动态花字渲染服务不可用");
+	if (!api)
+		throw new Error(
+			"The original JianYing animated styled text rendering service is unavailable"
+		);
 	return Promise.all(
 		requests.map(async (entry) => {
 			const result = validateJianyingTextRenderResult({

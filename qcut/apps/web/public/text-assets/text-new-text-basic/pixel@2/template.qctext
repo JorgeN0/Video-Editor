@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 17128,
-			"checksumSha256": "1bc053fe777e6fe5addda6c2b5b1d966b61fe296ce798283f553ffd4be6a018f",
+			"byteSize": 13610,
+			"checksumSha256": "22dab914e7a798c93ba1cfa22b60b1d0963ac79a51c28dbaebbbdf9044c7c8d6",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/pixel@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2317,
-			"checksumSha256": "bd4fa19f57f3d2666faeb4a0b1cd277210605273ffe6dbf027525ac99c9378f5",
+			"byteSize": 2295,
+			"checksumSha256": "e2b0d5b37f995d0d9192c0f2d74619a8fe4aa5f8b50b0641e1d04b19afe76de1",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,7 +44,7 @@
 		},
 		"definition": {
 			"id": "basic-pixel",
-			"name": "基础文本像素",
+			"name": "Basic textPixel",
 			"category": "basic",
 			"groupId": "new-text",
 			"variantId": "pixel",
@@ -52,19 +52,19 @@
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"pixel",
+				"Pixel",
 				"像素",
 				"游戏",
 				"方块",
 				"game",
 				"basic-pixel",
-				"基础文本像素",
+				"Basic textPixel",
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-new-text-basic-pixel",
 				"packageId": "text-new-text-basic",
@@ -94,7 +94,7 @@
 		"template": {
 			"id": "basic-pixel",
 			"type": "text",
-			"name": "基础文本像素",
+			"name": "Basic textPixel",
 			"content": "Default text",
 			"fontSize": 64,
 			"fontFamily": "monospace",

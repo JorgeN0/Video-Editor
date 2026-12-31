@@ -31,7 +31,6 @@
 			"legacy-clean-quote"
 		],
 		"premium": false,
-		"downloaded": true,
 		"resource": {
 			"assetId": "text-legacy-clean-quote",
 			"packageId": "text-new-text-quote",

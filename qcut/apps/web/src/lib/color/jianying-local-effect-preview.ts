@@ -30,10 +30,14 @@ export function blendJianyingLocalEffect({
 	maskData?: Uint8ClampedArray;
 }): ImageData {
 	if (rendered.length !== source.data.length) {
-		throw new Error("剪映本机滤镜返回了错误的像素数量");
+		throw new Error(
+			"The local JianYing filter returned the wrong number of pixels"
+		);
 	}
 	if (maskData && maskData.length !== source.data.length) {
-		throw new Error("调色蒙版像素数量与画面不一致");
+		throw new Error(
+			"The color grading mask pixel count does not match the frame"
+		);
 	}
 	const output = new ImageData(
 		new Uint8ClampedArray(source.data),
@@ -70,7 +74,9 @@ export async function renderJianyingLocalEffectPreview({
 	const nativeEffect = settings.multiPass?.nativeEffect;
 	if (!nativeEffect) return null;
 	if (nativeEffect.provider === "qcut-cpu-soft-glow-v1")
-		throw new Error("请重新应用电影柔光，旧实验卡使用不同的强度模式。");
+		throw new Error(
+			"Please reapply Cinematic Soft Light. Old experimental cards use a different strength mode."
+		);
 	const intensity = settings.multiPass?.intensity ?? 0;
 	if (
 		intensity <= 0 &&
@@ -118,7 +124,9 @@ export async function renderJianyingLocalEffectPreview({
 			(!("maskProvider" in result) ||
 				result.maskProvider !== nativeEffect.maskProvider)
 		) {
-			throw new Error("滤镜返回的肤色蒙版与项目保存的引擎不一致。");
+			throw new Error(
+				"The skin tone mask returned by the filter does not match the engine saved in the project."
+			);
 		}
 		if (
 			result.provider !== nativeEffect.provider ||
@@ -126,7 +134,7 @@ export async function renderJianyingLocalEffectPreview({
 			result.width !== source.width ||
 			result.height !== source.height
 		) {
-			throw new Error("剪映本机滤镜返回了不匹配的画面");
+			throw new Error("The local JianYing filter returned a mismatched frame");
 		}
 		return blendJianyingLocalEffect({
 			source,
@@ -136,7 +144,7 @@ export async function renderJianyingLocalEffectPreview({
 	} catch (cause) {
 		if (independent) throw cause;
 		const detail = cause instanceof Error ? cause.message : String(cause);
-		if (!detail.includes("正在处理另一帧")) {
+		if (!detail.includes("processing another frame")) {
 			reportColorDegradation({
 				reason: "jianying-local-effect-fallback",
 				detail,

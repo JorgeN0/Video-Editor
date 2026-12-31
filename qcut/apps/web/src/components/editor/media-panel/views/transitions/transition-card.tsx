@@ -1,3 +1,5 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
+import { useTranslation } from "@/lib/i18n";
 import {
 	AlertCircleIcon,
 	CloudDownloadIcon,
@@ -55,6 +57,10 @@ export function TransitionCard({
 	onDownload,
 	onDragStart,
 }: TransitionCardProps) {
+	const { locale } = useTranslation();
+	const showName = usePresetName();
+	const presetLabel =
+		locale === "zh" ? preset.localizedName : showName(preset.name);
 	const [isPreviewing, setIsPreviewing] = useState(false);
 	const selectedOnPointerDown = useRef(false);
 	const available = resourceState.available;
@@ -92,71 +98,71 @@ export function TransitionCard({
 				return null;
 			case "downloading":
 				return {
-					label: `正在下载 ${Math.round(resourceState.progress * 100)}%`,
+					label: `Downloading ${Math.round(resourceState.progress * 100)}%`,
 					disabled: true,
 					icon: (
 						<LoaderCircleIcon className="size-3 animate-spin">
-							<title>正在下载</title>
+							<title>Downloading</title>
 						</LoaderCircleIcon>
 					),
 				};
 			case "update":
 				return {
-					label: "更新转场素材",
+					label: "Update transition assets",
 					disabled: false,
 					icon: (
 						<RefreshCwIcon className="size-3">
-							<title>更新转场素材</title>
+							<title>Update transition assets</title>
 						</RefreshCwIcon>
 					),
 				};
 			case "offline":
 				return {
-					label: "离线，无法下载",
+					label: "Offline, cannot download",
 					disabled: true,
 					icon: (
 						<CloudOffIcon className="size-3">
-							<title>离线</title>
+							<title>Offline</title>
 						</CloudOffIcon>
 					),
 				};
 			case "failed":
 				return {
-					label: "下载失败，点击重试",
+					label: "Download failed, click to retry",
 					disabled: false,
 					icon: (
 						<AlertCircleIcon className="size-3 text-destructive">
-							<title>下载失败</title>
+							<title>Download failed</title>
 						</AlertCircleIcon>
 					),
 				};
 			case "download":
 				return {
-					label: "下载转场素材",
+					label: "Download transition assets",
 					disabled: false,
 					icon: (
 						<CloudDownloadIcon className="size-3">
-							<title>下载转场素材</title>
+							<title>Download transition assets</title>
 						</CloudDownloadIcon>
 					),
 				};
 			case "checking-local":
 				return {
-					label: "正在检查本机剪映资源",
+					label: "Checking local JianYing resources",
 					disabled: true,
 					icon: (
 						<LoaderCircleIcon className="size-3 animate-spin">
-							<title>正在检查本机剪映资源</title>
+							<title>Checking local JianYing resources</title>
 						</LoaderCircleIcon>
 					),
 				};
 			case "local-unavailable":
 				return {
-					label: "检查本机剪映资源",
+					label: "Check local JianYing resources",
 					disabled: false,
 					icon: (
 						<HardDriveIcon className="size-3">
-							<title>检查本机剪映资源</title>
+							<title>Check local JianYing resources</title>
 						</HardDriveIcon>
 					),
 				};
@@ -174,7 +180,7 @@ export function TransitionCard({
 			aria-pressed={selected}
 			role="button"
 			tabIndex={0}
-			title={`${preset.localizedName}: ${preset.description}`}
+			title={`${presetLabel}: ${preset.description}`}
 			onClick={handleClick}
 			onPointerDown={(event) => handlePointerDown({ event })}
 			onDoubleClick={(event) => {
@@ -200,7 +206,7 @@ export function TransitionCard({
 					{preset.category === "lab" && preset.backend !== "jianying-local" ? (
 						<Badge className="gap-0.5 border-cyan-400/40 bg-cyan-400/15 px-1 py-0 text-[9px] text-cyan-100">
 							<FlaskConicalIcon className="size-2.5">
-								<title>Offcut Shader 实验转场</title>
+								<title>Offcut experimental shader transition</title>
 							</FlaskConicalIcon>
 							Shader
 						</Badge>
@@ -213,7 +219,7 @@ export function TransitionCard({
 					)}
 					{preset.backend === "jianying-local" ? (
 						<Badge className="border-cyan-500/40 bg-cyan-500/15 px-1 py-0 text-[9px] text-cyan-200">
-							{preset.tags?.includes("Offcut C++") ? "Offcut C++" : "本机"}
+							{preset.tags?.includes("Offcut C++") ? "Offcut C++" : "Local"}
 						</Badge>
 					) : null}
 				</div>
@@ -221,7 +227,7 @@ export function TransitionCard({
 					<button
 						type="button"
 						className="absolute bottom-1.5 right-1.5 z-10 flex size-5 items-center justify-center rounded-sm bg-background/85 text-foreground shadow-sm disabled:cursor-not-allowed disabled:text-muted-foreground"
-						aria-label={`${resourceAction.label}: ${preset.localizedName}`}
+						aria-label={`${resourceAction.label}: ${presetLabel}`}
 						title={resourceAction.label}
 						disabled={resourceAction.disabled}
 						onClick={(event) => {
@@ -246,8 +252,8 @@ export function TransitionCard({
 						variant="text"
 						size="icon"
 						className="h-6 w-6 bg-background/80 backdrop-blur-sm"
-						title={favorite ? "取消收藏" : "收藏"}
-						aria-label={favorite ? "取消收藏" : "收藏"}
+						title={favorite ? "Remove from favorites" : "Favorites"}
+						aria-label={favorite ? "Remove from favorites" : "Favorites"}
 						onClick={(event) => {
 							event.stopPropagation();
 							onToggleFavorite({ preset });
@@ -267,8 +273,8 @@ export function TransitionCard({
 						size="icon"
 						className="h-6 w-6 bg-background/80 backdrop-blur-sm"
 						disabled={!canApply || !available}
-						title={`应用${preset.localizedName}`}
-						aria-label={`应用${preset.localizedName}`}
+						title={`Apply ${presetLabel}`}
+						aria-label={`Apply ${presetLabel}`}
 						onClick={(event) => {
 							event.stopPropagation();
 							onApply({ preset });
@@ -283,7 +289,7 @@ export function TransitionCard({
 			<div className="min-h-0 flex-1 px-1.5 py-1">
 				<div className="min-w-0">
 					<div className="truncate text-[11px] font-medium text-foreground">
-						{preset.localizedName}
+						{presetLabel}
 					</div>
 					{preset.backend === "jianying-local" ? (
 						<div className="truncate text-[9px] text-muted-foreground">

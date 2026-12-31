@@ -179,7 +179,7 @@ export const MOTION_STICKER_PACKS: readonly MotionStickerPack[] = [
 		id: "qcut-motion-emphasis",
 		name: "Motion Emphasis",
 		localizedName: "动态强调贴纸",
-		description: "12 个透明循环动画，适合提示与强调",
+		description: "12 transparent looping animations for callouts and emphasis",
 		emoji: "💫",
 		items: createMotionItems({
 			collection: "qcut-motion-emphasis",
@@ -190,7 +190,8 @@ export const MOTION_STICKER_PACKS: readonly MotionStickerPack[] = [
 		id: "qcut-motion-creator",
 		name: "Creator Loops",
 		localizedName: "创作循环贴纸",
-		description: "12 个透明节奏动画，适合 Vlog 与转场提示",
+		description:
+			"12 transparent rhythm animations for vlogs and transition cues",
 		emoji: "⚡",
 		items: createMotionItems({
 			collection: "qcut-motion-creator",

@@ -15,7 +15,7 @@
 	},
 	"definition": {
 		"id": "basic-ribbon",
-		"name": "基础文本飘带",
+		"name": "Basic textRibbon",
 		"category": "basic",
 		"groupId": "new-text",
 		"variantId": "ribbon",
@@ -23,18 +23,18 @@
 		"stylePresetId": "red-label",
 		"keywords": [
 			"basic",
-			"基础文本",
+			"Basic text",
 			"Default text",
 			"ribbon",
+			"Ribbon",
 			"飘带",
 			"横幅",
 			"促销",
 			"basic-ribbon",
-			"基础文本飘带",
+			"Basic textRibbon",
 			"new-text"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-new-text-basic-ribbon",
 			"packageId": "text-new-text-basic",
@@ -64,7 +64,7 @@
 	"template": {
 		"id": "basic-ribbon",
 		"type": "text",
-		"name": "基础文本飘带",
+		"name": "Basic textRibbon",
 		"content": "Default text",
 		"fontSize": 62,
 		"fontFamily": "Arial",

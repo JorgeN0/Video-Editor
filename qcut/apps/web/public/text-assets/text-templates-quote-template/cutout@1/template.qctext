@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9726,
-			"checksumSha256": "579a8ca13e15730e68ad1194ec8500cae0571fdea4f0603e3083380e12b3c4be",
+			"byteSize": 10496,
+			"checksumSha256": "fc686ac3b5c22170cec2480b38f25dbef5f1109e731ba0d961c155d9d361f19f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/cutout@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6192,
-			"checksumSha256": "51817113458baa401d39480455a4c7b09e8b6e650fef47635250834b5cc2b523",
+			"byteSize": 6267,
+			"checksumSha256": "f1d17b3fb14d9fd47bf70c98c5ff1dc78da5234293c4c17ec5f716fe6dfa1d44",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "quote-template-cutout",
-			"name": "引用模板剪纸",
+			"name": "Quote templatesPaper cut",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "cutout",
-			"content": "金句摘录",
+			"content": "Memorable quote",
 			"stylePresetId": "blue-outline",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"cutout",
+				"Paper cut",
 				"剪纸",
 				"贴边",
 				"层次",
 				"quote-template-cutout",
-				"引用模板剪纸",
+				"Quote templatesPaper cut",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-quote-template-cutout",
 				"packageId": "text-templates-quote-template",
@@ -98,8 +99,8 @@
 		"template": {
 			"id": "quote-template-cutout",
 			"type": "text",
-			"name": "引用模板剪纸",
-			"content": "金句摘录",
+			"name": "Quote templatesPaper cut",
+			"content": "Memorable quote",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#ffedd5",
@@ -143,27 +144,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-cutout",
-			"name": "引用模板剪纸 pack",
+			"name": "Quote templatesPaper cut pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "金句摘录",
+					"defaultContent": "Memorable quote",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-cutout",
 					"type": "text",
-					"name": "引用模板剪纸 Quote Mark",
+					"name": "Quote templatesPaper cut Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -209,8 +210,8 @@
 				{
 					"id": "quote-template-cutout",
 					"type": "text",
-					"name": "引用模板剪纸 Quote",
-					"content": "金句摘录",
+					"name": "Quote templatesPaper cut Quote",
+					"content": "Memorable quote",
 					"fontSize": 62,
 					"fontFamily": "Arial",
 					"color": "#ffedd5",
@@ -255,8 +256,8 @@
 				{
 					"id": "quote-template-cutout",
 					"type": "text",
-					"name": "引用模板剪纸 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesPaper cut Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

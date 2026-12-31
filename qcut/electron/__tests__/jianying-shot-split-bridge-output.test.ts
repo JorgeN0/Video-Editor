@@ -48,24 +48,24 @@ describe("shot-split bridge output", () => {
 			parseShotSplitBridgeOutput({
 				stdout: "M1 FAIL dlopen: image not found\n",
 			})
-		).toThrow("初始化失败");
+		).toThrow("failed to initialize");
 		expect(() =>
 			parseShotSplitBridgeOutput({
 				stdout: TRANSCRIPT.replace("failures=0", "failures=2"),
 			})
-		).toThrow("2 帧推理失败");
+		).toThrow("failed inference on 2 frame");
 		expect(() =>
 			parseShotSplitBridgeOutput({
 				stdout: TRANSCRIPT.replace("M5b EOF frame -> 0\n", ""),
 			})
-		).toThrow("收尾帧");
+		).toThrow("final frames");
 		expect(() =>
 			parseShotSplitBridgeOutput({
 				stdout: TRANSCRIPT.replace("predict_result: 71 143 215 \n", ""),
 			})
 		).toThrow("predict_result");
 		expect(() => parseShotSplitBridgeOutput({ stdout: "" })).toThrow(
-			"已处理的帧数"
+			"number of frames processed"
 		);
 	});
 
@@ -133,13 +133,13 @@ describe("shotBoundariesFromPredictResult", () => {
 				frameCount: 10,
 				predictResult: [],
 			})
-		).toThrow("采样帧率无效");
+		).toThrow("Invalid sampling frame rate");
 		expect(() =>
 			shotBoundariesFromPredictResult({
 				fps: 24,
 				frameCount: 10,
 				predictResult: [-1],
 			})
-		).toThrow("无效帧索引");
+		).toThrow("invalid frame indexes");
 	});
 });

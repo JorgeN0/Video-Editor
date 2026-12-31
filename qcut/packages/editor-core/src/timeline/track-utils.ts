@@ -172,7 +172,7 @@ export function ensureMainTrack(tracks: TimelineTrack[]): TimelineTrack[] {
 		);
 		const mainTrack: TimelineTrack = {
 			id: generateUUID(),
-			name: "主轨道",
+			name: "Main track",
 			type: "media",
 			elements: [],
 			order: everyTrackHasOrder ? lastOrder + 1 : undefined,
@@ -191,27 +191,27 @@ export function ensureMainTrack(tracks: TimelineTrack[]): TimelineTrack[] {
 export function getTrackName(type: TrackType): string {
 	switch (type) {
 		case "media":
-			return "视频轨道";
+			return "Media track";
 		case "effect":
-			return "特效轨道";
+			return "Effects track";
 		case "text":
-			return "文本轨道";
+			return "Text track";
 		case "markdown":
-			return "Markdown 轨道";
+			return "Markdown track";
 		case "audio":
-			return "音频轨道";
+			return "Audio track";
 		case "sticker":
-			return "贴纸轨道";
+			return "Sticker track";
 		case "adjustment":
-			return "调整轨道";
+			return "Adjustment track";
 		case "captions":
-			return "字幕轨道";
+			return "Captions track";
 		case "remotion":
-			return "Remotion 轨道";
+			return "Remotion track";
 		case "hyperframes":
-			return "HyperFrames 轨道";
+			return "HyperFrames track";
 		default:
-			return "轨道";
+			return "Track";
 	}
 }
 

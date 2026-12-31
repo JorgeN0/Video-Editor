@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16984,
-			"checksumSha256": "c64b505647f0f0dceef484e4d023e8adb140443a1d59fba05b39e3cdfc48258f",
+			"byteSize": 17570,
+			"checksumSha256": "7cc0e0ac8904ce2c27986ee187dd8bee607f304a9b1e926c2f7fba27b6886413",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/comic@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6427,
-			"checksumSha256": "6b0660a3d7b3cd1183b907ba58902bfcab4a324ea962aaa2d7577e68e1218fc9",
+			"byteSize": 6486,
+			"checksumSha256": "c8b86a5227fab2d5076af3f16b33eb1879fcddfb5c78ec1846a380c37c6596be",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -52,34 +52,35 @@
 		},
 		"definition": {
 			"id": "quote-template-comic",
-			"name": "引用模板漫画",
+			"name": "Quote templatesComic",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "comic",
-			"content": "用户原话",
+			"content": "In the user's words",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"comic",
+				"Comic",
 				"漫画",
 				"综艺",
 				"爆炸",
 				"boom",
 				"quote-template-comic",
-				"引用模板漫画",
+				"Quote templatesComic",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-quote-template-comic",
 				"packageId": "text-templates-quote-template",
@@ -112,8 +113,8 @@
 		"template": {
 			"id": "quote-template-comic",
 			"type": "text",
-			"name": "引用模板漫画",
-			"content": "用户原话",
+			"name": "Quote templatesComic",
+			"content": "In the user's words",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",
@@ -157,27 +158,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-comic",
-			"name": "引用模板漫画 pack",
+			"name": "Quote templatesComic pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "用户原话",
+					"defaultContent": "In the user's words",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-comic",
 					"type": "text",
-					"name": "引用模板漫画 Quote Mark",
+					"name": "Quote templatesComic Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -223,8 +224,8 @@
 				{
 					"id": "quote-template-comic",
 					"type": "text",
-					"name": "引用模板漫画 Quote",
-					"content": "用户原话",
+					"name": "Quote templatesComic Quote",
+					"content": "In the user's words",
 					"fontSize": 64,
 					"fontFamily": "Arial",
 					"color": "#fff7ed",
@@ -269,8 +270,8 @@
 				{
 					"id": "quote-template-comic",
 					"type": "text",
-					"name": "引用模板漫画 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesComic Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

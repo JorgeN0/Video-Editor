@@ -69,7 +69,7 @@ describe("Jianying basic video runtime assets", () => {
 				basicVideoRoot: roots.basicRoot,
 				lensRuntimeRoot: roots.lensRoot,
 			})
-		).rejects.toThrow("版本不受支持");
+		).rejects.toThrow("Unsupported version");
 	});
 
 	it("rejects a runtime manifest that is not marked local-only", async () => {
@@ -88,7 +88,7 @@ describe("Jianying basic video runtime assets", () => {
 				basicVideoRoot: roots.basicRoot,
 				lensRuntimeRoot: roots.lensRoot,
 			})
-		).rejects.toThrow("清单无效");
+		).rejects.toThrow("Invalid local Lens runtime manifest");
 	});
 
 	it("requires every audited marker in an executable Mach-O host", async () => {

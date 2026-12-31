@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 12696,
-			"checksumSha256": "7290610a4c4fc47fc150ce8c181378847273b88b2a5bfbb1902ade3183754b7e",
+			"byteSize": 11354,
+			"checksumSha256": "e7255b71b01fa0f427907777fc12c787d13f22aa6069200dac90cf83e60935b2",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-recent/candy@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2348,
-			"checksumSha256": "0f3dd5496fa3da3d1e105161421e565837de9a9d10d212467ef1baa7e8b0f044",
+			"byteSize": 2297,
+			"checksumSha256": "6372d3bb75c38f86732fa32b8d5eabb346c488d043fbaa05995b7f39184dd506",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,25 @@
 		},
 		"definition": {
 			"id": "recent-candy",
-			"name": "最近使用糖果",
+			"name": "RecentCandy",
 			"category": "recent",
 			"groupId": "mine",
 			"variantId": "candy",
-			"content": "最近",
+			"content": "Recent",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"recent",
-				"最近使用",
-				"最近",
+				"Recent",
 				"candy",
+				"Candy",
 				"糖果",
 				"甜美",
 				"粉色",
 				"recent-candy",
-				"最近使用糖果",
+				"RecentCandy",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-recent-candy",
 				"packageId": "text-mine-recent",
@@ -99,8 +98,8 @@
 		"template": {
 			"id": "recent-candy",
 			"type": "text",
-			"name": "最近使用糖果",
-			"content": "最近",
+			"name": "RecentCandy",
+			"content": "Recent",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#ecfeff",

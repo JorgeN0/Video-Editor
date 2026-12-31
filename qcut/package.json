@@ -1,7 +1,7 @@
 {
 	"name": "offcut",
-	"version": "2026.12.3101",
-	"qcutReleaseVersion": "2026.12.31.1",
+	"version": "2026.12.3102",
+	"qcutReleaseVersion": "2026.12.31.2",
 	"description": "Offcut - a free, offline video editor based on QCut",
 	"author": {
 		"name": "Offcut contributors"
@@ -339,6 +339,18 @@
 			{
 				"from": "electron/resources/rife",
 				"to": "rife"
+			},
+			{
+				"from": "../LICENSE",
+				"to": "licenses/LICENSE.txt"
+			},
+			{
+				"from": "LICENSE",
+				"to": "licenses/LICENSE-QCut.txt"
+			},
+			{
+				"from": "THIRD-PARTY-NOTICES.md",
+				"to": "licenses/THIRD-PARTY-NOTICES.md"
 			},
 			{
 				"from": "build/icon.png",

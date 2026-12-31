@@ -73,12 +73,13 @@ async function readLocalFontBytes({
 	asset: TextFontAssetReference;
 }) {
 	const api = privateFontAPI();
-	if (!api) throw new Error("字体实验室仅在 Offcut 桌面版中可用");
+	if (!api)
+		throw new Error("Font Lab is only available in the Offcut desktop app");
 	const loaded = await api
 		.load({ fontId: asset.assetId })
 		.catch((cause: unknown) => {
 			throw new Error(
-				`无法加载字体「${asset.fullName}」。请在字体实验室安装私有字体或恢复项目原字体后重试。`,
+				`Could not load the font "${asset.fullName}". Install the private font in Font Lab or restore the project's original font, then try again.`,
 				{ cause }
 			);
 		});
@@ -86,7 +87,9 @@ async function readLocalFontBytes({
 		loaded.font.fontId !== asset.assetId ||
 		loaded.font.cssFamily !== asset.cssFamily
 	) {
-		throw new Error("本机字体与项目保存的字体引用不一致");
+		throw new Error(
+			"The local font does not match the font reference saved in the project"
+		);
 	}
 	return new Uint8Array(loaded.bytes);
 }

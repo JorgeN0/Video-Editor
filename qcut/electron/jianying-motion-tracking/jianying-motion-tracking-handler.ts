@@ -36,7 +36,9 @@ function assertTrustedMainFrame({
 		event.senderFrame === null ||
 		event.senderFrame !== mainWindow.webContents.mainFrame
 	) {
-		throw new Error("本机运动跟踪拒绝了非主窗口请求");
+		throw new Error(
+			"Local motion tracking rejected a request from a non-main window"
+		);
 	}
 }
 
@@ -56,10 +58,12 @@ export function setupJianyingMotionTrackingIPC({
 		async (event, request: JianyingMotionTrackingRequest) => {
 			assertTrustedMainFrame({ event, mainWindow: getMainWindow() });
 			if (!request?.taskId || activeTasks.has(request.taskId)) {
-				throw new Error("运动跟踪任务无效或已在运行");
+				throw new Error(
+					"The motion tracking task is invalid or already running"
+				);
 			}
 			if (activeTasks.size > 0) {
-				throw new Error("已有运动跟踪任务正在运行");
+				throw new Error("A motion tracking task is already running");
 			}
 			const controller = new AbortController();
 			const abortOnSenderDestroyed = () => controller.abort();

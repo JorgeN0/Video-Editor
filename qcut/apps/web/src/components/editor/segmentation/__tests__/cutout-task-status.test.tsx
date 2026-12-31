@@ -15,10 +15,10 @@ describe("CutoutTaskStatus", () => {
 			/>
 		);
 
-		expect(screen.getByText("处理中")).toBeVisible();
-		expect(screen.getByText("12 秒")).toBeVisible();
+		expect(screen.getByText("Running")).toBeVisible();
+		expect(screen.getByText("12 sec")).toBeVisible();
 		expect(screen.getByText("Tracking object...")).toBeVisible();
-		fireEvent.click(screen.getByRole("button", { name: "取消" }));
+		fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
 		expect(onCancel).toHaveBeenCalledOnce();
 	});
 
@@ -35,9 +35,9 @@ describe("CutoutTaskStatus", () => {
 			/>
 		);
 
-		expect(screen.getByText("失败")).toBeVisible();
+		expect(screen.getByText("Failed")).toBeVisible();
 		expect(screen.getByText("Tracking quota exhausted")).toBeVisible();
-		fireEvent.click(screen.getByRole("button", { name: "重试" }));
+		fireEvent.click(screen.getByRole("button", { name: "Retry" }));
 		expect(onRetry).toHaveBeenCalledOnce();
 	});
 });

@@ -168,6 +168,6 @@ describe("Jianying StudioAnim bridge", () => {
 				studioScriptRoot: "/runtime/SegmentJS",
 				timelineDuration: 3_000_000,
 			})
-		).toThrow("资源 ID");
+		).toThrow("resource ID");
 	});
 });

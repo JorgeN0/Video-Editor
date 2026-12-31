@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15986,
-			"checksumSha256": "41ad52de7549c2a93d0792104ecf90e990a6b9a87c503780c2e6c3aad3ab38bb",
+			"byteSize": 14398,
+			"checksumSha256": "71e646889011fb732f924a457ce687250c0c79e15846f2711fe69b1cfe475b13",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/gold@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2394,
-			"checksumSha256": "3e5f57d7e2c1bd07e5bec61ef74567ea5c5982257f3bb13826936be8c0849a9f",
+			"byteSize": 2347,
+			"checksumSha256": "292efc651236b06a27de99aa67affb85fec7e04d9be85c6d0f6f2fb8f77822e3",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,25 @@
 		},
 		"definition": {
 			"id": "downloaded-gold",
-			"name": "已下载鎏金",
+			"name": "Gilded",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "gold",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"gold",
-				"鎏金",
+				"Gilded",
 				"金色",
+				"鎏金",
 				"高级",
 				"luxury",
 				"downloaded-gold",
-				"已下载鎏金",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-downloaded-gold",
 				"packageId": "text-mine-downloaded",
@@ -100,8 +99,8 @@
 		"template": {
 			"id": "downloaded-gold",
 			"type": "text",
-			"name": "已下载鎏金",
-			"content": "已下载",
+			"name": "Gilded",
+			"content": "Downloaded",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#fef3c7",

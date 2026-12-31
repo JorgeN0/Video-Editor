@@ -27,16 +27,16 @@ export const MASK_SHAPES: Array<{
 	label: string;
 	icon: LucideIcon;
 }> = [
-	{ type: "linear", label: "线性", icon: PanelTop },
-	{ type: "mirror", label: "镜面", icon: Columns2 },
-	{ type: "ellipse", label: "圆形", icon: Circle },
-	{ type: "rectangle", label: "矩形", icon: RectangleHorizontal },
-	{ type: "text", label: "文字", icon: Type },
-	{ type: "object", label: "抠像", icon: Brush },
-	{ type: "pen", label: "钢笔", icon: PenTool },
-	{ type: "star", label: "星形", icon: Star },
-	{ type: "heart", label: "爱心", icon: Heart },
-	{ type: "person", label: "人物", icon: UserRound },
+	{ type: "linear", label: "Linear", icon: PanelTop },
+	{ type: "mirror", label: "Mirror", icon: Columns2 },
+	{ type: "ellipse", label: "Circle", icon: Circle },
+	{ type: "rectangle", label: "Rectangle", icon: RectangleHorizontal },
+	{ type: "text", label: "Text", icon: Type },
+	{ type: "object", label: "Cutout", icon: Brush },
+	{ type: "pen", label: "Pen", icon: PenTool },
+	{ type: "star", label: "Star", icon: Star },
+	{ type: "heart", label: "Heart", icon: Heart },
+	{ type: "person", label: "Person", icon: UserRound },
 ];
 
 export const MASK_PROPERTY_FALLBACKS: Record<
@@ -104,7 +104,7 @@ export function createMaskForShape({
 		};
 	}
 	if (type === "text") {
-		return { ...mask, text: "文本", fontFamily: "sans-serif" };
+		return { ...mask, text: "Text", fontFamily: "sans-serif" };
 	}
 	return mask;
 }
@@ -142,7 +142,7 @@ export function changeMediaMaskShape({
 			...shared,
 			type,
 			points: undefined,
-			text: mask.type === "text" ? (previousText ?? "文本") : "文本",
+			text: mask.type === "text" ? (previousText ?? "Text") : "Text",
 			fontFamily:
 				mask.type === "text"
 					? (previousFontFamily ?? "sans-serif")

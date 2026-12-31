@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16378,
-			"checksumSha256": "71d7895f49e6b6accf732a33ff1dad71cbbfda0ecc024590d1dd21024508576d",
+			"byteSize": 14004,
+			"checksumSha256": "afc57209efa0d7468776f562bafeb31d574a0c08b67d6d403eceaa8a10b383a3",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-downloaded/glow@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2316,
-			"checksumSha256": "d3850d863b465afc6e3e2d6959b2569be65b2cdd6340de310e9063f78d9da48b",
+			"byteSize": 2263,
+			"checksumSha256": "2d5d8ff7a071de4fd33bca4919672d6947e5eeeda8870cbe64193d1541473047",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,25 @@
 		},
 		"definition": {
 			"id": "downloaded-glow",
-			"name": "已下载发光",
+			"name": "Glow",
 			"category": "downloaded",
 			"groupId": "mine",
 			"variantId": "glow",
-			"content": "已下载",
+			"content": "Downloaded",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"downloaded",
-				"已下载",
+				"Downloaded",
 				"glow",
+				"Glow",
 				"发光",
 				"霓虹",
 				"夜景",
 				"neon",
 				"downloaded-glow",
-				"已下载发光",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-downloaded-glow",
 				"packageId": "text-mine-downloaded",
@@ -97,8 +96,8 @@
 		"template": {
 			"id": "downloaded-glow",
 			"type": "text",
-			"name": "已下载发光",
-			"content": "已下载",
+			"name": "Glow",
+			"content": "Downloaded",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#f0fdf4",

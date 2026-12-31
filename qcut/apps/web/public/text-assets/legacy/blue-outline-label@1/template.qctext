@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20960,
-			"checksumSha256": "05062de54b03c1ef806ecfe00704996bfb74de8935069a3aa10fbc618f1c55d7",
+			"byteSize": 21662,
+			"checksumSha256": "6fd62588d6975ea1d6710db7a55cd507fd5e75309695582c6140cf169a9aa035",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/legacy/blue-outline-label@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2098,
-			"checksumSha256": "f09739af1682a92282842f4bd47c88e5dcd126676b7826c4f3542cb75718945f",
+			"byteSize": 2076,
+			"checksumSha256": "2217f9965324412115cd0d862bee1b48c3ccf2a089e99ebf06beb2c3fe28d52c",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -61,7 +61,6 @@
 				"legacy-blue-outline-label"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-legacy-blue-outline-label",
 				"packageId": "text-new-text-lower-third",

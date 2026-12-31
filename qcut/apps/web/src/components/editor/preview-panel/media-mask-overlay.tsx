@@ -522,12 +522,12 @@ export function MediaMaskOverlay({
 								if (event.key !== "Enter" && event.key !== " ") return;
 								cycleRoundness(event);
 							}}
-							aria-label={`调整${mask.name ?? "蒙版"}圆角`}
-							title="调整圆角"
+							aria-label={`Adjust ${mask.name ?? "Mask"} corner radius`}
+							title="Adjust corner radius"
 							data-testid="media-mask-roundness-handle"
 						>
 							<SquareRoundCorner className="size-3.5">
-								<title>调整圆角</title>
+								<title>Adjust corner radius</title>
 							</SquareRoundCorner>
 						</button>,
 						document.body
@@ -566,12 +566,12 @@ export function MediaMaskOverlay({
 							[
 								{
 									edge: "top" as const,
-									label: "上羽化范围",
+									label: "Top feather range",
 									offset: -linearFeatherLineOffset,
 								},
 								{
 									edge: "bottom" as const,
-									label: "下羽化范围",
+									label: "Bottom feather range",
 									offset: linearFeatherLineOffset,
 								},
 							] satisfies Array<{
@@ -595,7 +595,7 @@ export function MediaMaskOverlay({
 								onKeyDown={(event) =>
 									linearFeatherWithKeyboard({ event, edge: handle.edge })
 								}
-								aria-label={`${handle.label}${mask.name ?? "蒙版"}`}
+								aria-label={`${handle.label} ${mask.name ?? "Mask"}`}
 								title={handle.label}
 							/>
 						))
@@ -641,9 +641,9 @@ export function MediaMaskOverlay({
 					>
 						{(
 							[
-								{ mode: "left", label: "左侧镜像" },
-								{ mode: "center", label: "双向镜像" },
-								{ mode: "right", label: "右侧镜像" },
+								{ mode: "left", label: "Mirror left" },
+								{ mode: "center", label: "Mirror both sides" },
+								{ mode: "right", label: "Mirror right" },
 							] satisfies Array<{
 								mode: MediaMaskMirrorMode;
 								label: string;
@@ -664,16 +664,16 @@ export function MediaMaskOverlay({
 									if (event.key !== "Enter" && event.key !== " ") return;
 									setMirrorMode({ event, mirrorMode: item.mode });
 								}}
-								aria-label={`${item.label}${mask.name ?? "蒙版"}`}
+								aria-label={`${item.label} ${mask.name ?? "Mask"}`}
 								aria-pressed={mirrorMode === item.mode}
 								title={item.label}
 								data-testid={`media-mask-mirror-mode-${item.mode}`}
 							>
 								{item.mode === "left"
-									? "左"
+									? "L"
 									: item.mode === "right"
-										? "右"
-										: "双"}
+										? "R"
+										: "Both"}
 							</button>
 						))}
 					</div>
@@ -730,8 +730,8 @@ export function MediaMaskOverlay({
 					className="absolute left-1/2 top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 cursor-move rounded-full border-2 border-white bg-cyan-500 shadow"
 					onPointerDown={(event) => beginInteraction({ event, mode: "move" })}
 					onKeyDown={moveWithKeyboard}
-					aria-label={`移动${mask.name ?? "蒙版"}`}
-					title="移动蒙版"
+					aria-label={`Move ${mask.name ?? "Mask"}`}
+					title="Move mask"
 				/>
 				{isLinear
 					? null
@@ -752,7 +752,7 @@ export function MediaMaskOverlay({
 									onKeyDown={(event) =>
 										resizeWithKeyboard({ event, handle: handle.id })
 									}
-									aria-label={`${handle.label}${mask.name ?? "蒙版"}`}
+									aria-label={`${handle.label} ${mask.name ?? "Mask"}`}
 									title={handle.label}
 									data-testid={
 										isMirror && handle.id === "w"
@@ -794,10 +794,8 @@ export function MediaMaskOverlay({
 														mode,
 													})
 												}
-												aria-label={`编辑${mask.name ?? "蒙版"}${
-													handleName === "handleIn" ? "入切线" : "出切线"
-												}`}
-												title="编辑贝塞尔切线"
+												aria-label={`Edit ${mask.name ?? "Mask"} ${handleName === "handleIn" ? "in tangent" : "out tangent"}`}
+												title="Edit Bezier tangent"
 											/>
 										);
 									})}
@@ -818,8 +816,8 @@ export function MediaMaskOverlay({
 												mode: "anchor",
 											})
 										}
-										aria-label={`编辑${mask.name ?? "蒙版"}节点 ${index + 1}`}
-										title="编辑贝塞尔节点"
+										aria-label={`Edit ${mask.name ?? "Mask"} node ${index + 1}`}
+										title="Edit Bezier node"
 									/>
 								</div>
 							);
@@ -832,8 +830,8 @@ export function MediaMaskOverlay({
 					className="absolute bottom-[calc(100%+20px)] left-1/2 size-4 -translate-x-1/2 cursor-grab rounded-full border-2 border-white bg-cyan-500 shadow"
 					onPointerDown={(event) => beginInteraction({ event, mode: "rotate" })}
 					onKeyDown={rotateWithKeyboard}
-					aria-label={`旋转${mask.name ?? "蒙版"}`}
-					title="旋转蒙版"
+					aria-label={`Rotate ${mask.name ?? "Mask"}`}
+					title="Rotate mask"
 				/>
 			</div>
 		</div>

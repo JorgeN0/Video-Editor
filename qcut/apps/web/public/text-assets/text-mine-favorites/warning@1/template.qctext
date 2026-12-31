@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 16070,
-			"checksumSha256": "86d7770ef3c16fe309a1fdc3a013e6487f876913894758f06ceb7c5a389519f9",
+			"byteSize": 12878,
+			"checksumSha256": "3b054c3edc7d312fcf160ece68589ee928902d761b1eae2981fad889cdf1495a",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-favorites/warning@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2364,
-			"checksumSha256": "efbb8cc71922308c7e643d5b017a07854396e3b761cce67ad18d1fc99c3887cf",
+			"byteSize": 2376,
+			"checksumSha256": "a55d51a1d768f58f87dfdbc29ce5927be61f81ab9536e325933edfeabcadfb8e",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,25 +44,25 @@
 		},
 		"definition": {
 			"id": "favorites-warning",
-			"name": "收藏警示",
+			"name": "FavoritesWarning",
 			"category": "favorites",
 			"groupId": "mine",
 			"variantId": "warning",
-			"content": "收藏",
+			"content": "Favorites",
 			"stylePresetId": "yellow-callout",
 			"keywords": [
 				"favorites",
-				"收藏",
+				"Favorites",
 				"warning",
+				"Warning",
 				"警示",
 				"醒目",
 				"黄色",
 				"favorites-warning",
-				"收藏警示",
+				"FavoritesWarning",
 				"mine"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-favorites-warning",
 				"packageId": "text-mine-favorites",
@@ -95,8 +95,8 @@
 		"template": {
 			"id": "favorites-warning",
 			"type": "text",
-			"name": "收藏警示",
-			"content": "收藏",
+			"name": "FavoritesWarning",
+			"content": "Favorites",
 			"fontSize": 68,
 			"fontFamily": "Arial",
 			"color": "#4c0519",

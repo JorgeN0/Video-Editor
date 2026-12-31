@@ -9,7 +9,7 @@ describe("legacy local sticker catalog", () => {
 
 		expect(catalog.categories).toHaveLength(1);
 		expect(catalog.categories[0]?.items[0]).toMatchObject({
-			displayName: "手绘弯箭头",
+			displayName: "Hand-drawn curved arrow",
 			filePath: "/tmp/arrow.png",
 			sourceKind: "atlas-animation",
 		});

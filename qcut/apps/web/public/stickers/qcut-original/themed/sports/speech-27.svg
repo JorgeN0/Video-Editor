@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#dcf8ff" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#dcf8ff" stroke="#073b4c" stroke-width="11" stroke-linejoin="round"/><text x="256" y="236" text-anchor="middle" dominant-baseline="middle" fill="#073b4c" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">今日训练</text>
+		<path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#dcf8ff" stroke="white" stroke-width="30" stroke-linejoin="round"/><path d="M 61 141 Q 61 83 119 83 H 394 Q 451 83 451 141 V 320 Q 451 378 394 378 H 228 L 145 442 L 161 378 H 119 Q 61 378 61 320 Z" fill="#dcf8ff" stroke="#073b4c" stroke-width="11" stroke-linejoin="round"/><text x="256" y="236" text-anchor="middle" dominant-baseline="middle" fill="#073b4c" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="47" font-weight="900">Training day</text>
 		<g transform="translate(346 62) rotate(286)">
 			<circle cx="48" cy="48" r="42" fill="white" stroke="#073b4c" stroke-width="8"/>
 			<path d="M 48 25 L 67 39 L 60 62 H 36 L 29 39 Z M 29 39 L 11 35 M 67 39 L 84 35 M 36 62 L 25 80 M 60 62 L 71 80" fill="#00b4d8" stroke="#073b4c" stroke-width="6" stroke-linejoin="round"/>

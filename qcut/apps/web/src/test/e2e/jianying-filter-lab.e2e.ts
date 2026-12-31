@@ -285,9 +285,11 @@ async function adjustmentLutState({ page }: { page: Page }) {
 }
 
 async function findFilter({ lab, title }: { lab: Locator; title: string }) {
-	await lab.getByRole("searchbox", { name: "搜索剪映滤镜目录" }).fill(title);
+	await lab
+		.getByRole("searchbox", { name: "Search JianYing filter catalog" })
+		.fill(title);
 	const applyButton = lab.getByRole("button", {
-		name: `应用 ${title}`,
+		name: `Apply ${title}`,
 		exact: true,
 	});
 	await expect(applyButton).toBeVisible();
@@ -335,7 +337,7 @@ test.describe("Local Jianying filter lab", () => {
 
 			await page.getByTestId("adjustments-panel-tab").click();
 			await expect(page.getByTestId("adjustments-view")).toBeVisible();
-			await page.getByRole("button", { name: "滤镜实验室" }).click();
+			await page.getByRole("button", { name: "Filter Lab" }).click();
 			const lab = page.getByTestId("jianying-filter-lab");
 			await expect(lab.getByText("高清黑白")).toBeVisible({ timeout: 30_000 });
 			const localRuntime = await page.evaluate(() =>
@@ -357,7 +359,9 @@ test.describe("Local Jianying filter lab", () => {
 			await expect(
 				lab.getByRole("tab", { name: /^人像 \d+\/\d+$/ })
 			).toBeVisible();
-			await lab.getByRole("button", { name: "重新扫描本机剪映缓存" }).click();
+			await lab
+				.getByRole("button", { name: "Rescan the local JianYing cache" })
+				.click();
 			await expect(lab.getByText(catalogSummaryPattern)).toBeVisible({
 				timeout: 30_000,
 			});
@@ -388,7 +392,7 @@ test.describe("Local Jianying filter lab", () => {
 			});
 
 			const controls = lab.getByTestId("jianying-filter-lab-controls");
-			await controls.getByRole("button", { name: "A 原图" }).click();
+			await controls.getByRole("button", { name: "A Original" }).click();
 			await expect
 				.poll(async () => (await adjustmentLutState({ page })).enabled)
 				.toBe(false);
@@ -407,7 +411,7 @@ test.describe("Local Jianying filter lab", () => {
 				path: join(evidenceDirectory, "03-original-a-preview.png"),
 				animations: "disabled",
 			});
-			await controls.getByRole("button", { name: "B 滤镜" }).click();
+			await controls.getByRole("button", { name: "B Filter" }).click();
 			await expect
 				.poll(async () => (await adjustmentLutState({ page })).enabled)
 				.toBe(true);
@@ -420,7 +424,7 @@ test.describe("Local Jianying filter lab", () => {
 				})
 				.toBe(false);
 			const intensity = controls.getByRole("slider", {
-				name: "剪映滤镜强度",
+				name: "JianYing filter strength",
 			});
 			await intensity.press("Home");
 			await expect
@@ -432,7 +436,7 @@ test.describe("Local Jianying filter lab", () => {
 				.toBe(1);
 			await expect(controls.getByText("1%", { exact: true })).toBeVisible();
 			await intensity.press("End");
-			await controls.getByRole("button", { name: "A 原图" }).click();
+			await controls.getByRole("button", { name: "A Original" }).click();
 			await expect
 				.poll(async () => (await adjustmentLutState({ page })).enabled)
 				.toBe(false);
@@ -454,7 +458,7 @@ test.describe("Local Jianying filter lab", () => {
 					128, 224,
 				]);
 				const dualLutButton = await findFilter({ lab, title: profile.title });
-				await expect(dualLutButton.getByText("双 LUT")).toBeVisible();
+				await expect(dualLutButton.getByText("Dual LUT")).toBeVisible();
 				await dualLutButton.click();
 				await expect
 					.poll(() => adjustmentLutState({ page }))
@@ -487,7 +491,9 @@ test.describe("Local Jianying filter lab", () => {
 				}
 				const profilePreviewStats = await filteredPreviewStats({ page });
 				await expect(
-					page.getByText("本机剪映人像运行时不可用，已使用近似肤色蒙版")
+					page.getByText(
+						"The local JianYing portrait runtime is unavailable. Using an approximate skin tone mask"
+					)
 				).toHaveCount(0);
 				const evidencePrefix = `${String(index + 4).padStart(2, "0")}-${profile.resourceId}`;
 				await page.screenshot({
@@ -526,7 +532,7 @@ test.describe("Local Jianying filter lab", () => {
 			);
 
 			await lab
-				.getByRole("searchbox", { name: "搜索剪映滤镜目录" })
+				.getByRole("searchbox", { name: "Search JianYing filter catalog" })
 				.fill("黑金");
 			const shaderButton = lab
 				.getByRole("button", { name: "应用 黑金", exact: true })
@@ -534,7 +540,7 @@ test.describe("Local Jianying filter lab", () => {
 				.first();
 			await expect(shaderButton).toBeVisible();
 			await expect(shaderButton.getByText("Shader")).toBeVisible();
-			await expect(shaderButton.getByText("未验证")).toBeVisible();
+			await expect(shaderButton.getByText("Unverified")).toBeVisible();
 			await shaderButton.click();
 			await expect
 				.poll(() => adjustmentLutState({ page }))
@@ -556,11 +562,11 @@ test.describe("Local Jianying filter lab", () => {
 				.locator("..")
 				.getByRole("button", { name: "收藏 黑金" })
 				.click();
-			await lab.getByRole("tab", { name: "收藏", exact: true }).click();
+			await lab.getByRole("tab", { name: "Favorites", exact: true }).click();
 			await expect(
 				lab.getByRole("button", { name: "应用 黑金", exact: true })
 			).toBeVisible();
-			await lab.getByRole("tab", { name: "最近", exact: true }).click();
+			await lab.getByRole("tab", { name: "Recent", exact: true }).click();
 			await expect(
 				lab.getByRole("button", { name: "应用 黑金", exact: true })
 			).toBeVisible();

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15114,
-			"checksumSha256": "87c29feeae77862ed5fd6509ffb2e9bcea5de5ea40adced6b3594496816f106f",
+			"byteSize": 13446,
+			"checksumSha256": "b62c3445dd0bdc638729604a56b001ac0bc0af1d0a76418b46eee9fba82df270",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/glow@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2254,
-			"checksumSha256": "99d71302d7a9bc942edc431250c52cb7981011658565de9d4ed156a95e8125bf",
+			"byteSize": 2230,
+			"checksumSha256": "547c729c89ab3daf50d7a95e10a81b4a9658bc9d2d498f1c6e51a2010a143ddf",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,26 +50,26 @@
 		},
 		"definition": {
 			"id": "drafts-glow",
-			"name": "草稿发光",
+			"name": "DraftGlow",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "glow",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "cyan-neon",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"glow",
+				"Glow",
 				"发光",
 				"霓虹",
 				"夜景",
 				"neon",
 				"drafts-glow",
-				"草稿发光",
+				"DraftGlow",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-glow",
 				"packageId": "text-mine-drafts",
@@ -97,8 +97,8 @@
 		"template": {
 			"id": "drafts-glow",
 			"type": "text",
-			"name": "草稿发光",
-			"content": "草稿",
+			"name": "DraftGlow",
+			"content": "Draft",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#fafaf9",

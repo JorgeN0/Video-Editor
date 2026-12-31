@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 13958,
-			"checksumSha256": "9503e6712a75abe5064ee230f22aff3f7aec39f77779d3bd1f39cc0325c850fd",
+			"byteSize": 12430,
+			"checksumSha256": "cde0b2c6938f6c1fbcbcf9f1ce3b07e1839720768c9510e286b113d017edb67f",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-summer/sticker@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2537,
-			"checksumSha256": "32a551d7a63d3939efbbcf25568156f99e11e19638432e8d6ba93065c2cf45d9",
+			"byteSize": 2536,
+			"checksumSha256": "596f34aaa5cbd6393d67ec82fc5c5f100edaed308fd038614ae2183602d85c72",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -58,25 +58,25 @@
 		},
 		"definition": {
 			"id": "summer-sticker",
-			"name": "夏日贴纸",
+			"name": "SummerStickers",
 			"category": "summer",
 			"groupId": "fancy",
 			"variantId": "sticker",
-			"content": "夏日",
+			"content": "Summer",
 			"stylePresetId": "rounded-label",
 			"keywords": [
 				"summer",
-				"夏日",
+				"Summer",
 				"sticker",
+				"Stickers",
 				"贴纸",
 				"白边",
 				"可爱",
 				"summer-sticker",
-				"夏日贴纸",
+				"SummerStickers",
 				"fancy"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-fancy-summer-sticker",
 				"packageId": "text-fancy-summer",
@@ -109,8 +109,8 @@
 		"template": {
 			"id": "summer-sticker",
 			"type": "text",
-			"name": "夏日贴纸",
-			"content": "夏日",
+			"name": "SummerStickers",
+			"content": "Summer",
 			"fontSize": 66,
 			"fontFamily": "Arial",
 			"color": "#fb923c",

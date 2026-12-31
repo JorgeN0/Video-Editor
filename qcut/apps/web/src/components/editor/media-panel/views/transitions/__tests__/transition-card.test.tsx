@@ -100,9 +100,12 @@ describe("TransitionCard", () => {
 	it("does not select the card from nested action pointer down", () => {
 		renderCard();
 
-		fireEvent.pointerDown(screen.getByRole("button", { name: "应用叠化" }), {
-			button: 0,
-		});
+		fireEvent.pointerDown(
+			screen.getByRole("button", { name: "Apply Dissolve" }),
+			{
+				button: 0,
+			}
+		);
 
 		expect(handlers.onSelect).not.toHaveBeenCalled();
 	});
@@ -152,7 +155,9 @@ describe("TransitionCard", () => {
 		expect(screen.getByText("0.50s")).toBeInTheDocument();
 		expect(screen.queryByText("Pro")).not.toBeInTheDocument();
 		expect(
-			screen.queryByRole("button", { name: "下载转场素材: 叠化" })
+			screen.queryByRole("button", {
+				name: "Download transition assets: Dissolve",
+			})
 		).not.toBeInTheDocument();
 	});
 
@@ -161,16 +166,18 @@ describe("TransitionCard", () => {
 
 		expect(screen.getByText("Pro")).toBeInTheDocument();
 		fireEvent.click(
-			screen.getByRole("button", { name: "下载转场素材: 未来素材" })
+			screen.getByRole("button", {
+				name: "Download transition assets: Future Asset",
+			})
 		);
 		expect(handlers.onDownload).toHaveBeenCalledWith({ preset: futureAsset });
 	});
 
 	it.each([
-		["downloading", "正在下载 42%: 未来素材", true],
-		["update", "更新转场素材: 未来素材", false],
-		["offline", "离线，无法下载: 未来素材", true],
-		["failed", "下载失败，点击重试: 未来素材", false],
+		["downloading", "Downloading 42%: Future Asset", true],
+		["update", "Update transition assets: Future Asset", false],
+		["offline", "Offline, cannot download: Future Asset", true],
+		["failed", "Download failed, click to retry: Future Asset", false],
 	] as const)("renders the %s resource state", (status, label, disabled) => {
 		renderCard({
 			preset: futureAsset,
@@ -190,8 +197,12 @@ describe("TransitionCard", () => {
 	});
 
 	it.each([
-		["checking-local", "正在检查本机剪映资源: 未来素材", true],
-		["local-unavailable", "检查本机剪映资源: 未来素材", false],
+		["checking-local", "Checking local JianYing resources: Future Asset", true],
+		[
+			"local-unavailable",
+			"Check local JianYing resources: Future Asset",
+			false,
+		],
 	] as const)("renders the %s local resource state", (status, label, disabled) => {
 		renderCard({
 			preset: { ...futureAsset, backend: "jianying-local" },
@@ -211,7 +222,7 @@ describe("TransitionCard", () => {
 
 	it("applies the preset without selecting it when the apply button is clicked", () => {
 		renderCard();
-		const applyButton = screen.getByRole("button", { name: "应用叠化" });
+		const applyButton = screen.getByRole("button", { name: "Apply Dissolve" });
 
 		fireEvent.pointerDown(applyButton, { button: 0 });
 		fireEvent.click(applyButton);
@@ -223,7 +234,7 @@ describe("TransitionCard", () => {
 	it("keeps keyboard events on the apply button from selecting the card", () => {
 		renderCard();
 
-		fireEvent.keyDown(screen.getByRole("button", { name: "应用叠化" }), {
+		fireEvent.keyDown(screen.getByRole("button", { name: "Apply Dissolve" }), {
 			key: "Enter",
 		});
 
@@ -233,13 +244,17 @@ describe("TransitionCard", () => {
 	it("disables the apply button when the transition cannot be applied", () => {
 		renderCard({ canApply: false });
 
-		expect(screen.getByRole("button", { name: "应用叠化" })).toBeDisabled();
+		expect(
+			screen.getByRole("button", { name: "Apply Dissolve" })
+		).toBeDisabled();
 	});
 
 	it("disables the apply button when the preset asset is unavailable", () => {
 		renderCard({ preset: futureAsset, available: false });
 
-		expect(screen.getByRole("button", { name: "应用未来素材" })).toBeDisabled();
+		expect(
+			screen.getByRole("button", { name: "Apply Future Asset" })
+		).toBeDisabled();
 	});
 
 	it("forwards drag start only for available presets", () => {

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 21594,
-			"checksumSha256": "a98c666e346aefb814699eea05e65fe2556b18c05941d1b3ea020bef50738f2f",
+			"byteSize": 17892,
+			"checksumSha256": "3f8b464285219adc8eb5fd33bf271e339c79e527d38c7acc5fea74c626635697",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-guofeng/ink@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2327,
-			"checksumSha256": "44982ceb1cd5f7443b7f4026334f8335ccbc01d51ca3d17c7eaa8909b398ae2b",
+			"byteSize": 2380,
+			"checksumSha256": "85bd1d85b8439a5d93d40595d0de1db87eb1082c23166c7594101dd2b71b362d",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -51,25 +51,26 @@
 		},
 		"definition": {
 			"id": "guofeng-ink",
-			"name": "国风水墨",
+			"name": "Chinese styleInk wash",
 			"category": "guofeng",
 			"groupId": "fancy",
 			"variantId": "ink",
-			"content": "国风",
+			"content": "Chinese style",
 			"stylePresetId": "editorial",
 			"keywords": [
 				"guofeng",
-				"国风",
+				"Chinese style",
 				"ink",
+				"Ink wash",
 				"水墨",
+				"国风",
 				"书法",
 				"brush",
 				"guofeng-ink",
-				"国风水墨",
+				"Chinese styleInk wash",
 				"fancy"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-guofeng-ink",
 				"packageId": "text-fancy-guofeng",
@@ -99,8 +100,8 @@
 		"template": {
 			"id": "guofeng-ink",
 			"type": "text",
-			"name": "国风水墨",
-			"content": "国风",
+			"name": "Chinese styleInk wash",
+			"content": "Chinese style",
 			"fontSize": 76,
 			"fontFamily": "serif",
 			"color": "#3f1d0b",

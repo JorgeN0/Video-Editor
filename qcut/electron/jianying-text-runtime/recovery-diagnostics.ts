@@ -9,10 +9,10 @@ function dependencyLabel({
 }: {
 	role: JianyingTextRuntimeDependencyRole;
 }) {
-	if (role === "animation") return "动画";
-	if (role === "effect-style") return "花字外观";
-	if (role === "font") return "字体";
-	return "贴纸";
+	if (role === "animation") return "Motion";
+	if (role === "effect-style") return "Styled text appearance";
+	if (role === "font") return "Font";
+	return "Stickers";
 }
 
 export function jianyingTextRecoveryFailureMessage({
@@ -26,15 +26,15 @@ export function jianyingTextRecoveryFailureMessage({
 }) {
 	const resource = `${dependencyLabel({ role })} ${resourceId}`;
 	if (reason === "recovery-disabled") {
-		return `${resource} 不在本机缓存中，且自动恢复已关闭。`;
+		return `${resource} is not in the local cache, and automatic recovery is turned off.`;
 	}
 	if (reason === "catalog-missing") {
-		return `${resource} 不在本机缓存中，剪映资源目录也没有可恢复记录。`;
+		return `${resource} is not in the local cache, and the JianYing resource catalog has no recoverable record of it.`;
 	}
 	if (reason === "hash-mismatch") {
-		return `${resource} 只有其他版本，项目要求的精确版本无法恢复。`;
+		return `Only other versions of ${resource} exist. The exact version the project requires cannot be recovered.`;
 	}
-	return `${resource} 不在本机剪映缓存中。`;
+	return `${resource} is not in the local JianYing cache.`;
 }
 
 export function jianyingTextRecoveryFailureDiagnostic({

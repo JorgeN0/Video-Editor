@@ -89,6 +89,6 @@ describe("compareShotSplitResults", () => {
 				torch: result({}),
 				toleranceFrames: -1,
 			})
-		).toThrow("容差");
+		).toThrow("comparison tolerance");
 	});
 });

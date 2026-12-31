@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15894,
-			"checksumSha256": "c14bd16552b073655010c2c6f77305d906e0d23a0b657e9b171c3bcd016164ca",
+			"byteSize": 13272,
+			"checksumSha256": "67fe845c7ac1199cfab4d88d0a008077fdaf4246e1bad9510cde1902b32bfb88",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-guofeng/chrome@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2475,
-			"checksumSha256": "0bcfa7fee091cd30c6b0a839a480f30855b16dc4aa63efc5cb613e9bedaad5c4",
+			"byteSize": 2503,
+			"checksumSha256": "3cdec2114cad0c66c526191a0c66a90537c03ec8ac24de7e82b9d621ea5c462e",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -56,26 +56,26 @@
 		},
 		"definition": {
 			"id": "guofeng-chrome",
-			"name": "国风金属",
+			"name": "Chinese styleMetal",
 			"category": "guofeng",
 			"groupId": "fancy",
 			"variantId": "chrome",
-			"content": "国风",
+			"content": "Chinese style",
 			"stylePresetId": "soft-shadow",
 			"keywords": [
 				"guofeng",
-				"国风",
+				"Chinese style",
 				"chrome",
+				"Metal",
 				"金属",
 				"银色",
 				"质感",
 				"metal",
 				"guofeng-chrome",
-				"国风金属",
+				"Chinese styleMetal",
 				"fancy"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-guofeng-chrome",
 				"packageId": "text-fancy-guofeng",
@@ -106,8 +106,8 @@
 		"template": {
 			"id": "guofeng-chrome",
 			"type": "text",
-			"name": "国风金属",
-			"content": "国风",
+			"name": "Chinese styleMetal",
+			"content": "Chinese style",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#fee2e2",

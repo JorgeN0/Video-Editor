@@ -16,7 +16,9 @@ export function EffectPlaybackCanvas({
 	session: CanvasPlaybackSession;
 }) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
-	const [message, setMessage] = useState<string | null>("正在读取效果预览…");
+	const [message, setMessage] = useState<string | null>(
+		"Loading effect preview…"
+	);
 	useEffect(() => {
 		const canvas = canvasRef.current;
 		const context = canvas?.getContext("2d", { alpha: false });
@@ -62,7 +64,9 @@ export function EffectPlaybackCanvas({
 				withPlaybackChange({
 					change: () => usePlaybackStore.getState().pause(),
 				});
-				setMessage(`效果预览读取失败：${reader.error.message}，请重新准备`);
+				setMessage(
+					`Could not read effect preview: ${reader.error.message}. Prepare it again`
+				);
 				return;
 			}
 			const bitmap = reader.get({ frame: target });
@@ -111,13 +115,15 @@ export function EffectPlaybackCanvas({
 				withPlaybackChange({
 					change: () => usePlaybackStore.getState().pause(),
 				});
-				setMessage(`效果预览准备失败：${session.stream.error.message}`);
+				setMessage(
+					`Could not prepare effect preview: ${session.stream.error.message}`
+				);
 				return;
 			}
 			session.stream?.setTarget({ frame: target });
 			reader.setTarget({ frame: target });
 			if (!reader.get({ frame: target })) {
-				setMessage("正在缓冲效果预览…");
+				setMessage("Buffering effect preview…");
 				if (usePlaybackStore.getState().isPlaying) {
 					resumeAfterBuffer = true;
 					withPlaybackChange({
@@ -248,14 +254,16 @@ export function EffectPlaybackControls({
 		>
 			<span role="status">
 				{preparing
-					? `正在准备当前位置的效果预览（已缓存 ${completed} 帧）`
+					? `Preparing effect preview at the current position (frames cached: ${completed})`
 					: status === "ready"
-						? `效果预览已开启，按播放位置分段准备（已缓存 ${completed} 帧）`
-						: (error ?? "准备后可连续播放美颜美体效果")}
+						? `Effect preview is on and prepares in segments as you play (frames cached: ${completed})`
+						: (error ??
+							"Once prepared, face retouch and body shaping effects play continuously")}
 			</span>
 			{warning ? (
 				<span role="status" title={warning}>
-					部分预览缓存暂时无法自动清理，可能额外占用磁盘空间。
+					Some preview cache could not be cleared automatically for now and may
+					use extra disk space.
 				</span>
 			) : null}
 			<button
@@ -268,7 +276,7 @@ export function EffectPlaybackControls({
 					if (event.key === "Escape") onCancel();
 				}}
 			>
-				{status === "ready" ? "重新准备" : "准备效果预览"}
+				{status === "ready" ? "Prepare again" : "Prepare effect preview"}
 			</button>
 			{preparing || status === "ready" ? (
 				<button
@@ -280,7 +288,7 @@ export function EffectPlaybackControls({
 						if (event.key === "Escape") onCancel();
 					}}
 				>
-					{preparing ? "取消" : "关闭效果预览"}
+					{preparing ? "Cancel" : "Turn off effect preview"}
 				</button>
 			) : null}
 		</div>

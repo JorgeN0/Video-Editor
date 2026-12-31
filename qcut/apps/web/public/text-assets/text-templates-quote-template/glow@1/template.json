@@ -21,34 +21,35 @@
 	},
 	"definition": {
 		"id": "quote-template-glow",
-		"name": "引用模板发光",
+		"name": "Quote templatesGlow",
 		"category": "quote-template",
 		"groupId": "templates",
 		"variantId": "glow",
-		"content": "用户原话",
+		"content": "In the user's words",
 		"stylePresetId": "cyan-neon",
 		"keywords": [
 			"quote-template",
-			"引用模板",
-			"引用",
-			"金句摘录",
-			"用户原话",
-			"一句话总结",
-			"观点引用",
+			"Quote templates",
+			"Quote",
+			"Memorable quote",
+			"In the user's words",
+			"One-line summary",
+			"Quoted opinion",
 			"quote",
+			"引用模板",
 			"金句",
 			"摘录",
 			"glow",
+			"Glow",
 			"发光",
 			"霓虹",
 			"夜景",
 			"neon",
 			"quote-template-glow",
-			"引用模板发光",
+			"Quote templatesGlow",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-quote-template-glow",
 			"packageId": "text-templates-quote-template",
@@ -76,8 +77,8 @@
 	"template": {
 		"id": "quote-template-glow",
 		"type": "text",
-		"name": "引用模板发光",
-		"content": "用户原话",
+		"name": "Quote templatesGlow",
+		"content": "In the user's words",
 		"fontSize": 70,
 		"fontFamily": "Arial",
 		"color": "#fff7ed",
@@ -121,27 +122,27 @@
 	},
 	"templatePack": {
 		"id": "pack-quote-template-glow",
-		"name": "引用模板发光 pack",
+		"name": "Quote templatesGlow pack",
 		"category": "quote-template",
 		"copySlots": [
 			{
-				"defaultContent": "用户原话",
+				"defaultContent": "In the user's words",
 				"elementIndex": 1,
 				"id": "quote",
-				"label": "引用正文"
+				"label": "Quote text"
 			},
 			{
-				"defaultContent": "— 观点摘录",
+				"defaultContent": "— Key quotes",
 				"elementIndex": 2,
 				"id": "attribution",
-				"label": "出处"
+				"label": "Source"
 			}
 		],
 		"elements": [
 			{
 				"id": "quote-template-glow",
 				"type": "text",
-				"name": "引用模板发光 Quote Mark",
+				"name": "Quote templatesGlow Quote Mark",
 				"content": "“",
 				"fontSize": 92,
 				"fontFamily": "Arial",
@@ -187,8 +188,8 @@
 			{
 				"id": "quote-template-glow",
 				"type": "text",
-				"name": "引用模板发光 Quote",
-				"content": "用户原话",
+				"name": "Quote templatesGlow Quote",
+				"content": "In the user's words",
 				"fontSize": 62,
 				"fontFamily": "Arial",
 				"color": "#fff7ed",
@@ -233,8 +234,8 @@
 			{
 				"id": "quote-template-glow",
 				"type": "text",
-				"name": "引用模板发光 Attribution",
-				"content": "— 观点摘录",
+				"name": "Quote templatesGlow Attribution",
+				"content": "— Key quotes",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "rgba(255,255,255,0.82)",

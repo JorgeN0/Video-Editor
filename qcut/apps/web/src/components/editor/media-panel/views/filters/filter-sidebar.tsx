@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import {
 	ChevronDown,
 	FlaskConical,
@@ -36,7 +37,7 @@ const MODE_OPTIONS: Array<{
 }> = [
 	{ id: "library", icon: Library, label: "Filter library" },
 	{ id: "favorites", icon: Star, label: "Favorites" },
-	{ id: "lab", icon: FlaskConical, label: "滤镜实验室" },
+	{ id: "lab", icon: FlaskConical, label: "Filter Lab" },
 ];
 
 function navigationButtonClass({ active }: { active: boolean }) {
@@ -59,6 +60,8 @@ function CategoryButton({
 	selectedCategory: FilterCategoryId;
 	onSelectCategory: FilterSidebarProps["onSelectCategory"];
 }) {
+	const { locale } = useTranslation();
+	const label = locale === "zh" ? category.localizedLabel : category.label;
 	const Icon = category.icon;
 	const active = selectedCategory === category.id;
 	return (
@@ -66,8 +69,8 @@ function CategoryButton({
 			type="button"
 			className={navigationButtonClass({ active })}
 			aria-pressed={active}
-			aria-label={`${category.label} / ${category.localizedLabel}`}
-			title={category.label}
+			aria-label={label}
+			title={label}
 			data-testid={`filter-category-${category.id}`}
 			onClick={() => onSelectCategory({ category: category.id, mode })}
 			onKeyDown={(event) => {
@@ -77,9 +80,7 @@ function CategoryButton({
 			}}
 		>
 			<Icon className="size-3.5 shrink-0" aria-hidden="true" />
-			<span className="min-w-0 truncate whitespace-nowrap">
-				{category.localizedLabel}
-			</span>
+			<span className="min-w-0 truncate whitespace-nowrap">{label}</span>
 		</button>
 	);
 }

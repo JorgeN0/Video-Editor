@@ -81,11 +81,11 @@ test("skin reference exports isolate each control and preserve the neutral basel
 			.click();
 		await page
 			.getByTestId("media-properties")
-			.getByRole("tab", { name: "美颜美体", exact: true })
+			.getByRole("tab", { name: "Retouch", exact: true })
 			.click();
 		const skinGroup = page
 			.getByTestId("jianying-portrait-adjustments")
-			.getByRole("button", { name: "皮肤管理", exact: true });
+			.getByRole("button", { name: "Skin care", exact: true });
 		if ((await skinGroup.getAttribute("aria-expanded")) !== "true")
 			await skinGroup.click();
 		return sample;
@@ -96,10 +96,15 @@ test("skin reference exports isolate each control and preserve the neutral basel
 			source,
 			duration: 5,
 		});
-		await panel.getByRole("button", { name: "五官精修", exact: true }).click();
-		await panel.getByRole("button", { name: "皮肤管理", exact: true }).click();
+		await panel
+			.getByRole("button", { name: "Facial features", exact: true })
+			.click();
+		await panel.getByRole("button", { name: "Skin care", exact: true }).click();
 		const skin = page.getByTestId("portrait-section-skin");
-		const reset = skin.getByRole("button", { name: "重置本组", exact: true });
+		const reset = skin.getByRole("button", {
+			name: "Reset this group",
+			exact: true,
+		});
 		const capture = createPortraitReferenceCapture({ output });
 		await expect.poll(() => readValues({ page })).toEqual({});
 		const neutral = await captureExport({ name: "neutral" });

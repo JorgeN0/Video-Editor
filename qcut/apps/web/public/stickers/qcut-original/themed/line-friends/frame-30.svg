@@ -5,7 +5,7 @@
 		</filter>
 	</defs>
 	<g filter="url(#shadow)">
-		<rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="white" stroke-width="34"/><rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="#f8f9fa" stroke-width="17"/><path d="M 80 161 V 80 H 161 M 351 80 H 432 V 161 M 432 351 V 432 H 351 M 161 432 H 80 V 351" fill="none" stroke="#30343f" stroke-width="12" stroke-linecap="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#30343f" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="74" font-weight="900">陪着你</text>
+		<rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="white" stroke-width="34"/><rect x="55" y="55" width="402" height="402" rx="73" fill="none" stroke="#f8f9fa" stroke-width="17"/><path d="M 80 161 V 80 H 161 M 351 80 H 432 V 161 M 432 351 V 432 H 351 M 161 432 H 80 V 351" fill="none" stroke="#30343f" stroke-width="12" stroke-linecap="round"/><text x="256" y="258" text-anchor="middle" dominant-baseline="middle" fill="#30343f" stroke="white" stroke-width="16" paint-order="stroke" stroke-linejoin="round" font-family="PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="69" font-weight="900">I&apos;m here</text>
 		<g transform="translate(65 54)" fill="white" stroke="#30343f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
 			<path d="M 24 45 Q 3 21 14 4 Q 36 4 45 27 Q 70 14 95 27 Q 104 4 126 4 Q 137 21 116 45 Q 131 72 116 102 Q 93 128 70 117 Q 47 128 24 102 Q 9 72 24 45 Z"/>
 			<circle cx="50" cy="66" r="4" fill="#30343f"/><circle cx="90" cy="66" r="4" fill="#30343f"/>

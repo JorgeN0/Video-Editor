@@ -186,7 +186,7 @@ function missingEffectStyleDiagnostic({
 	return {
 		code: "effect-style-package-missing",
 		severity: "error",
-		message: `花字外观资源 ${resourceId} 未下载，将使用普通文字外观继续渲染。`,
+		message: `Styled text appearance resource ${resourceId} is not downloaded. Rendering will continue with a plain text appearance.`,
 		resourceId,
 	};
 }
@@ -199,7 +199,7 @@ function unresolvedRuntimeDependencyDiagnostic({
 	return {
 		code: "runtime-dependency-unresolved",
 		severity: "warning",
-		message: `形状动画资源 ${resourceId} 无法恢复，将移除受影响的形状层并继续渲染其余内容。`,
+		message: `Shape animation resource ${resourceId} could not be recovered. The affected shape layers will be removed and the rest will still be rendered.`,
 		resourceId,
 	};
 }
@@ -212,7 +212,7 @@ function missingTemplateFontDiagnostic({
 	return {
 		code: "template-font-missing",
 		severity: "warning",
-		message: `模板字体 ${resourceId} 无法恢复，将仅为受影响字槽使用系统中文字体。`,
+		message: `Template font ${resourceId} could not be recovered. A system Chinese font will be used for the affected text slots only.`,
 		resourceId,
 	};
 }
@@ -225,7 +225,7 @@ function runtimeComponentEffectStyleDiagnostic({
 	return {
 		code: "effect-style-runtime-component",
 		severity: "warning",
-		message: `花字外观资源 ${resourceId} 使用剪映运行时组件，将由本机私有运行时渲染。`,
+		message: `Styled text appearance resource ${resourceId} uses JianYing runtime components and will be rendered by the private runtime on this PC.`,
 		resourceId,
 	};
 }

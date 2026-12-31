@@ -1,3 +1,5 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
+import { useTranslation } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import {
 	buildClipTransitionContentStyle,
@@ -153,6 +155,8 @@ export function TransitionPreview({
 	sources?: TransitionPreviewSources;
 	available?: boolean;
 }) {
+	const { locale } = useTranslation();
+	const showName = usePresetName();
 	const fallback = (
 		<CssTransitionPreview
 			preset={preset}
@@ -165,7 +169,9 @@ export function TransitionPreview({
 			<JianyingLocalTransitionPreview
 				presetId={preset.id}
 				packageHash={preset.packageHash}
-				localizedName={preset.localizedName}
+				localizedName={
+					locale === "zh" ? preset.localizedName : showName(preset.name)
+				}
 				available={available}
 				isPlaying={isPlaying}
 				fallback={fallback}

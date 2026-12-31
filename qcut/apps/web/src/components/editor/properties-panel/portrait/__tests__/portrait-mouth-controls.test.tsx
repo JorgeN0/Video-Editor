@@ -43,14 +43,14 @@ describe("mouth control layout", () => {
 				.getAllByRole("slider")
 				.map((slider) => slider.getAttribute("aria-label"))
 		).toEqual(["白牙", "嘴大小", "嘴高低", "嘴倾斜", "微笑唇", "笑容"]);
-		const lips = screen.getByLabelText("微笑唇数值");
+		const lips = screen.getByLabelText("微笑唇 value");
 		fireEvent.change(lips, { target: { value: "-70" } });
 		fireEvent.blur(lips);
 		expect(lips).toHaveValue("-50");
-		const smile = screen.getByLabelText("笑容数值");
+		const smile = screen.getByLabelText("笑容 value");
 		fireEvent.change(smile, { target: { value: "100" } });
 		fireEvent.blur(smile);
-		fireEvent.click(screen.getByRole("button", { name: "重置微笑唇" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset 微笑唇" }));
 		expect(
 			JSON.parse(screen.getByTestId("mouth-values").textContent ?? "{}")
 		).toEqual({
@@ -59,13 +59,13 @@ describe("mouth control layout", () => {
 			face_adjust_Smile: 100,
 		});
 		fireEvent.click(screen.getByRole("button", { name: "精修" }));
-		expect(screen.getByLabelText("嘴巴宽度数值")).toHaveValue("20");
+		expect(screen.getByLabelText("嘴巴宽度 value")).toHaveValue("20");
 	});
 	it("disables only the missing package", () => {
 		render(<Harness ready={false} />);
 		fireEvent.click(screen.getByRole("button", { name: "嘴巴" }));
-		expect(screen.getByLabelText("笑容数值")).toBeDisabled();
-		expect(screen.getByLabelText("微笑唇数值")).not.toBeDisabled();
-		expect(screen.getByLabelText("嘴大小数值")).not.toBeDisabled();
+		expect(screen.getByLabelText("笑容 value")).toBeDisabled();
+		expect(screen.getByLabelText("微笑唇 value")).not.toBeDisabled();
+		expect(screen.getByLabelText("嘴大小 value")).not.toBeDisabled();
 	});
 });

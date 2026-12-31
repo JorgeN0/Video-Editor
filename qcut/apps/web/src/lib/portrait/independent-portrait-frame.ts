@@ -34,13 +34,14 @@ function independentPortraitError({ error }: { error: unknown }) {
 
 function describeWorkerFailure({ text }: { text: string }) {
 	if (text.includes("unverified skin segmentation profile"))
-		return "自研美颜的磨皮、美白暂不支持这个画面比例，可改用原生，或使用 16:9、9:16、3:4 等画布";
+		return "Offcut face retouch skin smoothing and whitening do not support this aspect ratio yet. Switch to native, or use a 16:9, 9:16, 3:4 or similar canvas";
 	const exceptions = [
 		// Tracebacks arrive JSON-escaped, so lines end in a literal "\n".
 		...text.matchAll(/(?:^|\s|\\n)([A-Z]\w*(?:Error|Exception)): ([^\\"\n]+)/g),
 	];
 	const last = exceptions.at(-1);
-	if (last) return `自研美颜引擎出错：${last[1]}: ${last[2].trim()}`;
+	if (last)
+		return `Offcut face retouch engine error: ${last[1]}: ${last[2].trim()}`;
 	return text.replace(
 		/^Error invoking remote method '[^']+': (?:Error: )?/,
 		""
@@ -83,18 +84,18 @@ export async function renderIndependentPortraitFrame({
 		hasIndependentBodyVideoAdjustments({ adjustments })
 	)
 		throw new Error(
-			"原生调度 CoreML 美体需要可用的视频序列处理，请检查运行环境、视频帧率和稳定设置"
+			"Natively scheduled CoreML body shaping needs working video sequence processing. Check the runtime environment, video frame rate and stabilization settings"
 		);
 	const { bodyVideoProfile: _profile, ...stillAdjustments } =
 		converted.adjustments;
 	const { width, height } = source;
 	if (!independentPortraitDimensionsValid({ width, height }))
 		throw new Error(
-			"自研美颜需要有效画面尺寸，最长边不超过 4096，总像素不超过 8294400"
+			"Offcut face retouch needs a valid frame size, with the longest side no more than 4096 and total pixels no more than 8294400"
 		);
 	const api = window.electronAPI?.beautyLab;
 	if (!api?.renderIndependentFrame || !api.cancelIndependent)
-		throw new Error("自研美颜需要 Offcut 桌面版");
+		throw new Error("Offcut face retouch requires the Offcut desktop app");
 	const describe = (error: unknown) => {
 		signal?.throwIfAborted();
 		throw independentPortraitError({ error });
@@ -118,7 +119,7 @@ export async function renderIndependentPortraitFrame({
 			});
 	signal?.throwIfAborted();
 	if (rendered.byteLength !== source.data.byteLength)
-		throw new Error("自研美颜返回了不匹配的画面");
+		throw new Error("Offcut face retouch returned a mismatched frame");
 	// The engine takes opaque frames; letterboxed preview borders are restored here.
 	const output = Uint8ClampedArray.from(rendered);
 	for (let index = 3; index < output.length; index += 4)
@@ -150,7 +151,7 @@ async function renderIndependentStillFrame({
 	const { width, height } = source;
 	const render = api.renderIndependentFrame;
 	if (!render || !api.cancelIndependent)
-		throw new Error("自研美颜需要 Offcut 桌面版");
+		throw new Error("Offcut face retouch requires the Offcut desktop app");
 	const rgba = new Uint8Array(source.data);
 	for (let index = 3; index < rgba.length; index += 4) rgba[index] = 255;
 	const sourceEvidence =
@@ -178,7 +179,7 @@ async function renderIndependentStillFrame({
 			result.width !== width ||
 			result.height !== height
 		)
-			throw new Error("自研美颜返回了不匹配的画面");
+			throw new Error("Offcut face retouch returned a mismatched frame");
 		return result.rgba;
 	} finally {
 		signal?.removeEventListener("abort", cancel);

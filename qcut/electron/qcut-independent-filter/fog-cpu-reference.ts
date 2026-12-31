@@ -69,10 +69,10 @@ export async function renderFogCpuReference({
 			rgba.length !== expected ||
 			stages.some((stage) => stage.rgba.length !== expected)
 		) {
-			throw new Error("C++ 对照输出尺寸不一致。");
+			throw new Error("C++ comparison output size does not match.");
 		}
 		if (!Buffer.from(rgba).equals(stages[stages.length - 1].rgba))
-			throw new Error("C++ 最终阶段与输出不一致。");
+			throw new Error("The final C++ stage does not match the output.");
 		return { rgba, stages, binarySha256 };
 	} finally {
 		await rm(directory, { recursive: true, force: true });

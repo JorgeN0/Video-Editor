@@ -27,7 +27,7 @@ export async function exercisePresetPersistence({
 	output: string;
 }) {
 	await page.setViewportSize({ width: 1440, height: 900 });
-	await ["默认布局", "音频创作"].reduce(async (previous, label) => {
+	await ["默认布局", "Audio creation"].reduce(async (previous, label) => {
 		await previous;
 		await selectPreset({ page, label });
 		const initial = await timelineTop({ page });
@@ -43,7 +43,7 @@ export async function exercisePresetPersistence({
 		const resized = await timelineTop({ page });
 		await selectPreset({
 			page,
-			label: label === "默认布局" ? "音频创作" : "默认布局",
+			label: label === "默认布局" ? "Audio creation" : "默认布局",
 		});
 		await selectPreset({ page, label });
 		await expect.poll(() => timelineTop({ page })).toBeCloseTo(resized, 0);

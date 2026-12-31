@@ -37,7 +37,7 @@ export function MediaMaskShapeGrid({
 										event.preventDefault();
 										onSelect(shape.type);
 									}}
-									aria-label={`${selected ? "已选" : "选择"}${shape.label}蒙版`}
+									aria-label={`${selected ? "Selected" : "Select and trim"} ${shape.label} mask`}
 									aria-pressed={selected}
 									data-mask-shape={shape.type}
 								>
@@ -61,7 +61,7 @@ export function MediaMaskShapeGrid({
 									</span>
 								</button>
 							</TooltipTrigger>
-							<TooltipContent>{shape.label}蒙版</TooltipContent>
+							<TooltipContent>{shape.label} mask</TooltipContent>
 						</Tooltip>
 					);
 				})}

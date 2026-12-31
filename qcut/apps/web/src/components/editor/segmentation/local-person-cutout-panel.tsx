@@ -112,7 +112,7 @@ export function LocalPersonCutoutPanel({
 				if (active) setFineStatus(status.message);
 			})
 			.catch(() => {
-				if (active) setFineStatus("精细抠像暂不可用");
+				if (active) setFineStatus("Fine cutout is temporarily unavailable");
 			});
 		return () => {
 			active = false;
@@ -150,7 +150,7 @@ export function LocalPersonCutoutPanel({
 		existingTaskId?: string;
 	} = {}) => {
 		if (!addMediaItem) {
-			toast.error("素材库尚未就绪");
+			toast.error("Media store not ready");
 			return;
 		}
 		const cloudTasks = useCloudTaskStore.getState();
@@ -158,9 +158,9 @@ export function LocalPersonCutoutPanel({
 			existingTaskId ??
 			cloudTasks.createTask({
 				kind: "cutout",
-				label: `人物抠像：${sourceFile.name}`,
+				label: `Portrait cutout: ${sourceFile.name}`,
 				payload: { projectId, sourceName: sourceFile.name },
-				message: "正在准备人物抠像",
+				message: "Preparing portrait cutout",
 			});
 		const existingTask = cloudTasks.tasks.find(
 			(candidate) => candidate.id === taskId
@@ -198,14 +198,14 @@ export function LocalPersonCutoutPanel({
 			taskId,
 			actions: { cancel, retry, open },
 		});
-		cloudTasks.startTask({ id: taskId, message: "正在准备人物抠像" });
+		cloudTasks.startTask({ id: taskId, message: "Preparing portrait cutout" });
 		const startedAt = Date.now();
 		setTaskPhase("processing");
 		setTaskError(undefined);
 		setProcessingState({
 			isProcessing: true,
 			progress: 0,
-			statusMessage: "正在准备人物抠像...",
+			statusMessage: "Preparing portrait cutout...",
 			elapsedTime: 0,
 		});
 
@@ -240,7 +240,7 @@ export function LocalPersonCutoutPanel({
 				controller.signal.aborted ||
 				abortControllerRef.current !== controller
 			) {
-				throw new DOMException("人物抠像已取消", "AbortError");
+				throw new DOMException("Portrait cutout canceled", "AbortError");
 			}
 			const filename = cutoutFilename(sourceFile.name);
 			const file = new File([result.blob], filename, {
@@ -282,7 +282,7 @@ export function LocalPersonCutoutPanel({
 				controller.signal.aborted ||
 				abortControllerRef.current !== controller
 			) {
-				throw new DOMException("人物抠像已取消", "AbortError");
+				throw new DOMException("Portrait cutout canceled", "AbortError");
 			}
 			const attached =
 				onMaskReady?.({
@@ -299,13 +299,13 @@ export function LocalPersonCutoutPanel({
 				isProcessing: false,
 				progress: 100,
 				statusMessage: attached
-					? "人物蒙版已应用到所选片段"
-					: "透明人物视频已添加到素材库",
+					? "Portrait mask applied to the selected clip"
+					: "Transparent portrait video added to the media library",
 				elapsedTime: (Date.now() - startedAt) / 1000,
 			});
 			const completedMessage = attached
-				? "人物蒙版已应用到所选片段"
-				: "透明人物视频已添加到素材库";
+				? "Portrait mask applied to the selected clip"
+				: "Transparent portrait video added to the media library";
 			useCloudTaskStore.getState().completeTask({
 				id: taskId,
 				message: completedMessage,
@@ -322,7 +322,7 @@ export function LocalPersonCutoutPanel({
 					taskId,
 					actions: { open, retry },
 				});
-				toast.success("已撤销人物抠像结果");
+				toast.success("Portrait cutout result undone");
 			};
 			registerCloudTaskRuntimeActions({
 				taskId,
@@ -340,7 +340,7 @@ export function LocalPersonCutoutPanel({
 				return;
 			}
 			const failureMessage = canceled
-				? "人物跟踪已取消"
+				? "Portrait tracking canceled"
 				: error instanceof Error
 					? error.message
 					: String(error);
@@ -350,12 +350,14 @@ export function LocalPersonCutoutPanel({
 			setProcessingState({
 				isProcessing: false,
 				progress: 0,
-				statusMessage: canceled ? "人物抠像已取消" : "人物抠像失败",
+				statusMessage: canceled
+					? "Portrait cutout canceled"
+					: "Portrait cutout failed",
 				elapsedTime: (Date.now() - startedAt) / 1000,
 			});
 			if (canceled) {
 				pauseGeneratedMaskTracking({
-					message: "人物跟踪已暂停",
+					message: "Portrait tracking paused",
 					trackingRequestId: trackingRequest?.requestId,
 				});
 				useCloudTaskStore.getState().cancelTask({ id: taskId });
@@ -364,7 +366,7 @@ export function LocalPersonCutoutPanel({
 					id: taskId,
 					error: failureMessage,
 				});
-				toast.error("人物抠像失败", { description: failureMessage });
+				toast.error("Portrait cutout failed", { description: failureMessage });
 			}
 		} finally {
 			unregisterMaskTrackingRuntime();
@@ -419,17 +421,17 @@ export function LocalPersonCutoutPanel({
 								onClick={() => selectQuality(value)}
 								data-testid={`person-cutout-quality-${value}`}
 							>
-								{value === "basic" ? "基础" : "精细"}
+								{value === "basic" ? "Basic" : "Fine"}
 							</Button>
 						))}
 					</div>
 					<p className="text-xs leading-5 text-muted-foreground">
-						基础处理速度较快，精细效果更佳，但耗时较长
+						Basic is faster. Fine gives better results but takes longer
 					</p>
 				</div>
 				<details className="group rounded-sm border px-3 py-2">
 					<summary className="flex cursor-pointer list-none items-center justify-between text-xs font-medium">
-						高级
+						Advanced
 						<ChevronDown className="size-3.5 transition-transform group-open:rotate-180" />
 					</summary>
 					<div className="mt-3 space-y-3">
@@ -454,8 +456,8 @@ export function LocalPersonCutoutPanel({
 						data-testid="person-cutout-result"
 					>
 						{resultApplied
-							? "人物抠像结果已生成并应用"
-							: "人物抠像结果已生成，已添加到素材库"}
+							? "Portrait cutout result generated and applied"
+							: "Portrait cutout result generated and added to the media library"}
 					</p>
 				)}
 				<CutoutTaskStatus
@@ -463,9 +465,9 @@ export function LocalPersonCutoutPanel({
 					progress={progress}
 					message={
 						taskPhase === "canceled"
-							? "人物抠像已取消"
+							? "Portrait cutout canceled"
 							: taskPhase === "error"
-								? "人物抠像失败"
+								? "Portrait cutout failed"
 								: statusMessage
 					}
 					elapsedTime={elapsedTime}
@@ -494,7 +496,7 @@ export function LocalPersonCutoutPanel({
 					data-testid="person-cutout-export"
 				>
 					{isProcessing ? <Loader2 className="size-4 animate-spin" /> : null}
-					{onMaskReady ? "开始并应用" : "开始人物抠像"}
+					{onMaskReady ? "Start and apply" : "Start portrait cutout"}
 				</Button>
 			</div>
 		</div>

@@ -98,7 +98,7 @@ describe("Jianying motion tracking IPC", () => {
 				Promise.resolve().then(() =>
 					getHandler({ channel })(context.iframeEvent, request())
 				)
-			).rejects.toThrow("非主窗口");
+			).rejects.toThrow("rejected a request from a non-main window");
 		}
 	});
 
@@ -176,7 +176,7 @@ describe("Jianying motion tracking IPC", () => {
 
 		await expect(
 			track(context.event, { ...request(), taskId: "task-2" })
-		).rejects.toThrow("已有运动跟踪任务");
+		).rejects.toThrow("A motion tracking task is already");
 		await getHandler({ channel: JIANYING_MOTION_TRACKING_CANCEL_CHANNEL })(
 			context.event,
 			{ taskId: "task" }

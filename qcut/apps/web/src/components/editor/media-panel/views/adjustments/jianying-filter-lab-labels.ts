@@ -7,18 +7,18 @@ export const JIANYING_FILTER_IMPLEMENTATION_LABELS: Record<
 	JianyingFilterImplementation,
 	string
 > = {
-	"single-lut": "单 LUT",
-	"dual-lut": "双 LUT",
-	"face-region-lut": "面部区域 LUT",
+	"single-lut": "Single LUT",
+	"dual-lut": "Dual LUT",
+	"face-region-lut": "Face region LUT",
 	shader: "Shader",
-	"face-ai": "人脸 AI",
-	unknown: "待识别",
+	"face-ai": "Face AI",
+	unknown: "Unidentified",
 };
 
 export const VERIFICATION_LABELS = {
-	unverified: "未验证",
-	close: "接近",
-	verified: "已验证",
+	unverified: "Unverified",
+	close: "Close",
+	verified: "Verified",
 } as const;
 
 /**
@@ -58,7 +58,7 @@ export function cacheLabel({
 }: {
 	filter: JianyingFilterLabFilterSummary;
 }) {
-	if (filter.available) return "可用";
-	if (filter.cacheStatus === "cached") return "已缓存";
-	return "缓存不完整";
+	if (filter.available) return "Ready";
+	if (filter.cacheStatus === "cached") return "Cached";
+	return "Incomplete cache";
 }

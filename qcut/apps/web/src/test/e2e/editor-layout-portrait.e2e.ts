@@ -235,7 +235,7 @@ test("portrait controls remain reachable across six layouts and three window siz
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await selectPreset({ page, label: "默认布局" });
 	records.push(await capture({ page, output, name: "switch-1-default" }));
-	await selectPreset({ page, label: "音频创作" });
+	await selectPreset({ page, label: "Audio creation" });
 	records.push(await capture({ page, output, name: "switch-2-audio" }));
 	await page.getByTitle("面板布局预设", { exact: true }).click();
 	await page

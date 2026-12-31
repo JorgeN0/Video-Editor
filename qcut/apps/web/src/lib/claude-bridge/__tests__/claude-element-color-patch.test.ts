@@ -618,7 +618,7 @@ describe("a custom 3D LUT through element patch", () => {
 				elementId: "clip",
 				changes: {
 					color: {
-						lut: { enabled: false, presetId: "none", name: "无", cube: null },
+						lut: { enabled: false, presetId: "none", name: "None", cube: null },
 					},
 				} as never,
 				pushHistory: false,

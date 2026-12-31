@@ -68,21 +68,21 @@ test.describe("Media mask inspector visual parity", () => {
 		await expect(properties).toBeVisible();
 		await properties
 			.getByTestId("media-properties-primary-tabs")
-			.getByRole("tab", { name: "调整", exact: true })
+			.getByRole("tab", { name: "Adjust", exact: true })
 			.click();
 
 		const colorPanel = properties.getByTestId("color-properties-panel");
-		await colorPanel.getByRole("tab", { name: "蒙版", exact: true }).click();
+		await colorPanel.getByRole("tab", { name: "Mask", exact: true }).click();
 		const maskEditor = colorPanel.getByTestId("media-mask-properties");
 
 		await maskEditor.getByRole("button", { name: "选择矩形蒙版" }).click();
 		await expect(
-			maskEditor.getByText("蒙版参数", { exact: true })
+			maskEditor.getByText("Mask parameters", { exact: true })
 		).toBeVisible();
 		await expect(maskEditor.getByLabel("宽度数值")).toBeVisible();
 		await expect(maskEditor.getByLabel("高度数值")).toBeVisible();
 		await expect(
-			maskEditor.getByRole("slider", { name: "圆角" })
+			maskEditor.getByRole("slider", { name: "Corner radius" })
 		).toBeVisible();
 		await properties.screenshot({
 			path: path.join(outputDirectory, "01-rectangle-mask-inspector.jpg"),
@@ -94,9 +94,9 @@ test.describe("Media mask inspector visual parity", () => {
 		await maskEditor.getByRole("button", { name: "选择线性蒙版" }).click();
 		await expect(maskEditor.getByLabel("宽度数值")).toHaveCount(0);
 		await expect(maskEditor.getByLabel("高度数值")).toHaveCount(0);
-		await expect(maskEditor.getByRole("slider", { name: "圆角" })).toHaveCount(
-			0
-		);
+		await expect(
+			maskEditor.getByRole("slider", { name: "Corner radius" })
+		).toHaveCount(0);
 		await properties.screenshot({
 			path: path.join(outputDirectory, "02-linear-mask-inspector.jpg"),
 			type: "jpeg",

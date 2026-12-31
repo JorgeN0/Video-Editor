@@ -1,3 +1,5 @@
+import { presetName } from "@/lib/i18n/preset-name";
+import { useLocaleStore } from "@/stores/locale-store";
 import type { MouseEventHandler } from "react";
 import {
 	AudioLines,
@@ -102,7 +104,10 @@ function ShotSplitEngineItems({
 							<span>{locale === "zh" ? item.zh : item.en}</span>
 							{unavailable && (
 								<span className="max-w-72 truncate text-xs text-muted-foreground">
-									{status.message}
+									{presetName({
+										name: status.message,
+										locale: useLocaleStore.getState().locale,
+									})}
 								</span>
 							)}
 						</span>
@@ -321,7 +326,9 @@ export function VideoClipContextMenu({
 			<ContextMenuSub>
 				<ContextMenuSubTrigger>
 					<SplitSquareHorizontal />
-					{locale === "zh" ? "指定镜头分割引擎" : "Shot split with engine"}
+					{locale === "zh"
+						? "Choose shot split engine"
+						: "Shot split with engine"}
 				</ContextMenuSubTrigger>
 				<ContextMenuSubContent>
 					<ShotSplitEngineItems

@@ -29,9 +29,9 @@ type WheelChannel = "r" | "g" | "b";
 
 const WHEEL_NAMES = ["shadows", "midtones", "highlights", "offset"] as const;
 const WHEEL_CHANNELS = [
-	{ key: "r", color: "bg-red-500", label: "红" },
-	{ key: "g", color: "bg-green-500", label: "绿" },
-	{ key: "b", color: "bg-blue-500", label: "蓝" },
+	{ key: "r", color: "bg-red-500", label: "Red" },
+	{ key: "g", color: "bg-green-500", label: "Green" },
+	{ key: "b", color: "bg-blue-500", label: "Blue" },
 ] as const;
 
 function clampWheelValue({ value }: { value: number }) {
@@ -77,8 +77,8 @@ function wheelChannelValue({
 }
 
 const WHEEL_MODE_LABELS = {
-	tonal: "一级色轮",
-	"lift-gamma-gain": "log色轮",
+	tonal: "Primary color wheels",
+	"lift-gamma-gain": "Log color wheels",
 } as const;
 
 function wheelDisplayLabels({
@@ -88,17 +88,17 @@ function wheelDisplayLabels({
 }): Record<WheelName, string> {
 	if (mode === "lift-gamma-gain") {
 		return {
-			shadows: "暗部",
-			midtones: "中灰",
-			highlights: "亮部",
-			offset: "偏移",
+			shadows: "Shadows",
+			midtones: "Midtones",
+			highlights: "Highlights",
+			offset: "Offset",
 		};
 	}
 	return {
-		shadows: "暗部",
-		midtones: "中灰",
-		highlights: "亮部",
-		offset: "偏移",
+		shadows: "Shadows",
+		midtones: "Midtones",
+		highlights: "Highlights",
+		offset: "Offset",
 	};
 }
 
@@ -228,7 +228,7 @@ export function ColorWheelSettingsPanel({
 					className="mt-3 w-full"
 					onClick={bindings.onApplyAll}
 				>
-					应用调色到全部片段
+					Apply grading to all clips
 				</Button>
 			)}
 		</>
@@ -251,7 +251,7 @@ function ColorWheelModule({
 		updateWheel(wheel, { ...DEFAULT_MEDIA_COLOR_SETTINGS.wheels[wheel] });
 	return (
 		<ColorModuleSection
-			title="色轮"
+			title="Color wheels"
 			enabled={settings.wheels.enabled}
 			onEnabledChange={(enabled) =>
 				onSettingsChange({
@@ -287,14 +287,14 @@ function ColorWheelModule({
 					}}
 				>
 					<SelectTrigger
-						aria-label="色轮模式"
+						aria-label="Color wheel mode"
 						className="h-8 w-full justify-start rounded-md bg-foreground/10 px-3 text-xs"
 					>
 						<SelectValue>{WHEEL_MODE_LABELS[settings.wheels.mode]}</SelectValue>
 					</SelectTrigger>
 					<SelectContent>
-						<SelectItem value="tonal">一级色轮</SelectItem>
-						<SelectItem value="lift-gamma-gain">log色轮</SelectItem>
+						<SelectItem value="tonal">Primary color wheels</SelectItem>
+						<SelectItem value="lift-gamma-gain">Log color wheels</SelectItem>
 					</SelectContent>
 				</Select>
 			</div>
@@ -309,15 +309,15 @@ function ColorWheelModule({
 									variant="text"
 									size="icon"
 									className="size-5"
-									aria-label={`重置${wheelLabels[wheel]}色轮`}
-									title={`重置${wheelLabels[wheel]}色轮`}
+									aria-label={`Reset ${wheelLabels[wheel]} color wheel`}
+									title={`Reset ${wheelLabels[wheel]} color wheel`}
 									onClick={() => resetWheel(wheel)}
 								>
 									<RotateCcw className="size-3" />
 								</Button>
 							</div>
 							<ColorWheelPad
-								label={`${wheelLabels[wheel]}色轮`}
+								label={`${wheelLabels[wheel]} color wheel`}
 								value={settings.wheels[wheel]}
 								onChange={(value) => updateWheel(wheel, value)}
 								onInteractionStart={bindings.onInteractionStart}
@@ -366,7 +366,7 @@ function ColorWheelModule({
 			</div>
 			<details className="border-t border-border/70 pt-2">
 				<summary className="cursor-pointer text-xs text-muted-foreground">
-					亮度与关键帧
+					Brightness and keyframes
 				</summary>
 				<div className="space-y-3 pt-2">
 					<ColorKeyframedControl
@@ -389,7 +389,7 @@ function ColorWheelModule({
 							<ColorKeyframedControl
 								property={`wheels.${wheel}.luminance`}
 								bindings={bindings}
-								label={`${wheelLabels[wheel]}亮度`}
+								label={`${wheelLabels[wheel]} brightness`}
 							/>
 						</div>
 					))}
@@ -397,7 +397,7 @@ function ColorWheelModule({
 			</details>
 			<div className="flex justify-end border-t border-border/70 pt-3">
 				<Button type="button" size="sm" onClick={() => bindings.onSavePreset()}>
-					保存预设
+					Save preset
 				</Button>
 			</div>
 		</ColorModuleSection>

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 7416,
-			"checksumSha256": "7697a6821d4175400abb0b0e8bf7b9f16648628b9319c4354ef9f7fcc414845a",
+			"byteSize": 7654,
+			"checksumSha256": "0ec2e4aca4628bbce3117b994d901810e4f4dac85c1bc390ba95c431e0822561",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-quote-template/candy@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6309,
-			"checksumSha256": "f89a305a3ca0245f44639715169ae2e6aec8ce3b4f16896e8c01ab7cfb4e3138",
+			"byteSize": 6348,
+			"checksumSha256": "cfce1bcdac6c5f317fec967482f7cad3aa954638211964b4763e0111a455613e",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,33 +50,34 @@
 		},
 		"definition": {
 			"id": "quote-template-candy",
-			"name": "引用模板糖果",
+			"name": "Quote templatesCandy",
 			"category": "quote-template",
 			"groupId": "templates",
 			"variantId": "candy",
-			"content": "观点引用",
+			"content": "Quoted opinion",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"quote-template",
-				"引用模板",
-				"引用",
-				"金句摘录",
-				"用户原话",
-				"一句话总结",
-				"观点引用",
+				"Quote templates",
+				"Quote",
+				"Memorable quote",
+				"In the user's words",
+				"One-line summary",
+				"Quoted opinion",
 				"quote",
+				"引用模板",
 				"金句",
 				"摘录",
 				"candy",
+				"Candy",
 				"糖果",
 				"甜美",
 				"粉色",
 				"quote-template-candy",
-				"引用模板糖果",
+				"Quote templatesCandy",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-quote-template-candy",
 				"packageId": "text-templates-quote-template",
@@ -106,8 +107,8 @@
 		"template": {
 			"id": "quote-template-candy",
 			"type": "text",
-			"name": "引用模板糖果",
-			"content": "观点引用",
+			"name": "Quote templatesCandy",
+			"content": "Quoted opinion",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",
@@ -151,27 +152,27 @@
 		},
 		"templatePack": {
 			"id": "pack-quote-template-candy",
-			"name": "引用模板糖果 pack",
+			"name": "Quote templatesCandy pack",
 			"category": "quote-template",
 			"copySlots": [
 				{
-					"defaultContent": "观点引用",
+					"defaultContent": "Quoted opinion",
 					"elementIndex": 1,
 					"id": "quote",
-					"label": "引用正文"
+					"label": "Quote text"
 				},
 				{
-					"defaultContent": "— 观点摘录",
+					"defaultContent": "— Key quotes",
 					"elementIndex": 2,
 					"id": "attribution",
-					"label": "出处"
+					"label": "Source"
 				}
 			],
 			"elements": [
 				{
 					"id": "quote-template-candy",
 					"type": "text",
-					"name": "引用模板糖果 Quote Mark",
+					"name": "Quote templatesCandy Quote Mark",
 					"content": "“",
 					"fontSize": 92,
 					"fontFamily": "Arial",
@@ -217,8 +218,8 @@
 				{
 					"id": "quote-template-candy",
 					"type": "text",
-					"name": "引用模板糖果 Quote",
-					"content": "观点引用",
+					"name": "Quote templatesCandy Quote",
+					"content": "Quoted opinion",
 					"fontSize": 62,
 					"fontFamily": "Arial",
 					"color": "#fff7ed",
@@ -263,8 +264,8 @@
 				{
 					"id": "quote-template-candy",
 					"type": "text",
-					"name": "引用模板糖果 Attribution",
-					"content": "— 观点摘录",
+					"name": "Quote templatesCandy Attribution",
+					"content": "— Key quotes",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "rgba(255,255,255,0.82)",

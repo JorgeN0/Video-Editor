@@ -53,6 +53,7 @@ function createMediaImportAPI(): MediaImportAPI {
 			targetPath: `/project/media/imported/${mediaId}.png`,
 		})),
 		locateOriginal: vi.fn(async () => null),
+		save: vi.fn(),
 		relinkMedia: vi.fn(async (_projectId, _mediaId, newSourcePath) => ({
 			fileSize: 10,
 			importMethod: "copy" as const,

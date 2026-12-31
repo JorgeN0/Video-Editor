@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 20500,
-			"checksumSha256": "59511524d874c4923122800993f2ccef7371ba473320666409cda836202fcd2a",
+			"byteSize": 17198,
+			"checksumSha256": "07c7f22d8605125a69cf78e5efa487db336aac795b04b9d686a35b261ab835df",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-new-text-basic/plain@2/thumbnail.webp"
 		},
 		{
-			"byteSize": 2231,
-			"checksumSha256": "eba00d64c2808d755d9829ea45ecc8d858e4cf6d191f181e0c179c0ad607b743",
+			"byteSize": 2219,
+			"checksumSha256": "20ba639aa0c99795db3b7552650b2e3465ba73b88794184ebe58ddb95548b8d2",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -52,9 +52,10 @@
 			"stylePresetId": "clean-white",
 			"keywords": [
 				"basic",
-				"基础文本",
+				"Basic text",
 				"Default text",
 				"plain",
+				"Basic",
 				"基础",
 				"干净",
 				"白色",
@@ -63,7 +64,6 @@
 				"new-text"
 			],
 			"premium": false,
-			"downloaded": true,
 			"resource": {
 				"assetId": "text-new-text-basic-plain",
 				"packageId": "text-new-text-basic",

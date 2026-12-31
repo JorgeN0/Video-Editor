@@ -39,7 +39,7 @@ function positiveInteger({ value, label }: { value: unknown; label: string }) {
 		value <= 0 ||
 		value > MAX_FRAME_DIMENSION
 	) {
-		throw new Error(`剪映美颜美体 ${label} 无效`);
+		throw new Error(`Invalid JianYing face retouch and body shaping ${label}`);
 	}
 	return value;
 }
@@ -52,7 +52,7 @@ function parseSourceKey({ value }: { value: unknown }) {
 		value.length > MAX_SOURCE_KEY_LENGTH ||
 		/[\r\n\t]/.test(value)
 	) {
-		throw new Error("剪映美颜美体 sourceKey 无效");
+		throw new Error("Invalid JianYing face retouch and body shaping sourceKey");
 	}
 	return value;
 }
@@ -67,7 +67,7 @@ export function parseJianyingPortraitCancelRequest({
 		typeof requestId !== "string" ||
 		!/^[A-Za-z0-9._:-]{1,128}$/.test(requestId)
 	)
-		throw new Error("剪映美颜美体 requestId 无效");
+		throw new Error("Invalid JianYing face retouch and body shaping requestId");
 	return { requestId };
 }
 
@@ -92,7 +92,9 @@ function parsePersonBindingAnchor({ value }: { value: unknown }) {
 		x + width > 1 ||
 		y + height > 1
 	) {
-		throw new Error("剪映美颜美体人物绑定格式无效");
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping person binding format"
+		);
 	}
 	const frameNumber = anchor.frameNumber;
 	if (
@@ -101,7 +103,9 @@ function parsePersonBindingAnchor({ value }: { value: unknown }) {
 			!Number.isSafeInteger(frameNumber) ||
 			frameNumber < 0)
 	) {
-		throw new Error("剪映美颜美体人物绑定帧号无效");
+		throw new Error(
+			"Invalid person binding frame number for JianYing face retouch and body shaping"
+		);
 	}
 	return {
 		rect: { x, y, width, height },
@@ -112,7 +116,9 @@ function parsePersonBindingAnchor({ value }: { value: unknown }) {
 function parsePersonBindings({ value }: { value: unknown }) {
 	if (value === undefined) return undefined;
 	if (!Array.isArray(value) || value.length > MAXIMUM_PERSON_BINDINGS) {
-		throw new Error("剪映美颜美体人物绑定列表无效");
+		throw new Error(
+			"Invalid person binding list for JianYing face retouch and body shaping"
+		);
 	}
 	const ids = new Set<string>();
 	return value.map((entry) => {
@@ -124,7 +130,9 @@ function parsePersonBindings({ value }: { value: unknown }) {
 			!PERSON_BINDING_ID.test(personBindingId) ||
 			ids.has(personBindingId)
 		) {
-			throw new Error("剪映美颜美体人物绑定格式无效");
+			throw new Error(
+				"Invalid JianYing face retouch and body shaping person binding format"
+			);
 		}
 		ids.add(personBindingId);
 		return {
@@ -141,9 +149,14 @@ export function parseJianyingPortraitInspectRequest({
 }): JianyingPortraitAdjustmentInspectRequest {
 	if (request === undefined) return {};
 	const record = recordValue({ value: request });
-	if (!record) throw new Error("剪映美颜美体检查请求无效");
+	if (!record)
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping check request"
+		);
 	if (record.refresh !== undefined && typeof record.refresh !== "boolean") {
-		throw new Error("剪映美颜美体 refresh 参数无效");
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping refresh parameter"
+		);
 	}
 	return record.refresh === undefined ? {} : { refresh: record.refresh };
 }
@@ -154,7 +167,10 @@ export function parseJianyingPortraitDetectRequest({
 	request: unknown;
 }): JianyingPortraitAdjustmentDetectRequest {
 	const record = recordValue({ value: request });
-	if (!record) throw new Error("剪映美颜美体人脸检测请求无效");
+	if (!record)
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping face detection request"
+		);
 	const width = record.width;
 	const height = record.height;
 	if (
@@ -167,13 +183,17 @@ export function parseJianyingPortraitDetectRequest({
 		width > MAX_FRAME_DIMENSION ||
 		height > MAX_FRAME_DIMENSION
 	) {
-		throw new Error("剪映美颜美体人脸检测尺寸无效");
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping face detection size"
+		);
 	}
 	if (
 		!(record.rgba instanceof Uint8Array) ||
 		record.rgba.byteLength !== width * height * 4
 	) {
-		throw new Error("剪映美颜美体人脸检测帧尺寸不匹配");
+		throw new Error(
+			"JianYing face retouch and body shaping face detection frame size mismatch"
+		);
 	}
 	const sourceKey = parseSourceKey({ value: record.sourceKey });
 	const frameNumber = record.frameNumber;
@@ -183,7 +203,9 @@ export function parseJianyingPortraitDetectRequest({
 			!Number.isSafeInteger(frameNumber) ||
 			frameNumber < 0)
 	) {
-		throw new Error("剪映美颜美体检测帧号无效");
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping detection frame number"
+		);
 	}
 	const personBindings = parsePersonBindings({ value: record.personBindings });
 	return {
@@ -202,18 +224,26 @@ export function parseJianyingPortraitDetectRequest({
 
 function parseAdjustmentValues({ value }: { value: unknown }) {
 	const record = recordValue({ value });
-	if (!record) throw new Error("剪映美颜美体参数无效");
+	if (!record)
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping parameters"
+		);
 	const values: Partial<Record<MediaPortraitAdjustmentKey, number>> = {};
 	for (const [key, rawValue] of Object.entries(record)) {
 		const control = jianyingPortraitControl({ key });
-		if (!control) throw new Error(`剪映美颜美体参数不受支持: ${key}`);
+		if (!control)
+			throw new Error(
+				`Unsupported JianYing face retouch and body shaping parameter: ${key}`
+			);
 		if (
 			typeof rawValue !== "number" ||
 			!Number.isFinite(rawValue) ||
 			rawValue < control.min ||
 			rawValue > control.max
 		) {
-			throw new Error(`剪映美颜美体参数超出范围: ${key}`);
+			throw new Error(
+				`JianYing face retouch and body shaping parameter out of range: ${key}`
+			);
 		}
 		values[control.key] = rawValue;
 	}
@@ -228,7 +258,9 @@ function parseFaceTarget({
 	if (value === undefined) return undefined;
 	const record = recordValue({ value });
 	if (!record || (record.mode !== "all" && record.mode !== "single")) {
-		throw new Error("剪映美颜美体人脸目标无效");
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping face target"
+		);
 	}
 	if (record.mode === "all") return { mode: "all" };
 	if (
@@ -237,7 +269,9 @@ function parseFaceTarget({
 		record.faceId < 0 ||
 		record.faceId > 9
 	) {
-		throw new Error("剪映美颜美体单人脸编号无效");
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping single-face ID"
+		);
 	}
 	return { mode: "single", faceId: record.faceId };
 }
@@ -250,19 +284,25 @@ function parseFaceEntries({
 	value: unknown;
 }): MediaPortraitAdjustments["faces"] {
 	if (value === undefined) return undefined;
-	if (!Array.isArray(value)) throw new Error("剪映美颜美体人脸列表无效");
+	if (!Array.isArray(value))
+		throw new Error("Invalid JianYing face retouch and body shaping face list");
 	const entries: NonNullable<MediaPortraitAdjustments["faces"]> = [];
 	const seenBindings = new Set<string>();
 	for (const rawEntry of value) {
 		const record = recordValue({ value: rawEntry });
-		if (!record) throw new Error("剪映美颜美体人脸条目无效");
+		if (!record)
+			throw new Error(
+				"Invalid JianYing face retouch and body shaping face entry"
+			);
 		const trackId = record.trackId;
 		if (
 			typeof trackId !== "number" ||
 			!Number.isSafeInteger(trackId) ||
 			trackId < 0
 		) {
-			throw new Error("剪映美颜美体人脸跟踪编号无效");
+			throw new Error(
+				"Invalid JianYing face retouch and body shaping face tracking ID"
+			);
 		}
 		const personBindingId = record.personBindingId;
 		if (
@@ -270,7 +310,9 @@ function parseFaceEntries({
 			(typeof personBindingId !== "string" ||
 				!PERSON_BINDING_ID.test(personBindingId))
 		) {
-			throw new Error("剪映美颜美体项目人物编号无效");
+			throw new Error(
+				"Invalid JianYing face retouch and body shaping project person ID"
+			);
 		}
 		const dedupeKey = personBindingId
 			? `person:${personBindingId}`
@@ -278,8 +320,8 @@ function parseFaceEntries({
 		if (seenBindings.has(dedupeKey)) {
 			throw new Error(
 				personBindingId
-					? "剪映美颜美体项目人物编号重复"
-					: "剪映美颜美体人脸跟踪编号无效"
+					? "Duplicate JianYing face retouch and body shaping project person ID"
+					: "Invalid JianYing face retouch and body shaping face tracking ID"
 			);
 		}
 		seenBindings.add(dedupeKey);
@@ -302,7 +344,9 @@ function parseFaceEntries({
 		});
 	}
 	if (entries.length > MAXIMUM_PORTRAIT_FACE_ENTRIES) {
-		throw new Error("剪映美颜美体人脸条目超出上限");
+		throw new Error(
+			"Too many JianYing face retouch and body shaping face entries"
+		);
 	}
 	return entries.length > 0
 		? entries.sort((left, right) => left.trackId - right.trackId)
@@ -316,16 +360,16 @@ function parseMakeupSelections({
 }): MediaPortraitAdjustments["makeup"] {
 	if (value === undefined) return undefined;
 	const record = recordValue({ value });
-	if (!record) throw new Error("剪映美妆参数无效");
+	if (!record) throw new Error("Invalid JianYing makeup parameters");
 	const selections: NonNullable<MediaPortraitAdjustments["makeup"]> = {};
 	for (const [category, rawSelection] of Object.entries(record)) {
 		const selection = recordValue({ value: rawSelection });
 		if (!selection || typeof selection.cardId !== "string") {
-			throw new Error(`剪映美妆卡片无效: ${category}`);
+			throw new Error(`Invalid JianYing makeup card: ${category}`);
 		}
 		const card = jianyingPortraitMakeupCard({ id: selection.cardId });
 		if (!card || card.category !== category) {
-			throw new Error(`剪映美妆卡片不受支持: ${selection.cardId}`);
+			throw new Error(`Unsupported JianYing makeup card: ${selection.cardId}`);
 		}
 		if (
 			typeof selection.intensity !== "number" ||
@@ -333,7 +377,7 @@ function parseMakeupSelections({
 			selection.intensity < 0 ||
 			selection.intensity > 100
 		) {
-			throw new Error(`剪映美妆强度无效: ${selection.cardId}`);
+			throw new Error(`Invalid JianYing makeup strength: ${selection.cardId}`);
 		}
 		selections[category as MediaPortraitMakeupCategory] = {
 			cardId: card.id,
@@ -351,10 +395,10 @@ function parseManualRetouch({
 	if (value === undefined) return undefined;
 	const record = recordValue({ value });
 	if (!record || !Array.isArray(record.strokes)) {
-		throw new Error("剪映手动美颜笔画无效");
+		throw new Error("Invalid JianYing manual face retouch stroke");
 	}
 	if (record.strokes.length > MAXIMUM_MANUAL_RETOUCH_STROKES) {
-		throw new Error("剪映手动美颜笔画超出上限");
+		throw new Error("Too many JianYing manual face retouch strokes");
 	}
 	const ids = new Set<string>();
 	const strokes: MediaPortraitManualRetouchStroke[] = [];
@@ -379,7 +423,7 @@ function parseManualRetouch({
 			stroke.points.length < 2 ||
 			stroke.points.length > MAXIMUM_MANUAL_RETOUCH_POINTS
 		) {
-			throw new Error("剪映手动美颜笔画参数无效");
+			throw new Error("Invalid JianYing manual face retouch stroke parameters");
 		}
 		const points = stroke.points.map((value) => {
 			const point = recordValue({ value });
@@ -394,7 +438,9 @@ function parseManualRetouch({
 				point.y < 0 ||
 				point.y > 1
 			) {
-				throw new Error("剪映手动美颜笔画坐标无效");
+				throw new Error(
+					"Invalid JianYing manual face retouch stroke coordinates"
+				);
 			}
 			return { x: point.x, y: point.y };
 		});
@@ -405,7 +451,7 @@ function parseManualRetouch({
 				!Number.isSafeInteger(faceTrackId) ||
 				faceTrackId < 0)
 		) {
-			throw new Error("剪映手动美颜人脸跟踪编号无效");
+			throw new Error("Invalid JianYing manual face retouch face tracking ID");
 		}
 		ids.add(stroke.id);
 		strokes.push({
@@ -438,7 +484,7 @@ function boundedNumber({
 		value < min ||
 		value > max
 	) {
-		throw new Error(`剪映手动美体参数无效: ${label}`);
+		throw new Error(`Invalid JianYing manual body shaping parameter: ${label}`);
 	}
 	return value;
 }
@@ -450,11 +496,13 @@ function parseManualBody({
 }): MediaPortraitAdjustments["manualBody"] {
 	if (value === undefined) return undefined;
 	const record = recordValue({ value });
-	if (!record) throw new Error("剪映手动美体参数无效");
+	if (!record)
+		throw new Error("Invalid JianYing manual body shaping parameters");
 	const manualBody: MediaPortraitManualBody = {};
 	if (record.stretch !== undefined) {
 		const stretch = recordValue({ value: record.stretch });
-		if (!stretch) throw new Error("剪映手动美体拉长参数无效");
+		if (!stretch)
+			throw new Error("Invalid JianYing manual body stretch parameters");
 		const upper = boundedNumber({
 			label: "stretch.upper",
 			value: stretch.upper,
@@ -468,7 +516,9 @@ function parseManualBody({
 			max: 0.98,
 		});
 		if (upper - bottom < 0.02) {
-			throw new Error("剪映手动美体拉长上下线距离过小");
+			throw new Error(
+				"The top and bottom lines for JianYing manual body stretch are too close together"
+			);
 		}
 		manualBody.stretch = {
 			intensity: boundedNumber({
@@ -483,7 +533,8 @@ function parseManualBody({
 	}
 	if (record.slim !== undefined) {
 		const slim = recordValue({ value: record.slim });
-		if (!slim) throw new Error("剪映手动美体瘦身参数无效");
+		if (!slim)
+			throw new Error("Invalid JianYing manual body slimming parameters");
 		manualBody.slim = {
 			intensity: boundedNumber({
 				label: "slim.intensity",
@@ -515,7 +566,8 @@ function parseManualBody({
 	}
 	if (record.zoom !== undefined) {
 		const zoom = recordValue({ value: record.zoom });
-		if (!zoom) throw new Error("剪映手动美体放大缩小参数无效");
+		if (!zoom)
+			throw new Error("Invalid JianYing manual body resize parameters");
 		manualBody.zoom = {
 			intensity: boundedNumber({
 				label: "zoom.intensity",
@@ -542,21 +594,28 @@ export function parseJianyingPortraitRenderRequest({
 	request: unknown;
 }): JianyingPortraitAdjustmentRenderRequest {
 	const record = recordValue({ value: request });
-	if (!record) throw new Error("剪映美颜美体渲染请求无效");
+	if (!record)
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping render request"
+		);
 	const width = positiveInteger({ value: record.width, label: "width" });
 	const height = positiveInteger({ value: record.height, label: "height" });
 	if (width * height > MAX_FRAME_PIXELS) {
-		throw new Error("剪映美颜美体画面像素数量超限");
+		throw new Error(
+			"JianYing face retouch and body shaping frame pixel count exceeds the limit"
+		);
 	}
 	if (!(record.rgba instanceof Uint8Array)) {
-		throw new Error("剪映美颜美体 rgba 数据无效");
+		throw new Error("Invalid JianYing face retouch and body shaping rgba data");
 	}
 	if (record.rgba.byteLength !== width * height * 4) {
-		throw new Error("剪映美颜美体 rgba 数据尺寸不匹配");
+		throw new Error(
+			"JianYing face retouch and body shaping rgba data size mismatch"
+		);
 	}
 	const adjustments = recordValue({ value: record.adjustments });
 	if (!adjustments || typeof adjustments.enabled !== "boolean") {
-		throw new Error("剪映美颜美体开关无效");
+		throw new Error("Invalid JianYing face retouch and body shaping toggle");
 	}
 	const sourceKey = parseSourceKey({ value: record.sourceKey });
 	const frameNumber = record.frameNumber;
@@ -566,7 +625,9 @@ export function parseJianyingPortraitRenderRequest({
 			!Number.isSafeInteger(frameNumber) ||
 			frameNumber < 0)
 	) {
-		throw new Error("剪映美颜美体渲染帧号无效");
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping render frame number"
+		);
 	}
 	const timestampSeconds = record.timestampSeconds;
 	if (
@@ -576,11 +637,13 @@ export function parseJianyingPortraitRenderRequest({
 			timestampSeconds < 0 ||
 			timestampSeconds > MAX_TIMESTAMP_SECONDS)
 	) {
-		throw new Error("剪映美颜美体时间戳无效");
+		throw new Error("Invalid JianYing face retouch and body shaping timestamp");
 	}
 	const freshTracking = record.freshTracking;
 	if (freshTracking !== undefined && typeof freshTracking !== "boolean") {
-		throw new Error("剪映美颜美体跟踪重置标记无效");
+		throw new Error(
+			"Invalid JianYing face retouch and body shaping tracking reset flag"
+		);
 	}
 	const faceTarget = parseFaceTarget({ value: adjustments.faceTarget });
 	const makeup = parseMakeupSelections({ value: adjustments.makeup });

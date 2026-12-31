@@ -366,7 +366,12 @@ describe("portrait makeup controls", () => {
 	});
 
 	it.each([
-		{ locale: "zh", label: "程度", valueLabel: "程度数值", reset: "重置程度" },
+		{
+			locale: "zh",
+			label: "Amount",
+			valueLabel: "Amount value",
+			reset: "Reset Amount",
+		},
 		{
 			locale: "en",
 			label: "Intensity",
@@ -448,9 +453,9 @@ describe("portrait makeup controls", () => {
 		render(<Harness {...observed} initial={onlyLook({ intensity: 33 })} />);
 		fireEvent.click(screen.getByRole("button", { name: "氧气妆" }));
 		openCategory({ name: "口红" });
-		fireEvent.click(screen.getByRole("button", { name: "无" }));
+		fireEvent.click(screen.getByRole("button", { name: "None" }));
 		openCategory({ name: "套装" });
-		expect(screen.getByLabelText("程度数值")).toHaveValue("33");
+		expect(screen.getByLabelText("Amount value")).toHaveValue("33");
 		expect(observed.events).toEqual([]);
 	});
 
@@ -489,7 +494,7 @@ describe("portrait makeup controls", () => {
 			scope,
 		});
 		render(<Harness {...observed} initial={initial} scope={scope} />);
-		const input = screen.getByLabelText("程度数值");
+		const input = screen.getByLabelText("Amount value");
 		await userEvent.click(input);
 		await userEvent.clear(input);
 		await userEvent.type(input, "42");
@@ -507,7 +512,7 @@ describe("portrait makeup controls", () => {
 				},
 			})
 		);
-		expect(screen.getByLabelText("程度数值")).toHaveValue(
+		expect(screen.getByLabelText("Amount value")).toHaveValue(
 			String(projected.makeup?.lip?.intensity)
 		);
 		expect(observed.events).toEqual(["start", "change", "end"]);
@@ -517,7 +522,7 @@ describe("portrait makeup controls", () => {
 		const observed = interactions();
 		render(<Harness {...observed} />);
 		openCategory({ name: "口红" });
-		fireEvent.click(screen.getByRole("button", { name: "无" }));
+		fireEvent.click(screen.getByRole("button", { name: "None" }));
 		expect(readAdjustments()).toEqual({
 			...initialAdjustments,
 			makeup: {
@@ -526,17 +531,17 @@ describe("portrait makeup controls", () => {
 			},
 		});
 		expect(
-			screen.getByRole("button", { name: "无" }).firstElementChild
+			screen.getByRole("button", { name: "None" }).firstElementChild
 		).toHaveClass("border-cyan-500");
-		expect(screen.getByLabelText("程度数值")).toHaveValue("0");
-		expect(screen.getByLabelText("程度数值")).toBeDisabled();
+		expect(screen.getByLabelText("Amount value")).toHaveValue("0");
+		expect(screen.getByLabelText("Amount value")).toBeDisabled();
 		expect(observed.events).toEqual(["start", "change", "end"]);
 	});
 
 	it("single reset retains the selected card at zero without changing other categories", () => {
 		const observed = interactions();
 		render(<Harness {...observed} />);
-		fireEvent.click(screen.getByRole("button", { name: "重置程度" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset Amount" }));
 		expect(readAdjustments().makeup).toEqual({
 			look: { cardId: "look-oxygen", intensity: 0 },
 			lip: initialAdjustments.makeup?.lip,
@@ -546,20 +551,20 @@ describe("portrait makeup controls", () => {
 			"aria-pressed",
 			"true"
 		);
-		expect(screen.getByRole("button", { name: "无" })).toHaveAttribute(
+		expect(screen.getByRole("button", { name: "None" })).toHaveAttribute(
 			"aria-pressed",
 			"false"
 		);
-		expect(screen.getByLabelText("程度数值")).toHaveValue("0");
-		expect(screen.getByLabelText("程度数值")).toBeEnabled();
-		expect(screen.getByRole("button", { name: "重置程度" })).toBeDisabled();
+		expect(screen.getByLabelText("Amount value")).toHaveValue("0");
+		expect(screen.getByLabelText("Amount value")).toBeEnabled();
+		expect(screen.getByRole("button", { name: "Reset Amount" })).toBeDisabled();
 		expect(observed.events).toEqual(["start", "change", "end"]);
 	});
 
 	it("None removes the last category entirely, including a retained zero selection", () => {
 		const observed = interactions();
 		render(<Harness {...observed} initial={onlyLook({ intensity: 0 })} />);
-		fireEvent.click(screen.getByRole("button", { name: "无" }));
+		fireEvent.click(screen.getByRole("button", { name: "None" }));
 		expect(readAdjustments()).toEqual({
 			...initialAdjustments,
 			makeup: undefined,
@@ -573,7 +578,7 @@ describe("portrait makeup controls", () => {
 	])("retains the last selected card on numeric %s and closes the interaction", (draft) => {
 		const observed = interactions();
 		render(<Harness {...observed} initial={onlyLook({ intensity: 70 })} />);
-		const input = screen.getByLabelText("程度数值");
+		const input = screen.getByLabelText("Amount value");
 		fireEvent.focus(input);
 		fireEvent.change(input, { target: { value: draft } });
 		fireEvent.blur(input);
@@ -581,7 +586,7 @@ describe("portrait makeup controls", () => {
 			...initialAdjustments,
 			makeup: { look: { cardId: "look-oxygen", intensity: 0 } },
 		});
-		expect(screen.getByLabelText("程度数值")).toBe(input);
+		expect(screen.getByLabelText("Amount value")).toBe(input);
 		expect(observed.events).toEqual(["start", "change", "end"]);
 	});
 
@@ -597,7 +602,7 @@ describe("portrait makeup controls", () => {
 	}) => {
 		const observed = interactions();
 		render(<Harness {...observed} />);
-		const input = screen.getByLabelText("程度数值");
+		const input = screen.getByLabelText("Amount value");
 		fireEvent.focus(input);
 		fireEvent.change(input, { target: { value: draft } });
 		expect(readAdjustments()).toEqual(initialAdjustments);
@@ -617,7 +622,7 @@ describe("portrait makeup controls", () => {
 	it("cancels a numeric draft on Escape and commits on Enter", async () => {
 		const observed = interactions();
 		render(<Harness {...observed} />);
-		const input = screen.getByLabelText("程度数值");
+		const input = screen.getByLabelText("Amount value");
 		await userEvent.click(input);
 		await userEvent.clear(input);
 		await userEvent.type(input, "42{Escape}");
@@ -633,7 +638,7 @@ describe("portrait makeup controls", () => {
 	it("keeps the zero-intensity selection editable and closes keyboard undo boundaries", async () => {
 		const observed = interactions();
 		render(<Harness {...observed} />);
-		const slider = screen.getByRole("slider", { name: "程度" });
+		const slider = screen.getByRole("slider", { name: "Amount" });
 		expect(slider).toHaveAttribute("aria-valuemin", "0");
 		expect(slider).toHaveAttribute("aria-valuemax", "100");
 		slider.focus();
@@ -694,11 +699,11 @@ describe("portrait makeup controls", () => {
 			"true"
 		);
 		expect(observed.events).toEqual([]);
-		screen.getByRole("button", { name: "无" }).focus();
+		screen.getByRole("button", { name: "None" }).focus();
 		await userEvent.keyboard(" ");
 		screen.getByRole("button", { name: "柔粉" }).focus();
 		await userEvent.keyboard("{Enter}");
-		screen.getByRole("button", { name: "重置程度" }).focus();
+		screen.getByRole("button", { name: "Reset Amount" }).focus();
 		await userEvent.keyboard("{Enter}");
 		expect(readAdjustments().makeup?.lip).toEqual({
 			cardId: "lip-soft-pink",
@@ -720,9 +725,9 @@ describe("portrait makeup controls", () => {
 
 	it("edits only the projected person while preserving the global layer, binding, and other person", () => {
 		render(<Harness scope={faceScope} />);
-		expect(screen.getByLabelText("程度数值")).toHaveValue("90");
+		expect(screen.getByLabelText("Amount value")).toHaveValue("90");
 		fireEvent.click(screen.getByRole("button", { name: "氧气妆" }));
-		const input = screen.getByLabelText("程度数值");
+		const input = screen.getByLabelText("Amount value");
 		fireEvent.change(input, { target: { value: "28" } });
 		fireEvent.blur(input);
 		expect(readAdjustments().faces?.[0]).toEqual({
@@ -732,12 +737,12 @@ describe("portrait makeup controls", () => {
 				lip: { cardId: "lip-soft-pink", intensity: 35 },
 			},
 		});
-		fireEvent.click(screen.getByRole("button", { name: "重置程度" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset Amount" }));
 		expect(readAdjustments().faces?.[0]?.makeup?.look).toEqual({
 			cardId: "look-oxygen",
 			intensity: 0,
 		});
-		fireEvent.click(screen.getByRole("button", { name: "无" }));
+		fireEvent.click(screen.getByRole("button", { name: "None" }));
 		expect(readAdjustments()).toEqual({
 			...initialAdjustments,
 			faces: [
@@ -771,7 +776,7 @@ describe("portrait makeup controls", () => {
 				onInteractionEnd={observed.end}
 			/>
 		);
-		fireEvent.click(screen.getByRole("button", { name: "无" }));
+		fireEvent.click(screen.getByRole("button", { name: "None" }));
 		expect(observed.onChange).toHaveBeenCalledExactlyOnceWith({
 			...adjustments,
 			makeup: undefined,
@@ -790,10 +795,10 @@ describe("portrait makeup controls", () => {
 		]) {
 			expect(button).toBeDisabled();
 		}
-		expect(screen.getByLabelText("程度数值")).toBeDisabled();
+		expect(screen.getByLabelText("Amount value")).toBeDisabled();
 		expect(screen.getByRole("slider")).toHaveAttribute("data-disabled");
 		await userEvent.click(screen.getByRole("button", { name: "柔和妆" }));
-		await userEvent.click(screen.getByRole("button", { name: "重置程度" }));
+		await userEvent.click(screen.getByRole("button", { name: "Reset Amount" }));
 		expect(readAdjustments()).toEqual(initialAdjustments);
 		expect(observed.events).toEqual([]);
 	});
@@ -811,12 +816,12 @@ describe("portrait makeup controls", () => {
 		);
 		openCategory({ name: "眉毛" });
 		expect(screen.getByRole("button", { name: "自然眉" })).toBeDisabled();
-		expect(screen.getByLabelText("程度数值")).toHaveValue("44");
-		expect(screen.getByLabelText("程度数值")).toBeDisabled();
-		expect(screen.getByRole("button", { name: "重置程度" })).toBeDisabled();
+		expect(screen.getByLabelText("Amount value")).toHaveValue("44");
+		expect(screen.getByLabelText("Amount value")).toBeDisabled();
+		expect(screen.getByRole("button", { name: "Reset Amount" })).toBeDisabled();
 		fireEvent.click(screen.getByRole("button", { name: "自然眉" }));
 		expect(observed.events).toEqual([]);
-		fireEvent.click(screen.getByRole("button", { name: "无" }));
+		fireEvent.click(screen.getByRole("button", { name: "None" }));
 		expect(readAdjustments().makeup).toBeUndefined();
 		expect(observed.events).toEqual(["start", "change", "end"]);
 	});
@@ -824,14 +829,14 @@ describe("portrait makeup controls", () => {
 	it("preserves missing saved cards without silently selecting None or rewriting them", () => {
 		const observed = interactions();
 		render(<Harness {...observed} catalog={[]} />);
-		expect(screen.getByRole("button", { name: "无" })).toHaveAttribute(
+		expect(screen.getByRole("button", { name: "None" })).toHaveAttribute(
 			"aria-pressed",
 			"false"
 		);
-		expect(screen.getByLabelText("程度数值")).toHaveValue("70");
-		expect(screen.getByLabelText("程度数值")).toBeDisabled();
+		expect(screen.getByLabelText("Amount value")).toHaveValue("70");
+		expect(screen.getByLabelText("Amount value")).toBeDisabled();
 		expect(observed.events).toEqual([]);
-		fireEvent.click(screen.getByRole("button", { name: "无" }));
+		fireEvent.click(screen.getByRole("button", { name: "None" }));
 		expect(readAdjustments().makeup?.look).toBeUndefined();
 	});
 
@@ -845,11 +850,11 @@ describe("portrait makeup controls", () => {
 			/>
 		);
 		openCategory({ name: "口红" });
-		expect(screen.getByRole("button", { name: "无" })).toHaveAttribute(
+		expect(screen.getByRole("button", { name: "None" })).toHaveAttribute(
 			"aria-pressed",
 			"true"
 		);
-		expect(screen.getByLabelText("程度数值")).toBeDisabled();
+		expect(screen.getByLabelText("Amount value")).toBeDisabled();
 		rerender(<Harness {...observed} initial={{ enabled: true, values: {} }} />);
 		expect(screen.getByRole("tab", { name: "口红" })).toHaveAttribute(
 			"aria-selected",
@@ -921,7 +926,7 @@ describe("portrait makeup controls", () => {
 			expect(legacy).not.toBeInTheDocument();
 		}
 		expect(screen.getByRole("button", { name: "绒绒眉" })).toBeEnabled();
-		expect(screen.getByLabelText("程度数值")).toHaveValue(value);
+		expect(screen.getByLabelText("Amount value")).toHaveValue(value);
 		expect(readAdjustments()).toEqual(initial);
 		expect(observed.events).toEqual([]);
 	});
@@ -932,7 +937,7 @@ describe("portrait makeup controls", () => {
 		expect(
 			screen.queryByRole("button", { name: "流畅眉" })
 		).not.toBeInTheDocument();
-		expect(screen.getByRole("button", { name: "无" })).toHaveAttribute(
+		expect(screen.getByRole("button", { name: "None" })).toHaveAttribute(
 			"aria-pressed",
 			"true"
 		);
@@ -962,7 +967,7 @@ describe("portrait makeup controls", () => {
 		openCategory({ name: "眉毛" });
 		fireEvent.click(screen.getByRole("button", { name: "流畅眉" }));
 		expect(observed.events).toEqual([]);
-		const input = screen.getByLabelText("程度数值");
+		const input = screen.getByLabelText("Amount value");
 		fireEvent.focus(input);
 		fireEvent.change(input, { target: { value: "42" } });
 		fireEvent.blur(input);
@@ -971,7 +976,7 @@ describe("portrait makeup controls", () => {
 			scope,
 			brows: { cardId: legacyBrowCard.id, intensity: 42 },
 		});
-		fireEvent.click(screen.getByRole("button", { name: "重置程度" }));
+		fireEvent.click(screen.getByRole("button", { name: "Reset Amount" }));
 		expectOnlyBrowsChanged({
 			initial,
 			scope,
@@ -983,11 +988,11 @@ describe("portrait makeup controls", () => {
 			"aria-pressed",
 			"true"
 		);
-		expect(screen.getByRole("button", { name: "无" })).toHaveAttribute(
+		expect(screen.getByRole("button", { name: "None" })).toHaveAttribute(
 			"aria-pressed",
 			"false"
 		);
-		expect(screen.getByRole("button", { name: "重置程度" })).toBeDisabled();
+		expect(screen.getByRole("button", { name: "Reset Amount" })).toBeDisabled();
 		fireEvent.focus(input);
 		fireEvent.change(input, { target: { value: "99" } });
 		fireEvent.blur(input);
@@ -996,7 +1001,7 @@ describe("portrait makeup controls", () => {
 			scope,
 			brows: { cardId: legacyBrowCard.id, intensity: 99 },
 		});
-		fireEvent.click(screen.getByRole("button", { name: "无" }));
+		fireEvent.click(screen.getByRole("button", { name: "None" }));
 		expectOnlyBrowsChanged({ initial, scope });
 		expect(
 			screen.queryByRole("button", { name: "流畅眉" })
@@ -1057,7 +1062,7 @@ describe("portrait makeup controls", () => {
 		render(<Harness initial={initial} catalog={browCatalog} scope={scope} />);
 		openCategory({ name: "眉毛" });
 		expect(screen.getByRole("button", { name: "流畅眉" })).toBeEnabled();
-		fireEvent.click(screen.getByRole("button", { name: "无" }));
+		fireEvent.click(screen.getByRole("button", { name: "None" }));
 		expect(readAdjustments()).toEqual(
 			scope.mode === "all"
 				? { ...initial, makeup: undefined }
@@ -1066,7 +1071,7 @@ describe("portrait makeup controls", () => {
 		expect(
 			screen.queryByRole("button", { name: "流畅眉" })
 		).not.toBeInTheDocument();
-		expect(screen.getByRole("button", { name: "无" })).toHaveAttribute(
+		expect(screen.getByRole("button", { name: "None" })).toHaveAttribute(
 			"aria-pressed",
 			"true"
 		);
@@ -1083,8 +1088,8 @@ describe("portrait makeup controls", () => {
 		);
 		openCategory({ name: "眉毛" });
 		expect(screen.getByRole("button", { name: "流畅眉" })).toBeDisabled();
-		expect(screen.getByLabelText("程度数值")).toBeDisabled();
-		fireEvent.click(screen.getByRole("button", { name: "无" }));
+		expect(screen.getByLabelText("Amount value")).toBeDisabled();
+		fireEvent.click(screen.getByRole("button", { name: "None" }));
 		expectOnlyBrowsChanged({ initial, scope: faceScope });
 		expect(
 			screen.queryByRole("button", { name: "流畅眉" })

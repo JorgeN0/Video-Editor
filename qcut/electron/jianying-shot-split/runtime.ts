@@ -46,9 +46,10 @@ import {
 
 const DECODE_PROGRESS_START = 20;
 const DECODE_PROGRESS_SPAN = 70;
-const UNSUPPORTED_PLATFORM_MESSAGE = "本机镜头分割仅支持 Apple Silicon macOS";
+const UNSUPPORTED_PLATFORM_MESSAGE =
+	"Local shot split supports only Apple Silicon macOS";
 const BRIDGE_UNAVAILABLE_MESSAGE =
-	"本机镜头分割桥不可用：需要 Xcode 命令行工具和 research/jianying-shot-split-probe 源码";
+	"Local shot split bridge unavailable: Xcode Command Line Tools and the research/jianying-shot-split-probe source are required";
 
 type ProgressCallback = (progress: JianyingShotSplitProgress) => void;
 
@@ -104,7 +105,7 @@ export async function inspectJianyingShotSplit(): Promise<JianyingShotSplitStatu
 			...base,
 			...identity,
 			available: true,
-			message: `剪映 ${manifest.app.version} 智能镜头分割私有 runtime 已就绪`,
+			message: `The private JianYing ${manifest.app.version} smart shot split runtime is ready`,
 			offlineReady: true,
 			torch,
 		};
@@ -112,7 +113,9 @@ export async function inspectJianyingShotSplit(): Promise<JianyingShotSplitStatu
 		return {
 			...base,
 			message:
-				error instanceof Error ? error.message : "无法校验本机镜头分割 runtime",
+				error instanceof Error
+					? error.message
+					: "Could not verify the local shot split runtime",
 			runtimeRoot,
 		};
 	}
@@ -133,7 +136,7 @@ export async function detectShotsWithJianyingRuntime({
 		typeof request.sourcePath !== "string" ||
 		!path.isAbsolute(request.sourcePath)
 	) {
-		throw new Error("镜头分割素材必须使用绝对路径");
+		throw new Error("Scene split media must use an absolute path");
 	}
 	const sampling = validateShotSplitSampling(request);
 	const report = (progress: JianyingShotSplitProgress) =>
@@ -141,14 +144,22 @@ export async function detectShotsWithJianyingRuntime({
 	const throwIfAborted = () => {
 		if (signal?.aborted) throw shotSplitAbortError();
 	};
-	report({ progress: 2, stage: "verify", status: "正在校验私有 runtime" });
+	report({
+		progress: 2,
+		stage: "verify",
+		status: "Verifying the private runtime",
+	});
 	await requireShotSplitSourceFile({ sourcePath: request.sourcePath });
 	const runtimeRoot = shotSplitRuntimeRoot();
 	const manifest = await verifyShotSplitRuntimeSnapshot({
 		snapshotPath: runtimeRoot,
 	});
 	throwIfAborted();
-	report({ progress: 10, stage: "prepare", status: "正在准备本机镜头分割桥" });
+	report({
+		progress: 10,
+		stage: "prepare",
+		status: "Preparing the local shot split bridge",
+	});
 	const [bridgePath, ffprobePath] = await Promise.all([
 		resolveJianyingShotSplitBridge({
 			runtimeRoot,
@@ -158,7 +169,7 @@ export async function detectShotsWithJianyingRuntime({
 	]);
 	if (!bridgePath) throw new Error(BRIDGE_UNAVAILABLE_MESSAGE);
 	throwIfAborted();
-	report({ progress: 15, stage: "probe", status: "正在读取视频信息" });
+	report({ progress: 15, stage: "probe", status: "Reading video info" });
 	const metadata = await probeShotSplitSource({
 		ffprobePath,
 		signal,
@@ -171,7 +182,7 @@ export async function detectShotsWithJianyingRuntime({
 	report({
 		progress: DECODE_PROGRESS_START,
 		stage: "decode",
-		status: `正在逐帧分析（约 ${expectedFrames} 帧）`,
+		status: `Analyzing frame by frame (about ${expectedFrames} frames)`,
 	});
 	const { stdout } = await runShotSplitPipeline({
 		bridgePath,
@@ -186,16 +197,17 @@ export async function detectShotsWithJianyingRuntime({
 						Math.round((frames / expectedFrames) * DECODE_PROGRESS_SPAN)
 					),
 				stage: "decode",
-				status: `已分析 ${frames}/${expectedFrames} 帧`,
+				status: `Analyzed ${frames}/${expectedFrames} frames`,
 			}),
 		runtimeRoot,
 		sampling,
 		signal,
 		sourcePath: request.sourcePath,
 	});
-	report({ progress: 95, stage: "collect", status: "正在整理切点" });
+	report({ progress: 95, stage: "collect", status: "Organizing cut points" });
 	const output = parseShotSplitBridgeOutput({ stdout });
-	if (output.frameCount === 0) throw new Error("没有从视频解码出任何帧");
+	if (output.frameCount === 0)
+		throw new Error("No frames were decoded from the video");
 	const boundaries = shotBoundariesFromPredictResult({
 		fps: sampling.fps,
 		frameCount: output.frameCount,
@@ -234,7 +246,7 @@ export async function detectShotsWithTorchEngine({
 		typeof request.sourcePath !== "string" ||
 		!path.isAbsolute(request.sourcePath)
 	) {
-		throw new Error("镜头分割素材必须使用绝对路径");
+		throw new Error("Scene split media must use an absolute path");
 	}
 	const sampling = validateShotSplitSampling(request);
 	const report = (progress: JianyingShotSplitProgress) =>
@@ -242,7 +254,11 @@ export async function detectShotsWithTorchEngine({
 	const throwIfAborted = () => {
 		if (signal?.aborted) throw shotSplitAbortError();
 	};
-	report({ progress: 2, stage: "verify", status: "正在校验私有 runtime" });
+	report({
+		progress: 2,
+		stage: "verify",
+		status: "Verifying the private runtime",
+	});
 	await requireShotSplitSourceFile({ sourcePath: request.sourcePath });
 	const runtimeRoot = shotSplitRuntimeRoot();
 	const manifest = await verifyShotSplitRuntimeSnapshot({
@@ -252,7 +268,7 @@ export async function detectShotsWithTorchEngine({
 	report({
 		progress: 10,
 		stage: "prepare",
-		status: "正在准备 PyTorch 复现引擎",
+		status: "Preparing the PyTorch reimplementation engine",
 	});
 	const torch = await inspectTorchEngine();
 	if (!torch.available) throw new Error(torch.message);
@@ -263,7 +279,7 @@ export async function detectShotsWithTorchEngine({
 	if (!script || !layerTables) throw new Error(torch.message);
 	const ffprobePath = await getFFprobePath();
 	throwIfAborted();
-	report({ progress: 15, stage: "probe", status: "正在读取视频信息" });
+	report({ progress: 15, stage: "probe", status: "Reading video info" });
 	const metadata = await probeShotSplitSource({
 		ffprobePath,
 		signal,
@@ -272,7 +288,7 @@ export async function detectShotsWithTorchEngine({
 	report({
 		progress: DECODE_PROGRESS_START,
 		stage: "decode",
-		status: "正在用 PyTorch 逐帧分析",
+		status: "Analyzing frame by frame with PyTorch",
 	});
 	const output = await runTorchDetector({
 		ffmpegPath: getFFmpegPath(),
@@ -291,8 +307,9 @@ export async function detectShotsWithTorchEngine({
 		signal,
 		sourcePath: request.sourcePath,
 	});
-	report({ progress: 95, stage: "collect", status: "正在整理切点" });
-	if (output.frameCount === 0) throw new Error("没有从视频解码出任何帧");
+	report({ progress: 95, stage: "collect", status: "Organizing cut points" });
+	if (output.frameCount === 0)
+		throw new Error("No frames were decoded from the video");
 	return torchResultFromDetectorOutput({
 		appVersion: manifest.app.version,
 		coreUuid: manifest.core.arm64Uuid,

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9464,
-			"checksumSha256": "8397f3492447b0cb3940f0503a865613d2fb0d2b120cd417d6535687888fbb0c",
+			"byteSize": 9588,
+			"checksumSha256": "f1dcc0235fce2805d4f552151bb3dd402108630e4d4af0e40140fa786e6273eb",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-timeline-template/ribbon@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6295,
-			"checksumSha256": "56be8a49c9eb71b3705dbf553d5e08cd711acd4b230118474b655ae08582c96f",
+			"byteSize": 6313,
+			"checksumSha256": "36458fd3258ef8b5004ed523171893f870918583d78231450e4434d58fc5bd73",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "timeline-template-ribbon",
-			"name": "时间线模板飘带",
+			"name": "Timeline templatesRibbon",
 			"category": "timeline-template",
 			"groupId": "templates",
 			"variantId": "ribbon",
-			"content": "今天",
+			"content": "Today",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"timeline-template",
-				"时间线模板",
-				"阶段",
-				"阶段一",
-				"今天",
-				"明天",
-				"结果",
+				"Timeline templates",
+				"Stage",
+				"Stage one",
+				"Today",
+				"Tomorrow",
+				"Result",
 				"timeline",
 				"时间线",
+				"阶段",
 				"流程",
 				"ribbon",
+				"Ribbon",
 				"飘带",
 				"横幅",
 				"促销",
 				"timeline-template-ribbon",
-				"时间线模板飘带",
+				"Timeline templatesRibbon",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-timeline-template-ribbon",
 				"packageId": "text-templates-timeline-template",
@@ -98,8 +99,8 @@
 		"template": {
 			"id": "timeline-template-ribbon",
 			"type": "text",
-			"name": "时间线模板飘带",
-			"content": "今天",
+			"name": "Timeline templatesRibbon",
+			"content": "Today",
 			"fontSize": 62,
 			"fontFamily": "Arial",
 			"color": "#faf5ff",
@@ -143,34 +144,34 @@
 		},
 		"templatePack": {
 			"id": "pack-timeline-template-ribbon",
-			"name": "时间线模板飘带 pack",
+			"name": "Timeline templatesRibbon pack",
 			"category": "timeline-template",
 			"copySlots": [
 				{
-					"defaultContent": "阶段 1",
+					"defaultContent": "Stage 1",
 					"elementIndex": 0,
 					"id": "stage-1",
-					"label": "阶段 1"
+					"label": "Stage 1"
 				},
 				{
-					"defaultContent": "今天",
+					"defaultContent": "Today",
 					"elementIndex": 1,
 					"id": "stage-2",
-					"label": "阶段 2"
+					"label": "Stage 2"
 				},
 				{
-					"defaultContent": "结果",
+					"defaultContent": "Result",
 					"elementIndex": 2,
 					"id": "stage-3",
-					"label": "阶段 3"
+					"label": "Stage 3"
 				}
 			],
 			"elements": [
 				{
 					"id": "timeline-template-ribbon",
 					"type": "text",
-					"name": "时间线模板飘带 Stage 1",
-					"content": "阶段 1",
+					"name": "Timeline templatesRibbon Stage 1",
+					"content": "Stage 1",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#faf5ff",
@@ -215,8 +216,8 @@
 				{
 					"id": "timeline-template-ribbon",
 					"type": "text",
-					"name": "时间线模板飘带 Stage 2",
-					"content": "今天",
+					"name": "Timeline templatesRibbon Stage 2",
+					"content": "Today",
 					"fontSize": 50,
 					"fontFamily": "Arial",
 					"color": "#faf5ff",
@@ -261,8 +262,8 @@
 				{
 					"id": "timeline-template-ribbon",
 					"type": "text",
-					"name": "时间线模板飘带 Stage 3",
-					"content": "结果",
+					"name": "Timeline templatesRibbon Stage 3",
+					"content": "Result",
 					"fontSize": 42,
 					"fontFamily": "Arial",
 					"color": "#faf5ff",

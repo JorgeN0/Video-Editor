@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { ArrowLeftRightIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
@@ -76,6 +77,7 @@ function ResolvedTimelineTransitionMarker({
 	videoMediaIds: ReadonlySet<string>;
 	zoomLevel: number;
 }) {
+	const showName = usePresetName();
 	const selectedTransition = useTimelineStore(
 		(state) => state.selectedTransition
 	);
@@ -219,7 +221,7 @@ function ResolvedTimelineTransitionMarker({
 
 	const width = Math.max(20, draftDuration * pixelsPerSecond);
 	const left = resolved.cutTime * pixelsPerSecond - width / 2;
-	const transitionLabel = `${transition.presetId} transition, ${draftDuration.toFixed(2)} seconds`;
+	const transitionLabel = `${showName(transition.presetId)} transition, ${draftDuration.toFixed(2)} seconds`;
 
 	return (
 		<div
@@ -241,7 +243,7 @@ function ResolvedTimelineTransitionMarker({
 					"absolute inset-y-0 flex items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100",
 					selected ? "inset-x-2" : "inset-x-0"
 				)}
-				aria-label={`Select ${transition.presetId} transition`}
+				aria-label={`Select ${showName(transition.presetId)} transition`}
 				onClick={(event) => {
 					event.stopPropagation();
 					handleSelect();

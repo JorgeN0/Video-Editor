@@ -294,7 +294,7 @@ describe("Jianying portrait adjustment contract", () => {
 					},
 				},
 			})
-		).toThrow("超出范围");
+		).toThrow("out of range");
 		expect(() =>
 			parseJianyingPortraitRenderRequest({
 				request: {
@@ -304,7 +304,7 @@ describe("Jianying portrait adjustment contract", () => {
 					adjustments: { enabled: true, values: {} },
 				},
 			})
-		).toThrow("尺寸不匹配");
+		).toThrow("size mismatch");
 	});
 
 	it("preserves source identity on face detection requests", () => {
@@ -379,7 +379,7 @@ describe("Jianying portrait adjustment contract", () => {
 					},
 				},
 			})
-		).toThrow("不受支持");
+		).toThrow("Unsupported JianYing makeup card");
 	});
 
 	it("builds ordered static, standalone, and dynamic makeup stages", () => {
@@ -653,7 +653,7 @@ describe("Jianying portrait adjustment contract", () => {
 					},
 				},
 			})
-		).toThrow("人脸跟踪编号无效");
+		).toThrow("face retouch and body shaping face tracking ID");
 		expect(() =>
 			parseJianyingPortraitRenderRequest({
 				request: {
@@ -670,7 +670,7 @@ describe("Jianying portrait adjustment contract", () => {
 					},
 				},
 			})
-		).toThrow("人脸跟踪编号无效");
+		).toThrow("face retouch and body shaping face tracking ID");
 	});
 	it("keeps per-face makeup when a face entry collides with faceTarget", () => {
 		const packages = JIANYING_PORTRAIT_RUNTIME_PACKAGE_ORDER.map(

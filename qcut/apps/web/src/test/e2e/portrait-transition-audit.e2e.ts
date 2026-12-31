@@ -46,19 +46,19 @@ interface SeamAuditCase extends TransitionSeamInput {
 }
 
 const categorySpecs: CategorySpec[] = [
-	{ id: "dissolve", label: "叠化", visualPresetId: "soft-dissolve" },
-	{ id: "natural", label: "自然", visualPresetId: "fade-to-white" },
-	{ id: "slideshow", label: "幻灯片", visualPresetId: "page-turn-left" },
-	{ id: "split", label: "分割", visualPresetId: "push-down" },
-	{ id: "blur", label: "模糊", visualPresetId: "deep-zoom-blur" },
-	{ id: "camera", label: "运镜", visualPresetId: "impact-shake" },
-	{ id: "shooting", label: "拍摄", visualPresetId: "shutter-flash" },
-	{ id: "distortion", label: "扭曲", visualPresetId: "chromatic-twist" },
-	{ id: "light", label: "光效", visualPresetId: "film-burn" },
-	{ id: "glitch", label: "故障", visualPresetId: "heavy-glitch" },
-	{ id: "variety", label: "综艺", visualPresetId: "variety-bounce" },
-	{ id: "mg", label: "MG 动画", visualPresetId: "elastic-whip" },
-	{ id: "emoji", label: "互动 emoji", visualPresetId: "star-bounce" },
+	{ id: "dissolve", label: "Dissolve", visualPresetId: "soft-dissolve" },
+	{ id: "natural", label: "Nature", visualPresetId: "fade-to-white" },
+	{ id: "slideshow", label: "Slideshow", visualPresetId: "page-turn-left" },
+	{ id: "split", label: "Split", visualPresetId: "push-down" },
+	{ id: "blur", label: "Blur", visualPresetId: "deep-zoom-blur" },
+	{ id: "camera", label: "Camera moves", visualPresetId: "impact-shake" },
+	{ id: "shooting", label: "Shooting", visualPresetId: "shutter-flash" },
+	{ id: "distortion", label: "Distortion", visualPresetId: "chromatic-twist" },
+	{ id: "light", label: "Light effects", visualPresetId: "film-burn" },
+	{ id: "glitch", label: "Glitch", visualPresetId: "heavy-glitch" },
+	{ id: "variety", label: "Variety", visualPresetId: "variety-bounce" },
+	{ id: "mg", label: "MG animation", visualPresetId: "elastic-whip" },
+	{ id: "emoji", label: "Interactive emoji", visualPresetId: "star-bounce" },
 ];
 
 const seamAuditCases: SeamAuditCase[] = [

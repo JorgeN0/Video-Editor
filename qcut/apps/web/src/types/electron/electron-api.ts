@@ -47,7 +47,12 @@ import type { ElectronJianyingDraftImportOps } from "./api-jianying-draft-import
 import type { ElectronJianyingSameProfileWritebackOps } from "./api-jianying-same-profile-writeback";
 import type { ElectronJianyingProjectExportOps } from "./api-jianying-project-export";
 import type { ElectronPlanarTrackingStorageOps } from "./api-planar-tracking-storage";
-import type { MediaImportOptions, MediaImportResult } from "./media-import";
+import type {
+	MediaImportOptions,
+	MediaImportResult,
+	MediaSaveOptions,
+	MediaSaveResult,
+} from "./media-import";
 import type {
 	ProjectFolderFileInfo,
 	ProjectFolderScanResult,
@@ -111,6 +116,7 @@ export interface ElectronAPI
 	// Media Import operations
 	mediaImport?: {
 		import: (options: MediaImportOptions) => Promise<MediaImportResult>;
+		save: (options: MediaSaveOptions) => Promise<MediaSaveResult>;
 		validateSymlink: (symlinkPath: string) => Promise<boolean>;
 		locateOriginal: (mediaPath: string) => Promise<string | null>;
 		relinkMedia: (

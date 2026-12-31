@@ -76,7 +76,7 @@ export const DEFAULT_MEDIA_COLOR_SETTINGS: MediaColorSettings = {
 	lut: {
 		enabled: false,
 		presetId: "none",
-		name: "无",
+		name: "None",
 		intensity: 100,
 		skinProtection: 0,
 	},
@@ -145,26 +145,26 @@ export const COLOR_BASIC_KEYFRAME_DEFINITIONS: Partial<
 	Record<ColorKeyframeProperty, ColorKeyframeDefinition>
 > = {
 	"basic.exposure": {
-		label: "曝光",
+		label: "Exposure",
 		min: -5,
 		max: 5,
 		step: 0.1,
 		suffix: "EV",
 	},
-	"basic.brightness": { label: "亮度", min: -100, max: 100, step: 1 },
-	"basic.contrast": { label: "对比度", min: -100, max: 100, step: 1 },
-	"basic.highlights": { label: "高光", min: -100, max: 100, step: 1 },
-	"basic.shadows": { label: "阴影", min: -100, max: 100, step: 1 },
-	"basic.whites": { label: "白色色阶", min: -100, max: 100, step: 1 },
-	"basic.blacks": { label: "黑色色阶", min: -100, max: 100, step: 1 },
-	"basic.temperature": { label: "色温", min: -100, max: 100, step: 1 },
-	"basic.tint": { label: "色调", min: -100, max: 100, step: 1 },
-	"basic.saturation": { label: "饱和度", min: -100, max: 100, step: 1 },
-	"basic.vibrance": { label: "自然饱和度", min: -100, max: 100, step: 1 },
-	"basic.sharpness": { label: "锐化", min: 0, max: 100, step: 1 },
-	"basic.fade": { label: "褪色", min: 0, max: 100, step: 1 },
-	"basic.vignette": { label: "暗角", min: 0, max: 100, step: 1 },
-	"basic.grain": { label: "颗粒", min: 0, max: 100, step: 1 },
+	"basic.brightness": { label: "Brightness", min: -100, max: 100, step: 1 },
+	"basic.contrast": { label: "Contrast", min: -100, max: 100, step: 1 },
+	"basic.highlights": { label: "Highlights", min: -100, max: 100, step: 1 },
+	"basic.shadows": { label: "Shadow", min: -100, max: 100, step: 1 },
+	"basic.whites": { label: "White level", min: -100, max: 100, step: 1 },
+	"basic.blacks": { label: "Black level", min: -100, max: 100, step: 1 },
+	"basic.temperature": { label: "Temperature", min: -100, max: 100, step: 1 },
+	"basic.tint": { label: "Tint", min: -100, max: 100, step: 1 },
+	"basic.saturation": { label: "Saturation", min: -100, max: 100, step: 1 },
+	"basic.vibrance": { label: "Vibrance", min: -100, max: 100, step: 1 },
+	"basic.sharpness": { label: "Sharpen", min: 0, max: 100, step: 1 },
+	"basic.fade": { label: "Fade", min: 0, max: 100, step: 1 },
+	"basic.vignette": { label: "Vignette", min: 0, max: 100, step: 1 },
+	"basic.grain": { label: "Grain", min: 0, max: 100, step: 1 },
 };
 
 const HSL_KEYFRAME_DEFINITIONS = Object.fromEntries(
@@ -174,10 +174,10 @@ const HSL_KEYFRAME_DEFINITIONS = Object.fromEntries(
 			{
 				label:
 					parameter === "hue"
-						? "色相"
+						? "Hue"
 						: parameter === "saturation"
-							? "饱和度"
-							: "明度",
+							? "Saturation"
+							: "Lightness",
 				min: -100,
 				max: 100,
 				step: 1,
@@ -187,10 +187,10 @@ const HSL_KEYFRAME_DEFINITIONS = Object.fromEntries(
 ) as Partial<Record<ColorKeyframeProperty, ColorKeyframeDefinition>>;
 
 const WHEEL_KEYFRAME_LABELS = {
-	shadows: "阴影",
-	midtones: "中间调",
-	highlights: "高光",
-	offset: "全局",
+	shadows: "Shadow",
+	midtones: "Midtones",
+	highlights: "Highlights",
+	offset: "Global",
 } as const;
 
 const WHEEL_KEYFRAME_DEFINITIONS = Object.fromEntries(
@@ -200,7 +200,7 @@ const WHEEL_KEYFRAME_DEFINITIONS = Object.fromEntries(
 			{
 				label:
 					parameter === "luminance"
-						? `${WHEEL_KEYFRAME_LABELS[wheel]} 明度`
+						? `${WHEEL_KEYFRAME_LABELS[wheel]} lightness`
 						: `${WHEEL_KEYFRAME_LABELS[wheel]} ${parameter.toUpperCase()}`,
 				min: parameter === "luminance" ? -100 : -1,
 				max: parameter === "luminance" ? 100 : 1,
@@ -217,31 +217,36 @@ export const COLOR_KEYFRAME_DEFINITIONS: Partial<
 	...HSL_KEYFRAME_DEFINITIONS,
 	...WHEEL_KEYFRAME_DEFINITIONS,
 	"lut.intensity": {
-		label: "强度",
+		label: "Intensity",
 		min: 0,
 		max: 100,
 		step: 1,
 		suffix: "%",
 	},
 	"lut.skinProtection": {
-		label: "肤色保护",
+		label: "Skin tone protection",
 		min: 0,
 		max: 100,
 		step: 1,
 		suffix: "%",
 	},
-	"curves.mix": { label: "曲线混合", min: 0, max: 100, step: 1, suffix: "%" },
+	"curves.mix": { label: "Curve mix", min: 0, max: 100, step: 1, suffix: "%" },
 	"secondaryCurves.mix": {
-		label: "辅助曲线混合",
+		label: "Secondary curve mix",
 		min: 0,
 		max: 100,
 		step: 1,
 		suffix: "%",
 	},
-	"wheels.strength": { label: "强度", min: 0, max: 100, step: 1 },
-	"wheels.balance": { label: "明暗平衡", min: -100, max: 100, step: 1 },
+	"wheels.strength": { label: "Intensity", min: 0, max: 100, step: 1 },
+	"wheels.balance": {
+		label: "Light/shadow balance",
+		min: -100,
+		max: 100,
+		step: 1,
+	},
 	"smart.intensity": {
-		label: "校正混合",
+		label: "Correction mix",
 		min: 0,
 		max: 100,
 		step: 1,

@@ -26,43 +26,43 @@ function strokeAttrs({ color }: { color: string }): string {
 export const SHAPE_STICKERS: readonly ShapeStickerDefinition[] = [
 	{
 		id: "square",
-		label: "正方形",
+		label: "Square",
 		body: ({ color }) =>
 			`<rect x="30" y="30" width="260" height="260" ${strokeAttrs({ color })} />`,
 	},
 	{
 		id: "circle",
-		label: "圆形",
+		label: "Circle",
 		body: ({ color }) =>
 			`<circle cx="160" cy="160" r="130" ${strokeAttrs({ color })} />`,
 	},
 	{
 		id: "triangle",
-		label: "三角形",
+		label: "Triangle",
 		body: ({ color }) =>
 			`<polygon points="160,40 290,280 30,280" ${strokeAttrs({ color })} />`,
 	},
 	{
 		id: "parallelogram",
-		label: "平行四边形",
+		label: "Parallelogram",
 		body: ({ color }) =>
 			`<polygon points="90,65 290,65 230,255 30,255" ${strokeAttrs({ color })} />`,
 	},
 	{
 		id: "trapezoid",
-		label: "梯形",
+		label: "Trapezoid",
 		body: ({ color }) =>
 			`<polygon points="100,70 220,70 290,250 30,250" ${strokeAttrs({ color })} />`,
 	},
 	{
 		id: "line",
-		label: "直线",
+		label: "Line",
 		body: ({ color }) =>
 			`<line x1="20" y1="160" x2="300" y2="160" ${strokeAttrs({ color })} />`,
 	},
 	{
 		id: "arrow",
-		label: "箭头",
+		label: "Arrow",
 		body: ({ color }) =>
 			`<line x1="20" y1="160" x2="255" y2="160" ${strokeAttrs({ color })} />` +
 			`<polygon points="245,120 305,160 245,200" fill="${color}" stroke="none" />`,
@@ -115,7 +115,7 @@ export function StickerShapeLibrary({
 			await onSelect({ file: buildShapeStickerFile({ shape }) });
 		} catch (error) {
 			debugError("[ShapeLibrary] Failed to add shape", error);
-			setSelectError("无法添加到时间线，请重试");
+			setSelectError("Could not add to the timeline. Please try again");
 		} finally {
 			setAddingShapeId(null);
 		}
@@ -127,9 +127,9 @@ export function StickerShapeLibrary({
 			data-testid="sticker-shape-library"
 		>
 			<div className="flex h-9 shrink-0 items-center justify-between border-b border-border/40 px-3">
-				<span className="text-[11px] font-medium">图形库</span>
+				<span className="text-[11px] font-medium">Shape library</span>
 				<span className="text-[10px] tabular-nums text-muted-foreground">
-					{SHAPE_STICKERS.length} 个图形
+					Shapes: {SHAPE_STICKERS.length}
 				</span>
 			</div>
 			{selectError && (
@@ -148,7 +148,7 @@ export function StickerShapeLibrary({
 								className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg bg-foreground/[0.06] transition-colors hover:bg-foreground/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed"
 								disabled={addingShapeId !== null}
 								title={shape.label}
-								aria-label={`添加${shape.label}到时间线`}
+								aria-label={`Add ${shape.label} to timeline`}
 								data-testid="sticker-shape-item"
 								onClick={() => handleSelect({ shape })}
 								onKeyDown={(event) => {
@@ -167,7 +167,7 @@ export function StickerShapeLibrary({
 								{isAdding && (
 									<span className="absolute inset-0 flex items-center justify-center bg-background/35">
 										<Loader2 className="size-6 animate-spin">
-											<title>正在加入时间线</title>
+											<title>Adding to timeline</title>
 										</Loader2>
 									</span>
 								)}

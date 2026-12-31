@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 9474,
-			"checksumSha256": "9a70acc9792d8dadac6f78b219affcd1e18cf94fcc82010e5f1cea75969a2694",
+			"byteSize": 10580,
+			"checksumSha256": "5b93d14346ff26948d3164e68a43fe64f71779c1c6ab633b3f8f543b43cddc16",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-headline-template/stamp@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6374,
-			"checksumSha256": "91bd7b0c3a669193a36782b6aede068b78b68e24e9b9286d269114c626d98d9f",
+			"byteSize": 6421,
+			"checksumSha256": "912a4782be4c324682c904162d4be78f6b4be8ecea776557699e1d70c2781ff5",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,33 +44,34 @@
 		},
 		"definition": {
 			"id": "headline-template-stamp",
-			"name": "标题模板印章",
+			"name": "Title templatesStamp",
 			"category": "headline-template",
 			"groupId": "templates",
 			"variantId": "stamp",
-			"content": "爆点标题",
+			"content": "Viral title",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"headline-template",
-				"标题模板",
-				"标题",
-				"三段式标题",
-				"核心观点",
-				"爆点标题",
-				"结论先说",
+				"Title templates",
+				"Title",
+				"Three-part title",
+				"Core idea",
+				"Viral title",
+				"Conclusion first",
 				"headline",
+				"标题模板",
 				"结构",
 				"开头",
 				"stamp",
+				"Stamp",
 				"印章",
 				"国风",
 				"红色",
 				"headline-template-stamp",
-				"标题模板印章",
+				"Title templatesStamp",
 				"templates"
 			],
 			"premium": false,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-headline-template-stamp",
 				"packageId": "text-templates-headline-template",
@@ -99,8 +100,8 @@
 		"template": {
 			"id": "headline-template-stamp",
 			"type": "text",
-			"name": "标题模板印章",
-			"content": "爆点标题",
+			"name": "Title templatesStamp",
+			"content": "Viral title",
 			"fontSize": 60,
 			"fontFamily": "Arial",
 			"color": "#0f172a",
@@ -144,34 +145,34 @@
 		},
 		"templatePack": {
 			"id": "pack-headline-template-stamp",
-			"name": "标题模板印章 pack",
+			"name": "Title templatesStamp pack",
 			"category": "headline-template",
 			"copySlots": [
 				{
-					"defaultContent": "本期重点",
+					"defaultContent": "Key points today",
 					"elementIndex": 0,
 					"id": "kicker",
-					"label": "眉标题"
+					"label": "Eyebrow heading"
 				},
 				{
-					"defaultContent": "爆点标题",
+					"defaultContent": "Viral title",
 					"elementIndex": 1,
 					"id": "headline",
-					"label": "主标题"
+					"label": "Main title"
 				},
 				{
-					"defaultContent": "三句话讲清楚",
+					"defaultContent": "Explained in three lines",
 					"elementIndex": 2,
 					"id": "subhead",
-					"label": "副标题"
+					"label": "Subtitle"
 				}
 			],
 			"elements": [
 				{
 					"id": "headline-template-stamp",
 					"type": "text",
-					"name": "标题模板印章 Kicker",
-					"content": "本期重点",
+					"name": "Title templatesStamp Kicker",
+					"content": "Key points today",
 					"fontSize": 28,
 					"fontFamily": "Arial",
 					"color": "#020617",
@@ -216,8 +217,8 @@
 				{
 					"id": "headline-template-stamp",
 					"type": "text",
-					"name": "标题模板印章 Headline",
-					"content": "爆点标题",
+					"name": "Title templatesStamp Headline",
+					"content": "Viral title",
 					"fontSize": 60,
 					"fontFamily": "Arial",
 					"color": "#0f172a",
@@ -262,8 +263,8 @@
 				{
 					"id": "headline-template-stamp",
 					"type": "text",
-					"name": "标题模板印章 Subhead",
-					"content": "三句话讲清楚",
+					"name": "Title templatesStamp Subhead",
+					"content": "Explained in three lines",
 					"fontSize": 34,
 					"fontFamily": "Arial",
 					"color": "#0f172a",

@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 15380,
-			"checksumSha256": "4baf887f30f04842f4260510ba2f69a729314b1c7de06101091f0795d5059f61",
+			"byteSize": 14334,
+			"checksumSha256": "c4034cfcc89229552a04d3b3896de57b23b44eb12ceadfd6bc0f99cea815d065",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-recent/ribbon@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2229,
-			"checksumSha256": "44cf6593d52cbb90f3184098a0b203b3de1b1989b39a49577fe420b8ddc2cca2",
+			"byteSize": 2182,
+			"checksumSha256": "57159aaa8540039133a5d9f4bd9f65856a44428ef0efa71540a92d1662bc62e0",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -44,26 +44,25 @@
 		},
 		"definition": {
 			"id": "recent-ribbon",
-			"name": "最近使用飘带",
+			"name": "RecentRibbon",
 			"category": "recent",
 			"groupId": "mine",
 			"variantId": "ribbon",
-			"content": "最近",
+			"content": "Recent",
 			"stylePresetId": "red-label",
 			"keywords": [
 				"recent",
-				"最近使用",
-				"最近",
+				"Recent",
 				"ribbon",
+				"Ribbon",
 				"飘带",
 				"横幅",
 				"促销",
 				"recent-ribbon",
-				"最近使用飘带",
+				"RecentRibbon",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-recent-ribbon",
 				"packageId": "text-mine-recent",
@@ -91,8 +90,8 @@
 		"template": {
 			"id": "recent-ribbon",
 			"type": "text",
-			"name": "最近使用飘带",
-			"content": "最近",
+			"name": "RecentRibbon",
+			"content": "Recent",
 			"fontSize": 62,
 			"fontFamily": "Arial",
 			"color": "#ecfeff",

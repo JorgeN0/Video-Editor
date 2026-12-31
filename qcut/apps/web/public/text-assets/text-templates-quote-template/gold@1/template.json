@@ -21,34 +21,35 @@
 	},
 	"definition": {
 		"id": "quote-template-gold",
-		"name": "引用模板鎏金",
+		"name": "Quote templatesGilded",
 		"category": "quote-template",
 		"groupId": "templates",
 		"variantId": "gold",
-		"content": "观点引用",
+		"content": "Quoted opinion",
 		"stylePresetId": "yellow-callout",
 		"keywords": [
 			"quote-template",
-			"引用模板",
-			"引用",
-			"金句摘录",
-			"用户原话",
-			"一句话总结",
-			"观点引用",
+			"Quote templates",
+			"Quote",
+			"Memorable quote",
+			"In the user's words",
+			"One-line summary",
+			"Quoted opinion",
 			"quote",
+			"引用模板",
 			"金句",
 			"摘录",
 			"gold",
-			"鎏金",
+			"Gilded",
 			"金色",
+			"鎏金",
 			"高级",
 			"luxury",
 			"quote-template-gold",
-			"引用模板鎏金",
+			"Quote templatesGilded",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-quote-template-gold",
 			"packageId": "text-templates-quote-template",
@@ -79,8 +80,8 @@
 	"template": {
 		"id": "quote-template-gold",
 		"type": "text",
-		"name": "引用模板鎏金",
-		"content": "观点引用",
+		"name": "Quote templatesGilded",
+		"content": "Quoted opinion",
 		"fontSize": 72,
 		"fontFamily": "Arial",
 		"color": "#fef3c7",
@@ -124,27 +125,27 @@
 	},
 	"templatePack": {
 		"id": "pack-quote-template-gold",
-		"name": "引用模板鎏金 pack",
+		"name": "Quote templatesGilded pack",
 		"category": "quote-template",
 		"copySlots": [
 			{
-				"defaultContent": "观点引用",
+				"defaultContent": "Quoted opinion",
 				"elementIndex": 1,
 				"id": "quote",
-				"label": "引用正文"
+				"label": "Quote text"
 			},
 			{
-				"defaultContent": "— 观点摘录",
+				"defaultContent": "— Key quotes",
 				"elementIndex": 2,
 				"id": "attribution",
-				"label": "出处"
+				"label": "Source"
 			}
 		],
 		"elements": [
 			{
 				"id": "quote-template-gold",
 				"type": "text",
-				"name": "引用模板鎏金 Quote Mark",
+				"name": "Quote templatesGilded Quote Mark",
 				"content": "“",
 				"fontSize": 92,
 				"fontFamily": "Arial",
@@ -190,8 +191,8 @@
 			{
 				"id": "quote-template-gold",
 				"type": "text",
-				"name": "引用模板鎏金 Quote",
-				"content": "观点引用",
+				"name": "Quote templatesGilded Quote",
+				"content": "Quoted opinion",
 				"fontSize": 64,
 				"fontFamily": "Arial",
 				"color": "#fef3c7",
@@ -236,8 +237,8 @@
 			{
 				"id": "quote-template-gold",
 				"type": "text",
-				"name": "引用模板鎏金 Attribution",
-				"content": "— 观点摘录",
+				"name": "Quote templatesGilded Attribution",
+				"content": "— Key quotes",
 				"fontSize": 28,
 				"fontFamily": "Arial",
 				"color": "rgba(255,255,255,0.82)",

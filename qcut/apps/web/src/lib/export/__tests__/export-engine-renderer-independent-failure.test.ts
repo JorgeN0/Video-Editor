@@ -424,7 +424,9 @@ describe("independent portrait export failure", () => {
 		provider.mockRejectedValueOnce(
 			new Error("unverified skin segmentation profile")
 		);
-		await expect(renderFrame(context, 0)).rejects.toThrow("自研美颜的磨皮");
+		await expect(renderFrame(context, 0)).rejects.toThrow(
+			"Offcut face retouch skin smoothing"
+		);
 		expect(provider).toHaveBeenCalledOnce();
 		expect(ctx.drawImage).not.toHaveBeenCalled();
 		expect(ctx.fillText).not.toHaveBeenCalled();

@@ -96,7 +96,7 @@ export function setupIndependentFilterIPC({
 					}))
 		) {
 			throw new Error(
-				"该项目保存的肤色蒙版与当前引擎不一致。请切换 QCUT_FILTER_SKIN_BACKEND 或重新应用滤镜。"
+				"The skin tone mask saved in this project does not match the current engine. Switch QCUT_FILTER_SKIN_BACKEND or reapply the filter."
 			);
 		}
 		if (input.resourceId === SOFT_GLOW_RESOURCE)

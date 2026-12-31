@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 17668,
-			"checksumSha256": "5f42d83dc841de82310ab5c1f6da6f692126ef6bc47072d82fc8ccb3f090f7cb",
+			"byteSize": 17716,
+			"checksumSha256": "29de73f55f0382858839196d6eaddd7a828088ea308ab10e87d8e292c64c27d2",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-templates-split-template/comic@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 6366,
-			"checksumSha256": "a6416ee5dea3163470ac7ee53bd387a57787cf058a950b6d13935787652b82bc",
+			"byteSize": 6446,
+			"checksumSha256": "b3d134f7c43547cb2e2ad3713266eb018330fc725c9521f4a6f9b69a3706490b",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -52,34 +52,35 @@
 		},
 		"definition": {
 			"id": "split-template-comic",
-			"name": "分屏模板漫画",
+			"name": "Split screen templatesComic",
 			"category": "split-template",
 			"groupId": "templates",
 			"variantId": "comic",
-			"content": "方案 B",
+			"content": "Option B",
 			"stylePresetId": "yellow-pop",
 			"keywords": [
 				"split-template",
-				"分屏模板",
-				"对比",
-				"改版前",
-				"改版后",
-				"方案 A",
-				"方案 B",
+				"Split screen templates",
+				"Compare",
+				"Before redesign",
+				"After redesign",
+				"Option A",
+				"Option B",
 				"split",
+				"对比",
 				"分屏",
 				"前后",
 				"comic",
+				"Comic",
 				"漫画",
 				"综艺",
 				"爆炸",
 				"boom",
 				"split-template-comic",
-				"分屏模板漫画",
+				"Split screen templatesComic",
 				"templates"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-templates-split-template-comic",
 				"packageId": "text-templates-split-template",
@@ -112,8 +113,8 @@
 		"template": {
 			"id": "split-template-comic",
 			"type": "text",
-			"name": "分屏模板漫画",
-			"content": "方案 B",
+			"name": "Split screen templatesComic",
+			"content": "Option B",
 			"fontSize": 72,
 			"fontFamily": "Arial",
 			"color": "#eff6ff",
@@ -157,28 +158,28 @@
 		},
 		"templatePack": {
 			"id": "pack-split-template-comic",
-			"name": "分屏模板漫画 pack",
+			"name": "Split screen templatesComic pack",
 			"category": "split-template",
 			"copySlots": [
 				{
-					"defaultContent": "之前",
+					"defaultContent": "Before",
 					"elementIndex": 0,
 					"id": "left",
-					"label": "左侧文案"
+					"label": "Left text"
 				},
 				{
-					"defaultContent": "之后",
+					"defaultContent": "After",
 					"elementIndex": 1,
 					"id": "right",
-					"label": "右侧文案"
+					"label": "Right text"
 				}
 			],
 			"elements": [
 				{
 					"id": "split-template-comic",
 					"type": "text",
-					"name": "分屏模板漫画 Left Label",
-					"content": "之前",
+					"name": "Split screen templatesComic Left Label",
+					"content": "Before",
 					"fontSize": 72,
 					"fontFamily": "Arial",
 					"color": "#eff6ff",
@@ -223,8 +224,8 @@
 				{
 					"id": "split-template-comic",
 					"type": "text",
-					"name": "分屏模板漫画 Right Label",
-					"content": "之后",
+					"name": "Split screen templatesComic Right Label",
+					"content": "After",
 					"fontSize": 72,
 					"fontFamily": "Arial",
 					"color": "#38bdf8",
@@ -269,7 +270,7 @@
 				{
 					"id": "split-template-comic",
 					"type": "text",
-					"name": "分屏模板漫画 Center Divider",
+					"name": "Split screen templatesComic Center Divider",
 					"content": "VS",
 					"fontSize": 52,
 					"fontFamily": "Arial",

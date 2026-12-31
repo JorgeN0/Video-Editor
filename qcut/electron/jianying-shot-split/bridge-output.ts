@@ -49,7 +49,9 @@ function lastLineWithPrefix({
 function parseIntegerList({ label, text }: { label: string; text: string }) {
 	const values = text.trim().split(/\s+/).filter(Boolean).map(Number);
 	if (values.some((value) => !Number.isSafeInteger(value) || value < 0)) {
-		throw new Error(`本机镜头分割桥返回了无效的 ${label}`);
+		throw new Error(
+			`The local shot detection bridge returned an invalid ${label}`
+		);
 	}
 	return values;
 }
@@ -62,23 +64,38 @@ export function parseShotSplitBridgeOutput({
 }): ShotSplitBridgeOutput {
 	const lines = stdout.split("\n").map((line) => line.trimEnd());
 	const failure = lines.find((line) => MILESTONE_FAILURE_LINE.test(line));
-	if (failure) throw new Error(`本机镜头分割桥初始化失败: ${failure}`);
+	if (failure)
+		throw new Error(
+			`The local shot detection bridge failed to initialize: ${failure}`
+		);
 	const fed = lastMatch({ lines, pattern: FED_LINE });
-	if (!fed) throw new Error("本机镜头分割桥没有报告已处理的帧数");
+	if (!fed)
+		throw new Error(
+			"The local shot detection bridge did not report the number of frames processed"
+		);
 	const frameCount = Number(fed[1]);
 	const executeFailures = Number(fed[2]);
 	if (executeFailures > 0) {
-		throw new Error(`本机镜头分割桥有 ${executeFailures} 帧推理失败`);
+		throw new Error(
+			`The local shot detection bridge failed inference on ${executeFailures} frame(s)`
+		);
 	}
 	const eof = lastMatch({ lines, pattern: EOF_LINE });
-	if (!eof) throw new Error("本机镜头分割桥没有完成收尾帧");
+	if (!eof)
+		throw new Error(
+			"The local shot detection bridge did not finish the final frames"
+		);
 	const eofStatus = Number(eof[1]);
 	if (eofStatus !== 0) {
-		throw new Error(`本机镜头分割桥收尾帧返回 ${eofStatus}`);
+		throw new Error(
+			`The local shot detection bridge returned ${eofStatus} for the final frames`
+		);
 	}
 	const predictText = lastLineWithPrefix({ lines, prefix: "predict_result:" });
 	if (predictText === null) {
-		throw new Error("本机镜头分割桥没有返回 predict_result");
+		throw new Error(
+			"The local shot detection bridge did not return predict_result"
+		);
 	}
 	const receivedText =
 		lastLineWithPrefix({ lines, prefix: "frame_received:" }) ?? "";
@@ -120,15 +137,15 @@ export function shotBoundariesFromPredictResult({
 	shots: JianyingShotSplitShot[];
 } {
 	if (!Number.isFinite(fps) || fps <= 0) {
-		throw new Error("镜头分割采样帧率无效");
+		throw new Error("Invalid sampling frame rate for shot detection");
 	}
 	if (!Number.isSafeInteger(frameCount) || frameCount < 0) {
-		throw new Error("镜头分割帧数无效");
+		throw new Error("Invalid frame count for shot detection");
 	}
 	if (
 		predictResult.some((frame) => !Number.isSafeInteger(frame) || frame < 0)
 	) {
-		throw new Error("镜头分割结果包含无效帧索引");
+		throw new Error("Shot detection result contains invalid frame indexes");
 	}
 	const cutFrames = [...new Set(predictResult)]
 		.filter((frame) => frame < frameCount - 1)

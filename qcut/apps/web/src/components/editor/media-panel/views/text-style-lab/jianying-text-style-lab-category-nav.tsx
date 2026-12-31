@@ -1,3 +1,4 @@
+import { usePresetName } from "@/lib/i18n/preset-name";
 import { cn } from "@/lib/utils";
 import type {
 	JianyingTextStyleCategoryId,
@@ -23,7 +24,7 @@ function CategoryButton({
 	return (
 		<button
 			type="button"
-			aria-label={`${label}，${count} 个本地花字`}
+			aria-label={`${label}, local styled text: ${count}`}
 			aria-pressed={selected}
 			className={cn(
 				"mb-0.5 flex h-7 w-full items-center rounded-sm px-2 text-left text-[11px] transition-colors",
@@ -50,19 +51,20 @@ export function JianyingTextStyleLabCategoryNav({
 	view: LabView;
 	onSelect: (id: LabView) => void;
 }) {
+	const showName = usePresetName();
 	const trialCount = selectTrialStyles({ styles: result.styles }).length;
 	return (
 		<div className="pl-2 pt-0.5">
 			<CategoryButton
 				count={trialCount}
-				label="五款预览"
+				label="Five previews"
 				selected={view === "trial"}
 				view="trial"
 				onSelect={onSelect}
 			/>
 			<CategoryButton
 				count={result.count}
-				label="全部"
+				label="All"
 				selected={view === "all"}
 				view="all"
 				onSelect={onSelect}
@@ -71,7 +73,7 @@ export function JianyingTextStyleLabCategoryNav({
 				<CategoryButton
 					key={category.id}
 					count={category.count}
-					label={category.label}
+					label={showName(category.label)}
 					selected={view === category.id}
 					view={category.id}
 					onSelect={onSelect}

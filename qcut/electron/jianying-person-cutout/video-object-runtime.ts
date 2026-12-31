@@ -106,7 +106,7 @@ export function calculateVideoObjectGraphSize({
 		width <= 0 ||
 		height <= 0
 	) {
-		throw new Error("视频尺寸无效");
+		throw new Error("Invalid video dimensions");
 	}
 	const scale = VIDEO_OBJECT_GRAPH_MAX_DIMENSION / Math.max(width, height);
 	return {

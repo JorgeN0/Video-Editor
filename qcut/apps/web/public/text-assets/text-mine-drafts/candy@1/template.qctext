@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 11814,
-			"checksumSha256": "2287368a1fd5414591728926809ee1e633445c47449538ac25cfeba4df130472",
+			"byteSize": 10324,
+			"checksumSha256": "4db79e6f5cb18d8d737b4c02990b5680f8c97a37177108a6bb06be3ba15e5cab",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-mine-drafts/candy@1/thumbnail.webp"
 		},
 		{
-			"byteSize": 2311,
-			"checksumSha256": "a10d0aa949e8db37e45155b7f9b7ca0bf614340a50c69d75e4dd7a88afaf5fab",
+			"byteSize": 2291,
+			"checksumSha256": "e4b159a47bc9375a8a4b7a21071841b84355b9bb8d29ead0e05c946420bf9384",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -50,25 +50,25 @@
 		},
 		"definition": {
 			"id": "drafts-candy",
-			"name": "草稿糖果",
+			"name": "DraftCandy",
 			"category": "drafts",
 			"groupId": "mine",
 			"variantId": "candy",
-			"content": "草稿",
+			"content": "Draft",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"drafts",
-				"草稿",
+				"Draft",
 				"candy",
+				"Candy",
 				"糖果",
 				"甜美",
 				"粉色",
 				"drafts-candy",
-				"草稿糖果",
+				"DraftCandy",
 				"mine"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-mine-drafts-candy",
 				"packageId": "text-mine-drafts",
@@ -98,8 +98,8 @@
 		"template": {
 			"id": "drafts-candy",
 			"type": "text",
-			"name": "草稿糖果",
-			"content": "草稿",
+			"name": "DraftCandy",
+			"content": "Draft",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#fafaf9",

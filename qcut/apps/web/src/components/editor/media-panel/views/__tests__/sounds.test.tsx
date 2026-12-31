@@ -89,8 +89,8 @@ describe("SoundsView", () => {
 		expect(screen.getByText("音效库")).toBeVisible();
 		expect(screen.getByText("静谧流光")).toBeVisible();
 		expect(screen.getByText("霓虹节拍")).toBeVisible();
-		expect(screen.getByText("凯旋")).toBeVisible();
-		expect(screen.getByText("成就")).toBeVisible();
+		expect(screen.getByText("Triumphant")).toBeVisible();
+		expect(screen.getByText("Achievement")).toBeVisible();
 		expect(screen.getAllByText("1.3万").length).toBeGreaterThan(0);
 		expect(screen.getAllByTitle("调性 E").length).toBeGreaterThan(0);
 		expect(screen.getAllByTestId(/^audio-library-item-music-/)).toHaveLength(9);

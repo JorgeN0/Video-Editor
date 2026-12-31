@@ -15,33 +15,35 @@
 	},
 	"definition": {
 		"id": "list-template-ink",
-		"name": "列表模板水墨",
+		"name": "List templatesInk wash",
 		"category": "list-template",
 		"groupId": "templates",
 		"variantId": "ink",
-		"content": "方法列表",
+		"content": "Method list",
 		"stylePresetId": "editorial",
 		"keywords": [
 			"list-template",
-			"列表模板",
-			"清单",
-			"第一步",
-			"三点总结",
-			"检查清单",
-			"方法列表",
+			"List templates",
+			"List",
+			"Step one",
+			"Three takeaways",
+			"Checklist",
+			"Method list",
 			"list",
+			"列表模板",
 			"步骤",
+			"清单",
 			"ink",
+			"Ink wash",
 			"水墨",
 			"国风",
 			"书法",
 			"brush",
 			"list-template-ink",
-			"列表模板水墨",
+			"List templatesInk wash",
 			"templates"
 		],
 		"premium": true,
-		"downloaded": false,
 		"resource": {
 			"assetId": "text-templates-list-template-ink",
 			"packageId": "text-templates-list-template",
@@ -71,8 +73,8 @@
 	"template": {
 		"id": "list-template-ink",
 		"type": "text",
-		"name": "列表模板水墨",
-		"content": "方法列表",
+		"name": "List templatesInk wash",
+		"content": "Method list",
 		"fontSize": 76,
 		"fontFamily": "serif",
 		"color": "#052e16",
@@ -116,34 +118,34 @@
 	},
 	"templatePack": {
 		"id": "pack-list-template-ink",
-		"name": "列表模板水墨 pack",
+		"name": "List templatesInk wash pack",
 		"category": "list-template",
 		"copySlots": [
 			{
-				"defaultContent": "方法列表",
+				"defaultContent": "Method list",
 				"elementIndex": 0,
 				"id": "title",
-				"label": "标题"
+				"label": "Title"
 			},
 			{
-				"defaultContent": "01 关键动作",
+				"defaultContent": "01 Key action",
 				"elementIndex": 1,
 				"id": "item-1",
-				"label": "条目 1"
+				"label": "Item 1"
 			},
 			{
-				"defaultContent": "02 避坑提醒",
+				"defaultContent": "02 Pitfall alert",
 				"elementIndex": 2,
 				"id": "item-2",
-				"label": "条目 2"
+				"label": "Item 2"
 			}
 		],
 		"elements": [
 			{
 				"id": "list-template-ink",
 				"type": "text",
-				"name": "列表模板水墨 Header",
-				"content": "方法列表",
+				"name": "List templatesInk wash Header",
+				"content": "Method list",
 				"fontSize": 76,
 				"fontFamily": "serif",
 				"color": "#052e16",
@@ -188,8 +190,8 @@
 			{
 				"id": "list-template-ink",
 				"type": "text",
-				"name": "列表模板水墨 Item 1",
-				"content": "01 关键动作",
+				"name": "List templatesInk wash Item 1",
+				"content": "01 Key action",
 				"fontSize": 34,
 				"fontFamily": "serif",
 				"color": "#052e16",
@@ -234,8 +236,8 @@
 			{
 				"id": "list-template-ink",
 				"type": "text",
-				"name": "列表模板水墨 Item 2",
-				"content": "02 避坑提醒",
+				"name": "List templatesInk wash Item 2",
+				"content": "02 Pitfall alert",
 				"fontSize": 34,
 				"fontFamily": "serif",
 				"color": "#052e16",

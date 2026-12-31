@@ -293,7 +293,7 @@ function drawFilmEnd({
 	context.textAlign = "center";
 	context.textBaseline = "middle";
 	context.font = `600 ${Math.round(height * 0.14)}px "Noto Sans SC", sans-serif`;
-	context.fillText("全剧终", width / 2, height / 2);
+	context.fillText("The End", width / 2, height / 2);
 	context.globalAlpha = 1;
 }
 

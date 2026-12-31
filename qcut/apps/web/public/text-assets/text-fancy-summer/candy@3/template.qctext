@@ -11,16 +11,16 @@
 	},
 	"resources": [
 		{
-			"byteSize": 25358,
-			"checksumSha256": "a6ba752154ce740b63c225417e851dccea339c4e7c7ea5b1f1643df8f6e7d6b0",
+			"byteSize": 21642,
+			"checksumSha256": "7640467afd8486c7003d1b2f61f0e71e7e6fc7fcf3d945c83084e4c2b579097c",
 			"mimeType": "image/webp",
 			"path": "thumbnail.webp",
 			"role": "thumbnail",
 			"url": "/text-assets/text-fancy-summer/candy@3/thumbnail.webp"
 		},
 		{
-			"byteSize": 2495,
-			"checksumSha256": "6034659366c845dc31e42b57756a62bd0b53fb3020dc92b1178903e4e43ac85b",
+			"byteSize": 2481,
+			"checksumSha256": "f6952ef4a62855b368498ecd957e06aeff0a3b6f8d8fe4dc6365b74cb7b832fc",
 			"mimeType": "application/json",
 			"path": "template.json",
 			"role": "source",
@@ -58,25 +58,25 @@
 		},
 		"definition": {
 			"id": "summer-candy",
-			"name": "夏日糖果",
+			"name": "SummerCandy",
 			"category": "summer",
 			"groupId": "fancy",
 			"variantId": "candy",
-			"content": "夏日",
+			"content": "Summer",
 			"stylePresetId": "pink-neon",
 			"keywords": [
 				"summer",
-				"夏日",
+				"Summer",
 				"candy",
+				"Candy",
 				"糖果",
 				"甜美",
 				"粉色",
 				"summer-candy",
-				"夏日糖果",
+				"SummerCandy",
 				"fancy"
 			],
 			"premium": true,
-			"downloaded": false,
 			"resource": {
 				"assetId": "text-fancy-summer-candy",
 				"packageId": "text-fancy-summer",
@@ -108,8 +108,8 @@
 		"template": {
 			"id": "summer-candy",
 			"type": "text",
-			"name": "夏日糖果",
-			"content": "夏日",
+			"name": "SummerCandy",
+			"content": "Summer",
 			"fontSize": 70,
 			"fontFamily": "Arial",
 			"color": "#fff7ed",
