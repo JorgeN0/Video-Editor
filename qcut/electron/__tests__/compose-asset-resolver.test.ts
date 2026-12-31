@@ -271,5 +271,4 @@ describe("materializeComposePatchAssets", () => {
 		expect(materialized.operations[1]).toEqual(patch.operations[1]);
 		expect(patch.operations[0]).not.toHaveProperty("asset.localPath");
 	});
-
 });

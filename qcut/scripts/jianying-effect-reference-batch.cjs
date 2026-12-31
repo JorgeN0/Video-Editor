@@ -117,7 +117,10 @@ function effectPackageRoots() {
 	const home = os.homedir();
 	const qcutManagedRoot =
 		process.env.QCUT_JIANYING_EFFECT_MANAGED_PACKAGE_ROOT ||
-		path.join(home, "Library/Application Support/Offcut/JianyingEffectPackages");
+		path.join(
+			home,
+			"Library/Application Support/Offcut/JianyingEffectPackages"
+		);
 	return [
 		qcutManagedRoot,
 		path.join(home, "Movies/JianyingPro/User Data/Cache/effect"),

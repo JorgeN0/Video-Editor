@@ -27,10 +27,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { CliProvider } from "@/types/cli-provider";
-import {
-	CLI_PROVIDERS,
-	CLAUDE_MODELS,
-} from "@/types/cli-provider";
+import { CLI_PROVIDERS, CLAUDE_MODELS } from "@/types/cli-provider";
 import { useMediaPanelStore } from "../../store";
 
 export function PtyTerminalView() {

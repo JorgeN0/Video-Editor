@@ -532,7 +532,11 @@ export function createConnectorTools({
 	];
 }
 
-async function fileExists({ filePath }: { filePath: string }): Promise<boolean> {
+async function fileExists({
+	filePath,
+}: {
+	filePath: string;
+}): Promise<boolean> {
 	try {
 		await fs.access(filePath);
 		return true;

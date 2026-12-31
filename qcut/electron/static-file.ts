@@ -16,7 +16,10 @@ export function resolveStaticFile({
 	try {
 		const { pathname } = new URL(requestUrl, "http://localhost");
 		const base = path.resolve(root);
-		const file = path.resolve(base, `.${path.sep}${decodeURIComponent(pathname)}`);
+		const file = path.resolve(
+			base,
+			`.${path.sep}${decodeURIComponent(pathname)}`
+		);
 		if (!file.startsWith(base + path.sep)) return null;
 		return statSync(file).isFile() ? file : null;
 	} catch {

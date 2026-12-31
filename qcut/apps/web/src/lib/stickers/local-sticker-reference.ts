@@ -473,11 +473,9 @@ export async function loadBundledStickerReferenceFile({
 	if (blob.size === 0) {
 		throw new Error(`Unable to load sticker lab asset: ${publicPath}`);
 	}
-	return new File(
-		[blob],
-		reference.fileName.replace(/\.(png|gif)$/i, ".svg"),
-		{ type: "image/svg+xml" }
-	);
+	return new File([blob], reference.fileName.replace(/\.(png|gif)$/i, ".svg"), {
+		type: "image/svg+xml",
+	});
 }
 
 export async function loadStickerLabReferenceFile({

@@ -3,7 +3,6 @@
  * the main process (utility-bridge) and the utility process.
  */
 
-
 import type {
 	ClaudeBeatsMarkRequest,
 	ClaudeShotSplitRequest,

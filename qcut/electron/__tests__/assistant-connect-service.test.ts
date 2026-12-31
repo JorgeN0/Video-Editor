@@ -44,7 +44,10 @@ describe("connecting an assistant", () => {
 	it("hands the extension to Claude", async () => {
 		const app = { kind: "program", program: "claude.exe" } as const;
 		const openInClaude = vi.fn(async () => {});
-		const service = createService({ findClaude: async () => app, openInClaude });
+		const service = createService({
+			findClaude: async () => app,
+			openInClaude,
+		});
 		expect(await service.connect({ target: "claude" })).toEqual({
 			ok: true,
 			next: "approve-in-claude",

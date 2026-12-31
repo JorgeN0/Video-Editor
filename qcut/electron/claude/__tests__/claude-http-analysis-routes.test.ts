@@ -198,7 +198,6 @@ async function startRoutesServer({
 }
 
 describe("registerAnalysisRoutes proxy hooks", () => {
-
 	it("checks a snap's frameAlign, edge and edgeOffsets before asking the editor", async () => {
 		const mockWindow = {
 			webContents: { send: vi.fn() },

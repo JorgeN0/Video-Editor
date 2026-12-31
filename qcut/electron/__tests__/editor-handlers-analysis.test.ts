@@ -140,11 +140,9 @@ describe("Analyze handlers", () => {
 			expect(result.success).toBe(false);
 			expect(result.error).toContain("--project-id");
 		});
-
 	});
 });
 
 // ---------------------------------------------------------------------------
 // Transcribe handlers
 // ---------------------------------------------------------------------------
-

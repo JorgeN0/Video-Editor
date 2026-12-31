@@ -143,5 +143,4 @@ describe("handleSearchCommand", () => {
 			expect(mockGet).toHaveBeenCalledWith("/api/claude/search/p1/status");
 		});
 	});
-
 });

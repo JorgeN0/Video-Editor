@@ -46,7 +46,6 @@ export interface ProjectJSON {
 	/** Active/recent pipeline jobs */
 	jobs: JobEntry[];
 
-
 	/** `export-state` only: the open editor's timeline snapshot. */
 	timeline?: unknown;
 	/** `export-state` only: why `timeline` is missing (project not open). */
@@ -168,5 +167,4 @@ export interface ProjectJSONMinimal {
 		path: string;
 		exportedAt: string;
 	} | null;
-
 }

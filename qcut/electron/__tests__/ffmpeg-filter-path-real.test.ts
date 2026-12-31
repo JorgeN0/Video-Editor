@@ -83,7 +83,10 @@ describe.skipIf(!fs.existsSync(REAL_FFMPEG))(
 				(i) => `${1 - (i & 1)} ${1 - ((i >> 1) & 1)} ${1 - (i >> 2)}`
 			);
 			fs.writeFileSync(lut, `LUT_3D_SIZE 2\n${rows.join("\n")}\n`);
-			const graded = frame(video, `lut3d=file='${escapeFfmpegFilterPath(lut)}'`);
+			const graded = frame(
+				video,
+				`lut3d=file='${escapeFfmpegFilterPath(lut)}'`
+			);
 			expect(graded[0]).toBeGreaterThan(240);
 		}, 60_000);
 	}

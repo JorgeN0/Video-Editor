@@ -345,6 +345,7 @@ export const test = base.extend<ElectronFixtures>({
 	],
 	appLocale: ["zh", { option: true }],
 	appIsolation: [
+		// biome-ignore lint/correctness/noEmptyPattern: Playwright reads the fixtures it needs from this pattern.
 		async ({}, use) => {
 			const userDataDirectory = await mkdtemp(
 				pathJoin(tmpdir(), "qcut-e2e-profile-")

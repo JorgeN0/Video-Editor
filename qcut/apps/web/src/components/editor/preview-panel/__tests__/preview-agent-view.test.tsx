@@ -2,9 +2,7 @@ import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { PreviewAgentView } from "../preview-agent-view";
 import { usePtyTerminalStore } from "@/stores/pty-terminal-store";
-import {
-	getDefaultClaudeModel,
-} from "@/types/cli-provider";
+import { getDefaultClaudeModel } from "@/types/cli-provider";
 
 // Mock terminal emulator — it requires xterm.js which isn't available in test
 vi.mock(

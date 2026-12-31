@@ -143,7 +143,6 @@ describe("compose plan handler", () => {
 		expect(badProvider.success).toBe(false);
 		expect(badProvider.error).toContain("provider");
 	});
-
 });
 
 describe("compose render patch mode", () => {

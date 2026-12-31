@@ -7,7 +7,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, offcut]
 
 # Commits are pushed one file at a time, and every push queued a full
 # three-OS run, though only the head commit's checks gate a pull request:

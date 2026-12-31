@@ -84,12 +84,9 @@ describe("text resource catalog", () => {
 				definition: createDefinition({ id: "poster", packageId: "pack-a" }),
 			})
 		).toEqual({
-			thumbnailUrl:
-				"/text-assets/pack-a/poster@1/thumbnail.webp",
-			sourceUrl:
-				"/text-assets/pack-a/poster@1/template.json",
-			packageUrl:
-				"/text-assets/pack-a/poster@1/template.qctext",
+			thumbnailUrl: "/text-assets/pack-a/poster@1/thumbnail.webp",
+			sourceUrl: "/text-assets/pack-a/poster@1/template.json",
+			packageUrl: "/text-assets/pack-a/poster@1/template.qctext",
 			byteSize: 128 * 1024,
 			thumbnailByteSize: Math.round(128 * 1024 * 0.18),
 			sourceByteSize: 128 * 1024,
@@ -125,7 +122,8 @@ describe("text resource catalog", () => {
 
 	it("uses bundled generated files for other templates when available", () => {
 		const bundledDefinition = TEXT_TEMPLATE_DEFINITIONS.find(
-			(definition) => definition.category === "red" && definition.variantId !== "plain"
+			(definition) =>
+				definition.category === "red" && definition.variantId !== "plain"
 		);
 
 		expect(bundledDefinition).toBeDefined();
@@ -146,7 +144,8 @@ describe("text resource catalog", () => {
 
 	it("uses generated thumbnails for catalog cards before a template is used", () => {
 		const remoteDefinition = TEXT_TEMPLATE_DEFINITIONS.find(
-			(definition) => definition.category === "red" && definition.variantId !== "plain"
+			(definition) =>
+				definition.category === "red" && definition.variantId !== "plain"
 		);
 
 		expect(remoteDefinition).toBeDefined();

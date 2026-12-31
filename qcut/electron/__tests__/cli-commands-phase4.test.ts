@@ -16,9 +16,6 @@ function defaultOptions(overrides: Partial<CLIRunOptions> = {}): CLIRunOptions {
 }
 
 describe("CLI new commands — Phase 4", () => {
-
-
-
 	// init-project test
 	it("init-project returns created directories", async () => {
 		const runner = new CLIPipelineRunner();

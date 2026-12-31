@@ -327,7 +327,7 @@ export async function renderResolvedComposeProject({
 			const overlays = await materializeOverlays({
 				resolved,
 				directory: temporaryDirectory,
-					dependencies,
+				dependencies,
 			});
 			await dependencies.runFfmpeg({
 				args: buildComposeFinishingArgs({

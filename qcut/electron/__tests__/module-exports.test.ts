@@ -18,7 +18,7 @@ describe("module.exports lists", () => {
 	// Assigning module.exports hides every export it leaves out, and only in
 	// the built app: the tests load the sources as modules and never notice.
 	it("leave out no export", () => {
-		const hidden = sources({ folder: join(process.cwd(), "electron") }).flatMap(
+		const hidden = sources({ folder: join(__dirname, "..") }).flatMap(
 			(file) => {
 				const source = readFileSync(file, "utf8");
 				const list = /module\.exports\s*=\s*\{([\s\S]*?)\}/.exec(source)?.[1];

@@ -113,7 +113,6 @@ describe("Generate handlers — uncovered actions", () => {
 	});
 
 	describe("unknown generate/export/diagnostics/mcp action", () => {
-
 		it("unknown export action", async () => {
 			const result = await handleGenerateExportCommand(
 				client,
@@ -190,5 +189,4 @@ describe("Analysis handlers — edge cases", () => {
 			expect(result.error).toContain("Unknown analyze action");
 		});
 	});
-
 });

@@ -68,7 +68,9 @@ describe("useStickerPackManager", () => {
 
 		const { result } = renderHook(() => useStickerPackManager());
 		await act(async () => {
-			expect(await result.current.installPack({ pack: stickerPack })).toBe(true);
+			expect(await result.current.installPack({ pack: stickerPack })).toBe(
+				true
+			);
 		});
 		expect(
 			useStickerPackStore.getState().installedPacks[stickerPack.id]

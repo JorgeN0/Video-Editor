@@ -7,7 +7,7 @@ on:
       - qcut/research/local-model-pytorch/**
       - .github/workflows/espresso-probes.yml
   push:
-    branches: [main]
+    branches: [main, offcut]
     paths:
       - qcut/research/local-model-pytorch/**
       - .github/workflows/espresso-probes.yml
@@ -60,3 +60,12 @@ jobs:
           face_geometry_test face_detector_test
           face_alignment_input_test face_alignment_warp_test face_alignment_decode_test
           face_alignment_tracking_test face_alignment_backbone_test -v
+          2>&1 | tee espresso-tests.log
+
+      # Job logs need a GitHub sign-in to read; notes on a run do not.
+      - name: Show why the tests failed
+        if: failure()
+        run: |
+          text=$(grep -vE '\.\.\. (ok|skipped)' espresso-tests.log | tail -60 | cut -c1-300)
+          text="${text//%/%25}"; text="${text//$'\r'/}"; text="${text//$'\n'/%0A}"
+          echo "::error title=Espresso tests::$text"

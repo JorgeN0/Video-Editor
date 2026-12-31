@@ -236,4 +236,3 @@ describe("Compose lab candidates", () => {
 		).rejects.toThrow("project changed");
 	});
 });
-

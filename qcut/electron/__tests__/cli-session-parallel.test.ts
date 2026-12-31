@@ -20,7 +20,6 @@ function defaultOptions(overrides: Partial<CLIRunOptions> = {}): CLIRunOptions {
 }
 
 describe("CLI session & parallel", () => {
-
 	describe("Session mode (parseSessionLine)", () => {
 		afterEach(() => {
 			resetSessionState();
@@ -56,10 +55,7 @@ describe("CLI session & parallel", () => {
 		});
 
 		it("parses command with flags", () => {
-			const opts = parseSessionLine(
-				'stamp-image -t "A cat in space"',
-				{}
-			);
+			const opts = parseSessionLine('stamp-image -t "A cat in space"', {});
 			expect(opts).not.toBeNull();
 			expect(opts!.command).toBe("stamp-image");
 			expect(opts!.text).toBe("A cat in space");
@@ -112,7 +108,5 @@ describe("CLI session & parallel", () => {
 			expect(opts).not.toBeNull();
 			expect(opts!.text).toBe("hello world");
 		});
-
 	});
-
 });

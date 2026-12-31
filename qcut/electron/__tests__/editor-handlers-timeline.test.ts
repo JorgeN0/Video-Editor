@@ -776,5 +776,4 @@ describe("Editing handlers", () => {
 			installFetchMock(BASE_URL);
 		});
 	});
-
 });

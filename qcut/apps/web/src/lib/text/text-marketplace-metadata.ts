@@ -40,9 +40,7 @@ export type TextTemplateMarketplaceRemoteConfig = {
 	sections: readonly TextTemplateMarketplaceSection[];
 };
 
-export type TextTemplateMarketplaceRemoteConfigSource =
-	| "bundled"
-	| "empty";
+export type TextTemplateMarketplaceRemoteConfigSource = "bundled" | "empty";
 
 export type TextTemplateMarketplaceRemoteConfigLoadResult = {
 	overrides: TextTemplateMarketplaceMetadataOverrides;
@@ -773,7 +771,6 @@ function clampHeatScore({ value }: { value: number }): number {
 function uniqueValues({ values }: { values: readonly string[] }): string[] {
 	return [...new Set(values.filter(Boolean))];
 }
-
 
 function errorMessage({ error }: { error: unknown }): string {
 	return error instanceof Error ? error.message : String(error);

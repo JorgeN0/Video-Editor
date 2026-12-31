@@ -60,7 +60,9 @@ describe("finding Claude Desktop", () => {
 	});
 
 	it("finds the Store version", async () => {
-		const program = put({ file: path.join(home, "Store", "app", "claude.exe") });
+		const program = put({
+			file: path.join(home, "Store", "app", "claude.exe"),
+		});
 		expect(
 			await findClaudeDesktop({
 				computer: windows,
@@ -154,7 +156,8 @@ describe("the settings ChatGPT and Codex share", () => {
 	});
 
 	it("keeps comments, order and line endings", () => {
-		const settings = '# mine\r\nmodel = "x"\r\n\r\n[mcp_servers.other]\r\ncommand = "o"\r\n';
+		const settings =
+			'# mine\r\nmodel = "x"\r\n\r\n[mcp_servers.other]\r\ncommand = "o"\r\n';
 		const after = add(settings);
 		expect(after.startsWith(settings.trimEnd())).toBe(true);
 		expect(after.replaceAll("\r\n", "")).not.toContain("\n");
@@ -187,8 +190,6 @@ describe("the settings ChatGPT and Codex share", () => {
 			computer: windows,
 		});
 		expect(files).toEqual([path.join(home, ".codex", "config.toml")]);
-		expect(fs.readFileSync(files[0], "utf8")).toContain(
-			"[mcp_servers.offcut]"
-		);
+		expect(fs.readFileSync(files[0], "utf8")).toContain("[mcp_servers.offcut]");
 	});
 });

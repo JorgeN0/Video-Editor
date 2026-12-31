@@ -171,12 +171,7 @@ describe("Type Safety", () => {
 	});
 
 	it("should have matching provider IDs as keys and values", () => {
-		const providers: CliProvider[] = [
-			"gemini",
-			"codex",
-			"claude",
-			"shell",
-		];
+		const providers: CliProvider[] = ["gemini", "codex", "claude", "shell"];
 
 		for (const provider of providers) {
 			expect(CLI_PROVIDERS[provider].id).toBe(provider);

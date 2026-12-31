@@ -122,10 +122,7 @@ interface Options {
 	environment?: NodeJS.ProcessEnv;
 }
 
-export function modelSource({
-	environment = process.env,
-	signal,
-}: Options) {
+export function modelSource({ environment = process.env, signal }: Options) {
 	const archives = environment.QCUT_MODEL_ARCHIVES?.trim();
 	if (archives && !path.isAbsolute(archives))
 		throw new Error("QCUT_MODEL_ARCHIVES must be absolute");

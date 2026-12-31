@@ -132,7 +132,6 @@ describe("TanStack Router Navigation", () => {
 				true
 			);
 		});
-
 	});
 
 	describe("Error Handling", () => {

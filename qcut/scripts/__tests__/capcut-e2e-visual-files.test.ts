@@ -16,9 +16,9 @@ import {
 	readVisualFileSnapshot,
 	readVisualJsonFileSnapshot,
 } from "../capcut-e2e/visual-files.js";
-import { canCreateFileSymlinks } from "../../electron/__tests__/helpers/file-symlinks";
 
-const symlinkIt = it.skipIf(!canCreateFileSymlinks);
+// Windows needs elevation or Developer Mode to make a file symlink.
+const symlinkIt = it.skipIf(process.platform === "win32");
 
 const temporaryDirectories: string[] = [];
 

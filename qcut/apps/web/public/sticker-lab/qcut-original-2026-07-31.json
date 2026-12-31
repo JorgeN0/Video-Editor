@@ -9,10 +9,7 @@
 			"attributionRequired": false,
 			"licenseFile": "LICENSE"
 		},
-		"sourceCollections": [
-			"qcut-original",
-			"qcut-themed"
-		],
+		"sourceCollections": ["qcut-original", "qcut-themed"],
 		"sourceTreeGitOid": "1ae49f649f9e3950609f874085048669e0f76232",
 		"transformation": "Rasterized QCut-authored SVG assets to 512x512 PNG; removed same-color white text outlines for thumbnail legibility"
 	},

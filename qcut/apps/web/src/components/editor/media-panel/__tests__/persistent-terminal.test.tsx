@@ -45,7 +45,6 @@ vi.mock("../views/sounds", () => ({
 	SoundsView: () => <div data-testid="sounds-view" />,
 }));
 
-
 vi.mock("../views/video-edit", () => ({
 	default: () => <div data-testid="video-edit-view" />,
 }));

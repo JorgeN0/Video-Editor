@@ -196,9 +196,7 @@ export function StickerItem({
 				</TooltipTrigger>
 				<TooltipContent side="bottom">
 					<p className="text-sm font-medium">{displayName}</p>
-					<p className="text-xs text-muted-foreground">
-						{asset.license.name}
-					</p>
+					<p className="text-xs text-muted-foreground">{asset.license.name}</p>
 				</TooltipContent>
 			</Tooltip>
 			{animated && (

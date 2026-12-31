@@ -134,8 +134,7 @@ function wrapOPS(
 		signal: AbortSignal
 	) => Promise<CLIResult>
 ): CommandHandler {
-	return async (options, onProgress, signal) =>
-		fn(options, onProgress, signal);
+	return async (options, onProgress, signal) => fn(options, onProgress, signal);
 }
 
 function wrapTransition(
@@ -288,5 +287,4 @@ export const HANDLER_MAP: Record<string, CommandHandler> = {
 		runCleanAudio(parseCleanAudioOptions(options), onProgress, signal),
 	"edit-plan": handleEditPlan,
 	"edit-verify": handleEditVerify,
-
 };

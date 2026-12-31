@@ -5,10 +5,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import {
-	detectTimelineGaps,
-	closeGapInTracks,
-} from "../timeline/gap-store";
+import { detectTimelineGaps, closeGapInTracks } from "../timeline/gap-store";
 import type { TimelineTrack } from "@/types/timeline";
 
 // Helper to build a minimal media track with elements

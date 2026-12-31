@@ -157,9 +157,7 @@ export function createEditorConnection({
 	getClientName?: () => string;
 	stateDir?: string;
 } = {}): EditorConnection {
-	const request = async (
-		editorRequest: EditorRequest
-	): Promise<unknown> => {
+	const request = async (editorRequest: EditorRequest): Promise<unknown> => {
 		const editor = findRunningEditor({ stateDir });
 		if (!editor) throw new EditorError({ message: EDITOR_NOT_RUNNING_MESSAGE });
 
@@ -168,7 +166,9 @@ export function createEditorConnection({
 			answer = await send({
 				editor,
 				request: editorRequest,
-				clientName: getClientName().replace(/[^\w .-]/g, "").slice(0, 60),
+				clientName: getClientName()
+					.replace(/[^\w .-]/g, "")
+					.slice(0, 60),
 			});
 		} catch (error) {
 			if (error instanceof EditorError) throw error;

@@ -165,9 +165,11 @@ class CompiledInputBridgeTest(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         cls.addClassCleanup(temporary.cleanup)
         cls.binary = Path(temporary.name) / "input-bridge-test.exe"
-        subprocess.run([compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror",
-                        str(Path(__file__).with_name("face_alignment_input_bridge_test.cpp")),
-                        "-o", str(cls.binary)], check=True, capture_output=True, timeout=60)
+        build = subprocess.run([compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror",
+                                str(Path(__file__).with_name("face_alignment_input_bridge_test.cpp")),
+                                "-o", str(cls.binary)], capture_output=True, text=True, timeout=60)
+        if build.returncode != 0:
+            raise AssertionError(f"{compiler} failed:\n{build.stderr[:2000]}")
 
     def status(self, *, case):
         result = subprocess.run([str(self.binary), case], check=True, capture_output=True,

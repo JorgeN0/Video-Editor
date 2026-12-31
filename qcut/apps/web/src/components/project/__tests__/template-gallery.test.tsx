@@ -45,5 +45,4 @@ describe("TemplateGallery", () => {
 			height: 1080,
 		});
 	});
-
 });

@@ -1244,10 +1244,6 @@ function getStateAwareBoost({
 	const editorialBoost = Math.max(0, 16 - metadata.editorialRank * 0.12);
 
 	return (
-		recentBoost +
-		favoriteBoost +
-		premiumBoost +
-		heatBoost +
-		editorialBoost
+		recentBoost + favoriteBoost + premiumBoost + heatBoost + editorialBoost
 	);
 }

@@ -172,9 +172,7 @@ export async function addStickerToCanvas(
 
 		const itemCount = await stickerItems.count();
 		if (itemCount === 0) {
-			console.warn(
-				"No sticker items found in panel"
-			);
+			console.warn("No sticker items found in panel");
 			return false;
 		}
 		console.log(`[addStickerToCanvas] Found ${itemCount} sticker items`);

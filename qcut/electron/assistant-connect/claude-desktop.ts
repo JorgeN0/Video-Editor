@@ -51,8 +51,7 @@ async function exists({ target }: { target: string }): Promise<boolean> {
 function windowsFolders({ computer }: { computer: Computer }) {
 	return {
 		local:
-			computer.env.LOCALAPPDATA ??
-			path.join(computer.home, "AppData", "Local"),
+			computer.env.LOCALAPPDATA ?? path.join(computer.home, "AppData", "Local"),
 		roaming:
 			computer.env.APPDATA ?? path.join(computer.home, "AppData", "Roaming"),
 	};

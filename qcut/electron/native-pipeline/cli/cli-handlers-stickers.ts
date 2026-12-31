@@ -172,9 +172,7 @@ function validateOverlayBounds({
 		);
 	}
 	if (item.startTime + item.duration > probe.duration + 0.1) {
-		throw new Error(
-			`Sticker ${item.id ?? item.source} ends after the video`
-		);
+		throw new Error(`Sticker ${item.id ?? item.source} ends after the video`);
 	}
 }
 

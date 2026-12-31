@@ -119,10 +119,7 @@ async function waitForTemplateElements({
 }
 
 test.describe("P3 templates and automation", () => {
-	test("applies templates and Smart Pack", async ({
-		page,
-		electronApp,
-	}) => {
+	test("applies templates and Smart Pack", async ({ page, electronApp }) => {
 		test.setTimeout(240_000);
 		await mkdir(artifactDirectory, { recursive: true });
 		await electronApp.evaluate(({ BrowserWindow }) => {
@@ -337,6 +334,5 @@ test.describe("P3 templates and automation", () => {
 			path: path.join(artifactDirectory, "03-smart-package-timeline.png"),
 			animations: "allow",
 		});
-
 	});
 });

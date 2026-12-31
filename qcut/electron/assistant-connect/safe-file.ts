@@ -36,8 +36,7 @@ export async function replaceTextFile({
 	if (after === before) return;
 	await fs.mkdir(path.dirname(filePath), { recursive: true });
 	// A linked settings file stays a link: the file it points to is changed.
-	const target =
-		before === null ? filePath : await fs.realpath(filePath);
+	const target = before === null ? filePath : await fs.realpath(filePath);
 	if ((await readTextFile({ filePath: target })) !== before) {
 		throw new Error(
 			"The settings file was changed by another program at the same moment. Try again."
@@ -50,8 +49,7 @@ export async function replaceTextFile({
 				if (error.code !== "EEXIST") throw error;
 			});
 	}
-	const mode =
-		before === null ? 0o600 : (await fs.stat(target)).mode & 0o777;
+	const mode = before === null ? 0o600 : (await fs.stat(target)).mode & 0o777;
 	const temporary = `${target}.${process.pid}.tmp`;
 	try {
 		await fs.writeFile(temporary, after, { encoding: "utf8", mode });

@@ -76,7 +76,7 @@ describe("keeping the editor offline", () => {
 
 	it("uses the same rule in the page and names no outside address", () => {
 		const page = readFileSync(
-			resolve(process.cwd(), "apps/web/index.html"),
+			resolve(__dirname, "../../apps/web/index.html"),
 			"utf8"
 		);
 		const [, pageRule] =

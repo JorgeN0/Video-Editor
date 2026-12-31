@@ -119,6 +119,5 @@ describe("sticker catalog", () => {
 		expect(
 			DEFAULT_INSTALLED_STICKER_PACK_IDS.every((packId) => packIds.has(packId))
 		).toBe(true);
-
 	});
 });

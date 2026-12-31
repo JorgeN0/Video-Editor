@@ -68,24 +68,24 @@ describe("connecting an assistant", () => {
 		);
 	});
 
-	it.each(["en", "zh"] as const)(
-		"says connected only for the assistant that reached the editor (%s)",
-		async (locale) => {
-			useLocaleStore.setState({ locale });
-			status.mockResolvedValue({
-				claudeInstalled: true,
-				chatgptInstalled: true,
-				seen: [{ name: "claude-ai", lastSeen: 1 }],
-			});
-			openDialog();
-			const claude = await screen.findByTestId("assistant-claude");
-			await waitFor(() => expect(claude.querySelector("button")).toBeNull());
-			expect(
-				screen.getByTestId("assistant-chatgpt").querySelector("button")
-			).not.toBeNull();
-			expect(claude.textContent).not.toMatch(/[{}]/);
-		}
-	);
+	it.each([
+		"en",
+		"zh",
+	] as const)("says connected only for the assistant that reached the editor (%s)", async (locale) => {
+		useLocaleStore.setState({ locale });
+		status.mockResolvedValue({
+			claudeInstalled: true,
+			chatgptInstalled: true,
+			seen: [{ name: "claude-ai", lastSeen: 1 }],
+		});
+		openDialog();
+		const claude = await screen.findByTestId("assistant-claude");
+		await waitFor(() => expect(claude.querySelector("button")).toBeNull());
+		expect(
+			screen.getByTestId("assistant-chatgpt").querySelector("button")
+		).not.toBeNull();
+		expect(claude.textContent).not.toMatch(/[{}]/);
+	});
 
 	it("explains itself outside the desktop app", async () => {
 		(window as any).electronAPI = undefined;

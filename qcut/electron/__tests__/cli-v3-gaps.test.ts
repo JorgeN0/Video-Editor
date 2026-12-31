@@ -32,9 +32,7 @@ describe("CLI v3 gaps — option wiring", () => {
 		});
 
 		it("projectId defaults to undefined when not provided", () => {
-			const opts = parseCliArgs([
-				"editor:media:list",
-			]);
+			const opts = parseCliArgs(["editor:media:list"]);
 			expect(opts.projectId).toBeUndefined();
 		});
 	});
@@ -59,4 +57,3 @@ describe("CLI v3 gaps — option wiring", () => {
 		});
 	});
 });
-

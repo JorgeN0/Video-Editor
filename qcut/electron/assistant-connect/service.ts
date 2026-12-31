@@ -166,7 +166,10 @@ export function createAssistantConnectService({
 				.sort((a, b) => b.lastSeen - a.lastSeen),
 		}),
 		noteAssistant: ({ name }) => {
-			const clean = name.replace(/[^\w .-]/g, "").trim().slice(0, 60);
+			const clean = name
+				.replace(/[^\w .-]/g, "")
+				.trim()
+				.slice(0, 60);
 			if (!clean) return;
 			seen.delete(clean);
 			seen.set(clean, now());

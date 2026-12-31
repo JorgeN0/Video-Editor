@@ -11,10 +11,7 @@ const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 const LINK_PROTOCOLS = new Set(["http:", "https:", "mailto:"]);
 
 const LOOPBACK_SOURCES = ["http", "ws"]
-	.flatMap((scheme) => [
-		`${scheme}://localhost:*`,
-		`${scheme}://127.0.0.1:*`,
-	])
+	.flatMap((scheme) => [`${scheme}://localhost:*`, `${scheme}://127.0.0.1:*`])
 	.join(" ");
 
 /** The same rule stands in apps/web/index.html; the browser applies both. */

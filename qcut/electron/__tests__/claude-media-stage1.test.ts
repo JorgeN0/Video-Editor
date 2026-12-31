@@ -200,8 +200,6 @@ describe("batchImportMedia", () => {
 		// but it should not throw
 		expect(results[0].index).toBe(0);
 	});
-
-
 });
 
 // ---------------------------------------------------------------------------

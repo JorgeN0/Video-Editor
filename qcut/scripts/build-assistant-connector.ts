@@ -81,8 +81,7 @@ export function createManifest({
 		name: "offcut",
 		display_name: "Offcut",
 		version,
-		description:
-			"Edit the project that is open in Offcut on this computer.",
+		description: "Edit the project that is open in Offcut on this computer.",
 		author: { name: "Offcut contributors" },
 		icon: "icon.png",
 		server: {

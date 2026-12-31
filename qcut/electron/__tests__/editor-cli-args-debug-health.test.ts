@@ -3,19 +3,14 @@ import { parseCliArgs } from "../native-pipeline/cli/cli.js";
 
 describe("Editor CLI args — debug trace and deep health", () => {
 	it("parses --debug-trace", () => {
-		const opts = parseCliArgs([
-			"editor:health",
-			"--debug-trace",
-		]);
+		const opts = parseCliArgs(["editor:health", "--debug-trace"]);
 
 		expect(opts.command).toBe("editor:health");
 		expect(opts.debugTrace).toBe(true);
 	});
 
 	it("debugTrace defaults to false", () => {
-		const opts = parseCliArgs([
-			"editor:health",
-		]);
+		const opts = parseCliArgs(["editor:health"]);
 
 		expect(opts.debugTrace).toBe(false);
 	});
