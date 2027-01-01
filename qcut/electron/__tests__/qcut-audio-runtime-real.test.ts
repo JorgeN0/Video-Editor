@@ -106,7 +106,14 @@ describe.skipIf(!hasRealFfmpeg)(
 		});
 
 		afterAll(() => {
-			fs.rmSync(directory, { recursive: true, force: true });
+			// Windows keeps a file busy for a moment after the FFmpeg that read it
+			// was stopped. One still busy after that is a process left running.
+			fs.rmSync(directory, {
+				recursive: true,
+				force: true,
+				maxRetries: 10,
+				retryDelay: 200,
+			});
 		});
 
 		it("renders independently and reuses the Offcut content-addressed cache", async () => {
