@@ -216,11 +216,13 @@ describe("FFmpeg transition filters", () => {
 		});
 
 		expect(filter.expression).toMatch(
-			/^if\(lte\(.+,0\.001\),A,if\(gte\(.+,0\.999\),B,/
+			/\(if\(lte\(.+,0\.001\),A,if\(gte\(.+,0\.999\),B,/
 		);
 	});
 
-	it("keeps custom expressions stateless for FFmpeg slice threading", () => {
+	// xfade's threads share one set of stored values, so a value that differs
+	// between pixels would leak from one thread's slice into another's.
+	it("stores only values that are equal for the whole frame", () => {
 		for (const preset of transitionPresets) {
 			const config = getClipTransitionPresetConfig({ preset });
 			expect(config).not.toBeNull();
@@ -240,7 +242,13 @@ describe("FFmpeg transition filters", () => {
 				},
 			});
 
-			expect(filter.expression, preset.id).not.toMatch(/\b(?:st|ld)\(/);
+			const [, stored, body] =
+				/^0\*if\(eq\(ld\(2\),P\),0,(.+)\+st\(2,P\)\)\+\((.+)\)$/.exec(
+					filter.expression
+				) ?? [];
+			expect(stored, preset.id).toBeTruthy();
+			expect(stored, preset.id).not.toMatch(/\b(?:X|Y|PLANE|A|B|[ab][0-3])\b/);
+			expect(body, preset.id).not.toMatch(/\bst\(/);
 		}
 	});
 

@@ -612,6 +612,28 @@ function shakeExpression({
 	});
 }
 
+/**
+ * FFmpeg works an expression out for every pixel. The transition's progress,
+ * and the peak made from it, are the same for the whole frame, yet a blur
+ * names them dozens of times: a half-second motion blur took minutes at full
+ * HD. They are stored once a frame, when P has changed, and read back. Only
+ * values that are equal for every pixel may be stored, because xfade's
+ * threads share the storage; storing per pixel made them wait on each other.
+ */
+function shareFrameValues({
+	expression,
+	progress,
+}: {
+	expression: string;
+	progress: string;
+}): string {
+	const body = expression
+		.replaceAll(transitionPeakExpression({ progress }), "ld(1)")
+		.replaceAll(progress, "ld(0)");
+	const peak = transitionPeakExpression({ progress: "ld(0)" });
+	return `0*if(eq(ld(2),P),0,st(0,${progress})+st(1,${peak})+st(2,P))+(${body})`;
+}
+
 export function buildXfadeTransitionFilter({
 	transition,
 }: {
@@ -795,5 +817,8 @@ export function buildXfadeTransitionFilter({
 			throw new Error(`Unsupported transition type: ${unsupportedType}`);
 		}
 	}
-	return { transition: "custom", expression };
+	return {
+		transition: "custom",
+		expression: shareFrameValues({ expression, progress }),
+	};
 }

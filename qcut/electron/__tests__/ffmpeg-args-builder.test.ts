@@ -834,8 +834,7 @@ describe("buildFFmpegArgs", () => {
 			const filter = args[args.indexOf("-filter_complex") + 1];
 
 			expect(filter.match(/xfade=transition=custom/g)).toHaveLength(10);
-			expect(filter).not.toContain("st(1");
-			expect(filter).not.toContain("st(2");
+			expect(filter.match(/st\(2,P\)/g)).toHaveLength(10);
 		});
 	});
 
