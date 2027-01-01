@@ -2,6 +2,7 @@ import { REAL_FFMPEG, REAL_FFPROBE } from "./real-ffmpeg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { spawnSync } from "child_process";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { buildFFmpegArgs } from "../ffmpeg-args-builder";
 import type { VideoTransition, VideoVisual } from "../ffmpeg/types";
@@ -1046,10 +1047,7 @@ describe.skipIf(!fs.existsSync(ffmpegPath))(
 				expect(fs.statSync(framePath).size).toBeGreaterThan(4_000);
 				fs.copyFileSync(
 					framePath,
-					path.join(
-						process.env.TMPDIR ?? "/tmp",
-						`qcut-video-transform-${name}.png`
-					)
+					path.join(os.tmpdir(), `qcut-video-transform-${name}.png`)
 				);
 			}
 		});

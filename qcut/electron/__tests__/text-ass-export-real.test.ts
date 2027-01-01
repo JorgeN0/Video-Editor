@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { spawnSync } from "child_process";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { fileURLToPath } from "url";
 import type {
@@ -171,7 +172,7 @@ describe.skipIf(!fs.existsSync(ffmpegPath))(
 
 			fs.copyFileSync(
 				framePath,
-				path.join(process.env.TMPDIR ?? "/tmp", "qcut-text-ass-export.png")
+				path.join(os.tmpdir(), "qcut-text-ass-export.png")
 			);
 		});
 	}
