@@ -1,7 +1,7 @@
 {
 	"name": "offcut",
-	"version": "2026.12.3102",
-	"qcutReleaseVersion": "2026.12.31.2",
+	"version": "2027.1.101",
+	"qcutReleaseVersion": "2027.01.01.1",
 	"description": "Offcut - a free, offline video editor based on QCut",
 	"author": {
 		"name": "Offcut contributors"
