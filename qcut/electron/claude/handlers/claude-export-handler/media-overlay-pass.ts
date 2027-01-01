@@ -19,6 +19,7 @@
  * @module electron/claude/handlers/claude-export-handler/media-overlay-pass
  */
 
+import { placeOnOutputFramesFilter } from "../../../ffmpeg/output-frames.js";
 import { promises as fsPromises } from "node:fs";
 import path from "node:path";
 import type { VideoAlphaInfo } from "../../../ffmpeg/video-alpha.js";
@@ -168,9 +169,12 @@ export function buildMediaOverlayPassArgs({
 		const exactLabel = `${layer.outputLabel}_exact`;
 		exactSteps.push(
 			`[${layer.outputLabel}]setpts=PTS-STARTPTS,` +
-				"tpad=stop_mode=clone:stop=-1," +
-				`trim=end_frame=${frameCount},` +
-				`setpts=PTS-STARTPTS+${firstFrame}/${settings.fps}/TB[${exactLabel}]`
+				placeOnOutputFramesFilter({
+					firstFrame,
+					frameCount,
+					fps: settings.fps,
+				}) +
+				`[${exactLabel}]`
 		);
 		return {
 			inputLabel: exactLabel,

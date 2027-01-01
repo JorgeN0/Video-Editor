@@ -25,6 +25,7 @@ const RESOURCES =
 		: path.join(path.dirname(APP), "resources");
 const EXE = process.platform === "win32" ? ".exe" : "";
 const HAN = /[\u3400-\u9fff]/;
+const ANSI = /\u001b\[[0-9;]*m/g;
 const work = fs.mkdtempSync(path.join(os.tmpdir(), "offcut-smoke-"));
 const shots = path.resolve(process.env.SMOKE_OUTPUT ?? path.join(work, "out"));
 fs.mkdirSync(shots, { recursive: true });
@@ -172,6 +173,50 @@ const visibleChinese = (window) =>
 		return [...found];
 	});
 
+/** GitHub shows notes to everyone, but its logs only to people signed in. */
+function note({ kind, title, text }) {
+	if (!process.env.GITHUB_ACTIONS) {
+		console.log(`${title}: ${text}`);
+		return;
+	}
+	const plain = text.replace(ANSI, "").slice(0, 3500);
+	const body = plain.replace(/%/g, "%25").replace(/\r?\n/g, "%0A");
+	console.log(`::${kind} title=${title}::${body}`);
+}
+
+async function start({ env }) {
+	const began = Date.now();
+	const app = await _electron.launch({
+		executablePath: APP,
+		args: [
+			`--user-data-dir=${path.join(work, "profile")}`,
+			"--lang=en-US",
+			"--use-fake-ui-for-media-stream",
+			"--disable-renderer-backgrounding",
+			"--disable-backgrounding-occluded-windows",
+			...(REAL_MIC ? [] : ["--use-fake-device-for-media-stream"]),
+			...(process.env.SMOKE_ARGS?.split(" ").filter(Boolean) ?? []),
+		],
+		env,
+		timeout: 120_000,
+	});
+	await app.firstWindow({ timeout: 120_000 });
+	return { app, seconds: Math.round((Date.now() - began) / 100) / 10 };
+}
+
+/** People close the app and open it again, so that has to work every time. */
+async function reopen({ env, times }) {
+	const took = [];
+	for (let i = 0; i < times; i += 1) {
+		const { app, seconds } = await start({ env });
+		took.push(seconds);
+		const window = await app.firstWindow();
+		await window.waitForLoadState("domcontentloaded");
+		await app.close();
+	}
+	return took;
+}
+
 async function main() {
 	const env = {
 		...process.env,
@@ -192,20 +237,16 @@ async function main() {
 		clip,
 	]);
 
-	const app = await _electron.launch({
-		executablePath: APP,
-		args: [
-			`--user-data-dir=${path.join(work, "profile")}`,
-			"--lang=en-US",
-			"--use-fake-ui-for-media-stream",
-			"--disable-renderer-backgrounding",
-			"--disable-backgrounding-occluded-windows",
-			...(REAL_MIC ? [] : ["--use-fake-device-for-media-stream"]),
-			...(process.env.SMOKE_ARGS?.split(" ").filter(Boolean) ?? []),
-		],
-		env,
-		timeout: 120_000,
-	});
+	let app;
+	let startSeconds;
+	try {
+		({ app, seconds: startSeconds } = await start({ env }));
+	} catch (error) {
+		// One more try tells a slow computer from an app that does not open.
+		// The note keeps the first failure visible either way.
+		note({ kind: "warning", title: "First start failed", text: error.message });
+		({ app, seconds: startSeconds } = await start({ env }));
+	}
 	const log = [];
 	app.process().stdout.on("data", (chunk) => log.push(String(chunk)));
 	app.process().stderr.on("data", (chunk) => log.push(String(chunk)));
@@ -220,7 +261,11 @@ async function main() {
 		);
 		await window.waitForLoadState("domcontentloaded");
 		await window.waitForTimeout(4000);
-		check({ name: "app starts", ok: true, detail: await window.title() });
+		check({
+			name: "app starts",
+			ok: true,
+			detail: `${await window.title()}, ${startSeconds} s`,
+		});
 		check({
 			name: "nothing asks for an account",
 			ok: !/\b(sign in|log in|sign up)\b/i.test(
@@ -366,20 +411,37 @@ async function main() {
 			});
 		}
 	}
+	try {
+		const took = await reopen({ env, times: 5 });
+		check({
+			name: "opens again after closing",
+			ok: true,
+			detail: `5 times, ${Math.min(...took)} to ${Math.max(...took)} s`,
+		});
+	} catch (error) {
+		check({
+			name: "opens again after closing",
+			ok: false,
+			detail: error.message,
+		});
+	}
 	const failed = results.filter((result) => !result.ok);
 	console.log(`${results.length - failed.length} of ${results.length} passed`);
 	if (failed.length > 0) console.log(log.join("").slice(-3000));
-	if (process.env.GITHUB_ACTIONS) {
-		// GitHub shows notes to everyone, but its logs only to people signed in.
-		const summary = results.map((result) => result.line).join("%0A");
-		console.log(
-			`::notice title=App test on ${process.platform}::${summary.replace(/\n/g, "%0A")}`
-		);
-	}
+	note({
+		kind: failed.length > 0 ? "error" : "notice",
+		title: `App test on ${process.platform}`,
+		text: results.map((result) => result.line).join("\n"),
+	});
 	process.exit(failed.length > 0 ? 1 : 0);
 }
 
 main().catch((error) => {
 	console.error(error);
+	note({
+		kind: "error",
+		title: `App test on ${process.platform} did not finish`,
+		text: String(error.stack ?? error),
+	});
 	process.exit(1);
 });

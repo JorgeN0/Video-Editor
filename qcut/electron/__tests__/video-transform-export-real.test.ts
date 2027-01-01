@@ -2403,6 +2403,168 @@ describe.skipIf(!fs.existsSync(ffmpegPath))(
 			expect(decode.status, decode.stderr?.toString()).toBe(0);
 		});
 
+		// An export once came out 512 times too long (a 1.5s clip became 12:48)
+		// because FFmpeg's fps step trusted a wrong end time.
+		const trimmedAudio = { trimStart: 0.1, trimEnd: 0.1 };
+		it.each([
+			{
+				label: "one clip with trimmed audio",
+				duration: 1.5,
+				clips: [{ startTime: 0, duration: 1.5 }],
+				audio: { ...trimmedAudio, duration: 1.5 },
+				frames: 45,
+			},
+			{
+				label: "two clips without track order",
+				duration: 1.5,
+				clips: [
+					{ startTime: 0, duration: 1 },
+					{ startTime: 1, duration: 0.5 },
+				],
+				audio: {},
+				frames: 45,
+			},
+			{
+				label: "one screen-blended clip without audio",
+				duration: 1.5,
+				clips: [
+					{
+						startTime: 0,
+						duration: 1.5,
+						trackOrder: 0,
+						elementOrder: 0,
+						visual: defaultVisual({ blendMode: "screen" }),
+					},
+				],
+				audio: null,
+				frames: 45,
+			},
+			{
+				label: "a length between two frames",
+				duration: 1.51,
+				clips: [{ startTime: 0, duration: 1.51 }],
+				audio: { ...trimmedAudio, duration: 1.51 },
+				frames: 46,
+			},
+		])("keeps the exact length of the timeline when clips have sound: $label", ({
+			label,
+			duration,
+			clips,
+			audio,
+			frames,
+		}) => {
+			const outputPath = path.join(
+				tempDir,
+				`exact-length-${label.replaceAll(" ", "-")}.mp4`
+			);
+			const result = runFFmpeg(
+				buildFFmpegArgs({
+					inputDir: tempDir,
+					outputFile: outputPath,
+					width: 320,
+					height: 180,
+					fps: 30,
+					quality: "low",
+					duration,
+					videoSources: clips.map((clip) => ({
+						path: sourcePath,
+						...clip,
+					})),
+					audioFiles: audio
+						? [{ path: sourcePath, startTime: 0, ...audio }]
+						: [],
+				})
+			);
+			expect(result.status, `${label}: ${result.stderr}`).toBe(0);
+
+			// Decode the file; the last progress line holds the frame total.
+			const decode = runFFmpeg([
+				"-v",
+				"error",
+				"-i",
+				outputPath,
+				"-map",
+				"0:v:0",
+				"-fps_mode",
+				"passthrough",
+				"-progress",
+				"pipe:1",
+				"-f",
+				"null",
+				"-",
+			]);
+			expect(decode.status, decode.stderr).toBe(0);
+			const counts = decode.stdout.match(/^frame=\d+/gm) ?? [];
+			expect(counts.at(-1)).toBe(`frame=${frames}`);
+		});
+
+		// Exports had one black frame at some cuts: a clip starting at 1/3 s was
+		// switched on a microsecond late, and one starting between two frames
+		// was gone before its last one.
+		it.each([
+			{ label: "on a third of a second", fps: 30, cuts: [0, 10 / 30, 20 / 30] },
+			{ label: "between two frames", fps: 30, cuts: [0, 7 / 24, 15 / 24] },
+			{ label: "at a broadcast rate", fps: 29.97, cuts: [0, 0.25, 0.61] },
+		])("shows no empty frame where clips meet $label", ({
+			label,
+			fps,
+			cuts,
+		}) => {
+			const grayPath = path.join(tempDir, "cuts-gray.mp4");
+			const gray = runFFmpeg([
+				"-y",
+				"-f",
+				"lavfi",
+				"-i",
+				"color=c=gray:s=320x180:r=24:d=2",
+				"-pix_fmt",
+				"yuv420p",
+				grayPath,
+			]);
+			expect(gray.status, gray.stderr).toBe(0);
+			const outputPath = path.join(
+				tempDir,
+				`cuts-${label.replaceAll(" ", "-")}.mp4`
+			);
+			const result = runFFmpeg(
+				buildFFmpegArgs({
+					inputDir: tempDir,
+					outputFile: outputPath,
+					width: 320,
+					height: 180,
+					fps,
+					quality: "low",
+					duration: cuts[cuts.length - 1],
+					videoSources: cuts.slice(1).map((end, index) => ({
+						path: grayPath,
+						startTime: cuts[index],
+						duration: end - cuts[index],
+						trackOrder: 0,
+						elementOrder: index,
+					})),
+					includeEmbeddedAudio: false,
+				})
+			);
+			expect(result.status, `${label}: ${result.stderr}`).toBe(0);
+
+			const levels = runFFmpeg([
+				"-v",
+				"error",
+				"-i",
+				outputPath,
+				"-vf",
+				"signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-",
+				"-f",
+				"null",
+				"-",
+			]);
+			const brightness = [...levels.stdout.matchAll(/YAVG=(\S+)/g)].map(
+				(match) => Number(match[1])
+			);
+			expect(brightness.length).toBeGreaterThan(10);
+			expect(Math.min(...brightness)).toBeGreaterThan(100);
+		});
+
 		it("renders speed, speed curves, reverse, and freeze frames", () => {
 			const cases = [
 				{

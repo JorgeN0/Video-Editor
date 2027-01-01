@@ -1,3 +1,4 @@
+import { EDGE_NOISE_SECONDS } from "./output-frames";
 export type VisualLayerBlendMode =
 	| "normal"
 	| "multiply"
@@ -91,11 +92,17 @@ export function sortPreparedVisualLayers({
 	});
 }
 
+/**
+ * On screen from its start up to, not including, its end, by the same rule as
+ * `overlayFrameWindow`. FFmpeg rounds a frame's time to a microsecond, so a
+ * plain `t >= start` left a layer starting at 1/3 s off its first frame.
+ */
 function layerEnable(layer: PreparedVisualLayer): string {
 	if (!Number.isFinite(layer.startTime) || !Number.isFinite(layer.endTime)) {
 		return "";
 	}
-	return `:enable='between(t,${layer.startTime},${layer.endTime})'`;
+	const now = `t+${EDGE_NOISE_SECONDS}`;
+	return `:enable='gte(${now},${layer.startTime})*lt(${now},${layer.endTime})'`;
 }
 
 export function composePreparedVisualLayers({

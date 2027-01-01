@@ -26,6 +26,11 @@ import {
 	composePreparedVisualLayers,
 	type PreparedVisualLayer,
 } from "./ffmpeg/visual-layer-compositor";
+import {
+	canvasDuration,
+	overlayFrameWindow,
+	placeOnOutputFramesFilter,
+} from "./ffmpeg/output-frames";
 import { buildVideoFitFilter } from "./ffmpeg/video-fit-filter";
 import {
 	buildVideoEnhancementFilter,
@@ -1529,6 +1534,21 @@ function buildEffectPersonFilters({
 	return { filterSteps, outputLabel };
 }
 
+/**
+ * Cuts a stream that runs on without an end to the frames a duration holds.
+ * The small allowance keeps a duration that is a whole number of frames from
+ * gaining one through rounding.
+ */
+function buildExactLengthFilter({
+	duration,
+	fps,
+}: {
+	duration: number;
+	fps: number;
+}): string {
+	return `trim=end_frame=${Math.max(1, Math.ceil(duration * fps - 0.001))}`;
+}
+
 function buildSegmentFilters({
 	source,
 	inputIndex,
@@ -1957,13 +1977,15 @@ function buildSegmentFilters({
 		fallback: visual.y,
 		timeVariable: "t",
 	});
+	// The canvases run without an end and the clip's last frame is held on them;
+	// the trim after each fps step below cuts the layer to its exact number of
+	// frames. Nothing may rely on where an input ends: FFmpeg's overlay passes
+	// that time on in the input's own unit, which once made the fps step repeat
+	// the last frame for minutes, and the fps step drops a frame that ends it.
+	const exactLength = buildExactLengthFilter({ duration, fps });
 	steps.push(
-		`color=c=black@0:s=${width}x${height}:d=${duration}:r=${fps},format=rgba[${transparent}]`
+		`color=c=black@0:s=${width}x${height}:r=${fps},format=rgba[${transparent}]`
 	);
-	// The canvas, exactly the clip's length, sets where the layer ends; the
-	// clip's own last frame is held to it. Ending on the clip's input instead
-	// lost its last frame (FFmpeg's fps step drops a frame that ends the input)
-	// and one more for a WebM's millisecond timestamps.
 	steps.push(
 		`[${transparent}][${current}]overlay=` +
 			`x='(W-w)/2+(${x})+(${transformAnimation.x})+(${effectTransformMotion.x})':` +
@@ -1971,17 +1993,16 @@ function buildSegmentFilters({
 	);
 	if (transparentOutput) {
 		const layer = `video_${segmentIndex}_layer`;
-		const startTime = Math.max(0, source.startTime);
 		steps.push(
-			`[${foreground}]fps=${fps},scale=${width}:${height},setsar=1,format=rgba,settb=AVTB,` +
-				`setpts=PTS-STARTPTS+${startTime}/TB[${layer}]`
+			`[${foreground}]fps=${fps},${exactLength},scale=${width}:${height},setsar=1,format=rgba,settb=AVTB,` +
+				`setpts=PTS-STARTPTS[${layer}]`
 		);
 		return { steps, outputLabel: layer, duration };
 	}
 
 	const background = `video_${segmentIndex}_background`;
 	steps.push(
-		`color=c=${ffmpegColor(backgroundColor)}:s=${width}x${height}:d=${duration}:r=${fps},format=rgba[${background}]`
+		`color=c=${ffmpegColor(backgroundColor)}:s=${width}x${height}:r=${fps},format=rgba[${background}]`
 	);
 	const composed = `video_${segmentIndex}_composed`;
 	if (visual.blendMode === "normal") {
@@ -2009,7 +2030,7 @@ function buildSegmentFilters({
 	}
 	const normalized = `video_${segmentIndex}_normalized`;
 	steps.push(
-		`[${composed}]fps=${fps},scale=${width}:${height},setsar=1,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[${normalized}]`
+		`[${composed}]fps=${fps},${exactLength},scale=${width}:${height},setsar=1,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[${normalized}]`
 	);
 	return { steps, outputLabel: normalized, duration };
 }
@@ -2143,7 +2164,7 @@ function composeVideoTimelineLayers({
 		canvasHeight: height,
 	});
 	const filterSteps = [
-		`color=c=${ffmpegColor(backgroundColor)}:s=${width}x${height}:d=${totalDuration}:r=${fps},` +
+		`color=c=${ffmpegColor(backgroundColor)}:s=${width}x${height}:d=${canvasDuration({ duration: totalDuration, fps })}:r=${fps},` +
 			`format=rgba,settb=AVTB,setpts=PTS-STARTPTS[${backgroundLabel}]`,
 		...built.filterSteps,
 		...composed.filterSteps,
@@ -2228,10 +2249,19 @@ export function buildVideoTimelineLayers({
 				backgroundColor,
 				transparentOutput: true,
 			});
-			filterSteps.push(...segment.steps);
 			const startTime = Math.max(0, source.startTime);
+			const placed = `video_${segmentIndex}_placed`;
+			const window = overlayFrameWindow({
+				startTime,
+				duration: segment.duration,
+				fps,
+			});
+			filterSteps.push(
+				...segment.steps,
+				`[${segment.outputLabel}]${placeOnOutputFramesFilter({ ...window, fps })}[${placed}]`
+			);
 			layers.push({
-				outputLabel: segment.outputLabel,
+				outputLabel: placed,
 				trackOrder: source.trackOrder,
 				elementOrder: source.elementOrder,
 				sourceIndex: inputIndex,
@@ -2335,10 +2365,14 @@ export function buildVideoTimelineLayers({
 			}
 
 			const timedRun = `video_transition_run_${runIndex}`;
+			const runWindow = overlayFrameWindow({
+				startTime: runStart,
+				duration: runEnd - runStart,
+				fps,
+			});
 			filterSteps.push(
-				`[${runOutput}]trim=duration=${Math.max(1 / Math.max(1, fps), runEnd - runStart)},` +
-					`fps=${fps},scale=${width}:${height},setsar=1,format=rgba,settb=AVTB,` +
-					`setpts=PTS-STARTPTS+${runStart}/TB[${timedRun}]`
+				`[${runOutput}]${placeOnOutputFramesFilter({ ...runWindow, fps })},` +
+					`scale=${width}:${height},setsar=1,format=rgba[${timedRun}]`
 			);
 			layers.push({
 				outputLabel: timedRun,

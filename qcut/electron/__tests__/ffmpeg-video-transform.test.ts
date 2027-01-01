@@ -571,7 +571,7 @@ describe("FFmpeg video transform filters", () => {
 		);
 		expect(filter).toContain("xfade=transition=custom:duration=1:offset=1.5");
 		expect(filter).toContain(expectedExpression);
-		expect(filter).toContain("trim=duration=4");
+		expect(filter).toContain("trim=end_frame=120");
 		expect(result.segmentCount).toBe(2);
 	});
 

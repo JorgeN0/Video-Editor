@@ -7,6 +7,7 @@
  * Location: electron/ffmpeg-args-builder.ts
  */
 
+import { canvasDuration } from "./ffmpeg/output-frames";
 import path from "path";
 import fs from "fs";
 
@@ -429,7 +430,7 @@ function buildCanonicalVisualFilters({
 	if (videoSources.length > 0) {
 		baseLabel = "visual_timeline_background";
 		filterSteps.push(
-			`color=c=${ffmpegColorValue(backgroundColor)}:s=${width}x${height}:d=${duration}:r=${fps},` +
+			`color=c=${ffmpegColorValue(backgroundColor)}:s=${width}x${height}:d=${canvasDuration({ duration, fps })}:r=${fps},` +
 				`format=rgba,settb=AVTB,setpts=PTS-STARTPTS[${baseLabel}]`
 		);
 	}

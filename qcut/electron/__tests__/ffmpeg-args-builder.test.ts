@@ -534,7 +534,7 @@ describe("buildFFmpegArgs", () => {
 				"[1:v]fps=30,setsar=1,format=rgba,trim=duration=3,settb=AVTB,setpts=PTS-STARTPTS+2/TB[visual_text_raster_0]"
 			);
 			expect(filter).toContain(
-				"[0:v][visual_text_raster_0]overlay=x=48:y=72:eof_action=pass:repeatlast=0:shortest=0:format=auto:enable='between(t,2,5)'"
+				"[0:v][visual_text_raster_0]overlay=x=48:y=72:eof_action=pass:repeatlast=0:shortest=0:format=auto:enable='gte(t+0.001,2)*lt(t+0.001,5)'"
 			);
 			expect(filter).toContain("[2:a]");
 		});
@@ -644,7 +644,7 @@ describe("buildFFmpegArgs", () => {
 			);
 			const filter = args[args.indexOf("-filter_complex") + 1];
 
-			expect(filter.indexOf("[video_0_layer]overlay")).toBeLessThan(
+			expect(filter.indexOf("[video_0_placed]overlay")).toBeLessThan(
 				filter.indexOf("[visual_sticker_0_scaled]overlay")
 			);
 			expect(filter.indexOf("[visual_sticker_0_scaled]overlay")).toBeLessThan(
@@ -703,10 +703,10 @@ describe("buildFFmpegArgs", () => {
 			);
 			const filter = args[args.indexOf("-filter_complex") + 1];
 
-			expect(filter.indexOf("[video_0_layer]overlay")).toBeLessThan(
-				filter.indexOf("[video_1_layer]overlay")
+			expect(filter.indexOf("[video_0_placed]overlay")).toBeLessThan(
+				filter.indexOf("[video_1_placed]overlay")
 			);
-			expect(filter.indexOf("[video_1_layer]overlay")).toBeLessThan(
+			expect(filter.indexOf("[video_1_placed]overlay")).toBeLessThan(
 				filter.indexOf("[visual_sticker_0_scaled]overlay")
 			);
 			expect(filter.indexOf("[visual_sticker_0_scaled]overlay")).toBeLessThan(

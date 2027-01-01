@@ -15,12 +15,18 @@ import { alphaDecoderInputArgs } from "../../../ffmpeg/video-alpha.js";
 import type { VideoSource, VideoVisual } from "../../../ffmpeg/types.js";
 import type { VisualLayerBlendMode } from "../../../ffmpeg/visual-layer-compositor.js";
 import { DEFAULT_VISUAL } from "../../../ffmpeg-video-transform.js";
+import { overlayFrameWindow } from "../../../ffmpeg/output-frames.js";
 import type { ClaudeElement } from "../../../types/claude-api.js";
 import {
 	planSegmentPictureRead,
 	type SegmentPictureRead,
 } from "./export-segment-encode.js";
 import type { ExportSegment } from "./types.js";
+
+export {
+	outputFrameAt,
+	overlayFrameWindow,
+} from "../../../ffmpeg/output-frames.js";
 
 const BLEND_MODES = new Set<VisualLayerBlendMode>([
 	"normal",
@@ -101,45 +107,6 @@ export function mediaOverlayInputArgs({
 		"-i",
 		segment.sourcePath,
 	];
-}
-
-/**
- * A clip edge less than this after a frame's start counts as on that frame,
- * the rule the preview and the renderer export use (ELEMENT_EDGE_NOISE_SECONDS
- * in export-engine-utils.ts).
- */
-const EDGE_NOISE_SECONDS = 0.001;
-
-/**
- * The first output frame at or after `time`: frame n shows what the timeline
- * has at n/fps + 1 ms.
- */
-export function outputFrameAt({
-	time,
-	fps,
-}: {
-	time: number;
-	fps: number;
-}): number {
-	return Math.max(0, Math.ceil((time - EDGE_NOISE_SECONDS) * fps - 1e-9));
-}
-
-/**
- * The output frames a clip shows: frame n is on screen while
- * start <= n/fps + 1 ms < start + duration.
- */
-export function overlayFrameWindow({
-	startTime,
-	duration,
-	fps,
-}: {
-	startTime: number;
-	duration: number;
-	fps: number;
-}): { firstFrame: number; frameCount: number } {
-	const firstFrame = outputFrameAt({ time: startTime, fps });
-	const endFrame = outputFrameAt({ time: startTime + duration, fps });
-	return { firstFrame, frameCount: Math.max(0, endFrame - firstFrame) };
 }
 
 /**
