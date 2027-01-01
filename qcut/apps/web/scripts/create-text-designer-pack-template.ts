@@ -648,9 +648,6 @@ bun run assets:text:import-designer -- --pack-archive <designer-pack.tar.gz> --d
 bun run assets:text:import-designer-ready -- --pack-dir <this-folder> --dry-run
 bun run assets:text:verify-cdn
 bun run assets:text:verify-designer-ready
-bun run assets:text:release-stage
-bun run assets:text:verify-stage
-bun run assets:text:verify-archive
 \`\`\`
 
 Each asset folder contains \`asset-contract.json\` with the required target identity and per-file \`replacementRequired\` plus \`rejectsCurrentChecksumSha256\` fields. \`pack-summary.json\` records the expected imported asset count and replacement file count for handoff review. Keep \`assetId\`, \`packageId\`, \`version\`, and \`cacheKey\` unchanged inside \`template.json\` and \`template.qctext\`. The import step rejects unchanged files by default, so every listed asset must be replaced with a real designer payload.
@@ -671,9 +668,9 @@ When \`CONTACT_SHEET.html\` is present, open it to review the selected categorie
 | \`template.json\` | Must keep the target \`assetId\`, \`packageId\`, and text template identity. |
 | \`template.qctext\` | Must use \`kind: "qcut-text-template-package"\`, keep the same \`cacheKey\`, reference \`template.json\` plus \`thumbnail.webp\`, and keep \`resources[]\` in sync with the replacement files. |
 
-Inside \`template.qctext\`, \`resources[]\` must include exactly the source and thumbnail companion files described by each asset's \`asset-contract.json.qctextResources\`. The import, stage, and archive verifiers all reject packages whose resource byte size, SHA-256, MIME type, path, or URL drifts from the actual files.
+Inside \`template.qctext\`, \`resources[]\` must include exactly the source and thumbnail companion files described by each asset's \`asset-contract.json.qctextResources\`. The import step rejects packages whose resource byte size, SHA-256, MIME type, path, or URL drifts from the actual files.
 
-The dry-run import writes \`dist/text-designer-import-plan.json\`; review that plan before applying. The import step syncs \`text-assets/marketplace.json\` from the imported source files by default; pass \`--skip-marketplace-sync\` only when intentionally updating it separately. After import, \`assets:text:release-stage\` builds the CDN handoff folder and archive, while \`assets:text:verify-archive\` verifies the tarball itself.
+The dry-run import writes \`dist/text-designer-import-plan.json\`; review that plan before applying. The import step syncs \`text-assets/marketplace.json\` from the imported source files by default; pass \`--skip-marketplace-sync\` only when intentionally updating it separately.
 
 ## Category Quotas
 

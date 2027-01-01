@@ -41,7 +41,7 @@ import {
 } from "./verify-text-asset-cdn-manifest";
 import { verifyTextAssetPackageResourceManifest } from "./text-asset-package-resource-contract";
 import { writeTextMarketplaceConfigFromSources } from "./sync-text-marketplace-from-sources";
-import type { TextAssetUploadPlanItem } from "./upload-text-assets-cdn";
+import type { TextAssetUploadPlanItem } from "./text-asset-package-resource-contract";
 
 export type TextDesignerAssetPackEntry = {
 	assetId: string;

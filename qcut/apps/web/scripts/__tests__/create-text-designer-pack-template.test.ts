@@ -357,8 +357,6 @@ describe("text designer pack template script", () => {
 		expect(readme).toContain("assets:text:import-designer");
 		expect(readme).toContain("assets:text:import-designer-ready");
 		expect(readme).toContain("assets:text:verify-designer-ready");
-		expect(readme).toContain("assets:text:release-stage");
-		expect(readme).toContain("assets:text:verify-archive");
 		expect(readme).toContain("dist/text-designer-import-plan.json");
 		expect(readme).toContain("CONTACT_SHEET.html");
 		expect(readme).toContain("Must be a non-empty WebP payload");

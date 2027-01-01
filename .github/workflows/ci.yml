@@ -86,7 +86,19 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
 
       - name: Run tests with coverage
-        run: cd apps/web && bunx vitest run --coverage
+        shell: bash
+        run: cd apps/web && bunx vitest run --coverage 2>&1 | tee ../../web-tests.log
+
+      # Job logs need a GitHub sign-in to read; notes on a run do not, and
+      # Vitest leaves a failure without a source line out of its own notes.
+      - name: Show why the tests failed
+        if: failure()
+        shell: bash
+        run: |
+          test -f web-tests.log || exit 0
+          text=$(sed 's/\x1b\[[0-9;]*m//g' web-tests.log | grep -E -A8 '^ *FAIL |Unhandled|^ *(Test Files|Tests|Errors) |^error' | cut -c1-300 | tail -70)
+          text="${text//%/%25}"; text="${text//$'\r'/}"; text="${text//$'\n'/%0A}"
+          echo "::error title=Failed tests::$text"
 
       # The electron main-process suite (1400+ tests) was previously not run
       # anywhere in CI — regressions like a broken callModelApi path shipped

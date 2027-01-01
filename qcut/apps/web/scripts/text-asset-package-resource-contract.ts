@@ -1,5 +1,24 @@
 import { posix } from "node:path";
-import type { TextAssetUploadPlanItem } from "./upload-text-assets-cdn";
+import type {
+	TextAssetPublishFile,
+	TextAssetPublishManifest,
+} from "./verify-text-asset-cdn-manifest";
+
+export type TextAssetUploadPlanItem = {
+	assetId?: string;
+	bucket: string;
+	cacheControl: string;
+	cacheKey?: string;
+	contentType: string;
+	key: string;
+	localPath: string;
+	packageId?: string;
+	provenance?: TextAssetPublishManifest["assets"][number]["provenance"];
+	role: TextAssetPublishFile["role"];
+	sha256: string;
+	size: number;
+	version?: number;
+};
 
 export type TextAssetPackageResourceContractIssue = {
 	detail: string;
