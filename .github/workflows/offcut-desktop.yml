@@ -69,11 +69,23 @@ jobs:
           bunx electron-builder --mac --publish never --config.mac.identity=-
           --config.mac.hardenedRuntime=false --config.mac.notarize=false
 
+      # This step downloads its tools and failed once for no visible reason, so
+      # it gets one more try, and a public note says what went wrong.
       - name: Package for Linux
         if: runner.os == 'Linux'
-        run: >-
-          bun run stage-rife-binaries && bun run stage-local-model-shot &&
-          bunx electron-builder --linux --publish never --config.npmRebuild=true
+        shell: bash
+        run: |
+          package() {
+            bun run stage-rife-binaries && bun run stage-local-model-shot &&
+              bunx electron-builder --linux --publish never --config.npmRebuild=true
+          }
+          for try in 1 2; do
+            package 2>&1 | tee "$RUNNER_TEMP/package.log" && exit 0
+            reason=$(tail -n 12 "$RUNNER_TEMP/package.log" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::warning title=Packaging for Linux, try $try failed::$reason"
+            sleep 30
+          done
+          exit 1
 
       - name: Install and use the Windows app
         if: runner.os == 'Windows'

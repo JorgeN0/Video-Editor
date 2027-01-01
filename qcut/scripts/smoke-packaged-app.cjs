@@ -184,7 +184,7 @@ function note({ kind, title, text }) {
 	console.log(`::${kind} title=${title}::${body}`);
 }
 
-async function start({ env }) {
+async function launch({ env }) {
 	const began = Date.now();
 	const app = await _electron.launch({
 		executablePath: APP,
@@ -204,11 +204,25 @@ async function start({ env }) {
 	return { app, seconds: Math.round((Date.now() - began) / 100) / 10 };
 }
 
+/**
+ * Starts the app, with one more try. Playwright's own handshake with Electron
+ * hangs now and then on GitHub's machines; an app that does not open fails
+ * twice. The note keeps the first failure visible either way.
+ */
+async function start({ env, what }) {
+	try {
+		return await launch({ env });
+	} catch (error) {
+		note({ kind: "warning", title: `${what} failed`, text: error.message });
+		return await launch({ env });
+	}
+}
+
 /** People close the app and open it again, so that has to work every time. */
 async function reopen({ env, times }) {
 	const took = [];
 	for (let i = 0; i < times; i += 1) {
-		const { app, seconds } = await start({ env });
+		const { app, seconds } = await start({ env, what: `Reopening ${i + 1}` });
 		took.push(seconds);
 		const window = await app.firstWindow();
 		await window.waitForLoadState("domcontentloaded");
@@ -237,16 +251,10 @@ async function main() {
 		clip,
 	]);
 
-	let app;
-	let startSeconds;
-	try {
-		({ app, seconds: startSeconds } = await start({ env }));
-	} catch (error) {
-		// One more try tells a slow computer from an app that does not open.
-		// The note keeps the first failure visible either way.
-		note({ kind: "warning", title: "First start failed", text: error.message });
-		({ app, seconds: startSeconds } = await start({ env }));
-	}
+	const { app, seconds: startSeconds } = await start({
+		env,
+		what: "First start",
+	});
 	const log = [];
 	app.process().stdout.on("data", (chunk) => log.push(String(chunk)));
 	app.process().stderr.on("data", (chunk) => log.push(String(chunk)));
